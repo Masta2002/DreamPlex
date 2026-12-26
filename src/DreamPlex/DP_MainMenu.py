@@ -38,6 +38,7 @@ from .DP_SystemCheck import DPS_SystemCheck
 from .DP_Settings import DPS_Settings
 from .DP_Server import DPS_Server
 from .DP_About import DPS_About
+from .DP_CleanUp import CleanUp
 from .DP_ServerMenu import DPS_ServerMenu, DPS_List
 from .DP_Syncer import DPS_Syncer
 
@@ -223,6 +224,9 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				elif selection[1] == "DPS_Syncer":
 					self.session.open(DPS_Syncer, "render")
 
+				elif selection[1] == "CleanUp":
+					CleanUp(self).start()
+
 			else:
 				pass
 
@@ -373,6 +377,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		mainMenuList.append((_("Server"), "DPS_Server", "settingsEntry"))
 		mainMenuList.append((_("Systemcheck"), "DPS_SystemCheck", "settingsEntry"))
 		mainMenuList.append((_("Backdrops"), "DPS_Syncer", "settingsEntry"))
+		mainMenuList.append((_("Delete stored pictures"), "CleanUp", "settingsEntry"))
 
 		self.nextExitIsQuit = False
 

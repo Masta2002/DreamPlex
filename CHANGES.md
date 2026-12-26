@@ -14,6 +14,13 @@ V 3.0
 * sign in to plex.tv with a code instead of the password, https connections to the own server
 * search with the virtual keyboard, Home users can be asked for at the start
 * plex.tv is only used with a valid certificate, no tokens in the log
+* poster wall as a view for movies and shows, title page with seasons, extras and similar titles
+* collections, playlists, sorting, more filters, play a list in random order
+* photo libraries with slide show
+* external subtitles without transcoding, conversion of the sound only
+* remote control by the Plex app works again, also with live TV before and after
+* folder mappings: suggestions, umlauts, repair of broken files
+* stored pictures and lists can be deleted in the system menu
 
 V 2.2.0
 ==========

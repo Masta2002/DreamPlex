@@ -125,3 +125,8 @@ RT_HALIGN_LEFT = 0
 RT_HALIGN_RIGHT = 1
 RT_HALIGN_CENTER = 2
 RT_VALIGN_CENTER = 4
+
+
+class ePoint(object):
+	def __init__(self, x=0, y=0):
+		pass

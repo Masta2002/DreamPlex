@@ -33,6 +33,7 @@ from Components.config import config, configfile
 from .DPH_Singleton import Singleton
 
 from .__common__ import printl2 as printl, getSkinDebugMode
+from . import _  # _ is translation
 
 #===========================================================================
 #
@@ -128,6 +129,18 @@ def getViews(libraryName):
 #===========================================================================
 #
 #===========================================================================
+
+
+def getAllViews(libraryName):
+	"""Those of the skin, and the wall of posters that needs nothing of it. Without music, covers are square."""
+	views = list(getViews(libraryName))
+	if libraryName in ("movies", "shows", "mixed"):
+		views.append((_("Poster wall"), "DP_Wall", None))
+	return views
+
+#===============================================================================
+#
+#===============================================================================
 
 
 def getViewsFromSkinParams(myType):

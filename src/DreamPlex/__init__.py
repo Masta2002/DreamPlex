@@ -65,3 +65,8 @@ def _(txt):
 		text = gettext.gettext(txt)
 
 	return text
+
+
+def ngettext(singular, plural, number):
+	bindOwnCatalogue()
+	return gettext.dngettext(PluginLanguageDomain, singular, plural, number)

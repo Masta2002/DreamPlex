@@ -230,7 +230,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 	def _into_system_and_out(self, screen):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops", "Delete stored pictures"])
 		screen.cancel()
 		self.assertEqual(screen.left, [], "EXIT in the System menu closed the plugin")
 		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
@@ -261,7 +261,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
 		self.assertEqual(screen.entered, [])
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops", "Delete stored pictures"])
 
 	def test_the_menu_showing_up_again_enters_no_server(self):
 		# a screen opened from the main menu closes: onShown fires again

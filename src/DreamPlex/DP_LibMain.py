@@ -31,7 +31,7 @@ from Screens.Screen import Screen
 
 from Components.config import config
 
-from .DP_ViewFactory import getViews
+from .DP_ViewFactory import getAllViews
 from .DP_View import DP_View
 
 from .DPH_Singleton import Singleton
@@ -55,7 +55,7 @@ class DP_LibMain(Screen):
 		Screen.__init__(self, session)
 		self._libraryName = libraryName
 
-		self._views = getViews(libraryName)
+		self._views = getAllViews(libraryName)
 
 		if self._libraryName == "movies":
 			self.currentViewIndex = int(config.plugins.dreamplex.defaultMovieView.value)
@@ -87,6 +87,9 @@ class DP_LibMain(Screen):
 		if modulename == 'DP_ViewMovies':
 			from .DP_ViewMovies import DPS_ViewMovies
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
+		elif modulename == 'DP_Wall':
+			from .DP_Wall import DPS_PosterWall
+			self.session.openWithCallback(self.onViewClosed, DPS_PosterWall, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
 		elif modulename == 'DP_ViewShows':
 			from .DP_ViewShows import DPS_ViewShows
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)

@@ -32,7 +32,7 @@ from . import _, __version__  # _ is translation
 from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadPlexSkin, loadSkinParams, printl2 as printl, registerPlexFonts, setSkinFolder
 from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
-from .DP_ViewFactory import getViews
+from .DP_ViewFactory import getAllViews
 from .DPH_Singleton import Singleton
 
 
@@ -157,7 +157,7 @@ class Environment:
 
 	def initViewChoices(self):
 		for name, viewType in (("defaultMovieView", "movies"), ("defaultShowView", "shows"), ("defaultMusicView", "music"), ("defaultMixedView", "mixed")):
-			choices = [(str(index), str(view[0])) for index, view in enumerate(getViews(viewType))]
+			choices = [(str(index), str(view[0])) for index, view in enumerate(getAllViews(viewType))]
 			item = getattr(config.plugins.dreamplex, name, None)
 			if item is None:
 				setattr(config.plugins.dreamplex, name, ConfigSelection(default="0", choices=choices))
