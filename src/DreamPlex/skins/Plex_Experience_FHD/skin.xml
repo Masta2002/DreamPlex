@@ -34,7 +34,7 @@
 				<ePixmap position="144,55" size="199,53" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
 		<widget source="Title" render="Label" position="362,60" size="1100,40" font="youvix-l;36" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="header" position="510,215" size="1160,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
-		<widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="510,278" size="1160,750" font="youvix-r;28" itemHeight="50" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/selectionbars/SelectionBar_H50x1160.svg" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+		<widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="510,278" size="1160,600" font="youvix-r;28" itemHeight="50" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/selectionbars/SelectionBar_H50x1160.svg" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
 	</screen>
 		<screen name="DPS_Server" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 		<ePixmap position="0,0" size="1920,1080" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
