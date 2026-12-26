@@ -59,9 +59,10 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 from .DPH_Singleton import Singleton
 from .DP_Display import DPS_DisplayPlayer, displayLayout
 from .DP_PlayerExtras import PlayerExtras
+from .DP_Players import players
 from .DPH_ScreenHelper import DPH_ScreenHelper
 
-from .__common__ import printl2 as printl, buildMediaChoiceName, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile, isServiceAppInstalled
+from .__common__ import printl2 as printl, buildMediaChoiceName, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile
 from . import _  # _ is translation
 
 
@@ -72,6 +73,8 @@ TIMELINE_INTERVAL_MS = 5000
 # a service names its tracks only after it has started, the subtitles of some
 # files not before the first one is due
 SUBTITLE_INTERVAL_MS = 3000
+SUBTITLE_START_MS = 500
+SUBTITLE_ATTEMPTS = 40
 AUDIO_INTERVAL_MS = 1000
 AUDIO_ATTEMPTS = 20
 
@@ -142,7 +145,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	subtitleWatcher = None
 	mhSeekHack = 0  # attempts to resume that came too early
 
-	def __init__(self, session, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=False, isExtraData=False, sessionData=None, subtitleData=None, startedByRemotePlayer=False):
+	def __init__(self, session, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=False, isExtraData=False, sessionData=None, subtitleData=None, startedByRemotePlayer=False, wantedPlayer=None):
 		Screen.__init__(self, session)
 
 		if libraryName == "music":
@@ -172,6 +175,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.resumeMode = resumeMode
 		self.forceResume = forceResume  # we use this to able to resume out of android or ios
 		self.playbackMode = playbackMode
+		self.wantedPlayer = wantedPlayer  # only for what is played now, else the one of the settings
 		self.isExtraData = isExtraData
 		self.sessionData = sessionData
 		self.subtitleData = subtitleData
@@ -420,6 +424,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		mediaId, loading = self.media_id, self.loading
 
 		def work():
+			Singleton().getPlexInstance().setWantedPlayer(self.wantedPlayer)
 			return Singleton().getPlexInstance().playLibraryMedia(mediaId, mediaFileUrl, isExtraData=isExtraData)
 
 		def onDone(playerData, error):
@@ -511,13 +516,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def setServiceReferenceData(self):
 		self.setEnigmaServiceId()
 
-		self.sref = eServiceReference(self.ENIGMA_SERVICE_ID, 0, self.url)
+		self.sref = eServiceReference(self.ENIGMA_SERVICE_ID, 0, self.url + self.playbackData.get("options", ""))
 		self.sref.setName(self.getServiceTitle())
 
 	def getStreamServiceId(self):
 		"""4097, or the player of ServiceApp that was chosen as long as that is installed"""
-		serviceId = int(config.plugins.dreamplex.playerService.value)
-		return serviceId if serviceId == self.ENIGMA_SERVICEGS_ID or isServiceAppInstalled() else self.ENIGMA_SERVICEGS_ID
+		return self.playbackData.get("serviceId") or players.getServiceId()
 
 	def getServiceTitle(self):
 		"""what the display of the receiver shows: an episode says little without its show"""
@@ -607,12 +611,32 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		if self.subtitleData is None or self.subtitleData["id"] == -1:
 			self.disableSubtitleNow()
+			if self.subtitleData is None and self.playbackData.get("subtitlePosition") is not None and self.playbackType == "0" and self.ENIGMA_SERVICE_ID in players.PROGRAMS:
+				self.startSubtitleTrack()
 		elif self.playbackType != "1":  # not for a transcoded title: the server draws them into the picture
 			self.startSubtitleWatcher()
 
 		printl(f"mh: playbackType={self.playbackType}", self, "D")
 
 		self["bufferslider"].setValue(100 if self.playbackType == "2" else 1)
+
+	def startSubtitleTrack(self):
+		"""The track chosen at the server, its place in the file is that in the list of ServiceApp."""
+		self.subtitleAttempts = SUBTITLE_ATTEMPTS
+		self.subtitleWatcher = eTimer()
+		self.subtitleWatcher.callback.append(self.showSubtitleTrack)
+		self.subtitleWatcher.start(SUBTITLE_START_MS, False)
+
+	def showSubtitleTrack(self):
+		self.subtitleAttempts -= 1
+		subtitles = self.getServiceInterface("subtitle")
+		tracks = subtitles.getSubtitleList() if subtitles else []
+		track = next((x for x in tracks or [] if x[0] == 2 and x[1] == self.playbackData["subtitlePosition"]), None)
+		if track is not None:
+			self.enableSubtitleNow(track)
+		if track is not None or self.subtitleAttempts <= 0:
+			self.subtitleWatcher.stop()
+			self.subtitleWatcher = None  # the next title may need the other one
 
 	def startSubtitleWatcher(self):
 		if self.subtitleWatcher is None:
@@ -1469,11 +1493,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		return done
 
 	def getLanguageName(self, code):
-		"""the name of a language given as "de", "ger", "deu", "de-DE" or "German"
-		"""
-		code = str(code).strip()
-		entry = LanguageCodes.get(code.lower()) or LanguageCodes.get(code.lower().split("-")[0].split("_")[0])
-		return entry[0] if entry else code.capitalize()
+		return players.getLanguageName(code)
 
 	def getServiceInterface(self, iface):
 		service = self.session.nav.getCurrentService()  # self.service

@@ -157,7 +157,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		# PLAYER SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, _(" ")))
 		if isServiceAppInstalled():
-			self.cfglist.append(getConfigListEntry(_("> Player for streams"), config.plugins.dreamplex.playerService, _("Plays streams with the chosen player.")))
+			self.cfglist.append(getConfigListEntry(_("> Player for streams"), config.plugins.dreamplex.playerService, _("Plays streams with the chosen player. For a single title there is a choice in the menu.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))

@@ -6,6 +6,7 @@ the source (see test_session_reports)."""
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -13,6 +14,7 @@ import helpers  # noqa: E402
 
 helpers.setup_environment()
 
+import DreamPlex.DP_Players as playersModule  # noqa: E402
 import test_session_reports as reports  # noqa: E402
 
 HANDLERS = (
@@ -56,11 +58,14 @@ class TitlesCase(reports.PlayerCase):
 		self.scope = type(self.player).onStandby.__globals__
 		self.scope.update({
 			"PlaybackClock": reports.PlaybackClock,
-			"LanguageCodes": LANGUAGES,
+			"LanguageCodes": LANGUAGES, "players": playersModule.players,
 			"language": type("Language", (), {"getLanguage": staticmethod(lambda: "de_DE")}),
 			"AUDIO_ATTEMPTS": 3, "AUDIO_INTERVAL_MS": 1000, "SUBTITLE_INTERVAL_MS": 3000,
 			"Standby": type("Standby", (), {"inStandby": None}),
 		})
+		patch = mock.patch.object(playersModule, "LanguageCodes", LANGUAGES)
+		patch.start()
+		self.addCleanup(patch.stop)
 		self.closed, self.played = [], []
 		self.player.close = self.closed.append
 		self.player.playMedia = lambda: self.played.append(self.player.currentIndex)

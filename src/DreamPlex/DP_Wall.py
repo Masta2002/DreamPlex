@@ -36,6 +36,7 @@ from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThre
 from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
+from .DP_Players import players
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 
@@ -184,11 +185,11 @@ class PictureLoader:
 class PlaysTitles:
 	"""What the wall and the page of a title have in common: starting the player."""
 
-	def play(self, entries, index, libraryName, resume=False, extra=False):
+	def play(self, entries, index, libraryName, resume=False, extra=False, wantedPlayer=None):
 		from .DP_Player import DP_Player  # loads the whole info bar of enigma2, so only when something is played
 		serverConfig = Singleton().getPlexInstance().g_serverConfig
 		playbackMode = "1" if extra else serverConfig.playbackType.value
-		self.session.openWithCallback(self.onPlayerClosed, DP_Player, entries, index, libraryName, not extra and len(entries) > 1, False, playbackMode, forceResume=resume, isExtraData=extra)
+		self.session.openWithCallback(self.onPlayerClosed, DP_Player, entries, index, libraryName, not extra and len(entries) > 1, False, playbackMode, forceResume=resume, isExtraData=extra, wantedPlayer=wantedPlayer)
 
 	def onPlayerClosed(self, answer=None):
 		if answer and answer[0]:  # left while the title goes on, which only the lists can show
@@ -636,7 +637,16 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		if offset:
 			rows.append((_("Resume at %s") % self.getTime(offset // 1000), lambda: self.play([self.entry], 0, self.libraryName, resume=True), self.entry))
 		rows.append((_("Play from the beginning"), lambda: self.play([self.entry], 0, self.libraryName), self.entry))
+		if len(players.getInstalled()) > 1:
+			rows.append((_("Play with another player"), self.choosePlayer, self.entry))
 		return rows
+
+	def choosePlayer(self):
+		self.session.openWithCallback(self.onPlayerChosen, ChoiceBox, title=_("Play with another player"), list=players.getInstalled())
+
+	def onPlayerChosen(self, choice):
+		if choice:
+			self.play([self.entry], 0, self.libraryName, resume=titleTexts.getNumber(self.entry[1], "viewOffset") > 0, wantedPlayer=choice[1])
 
 	def getTime(self, seconds):
 		return f"{seconds // 3600}:{seconds // 60 % 60:02d}:{seconds % 60:02d}"

@@ -25,7 +25,7 @@ import DreamPlex.DPH_StillPicture as stillPicture  # noqa: E402
 
 HANDLERS = (
 	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
-	"onPlayerClosed", "leavePlayer",
+	"onPlayerClosed", "leavePlayer", "startSubtitleTrack", "showSubtitleTrack",
 )
 
 
@@ -125,6 +125,7 @@ class TestTheNextTitle(PlayerCase):
 		seen = []
 		player = self.player
 		player.resume = True  # the title before
+		player.playbackData = {}
 		player.session = types.SimpleNamespace(nav=types.SimpleNamespace(stopService=lambda: None, getCurrentService=lambda: None,
 			playService=lambda service: seen.append(player.resume)))
 		player.sref = player.subtitleData = None
@@ -133,6 +134,22 @@ class TestTheNextTitle(PlayerCase):
 			setattr(player, name, lambda: None)
 		player.play()
 		self.assertEqual(seen, [False])
+
+
+class TestTheSubtitlesOfTheServer(PlayerCase):
+	def testTheTrackIsShownAsSoonAsThePlayerKnowsIt(self):
+		shown = []
+		lists = [None, [], [(2, 0, 1, 0, "eng"), (2, 1, 1, 0, "ger")]]
+		self.scope.update({"SUBTITLE_START_MS": 500, "SUBTITLE_ATTEMPTS": 9, "eTimer": Timer})
+		self.player.playbackData = {"subtitlePosition": 1}
+		self.player.enableSubtitleNow = shown.append
+		self.player.getServiceInterface = lambda name: types.SimpleNamespace(getSubtitleList=lambda: lists.pop(0))
+		self.player.startSubtitleTrack()
+		watcher = self.player.subtitleWatcher
+		for x in range(3):
+			self.assertTrue(watcher.isActive())
+			self.player.showSubtitleTrack()
+		self.assertEqual((shown, watcher.isActive(), self.player.subtitleWatcher), ([(2, 1, 1, 0, "ger")], False, None))
 
 
 class TestLeaving(PlayerCase):

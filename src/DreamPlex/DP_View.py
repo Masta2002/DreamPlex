@@ -51,6 +51,7 @@ from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElement
 
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
+from .DP_Players import players
 from .DP_ThreeD import threeD
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
@@ -1603,11 +1604,20 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		if self.details is not None and self.details.get("tagType") in ("Video", "Track"):
 			functionList.append((_("Play this list in random order"), Plugin("View", fnc=self.playShuffled), ))
+			if len(players.getInstalled()) > 1:
+				functionList.append((_("Play with another player"), Plugin("View", fnc=self.choosePlayer), ))
 		functionList.append((_("Mark media unwatched"), Plugin("View", fnc=self.markUnwatched), ))
 		functionList.append((_("Mark media watched"), Plugin("View", fnc=self.markWatched), ))
 		functionList.append((_("Initiate Library refresh"), Plugin("View", fnc=self.initiateRefresh), ))
 
 		self.session.openWithCallback(self.displayOptionsMenuCallback, ChoiceBox, title=_("Media Functions"), list=functionList)
+
+	def choosePlayer(self):
+		self.session.openWithCallback(self.onPlayerChosen, ChoiceBox, title=_("Play with another player"), list=players.getInstalled())
+
+	def onPlayerChosen(self, choice):
+		if choice:
+			self.startPlayer(self.listViewList, self["listview"].getIndex(), wantedPlayer=choice[1])
 
 	def playShuffled(self):
 		from .DP_Player import DP_Player  # see startPlayer()

@@ -46,13 +46,13 @@ from Screens.Screen import Screen
 
 from .__plugin__ import getPlugin, Plugin
 from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, getUUID, newPlaybackId, boxSupportsHdr, callOnMainLoop, getSslContext
+from .DP_Players import players
 from . import _  # _ is translation
 
 from xml.etree import ElementTree as etree
 
 DEFAULT_PORT = "32400"
 PLEXTV_SERVER = "plex.tv"
-SOUND_TO_CONVERT = ("dca", "dca-ma", "dts", "truehd", "mlp")
 SOUND_ONLY_PROFILE = "add-transcode-target(type=videoProfile&context=streaming&protocol=hls&container=mpegts&videoCodec=h264,hevc,mpeg2video&audioCodec=ac3,eac3,aac&replace=true)"
 CONNECT_TIMEOUT = 15
 ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
@@ -96,6 +96,8 @@ class PlexLibrary(Screen):
 	g_currentServer = None
 	serverConfig_connectionType = None
 	serverConfig_playbackType = None
+	wantedPlayer = None
+	g_tracks = {}  # number of the version: its tracks
 	g_stream = "0"  # 0 = linux local mount override, 1 = Selecting stream
 	g_useFilterSections = "true"  # show filter for media
 	g_myplex_username = ""
@@ -202,6 +204,10 @@ class PlexLibrary(Screen):
 				self.g_host = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value)
 
 		self.prepareServerDict(resolvedMyPlexAddress, machineIdentifier)
+
+	def setWantedPlayer(self, number):
+		"""@param number: the player chosen for this title, None for the one of the settings"""
+		self.wantedPlayer = number
 
 	def setPlaybackType(self, myType):
 		if myType == "0":  # STREAMED
@@ -1852,6 +1858,7 @@ class PlexLibrary(Screen):
 					'audioOffset': selectedAudioOffset}
 
 		self.g_SelectedEmbeddedSubtitleData = None  # mh
+		self.g_tracks = {}
 
 		if tree is None or not len(tree):
 			return streamData
@@ -1938,6 +1945,10 @@ class PlexLibrary(Screen):
 						partsCount += 1
 					except Exception as e:
 						printl(f"Error: {e}", self, "D")
+
+					# the players count the tracks inside the file, a file next to it is none
+					if mediaIndex not in self.g_tracks:
+						self.g_tracks[mediaIndex] = {x: [dict(y.items()) for y in part.iter("Stream") if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")}
 
 					# audio/subtitle stream preselection keeps reading only the
 					# first version, exactly like before
@@ -2043,6 +2054,8 @@ class PlexLibrary(Screen):
 		# set standard playurl
 		playurl = url
 		soundOnly = subtitleFile = False
+		serviceId, audioPosition = self.choosePlayer(isExtraData)
+		options = ""
 
 		foundForcedSubs = False
 		subtitleFileTemp = None
@@ -2090,7 +2103,8 @@ class PlexLibrary(Screen):
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
 			else:
-				soundOnly = not isExtraData and self.isSoundToConvert()
+				options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
+				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
 				if soundOnly:
 					printl("The server converts the sound", self, "I")
 					playurl = self.transcode(myId, url, soundOnly=True)
@@ -2121,6 +2135,9 @@ class PlexLibrary(Screen):
 
 		playerData = {}
 		playerData["playUrl"] = playurl
+		playerData["serviceId"] = serviceId
+		playerData["options"] = "" if soundOnly else options
+		playerData["subtitlePosition"] = None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None)
 		playerData["resumeStamp"] = resume
 		playerData["server"] = self.server
 		playerData["id"] = myId
@@ -2598,7 +2615,21 @@ class PlexLibrary(Screen):
 		codecs = self.streams["mediaData"].get("audioCodecs", [])
 		version = self.g_selectedMediaIndex or 0
 		codec = codecs[version] if version < len(codecs) else ""
-		return codec.lower() in SOUND_TO_CONVERT
+		return players.isConvertible(codec)
+
+	def getTracks(self, streamType):
+		"""The tracks inside the chosen version of the file, "2" the sound, "3" the subtitles."""
+		return self.g_tracks.get(self.g_selectedMediaIndex or 0, {}).get(streamType, [])
+
+	def choosePlayer(self, isExtraData):
+		"""@return: number of the service, position of the sound track to start with"""
+		position = None if isExtraData else players.getAudioPosition(self.getTracks("2"))
+		codecs = self.streams["mediaData"].get("audioCodecs", [])
+		version = self.g_selectedMediaIndex or 0
+		codec = codecs[version] if version < len(codecs) else ""
+		if position is not None:
+			codec = self.getTracks("2")[position].get("codec") or codec
+		return players.getServiceId("" if isExtraData else codec, self.wantedPlayer), position
 
 	def getSelectedSubtitleFile(self):
 		"""

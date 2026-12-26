@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:19+0100\n"
+"POT-Creation-Date: 2026-12-26 17:34+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -856,7 +856,7 @@ msgstr ""
 msgid "Folder for the cache"
 msgstr ""
 
-msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is."
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr ""
 
 msgid "Framerate:"
@@ -1132,6 +1132,9 @@ msgstr ""
 msgid "Play this list in random order"
 msgstr ""
 
+msgid "Play with another player"
+msgstr ""
+
 msgid "Playback Settings"
 msgstr ""
 
@@ -1144,7 +1147,7 @@ msgstr ""
 msgid "Playlists"
 msgstr ""
 
-msgid "Plays streams with the chosen player."
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr ""
 
 msgid "Plays tv show themes automatically."
@@ -1724,6 +1727,9 @@ msgid "e.g. lcd4linux"
 msgstr ""
 
 msgid "enabled"
+msgstr ""
+
+msgid "exteplayer3 only for DTS and TrueHD"
 msgstr ""
 
 msgid "fastScroll 'Off'"

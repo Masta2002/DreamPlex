@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:19+0100\n"
+"POT-Creation-Date: 2026-12-26 17:34+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -906,8 +906,8 @@ msgstr "Verzeichnis für Einstellungen"
 msgid "Folder for the cache"
 msgstr "Verzeichnis für den Zwischenspeicher"
 
-msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is."
-msgstr "Für Fernseher und Verstärker ohne DTS. Der Server wandelt nur den Ton um und lässt das Bild, wie es ist."
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Für Fernseher und Receiver ohne DTS. Der Server wandelt nur den Ton um und lässt das Bild, wie es ist. Mit ServiceApp und exteplayer3 macht das der Receiver selbst."
 
 msgid "Framerate:"
 msgstr "Bildrate:"
@@ -1189,6 +1189,9 @@ msgstr "Von Anfang an abspielen"
 msgid "Play this list in random order"
 msgstr "Diese Liste zufällig abspielen"
 
+msgid "Play with another player"
+msgstr "Mit anderem Player abspielen"
+
 msgid "Playback Settings"
 msgstr "Wiedergabe-Einstellungen"
 
@@ -1201,8 +1204,8 @@ msgstr "Player-Einstellungen"
 msgid "Playlists"
 msgstr "Playlists"
 
-msgid "Plays streams with the chosen player."
-msgstr "Spielt Streams mit dem gewählten Player ab."
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Spielt Streams mit dem gewählten Player ab. Für einen einzelnen Titel gibt es die Auswahl im Menü."
 
 msgid "Plays tv show themes automatically."
 msgstr "Spielt die Titelmusik von Serien automatisch ab."
@@ -1827,6 +1830,9 @@ msgstr "z. B. lcd4linux"
 
 msgid "enabled"
 msgstr "eingeschaltet"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 nur bei DTS und TrueHD"
 
 msgid "fastScroll 'Off'"
 msgstr "schnell blättern 'Aus'"
