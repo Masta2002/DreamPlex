@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:30+0100\n"
+"POT-Creation-Date: 2026-12-26 22:45+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -207,6 +207,11 @@ msgstr[1] ""
 
 #, python-format
 msgid "%d seconds"
+msgstr ""
+
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
+msgid "%s trailer"
 msgstr ""
 
 #, python-format
@@ -872,9 +877,6 @@ msgstr ""
 msgid "Enable only if needed. Slows down rapidly."
 msgstr ""
 
-msgid "Enable trailer function. Only works with PlexPass or YYTrailer plugin."
-msgstr ""
-
 msgid "Ends at"
 msgstr ""
 
@@ -1478,6 +1480,9 @@ msgstr ""
 msgid "Search Shows..."
 msgstr ""
 
+msgid "Search a trailer on YouTube"
+msgstr ""
+
 msgid "Search everywhere"
 msgstr ""
 
@@ -1491,6 +1496,10 @@ msgid "Search subtitles online"
 msgstr ""
 
 msgid "Search..."
+msgstr ""
+
+#, python-format
+msgid "Searching on YouTube: %s"
 msgstr ""
 
 msgid "Season"
@@ -1806,6 +1815,9 @@ msgstr ""
 msgid "There is nothing to delete."
 msgstr ""
 
+msgid "They cannot be searched without it."
+msgstr ""
+
 #, python-format
 msgid "This Box can't decode %s streams!"
 msgstr ""
@@ -1846,6 +1858,13 @@ msgid "Total:"
 msgstr ""
 
 msgid "Trailer"
+msgstr ""
+
+msgid "Trailers of YouTube"
+msgstr ""
+
+#, python-format
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr ""
 
 msgid "Transcoded"
@@ -1936,6 +1955,9 @@ msgstr ""
 msgid "What happens with a title that does not fit."
 msgstr ""
 
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr ""
+
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr ""
 
@@ -1955,6 +1977,9 @@ msgid "Year:"
 msgstr ""
 
 msgid "You need gstreamer_fragmented installed for this feature! Please check in System ... "
+msgstr ""
+
+msgid "YouTube does not answer."
 msgstr ""
 
 #, python-format

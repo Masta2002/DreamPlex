@@ -367,7 +367,7 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 		self.cfglist.append(getConfigListEntry(_(" > State"), self.current.state, _("Toggle state to on/off to show this server in the list or not.")))
 		self.cfglist.append(getConfigListEntry(_(" > Autostart"), self.current.autostart, _("Enter this server automatically on startup.")))
 		self.cfglist.append(getConfigListEntry(_(" > Name"), self.current.name, _("Simply a name for better overview")))
-		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("Enable trailer function. Only works with PlexPass or YYTrailer plugin.")))
+		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it).")))
 
 		self.cfglist.append(getConfigListEntry(_("Connection Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_(" > Connection Type"), self.current.connectionType, _("Select your type how the box is reachable.")))

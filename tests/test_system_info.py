@@ -107,6 +107,12 @@ class TestTheReceiver(_Case):
 			packages = {x[0]: x[3] for x in info.systemInfo.getChecks([], self.folders, "4097") if not x[1]}
 		self.assertEqual((packages["Programs for backdrop videos"], packages["Server"]), ("mjpegtools", ""))
 
+	def test_you_tube_only_if_it_is_chosen(self):
+		with mock.patch.object(info.youTube, "PROGRAM", "/gone/yt-dlp"):
+			self.assertNotIn("Trailers of YouTube", self.checks([]))
+			with mock.patch.object(info.SystemInfo, "askServer", return_value=("1", True, "")):
+				self.assertFalse(self.checks([self.server(usesYouTube=True)])["Trailers of YouTube"][0])
+
 	def test_no_server(self):
 		self.assertFalse(self.checks([])["Server"][0])
 

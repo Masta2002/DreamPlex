@@ -41,6 +41,7 @@ from .DP_PlexExtras import PlexExtras
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
+from .DP_YouTube import YouTubeTrailer, youTube
 
 
 class TitleTexts:
@@ -762,7 +763,10 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		data = self.entry[1]
 		url = f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}"
 		options = plexInstance.getMediaOptionsToPlay(data["ratingKey"], url, False, myType="Video", loadExtraData=True)[1]
-		return [(x[1] or _("Trailer"), lambda extra=x: self.playExtra(extra), None) for x in options]
+		rows = [(x[1] or _("Trailer"), lambda extra=x: self.playExtra(extra), None) for x in options]
+		if youTube.isInstalled():
+			rows.append((_("Search a trailer on YouTube"), lambda: YouTubeTrailer(self.session).open(data), None))
+		return rows
 
 	def playExtra(self, extra):
 		plexInstance = Singleton().getPlexInstance()

@@ -39,6 +39,7 @@ from . import _
 from .__common__ import convertSize, getSslContext, gstVideoSinkMissing, isAtHome, logFile
 from .DP_CleanUp import StoredFiles
 from .DP_Players import players
+from .DP_YouTube import youTube
 
 
 class SystemInfo:
@@ -76,7 +77,8 @@ class SystemInfo:
 					"host": host,  # None: plex.tv knows where it is
 					"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
 					"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
-					"usesPlexTv": kind == "2" or entry.localAuth.value
+					"usesPlexTv": kind == "2" or entry.localAuth.value,
+					"usesYouTube": entry.loadExtraData.value == "2"
 				})
 		return servers
 
@@ -163,6 +165,8 @@ class SystemInfo:
 			checks.append((name, isFine, f"{effect} {install % package}", package))
 		for name, isFine, package in players.getChecks(playerService):
 			checks.append((name, isFine, _("It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings.") % package, package))
+		if any(x.get("usesYouTube") for x in servers):
+			checks.append((_("Trailers of YouTube"), youTube.isInstalled(), f"{_('They cannot be searched without it.')} {install % youTube.PACKAGE}", youTube.PACKAGE))
 		if not servers:
 			checks.append((_("Server"), False, _("There is none yet. Add one at System > Server, blue searches for it.")))
 		for server in servers:

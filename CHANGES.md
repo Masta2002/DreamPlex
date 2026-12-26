@@ -13,6 +13,7 @@ V 3.0
 * the skin Glass: clear panels above the picture, list on the left, large posters, also with the banner
 * the skins Plexi (after the one by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
 * system check: names missing packages and installs them from the feed
+* trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
 * display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
 * skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20

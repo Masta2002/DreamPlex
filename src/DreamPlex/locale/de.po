@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:30+0100\n"
+"POT-Creation-Date: 2026-12-26 22:45+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -237,6 +237,11 @@ msgstr[1] "%d Staffeln"
 #, python-format
 msgid "%d seconds"
 msgstr "%d Sekunden"
+
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
+msgid "%s trailer"
+msgstr "%s Trailer deutsch"
 
 #, python-format
 msgid "%s: account at plex.tv"
@@ -917,9 +922,6 @@ msgstr "Benutzer bearbeiten"
 msgid "Enable only if needed. Slows down rapidly."
 msgstr "Nur bei Bedarf einschalten. Macht das Plugin deutlich langsamer."
 
-msgid "Enable trailer function. Only works with PlexPass or YYTrailer plugin."
-msgstr "Schaltet die Trailer ein. Geht nur mit Plex Pass oder dem Plugin YTTrailer."
-
 msgid "Ends at"
 msgstr "Ende um"
 
@@ -1547,6 +1549,9 @@ msgstr "Episoden suchen ..."
 msgid "Search Shows..."
 msgstr "Serien suchen ..."
 
+msgid "Search a trailer on YouTube"
+msgstr "Trailer auf YouTube suchen"
+
 msgid "Search everywhere"
 msgstr "Überall suchen"
 
@@ -1561,6 +1566,10 @@ msgstr "Untertitel online suchen"
 
 msgid "Search..."
 msgstr "Suchen ..."
+
+#, python-format
+msgid "Searching on YouTube: %s"
+msgstr "Suche auf YouTube: %s"
 
 msgid "Season"
 msgstr "Staffel"
@@ -1896,6 +1905,9 @@ msgstr "Hier ist nichts."
 msgid "There is nothing to delete."
 msgstr "Es gibt nichts zu löschen."
 
+msgid "They cannot be searched without it."
+msgstr "Ohne das Paket ist keine Suche möglich."
+
 #, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Dieser Receiver kann %s-Streams nicht abspielen!"
@@ -1947,6 +1959,13 @@ msgstr "Gesamt:"
 
 msgid "Trailer"
 msgstr "Trailer"
+
+msgid "Trailers of YouTube"
+msgstr "Trailer von YouTube"
+
+#, python-format
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Trailer von YouTube brauchen das Paket %s. Die Systemprüfung installiert es aus dem Feed."
 
 msgid "Transcoded"
 msgstr "Umgewandelt"
@@ -2040,6 +2059,9 @@ msgstr "Was soll gelöscht werden? Bei Bedarf wird es neu geladen."
 msgid "What happens with a title that does not fit."
 msgstr "Was mit einem Titel passiert, der nicht hineinpasst."
 
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Was die Video-Taste zu einem Titel zeigt: die Trailer des Servers (nur mit Plex Pass) oder eine Suche auf YouTube (braucht das Paket yt-dlp, die Systemprüfung installiert es)."
+
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Beim Öffnen eines Servers: die 50 neuesten Filme und Serien jeder Bibliothek, höchstens einmal pro Stunde."
 
@@ -2060,6 +2082,9 @@ msgstr "Jahr:"
 
 msgid "You need gstreamer_fragmented installed for this feature! Please check in System ... "
 msgstr "Dafür muss gstreamer_fragmented installiert sein! Bitte unter System prüfen ... "
+
+msgid "YouTube does not answer."
+msgstr "YouTube antwortet nicht."
 
 #, python-format
 msgid ""

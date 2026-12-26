@@ -54,6 +54,7 @@ from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
+from .DP_YouTube import YouTubeTrailer
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
@@ -499,12 +500,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			runInThread(work, onDone, screen=self)
 
 		elif self.serverConfig.loadExtraData.value == "2":
-			try:
-				from Plugins.Extensions.YTTrailer.plugin import YTTrailer
-				ytTrailer = YTTrailer(self.session)
-				ytTrailer.showTrailer(self.details.get("title", " "))
-			except Exception:
-				printl("YTTrailer not found", self, "D")
+			selection = self["listview"].getCurrent()
+			if selection is not None and "ratingKey" in selection[1]:
+				YouTubeTrailer(self.session).open(selection[1])
 
 	def selectMedia(self, count, options, server):
 		# if we have two or more extras then present a screen
