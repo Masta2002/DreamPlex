@@ -21,7 +21,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 
 
 class TestMissingCredentialsGuard(unittest.TestCase):

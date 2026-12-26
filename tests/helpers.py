@@ -2,7 +2,7 @@
 """Bootstrap helpers for the offline DreamPlex test harness.
 
 ``setup_environment()`` puts the enigma2 stubs and the repository root on
-``sys.path`` so the real plugin package (``src``) can be imported in a
+``sys.path`` so the real plugin package (``src/DreamPlex``) can be imported in a
 plain CPython interpreter. ``make_plex_instance()`` builds a fully wired
 ``PlexLibrary`` pointing at a :class:`tests.plexmock.MockPMS`.
 """
@@ -34,7 +34,7 @@ def setup_environment():
 		six.PY3 = not six.PY2
 		sys.modules["six"] = six
 
-	for path in (STUBS_DIR, REPO_ROOT):
+	for path in (STUBS_DIR, REPO_ROOT, os.path.join(REPO_ROOT, "src")):
 		if path not in sys.path:
 			sys.path.insert(0, path)
 
@@ -52,7 +52,7 @@ def fixture(name):
 def get_config():
 	setup_environment()
 	from Components.config import config
-	import src  # noqa: F401  (creates config.plugins.dreamplex)
+	import DreamPlex  # noqa: F401  (creates config.plugins.dreamplex)
 	return config
 
 
@@ -61,9 +61,9 @@ def make_server_config(host="127.0.0.1", port=32400, name="TestServer",
 					myplexLocalToken="", universalTranscoder=True, **extraValues):
 	"""Create a server entry through the real initServerEntryConfig()."""
 	setup_environment()
-	import src
+	import DreamPlex
 
-	serverConfig = src.initServerEntryConfig()
+	serverConfig = DreamPlex.initServerEntryConfig()
 	serverConfig.name.value = name
 	serverConfig.connectionType.value = "0"  # IP
 	serverConfig.ip.value = [int(x) for x in host.split(".")]
@@ -95,5 +95,5 @@ def make_plex_instance(mock=None, showFilter=True, useCache=False, **serverKwarg
 
 	serverConfig = make_server_config(**serverKwargs)
 
-	from src.DP_PlexLibrary import PlexLibrary
+	from DreamPlex.DP_PlexLibrary import PlexLibrary
 	return PlexLibrary(session=None, serverConfig=serverConfig)

@@ -30,9 +30,9 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.__common__ as common
+import DreamPlex.__common__ as common
 
-SRC = os.path.join(helpers.REPO_ROOT, "src")
+SRC = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex")
 
 
 def close(screen):

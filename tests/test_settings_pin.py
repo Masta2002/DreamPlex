@@ -26,7 +26,7 @@ try:
 except ImportError:  # direct invocation from the tests directory
 	import helpers
 
-SERVER = os.path.join(helpers.REPO_ROOT, "src", "DP_Server.py")
+SERVER = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Server.py")
 
 
 class _ConfigListScreen(object):

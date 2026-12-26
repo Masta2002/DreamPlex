@@ -16,7 +16,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from src.DPH_ScreenHelper import DPH_ScreenHelper
+from DreamPlex.DPH_ScreenHelper import DPH_ScreenHelper
 
 
 class _FakePixmap(object):

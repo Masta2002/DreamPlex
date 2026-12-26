@@ -23,8 +23,8 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_PlexLibrary as library
-import src.DP_ServerMenu as server_menu
+import DreamPlex.DP_PlexLibrary as library
+import DreamPlex.DP_ServerMenu as server_menu
 
 SWITCH, SERVERS = "/api/home/users/%s/switch?pin=", "/pms/servers"
 USER = '<user id="%s" title="%s" authenticationToken="plextv-%s"/>'

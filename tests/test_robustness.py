@@ -157,7 +157,7 @@ class TestManualAccessToken(RobustnessTestCase):
 			localAuth=True, myplexToken="PLEXTV-TOKEN", myplexLocalToken="LOCAL-TOKEN")
 		delattr(serverConfig, "accessToken")
 
-		from src.DP_PlexLibrary import PlexLibrary
+		from DreamPlex.DP_PlexLibrary import PlexLibrary
 		plex = PlexLibrary(session=None, serverConfig=serverConfig)
 		plex.doRequest(self.url("/library/sections"))
 
@@ -311,7 +311,7 @@ class TestRunInThread(unittest.TestCase):
 	DreamFin fork."""
 
 	def setUp(self):
-		import src.__common__ as common
+		import DreamPlex.__common__ as common
 		self.common = common
 		self.addCleanup(setattr, common, "reactor", common.reactor)
 
@@ -405,7 +405,7 @@ class TestMediaChoiceName(unittest.TestCase):
 	attribute values over as unicode)."""
 
 	def test_non_ascii_file_name_yields_native_str(self):
-		from src.__common__ import buildMediaChoiceName
+		from DreamPlex.__common__ import buildMediaChoiceName
 		items = (u"/library/parts/1/file.mkv",
 				u"/data/Pel·lis/La película (2024)/La película 4K.mkv",
 				u"mkv", u"2600000000", u"7200", u"4k", u"hevc", 0)
@@ -420,7 +420,7 @@ class TestMediaChoiceName(unittest.TestCase):
 			self.assertEqual(name, expected)
 
 	def test_version_prefix_and_basename(self):
-		from src.__common__ import buildMediaChoiceName
+		from DreamPlex.__common__ import buildMediaChoiceName
 		items = ("/library/parts/2/file.mkv", "/data/movies/Movie.1080p.mkv",
 				"mkv", "1073741824", "5400", "1080", "h264", 1)
 
@@ -428,7 +428,7 @@ class TestMediaChoiceName(unittest.TestCase):
 				"[1080 / h264 / 1.0 GB]  Movie.1080p.mkv")
 
 	def test_no_file_name_falls_back_to_key_and_stays_str(self):
-		from src.__common__ import buildMediaChoiceName
+		from DreamPlex.__common__ import buildMediaChoiceName
 		items = (u"película", None, u"mkv", u"1048576", u"61")
 
 		name = buildMediaChoiceName(items)
@@ -446,28 +446,28 @@ class TestRatingValue(unittest.TestCase):
 	current PMS reports "audienceRating" and only rarely a critic "rating"."""
 
 	def test_audience_rating_used_when_no_critic_rating(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		self.assertEqual(getRatingValue({"audienceRating": "5.5"}), 5.5)
 
 	def test_critic_rating_is_preferred(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		self.assertEqual(getRatingValue({"rating": "7.8", "audienceRating": "5.5"}), 7.8)
 
 	def test_falls_back_past_zero_critic_rating(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		# a "0.0" critic score must not win over a real audience score
 		self.assertEqual(getRatingValue({"rating": "0.0", "audienceRating": "6.4"}), 6.4)
 
 	def test_user_rating_is_last_resort(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		self.assertEqual(getRatingValue({"userRating": "9"}), 9.0)
 
 	def test_no_score_returns_zero(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		self.assertEqual(getRatingValue({"title": "x"}), 0.0)
 
 	def test_garbage_value_is_skipped(self):
-		from src.__common__ import getRatingValue
+		from DreamPlex.__common__ import getRatingValue
 		self.assertEqual(getRatingValue({"rating": "N/A", "audienceRating": "7.2"}), 7.2)
 
 
@@ -478,7 +478,7 @@ class TestPlexTvUnreachable(RobustnessTestCase):
 	def test_getXmlTreeFromPlex_survives_connection_failure(self):
 		plex = self.newPlex()
 		# point plex.tv at a closed port so the HTTPS connect fails fast
-		import src.DP_PlexLibrary as lib
+		import DreamPlex.DP_PlexLibrary as lib
 		original = lib.PLEXTV_SERVER
 		lib.PLEXTV_SERVER = "127.0.0.1"
 		self.addCleanup(setattr, lib, "PLEXTV_SERVER", original)

@@ -23,7 +23,7 @@ import io
 import os
 import unittest
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 PLAYER = os.path.join(SRC, "DP_Player.py")
 
 MY_AUDIO_SELECTION = object()  # stands in for the screen class the key opens

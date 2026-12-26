@@ -21,7 +21,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_ServerMenu as server_menu
+import DreamPlex.DP_ServerMenu as server_menu
 
 
 class _Session(object):

@@ -38,7 +38,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 VIEW = os.path.join(SRC, "DP_View.py")
 
 STREAMED, TRANSCODED, DIRECT_LOCAL = "0", "1", "2"

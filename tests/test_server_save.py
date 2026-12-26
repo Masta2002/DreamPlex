@@ -28,8 +28,8 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_PlexLibrary as library
-import src.DP_Server as server
+import DreamPlex.DP_PlexLibrary as library
+import DreamPlex.DP_Server as server
 
 SIGN_IN, SERVERS = "/users/sign_in.xml", "/pms/servers"
 ASKED, SIGNED_IN = ("GET", SERVERS, "token"), ("POST", SIGN_IN, None)

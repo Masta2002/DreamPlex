@@ -34,8 +34,8 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_PlexLibrary as library
-import src.DP_Users as users
+import DreamPlex.DP_PlexLibrary as library
+import DreamPlex.DP_Users as users
 
 HOME, SWITCH = ("/api/home/users", "owner"), "/api/home/users/%s/switch?pin=%s"
 EVERYBODY = '<home><User id="1" title="Ann"/><User id="2" title="Ben"/><User id="3" title="Cat"/></home>'

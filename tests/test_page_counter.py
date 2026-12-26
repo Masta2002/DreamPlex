@@ -21,7 +21,7 @@ import os
 import sys
 import unittest
 
-VIEW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DP_View.py")
+VIEW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "DP_View.py")
 
 
 def _method(name):

@@ -25,7 +25,7 @@ import os
 import unittest
 
 PLAYER = os.path.join(
-	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DP_Player.py")
+	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "DP_Player.py")
 
 ASK = "getMediaOptionsToPlay"
 SET = "setPlaybackType"

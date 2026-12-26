@@ -27,9 +27,9 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_ServerMenu as server_menu
-from src.__init__ import _
-from src.DP_Syncer import BackgroundMediaSyncer, THREAD_FINISHED
+import DreamPlex.DP_ServerMenu as server_menu
+from DreamPlex.__init__ import _
+from DreamPlex.DP_Syncer import BackgroundMediaSyncer, THREAD_FINISHED
 
 NO_DATA = _("No data in this section!")
 SECTIONS = "/library/sections"

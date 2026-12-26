@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """plex.tv for the offline tests, as far as the library's HTTPSConnection goes.
 
-Put an instance in the place of ``src.DP_PlexLibrary.HTTPSConnection``. It
+Put an instance in the place of ``DreamPlex.DP_PlexLibrary.HTTPSConnection``. It
 answers what it was told to, records what it was asked, and whatever it has no
 answer for cannot be reached.
 """

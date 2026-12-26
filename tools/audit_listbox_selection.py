@@ -68,7 +68,7 @@ def main():
 	uncovered = []
 	rows = []
 
-	for skinXml in sorted(glob.glob(os.path.join(REPO_ROOT, "src", "skins", "*", "skin.xml"))):
+	for skinXml in sorted(glob.glob(os.path.join(REPO_ROOT, "src", "DreamPlex", "skins", "*", "skin.xml"))):
 		skinDir = os.path.dirname(skinXml)
 		skinName = os.path.basename(skinDir)
 

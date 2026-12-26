@@ -53,10 +53,10 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_PlexLibrary as plex_library
-from src.DPH_Singleton import Singleton
+import DreamPlex.DP_PlexLibrary as plex_library
+from DreamPlex.DPH_Singleton import Singleton
 
-LIB_MAIN = os.path.join(helpers.REPO_ROOT, "src", "DP_LibMain.py")
+LIB_MAIN = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_LibMain.py")
 FILMS = "/library/sections/1"
 AT_PLEX_TV = "/pms/system/library/sections"
 EVERYTHING = ["Alien", "Brazil", "Casablanca"]

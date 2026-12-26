@@ -6,7 +6,7 @@ removed in Python 3.14 and both branches of DP_Syncer's try/except pointed at
 the same removed symbol, so the import raised - and because DreamPlex is an
 Autostart plugin, enigma2 itself refused to start.
 
-Byte-compiling (tools/run_checks.py) does NOT catch this: the syntax is valid,
+Byte-compiling does NOT catch this: the syntax is valid,
 the symbol only fails to exist at import time. Importing the modules outright
 would drag in all of enigma2, so instead we read the imports statically and
 resolve only the standard-library ones, honouring try/except fallbacks (a
@@ -24,7 +24,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 
 # the receiver environment and third-party packages: not our business here,
 # and not installed on a dev machine
@@ -132,7 +132,7 @@ class TestAutostartIsGuarded(unittest.TestCase):
 		return total > 0 and guarded == total
 
 	def test_boot_entry_points_are_wrapped(self):
-		path = os.path.join(os.path.dirname(SRC), "src", "plugin.py")
+		path = os.path.join(SRC, "plugin.py")
 		with open(path, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=path)
 

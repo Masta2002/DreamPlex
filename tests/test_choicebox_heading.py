@@ -26,9 +26,14 @@ import io
 import os
 import unittest
 
+try:
+	from tests import po_catalogue
+except ImportError:  # direct invocation from the tests directory
+	import po_catalogue
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VIEW = os.path.join(ROOT, "src", "DP_View.py")
-PO_DIR = os.path.join(ROOT, "po")
+VIEW = os.path.join(ROOT, "src", "DreamPlex", "DP_View.py")
+PO_DIR = os.path.join(ROOT, "src", "DreamPlex", "locale")
 
 HELPER = "choiceBoxHeading"
 
@@ -181,19 +186,9 @@ class TestTheTwoDialogsAskForTheirHeading(unittest.TestCase):
 		self.assertNotIn("windowTitle=", source.replace(" ", ""))
 
 	def test_the_headings_are_in_the_catalogues(self):
-		try:
-			import importlib.util
-			spec = importlib.util.spec_from_file_location(
-				"dp_build_ipk_for_tests", os.path.join(ROOT, "tools", "build_ipk.py"))
-			builder = importlib.util.module_from_spec(spec)
-			spec.loader.exec_module(builder)
-		except ImportError:  # Python 2.7
-			import imp
-			builder = imp.load_source("dp_build_ipk_for_tests", os.path.join(ROOT, "tools", "build_ipk.py"))
-
 		missing = []
 		for language in TRANSLATED:
-			packed = builder.parse_po(os.path.join(PO_DIR, language + ".po"))
+			packed = po_catalogue.parse_po(os.path.join(PO_DIR, language + ".po"))
 			for heading in sorted(HEADINGS.values()):
 				if not packed.get(heading.encode("utf-8")):
 					missing.append("%s.po: %s" % (language, heading))

@@ -13,14 +13,14 @@ only ever held the bare headings).
 Reported by the DreamFin fork, which shares the view and the catalogues.
 
 What is checked is what the build would pack: the catalogues are read with
-the parser of tools/build_ipk.py, so an entry the .mo would drop (fuzzy,
-empty) does not count as a translation here either.
+tests/po_catalogue.py, so an entry the .mo would drop (fuzzy, empty) does
+not count as a translation here either.
 
 Left alone on purpose, and said out loud so nobody takes it for covered:
 
-- da.po: empty on purpose. What it held until December 2026 was Spanish
-  text under a "Language: fr" header, so there is nothing Danish to check;
-  Danish falls back to the English of the source.
+- da.po: the file holds SPANISH text (and its header says "Language: fr").
+  Pointing one more msgid at a Spanish sentence would not translate anything
+  into Danish; the catalogue as a whole is a separate question.
 - en.po, en_GB.po: the source text is already the translation.
 """
 
@@ -30,9 +30,14 @@ import io
 import os
 import unittest
 
+try:
+	from tests import po_catalogue
+except ImportError:  # direct invocation from the tests directory
+	import po_catalogue
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VIEW = os.path.join(ROOT, "src", "DP_View.py")
-PO_DIR = os.path.join(ROOT, "po")
+VIEW = os.path.join(ROOT, "src", "DreamPlex", "DP_View.py")
+PO_DIR = os.path.join(ROOT, "src", "DreamPlex", "locale")
 
 HEADINGS = ("Subtitle Functions", "Audio Functions")
 
@@ -42,19 +47,6 @@ TRANSLATED = ("cs", "de", "es", "fr")
 # every catalogue has to be in exactly one of the two lists, so that a new
 # language cannot slip past this file unnoticed
 NOT_CHECKED = ("da", "en", "en_GB")
-
-
-def loadBuildIpk():
-	path = os.path.join(ROOT, "tools", "build_ipk.py")
-	try:
-		import importlib.util
-	except ImportError:  # Python 2.7
-		import imp
-		return imp.load_source("dp_build_ipk_for_tests", path)
-	spec = importlib.util.spec_from_file_location("dp_build_ipk_for_tests", path)
-	module = importlib.util.module_from_spec(spec)
-	spec.loader.exec_module(module)
-	return module
 
 
 def literalOf(node):
@@ -90,7 +82,7 @@ def dialogTitlesInTheSource():
 
 def catalogue(language):
 	"""{msgid: msgstr} as the build packs it, both as text."""
-	packed = loadBuildIpk().parse_po(os.path.join(PO_DIR, language + ".po"))
+	packed = po_catalogue.parse_po(os.path.join(PO_DIR, language + ".po"))
 	return dict((asText(key), asText(value)) for key, value in packed.items())
 
 

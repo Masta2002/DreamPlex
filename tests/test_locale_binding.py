@@ -36,11 +36,11 @@ setup_environment = helpers.setup_environment
 class TestLocaleBinding(unittest.TestCase):
 	def setUp(self):
 		setup_environment()
-		import src
+		import DreamPlex
 
-		self.src = src
+		self.src = DreamPlex
 		self.originalBind = gettext.bindtextdomain
-		self.originalTried = src._localeBindTried
+		self.originalTried = DreamPlex._localeBindTried
 		self.calls = []
 
 	def tearDown(self):

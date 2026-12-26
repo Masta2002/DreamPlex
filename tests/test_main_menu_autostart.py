@@ -21,7 +21,7 @@ import os
 import sys
 import unittest
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 MAIN_MENU = os.path.join(SRC, "DP_MainMenu.py")
 
 MENU_SERVER, MENU_MAIN, MENU_SYSTEM = 1, 2, 7

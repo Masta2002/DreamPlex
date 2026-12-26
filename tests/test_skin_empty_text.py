@@ -18,7 +18,7 @@ import os
 import unittest
 import xml.etree.ElementTree as etree
 
-SKINS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "skins")
+SKINS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "skins")
 
 # the attributes OpenATV 6.4 hands to gettext as they are (skin.py)
 TRANSLATED = ("text", "title")

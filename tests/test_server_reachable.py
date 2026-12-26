@@ -29,9 +29,9 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.__common__ as common
+import DreamPlex.__common__ as common
 
-MAIN_MENU = os.path.join(helpers.REPO_ROOT, "src", "DP_MainMenu.py")
+MAIN_MENU = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_MainMenu.py")
 
 
 def _closed_port():
@@ -139,7 +139,7 @@ class TestEnteringAServer(unittest.TestCase):
 
 		screen = Screen()
 		if library:
-			from src.DP_PlexLibrary import PlexLibrary
+			from DreamPlex.DP_PlexLibrary import PlexLibrary
 			screen.plexInstance = PlexLibrary(None, serverConfig)
 		screen.checkServerState()
 		self.library = screen.plexInstance

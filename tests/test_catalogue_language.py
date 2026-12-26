@@ -18,7 +18,7 @@ import os
 import re
 import unittest
 
-PO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "po")
+PO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "locale")
 
 
 def _declared_language(path):

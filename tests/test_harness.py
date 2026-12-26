@@ -18,7 +18,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from src.__plugin__ import Plugin  # noqa: E402
+from DreamPlex.__plugin__ import Plugin  # noqa: E402
 
 
 class MockedPMSTestCase(unittest.TestCase):

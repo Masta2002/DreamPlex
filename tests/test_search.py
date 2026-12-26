@@ -27,10 +27,10 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_HelperScreens as helper_screens
-import src.DP_ServerMenu as server_menu
-import src.__plugin__ as plugins
-from src.__init__ import _
+import DreamPlex.DP_HelperScreens as helper_screens
+import DreamPlex.DP_ServerMenu as server_menu
+import DreamPlex.__plugin__ as plugins
+from DreamPlex.__init__ import _
 
 Plugin = server_menu.Plugin
 MOVIES, SHOWS, MUSIC = "/library/sections/1", "/library/sections/2", "/library/sections/3"

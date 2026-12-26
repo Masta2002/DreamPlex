@@ -19,7 +19,7 @@ import io
 import os
 import unittest
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 MAINMENU = os.path.join(SRC, "DP_MainMenu.py")
 INIT = os.path.join(SRC, "__init__.py")
 
@@ -128,7 +128,7 @@ class TestTheMessageActuallyReachesTheCatalogue(unittest.TestCase):
 	because the msgid was built by concatenation and carried the number.
 	"""
 
-	PO = os.path.join(os.path.dirname(SRC), "po")
+	PO = os.path.join(SRC, "locale")
 
 	def runtimeMsgid(self):
 		source = readSource(MAINMENU).decode("utf-8")

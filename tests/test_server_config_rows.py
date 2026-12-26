@@ -32,7 +32,7 @@ helpers.setup_environment()
 
 from Components.config import ConfigBoolean, ConfigSelection
 
-SERVER = os.path.join(helpers.REPO_ROOT, "src", "DP_Server.py")
+SERVER = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Server.py")
 
 
 def _server_config_class():

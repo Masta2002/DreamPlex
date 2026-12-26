@@ -30,8 +30,8 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_ServerMenu as server_menu
-from src.__init__ import _
+import DreamPlex.DP_ServerMenu as server_menu
+from DreamPlex.__init__ import _
 
 LOADING, SERVER_MENU = _("Loading..."), _("Server Menu")
 SECTIONS = "/library/sections"

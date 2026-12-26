@@ -28,9 +28,9 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import src.DP_PlexLibrary as library
-import src.DPH_RemoteHandler as remote
-from src.DPH_Singleton import Singleton
+import DreamPlex.DP_PlexLibrary as library
+import DreamPlex.DPH_RemoteHandler as remote
+from DreamPlex.DPH_Singleton import Singleton
 
 KEY = "/library/metadata/7"
 VIDEO = '<MediaContainer size="1"><Video ratingKey="7" key="%s" type="movie" title="A film"><Media id="1"><Part id="2" key="/library/parts/2/file.mkv" file="/film.mkv"/></Media></Video></MediaContainer>' % KEY
@@ -174,7 +174,7 @@ class TestTheMessage(unittest.TestCase):
 	gotThreadMsg() is compiled out of the source."""
 
 	def test_the_main_loop_shows_it(self):
-		path = os.path.join(helpers.REPO_ROOT, "src", "plugin.py")
+		path = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "plugin.py")
 		with open(path, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=path)
 		module = ast.parse("")

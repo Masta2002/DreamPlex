@@ -20,7 +20,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from src.__common__ import gstVideoSinkMissing, isMissingVideoSinkError  # noqa: E402
+from DreamPlex.__common__ import gstVideoSinkMissing, isMissingVideoSinkError  # noqa: E402
 
 # what GStreamer says when nothing takes the video, as servicemp3 words it
 NO_H265_PLUGIN = "GStreamer plugin H.265 (Main Profile) decoder not available!\n"

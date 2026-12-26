@@ -36,7 +36,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 VIEW = os.path.join(
-	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DP_View.py")
+	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "DP_View.py")
 
 # the widget and the variable that must stay in step with it
 WIDGET = "listview"
