@@ -1,0 +1,90 @@
+# -*- coding: utf-8 -*-
+"""The screens no skin has (wall, page of a title, photos, menu on the left)
+take background, title, clock, font, colour and keys from the chosen skin."""
+import os
+import sys
+import unittest
+from unittest import mock
+from xml.etree import ElementTree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import helpers  # noqa: E402
+
+helpers.setup_environment()
+
+import DreamPlex.DP_MenuLeft as menu  # noqa: E402
+import DreamPlex.DP_Photos as photos  # noqa: E402
+import DreamPlex.DP_SkinLook as look  # noqa: E402
+import DreamPlex.DP_Wall as wall  # noqa: E402
+
+SKINS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "skins")
+
+
+def useSkin(case, name):
+	"""As the box has it after skinLoader.load()."""
+	template = next(x for x in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen") if x.get("name") == "DPS_SystemCheck")
+	params = ElementTree.parse(os.path.join(SKINS, name, "params")).getroot()
+	pictures = {x.get("name"): x.get("path") for x in params.findall("guiElement")}
+	color = params.find("skinParams").get("highlighted")
+	for patch in (
+		mock.patch.dict(look.domScreens, {"DPS_SystemCheck": (template, "")}),
+		mock.patch.object(look.skinLoader, "isLoaded", lambda: True),
+		mock.patch.object(look, "getGuiElements", lambda: pictures),
+		mock.patch.object(look, "getSkinHighlightedColor", lambda: color)
+	):
+		patch.start()
+		case.addCleanup(patch.stop)
+	return template, pictures
+
+
+def getScreens():
+	made = wall.DPS_PosterWall.__new__(wall.DPS_PosterWall)
+	made.columns, made.rows, made.width, made.height, made.areaHeight = made.getLayout()[1]
+	return {
+		"wall": made.buildSkin(),
+		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),
+		"photos": photos.DPS_Photos.__new__(photos.DPS_Photos).buildSkin(),
+		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True)
+	}
+
+
+class TestEachSkin(unittest.TestCase):
+
+	def test_it_is_used(self):
+		for name in sorted(os.listdir(SKINS)):
+			with self.subTest(name):
+				template, pictures = useSkin(self, name)
+				width, height = [int(x) for x in template.get("size").split(",")]
+				for kind, xml in getScreens().items():
+					root = ElementTree.fromstring(xml)
+					self.assertEqual((root.get("size"), root.get("resolution")), (f"{width},{height}",) * 2)
+					self.assertNotIn("System check", xml)
+					hasPanel = any("TemplateBaseScreen" in x.get("name") for x in root.iter("panel"))
+					self.assertEqual(len([x for x in root.iter("widget") if x.get("source") == "Title"]), 0 if hasPanel else 1, kind)
+					if kind != "menu":
+						self.assertIn(pictures["key_red"], xml)
+					for element in root:
+						if element.get("position"):
+							x, y = [int(value) for value in element.get("position").split(",")]
+							w, h = [int(value) for value in element.get("size").split(",")]
+							self.assertTrue(x >= 0 and y >= 0 and x + w <= width and y + h <= height, (kind, element.attrib))
+				self.doCleanups()
+
+	def test_font_and_colour(self):
+		useSkin(self, "YouPlex-Blue_FHD")
+		xml = getScreens()["wall"]
+		self.assertIn("youvix", xml)
+		self.assertIn("#001176ad", xml)
+		self.assertNotIn("#00e69405", xml)
+		self.doCleanups()
+		useSkin(self, "Glass_FHD")
+		self.assertIn("#0040c4d8", getScreens()["wall"])
+
+	def test_without_a_skin(self):
+		for xml in getScreens().values():
+			self.assertEqual(ElementTree.fromstring(xml).get("size"), "1280,720")
+
+
+if __name__ == "__main__":
+	unittest.main()

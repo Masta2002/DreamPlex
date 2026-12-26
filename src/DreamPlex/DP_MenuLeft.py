@@ -21,6 +21,8 @@ from enigma import getDesktop
 
 from Components.config import config
 
+from .DP_SkinLook import skinLook
+
 
 class MenuLeft:
 	"""
@@ -36,24 +38,18 @@ class MenuLeft:
 		return config.plugins.dreamplex.menuLeft.value
 
 	def getSkin(self, name, hasUser):
+		skinLook.read()
+		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
 		width, height = self.TV
-		user = """
-		<widget name="text_HomeUserLabel" position="500,560" size="180,35" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" valign="center" />
-		<widget name="text_HomeUser" position="690,560" size="530,35" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />
+		user = f"""
+		<widget name="text_HomeUserLabel" position="500,560" size="180,35" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" valign="center" />
+		<widget name="text_HomeUser" position="690,560" size="530,35" font="{font};22" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" />
 		<widget name="btn_green" position="500,610" size="20,27" alphatest="blend" scale="1" />
-		<widget name="btn_greenText" position="530,605" size="400,35" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />""" if hasUser else ""
-		return f"""
-	<screen name="{name}" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
-		<eLabel position="0,0" size="440,720" backgroundColor="#00252525" zPosition="-1" />
-		<widget source="Title" render="Label" position="30,25" size="400,45" font="Regular;30" foregroundColor="#00e69405" backgroundColor="#00252525" valign="center" noWrap="1" />
-		<widget source="menu" render="Listbox" position="30,90" size="390,600" font="Regular;26" itemHeight="50" valign="center" foregroundColor="#00ffffff" backgroundColor="#00252525" foregroundColorSelected="#00101010" backgroundColorSelected="#00e69405" scrollbarMode="showOnDemand" enableWrapAround="1">
+		<widget name="btn_greenText" position="530,605" size="400,35" font="{font};22" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" />""" if hasUser else ""
+		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,100" size="410,550" font="{font};26" itemHeight="50" valign="center" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{highlight}" scrollbarMode="showOnDemand" enableWrapAround="1">
 			<convert type="StringList" />
 		</widget>
-		<widget source="global.CurrentTime" render="Label" position="1050,25" size="200,45" font="Regular;30" foregroundColor="#00ffffff" backgroundColor="#00101010" halign="right" valign="center">
-			<convert type="ClockToText">Default</convert>
-		</widget>
-		<widget name="miniTv" position="500,110" size="{width},{height}" backgroundColor="#ff000000" />{user}
-	</screen>"""
+		<widget name="miniTv" position="500,110" size="{width},{height}" backgroundColor="#ff000000" />{user}""")
 
 	def apply(self, screen, name, hasUser=False):
 		"""Before the elements of the screen are made, after the settings of the skin were read."""

@@ -130,7 +130,7 @@ class TestTheMenu(_Settings):
 		menuLeft.apply(menu, "DPS_ServerMenuLeft", hasUser=True)
 		self.assertEqual((menu.g_horizontal_menu, menu.miniTv, menu.skinName, menu.width, menu.height), (False, True, ["DPS_ServerMenuLeft"], 720, 405))
 		names = [x.get("name") or x.get("source") for x in ElementTree.fromstring(menu.skin).iter("widget")]
-		self.assertEqual(names, ["Title", "menu", "global.CurrentTime", "miniTv", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText"])
+		self.assertEqual(names, ["Title", "global.CurrentTime", "menu", "miniTv", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText"])
 
 
 class _Size(object):

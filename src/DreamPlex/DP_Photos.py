@@ -33,6 +33,7 @@ from Screens.Screen import Screen
 from . import _
 from .__common__ import downloadToFile, isScreenClosed, runInThread
 from .DPH_Singleton import Singleton
+from .DP_SkinLook import skinLook
 
 
 class PhotoAlbum:
@@ -76,14 +77,14 @@ class DPS_Photos(Screen):
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
-	skin = """
-	<screen name="DPS_Photos" position="center,center" size="900,600" title="Pictures" resolution="1280,720">
-		<widget name="menu" position="20,20" size="860,490" font="Regular;24" itemHeight="35" scrollbarMode="showOnDemand" />
-		<widget name="status" position="20,20" size="860,490" font="Regular;24" halign="center" valign="center" zPosition="1" transparent="1" />
-		<widget source="key_red" render="Label" position="20,540" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
-	</screen>"""
+	def buildSkin(self):
+		skinLook.read()
+		look = f'font="{skinLook.font};24" foregroundColor="{skinLook.grey}" backgroundColor="{skinLook.background}" transparent="1"'
+		return skinLook.build("DPS_Photos", f"""<widget name="menu" position="30,70" size="1220,595" {look} itemHeight="35" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.highlight}" scrollbarMode="showOnDemand" />
+		<widget name="status" position="30,70" size="1220,595" {look} halign="center" valign="center" zPosition="1" />""", ("red", ))
 
 	def __init__(self, session, entryData):
+		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
 		self.setTitle(entryData.get("title") or _("Pictures"))
 		self["menu"] = MenuList([])

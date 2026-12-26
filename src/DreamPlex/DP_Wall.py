@@ -36,6 +36,7 @@ from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThre
 from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
+from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 
 
@@ -247,31 +248,26 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		return f"DPS_PosterWall{size}", cls.SIZES[size]
 
 	def buildSkin(self):
+		skinLook.read()
+		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
 		places = []
 		left = (1280 - self.columns * (self.width + self.GAP) + self.GAP) // 2
 		step = (self.areaHeight + self.GAP) // self.rows
-		below = 70 + self.areaHeight
+		below = 66 + self.areaHeight
 		for index in range(self.columns * self.rows):
-			x, y = left + index % self.columns * (self.width + self.GAP), 70 + index // self.columns * step
+			x, y = left + index % self.columns * (self.width + self.GAP), 66 + index // self.columns * step
 			places.append(f"""
-		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="Regular;18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
+		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
-		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="#00e69405" halign="center" valign="center" zPosition="3" />""")
-		keys = "".join(f"""
-		<widget source="key_{name}" render="Label" position="{30 + index * 210},675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{color}" halign="center" valign="center" conditional="key_{name}" />""" for index, (name, color) in enumerate((("red", "#009f1313"), ("green", "#001f771f"), ("yellow", "#00a08500"), ("blue", "#0018188b"))))
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
 		# with large pictures there is no room for it
 		summary = f"""
-		<widget name="summary" position="30,{below + 72}" size="1220,{592 - below}" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#00101010" />""" if below < 560 else ""
-		return f"""
-	<screen name="DPS_PosterWall" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
-		<widget source="Title" render="Label" position="30,15" size="900,40" font="Regular;28" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />
-		<widget name="position" position="1000,15" size="250,40" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" halign="right" valign="center" />
-		<widget name="status" position="30,70" size="1220,{self.areaHeight - 17}" font="Regular;26" foregroundColor="#00ffffff" backgroundColor="#00101010" halign="center" valign="center" zPosition="5" />
-		<widget name="frame" position="{left - self.FRAME},66" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00e69405" zPosition="0" />{"".join(places)}
-		<widget name="title" position="30,{below}" size="1220,36" font="Regular;28" foregroundColor="#00e69405" backgroundColor="#00101010" valign="center" />
-		<widget name="info" position="30,{below + 38}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />
-{keys}{summary}
-	</screen>"""
+		<widget name="summary" position="30,{below + 66}" size="1220,{616 - below}" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />""" if below < 556 else ""
+		return skinLook.build("DPS_PosterWall", f"""<widget name="status" position="30,66" size="1220,{self.areaHeight - 17}" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
+		<widget name="frame" position="{left - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
+		<widget name="title" position="30,{below}" size="1070,34" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
+		<widget name="position" position="1110,{below}" size="140,34" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />
+		<widget name="info" position="30,{below + 34}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />{summary}""", ("red", "green", "yellow", "blue"))
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		"""@param loadLibrary: callable without arguments, gives the list and its header"""
@@ -487,24 +483,21 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 	TABS = 7
 
 	def buildSkin(self):
+		skinLook.read()
+		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
+		half = "#50101010"  # over the backdrop
 		tabs = "".join(f"""
-		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
-		return f"""
-	<screen name="DPS_TitleDetails" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
-		<widget name="backdrop" position="640,0" size="640,360" scale="1" zPosition="0" />
-		<widget name="poster" position="30,30" size="210,315" scale="1" zPosition="1" />
-		<widget name="title" position="260,25" size="990,50" font="Regular;34" foregroundColor="#00ffffff" backgroundColor="#50101010" valign="center" zPosition="2" />
-		<widget name="info" position="260,75" size="990,30" font="Regular;20" foregroundColor="#00e69405" backgroundColor="#50101010" valign="center" zPosition="2" />
-		<widget name="tagline" position="260,105" size="990,30" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#50101010" valign="center" zPosition="2" />
-		<widget name="summary" position="260,135" size="990,155" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#50101010" zPosition="2" />
-		<widget name="people" position="260,290" size="990,55" font="Regular;18" foregroundColor="#00b0b0b0" backgroundColor="#50101010" zPosition="2" />{tabs}
-		<widget name="tabSelected" position="30,370" size="170,36" font="Regular;20" foregroundColor="#00101010" backgroundColor="#00e69405" halign="center" valign="center" zPosition="3" />
-		<widget name="list" position="30,415" size="1220,245" font="Regular;22" itemHeight="35" foregroundColor="#00ffffff" backgroundColor="#00101010" foregroundColorSelected="#00ffffff" backgroundColorSelected="#00505050" scrollbarMode="showOnDemand" zPosition="1" />
-		<widget name="status" position="30,415" size="1220,245" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" halign="center" valign="center" zPosition="2" />
-		<widget source="key_red" render="Label" position="30,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
-		<widget source="key_green" render="Label" position="240,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#001f771f" halign="center" valign="center" conditional="key_green" />
-		<widget source="key_yellow" render="Label" position="450,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00a08500" halign="center" valign="center" conditional="key_yellow" />
-	</screen>"""
+		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
+		return skinLook.build("DPS_TitleDetails", f"""<widget name="backdrop" position="720,60" size="530,298" scale="1" zPosition="0" />
+		<widget name="poster" position="30,60" size="198,298" scale="1" zPosition="1" />
+		<widget name="title" position="248,60" size="1002,44" font="{font};32" foregroundColor="{highlight}" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
+		<widget name="info" position="248,104" size="1002,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
+		<widget name="tagline" position="248,134" size="1002,28" font="{font};20" foregroundColor="{grey}" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
+		<widget name="summary" position="248,162" size="1002,141" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{half}" zPosition="2" />
+		<widget name="people" position="248,303" size="1002,55" font="{font};18" foregroundColor="{grey}" backgroundColor="{half}" zPosition="2" />{tabs}
+		<widget name="tabSelected" position="30,370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{highlight}" halign="center" valign="center" zPosition="3" />
+		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{highlight}" scrollbarMode="showOnDemand" zPosition="1" />
+		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
 
 	def __init__(self, session, entry, libraryName):
 		self.skin = self.buildSkin()
@@ -514,7 +507,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		self.entry = entry
 		self.libraryName = libraryName
 		self.isShow = entry[1].get("type") == "show"
-		self.setTitle(titleTexts.getName(entry[1]))
+		self.setTitle(_(libraryName.capitalize()))  # the name of the title is on the page
 		self.tabs = []  # (name, callable that loads the rows)
 		self.tab = 0
 		self.firstTab = 0

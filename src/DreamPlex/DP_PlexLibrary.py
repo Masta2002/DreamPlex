@@ -574,6 +574,7 @@ class PlexLibrary(Screen):
 			else:
 				title = entryData.get("title", "")
 				label = _(title)
+			entryData["title"] = label  # the wall shows it above the posters
 
 			# modern PMS ships the ready-to-use content path of a filter value
 			# (e.g. /library/sections/1/all?genre=123) in the fastKey attribute;
