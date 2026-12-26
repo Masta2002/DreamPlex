@@ -502,7 +502,7 @@
     <widget name="unviewedLeafCount" transparent="1" zPosition="4" halign="left" position="903,885" size="370,35" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" />
     <widget name="infoLabel" transparent="1" zPosition="9" halign="left" position="783,388" size="250,35" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="info" transparent="1" zPosition="9" halign="left" position="973,388" size="230,35" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" />
-    <!-- tv show specific ende-->
+    <!-- tv show specific end-->
     <widget name="casePic" zPosition="49" position="543,1176" size="240,292" alphatest="blend" transparent="0" />
     <widget name="poster" transparent="1" zPosition="50" position="555,686" size="195,268" alphatest="blend" />
     <widget name="threeD" position="555,686" size="54,36" zPosition="51" font="OpenSans;26" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />

@@ -577,7 +577,7 @@
 		<widget name="unviewedLeafCount" transparent="1" zPosition="6" halign="left" position="903,875" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="infoLabel" transparent="1" zPosition="9" halign="left" position="783,900" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="info" transparent="1" zPosition="9" halign="left" position="903,900" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
-	<!-- tv show specific ende-->
+	<!-- tv show specific end-->
 		<widget name="poster" transparent="1" zPosition="50" position="560,686" size="210,289" alphatest="blend" />
 		<widget name="threeD" position="560,686" size="54,36" zPosition="51" font="OpenSans;26" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<widget name="backdrop" transparent="0" zPosition="-3" position="0,0" size="1920,1080" alphatest="blend" />
