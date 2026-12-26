@@ -207,10 +207,11 @@ class TestDiscoveryDoesNotBlock(unittest.TestCase):
 		source = readSource(self.SERVER).decode("utf-8")
 		self.assertIn("from enigma import eTimer", source)
 
-		check = self._function("checkDiscovery")
-		stops = [n for n in ast.walk(check)
-				if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "stop"]
-		self.assertTrue(stops, "checkDiscovery() must stop the timer when done")
+		def calls(function, name):
+			return any(isinstance(x, ast.Call) and getattr(x.func, "attr", None) == name for x in ast.walk(self._function(function)))
+
+		self.assertTrue(calls("checkDiscovery", "stopDiscovery"), "checkDiscovery() must stop the timer when done")
+		self.assertTrue(calls("stopDiscovery", "stop"))
 
 
 class TestTheDelayIsAsLongAsDocumented(unittest.TestCase):

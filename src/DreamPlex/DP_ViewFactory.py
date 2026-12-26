@@ -31,11 +31,14 @@ from .DPH_Singleton import Singleton
 from .__common__ import printl2 as printl, getSkinDebugMode
 from . import _  # _ is translation
 
+# only shown with "show 'Details'"
+MEDIA_DETAILS = ("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")
+
 
 def getDefaultCineElementsList():
 	elementsList = ["pagination", "total", "backdrop", "poster", "writer", "resolution", "cast", "audio", "info",
 			"aspect", "codec", "rated", "title", "grandparentTitle", "tag", "shortDescription", "subtitles", "director",
-			"genre", "year", "duration", "rating_stars", "sound", "soundchannels", "pagination", "total", "leafCount", "unviewedLeafCount", "viewedLeafCount",
+			"genre", "year", "duration", "rating_stars", "sound", "soundchannels", "leafCount", "unviewedLeafCount", "viewedLeafCount",
 			"videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio",
 			"videoResolution", "audioCodec", "file", "childCount", "studio"]
 
@@ -50,14 +53,7 @@ def getDefaultDirectoryElementsList():
 
 def getNoneDirectoryElements():
 	directoryElementsList = getDefaultDirectoryElementsList()
-	cineElementsList = getDefaultCineElementsList()
-
-	noneDirectoryElements = []
-	for element in cineElementsList:
-		if element not in directoryElementsList:
-			noneDirectoryElements.append(element)
-
-	return noneDirectoryElements
+	return [x for x in getDefaultCineElementsList() if x not in directoryElementsList]
 
 
 def getDefaultSettingsList():
@@ -124,7 +120,7 @@ def getViewsFromSkinParams(myType):
 		defaultParams = getMusicViewDefaults()
 
 	else:
-		raise Exception
+		raise ValueError(f"unknown kind of view: {myType}")
 
 	for view in tree.findall(myType):
 		# lets copy params to new alterable variable
@@ -140,10 +136,8 @@ def getViewsFromSkinParams(myType):
 		# settings
 		settings = defaultParams["settings"]
 		for setting in settings:
-			printl(f"setting:{setting}", "DP_ViewFactory::getViewsFromSkinParams", "D")
-			#check if there are params that we have to override
+			# check if there are params that we have to override
 			value = view.get(setting, None)
-			printl(f"value: {value}", "DP_ViewFactory::getViewsFromSkinParams", "D")
 
 			# check if this value is mandatory
 			# if we are mandatory we stop here
@@ -153,10 +147,9 @@ def getViewsFromSkinParams(myType):
 					config.plugins.dreamplex.skin.value = "default"
 					config.plugins.dreamplex.skin.save()
 					configfile.save()
-					Notifications.AddNotification(MessageBox, "DreamPlex crashed due to a skin error!\nSwitching back to default in settings.\n", type=MessageBox.TYPE_INFO, timeout=10)
+					Notifications.AddNotification(MessageBox, _("DreamPlex crashed due to a skin error!\nSwitching back to default in settings.\n"), type=MessageBox.TYPE_INFO, timeout=10)
 				else:
-					printl(f"this value: {value}is misssing ....", "DP_ViewFactory::getViewsFromSkinParams", "D")
-					raise Exception
+					raise ValueError(f"{setting} is missing in {myType} {name} of the skin")
 			else:
 				currentParams["settings"][setting] = translateValues(value)
 
@@ -194,129 +187,24 @@ def getSubViewParams(tree):
 	return useMe, myDict
 
 
+def getViewDefaults(hiddenElements):
+	# mandatory settings have to be in the params of the skin
+	return {
+		"settings": dict.fromkeys(getDefaultSettingsList(), "mandatory"),
+		"elements": {x: {"visible": x not in hiddenElements} for x in getDefaultCineElementsList()}
+	}
+
+
 def getMovieViewDefaults():
-	params = {}
-
-	params["settings"] = {}
-	settingsList = getDefaultSettingsList()
-	# mandatory items have to be defined or a assert error will come
-	for setting in settingsList:
-		params["settings"][setting] = "mandatory"
-
-	params["elements"] = {}
-	elementsList = getDefaultCineElementsList()
-
-	# init elements
-	for element in elementsList:
-		params["elements"][element] = {}
-		params["elements"][element]["visible"] = True
-
-	# override default True
-	params["elements"]["grandparentTitle"]["visible"] = False
-	params["elements"]["childCount"]["visible"] = False
-	params["elements"]["leafCount"]["visible"] = False
-	params["elements"]["unviewedLeafCount"]["visible"] = False
-	params["elements"]["viewedLeafCount"]["visible"] = False
-	params["elements"]["videoCodec"]["visible"] = False
-	params["elements"]["bitrate"]["visible"] = False
-	params["elements"]["videoFrameRate"]["visible"] = False
-	params["elements"]["audioChannels"]["visible"] = False
-	params["elements"]["aspectRatio"]["visible"] = False
-	params["elements"]["videoResolution"]["visible"] = False
-	params["elements"]["audioCodec"]["visible"] = False
-	params["elements"]["file"]["visible"] = False
-
-	# add addional params in elements
-
-	return params
+	return getViewDefaults(("grandparentTitle", "childCount", "leafCount", "unviewedLeafCount", "viewedLeafCount") + MEDIA_DETAILS)
 
 
 def getShowViewDefaults():
-	params = {}
-
-	params["settings"] = {}
-	settingsList = getDefaultSettingsList()
-	# mandatory items have to be defined or a assert error will come
-	for setting in settingsList:
-		params["settings"][setting] = "mandatory"
-
-	params["elements"] = {}
-	elementsList = getDefaultCineElementsList()
-
-	# init elements
-	for element in elementsList:
-		params["elements"][element] = {}
-		params["elements"][element]["visible"] = True
-
-	# override default True
-	params["elements"]["subtitles"]["visible"] = False
-	params["elements"]["audio"]["visible"] = False
-	params["elements"]["videoCodec"]["visible"] = False
-	params["elements"]["bitrate"]["visible"] = False
-	params["elements"]["videoFrameRate"]["visible"] = False
-	params["elements"]["audioChannels"]["visible"] = False
-	params["elements"]["aspectRatio"]["visible"] = False
-	params["elements"]["videoResolution"]["visible"] = False
-	params["elements"]["audioCodec"]["visible"] = False
-	params["elements"]["file"]["visible"] = False
-	params["elements"]["director"]["visible"] = False
-	params["elements"]["writer"]["visible"] = False
-	params["elements"]["cast"]["visible"] = False
-	params["elements"]["codec"]["visible"] = False
-	params["elements"]["aspect"]["visible"] = False
-	params["elements"]["resolution"]["visible"] = False
-	params["elements"]["rated"]["visible"] = False
-	params["elements"]["sound"]["visible"] = False
-	params["elements"]["soundchannels"]["visible"] = False
-
-	# add addional params in elements
-
-	return params
+	return getViewDefaults(("subtitles", "audio", "director", "writer", "cast", "codec", "aspect", "resolution", "rated", "sound", "soundchannels") + MEDIA_DETAILS)
 
 
 def getMusicViewDefaults():
-	params = {}
-
-	params["settings"] = {}
-	settingsList = getDefaultSettingsList()
-	# mandatory items have to be defined or a assert error will come
-	for setting in settingsList:
-		params["settings"][setting] = "mandatory"
-
-	params["elements"] = {}
-	elementsList = getDefaultCineElementsList()
-
-	# init elements
-	for element in elementsList:
-		params["elements"][element] = {}
-		params["elements"][element]["visible"] = True
-
-	# override default True
-	params["elements"]["subtitles"]["visible"] = False
-	params["elements"]["audio"]["visible"] = False
-	params["elements"]["year"]["visible"] = False
-	params["elements"]["duration"]["visible"] = False
-	params["elements"]["childCount"]["visible"] = False
-	params["elements"]["writer"]["visible"] = False
-	params["elements"]["director"]["visible"] = False
-	params["elements"]["cast"]["visible"] = False
-	params["elements"]["leafCount"]["visible"] = False
-	params["elements"]["unviewedLeafCount"]["visible"] = False
-	params["elements"]["viewedLeafCount"]["visible"] = False
-	params["elements"]["videoCodec"]["visible"] = False
-	params["elements"]["bitrate"]["visible"] = False
-	params["elements"]["videoFrameRate"]["visible"] = False
-	params["elements"]["audioChannels"]["visible"] = False
-	params["elements"]["aspectRatio"]["visible"] = False
-	params["elements"]["videoResolution"]["visible"] = False
-	params["elements"]["audioCodec"]["visible"] = False
-	params["elements"]["file"]["visible"] = False
-	params["elements"]["genre"]["visible"] = False
-	params["elements"]["studio"]["visible"] = False
-
-	# add addional params in elements
-
-	return params
+	return getViewDefaults(("subtitles", "audio", "year", "duration", "childCount", "writer", "director", "cast", "leafCount", "unviewedLeafCount", "viewedLeafCount", "genre", "studio") + MEDIA_DETAILS)
 
 
 def translateValues(value):

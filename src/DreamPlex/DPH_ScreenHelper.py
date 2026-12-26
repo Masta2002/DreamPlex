@@ -43,6 +43,7 @@ from .__common__ import printl2 as printl, addNewScreen, closePlugin, getSkinRes
 class DPH_ScreenHelper:
 	width = "195"
 	height = "268"
+	miniTv = False  # also for a skin whose params do not know the screen
 
 	# rotating "busy" spinner (see startBusy/stopBusy). Skins ship a
 	# MultiPixmap named "busy" with this many frames; keep the two in sync.
@@ -207,46 +208,23 @@ class DPH_PlexScreen:
 		self.skinResolution = getSkinResolution()
 
 	def setColorFunctionIcons(self):
-		# first we set the pics for buttons if existing
-		try:
-			self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
-
-		except Exception:
-			pass
-
-		try:
-			self["btn_green"].instance.setPixmapFromFile(self.guiElements["key_green"])
-		except Exception:
-			pass
-
-		try:
-			self["btn_yellow"].instance.setPixmapFromFile(self.guiElements["key_yellow"])
-		except Exception:
-			pass
-
-		try:
-			self["btn_blue"].instance.setPixmapFromFile(self.guiElements["key_blue"])
-		except Exception:
-			pass
+		for color in ("red", "green", "yellow", "blue"):
+			try:
+				self[f"btn_{color}"].instance.setPixmapFromFile(self.guiElements[f"key_{color}"])
+			except (AttributeError, KeyError):  # not on this screen or not in this skin
+				pass
 
 
 class DPH_MultiColorFunctions:
 	def __init__(self):
-		self.colorFunctionContainer = {}
-		self.colorFunctionContainer["red"] = {}
-		self.colorFunctionContainer["green"] = {}
-		self.colorFunctionContainer["yellow"] = {}
-		self.colorFunctionContainer["blue"] = {}
+		self.colorFunctionContainer = {"red": {}, "green": {}, "yellow": {}, "blue": {}}
 
 	def setColorFunction(self, color, level, functionList):
 		self.colorFunctionContainer[color][level] = functionList
 
 	def getColorFunction(self, color, level):
-		# we put this into try because if there is no function registered it will come a gs
-		try:
-			return self.colorFunctionContainer[color][level][1]
-		except Exception:
-			return False
+		functionList = self.colorFunctionContainer[color].get(level)
+		return functionList[1] if functionList else False
 
 	def alterColorFunctionNames(self, level):
 		colorList = ["red", "green", "yellow", "blue"]
@@ -386,12 +364,6 @@ class DPH_Filter(NumericalTextInput):
 		"""
 
 		printl(self.onNumberKeyLastChar, self, "I")
-#		if self.onNumberKeyLastChar != ' ':
-#			pass
-			# filter
-#			pass
-			# reset filter
-
 		self.filter()
 
 		self.onNumberKeyPopup(self.onNumberKeyLastChar, False)
@@ -409,7 +381,7 @@ class DPH_Filter(NumericalTextInput):
 			self["menu"].setIndex(0)
 		else:
 			# [:1], not [0]: an empty name would raise
-			matching = [x for x in self.beforeFilterListViewList if x[0][:1] == self.onNumberKeyLastChar]
+			matching = [x for x in self.beforeFilterListViewList if x[0][:1].upper() == self.onNumberKeyLastChar]
 
 			# a letter no entry starts with used to leave the menu empty; keep
 			# the list that was there instead

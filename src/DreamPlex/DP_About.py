@@ -54,33 +54,29 @@ class DPS_About(Screen):
 		self.close()
 
 	def getLeftText(self):
-		if config.plugins.dreamplex.remoteAgent.value:
-			from .DP_Remote import getHttpDeamonInformation
-			state, information = getHttpDeamonInformation()
-
-		content = ""
-		content += "Information\n\n"
-		content += "DreamPlex - a plex client for Enigma2 \n"
-		content += f"Version: \t{getVersion()}\n\n"
-		content += "Author: \t DonDavici and jbleyel\n"
+		content = _("Information") + "\n\n"
+		content += _("DreamPlex - a plex client for Enigma2") + "\n"
+		content += _("Version:") + f" \t{getVersion()}\n\n"
+		content += _("Author:") + " \t DonDavici, jbleyel\n"
 		content += "\n"
-		content += f"Skin: \t{getSkinAuthors()}\n"
+		content += _("Skin:") + f" \t{getSkinAuthors()}\n"
 		content += "\n"
-		content += "Contributors: \t wezhunter\n"
+		content += _("Contributors:") + " \t wezhunter\n"
 		content += "\t andyblac \n"
 		content += "\t rossi2000 \n"
 		content += "\t jbleyel \n"
-		content += "\n\nIf you like my work you can buy me a beer :-) \n\ndondavici@gmail.com"
+		content += "\n\n" + _("If you like my work you can buy me a beer :-)") + "\n\ndondavici@gmail.com"
 
 		if config.plugins.dreamplex.remoteAgent.value:
-			content += f"\n\nRemotePlayer: {information}"
+			from .DP_Remote import getHttpDeamonInformation
+			content += "\n\n" + _("RemotePlayer: %s") % (_("on") if getHttpDeamonInformation()[1] else _("off"))
 
 		return content
 
 	def getRightText(self):
-		content = "Visit the DreamPlex Wiki!"
+		content = _("Visit the DreamPlex Wiki!")
 		content += "\n\n https://github.com/DonDavici/DreamPlex/wiki"
-		content += "\n\n\nFind the git repository here!"
+		content += "\n\n\n" + _("Find the git repository here!")
 		content += "\n\n   https://github.com/oe-alliance/DreamPlex"
 
 		return content

@@ -24,7 +24,7 @@ You should have received a copy of the GNU General Public License
 
 class Singleton:
 	"""
-	singlton config object
+	singleton config object
 	"""
 	__we_are_one = {}
 	__plexInstance = ""
@@ -32,15 +32,13 @@ class Singleton:
 	__skinParamsInstance = ""
 
 	def __init__(self):
-		#implement the borg patter (we are one)
+		# implement the borg pattern (we are one)
 		self.__dict__ = self.__we_are_one
 
 	def getPlexInstance(self, value=None):
 		"""with value you can set the singleton content"""
 		if value:
 			self.__plexInstance = value
-		else:
-			pass
 
 		return self.__plexInstance
 
@@ -48,8 +46,6 @@ class Singleton:
 		"""with value you can set the singleton content"""
 		if value:
 			self.__logFileInstance = value
-		else:
-			pass
 
 		return self.__logFileInstance
 
@@ -57,7 +53,5 @@ class Singleton:
 		"""with value you can set the singleton content"""
 		if value:
 			self.__skinParamsInstance = value
-		else:
-			pass
 
 		return self.__skinParamsInstance

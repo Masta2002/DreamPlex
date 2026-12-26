@@ -30,16 +30,14 @@ class DP_LibShows(DP_LibMain):
 		self.initalEntryData = initalEntryData
 		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
 
-		libraryName = "shows"
-		DP_LibMain.__init__(self, session, libraryName)
+		DP_LibMain.__init__(self, session, "shows")
 
 	def loadLibrary(self, entryData=None, forceUpdate=False):
 		if entryData is None:
 			entryData = self.initalEntryData
 
-		if str(entryData.get('key')) == "onDeck" or str(entryData.get('key')) == "recentlyViewed" or str(entryData.get('key')) == "newest" or str(entryData.get('key')) == "recentlyAdded":
+		if entryData.get("key") in ("onDeck", "recentlyViewed", "newest", "recentlyAdded"):
 			entryData["nextViewMode"] = "ShowEpisodesDirect"
 			entryData["currentViewMode"] = "ShowEpisodesDirect"
-		self.currentViewMode = "ShowEpisodesDirect"
 
-		return self.loadLibraryData(entryData, forceUpdate)
+		return super().loadLibrary(entryData, forceUpdate)

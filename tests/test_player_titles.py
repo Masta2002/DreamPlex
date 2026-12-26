@@ -16,7 +16,7 @@ helpers.setup_environment()
 import test_session_reports as reports  # noqa: E402
 
 HANDLERS = (
-	"nextPlaylistEntryAvailable", "playNextEntry", "playPreviousEntry", "doEofInternal", "onStandby", "stopWatchers", "leaveAfterStandby",
+	"nextPlaylistEntryAvailable", "leaveTitle", "endWinding", "playNextEntry", "playPreviousEntry", "doEofInternal", "onStandby", "stopWatchers", "leaveAfterStandby",
 	"startAudioWatcher", "audioTrackWatcher", "setAudioTrack", "getLanguageName", "startSubtitleWatcher", "startTimelineWatcher",
 	"setPoster", "showPoster", "onPosterLoaded", "renderPoster", "buildPosterData", "getServiceTitle",
 )
@@ -64,6 +64,9 @@ class TitlesCase(reports.PlayerCase):
 		self.closed, self.played = [], []
 		self.player.close = self.closed.append
 		self.player.playMedia = lambda: self.played.append(self.player.currentIndex)
+		self.player.hideHint = lambda: None
+		self.player.seekAction = 0
+		self.player.listViewList = [None, None]
 		self.player.listCount = 1  # two titles
 		self.player.currentIndex = 0
 		self.player.autoPlayMode = True

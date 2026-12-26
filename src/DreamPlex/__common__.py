@@ -38,9 +38,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from enigma import addFont, loadPNG, loadJPG, getDesktop
-from skin import loadSkin
 from Components.config import config
-from Components.AVSwitch import AVSwitch
 from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
 try:
@@ -54,14 +52,11 @@ from .DPH_Singleton import Singleton
 from xml.etree import ElementTree as etree
 
 # CONSTANTS
-boxResoltion = None
 skinAuthors = ""
 skinResolution = "HD"
-skinCompatibility = "v2"
 skinDebugMode = False
 skinHighlightedColor = "#e69405"
 skinNormalColor = "#ffffff"
-skinFolder = None
 g_boxData = None
 screens = []
 liveTv = None
@@ -71,6 +66,7 @@ CLOSING_MESSAGE = "<<<<<<<<<<"
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc
 	re.compile(r"((?:token|password)[\"']?\s*[=:]\s*b?[\"']?)(?!None\b)([^\s\"'&<>,}]+)", re.IGNORECASE),
+	re.compile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
 	re.compile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
 )
 
@@ -102,7 +98,7 @@ def getSslContext(host):
 
 def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 	"""
-	@param string:
+	@param string: hand big objects over as they are, their text is made only if the log is on
 	@param parent:
 	@param dmode: default = "U" undefined
 							"E" shows error
@@ -260,9 +256,10 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread
 		runInThread(work, deliver, screen)
 	else:
 		try:
-			deliver(work(), None)
-		except Exception as error:
-			deliver(None, error)
+			result, error = work(), None
+		except Exception as e:
+			result, error = None, e
+		deliver(result, error)
 
 
 def callOnMainLoop(function, *args):
@@ -421,10 +418,6 @@ def getSkinNormalColor():
 	return skinNormalColor
 
 
-def getSkinCompatibility():
-	return skinCompatibility
-
-
 def getSkinDebugMode():
 	return skinDebugMode
 
@@ -454,19 +447,14 @@ def writeToLog(dmode, out):
 			instance = Singleton()
 			if instance.getLogFileInstance() == "":
 				openLogFile()
-				gLogFile = instance.getLogFileInstance()
-				gLogFile.truncate()
-			else:
-				gLogFile = instance.getLogFileInstance()
 
-			now = datetime.datetime.now()
-			gLogFile.write("%02d:%02d:%02d.%07d " % (now.hour, now.minute, now.second, now.microsecond) + " >>> " + str(
-				dmode) + " <<<  " + str(out) + "\n")
+			gLogFile = instance.getLogFileInstance()
+			gLogFile.write(f"{datetime.datetime.now():%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n")
 			gLogFile.flush()
 
 		except Exception as ex:
+			# not saved: the folder may be there again after the next start
 			config.plugins.dreamplex.writeDebugFile.value = False
-			config.plugins.dreamplex.debugMode.save()
 
 			printl2(f"Exception({type(ex)}): {ex}", "__common__::writeToLog", "E")
 
@@ -486,7 +474,7 @@ def openLogFile():
 			shutil.copy2(f"{logDir}dreamplex.log", f"{logDir}dreamplex_former.log")
 
 		instance = Singleton()
-		instance.getLogFileInstance(open(f"{logDir}dreamplex.log", "w"))
+		instance.getLogFileInstance(open(f"{logDir}dreamplex.log", "w", encoding="utf-8", errors="replace"))
 
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "openLogFile", "E")
@@ -548,22 +536,12 @@ def registerPlexFonts():
 
 
 def getBoxResolution():
-	global boxResoltion
+	"""Asked each time: openATV can change its skin, and with it the size, without a restart."""
+	width = getDesktop(0).size().width()
+	resolution = "WQHD" if width >= 2560 else "FHD" if width >= 1920 else "HD"
+	printl2(f"resolution => {resolution}", "__common__::getBoxResolution", "D")
 
-	if boxResoltion is None:
-		screenwidth = getDesktop(0).size().width()
-		printl2(f"screenwidth => {screenwidth}", "__common__::getBoxResolution", "D")
-
-		if screenwidth and screenwidth >= 2560:
-			boxResoltion = "WQHD"
-		elif screenwidth and screenwidth >= 1920:
-			boxResoltion = "FHD"
-		else:
-			boxResoltion = "HD"
-
-	printl2(f"boxResoltion => {boxResoltion}", "__common__::getBoxResolution", "D")
-
-	return boxResoltion
+	return resolution
 
 
 def boxSupportsHdr(root=""):
@@ -635,7 +613,7 @@ def _tvTakesHdr(root):
 	return None
 
 
-_HEX_TEXT = bytearray(b"0123456789abcdefABCDEF \t\r\n")  # ints on py2 and py3 alike
+_HEX_TEXT = bytearray(b"0123456789abcdefABCDEF \t\r\n")
 
 
 def edidTakesHdr(raw):
@@ -711,7 +689,6 @@ def isMissingVideoSinkError(message, root=""):
 
 def loadSkinParams():
 	global skinAuthors
-	global skinCompatibility
 	global skinResolution
 	global skinDebugMode
 	global skinHighlightedColor
@@ -720,48 +697,11 @@ def loadSkinParams():
 	tree = Singleton().getSkinParamsInstance()
 
 	for skinParams in tree.findall('skinParams'):
-		skinCompatibility = str(skinParams.get('compatibility'))
 		skinAuthors = str(skinParams.get('skinner'))
 		skinResolution = str(skinParams.get('resolution'))
 		skinDebugMode = str(skinParams.get('debugMode'))
 		skinHighlightedColor = str(skinParams.get('highlighted'))
 		skinNormalColor = str(skinParams.get('normal'))
-
-
-def loadPlexSkin():
-	"""
-	loads the corresponding skin.xml file
-
-	@param: none
-	@return none
-	"""
-
-	currentSkin = f"{getSkinFolder()}/skin.xml"
-
-	loadSkin(currentSkin)
-
-
-def checkPlexEnvironment():
-	"""
-	checks needed file structure for plex
-
-	@param: none
-	@return none
-	"""
-
-	playerTempFolder = config.plugins.dreamplex.playerTempPath.value
-	logFolder = config.plugins.dreamplex.logfolderpath.value
-	mediaFolder = config.plugins.dreamplex.mediafolderpath.value
-	configFolder = config.plugins.dreamplex.configfolderpath.value
-	cacheFolder = config.plugins.dreamplex.cachefolderpath.value
-	homeUsersFolder = config.plugins.dreamplex.configfolderpath.value
-
-	checkDirectory(playerTempFolder)
-	checkDirectory(logFolder)
-	checkDirectory(mediaFolder)
-	checkDirectory(configFolder)
-	checkDirectory(cacheFolder)
-	checkDirectory(homeUsersFolder)
 
 
 def checkDirectory(directory):
@@ -782,20 +722,6 @@ def checkDirectory(directory):
 
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "__common__::checkDirectory", "E")
-
-
-def getServerFromURL(url):  # CHECKED
-	"""
-	Simply split the URL up and get the server portion, sans port
-
-	@param url: with or without protocol
-	@return: the server URL
-	"""
-
-	if url[0:4] == "http" or url[0:4] == "plex":
-		return url.split('/')[2]
-	else:
-		return url.split('/')[0]
 
 
 def getBoxInformation():
@@ -843,7 +769,7 @@ class PlaybackClock:
 	"""
 
 	def __init__(self, timeSource=None):
-		self._time = timeSource or time.time
+		self._time = timeSource or time.monotonic  # the clock of the box jumps when a channel or NTP sets it
 		self._base = 0
 		self._mark = None  # wall time the clock started running, None = paused
 
@@ -853,7 +779,7 @@ class PlaybackClock:
 
 	def pause(self):
 		if self._mark is not None:
-			self._base = self.tell()
+			self._base = self.getPosition()
 			self._mark = None
 
 	def resume(self):
@@ -868,13 +794,16 @@ class PlaybackClock:
 
 	def add(self, seconds):
 		"""Follow a relative jump (skip keys); clamped at zero."""
-		self.syncTo(self.tell() + int(seconds))
+		self._base = max(0, self.getPosition() + int(seconds))
+		if self._mark is not None:
+			self._mark = self._time()
+
+	def getPosition(self):
+		# not rounded: each pause and jump would lose up to a second
+		return self._base if self._mark is None else self._base + self._time() - self._mark
 
 	def tell(self):
-		if self._mark is None:
-			return int(self._base)
-
-		return int(self._base + (self._time() - self._mark))
+		return int(self.getPosition())
 
 
 def setBoxInformation():
@@ -895,67 +824,6 @@ def setBoxInformation():
 	g_boxData = (manu, model, arch, oe)
 
 
-def setSkinFolder(currentSkinFolder):
-	global skinFolder
-	skinFolder = currentSkinFolder
-
-# there is no / at the end
-
-
-def getSkinFolder():
-	return skinFolder
-
-
-def prettyFormatTime(msec):
-	seconds = msec / 1000
-	hours = seconds // (60 * 60)
-	seconds %= (60 * 60)
-	minutes = seconds // 60
-	seconds %= 60
-	hrstr = "hour"
-	minstr = "min"
-	secstr = "sec"
-
-	if hours != 1:
-		hrstr += "s"
-
-	if minutes != 1:
-		minstr += "s"
-
-	if seconds != 1:
-		secstr += "s"
-
-	if hours > 0:
-		return "%i %s %02i %s %02i %s" % (hours, hrstr, minutes, minstr, seconds, secstr)
-
-	elif minutes > 0:
-		return "%i %s %02i %s" % (minutes, minstr, seconds, secstr)
-
-	else:
-		return "%i %s" % (seconds, secstr)
-
-
-def formatTime(msec):
-	seconds = msec / 1000
-	hours = seconds // (60 * 60)
-	seconds %= (60 * 60)
-	minutes = seconds // 60
-	seconds %= 60
-
-	if hours > 0:
-		return "%i:%02i:%02i" % (hours, minutes, seconds)
-
-	elif minutes > 0:
-		return "%i:%02i" % (minutes, seconds)
-
-	else:
-		return "%i" % seconds
-
-
-def getScale():
-	return AVSwitch().getFramebufferScale()
-
-
 def checkXmlFile(location):
 	if not os.path.isfile(location):
 
@@ -969,7 +837,7 @@ def checkXmlFile(location):
 			printl2("io error writing xml", "__common__::checkXmlFile", "D")
 
 		except Exception as e:
-			printl2(f"unknow error writing xml: {e}", "__common__::checkXmlFile", "D")
+			printl2(f"unknown error writing xml: {e}", "__common__::checkXmlFile", "D")
 
 	else:
 		printl2("found xml file, nothing to do", "__common__::checkXmlFile", "D")
@@ -993,8 +861,10 @@ def getXmlContent(location):
 def writeXmlContent(content, location):
 	indented = indentXml(content)
 	xmlString = etree.tostring(indented)
-	with open(location, "wb") as xmlFile:
+	# a full disk or a power cut while it is written must not cost the old one
+	with open(f"{location}.part", "wb") as xmlFile:
 		xmlFile.write(xmlString)
+	os.replace(f"{location}.part", location)
 
 
 def indentXml(elem, level=0, more_sibs=False):
@@ -1007,10 +877,8 @@ def indentXml(elem, level=0, more_sibs=False):
 			elem.text = f"{i}  "
 			if level:
 				elem.text += '  '
-		count = 0
-		for kid in elem:
+		for count, kid in enumerate(elem):
 			indentXml(kid, level + 1, count < num_kids - 1)
-			count += 1
 		if not elem.tail or not elem.tail.strip():
 			elem.tail = i
 			if more_sibs:
@@ -1025,7 +893,7 @@ def indentXml(elem, level=0, more_sibs=False):
 
 
 def durationToTime(duration):
-	m, s = divmod(int(duration) / 1000, 60)
+	m, s = divmod(int(duration) // 1000, 60)
 	h, m = divmod(m, 60)
 
 	return "%d:%02d:%02d" % (h, m, s)
@@ -1072,16 +940,13 @@ def buildMediaChoiceName(items):
 	items is one entry of the parts list from getMediaOptionsToPlay():
 	(key, file, container, size, duration[, videoResolution, videoCodec, mediaIndex, videoRange])
 	videoRange is "" for SDR, else the HDR kind ("HLG", "HDR10", ...).
-
-	Always returns a native str: on Python 2 the enigma2 listbox renders a
-	unicode label (any non-ascii file name) as "<not a string>".
 	"""
 
 	if items[1] is not None:
 		name = items[1].split('/')[-1]
 	else:
 		size = convertSize(int(items[3]))
-		duration = time.strftime('%H:%M:%S', time.gmtime(int(items[4])))
+		duration = time.strftime('%H:%M:%S', time.gmtime(int(items[4] or 0) // 1000))
 		# this is the case when there is no information of the real file name
 		name = f"{items[0]} ({items[2]} / {size} / {duration})"
 
@@ -1102,7 +967,7 @@ def buildMediaChoiceName(items):
 			pass
 		name = f"[{' / '.join(versionBits)}]  {name}"
 
-	return encodeThat(name)
+	return name
 
 
 def getRatingValue(details):
@@ -1161,6 +1026,8 @@ def getLiveTv():
 
 
 def addNewScreen(screen):
+	# those closed since then are of no use to closePlugin()
+	screens[:] = [x for x in screens if not isScreenClosed(x)]
 	screens.append(screen)
 
 
@@ -1176,82 +1043,41 @@ def closePlugin(session):
 	session.nav.playService(getLiveTv())
 
 
-def getPlexHeader(g_sessionID, asDict=True):
+def headerText(text):
+	"""The headers of a request only take latin-1: a name in Greek or Cyrillic
+	letters made every request fail. The bytes of UTF-8 pass."""
+	return text.encode("utf-8", "replace").decode("latin-1")
+
+
+def getPlexHeader(g_sessionID):
 	boxData = getBoxInformation()
-	boxName = config.plugins.dreamplex.boxName.value
 
-	# why do we use ios!!!!! instead of enigma
-	# Unable to find client profile for device; platform=Enigma, platformVersion=oe20, device=Dreambox, model=500hd
-	# ERROR - [TranscodeUniversalRequest] Unable to find a matching profile
-
-	if asDict:
-		plexHeader = {'X-Plex-Platform': "iOS",
-					'X-Plex-Platform-Version': boxData[3],
-					'X-Plex-Provides': "player",
-					'X-Plex-Product': "DreamPlex",
-					'X-Plex-Version': getVersion(),
-					'X-Plex-Device': boxData[0],
-					'X-Plex-Device-Name': boxName,
-					'X-Plex-Model': boxData[1],
-					'X-Plex-Client-Identifier': g_sessionID,
-					'X-Plex-Client-Platform': "iOS"}
-	else:
-		plexHeader = []
-		plexHeader.append('X-Plex-Platform:iOS')  # + boxData[2]) # arch
-		plexHeader.append(f"X-Plex-Platform-Version:{boxData[3]}")  # version
-		plexHeader.append('X-Plex-Provides:player')
-		plexHeader.append('X-Plex-Product:DreamPlex')
-		plexHeader.append(f"X-Plex-Version:{getVersion()}")
-		plexHeader.append(f"X-Plex-Device:{boxData[0]}")  # manu
-		plexHeader.append(f"X-Plex-Device-Name:{boxName}")
-		plexHeader.append(f"X-Plex-Model:{boxData[1]}")  # model
-		plexHeader.append(f"X-Plex-Client-Identifier:{g_sessionID}")
-		plexHeader.append("X-Plex-Client-Platform:iOS")
-
-	return plexHeader
-
-
-def getUserAgentHeader(asDict=True):
-	if asDict:
-		#Create the standard header structure and load with a User Agent to ensure we get back a response.
-		header = {'User-Agent': 'Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)', }
-	else:
-		header = []
-		header.append('User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)')
-
-	return header
-
-
-def encodeThat(stringToEncode):
-	return stringToEncode
+	# the servers have no client profile for platform=Enigma, the transcoder
+	# answered "Unable to find a matching profile": that is why it says iOS
+	return {'X-Plex-Platform': "iOS",
+			'X-Plex-Platform-Version': boxData[3],
+			'X-Plex-Provides': "player",
+			'X-Plex-Product': "DreamPlex",
+			'X-Plex-Version': getVersion(),
+			'X-Plex-Device': boxData[0],
+			'X-Plex-Device-Name': headerText(config.plugins.dreamplex.boxName.value),
+			'X-Plex-Model': boxData[1],
+			'X-Plex-Client-Identifier': g_sessionID,
+			'X-Plex-Client-Platform': "iOS"}
 
 
 def getMyIp():
 	import socket
 
 	try:
-		s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-		s.connect(('google.com', 0))
-		myIp = s.getsockname()[0]
+		with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+			# sends nothing, only picks the way out. An address, as a name has
+			# to be looked up, and that fails at home without the internet
+			s.connect(("192.0.2.1", 9))
 
-		return str(myIp)
-	except Exception:
+			return str(s.getsockname()[0])
+	except OSError:
 		return False
-
-
-def timeToMillis(time):
-	return (time['hours'] * 3600 + time['minutes'] * 60 + time['seconds']) * 1000 + time['milliseconds']
-
-
-def millisToTime(t):
-	millis = int(t)
-	seconds = millis / 1000
-	minutes = seconds / 60
-	hours = minutes / 60
-	seconds %= 60
-	minutes %= 60
-	millis %= 1000
-	return {'hours': hours, 'minutes': minutes, 'seconds': seconds, 'milliseconds': millis}
 
 
 def getXMLHeader():
@@ -1263,17 +1089,14 @@ def getOKMsg():
 
 
 def getPlexHeaders():
-	plexHeader = {
+	return {
 		"Content-type": "application/x-www-form-urlencoded",
 		"X-Plex-Version": getVersion(),
 		"X-Plex-Client-Identifier": getUUID(),
 		"X-Plex-Provides": "player",
 		"X-Plex-Product": "DreamPlex",
-		"X-Plex-Device-Name": config.plugins.dreamplex.boxName.value,
+		"X-Plex-Device-Name": headerText(config.plugins.dreamplex.boxName.value),
 		"X-Plex-Platform": "Enigma2",
 		"X-Plex-Model": "Enigma2",
 		"X-Plex-Device": "stb",
 	}
-
-	# if settings['myplex_user']:
-	return plexHeader

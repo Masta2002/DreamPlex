@@ -36,9 +36,7 @@ _localeBindTried = False
 def bindOwnCatalogue():
 	"""Point gettext at our .mo files, once, whenever _() is first needed.
 
-	Everything this needs is already loaded and proven at that moment: the
-	module-level code above resolves SCOPE_PLUGINS the same way while enigma2
-	is reading the plugin list. If it fails anyway dgettext returns the msgid.
+	If it fails dgettext returns the msgid.
 	"""
 	global _localeBindTried
 

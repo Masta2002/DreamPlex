@@ -35,8 +35,9 @@ class HeroBanner:
 
 	For skinners: only a skin with "heroTitle" in DPS_ServerMenu has it. The
 	others are "heroPoster" (Pixmap), "heroMeta", "heroSummary", "heroKind",
-	"heroKey" (Label, for the blue key), "heroBack" (Label, behind all of it), "heroFrame" (Label, shown while OK
-	belongs to the banner) and "heroProgress" (progress).
+	"heroKey" (Label, for the blue key), "heroBack" (Label, behind all of it),
+	"heroFrame" (Label, shown while OK belongs to the banner) and "heroProgress"
+	(progress).
 	"""
 
 	LIMIT = 8
@@ -49,7 +50,7 @@ class HeroBanner:
 		self.index = 0
 		self.seconds = 0
 		self.selected = False
-		self.asked = False
+		self.askedFor = None  # the Home user
 		for name in self.TEXTS + ("heroFrame",):
 			screen[name] = Label("")
 		screen["heroPoster"] = Pixmap()
@@ -75,10 +76,11 @@ class HeroBanner:
 
 	def load(self, plexInstance, menu):
 		"""@param menu: entries of the server, the first library says where it is"""
+		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value
 		address = next((x[3].get("address") for x in menu if len(x) > 3 and isinstance(x[3], dict) and x[3].get("isSectionRoot") and x[3].get("address")), None)
-		if address and not self.asked and self.isInSkin():
-			self.asked = True
-			runInThread(lambda: self.fetch(plexInstance, address), self.onEntries, screen=self.screen)
+		if address and user != self.askedFor and self.isInSkin():
+			self.askedFor = user
+			runInThread(lambda: self.fetch(plexInstance, address), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
 
 	def fetch(self, plexInstance, address):
 		entries, known = [], set()
@@ -101,9 +103,15 @@ class HeroBanner:
 				self.screen["heroProgress"].show()
 			self.showEntry(0)
 			self.resume()
+		else:  # nothing, or nothing for the user that was switched to
+			self.timer.stop()
+			self.pictures.clear()
+			self.selected = False
+			self.hide()
 
 	def resume(self):
-		if len(self.entries) > 1:
+		# the answer can come when something else is on the screen already
+		if len(self.entries) > 1 and getattr(self.screen, "shown", True):
 			self.timer.start(1000, False)
 
 	def tick(self):

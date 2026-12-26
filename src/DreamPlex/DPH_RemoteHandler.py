@@ -22,30 +22,30 @@ You should have received a copy of the GNU General Public License
 """
 import re
 import traceback
-
+from http.server import BaseHTTPRequestHandler
+from queue import SimpleQueue
 from time import sleep
 from urllib.parse import urlparse, parse_qs
 from xml.sax.saxutils import escape
-
-from http.server import BaseHTTPRequestHandler
 
 from Components.config import config
 
 from .DPH_Singleton import Singleton
 from .DP_PlexLibrary import PlexLibrary
 
-from .__common__ import printl2 as printl, getUUID, getVersion, getPlexHeaders, getOKMsg, getXMLHeader
+from .__common__ import printl2 as printl, callOnMainLoop, getUUID, getVersion, getPlexHeaders, getOKMsg, getXMLHeader
 
 
 class RemoteHandler(BaseHTTPRequestHandler):
-	"""
-	Serves a HEAD request
-	"""
+	"""What an app asks the receiver. Runs in a thread of its own for each request."""
+
+	# these need nothing but their name
+	COMMANDS = {f"player/playback/{x}": x for x in ("pause", "play", "stop", "skipNext", "skipPrevious", "stepForward", "stepBack")}
+	NUMBERS = ("commandID", "volume", "offset")
+
 	session = None
 	playerCallback = None
 	subMgr = None  # the one of the daemon
-	progress = None
-	currentCommandId = 0
 	protocol_version = 'HTTP/1.1'
 
 	def do_HEAD(self):
@@ -65,15 +65,15 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.setAccessControlHeaders()
 		self.end_headers()
 
-	def response(self, body, headers={}, code=200):
+	def response(self, body, headers=None, code=200):
 		if isinstance(body, str):
 			body = body.encode("utf-8")
 
 		try:
 			self.send_response(code)
 
-			for key in headers:
-				self.send_header(key, headers[key])
+			for key, value in (headers or {}).items():
+				self.send_header(key, value)
 
 			self.send_header('Content-Length', len(body))
 			self.send_header('Connection', "close")
@@ -92,12 +92,13 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 			printl(f"request path is: [{request_path}]", self, "D")
 
-			# first we get all params form url
 			params = self.getParams()
+			if not self.areNumbers(params):
+				self.response("", code=400)
+				return
 
 			data = {"command": "updateCommandId", "uuid": self.headers.get('X-Plex-Client-Identifier', self.client_address[0]), "commandID": params.get('commandID', False)}
 			self.playerCallback(data)
-			self.resetCallback()
 
 			if request_path == "player/timeline/subscribe":
 				self.response(getOKMsg(), getPlexHeaders())
@@ -116,14 +117,12 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 				data = {"command": "addSubscriber", "protocol": protocol, "host": host, "port": port, "uuid": uuid, "commandID": commandID}
 				self.playerCallback(data)
-				self.resetCallback()
 
 			elif "player/timeline/unsubscribe" in request_path:
 				self.response(getOKMsg(), getPlexHeaders())
 				uuid = self.headers.get('X-Plex-Client-Identifier', False) or self.client_address[0]
 				data = {"command": "removeSubscriber", "uuid": uuid}
 				self.playerCallback(data)
-				self.resetCallback()
 
 			elif request_path == "resources":
 				responseContent = getXMLHeader()
@@ -140,63 +139,14 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				self.response(getOKMsg(), getPlexHeaders())
 				if "volume" in params:
 					self.playerCallback({"command": "setVolume", "volume": params["volume"]})
-					self.resetCallback()
 
-			elif request_path == "player/playback/pause":
+			elif request_path in self.COMMANDS:
 				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "pause"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/play":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "play"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stop":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stop"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/skipNext":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "skipNext"}
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/skipPrevious":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "skipPrevious"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stepForward":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stepForward"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stepBack":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stepBack"}
-
-				self.playerCallback(data)
-				self.resetCallback()
+				self.playerCallback({"command": self.COMMANDS[request_path]})
 
 			elif request_path == "player/playback/seekTo":
 				self.response(getOKMsg(), getPlexHeaders())
-				offset = params["offset"]
-				data = {"command": "seekTo", "offset": offset}
-
-				self.playerCallback(data)
-				self.resetCallback()
+				self.playerCallback({"command": "seekTo", "offset": params["offset"]})
 
 			elif request_path == "player/playback/playMedia":
 				self.response(getOKMsg(), getPlexHeaders())
@@ -206,11 +156,6 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				self.currentPort = params['port']
 				self.currentProtocol = params.get('protocol', "http")
 				self.currentCompleteAddress = f"{self.currentAddress}:{self.currentPort}"
-
-				if "offset" in params:
-					offset = int(params["offset"])
-				else:
-					offset = 0
 
 				machineIdentifier = params["machineIdentifier"]
 				printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
@@ -243,11 +188,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 						autoPlayMode = False
 
-						if offset > 0:
-							forceResume = True
-						else:
-							forceResume = False
-
+						forceResume = float(params.get("offset", 0)) > 0
 						resumeMode = False  # this is always false because the ios and android app ask itself if we want to resume :-) no need to ask second time
 
 						playbackMode = self.g_serverConfig.playbackType.value
@@ -259,51 +200,60 @@ class RemoteHandler(BaseHTTPRequestHandler):
 						data = {"command": "playMedia", "currentKey": self.currentKey, "listViewList": listViewList, "mediaContainer": mediaContainer, "autoPlayMode": autoPlayMode, "forceResume": forceResume, "resumeMode": resumeMode, "playbackMode": playbackMode, "currentIndex": currentIndex, "libraryName": libraryName, "subtitleData": subtitleData}
 
 						self.playerCallback(data)
-						self.resetCallback()
 						played = True
-
-					else:
-						printl("no match ...", self, "D")
+						break  # the same server may be there twice, by address and by plex.tv
 
 				if reason is not None and not played:
 					self.playerCallback({"command": "showError", "message": reason})
-					self.resetCallback()
 
 			else:
 				self.response(getOKMsg(), getPlexHeaders())
 		except Exception:
-				traceback.print_exc()
+			traceback.print_exc()
 
-				return
-
-	def resetCallback(self):
-		# we do this due to the fact that the messagepump is triggered mor often than we want to via playercallback for this reason we set to idle so that for example playMedia command is not called more than once
-		data = {"command": "idle"}
-		self.playerCallback(data)
+	def areNumbers(self, params):
+		"""These are used on the main loop, where nonsense would take enigma2 down."""
+		try:
+			for name in self.NUMBERS:
+				if name in params:
+					int(float(params[name]) if name == "offset" else params[name])
+			isRight = True
+		except (OverflowError, ValueError):
+			printl(f"not a number: {params}", self, "W")
+			isRight = False
+		return isRight
 
 	def log_message(self, format, *args):
 		printl(format % args, self, "D")  # http.server writes to the log of enigma2
 
+	def getTimeline(self):
+		"""The player and its service may only be asked on the main loop."""
+		answers = SimpleQueue()
+
+		def ask():
+			try:
+				answers.put(self.subMgr.msg(self.getPlayers()))
+			except Exception as e:  # the screen on top may change at any time
+				printl(f"no state of the player: {e}", self, "W")
+				answers.put(self.subMgr.msg({}))
+
+		callOnMainLoop(ask)
+		return answers.get(timeout=5)
+
 	def answerPoll(self, commandID):
-		self.response(re.sub(r"INSERTCOMMANDID", str(commandID), self.subMgr.msg(self.getPlayers())), {
+		self.response(self.getTimeline().replace("INSERTCOMMANDID", str(commandID)), {
 			'Access-Control-Expose-Headers': 'X-Plex-Client-Identifier',
 			'Content-Type': 'text/xml'
 			})
 
 	def address_string(self):
-		host, port = self.client_address[:2]
-
-		return host
+		return self.client_address[0]
 
 	def getResourceXml(self):
 		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
 		xml = f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
 		return xml
-
-	def setXmlHeader(self, xml):
-		self.send_header('Content-type', 'text/xml; charset="utf-8"')
-		self.send_header('Content-Length', str(len(xml)))
 
 	def setAccessControlHeaders(self):
 		self.send_header('X-Plex-Client-Identifier', getUUID())
@@ -314,13 +264,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header("Access-Control-Allow-Headers", "x-plex-client-identifier,x-plex-device,x-plex-device-name,x-plex-platform,x-plex-platform-version,x-plex-product,x-plex-target-client-identifier,x-plex-username,x-plex-version")
 
 	def getParams(self):
-		params = {}
-		paramarrays = parse_qs(urlparse(self.path).query)
-
-		for key in paramarrays:
-			params[key] = paramarrays[key][0]
-
-		return params
+		return {key: values[0] for key, values in parse_qs(urlparse(self.path).query).items()}
 
 	def getPlayers(self):
 		getter = getattr(self.session.current_dialog, "getPlayer", None)

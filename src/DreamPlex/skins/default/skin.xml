@@ -271,6 +271,10 @@
 			<convert type="MenuEntryCompare">musicEntry</convert>
 			<convert type="ConditionalShowHide" />
 		</widget>
+		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/picons/menu_photos.png" zPosition="10" position="175,430" size="256,256" alphatest="blend" >
+			<convert type="MenuEntryCompare">pictureEntry</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
 		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/picons/dreamplex.png" zPosition="10" position="175,430" size="256,256" alphatest="blend" >
 			<convert type="MenuEntryCompare">mixedEntry</convert>
 			<convert type="ConditionalShowHide" />
@@ -623,7 +627,6 @@
 		<!-- Remaining movie time -->
 		<widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
 		<convert type="ServicePosition">Remaining,Negate</convert>
-		<!--convert type="ServicePosition">Summary</convert-->
 		</widget>
 	</screen>
 

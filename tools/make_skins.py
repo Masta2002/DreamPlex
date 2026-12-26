@@ -7,17 +7,24 @@
 - the WQHD skins out of the FHD ones, at 4/3, and HD ones at 2/3 for those
   that have none drawn by hand
 
+- all pictures smaller without a loss, if oxipng is there (pip install pyoxipng)
+
 Run it after a change to an FHD skin. Do not edit the folders it makes.
 """
 
 from concurrent.futures import ProcessPoolExecutor
-from os import listdir, makedirs
+from os import listdir, makedirs, walk
 from os.path import basename, dirname, exists, isdir, join
 from re import compile as reCompile
 from shutil import copyfile, rmtree
 from xml.etree.ElementTree import fromstring
 
 from PIL import Image, ImageDraw, ImageFont
+
+try:
+	from oxipng import StripChunks, optimize
+except ImportError:
+	optimize = None
 
 PLUGIN = join(dirname(dirname(__file__)), "src", "DreamPlex")
 SKINS = join(PLUGIN, "skins")
@@ -145,6 +152,15 @@ class SkinMaker:
 				scaled = scaled.quantize(256, method=Image.Quantize.FASTOCTREE)
 			scaled.save(target, optimize=True)
 
+	def squeeze(self, folder):
+		"""A picture with a palette keeps it: as gray or RGBA the file can be
+		smaller, but enigma2 needs four times the memory for it."""
+		for path, x, names in walk(folder):
+			for name in (x for x in names if x.endswith(".png")):
+				source = join(path, name)
+				hasPalette = Image.open(source).mode == "P"
+				optimize(source, level=4, strip=StripChunks.safe(), grayscale_reduction=False, color_type_reduction=not hasPalette)
+
 	def read(self, path):
 		with open(path, encoding="utf-8") as handle:
 			return handle.read()
@@ -161,3 +177,6 @@ if __name__ == "__main__":
 	with ProcessPoolExecutor(min(6, len(jobs))) as pool:
 		for x in [pool.submit(maker.make, *x) for x in jobs]:
 			x.result()
+		if optimize is not None:
+			for x in [pool.submit(maker.squeeze, join(SKINS, x)) for x in listdir(SKINS)]:
+				x.result()

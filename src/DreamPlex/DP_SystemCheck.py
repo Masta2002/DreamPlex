@@ -35,10 +35,6 @@ from . import _  # _ is translation
 
 class DPS_SystemCheck(Screen):
 
-	archVersion = None
-	check = None
-	latestVersion = None
-
 	def __init__(self, session):
 		Screen.__init__(self, session)
 
@@ -58,7 +54,7 @@ class DPS_SystemCheck(Screen):
 		self.onLayoutFinish.append(self.finishLayout)
 
 	def finishLayout(self):
-		self.setTitle(_("System - Systemcheck"))
+		self.setTitle(_("System - System check"))
 
 		self["header"].setText(_("Functions List:"))
 

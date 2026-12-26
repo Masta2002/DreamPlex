@@ -110,7 +110,7 @@ def user(x, y):
 
 
 ENTRIES_MAIN = (("dreamplex", "serverEntry"), ("menu_system", "settingsEntry"), ("menu_system", "systemEntry"), ("menu_tv", "LiveTv"), ("menu_info", "aboutEntry"))
-ENTRIES_SERVER = (("menu_movies", "movieEntry"), ("menu_shows", "showEntry"), ("menu_music", "musicEntry"), ("dreamplex", "mixedEntry"), ("dreamplex", "serverFilter"))
+ENTRIES_SERVER = (("menu_movies", "movieEntry"), ("menu_shows", "showEntry"), ("menu_music", "musicEntry"), ("menu_photos", "pictureEntry"), ("dreamplex", "mixedEntry"), ("dreamplex", "serverFilter"))
 
 
 def getHero(x, y, width, frame):

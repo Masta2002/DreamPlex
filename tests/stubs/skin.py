@@ -2,6 +2,10 @@
 """Stub of enigma2's skin module."""
 
 
+colors = {}
+domScreens = {}
+
+
 def loadSkin(*args, **kwargs):
 	pass
 

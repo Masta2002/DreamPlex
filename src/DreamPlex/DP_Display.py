@@ -76,13 +76,13 @@ class DisplayLayout:
 		barTop = bottom - margin - height // 24
 		infoTop = (barTop if isPlayer else bottom) - margin - 2 * line
 		rows = [f'<widget name="poster" position="{margin},{(height - posterHeight) // 2}" size="{posterWidth},{posterHeight}" scale="1" />']
-		rows.append(self.getText("name", "title", (left, margin, textWidth, infoTop - 2 * margin), height // 9, f'{self.WHITE} verticalAlignment="top" />'))
-		rows.append(self.getText("name", "info", (left, infoTop, textWidth, 2 * line), small, f'{self.GREY} verticalAlignment="center" />'))
+		rows.append(self.getText("name", "title", (left, margin, textWidth, infoTop - 2 * margin), height // 9, f'{self.WHITE} valign="top" />'))
+		rows.append(self.getText("name", "info", (left, infoTop, textWidth, 2 * line), small, f'{self.GREY} valign="center" />'))
 		half = textWidth // 2
 		if isPlayer:
 			rows.append(self.getBar((left, barTop, textWidth, height // 24), self.ORANGE))
-			rows.append(self.getPlayed((left + half, bottom, textWidth - half, line), small, f'{self.WHITE} horizontalAlignment="right" verticalAlignment="center"'))
-		rows.append(self.getClock((left, bottom, half, line), small, f'{self.ORANGE} verticalAlignment="center"'))
+			rows.append(self.getPlayed((left + half, bottom, textWidth - half, line), small, f'{self.WHITE} halign="right" valign="center"'))
+		rows.append(self.getClock((left, bottom, half, line), small, f'{self.ORANGE} valign="center"'))
 		return rows
 
 	def getSmall(self, width, height, isPlayer):
@@ -92,12 +92,12 @@ class DisplayLayout:
 		textHeight = height - line - (bar + 2 if bar else 0)
 		# two lines of the title where they can be read
 		size = max(10, textHeight // (2 if textHeight >= 30 else 1) * 4 // 5)
-		rows = [self.getText("name", "title", (0, 0, width, textHeight), size, 'horizontalAlignment="center" verticalAlignment="center" />')]
+		rows = [self.getText("name", "title", (0, 0, width, textHeight), size, 'halign="center" valign="center" />')]
 		half = width // 2
 		if isPlayer:
 			rows.append(self.getBar((0, textHeight + 1, width, bar), ""))
-			rows.append(self.getPlayed((half, height - line, width - half, line), line * 4 // 5, 'horizontalAlignment="right" verticalAlignment="center"'))
-		rows.append(self.getClock((0, height - line, half if isPlayer else width, line), line * 4 // 5, f'horizontalAlignment="{"left" if isPlayer else "center"}" verticalAlignment="center"'))
+			rows.append(self.getPlayed((half, height - line, width - half, line), line * 4 // 5, 'halign="right" valign="center"'))
+		rows.append(self.getClock((0, height - line, half if isPlayer else width, line), line * 4 // 5, f'halign="{"left" if isPlayer else "center"}" valign="center"'))
 		return rows
 
 

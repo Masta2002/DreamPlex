@@ -20,15 +20,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-
 from .DP_View import DP_View
 
-from .__common__ import encodeThat
 from . import _  # _ is translation
-
-
-def getViewClass():
-	return DPS_ViewMixed
 
 
 class DPS_ViewMixed(DP_View):
@@ -48,30 +42,19 @@ class DPS_ViewMixed(DP_View):
 		self.changePoster = True
 		self.pname = self.bname = self.details.get("ratingKey", "temp")
 
-		self["title"].setText(encodeThat(self.details.get("title", " ")))
-		self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
-		self["shortDescription"].setText(encodeThat(self.details.get("summary") or self.details.get("parentSummary", " ")))
-		self["cast"].setText(encodeThat(self.details.get("cast", " ")))
-		self["writer"].setText(encodeThat(self.details.get("writer", " ")))
-		self["director"].setText(encodeThat(self.details.get("director", " ")))
-		self["studio"].setText(encodeThat(self.details.get("studio", " ")))
-		self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
+		self["title"].setText(self.details.get("title", " "))
+		self["tag"].setText(self.details.get("tagline", " "))
+		self["shortDescription"].setText(self.details.get("summary") or self.details.get("parentSummary", " "))
+		self["cast"].setText(self.details.get("cast", " "))
+		self["writer"].setText(self.details.get("writer", " "))
+		self["director"].setText(self.details.get("director", " "))
+		self["studio"].setText(self.details.get("studio", " "))
+		self["genre"].setText(self.details.get("genre", " - "))
 		self["year"].setText(str(self.details.get("year", " - ")))
 
 		isTitle = bool(self.details.get("mediaDataArr"))
 		if isTitle:
-			# technical details
-			self.mediaDataArr = self.details["mediaDataArr"][0]
-			self.parts = self.mediaDataArr["Parts"][0]
-
-			self["videoCodec"].setText(self.mediaDataArr.get("videoCodec", " - "))
-			self["bitrate"].setText(self.mediaDataArr.get("bitrate", " - "))
-			self["videoFrameRate"].setText(self.mediaDataArr.get("videoFrameRate", " - "))
-			self["audioChannels"].setText(self.mediaDataArr.get("audioChannels", " - "))
-			self["aspectRatio"].setText(self.mediaDataArr.get("aspectRatio", " - "))
-			self["videoResolution"].setText(self.mediaDataArr.get("videoResolution", " - "))
-			self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
-			self["file"].setText(encodeThat(self.parts.get("file", " - ")))
+			self.setTechnicalDetails()
 
 			if not self.fastScroll or self.showMedia:
 				# handle all pixmaps
@@ -86,7 +69,9 @@ class DPS_ViewMixed(DP_View):
 			# final sets
 			self.setDuration()
 		else:
-			self.hideMediaFunctions()
+			self.hideMediaPixmaps()  # those of the title before
+			if self.tagType != self.lastTagType:
+				self.hideMediaFunctions()
 
 		self.toggleVisibitlyForType(isTitle)
 
@@ -97,14 +82,10 @@ class DPS_ViewMixed(DP_View):
 		content = "writer", "cast", "studio", "genre", "year", "director", "subtitles", "audio", "duration"
 
 		for tag in content:
-			if not isTitle:
-				self.toggleElementVisibilityWithLabel(tag, "hide")
-			else:
-				self.toggleElementVisibilityWithLabel(tag)
+			self.toggleElementVisibilityWithLabel(tag, "show" if isTitle else "hide")
 
 	def onLeave(self):
-		# first we call the the rest of the onEnter from super
 		super().onLeave()
 
-		# we do the refresh here to be able to handle directory content
-		self.refresh()
+		if self.viewStep >= 0:  # else the screen is closed
+			self.refresh()

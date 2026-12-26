@@ -26,6 +26,12 @@ MAIN_MENU = os.path.join(SRC, "DP_MainMenu.py")
 
 MENU_SERVER, MENU_MAIN, MENU_SYSTEM = 1, 2, 7
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import helpers  # noqa: E402
+
+helpers.setup_environment()
+
 SWALLOWED = []  # warnings and errors the code under test logged
 
 
@@ -95,7 +101,7 @@ class _Session(object):
 		self.opened = []
 
 	def open(self, screen, *args, **kwargs):
-		self.opened.append(screen)
+		self.opened.append(getattr(screen, "__name__", screen))
 
 
 class _Backend(object):
@@ -133,17 +139,14 @@ def _compile_methods(path, cls, namespace):
 
 
 NAMESPACE = {
+	"__package__": "DreamPlex",
+	"__name__": "DreamPlex.DP_MainMenu",
 	"printl": _printl,
 	"_": lambda text: text,
 	"config": _Config,
 	"Plugin": _Plugin,
 	"Singleton": _Singleton,
 	"PlexLibrary": _Backend,
-	"DPS_Settings": "DPS_Settings",
-	"DPS_Server": "DPS_Server",
-	"DPS_SystemCheck": "DPS_SystemCheck",
-	"DPS_About": "DPS_About",
-	"DPS_Syncer": "DPS_Syncer",
 }
 
 # the methods of the real screen the remote reaches here; the rest of the
@@ -230,7 +233,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 	def _into_system_and_out(self, screen):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops", "Delete stored pictures"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "System check", "Backdrops", "Delete stored pictures"])
 		screen.cancel()
 		self.assertEqual(screen.left, [], "EXIT in the System menu closed the plugin")
 		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
@@ -261,7 +264,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
 		self.assertEqual(screen.entered, [])
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "Systemcheck", "Backdrops", "Delete stored pictures"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "System check", "Backdrops", "Delete stored pictures"])
 
 	def test_the_menu_showing_up_again_enters_no_server(self):
 		# a screen opened from the main menu closes: onShown fires again

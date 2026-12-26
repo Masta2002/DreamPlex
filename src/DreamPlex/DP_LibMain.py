@@ -88,8 +88,8 @@ class DP_LibMain(Screen):
 			from .DP_ViewMixed import DPS_ViewMixed
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewMixed, self._libraryName, self.loadLibrary, viewParams)
 
-	def loadLibrary(self):
-		pass
+	def loadLibrary(self, entryData=None, forceUpdate=False):
+		return self.loadLibraryData(self.initalEntryData if entryData is None else entryData, forceUpdate)
 
 	def onViewClosed(self, cause=None):
 		"""
@@ -125,19 +125,10 @@ class DP_LibMain(Screen):
 	def loadLibraryData(self, entryData, forceUpdate):
 		url = entryData["contentUrl"]
 
-		if "source" in entryData:
-			try:
-				source = entryData["source"]
-				uuid = entryData["uuid"]
-			except Exception:
-				source = "plex"
-				uuid = None
-		else:
-			source = "plex"
-			uuid = None
+		uuid = entryData.get("uuid") if "source" in entryData else None
+		source = entryData["source"] if uuid is not None else "plex"
 
-		# in this case we do not use cache because there is no uuid and updated on information on this level
-		# maybe we find a way later and implement it than
+		# on this level there is no uuid and nothing says when it was updated: no cache
 		if "nextViewMode" in entryData:
 			nextViewMode = entryData["nextViewMode"]
 			currentViewMode = entryData["currentViewMode"]
@@ -154,26 +145,20 @@ class DP_LibMain(Screen):
 		if forceUpdate:
 			source = "plex"
 
-		library, mediaContainer = self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate, isWholeSection)
-
-		return library, mediaContainer
+		return self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate, isWholeSection)
 
 	def getLibraryData(self, source, url, nextViewMode, currentViewMode, uuid, forceUpdate=False, isWholeSection=False):
 		if config.plugins.dreamplex.useCache.value:
-			pickleFileExists = False
 			regeneratePickleFile = False
 			self.pickleName = f"{config.plugins.dreamplex.cachefolderpath.value}{uuid}_{nextViewMode}_all.cache"
-			if os.path.exists(self.pickleName):
-				pickleFileExists = True
+			pickleFileExists = os.path.exists(self.pickleName)
 
-			# params['cache'] is default None. if it is present and it is False we know that we triggered refresh
-			# for this reason we have to set self.g_source = 'plex' because the if is with "or" and not with "and" which si not possible
 			if source == "cache" and pickleFileExists:
 				try:
 					library = self.getLibraryDataFromPickle()
 					printl("from pickle", self, "D")
-				except Exception:
-					printl("cache file not found", self, "D")
+				except Exception as e:  # broken, or of another version
+					printl(f"cache file can not be read: {e}", self, "W")
 					library = self.getLibraryDataFromPlex(url, nextViewMode, currentViewMode)
 					regeneratePickleFile = True
 			else:
@@ -193,11 +178,8 @@ class DP_LibMain(Screen):
 		return library
 
 	def getLibraryDataFromPickle(self):
-		fd = open(self.pickleName, "rb")
-		pickleData = pickle.load(fd)
-		fd.close()
-
-		return pickleData
+		with open(self.pickleName, "rb") as fd:
+			return pickle.load(fd)
 
 	def getLibraryDataFromPlex(self, url, nextViewMode, currentViewMode):
 		printl(f"nextViewMode: {nextViewMode}", self, "D")
@@ -248,8 +230,7 @@ class DP_LibMain(Screen):
 			# a server that fails gives an empty list too, and the view closes on
 			# an empty list before it can be refreshed: ask again the next time
 			if library[0]:
-				fd = open(self.pickleName, "wb")
-				pickle.dump(library, fd, 2)  # pickle.HIGHEST_PROTOCOL
-				fd.close()
+				with open(self.pickleName, "wb") as fd:
+					pickle.dump(library, fd, 2)
 		except Exception as e:
 			printl(f"Error while saving cache file: {e}", self, "D")

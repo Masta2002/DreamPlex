@@ -59,7 +59,7 @@ RESUME_POINT = "/:/progress"  # servers from before the timeline
 WATCHED = "/:/scrobble"
 
 HANDLERS = (
-	"handleProgress", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline", "buildTimelineUrl",
+	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline", "buildTimelineUrl",
 	"getPlaybackPosition", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative",
 )
@@ -275,7 +275,7 @@ class _InfoBarSeek(object):
 
 	SEEK_STATE_PLAY = (0, 0, 0, ">")
 	SEEK_STATE_PAUSE = (1, 0, 0, "||")
-	canPause = True
+	canPause = execing = True
 
 	def __init__(self):
 		self.seekstate = self.SEEK_STATE_PLAY
@@ -293,6 +293,13 @@ class _InfoBarSeek(object):
 	def pauseService(self):
 		self.lastseekstate = self.seekstate
 		self.setSeekState(self.SEEK_STATE_PAUSE)
+
+	def unPauseService(self):
+		if self.seekstate != self.SEEK_STATE_PLAY:
+			self.setSeekState(self.SEEK_STATE_PLAY)
+
+	def getSeek(self):
+		return self
 
 	def resumeAtLastSpeed(self):
 		"""The pause key with "last speed" picked for it in the image's seek
@@ -393,7 +400,6 @@ class PlayerCase(unittest.TestCase):
 			"sessionReports": self.reports,
 			"fireAndForget": self.pings.append,
 			"printl": lambda *args, **kwargs: None,
-			"encodeThat": lambda text: text,
 			"config": _Anything(),
 			"eTimer": _Timer,
 			"TIMELINE_INTERVAL_MS": 5000,

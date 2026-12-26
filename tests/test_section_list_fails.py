@@ -97,7 +97,7 @@ class _Menu(server_menu.DPS_ServerMenu):
 	"""The real server menu, without the __init__ of the image's screen."""
 
 	def __init__(self, plex, horizontal):
-		self.filterKeys = {}
+		self.filterKeys, self.currentMenuDataDict, self.currentIndexDict = {}, {}, {}
 		self.widgets, self.session, self.closed = {"menu": _List()}, _Session(), False
 		self.plexInstance, self.g_serverConfig = plex, plex.g_serverConfig
 		self.g_horizontal_menu = horizontal

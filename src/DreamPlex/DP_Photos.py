@@ -31,7 +31,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import downloadToFile, runInThread
+from .__common__ import downloadToFile, isScreenClosed, runInThread
 from .DPH_Singleton import Singleton
 
 
@@ -79,8 +79,8 @@ class DPS_Photos(Screen):
 	skin = """
 	<screen name="DPS_Photos" position="center,center" size="900,600" title="Pictures" resolution="1280,720">
 		<widget name="menu" position="20,20" size="860,490" font="Regular;24" itemHeight="35" scrollbarMode="showOnDemand" />
-		<widget name="status" position="20,20" size="860,490" font="Regular;24" horizontalAlignment="center" verticalAlignment="center" zPosition="1" transparent="1" />
-		<widget source="key_red" render="Label" position="20,540" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" horizontalAlignment="center" verticalAlignment="center" conditional="key_red" />
+		<widget name="status" position="20,20" size="860,490" font="Regular;24" halign="center" valign="center" zPosition="1" transparent="1" />
+		<widget source="key_red" render="Label" position="20,540" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
 	</screen>"""
 
 	def __init__(self, session, entryData):
@@ -155,6 +155,7 @@ class DPS_Photo(Screen):
 	</screen>"""
 
 	SECONDS = 6
+	KEEP = 8  # files, a slide show would fill the disk with a whole album
 
 	def __init__(self, session, album, photos, index):
 		Screen.__init__(self, session)
@@ -162,8 +163,10 @@ class DPS_Photo(Screen):
 		self.photos = photos
 		self.index = index
 		self.isRunning = False
-		self.wanted = None  # the file that is waited for
-		self.files = set()
+		self.wanted = None  # the file that is to be shown
+		self.loaded = None  # the file that is there
+		self.decoding = None  # the file ePicLoad is busy with
+		self.files = []
 		self["picture"] = Pixmap()
 		self["text"] = Label("")
 		self["actions"] = ActionMap(["OkCancelActions", "DirectionActions", "MediaPlayerActions"], {
@@ -192,24 +195,50 @@ class DPS_Photo(Screen):
 			self.onLoaded(target, None)
 		else:
 			size = getDesktop(0).size()
-			self.files.add(target)
-			downloadToFile(self.album.getPhotoUrl(path, size.width(), size.height()), target, self.album.getHeaders(), self.onLoaded, screen=self)
+			if target not in self.files:
+				self.files.append(target)
+			while len(self.files) > self.KEEP:
+				self.removeFile(self.files.pop(0))
+			downloadToFile(self.album.getPhotoUrl(path, size.width(), size.height()), target, self.album.getHeaders(), self.onDownloaded)
+
+	def onDownloaded(self, target, error):
+		if isScreenClosed(self) or target not in self.files:  # nobody else would remove it
+			self.removeFile(target)
+		else:
+			self.onLoaded(target, error)
+
+	def removeFile(self, name):
+		if exists(name):
+			remove(name)
 
 	def onLoaded(self, target, error):
 		if target == self.wanted:
 			if error is None:
-				size = self["picture"].instance.size()
-				self.picload.setPara((size.width(), size.height(), 1, 1, False, 1, "#00000000"))
-				self.picload.startDecode(target)
+				self.loaded = target
+				self.decode()
 			else:
 				self["text"].setText(_("Error:") + f" {error}")
 				self.startTimer()
 
+	def decode(self):
+		"""One after the other: a second one would be refused, and the first one would not say when it is ready."""
+		if self.decoding is None and self.loaded == self.wanted:
+			size = self["picture"].instance.size()
+			self.picload.setPara((size.width(), size.height(), 1, 1, False, 1, "#00000000"))
+			self.decoding = self.loaded
+			if self.picload.startDecode(self.loaded) != 0:  # no picture
+				self.decoding = None
+				self.startTimer()
+
 	def onDecoded(self, info=None):
+		decoded, self.decoding = self.decoding, None
 		picture = self.picload.getData()
-		if picture is not None:
-			self["picture"].instance.setPixmap(picture)
-		self.startTimer()
+		if decoded == self.wanted:
+			if picture is not None:
+				self["picture"].instance.setPixmap(picture)
+			self.startTimer()
+		else:  # another one was chosen meanwhile
+			self.decode()
 
 	def startTimer(self):
 		if self.isRunning:
@@ -237,5 +266,4 @@ class DPS_Photo(Screen):
 		self.timer.stop()
 		self.picload.PictureData.get().remove(self.onDecoded)
 		for name in self.files:
-			if exists(name):
-				remove(name)
+			self.removeFile(name)

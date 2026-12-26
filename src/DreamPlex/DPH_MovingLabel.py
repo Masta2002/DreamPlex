@@ -142,9 +142,7 @@ class DPH_HorizontalMenu:
 			self["+1"].show()
 			self["+2"].hide()
 
-		elif count == 4:
-			pass
-		elif count >= 5:
+		elif count >= 4:
 			self["-2"].show()
 			self["-1"].show()
 			self["+1"].show()

@@ -24,12 +24,8 @@ from Components.config import config
 
 from .DP_View import DP_View
 
-from .__common__ import printl2 as printl, encodeThat
+from .__common__ import printl2 as printl
 from . import _  # _ is translation
-
-
-def getViewClass():
-	return DPS_ViewShows
 
 
 class DPS_ViewShows(DP_View):
@@ -45,13 +41,10 @@ class DPS_ViewShows(DP_View):
 		self.playTheme = config.plugins.dreamplex.playTheme.value
 
 	def _refresh(self):
-		# we have to reset it here
-		self.themeMusicIsRunning = False
-
 		# for all view steps
-		self["title"].setText(encodeThat(self.details.get("title", " ")))
-		self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
-		self["shortDescription"].setText(encodeThat(self.details.get("summary", " ")))
+		self["title"].setText(self.details.get("title", " "))
+		self["tag"].setText(self.details.get("tagline", " "))
+		self["shortDescription"].setText(self.details.get("summary", " "))
 
 		self.setDuration()
 		self.setMediaFunctions()
@@ -62,7 +55,7 @@ class DPS_ViewShows(DP_View):
 			self["viewedLeafCount"].setText(self.details.get("viewedLeafCount", " "))
 			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount") or 0) - int(self.details.get("viewedLeafCount") or 0)))
 			self["childCount"].setText(str(self.details.get("childCount", " ")))
-			self["studio"].setText(encodeThat(self.details.get("studio", " ")))
+			self["studio"].setText(self.details.get("studio", " "))
 			self["genre"].setText(self.details.get("genre", " "))
 			self["year"].setText(str(self.details.get("year", " - ")))
 
@@ -91,9 +84,7 @@ class DPS_ViewShows(DP_View):
 
 		elif self.details["currentViewMode"] == "ShowSeasons":
 			printl("is ShowSeasons", self, "D")
-			printl(f"self.mediaContainer: {self.mediaContainer}", self, "D")
-
-			if self.mediaContainer["title2"] == self.details["title"]:
+			if self.mediaContainer.get("title2") == self.details.get("title"):
 				self.grandparentTitle = str(self.mediaContainer.get("title1", " "))
 			else:
 				self.grandparentTitle = str(self.mediaContainer.get("title2", " "))
@@ -105,7 +96,6 @@ class DPS_ViewShows(DP_View):
 			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount") or 0) - int(self.details.get("viewedLeafCount") or 0)))
 			self["childCount"].setText(str(self.details.get("childCount", " ")))
 
-			self.parentSeasonNr = self.details["ratingKey"]
 			self.bname = self.parentSeasonId
 			self.pname = self.details["ratingKey"]
 
@@ -120,39 +110,37 @@ class DPS_ViewShows(DP_View):
 			# we use this for filtermode at startup
 			self.filterableContent = False
 
-		elif self.details["currentViewMode"] == "ShowEpisodes" or self.details["currentViewMode"] == "ShowEpisodesDirect":
+		elif self.tagType == "Directory":
+			# "New" holds whole seasons next to the episodes, without a file
+			self.pname = self.bname = self.details.get("ratingKey", "temp")
+			self.changeBackdrop = self.changePoster = True
+			self.resetPoster = self.resetBackdrop = True
+			self.hideMediaPixmaps()
+			if self.tagType != self.lastTagType:
+				self.hideMediaFunctions()
+
+		elif self.details["currentViewMode"] in ("ShowEpisodes", "ShowEpisodesDirect"):
 			printl("is ShowEpisodes", self, "D")
 			self["tag"].setText(str(self.mediaContainer.get("title2", " ")))
-			self["writer"].setText(encodeThat(self.details.get("writer", " ")))
+			self["writer"].setText(self.details.get("writer", " "))
 
 			if self.details["currentViewMode"] == "ShowEpisodesDirect":
-				self["tag"].setText(f"Season: {encodeThat(self.details.get('parentIndex', ' '))}")
+				self["tag"].setText(f"{_('Season')}: {self.details.get('parentIndex', ' ')}")
 				self["title"].setText(str(self.details.get("grandparentTitle", " ")))
 			else:
 				if self.grandparentTitle is not None:
 					self["grandparentTitle"].setText(self.grandparentTitle)
 
-			# technical details
-			self.mediaDataArr = self.details["mediaDataArr"][0]
-			self.parts = self.mediaDataArr["Parts"][0]
-
-			self["videoCodec"].setText(self.mediaDataArr.get("videoCodec", " - "))
-			self["bitrate"].setText(self.mediaDataArr.get("bitrate", " - "))
-			self["videoFrameRate"].setText(self.mediaDataArr.get("videoFrameRate", " - "))
-			self["audioChannels"].setText(self.mediaDataArr.get("audioChannels", " - "))
-			self["aspectRatio"].setText(self.mediaDataArr.get("aspectRatio", " - "))
-			self["videoResolution"].setText(self.mediaDataArr.get("videoResolution", " - "))
-			self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
-			self["file"].setText(encodeThat(self.parts.get("file", " - ")))
+			self.setTechnicalDetails()
 
 			self.bname = self.details["ratingKey"]
 			if self.details["currentViewMode"] == "ShowEpisodesDirect":
-				self.pname = self.details["grandparentRatingKey"]
+				self.pname = self.details.get("grandparentRatingKey", self.bname)
 			else:
-				self.pname = self.details["parentRatingKey"]
+				self.pname = self.details.get("parentRatingKey", self.bname)
 
 			if self.currentViewType.endswith("Backdrop"):  # skins have own ones
-				#we change this because the backdrops of episodes are low quality and will be very pixi
+				# we change this because the backdrops of episodes are low quality and will be very pixi
 				self.changeBackdrop = False
 			else:
 				self.changeBackdrop = True
@@ -177,23 +165,18 @@ class DPS_ViewShows(DP_View):
 			self.filterableContent = True
 
 		else:
-			raise Exception
+			raise ValueError(f"unknown list: {self.details['currentViewMode']}")
 
 		# now gather information for pictures
 		self.getPictureInformationToLoad()
 
-		# reset leaving here for next run
-		self.leaving = False
-
 	def onLeave(self):
-		# first we call the the rest of the onEnter from super
 		super().onLeave()
 
-		# first restore Elements
-		self.restoreElementsInViewStep()
+		if self.viewStep >= 0:  # else the screen is closed
+			self.restoreElementsInViewStep()
 
-		# the lastTagType will be reset every time we switch to another view step
-		self.lastTagType = None
+			# the lastTagType will be reset every time we switch to another view step
+			self.lastTagType = None
 
-		# we do the refresh here to be able to handle directory content
-		self.refresh()
+			self.refresh()

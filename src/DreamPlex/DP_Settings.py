@@ -20,13 +20,10 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from enigma import eListboxPythonMultiContent, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
-
 from Components.ActionMap import ActionMap
 from Components.ConfigList import ConfigListScreen
-from Components.MenuList import MenuList
 from Components.Sources.StaticText import StaticText
-from Components.config import config, getConfigListEntry, configfile
+from Components.config import config, getConfigListEntry, configfile, ConfigBoolean, ConfigElement, ConfigSelection
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 
@@ -36,6 +33,7 @@ from Screens.HelpMenu import HelpableScreen
 from .__common__ import printl2 as printl, isServiceAppInstalled
 from . import _  # _ is translation
 
+from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
 from .DP_Display import displayLayout
 from .DP_ThreeD import threeD
@@ -44,10 +42,6 @@ from .DP_ViewFactory import getGuiElements
 
 
 class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
-
-	_hasChanged = False
-	_session = None
-	skins = None
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -59,7 +53,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist = []
 		ConfigListScreen.__init__(self, self.cfglist, session, on_change=self._changed)
 
-		self._hasChanged = False
+		self.valuesBefore = [(x, x.value) for x in config.plugins.dreamplex.dict().values() if isinstance(x, ConfigElement)]
 
 		self["Title"] = Label(_("System Settings"))
 		self["btn_greenText"] = Label()
@@ -106,16 +100,16 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Show Player Poster on external LCD"), config.plugins.dreamplex.lcd4linux, _("e.g. lcd4linux")))
 
 		# USERINTERFACE SETTINGS
-		self.cfglist.append(getConfigListEntry(_("Userinterface Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("User Interface Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
 		if min(displayLayout.getSize()) > 0:
 			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
-		self.cfglist.append(getConfigListEntry(_("> Summerize Servers"), config.plugins.dreamplex.summerizeServers, _("Summerize servers in an additional menu step. (plex.tv only)")))
-		self.cfglist.append(getConfigListEntry(_("> Summerize Sections"), config.plugins.dreamplex.summerizeSections, _("Summerize sections in an additional menu step.")))
+		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
+		self.cfglist.append(getConfigListEntry(_("> Summarize Sections"), config.plugins.dreamplex.summerizeSections, _("Summarize sections in an additional menu step.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Filter for Section"), config.plugins.dreamplex.showFilter, _("Show additional filter in an additional menu step e.g. OnDeck")))
 		self.cfglist.append(getConfigListEntry(_("> Show Seen/Unseen count in TvShows"), config.plugins.dreamplex.showUnSeenCounts, _("Calculate and show them for tv shows.")))
 		self.cfglist.append(getConfigListEntry(_("> Start with Filtermode"), config.plugins.dreamplex.startWithFilterMode, _("Start with filtermode in any media view.")))
-		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specifiy what the exit button in the player should do.")))
+		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specify what the exit button in the player should do.")))
 
 		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops")))
 		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. Enables 'play themes', 'use backdrop videos'")))
@@ -136,13 +130,13 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 			config.plugins.dreamplex.fastScroll.value = False
 			config.plugins.dreamplex.liveTvInViews.value = False
 		else:
-			self.cfglist.append(getConfigListEntry(_("> Use fastScroll as default"), config.plugins.dreamplex.fastScroll, _("No update for addiontal informations in media views to speed up.")))
+			self.cfglist.append(getConfigListEntry(_("> Use fastScroll as default"), config.plugins.dreamplex.fastScroll, _("No update for additional information in media views to speed up.")))
 			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 				self.cfglist.append(getConfigListEntry(_("> Show liveTv in Views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Show live tv while you are navigating through your libs.")))
 
-		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summerize is off you can here add additional information for better overview.")))
+		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
 		if config.plugins.dreamplex.showDetailsInList.value:
-			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specifiy the type of additional data.")))
+			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
 
 		# VIEW SETTINGS
 		self.cfglist.append(getConfigListEntry(_("View Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
@@ -171,20 +165,11 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		# PATH SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Path Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
 
-		self.mediafolderpath = getConfigListEntry(_("> Media Folder Path"), config.plugins.dreamplex.mediafolderpath, _("/hdd/dreamplex/medias"))
-		self.cfglist.append(self.mediafolderpath)
-
-		self.configfolderpath = getConfigListEntry(_("> Config Folder Path"), config.plugins.dreamplex.configfolderpath, _("/hdd/dreamplex/config"))
-		self.cfglist.append(self.configfolderpath)
-
-		self.cachefolderpath = getConfigListEntry(_("> Cache Folder Path"), config.plugins.dreamplex.cachefolderpath, _("/hdd/dreamplex/cache"))
-		self.cfglist.append(self.cachefolderpath)
-
-		self.playerTempPath = getConfigListEntry(_("> Player Temp Path"), config.plugins.dreamplex.playerTempPath, _("/tmp"))
-		self.cfglist.append(self.playerTempPath)
-
-		self.logfolderpath = getConfigListEntry(_("> Log Folder Path"), config.plugins.dreamplex.logfolderpath, _("/tmp"))
-		self.cfglist.append(self.logfolderpath)
+		self.cfglist.append(getConfigListEntry(_("> Media Folder Path"), config.plugins.dreamplex.mediafolderpath, "/hdd/dreamplex/medias"))
+		self.cfglist.append(getConfigListEntry(_("> Config Folder Path"), config.plugins.dreamplex.configfolderpath, "/hdd/dreamplex/config"))
+		self.cfglist.append(getConfigListEntry(_("> Cache Folder Path"), config.plugins.dreamplex.cachefolderpath, "/hdd/dreamplex/cache"))
+		self.cfglist.append(getConfigListEntry(_("> Player Temp Path"), config.plugins.dreamplex.playerTempPath, "/tmp"))
+		self.cfglist.append(getConfigListEntry(_("> Log Folder Path"), config.plugins.dreamplex.logfolderpath, "/tmp"))
 
 		# REMOTE
 		self.cfglist.append(getConfigListEntry(_("Remote Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
@@ -203,64 +188,61 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self["config"].l.setList(self.cfglist)
 
 	def _changed(self):
-		self._hasChanged = True
-
 		self["btn_greenText"].show()
 		self["btn_greenText"].setText(_("Save"))
 		self["btn_green"].show()
 
+		# which rows there are depends on some of these. A text changes at every key, and none depends on it
+		current = self["config"].getCurrent()
+		if current and isinstance(current[1], (ConfigBoolean, ConfigSelection)):
+			self.createSetup()
+
 	def updateHelp(self):
 		cur = self["config"].getCurrent()
 		printl(f"cur: {cur}", self, "D")
-		self["help"].text = cur and cur[2] or "empty"
+		self["help"].text = cur[2] if cur else ""
+
+	def getPaths(self):
+		plexConfig = config.plugins.dreamplex
+		return {"media": plexConfig.mediafolderpath, "config": plexConfig.configfolderpath, "player": plexConfig.playerTempPath, "log": plexConfig.logfolderpath, "cache": plexConfig.cachefolderpath}
 
 	def ok(self):
 		cur = self["config"].getCurrent()
-
-		if cur == self.mediafolderpath:
-			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.mediafolderpath[1].value, "media")
-
-		elif cur == self.configfolderpath:
-			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.configfolderpath[1].value, "config")
-
-		elif cur == self.playerTempPath:
-			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.playerTempPath[1].value, "player")
-
-		elif cur == self.logfolderpath:
-			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.logfolderpath[1].value, "log")
-
-		elif cur == self.cachefolderpath:
-			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.cachefolderpath[1].value, "cache")
+		if cur:
+			myType = next((x for x, y in self.getPaths().items() if y is cur[1]), None)
+			if myType is not None:
+				self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, cur[1].value, myType)
+			elif cur[1] is not config.plugins.dreamplex.about:  # not a heading
+				self.keyOK()  # what the image does with it: on/off, the choices or the keyboard
 
 	def savePathConfig(self, pathValue, myType):
 		printl(f"pathValue: {pathValue}", self, "D")
 		printl(f"type: {myType}", self, "D")
 
-		if pathValue is not None:
-
-			if myType == "media":
-				self.mediafolderpath[1].value = pathValue
-
-			elif myType == "config":
-				self.configfolderpath[1].value = pathValue
-
-			elif myType == "player":
-				self.playerTempPath[1].value = pathValue
-
-			elif myType == "log":
-				self.logfolderpath[1].value = pathValue
-
-			elif myType == "cache":
-				self.cachefolderpath[1].value = pathValue
-
-		config.plugins.dreamplex.save()
+		# saved with the rest: the green key does it, and EXIT takes it back
+		if pathValue is not None and pathValue != self.getPaths()[myType].value:
+			self.getPaths()[myType].value = pathValue
+			self.createSetup()
+			self._changed()
 
 	def keySave(self):
+		counts = config.plugins.dreamplex.showUnSeenCounts
+		if (counts, counts.value) not in self.valuesBefore:
+			libraryMemory.forgetSavedLists()  # they hold the titles as they are shown
 		config.plugins.dreamplex.entriescount.save()
 		config.plugins.dreamplex.Entries.save()
 		config.plugins.dreamplex.save()
 		configfile.save()
 		self.close(None)
+
+	def cancelConfirm(self, result):
+		ConfigListScreen.cancelConfirm(self, result)
+		if result:
+			# the image only takes back the rows that are shown, and a folder that was replaced
+			# because there is no hard disk would be the one on the hard disk again
+			for item, value in self.valuesBefore:
+				if item.value != value:
+					item.value = value
 
 	def keyLeft(self):
 		ConfigListScreen.keyLeft(self)
@@ -275,36 +257,3 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 	def keyBouquetDown(self):
 		self["config"].instance.moveSelection(self["config"].instance.pageDown)
-
-
-class DPS_ServerEntryList(MenuList):
-
-	def __init__(self, menuList, enableWrapAround=True):
-		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
-		self.l.setFont(0, gFont("Regular", 20))
-		self.l.setFont(1, gFont("Regular", 18))
-
-	def postWidgetCreate(self, instance):
-		MenuList.postWidgetCreate(self, instance)
-		instance.setItemHeight(20)
-
-	def buildList(self):
-		self.list = []
-
-		for entry in config.plugins.dreamplex.Entries:
-			res = [entry]
-			res.append((eListboxPythonMultiContent.TYPE_TEXT, 55, 0, 200, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(entry.name.value)))
-
-			if entry.connectionType.value == "2":
-				text1 = entry.myplexUrl.value
-				text2 = entry.myplexUsername.value
-			else:
-				text1 = "%d.%d.%d.%d" % tuple(entry.ip.value)
-				text2 = "%d" % entry.port.value
-
-			res.append((eListboxPythonMultiContent.TYPE_TEXT, 260, 0, 150, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(text1)))
-			res.append((eListboxPythonMultiContent.TYPE_TEXT, 450, 0, 80, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(text2)))
-			self.list.append(res)
-
-		self.l.setList(self.list)
-		self.moveToIndex(0)

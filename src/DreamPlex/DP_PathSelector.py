@@ -42,10 +42,9 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 
 		self.myType = myType
 		inhibitDirs = ["/bin", "/boot", "/dev", "/etc", "/lib", "/proc", "/sbin", "/sys", "/usr", "/var"]
-		inhibitMounts = []
-		self["filelist"] = FileList(initDir, showFiles=False, inhibitMounts=inhibitMounts, inhibitDirs=inhibitDirs)
-		self["target"] = Label()
-		self["target"].setText(initDir)
+		self["filelist"] = FileList(initDir, showFiles=False, inhibitMounts=[], inhibitDirs=inhibitDirs)
+		self.target = initDir  # what is shown is what the green key takes
+		self["target"] = Label(initDir)
 		self["actions"] = ActionMap(["WizardActions", "DirectionActions", "ColorActions", "EPGSelectActions"],
 		{
 			"back": self.cancel,
@@ -79,13 +78,13 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 
 		self["targetText"].setText(_("Target: "))
 
-		self.setTitle(_("Pathselector"))
+		self.setTitle(_("Path selector"))
 
 	def cancel(self):
 		self.close(None, self.myType)
 
 	def green(self):
-		self.close(self["filelist"].getSelection()[0], self.myType)
+		self.close(self.target, self.myType)
 
 	def up(self):
 		self["filelist"].up()
@@ -109,8 +108,6 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 			self.updateTarget()
 
 	def updateTarget(self):
-		currFolder = self["filelist"].getSelection()[0]
-		if currFolder is not None:
-			self["target"].setText(currFolder)
-		else:
-			self["target"].setText(_("Invalid Location"))
+		selection = self["filelist"].getSelection()  # None in an empty list
+		self.target = selection[0] if selection else None
+		self["target"].setText(_("Invalid Location") if self.target is None else self.target)

@@ -105,7 +105,7 @@ class DPS_PlayerHint(Screen):
 
 	skin = """
 	<screen name="DPS_PlayerHint" position="780,600" size="470,50" flags="wfNoBorder" backgroundColor="#20101010" resolution="1280,720" zPosition="100">
-		<widget name="text" position="10,5" size="450,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#20101010" horizontalAlignment="center" verticalAlignment="center" />
+		<widget name="text" position="10,5" size="450,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#20101010" halign="center" valign="center" />
 	</screen>"""
 
 	def __init__(self, session):

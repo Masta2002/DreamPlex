@@ -144,7 +144,6 @@ class _Screen(dict):
 		self.g_serverConfig = type("Entry", (object,), {"myplexHomeUsers": _Value(False)})
 		# a list
 		self.serverConfig = type("Entry", (object,), {"loadExtraData": _Value("1")})
-		self.deleteUrl = "http://test/1"
 		# the player
 		self.listViewList, self.currentIndex, self.playerData = [_Widget.current], 0, {}
 		self.playbackMode = "0"
@@ -226,9 +225,6 @@ class TestAnAnswerForAClosedScreen(unittest.TestCase):
 
 	def test_the_extras_of_a_title(self):
 		self.check("DP_View.py", "DP_View", lambda screen: screen.onKeyVideo(), NOTHING + ((0, [], "test"),))
-
-	def test_a_title_deleted(self):
-		self.check("DP_View.py", "DP_View", lambda screen: screen.executeLibraryDelete(True))
 
 	def test_the_versions_of_a_title(self):
 		self.check("DP_Player.py", "DP_Player", lambda screen: screen.playMedia())

@@ -54,7 +54,6 @@
     </widget>
   </screen>
   <!-- mini-tv -->
-  <!-- <panel name="mini_tv" /> -->
   <screen name="mini_tv">
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/frame-tv.png" position="875,60" zPosition="11" size="390,240" alphatest="blend" transparent="1" />
     <widget source="session.VideoPicture" render="Pig" position="892,79" size="356,200" zPosition="5" backgroundColor="background-pig" />
@@ -146,7 +145,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <eLabel text="Systemcheck" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <eLabel text="System check" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -329,6 +328,10 @@
     </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/picons/menu_music.png" zPosition="10" position="80,420" size="256,256" alphatest="blend">
       <convert type="MenuEntryCompare">musicEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/picons/menu_photos.png" zPosition="10" position="80,420" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">pictureEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/picons/dreamplex.png" zPosition="10" position="80,420" size="256,256" alphatest="blend">
@@ -632,26 +635,25 @@
     <!-- Remaining movie time -->
     <widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
       <convert type="ServicePosition">Remaining,Negate</convert>
-      <!--convert type="ServicePosition">Summary</convert-->
     </widget>
 	</screen>
 	<!-- OLED screen DM800se Color display -->
 	<screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
     <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="unffff00" halign="center" valign="top">
+    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="#00ffff00" halign="center" valign="top">
       <convert type="ServiceName">Name</convert>
     </widget>
     <!-- Progress border -->
-    <eLabel position="0,39" size="96,1" backgroundColor="un3d3dff" />
-    <eLabel position="0,39" size="1,8" backgroundColor="un3d3dff" />
-    <eLabel position="95,39" size="1,8" backgroundColor="un3d3dff" />
-    <eLabel position="0,47" size="96,1" backgroundColor="un3d3dff" />
+    <eLabel position="0,39" size="96,1" backgroundColor="#003d3dff" />
+    <eLabel position="0,39" size="1,8" backgroundColor="#003d3dff" />
+    <eLabel position="95,39" size="1,8" backgroundColor="#003d3dff" />
+    <eLabel position="0,47" size="96,1" backgroundColor="#003d3dff" />
     <!-- Current time -->
     <widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="Regular;16" halign="left">
       <convert type="ClockToText">Default</convert>
     </widget>
     <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="unffff00" halign="right">
+    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="#00ffff00" halign="right">
       <convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
     </widget>
   </screen>

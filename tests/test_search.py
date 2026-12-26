@@ -15,7 +15,6 @@ was, so leaving the menu took one EXIT more (seen on an SF8008 with OpenATV
 """
 from __future__ import absolute_import
 
-import sys
 import unittest
 
 try:

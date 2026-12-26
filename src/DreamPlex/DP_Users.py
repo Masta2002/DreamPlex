@@ -232,7 +232,6 @@ class DPS_Users(Screen):
 
 class DPS_UsersEntryList(DPH_RowList):
 
-	lastMappingId = 0  # we use this to find the next id if we add a new element
 	location = None
 
 	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
@@ -259,8 +258,6 @@ class DPS_UsersEntryList(DPH_RowList):
 
 			self.l.setList(self.list)
 			self.moveToIndex(0)
-		else:
-			pass
 
 	def reload(self):
 		self.tree = getXmlContent(self.location)
@@ -291,9 +288,7 @@ class DPS_UsersEntryList(DPH_RowList):
 	def addNewUser(self, username, pin, authenticationToken, myId):
 		tree = getXmlContent(self.location)
 
-		newId = myId  # int(self.lastMappingId) + 1
-
-		printl(f"newId: {newId}", self, "D")
+		printl(f"myId: {myId}", self, "D")
 		printl(f"username: {username}", self, "D")
 
 		existingServer = False
@@ -303,7 +298,7 @@ class DPS_UsersEntryList(DPH_RowList):
 			if str(server.get('id')) == str(self.serverID):
 				existingServer = True
 
-				etree.SubElement(server, "user", {"id": str(newId), "username": username, "pin": pin, "token": authenticationToken})
+				etree.SubElement(server, "user", {"id": str(myId), "username": username, "pin": pin, "token": authenticationToken})
 				writeXmlContent(tree, self.location)
 
 		if not existingServer:  # this server has no node in the xml
@@ -312,4 +307,4 @@ class DPS_UsersEntryList(DPH_RowList):
 			writeXmlContent(tree, self.location)
 
 			# now lets go through the xml again to add the mapping to the server
-			self.addNewUser(username, pin, authenticationToken, newId)
+			self.addNewUser(username, pin, authenticationToken, myId)

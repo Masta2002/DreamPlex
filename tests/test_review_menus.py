@@ -1,0 +1,528 @@
+# -*- coding: utf-8 -*-
+"""The menus, the settings and the sync: what went wrong for the user and was
+found by reading the code on 2026-12-26. Nothing here was seen on a receiver."""
+import os
+import shutil
+import tempfile
+import types
+import unittest
+from unittest import mock
+
+try:
+	from tests import helpers, test_main_menu_autostart as main_menu
+except ImportError:  # direct invocation from the tests directory
+	import helpers
+	import test_main_menu_autostart as main_menu
+
+helpers.setup_environment()
+
+import DreamPlex.__common__ as common  # noqa: E402
+import DreamPlex.DP_Config as plugin_config  # noqa: E402
+import DreamPlex.DP_Mappings as mappings  # noqa: E402
+import DreamPlex.DP_PathSelector as selector  # noqa: E402
+import DreamPlex.DP_Server as server  # noqa: E402
+import DreamPlex.DP_ServerMenu as server_menu  # noqa: E402
+import DreamPlex.DP_Settings as settings  # noqa: E402
+import DreamPlex.DP_Syncer as syncer  # noqa: E402
+from DreamPlex import _  # noqa: E402
+from DreamPlex.DPH_MovingLabel import DPH_HorizontalMenu  # noqa: E402
+from DreamPlex.DPH_ScreenHelper import DPH_Filter  # noqa: E402
+
+PLEX = helpers.get_config().plugins.dreamplex
+
+
+class _Widget(object):
+
+	def __init__(self, current=None):
+		self.current, self.text, self.visible, self.list, self.index = current, "", True, [], 0
+
+	def getCurrent(self):
+		return self.current
+
+	def setText(self, text):
+		self.text = text
+
+	appendText = setText
+
+	def lastPage(self):
+		pass
+
+	def show(self):
+		self.visible = True
+
+	def hide(self):
+		self.visible = False
+
+	def setList(self, rows):
+		self.list = rows
+
+	def setIndex(self, index):
+		self.index = index
+
+	def getIndex(self):
+		return self.index
+
+	def count(self):
+		return len(self.list)
+
+	def setForegroundColorNum(self, number):
+		pass
+
+
+class _Session(object):
+
+	def __init__(self):
+		self.opened = []
+
+	def open(self, screen, *args, **kwargs):
+		self.opened.append((screen, args, kwargs, None))
+
+	def openWithCallback(self, callback, screen, *args, **kwargs):
+		self.opened.append((screen, args, kwargs, callback))
+
+
+def _bare(cls, **values):
+	"""The real screen without the __init__ of the image's one."""
+	class Bare(cls):
+		def __init__(self):
+			self.widgets = {}
+			self.session, self.closed = _Session(), []
+			self.__dict__.update(values)
+
+		def __getitem__(self, name):
+			return self.widgets.setdefault(name, _Widget())
+
+		def close(self, *args):
+			self.closed.append(args)
+
+		def setTitle(self, title):
+			self.title = title
+
+	return Bare()
+
+
+class _Case(unittest.TestCase):
+
+	def keep(self, *names):
+		for name in names:
+			item = getattr(PLEX, name)
+			self.addCleanup(setattr, item, "value", item.value)
+
+	def noServers(self):
+		before = list(PLEX.Entries)
+		self.addCleanup(PLEX.Entries.__setitem__, slice(None), before)
+		self.keep("entriescount")
+		del PLEX.Entries[:]
+
+
+class TestTheServers(_Case):
+
+	def test_each_has_its_own_id(self):
+		"""The second of two was left alone on place 0 and kept its id 1, and the next one got 1 too."""
+		self.noServers()
+		first, second = plugin_config.initServerEntryConfig(), plugin_config.initServerEntryConfig()
+		self.assertEqual((first.id.value, second.id.value), (0, 1))
+		self.assertTrue(second.id.save_forced, "on place 0 it is 0 after a restart")
+		PLEX.Entries.remove(first)
+		self.assertEqual(plugin_config.initServerEntryConfig().id.value, 2)
+
+	def test_a_new_one_gets_nothing_of_a_deleted_one(self):
+		"""The image gives a new entry what was stored for its place."""
+		self.noServers()
+		PLEX.Entries.stored_values = {"0": {"name": "Home"}, "1": {"name": "Cabin"}}
+		PLEX.entriescount.value = 2
+		plugin_config.initPlexServerConfig()
+		self.assertEqual(PLEX.Entries.stored_values, {})
+
+	def test_the_drives_and_users_of_a_deleted_one_go_with_it(self):
+		self.noServers()
+		self.keep("configfolderpath")
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		PLEX.configfolderpath.value = folder + "/"
+		for name in ("mountMappings", "homeUsers"):
+			with open(os.path.join(folder, name), "w") as handle:
+				handle.write('<xml><server id="0"><a/></server><server id="1"><b/></server></xml>')
+		first, second = plugin_config.initServerEntryConfig(), plugin_config.initServerEntryConfig()
+		PLEX.entriescount.value = 2
+		screen = _bare(server.DPS_Server)
+		screen.widgets["entryList"] = _Widget(("name", "", "", "", second))
+		screen.deleteConfirm(True)
+		self.assertEqual((list(PLEX.Entries), PLEX.entriescount.value), ([first], 1))
+		for name in ("mountMappings", "homeUsers"):
+			tree = common.getXmlContent(os.path.join(folder, name))
+			self.assertEqual([x.get("id") for x in tree.findall("server")], ["0"])
+
+	def test_the_list_shows_the_name_of_one_set_up_by_name(self):
+		self.noServers()
+		helpers.make_server_config(name="Home", host="192.0.2.7", port=32400)
+		entry = helpers.make_server_config(name="Cabin", port=32400)
+		entry.connectionType.value, entry.dns.value, entry.state.value = "1", "plex.example", False
+		rows = _bare(server.DPS_Server).builEntryList()
+		self.assertEqual([x[:4] for x in rows], [("Home", "192.0.2.7", "32400", _("yes")), ("Cabin", "plex.example", "32400", _("no"))])
+
+	def test_the_keys_on_an_empty_list(self):
+		screen = _bare(server.DPS_Server)
+		for key in (screen.keyRed, screen.keyOk, screen.keyYellow):
+			key()
+		self.assertEqual(screen.session.opened, [])
+
+	def test_an_edit_that_is_left_takes_back_the_hidden_rows_too(self):
+		entry = helpers.make_server_config()
+		taken = []
+		entry.dict = lambda: {"dns": types.SimpleNamespace(cancel=lambda: taken.append("dns"))}
+		with mock.patch.object(server.ConfigListScreen, "cancelConfirm", lambda *args: None, create=True):
+			_bare(server.DPS_ServerConfig, current=entry, newmode=0).keyCancel()
+		self.assertEqual(taken, ["dns"])
+
+	def test_the_hidden_keys_of_a_new_one(self):
+		"""It has no id yet: the folders and the users ended in an AttributeError."""
+		entry = helpers.make_server_config(playbackType="2", localAuth=False)
+		screen = _bare(server.DPS_ServerConfig, current=entry, newmode=1, useMappings=True, useHomeUsers=True)
+		screen.keyYellow()
+		screen.keyRed()
+		entry.localAuth.value = True
+		screen.keyRed()
+		self.assertEqual((screen.session.opened, screen.request), ([], None))
+
+
+class TestTheSearch(_Case):
+
+	def search(self, answers, complete=True):
+		client = mock.Mock(discovery_complete=complete)
+		client.getServerList.return_value = answers
+		screen = _bare(server.DPS_Server, gdmTimer=mock.Mock())
+		with mock.patch.object(server, "PlexGdm", lambda: client):
+			screen.keyBlue()
+			screen.keyBlue()  # the second one does not start another
+		self.assertEqual(client.start_discovery.call_count, 1)
+		return screen, client
+
+	def test_nobody_there_is_said(self):
+		"""An empty menu came up, as the search does end by itself."""
+		screen, client = self.search([])
+		screen.checkDiscovery()
+		self.assertIs(screen.session.opened[0][0], server.MessageBox)
+		client.stop_discovery.assert_called_once_with()
+
+	def test_the_servers_are_shown(self):
+		screen, client = self.search([{"serverName": "Home", "server": "192.0.2.7", "port": "32400"}])
+		screen.checkDiscovery()
+		self.assertIs(screen.session.opened[0][0], server.ChoiceBox)
+		self.assertEqual(screen.session.opened[0][2]["list"][0][0], "Home (192.0.2.7:32400)")
+
+	def test_it_ends_with_the_screen(self):
+		screen, client = self.search([], complete=False)
+		screen.stopDiscovery()
+		screen.stopDiscovery()
+		client.stop_discovery.assert_called_once_with()
+		self.assertTrue(screen.gdmTimer.stop.called)
+
+
+class TestTheMainMenu(_Case):
+
+	def test_a_new_server_is_there_after_the_system_menu(self):
+		screen = main_menu._make_menu([main_menu._ServerConfig("Home", False)])
+		screen["menu"].moveTo("System")
+		screen.okbuttonClick()
+		main_menu._Config.plugins.dreamplex.Entries.append(main_menu._ServerConfig("Cabin", False))
+		screen.cancel()
+		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
+
+	def test_what_is_chosen_next_ends_the_wait_for_a_server(self):
+		screen = main_menu._make_menu([main_menu._ServerConfig("Home", False)])
+		screen.wolTimer, screen.serverCheck = mock.Mock(), object()
+		screen["menu"].moveTo("About")
+		screen.okbuttonClick()
+		self.assertTrue(screen.wolTimer.stop.called)
+		self.assertIsNone(screen.serverCheck)
+
+
+class TestTheHorizontalMenu(unittest.TestCase):
+
+	def test_four_entries_after_one(self):
+		class Menu(dict, DPH_HorizontalMenu):
+			depth = 2
+
+		menu = Menu({x: _Widget() for x in ("0", "-1", "-2", "+1", "+2", "menu")})
+		menu.setRangeList()
+		menu.translateNames()
+		for count in (1, 4, 5):
+			menu["menu"].list = [(str(x),) for x in range(count)]
+			menu.refreshOrientationHorMenu(0)
+			self.assertEqual([menu[x].visible for x in ("-2", "-1", "+1", "+2")], [count > 1] * 4, count)
+			self.assertEqual(menu["-1"].text, str(count - 1))
+
+
+class TestTheServerMenu(_Case):
+
+	def menu(self, homeUsers=True):
+		entry = helpers.make_server_config(myplexHomeUsers=homeUsers)
+		return _bare(server_menu.DPS_ServerMenu, g_serverConfig=entry, plexInstance=mock.Mock(), currentMenuDataDict={}, currentIndexDict={}, filterKeys={})
+
+	def test_no_two_share_their_lists(self):
+		for name in ("currentMenuDataDict", "currentIndexDict"):
+			self.assertFalse(hasattr(server_menu.DPS_ServerMenu, name))
+
+	def test_the_green_key_without_home_users(self):
+		menu = self.menu(homeUsers=False)
+		menu.onKeyGreen()
+		self.assertEqual(menu.session.opened, [])
+
+	def test_another_user_begins_at_the_first_list(self):
+		menu = self.menu()
+		menu.menuStep, loads = 2, []
+		menu.stopBusy = lambda: None
+		menu.getServerData = lambda **kwargs: loads.append(kwargs)
+		menu.userSwitch = request = object()
+		with mock.patch.object(server_menu, "revokeCacheFiles"):
+			menu.onUserSwitched(request, (("7", "kid", "token", "local"), None), None)
+		self.assertEqual((menu.menuStep, loads), (0, [{"initialLoad": True}]))
+
+	def test_neither_pin_nor_token_in_the_log(self):
+		menu, lines = self.menu(), []
+		with mock.patch.object(server_menu, "printl", lambda text, *args: lines.append(str(text))):
+			menu.displayOptionsMenuCallback(("kid", "4321", "very-secret", True, "7"))
+		self.assertEqual([x for x in lines if "4321" in x or "very-secret" in x], [])
+
+	def test_the_steps_of_the_list(self):
+		class Rows(server_menu.DPS_List):
+			def __init__(self, rows):
+				self.rows, self.position = rows, 0
+
+			def count(self):
+				return self.rows
+
+			def getIndex(self):
+				return self.position
+
+			def setIndex(self, index):
+				self.position = index
+
+		rows = Rows(3)
+		seen = []
+		for step in (rows.selectPrevious, rows.selectNext, rows.selectNext):
+			step()
+			seen.append(rows.position)
+		self.assertEqual(seen, [2, 0, 1])
+		rows = Rows(0)
+		rows.selectNext()
+		rows.selectPrevious()
+		self.assertEqual(rows.position, 0)
+
+	def test_a_letter_finds_small_ones_too(self):
+		screen = mock.MagicMock(onNumberKeyLastChar="I", beforeFilterListViewList=[("iPhone films",), ("Movies",), ("",)])
+		DPH_Filter.filter(screen)
+		self.assertEqual(screen.listViewList, [("iPhone films",)])
+
+
+class TestTheSettings(_Case):
+
+	def screen(self, row):
+		self.keep("mediafolderpath", "playTheme")
+		screen = _bare(settings.DPS_Settings, valuesBefore=[(PLEX.mediafolderpath, PLEX.mediafolderpath.value), (PLEX.playTheme, PLEX.playTheme.value)])
+		screen.widgets["config"] = _Widget(("name", row, "help"))
+		screen.built = []
+		screen.createSetup = lambda: screen.built.append(1)
+		screen.keyOK = lambda: screen.built.append("image")
+		return screen
+
+	def test_a_folder_is_not_saved_before_the_green_key(self):
+		"""Everything was saved on the way back, also after EXIT in there."""
+		screen = self.screen(PLEX.mediafolderpath)
+		with mock.patch.object(type(PLEX), "save", mock.Mock()) as save:
+			screen.ok()
+			callback = screen.session.opened[0][3]
+			callback(None, "media")
+			self.assertEqual(screen.built, [])
+			callback("/media/usb/", "media")
+			save.assert_not_called()
+		self.assertEqual((PLEX.mediafolderpath.value, screen["btn_greenText"].text), ("/media/usb/", _("Save")))
+
+	def test_exit_takes_everything_back(self):
+		screen = self.screen(PLEX.mediafolderpath)
+		before = PLEX.mediafolderpath.value, PLEX.playTheme.value
+		PLEX.mediafolderpath.value, PLEX.playTheme.value = "/elsewhere/", not before[1]
+		with mock.patch.object(settings.ConfigListScreen, "cancelConfirm", lambda *args: None, create=True):
+			screen.cancelConfirm(False)
+			self.assertEqual(PLEX.mediafolderpath.value, "/elsewhere/")
+			screen.cancelConfirm(True)
+		self.assertEqual((PLEX.mediafolderpath.value, PLEX.playTheme.value), before)
+
+	def test_ok_on_the_other_rows(self):
+		for row, expected in ((PLEX.boxName, ["image"]), (PLEX.about, [])):
+			screen = self.screen(row)
+			screen.ok()
+			self.assertEqual((screen.built, screen.session.opened), (expected, []))
+
+	def test_the_rows_follow_a_change(self):
+		for row, expected in ((PLEX.debugMode, [1]), (PLEX.boxName, [])):
+			screen = self.screen(row)
+			screen._changed()
+			self.assertEqual(screen.built, expected)
+
+
+class TestTheFolders(unittest.TestCase):
+
+	def test_the_green_key_takes_what_is_shown(self):
+		screen = _bare(selector.DPS_PathSelector, target="/media/hdd/", myType="media")
+		screen.green()
+		for selection, shown in ((("/media/usb/", True), "/media/usb/"), ((None, True), _("Invalid Location")), (None, _("Invalid Location"))):
+			screen.widgets["filelist"] = types.SimpleNamespace(getSelection=lambda selection=selection: selection)
+			screen.updateTarget()
+			self.assertEqual(screen["target"].text, shown)
+			screen.green()
+		self.assertEqual(screen.closed, [("/media/hdd/", "media"), ("/media/usb/", "media"), (None, "media"), (None, "media")])
+
+	def test_a_drive_without_folders_of_the_server(self):
+		for paths, expected in (([], mappings.DPS_PathSelector), (["/films/"], mappings.ChoiceBox)):
+			screen = _bare(mappings.DPS_Mappings, serverpaths=paths)
+			screen.greenKey()
+			self.assertIs(screen.session.opened[0][0], expected)
+
+
+class _Pump(object):
+	"""It calls when the main loop runs, one time for each message."""
+
+	def __init__(self):
+		self.handlers, self.waiting = [], 0
+		self.recv_msg = types.SimpleNamespace(get=lambda: self.handlers)
+
+	def send(self, value):
+		self.waiting += 1
+
+	def deliver(self):
+		while self.waiting:
+			self.waiting -= 1
+			for handler in self.handlers[:]:
+				handler(0)
+
+
+class TestTheSync(_Case):
+
+	def setUp(self):
+		for name, value in (("ePythonMessagePump", _Pump), ("sleep", lambda seconds: None)):
+			patcher = mock.patch.object(syncer, name, value)
+			patcher.start()
+			self.addCleanup(patcher.stop)
+		patcher = mock.patch.object(syncer.Notifications, "AddNotification", create=True)
+		self.announced = patcher.start()
+		self.addCleanup(patcher.stop)
+		self.addCleanup(setattr, syncer.MediaSyncerInfo, "instance", syncer.MediaSyncerInfo.instance)
+		syncer.MediaSyncerInfo.instance = None
+		self.info = syncer.MediaSyncerInfo()
+		self.said = []
+
+	def start(self, run):
+		self.info.setMode("sync")
+		self.info.setCallbacks(self.said.append, lambda: self.said.append("callback"), self.said.append)
+		with mock.patch.object(syncer.BackgroundMediaSyncer, "start", lambda thread: None):
+			self.info.startSyncing()
+		run(self.info.backgroundMediaSyncer)
+
+	def test_the_messages_come_in_their_order(self):
+		"""The last one came first, and what was left at the end never."""
+		def run(thread):
+			for number, text in enumerate(("one", "two", "end")):
+				thread.messages.push((syncer.THREAD_FINISHED if number == 2 else syncer.THREAD_WORKING, text))
+				thread.messagePump.send(0)
+
+		self.start(run)
+		self.info.backgroundMediaSyncer.messagePump.deliver()
+		self.assertEqual(self.said, ["one", "two", "end", "callback"])
+		self.assertEqual((self.info.isRunning(), self.announced.call_count), (False, 1))
+
+	def test_a_second_one_waits_for_the_end_of_an_aborted_one(self):
+		self.start(lambda thread: None)
+		first = self.info.backgroundMediaSyncer
+		self.info.cancel()
+		self.assertEqual((first.cancel, self.info.isRunning(), self.info.isCancelled()), (True, True, True))
+		self.start(lambda thread: None)
+		self.assertIs(self.info.backgroundMediaSyncer, first)
+		first.messages.push((syncer.THREAD_FINISHED, "aborted"))
+		first.messagePump.send(0)
+		first.messagePump.deliver()
+		self.assertFalse(self.info.isRunning())
+		self.announced.assert_not_called()  # "Mediasync finished!"
+		self.start(lambda thread: None)
+		self.assertEqual((self.info.isRunning(), self.info.isCancelled()), (True, False))
+
+	def test_an_abort_before_the_thread_runs_counts(self):
+		self.start(lambda thread: None)
+		thread = self.info.backgroundMediaSyncer
+		thread.plexInstance = mock.Mock(getAllSections=lambda **kwargs: [("Films", 1, "movieEntry", {})], getServerName=lambda: "Home")
+		thread.prepareMediaVariants = lambda: None
+		self.info.cancel()
+		thread.syncMedia()
+		self.assertEqual([thread.messages.pop()[0] for x in range(3)][-1], syncer.THREAD_FINISHED)
+		thread.plexInstance.getMoviesFromSection.assert_not_called()
+
+	def test_a_run_that_cannot_begin_ends(self):
+		"""It counted as running until the restart of the receiver."""
+		def noAnswer(**kwargs):
+			raise OSError("no answer")
+
+		self.start(lambda thread: None)
+		thread = self.info.backgroundMediaSyncer
+		thread.plexInstance = mock.Mock(getAllSections=noAnswer)
+		thread.syncMedia()
+		thread.messagePump.deliver()
+		self.assertFalse(self.info.isRunning())
+		self.assertIn("no answer", self.said[-2])
+
+		with mock.patch.dict("sys.modules", {"PIL": None}):
+			self.start(lambda thread: thread.renderBackdrops())
+		self.info.backgroundMediaSyncer.messagePump.deliver()
+		self.assertFalse(self.info.isRunning())
+
+	def test_the_servers_of_plex_tv(self):
+		"""With one row for each server nothing was synced, and it said "We did it"."""
+		films, shows, music = ("Films", 1, "movieEntry", {}), ("Shows", 1, "showEntry", {}), ("Music", 1, "musicEntry", {})
+
+		def getAllSections(myFilter=None, serverFilterActive=False):
+			if serverFilterActive:
+				return {"one": [films], "two": [shows, music]}[serverFilterActive]
+			return [(x, 11, "serverFilter", {"serverName": x}) for x in ("one", "two")]
+
+		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread.plexInstance = types.SimpleNamespace(getAllSections=getAllSections)
+		self.assertEqual(thread.getSections(), [films, shows, music])
+
+	def test_each_server_gets_its_own_token(self):
+		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread.serverConfig = helpers.make_server_config()
+		thread.serverConfig.connectionType.value = "2"
+		thread.plexInstance = types.SimpleNamespace(getServerFromURL=lambda url: url.split("/")[2], get_hTokenForServer=lambda address: {"X-Plex-Token": "of " + address})
+		self.assertEqual([thread.getDownloadHeaders("http://%s/a" % x)["X-Plex-Token"] for x in ("one:1", "two:2", "one:1")], ["of one:1", "of two:2", "of one:1"])
+
+	def test_half_a_picture_does_not_stay(self):
+		"""An empty file was left, and it counted as the picture from then on."""
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		answer = mock.MagicMock()
+		answer.__enter__.return_value.read.side_effect = [b"half", OSError("timed out")]
+		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread.serverConfig = helpers.make_server_config()
+		thread.messages, thread.messagePump = syncer.ThreadQueue(), _Pump()
+		with mock.patch.object(common, "urlopen", lambda *args, **kwargs: answer):
+			thread.downloadMedia("http://192.0.2.7:32400/a.jpg", os.path.join(folder, "a.jpg"), "1", "2")
+		self.assertEqual((thread.messages.pop()[1], os.listdir(folder)), (_("... failed"), []))
+
+	def test_the_buttons(self):
+		screen = _bare(syncer.DPS_Syncer, mediaSyncerInfo=self.info)
+
+		def shown():
+			screen.updateButtons()
+			return [x for x in ("btn_red", "btn_green", "btn_blue") if screen[x].visible and screen[x + "Text"].visible]
+
+		self.assertEqual(shown(), ["btn_green"])
+		self.start(lambda thread: None)
+		self.assertEqual(shown(), ["btn_red", "btn_blue"])
+		screen.keyRed()
+		self.assertEqual(shown(), [])
+		screen.exit()  # no question whether the aborted one is to go on
+		self.assertEqual((screen.closed, screen.session.opened), ([(0,)], []))
+
+
+if __name__ == "__main__":
+	unittest.main()

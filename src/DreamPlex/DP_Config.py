@@ -34,7 +34,7 @@ defaultPlayerTempPath = "/hdd/dreamplex/"
 defaultConfigFolderPath = "/hdd/dreamplex/config/"
 
 config.plugins.dreamplex = ConfigSubsection()
-config.plugins.dreamplex.about = ConfigSelection(default="1", choices=[("1", " ")])  # need this for seperator in settings
+config.plugins.dreamplex.about = ConfigSelection(default="1", choices=[("1", " ")])  # need this for separator in settings
 config.plugins.dreamplex.debugMode = ConfigYesNo()
 config.plugins.dreamplex.writeDebugFile = ConfigYesNo()
 config.plugins.dreamplex.showInMainMenu = ConfigYesNo(default=True)
@@ -59,11 +59,11 @@ config.plugins.dreamplex.useCache = ConfigYesNo(default=True)
 config.plugins.dreamplex.usePicCache = ConfigYesNo(default=True)
 config.plugins.dreamplex.useBackdropVideos = ConfigYesNo()
 config.plugins.dreamplex.showDetailsInList = ConfigYesNo()
-config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="1", choices=[("1", "user"), ("2", "server")])
+config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="1", choices=[("1", _("user")), ("2", _("server"))])
 config.plugins.dreamplex.boxName = ConfigText(default="DreamPlex", visible_width=50, fixed_size=False)
 config.plugins.dreamplex.lcd4linux = ConfigYesNo()
 config.plugins.dreamplex.clientIdentifier = ConfigText()  # how plex.tv and the servers know this receiver, made at the first use
-config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", "Nothing"), ("1", "stop playback, return to library"), ("2", "search library while playing")])
+config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", _("Nothing")), ("1", _("stop playback, return to library")), ("2", _("search library while playing"))])
 
 skipChoices = [("0", _("off")), ("1", _("ask")), ("2", _("automatically"))]
 config.plugins.dreamplex.skipIntro = ConfigSelection(default="1", choices=skipChoices)
@@ -71,12 +71,10 @@ config.plugins.dreamplex.skipCredits = ConfigSelection(default="1", choices=skip
 config.plugins.dreamplex.nextTitleCountdown = ConfigSelection(default="0", choices=[("0", _("off"))] + [(str(x), _("%d seconds") % x) for x in (5, 10, 15, 20, 30)])
 config.plugins.dreamplex.playerService = ConfigSelection(default="4097", choices=[("4097", _("Default")), ("5001", "ServiceApp gstplayer"), ("5002", "ServiceApp exteplayer3")])
 
-config.plugins.dreamplex.pluginfolderpath = ConfigDirectory(default=defaultPluginFolderPath)
 config.plugins.dreamplex.skinfolderpath = ConfigDirectory(default=defaultSkinsFolderPath)
 
 config.plugins.dreamplex.remoteAgent = ConfigYesNo()
 config.plugins.dreamplex.remotePort = ConfigInteger(default=32400, limits=(1, 65535))
-config.plugins.dreamplex.seekTime = ConfigInteger(default=5, limits=(1, 30))
 
 config.plugins.dreamplex.logfolderpath = ConfigDirectory(default=defaultLogFolderPath, visible_width=50)
 config.plugins.dreamplex.cachefolderpath = ConfigDirectory(default=defaultCacheFolderPath, visible_width=50)
@@ -98,7 +96,13 @@ def initServerEntryConfig():
 	defaultPort = 32400
 
 	# SERVER SETTINGS
+	# The network drives and the Home users belong to this id. It is saved also when it is the default:
+	# that is the position in the list, and it changes when a server before this one is deleted
+	usedIds = {x.id.value for x in config.plugins.dreamplex.Entries[:i]}
 	config.plugins.dreamplex.Entries[i].id = ConfigInteger(i)
+	config.plugins.dreamplex.Entries[i].id.save_forced = True
+	if config.plugins.dreamplex.Entries[i].id.value in usedIds:
+		config.plugins.dreamplex.Entries[i].id.value = max(usedIds) + 1
 	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
 	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
@@ -109,7 +113,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].playbackType = ConfigSelection(default="0", choices=[("0", _("Streamed")), ("1", _("Transcoded")), ("2", _("Direct Local"))])
 	config.plugins.dreamplex.Entries[i].localAuth = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].machineIdentifier = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", "None"), ("1", "Plex Pass"), ("2", "YTTrailer")])
+	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", "Plex Pass"), ("2", "YTTrailer")])
 
 	config.plugins.dreamplex.Entries[i].srtRenamingForDirectLocal = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].subtitlesLanguage = ConfigText(default="de", visible_width=10, fixed_size=False)
@@ -158,12 +162,8 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].transcodeVideoCodec = ConfigSelection(default="h264", choices=[("h264", _("H.264 (compatible)")), ("hevc", _("HEVC/H.265 (experimental)"))])
 	# hevc carries the same picture in clearly less bitrate, so its ladder
 	# spends that on resolution instead: every step shows what h264 shows one
-	# or two steps higher, and the top ones go beyond 1080p - see
+	# or two steps higher, and the top ones go beyond 1080p
 	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", _("568x320, 320kbps")), ("1", _("720x480, 720 kbps")), ("2", _("1280x720, 1,5mbps")), ("3", _("1280x720, 2mbps")), ("4", _("1920x1080, 3mbps")), ("5", _("1920x1080, 4mbps")), ("6", _("2560x1440, 8mbps"))])
-
-	# TRANSCODED VIA PROXY
-
-	# DIRECT LOCAL
 
 	# DIRECT REMOTE
 	config.plugins.dreamplex.Entries[i].smbUser = ConfigText(visible_width=50, fixed_size=False)
@@ -189,3 +189,5 @@ def initPlexServerConfig():
 	any other setting would lose the servers."""
 	while len(config.plugins.dreamplex.Entries) < config.plugins.dreamplex.entriescount.value:
 		initServerEntryConfig()
+	# all of them are loaded. Else a server that is added after another one was deleted gets its settings
+	config.plugins.dreamplex.Entries.stored_values = {}

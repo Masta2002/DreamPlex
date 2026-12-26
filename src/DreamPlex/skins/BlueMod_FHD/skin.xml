@@ -105,7 +105,6 @@
 
 		<!-- clock -->
 		<panel name="clockpanel" />
-		<!-- <eLabel text="DPS_MainMenu" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_About -->
@@ -124,7 +123,6 @@
 		<widget name="rightText" zPosition="3" position="1070,496" size="750,520" transparent="1" font="OpenSans;24" backgroundColor="background" foregroundColor="foreground" />
 	<!-- clock -->
 		<panel name="clockpanel" />
-	<!-- <eLabel text="DPS_About" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 		<eLabel text="DreamPlex FHD-Blue-Mod. by stein17" position="70,915" size="750,50" font="OpenSans;24" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1" zPosition="100" />
 	</screen>
 
@@ -147,7 +145,6 @@
 		<widget source="help" render="Label" position="60,897" size="1830,120" font="OpenSans; 32" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
 		<widget name="btn_green" zPosition="6" position="495,1033" size="30,40" alphatest="blend" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_Settings" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_SystemCheck -->
@@ -159,14 +156,13 @@
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/frame-tv.png" position="1295,75" zPosition="11" size="610,375" alphatest="blend" transparent="1" />
 		<widget source="session.VideoPicture" render="Pig" position="1325,105" size="550,315" zPosition="5" backgroundColor="background-pig" />
 	<!-- title -->
-		<eLabel text="Systemcheck" transparent="1" zPosition="4" valign="center" position="30,12" size="290,50" font="OpenSans; 32" foregroundColor="grey" backgroundColor="background" halign="left" />
+		<eLabel text="System check" transparent="1" zPosition="4" valign="center" position="30,12" size="290,50" font="OpenSans; 32" foregroundColor="grey" backgroundColor="background" halign="left" />
 	<!-- clock -->
 		<panel name="clockpanel" />
 	<!-- header -->
 		<widget name="header" zPosition="3" position="40,80" size="1220,40" transparent="1" backgroundColor="background" font="OpenSans;32" />
 	<!-- content -->
 		<widget name="content" zPosition="3" position="40,140" size="1220,680" font="OpenSans;32" itemHeight="52" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="2" scrollbarWidth="10" scrollbarSliderForegroundColor="blue" scrollbarSliderBorderColor="scrollbarcolor" enableWrapAround="1" alphatest="blend" transparent="1" foregroundColor="grey1" backgroundColor="background"  foregroundColorSelected="white" backgroundColorSelected="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png"/>
-		<!-- <eLabel text="DPS_SystemCheck" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_Server -->
@@ -184,8 +180,8 @@
 	<!-- column header -->
 		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="40,130" size="180,40" text="Name" transparent="1" valign="bottom" zPosition="1" />
 		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="420,130" size="180,40" text="IP / plex.tv" transparent="1" valign="bottom" zPosition="1" />
-		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="750,130" size="180,40" text="Port/EMail" transparent="1" valign="bottom" zPosition="1" />
-		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="1080,130" size="180,40" text="Online" transparent="1" valign="bottom" zPosition="1" />
+		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="750,130" size="180,40" text="Port / e-mail" transparent="1" valign="bottom" zPosition="1" />
+		<eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="1080,130" size="180,40" text="Active" transparent="1" valign="bottom" zPosition="1" />
 	<!-- menu -->
 		<widget source="entryList" render="Listbox" position="40,180" size="1220,450" zPosition="10" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="2" scrollbarWidth="10" scrollbarSliderForegroundColor="blue" scrollbarSliderBorderColor="scrollbarcolor" enableWrapAround="1" alphatest="blend" transparent="1" foregroundColor="grey1" backgroundColor="background"  foregroundColorSelected="white" backgroundColorSelected="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
 			<convert type="TemplatedMultiContent">
@@ -210,7 +206,6 @@
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1010,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1485,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_Server" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_ServerConfig -->
@@ -240,7 +235,6 @@
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1010,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1485,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_ServerConfig" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_Mappings -->
@@ -263,7 +257,6 @@
 
 		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="60,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_Mappings" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 	
 	<!-- DPS_PathSelector -->    
@@ -288,7 +281,6 @@
 
 		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="60,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_PathSelector" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_Users -->
@@ -313,7 +305,6 @@
 		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="60,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1010,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_Users" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!-- DPS_Syncer -->
@@ -343,7 +334,6 @@
 		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="60,1033" size="410,40" transparent="1" zPosition="1" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="535,1033" size="400,40" transparent="1" zPosition="1" />
 		<widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1010,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_Syncer" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	<!--DPS_ServerMenu -->
@@ -393,7 +383,6 @@
 		<widget name="text_HomeUser" position="250,1033" zPosition="15" size="390,40" font="OpenSans;30" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
 		<widget name="btn_green" zPosition="6" position="645,1033" size="30,40" alphatest="blend" />
 		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="685,1033" size="400,40" transparent="1" zPosition="1" />
-		<!-- <eLabel text="DPS_ServerMenu" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
 	
@@ -501,7 +490,6 @@
 		<widget name="L2" transparent="1" zPosition="10" position="1810,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
 		<widget name="L3" transparent="1" zPosition="10" position="1840,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
 		<widget name="L4" transparent="1" zPosition="10" position="1870,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
-	<!--  <eLabel text="DPS_ViewList" position="970,12" size="350,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="DarkShadowBlue" backgroundColor="background" transparent="1" zPosition="100" /> -->
 		<widget name="busy" position="1361,308" size="108,108" zPosition="50" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_00.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_01.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_02.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_03.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_04.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_05.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_06.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_07.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_08.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_09.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_10.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/busy/busy_11.png" />
 		<widget name="busyText" position="1235,428" size="360,36" font="OpenSans;24" halign="center" transparent="1" zPosition="50" foregroundColor="#f0a30a" />
 	</screen>
@@ -607,7 +595,6 @@
 		<widget name="L2" transparent="1" zPosition="10" position="1810,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
 		<widget name="L3" transparent="1" zPosition="10" position="1840,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
 		<widget name="L4" transparent="1" zPosition="10" position="1870,1033" size="30,40" font="OpenSans; 27" halign="center" valign="center" />
-	<!-- <eLabel text="DPS_ViewBackdrop" position="970,12" size="350,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 	
 	
@@ -683,7 +670,6 @@
 		<!-- Remaining movie time -->
 		<widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="OpenSans;17" halign="center">
 			<convert type="ServicePosition">Remaining,Negate</convert>
-		<!--convert type="ServicePosition">Summary</convert-->
 		</widget>
 	</screen>
 

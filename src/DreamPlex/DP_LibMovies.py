@@ -28,13 +28,6 @@ from .__common__ import printl2 as printl
 class DP_LibMovies(DP_LibMain):
 	def __init__(self, session, initalEntryData):
 		self.initalEntryData = initalEntryData
-		printl(f"initalEntryData: {self.initalEntryData}")
+		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
 
-		libraryName = "movies"
-		DP_LibMain.__init__(self, session, libraryName)
-
-	def loadLibrary(self, entryData=None, forceUpdate=False):
-		if entryData is None:
-			entryData = self.initalEntryData
-
-		return self.loadLibraryData(entryData, forceUpdate)
+		DP_LibMain.__init__(self, session, "movies")

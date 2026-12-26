@@ -89,11 +89,11 @@ class DPS_SignIn(Screen):
 
 	skin = """
 	<screen name="DPS_SignIn" position="center,center" size="800,430" title="plex.tv" resolution="1280,720">
-		<widget name="text" position="30,20" size="740,120" font="Regular;24" horizontalAlignment="center" verticalAlignment="center" />
-		<widget name="code" position="30,150" size="740,120" font="Regular;90" horizontalAlignment="center" verticalAlignment="center" foregroundColor="#00e69405" />
-		<widget name="status" position="30,290" size="740,60" font="Regular;22" horizontalAlignment="center" verticalAlignment="center" />
-		<widget source="key_red" render="Label" position="30,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" horizontalAlignment="center" verticalAlignment="center" conditional="key_red" />
-		<widget source="key_green" render="Label" position="240,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#001f771f" horizontalAlignment="center" verticalAlignment="center" conditional="key_green" />
+		<widget name="text" position="30,20" size="740,120" font="Regular;24" halign="center" valign="center" />
+		<widget name="code" position="30,150" size="740,120" font="Regular;90" halign="center" valign="center" foregroundColor="#00e69405" />
+		<widget name="status" position="30,290" size="740,60" font="Regular;22" halign="center" valign="center" />
+		<widget source="key_red" render="Label" position="30,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
+		<widget source="key_green" render="Label" position="240,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#001f771f" halign="center" valign="center" conditional="key_green" />
 	</screen>"""
 
 	INTERVAL_MS = 3000

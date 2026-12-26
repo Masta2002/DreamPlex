@@ -17,7 +17,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from glob import escape, glob
 from json import dump, load
+from os import remove
 from os.path import join
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
@@ -98,6 +100,18 @@ class LibraryMemory:
 					dump(self.lists, handle)
 			except OSError as e:
 				printl(f"{self.getPath()}: {e}", self, "W")
+
+	def forgetSavedLists(self):
+		"""
+		The files of whole libraries hold the marks for watched as well, and a
+		server does not say that those have changed. Which library a title
+		belongs to is not known everywhere, so all go; "sections.cache" stays.
+		"""
+		for name in glob(join(escape(config.plugins.dreamplex.cachefolderpath.value), "*_all.cache")):
+			try:
+				remove(name)
+			except OSError as e:
+				printl(f"{name}: {e}", self, "W")
 
 	def getIndex(self, entries):
 		"""@return: where the cursor was in this list, 0 if the title is gone"""

@@ -51,10 +51,9 @@ ALLOWED = set([
 	"Season",      # media type from the API
 	"Music",       # media type from the API
 	"LiveTv",      # menu key stored beside its own translated label
-	" ",           # NOT a shared string: the comparison is against
-	               # onNumberKeyLastChar, a character typed on the remote, and
-	               # the marked one is a config-list help text that happens to
-	               # be a single space. They collide by coincidence.
+	"Albums",      # kind of the media the syncer counts, never shown
+	"no",          # value of /proc files of the video driver
+	" ",           # a character typed on the remote, not the help text that is a space
 ])
 
 

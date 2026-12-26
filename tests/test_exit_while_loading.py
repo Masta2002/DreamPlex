@@ -247,10 +247,12 @@ class TestTheTitle(_Case):
 		for result, error in ANSWERS:
 			for menu in self.menus():
 				self.sections(menu)
+				before = menu.titles[-1]
 				menu.press("ok")
 				self.assertEqual((menu.titles[-1], menu.busy), (LOADING, True))
 				self.answer(result, error)
-				self.assertEqual((menu.titles[-1], menu.busy), (SERVER_MENU, False))
+				# without an answer the sections stay, and where they come from
+				self.assertEqual((menu.titles[-1], menu.busy), (SERVER_MENU if result else before, False))
 
 
 if __name__ == "__main__":

@@ -234,6 +234,9 @@ class _Widget(object):
 	def top(self):
 		pass
 
+	def setIndex(self, index):
+		pass
+
 
 class _Session(object):
 

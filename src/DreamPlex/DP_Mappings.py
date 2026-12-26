@@ -100,13 +100,10 @@ class DPS_Mappings(Screen):
 
 	def greenKey(self):
 		self.choice = None
-		indexCount = 0
-		functionList = []
-		for serverpaths in self.serverpaths:
-			functionList.append((serverpaths, serverpaths, indexCount, ))
-			indexCount += 1
-
-		self.session.openWithCallback(self.setSelectedRemotePath, ChoiceBox, title=_("Select plex folder"), list=functionList)
+		if self.serverpaths:
+			self.session.openWithCallback(self.setSelectedRemotePath, ChoiceBox, title=_("Select plex folder"), list=[(x, x) for x in self.serverpaths])
+		else:  # plex.tv, or nobody answered: it is typed later
+			self.setSelectedRemotePath()
 
 	def setSelectedRemotePath(self, choice=None):
 		if choice:

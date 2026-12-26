@@ -20,20 +20,14 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-
 from .DP_View import DP_View
 
-from .__common__ import encodeThat
 from . import _  # _ is translation
-
-
-def getViewClass():
-	return DPS_ViewMusic
 
 
 class DPS_ViewMusic(DP_View):
 
-	parentSeasonId = None
+	fromDirectory = False  # the tracks of a folder, not of an album
 
 	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
 		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
@@ -46,94 +40,38 @@ class DPS_ViewMusic(DP_View):
 
 		self.setMediaFunctions()
 
-		if "type" in self.details:
-			if self.details["type"] == "folder":
-				self.fromDirectory = True
+		kind = self.details["type"]
+		self.changePoster = self.changeBackdrop = kind in ("album", "artist")
+		self.resetPoster = self.resetBackdrop = kind != "track"
+		self.pname = self.bname = "temp"
+
+		if kind in ("album", "artist"):
+			self["title"].setText(self.details.get("title", " "))
+			self["shortDescription"].setText(self.details.get("summary", " "))
+			if kind == "album":
+				self["leafCount"].setText(self.details.get("leafCount", " "))
+				self["year"].setText(str(self.details.get("year", " - ")))
+				self.toggleElementVisibilityWithLabel("year")
 			else:
-				self.fromDirectory = False
+				self["genre"].setText(self.details.get("genre", " - "))
 
-			# looks like we are just a directory
-			if self.details["type"] == "folder":
-				self.pname = "temp"
-				self.bname = "temp"
-				self.resetBackdrop = True
-				self.resetPoster = True
-				self.changePoster = False
-				self.changeBackdrop = False
-				self.fromDirectory = True
-			elif self.details["type"] == "album" or self.details["type"] == "artist":
-				if self.details["type"] == "album":
-					self["title"].setText(encodeThat(self.details.get("title", " ")))
-					self["leafCount"].setText(encodeThat(self.details.get("leafCount", " ")))
+			self.toggleElementVisibilityWithLabel("genre")
+			self["shortDescription"].show()
 
-					self["shortDescription"].setText(encodeThat(self.details.get("summary", " ")))
-					self["year"].setText(str(self.details.get("year", " - ")))
-
-					self.toggleElementVisibilityWithLabel("year")
-					self.toggleElementVisibilityWithLabel("genre")
-					self["shortDescription"].show()
-
-					self.hideMediaFunctions()
-					self.hideMediaPixmaps()
-				else:
-					self["title"].setText(encodeThat(self.details.get("title", " ")))
-					self["shortDescription"].setText(encodeThat(self.details.get("summary", " ")))
-					self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
-
-					self.toggleElementVisibilityWithLabel("genre")
-					self["shortDescription"].show()
-
-				self.changePoster = True
-				self.changeBackdrop = True
-				self.resetBackdrop = True
-				self.resetPoster = True
+			self.hideMediaPixmaps()
+			if self.tagType != self.lastTagType:
 				self.hideMediaFunctions()
-				self.hideMediaPixmaps()
 
-				if "ratingKey" in self.details:
-					self.pname = self.details["ratingKey"]
-					self.bname = self.details["ratingKey"]
-				else:
-					if "parentRatingKey" in self.details:
-						self.pname = self.details["parentRatingKey"]
-						self.bname = self.details["parentRatingKey"]
-					else:
-						self.pname = "temp"
-						self.bname = "temp"
+			self.pname = self.bname = self.details.get("ratingKey") or self.details.get("parentRatingKey", "temp")
 
-			elif self.details["type"] == "track":
-				self.resetBackdrop = False
-				self.resetPoster = False
-				self.setDuration()
+		elif kind == "track":
+			self.setDuration()
+			self.setTechnicalDetails()
 
-				# technical details
-				self.mediaDataArr = self.details["mediaDataArr"][0]
-				self.parts = self.mediaDataArr["Parts"][0]
-
-				self["bitrate"].setText(self.mediaDataArr.get("bitrate", " - "))
-				self["audioChannels"].setText(self.mediaDataArr.get("audioChannels", " - "))
-				self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
-				self["file"].setText(encodeThat(self.parts.get("file", " - ")))
-
-				# this is when we are coming from directory
-				if self.fromDirectory:
-					if "parentRatingKey" in self.details:
-						self.pname = self.details["parentRatingKey"]
-						self.bname = self.details["parentRatingKey"]
-					else:
-						self.pname = "temp"
-						self.bname = "temp"
-
-					self.changePoster = True
-					self.changeBackdrop = True
-				else:
-					self.pname = "temp"
-					self.bname = "temp"
-					self.changePoster = False
-					self.changeBackdrop = False
-
-		else:
-			raise Exception
+			# in an album the picture is there already
+			if self.fromDirectory and "parentRatingKey" in self.details:
+				self.pname = self.bname = self.details["parentRatingKey"]
+				self.changePoster = self.changeBackdrop = True
 
 		# now gather information for pictures
 		self.getPictureInformationToLoad()
@@ -142,20 +80,18 @@ class DPS_ViewMusic(DP_View):
 		# first we have to turn off filtermode or the keypress that is needed to refresh function names will be interpreted as filter action
 		self.toggleFilterMode(quit=True)
 
-		# first we call the the rest of the onEnter from super
 		super().onLeave()
 
-		# first restore Elements
-		self.restoreElementsInViewStep()
+		if self.viewStep >= 0:  # else the screen is closed
+			self.restoreElementsInViewStep()
+			self.refresh()
 
-		self.initFilterMode()
-
-		# we do the refresh here to be able to handle directory content
-		self.refresh()
+			if self.startWithFilterMode:
+				self.onKey4()
 
 	def onEnter(self):
 		# first we have to turn off filtermode or the keypress that is needed to refresh function names will be interpreted as filter action
 		self.toggleFilterMode(quit=True)
 
-		# first we call the the rest of the onEnter from super
+		self.fromDirectory = self.isFolder
 		super().onEnter()

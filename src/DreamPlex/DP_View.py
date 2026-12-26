@@ -20,34 +20,26 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import os
-
-from os import walk
-from os.path import join
+from os import remove, walk
+from os.path import exists, join
 from random import shuffle
+from urllib.parse import quote_plus
 
-from enigma import eTimer
+from enigma import ePicLoad, eServiceReference, eTimer
 
 from Components.ActionMap import HelpableActionMap
-from Components.Label import Label
+from Components.AVSwitch import AVSwitch
 from Components.config import config
-from Components.Pixmap import Pixmap, MultiPixmap
+from Components.Label import Label
+from Components.Pixmap import MultiPixmap, Pixmap
 from Components.ProgressBar import ProgressBar
 from Components.ScrollLabel import ScrollLabel
-from Components.AVSwitch import AVSwitch
 from Components.Sources.List import List
 
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from Tools.Directories import fileExists
-
-from enigma import eServiceReference
-from enigma import ePicLoad
-
-
-from urllib.parse import quote_plus
-
 
 from .DP_Settings import DPS_Settings
 from .DP_Server import DPS_Server
@@ -60,7 +52,7 @@ from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElement
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
 from .DP_ThreeD import threeD
-from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
+from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 from .DP_Config import defaultSkinsFolderPath
@@ -73,12 +65,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	ON_CLOSED_CAUSE_CHANGE_VIEW_FORCE_UPDATE = 3
 
 	onNumberKeyLastChar = "#"
-	returnTo = None
-	currentEntryDataDict = {}
-	currentIndexDict = {}
-	currentTagTypeDict = {}
 	showMedia = False
-	showDetail = False
 	isFolder = False
 	forceUpdate = False
 	lastTagType = None
@@ -100,13 +87,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	image_prefix = ""
 	whatPoster = None
 	whatBackdrop = None
-	myParams = None
 	seenUrl = None
 	unseenUrl = None
-	deleteUrl = None
 	refreshUrl = None
 	details = None
-	extraData = None
 	context = None
 	resetPoster = True
 	resetBackdrop = True
@@ -118,25 +102,22 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	EXpicloadBackdrop = None
 	EXscale = None
 	playTheme = False
-	startPlaybackNow = False
 	changePoster = True
 	changeBackdrop = True
 	fastScroll = False
 	viewStep = 0  # we use this to know the steps we did to store the changes form subviews
-	viewChangeStorage = {}  # we use this to save changed value if we have subViews
+	pendingLoad = None  # the list that is on its way after an OK, EXIT drops it
 	loadedStillPictureLib = False  # until we do not know if we can load the libs it will be false
 	usedStillPicture = False
 	refreshTimer = None  # initial value to stay agile in list of media
 	selection = None  # this stores the current list entry of list
-	leaving = False  # we use this to know if we are going deeper into the lib or leaving e.g. show - season - episode
 
-	playerData = {}  # inital playerData dict
-	currentQueuePosition = 0  # this is the current selection id
+	seen = False  # the selected title
+	watchStateChanged = False
 	detailsPaneVisible = False  # is shortDescription or details visible
 	autoPlayMode = False
 	resumeMode = True
 	currentFunctionLevel = "1"
-	currentService = None
 	miniTvInUse = False
 	keyOneDisabled = False
 	filterMode = False
@@ -144,8 +125,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	themeMusicIsRunning = False
 	lastPlayedTheme = None
 	filterableContent = False
-	subtitlesList = None
-	subtitleData = None
 
 	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
 		"""
@@ -198,13 +177,14 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.noneDirectoryElementsList = getNoneDirectoryElements()
 		self.directoryElementsList = getDefaultDirectoryElementsList()
 
-		# Initialise library list
-		myList = []
-		self["listview"] = List(myList, True)
+		self.currentEntryDataDict = {}  # viewStep: its list
+		self.currentIndexDict = {}  # viewStep: where the cursor was
+		self.mediaContainers = {}  # viewStep: the header of its list
+		self.viewChangeStorage = {}  # viewStep: what its subView changed, as it was before
 
-		self.seenPng = None
-		self.unseenPng = None
-		self.startedPng = None
+		# Initialise library list, the keys work on it before the first answer
+		self.listViewList = self.beforeFilterListViewList = []
+		self["listview"] = List([], True)
 
 		self["actions"] = HelpableActionMap(self, "DP_View",
 		{
@@ -234,8 +214,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self.guiElements = getGuiElements()
 
-		# set navigation values
-
 		# get needed config parameters
 		self.mediaPath = config.plugins.dreamplex.mediafolderpath.value
 		self.fastScroll = config.plugins.dreamplex.fastScroll.value
@@ -254,9 +232,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self["totalLabel"] = Label()
 		self["totalLabel"].setText(_("Total:"))
 		self["total"] = Label()
-
-		self["number_key_popup"] = Label()
-		self["number_key_popup"].hide()
 
 		self["paginationLabel"] = Label()
 		self["paginationLabel"].setText(_("Pages:"))
@@ -389,7 +364,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self["videoResolution"] = Label()
 		self["videoResolutionLabel"] = Label()
-		self["videoResolutionLabel"].setText(_("Resultion:"))
+		self["videoResolutionLabel"].setText(_("Resolution:"))
 
 		self["audioCodec"] = Label()
 		self["audioCodecLabel"] = Label()
@@ -436,6 +411,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# stop the busy spinner timer if the screen is closed mid-load
 		self.onClose.append(self.stopBusy)
+		self.onClose.append(self.forgetSavedLists)
 
 		# on layout finish we have to do some stuff
 		self.onLayoutFinish.append(self.setPara)
@@ -445,9 +421,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.onFirstExecBegin.append(self.getViewListData)
 
 	def setCustomTitle(self):
-		self.myTitle = _(self.libraryName)
-		self.myTitle = self.myTitle[0].upper() + self.myTitle[1:]
-		self.setTitle(_(self.myTitle))
+		self.setTitle(_(self.libraryName.capitalize()))  # Movies, Shows, Music, Mixed
 
 	def setPara(self):
 		"""
@@ -465,11 +439,12 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		printl(f"self.itemsPerPage: {self.itemsPerPage}", self, "D")
 
 	def getViewListData(self):
-		# we have to initialize here as well
-		self.viewStep = 0
+		while self.viewStep > 0:  # a refresh from further down begins at the top again
+			self.viewStep -= 1
+			self.restoreElementsInViewStep()
 		self.currentEntryDataDict = {}
 		self.currentIndexDict = {}
-		self.currentTagTypeDict = {}
+		self.mediaContainers = {}
 
 		self._load()
 
@@ -480,21 +455,28 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self["shortDescription"].pageDown()
 
 	def onKeyOk(self):
-		self.onEnter()
+		# a second OK before the list is there would count one more level
+		if self.pendingLoad is None:
+			self.onEnter()
 
 	def onKeyCancel(self):
 		self.onLeave()
 
 	def onKeyInfo(self):
+		# for this title only, the next one is shown fast again
 		self.showMedia = True
 		self.refresh()
+		self.showMedia = False
 
 	def onKeyMenu(self):
-		pass
+		if self["listview"].getCurrent() is not None:  # else it is still loading
+			self.displayOptionsMenu()
 
 	def onKeyVideo(self):
 		if self.serverConfig.loadExtraData.value == "1":
 			selection = self["listview"].getCurrent()
+			if selection is None or "ratingKey" not in selection[1]:  # still loading, or a folder
+				return
 			media_id = selection[1]['ratingKey']
 			server = selection[1]['server']
 
@@ -516,68 +498,46 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			try:
 				from Plugins.Extensions.YTTrailer.plugin import YTTrailer
 				ytTrailer = YTTrailer(self.session)
-				ytTrailer.showTrailer(encodeThat(self.details.get("title", " ")))
+				ytTrailer.showTrailer(self.details.get("title", " "))
 			except Exception:
 				printl("YTTrailer not found", self, "D")
 
 	def selectMedia(self, count, options, server):
-		#if we have two or more extras then present a screen
+		# if we have two or more extras then present a screen
 		self.options = options
 		self.server = server
 		if not self.options:
 			self.session.open(MessageBox, (_("No extras found ...\n\nPress exit to return.")), MessageBox.TYPE_INFO)
 		else:
+			functionList = [((x[1] or _("Trailer")).split("/")[-1], index, x[0], x[5]) for index, x in enumerate(self.options)]
 			if count > 1:
-				printl("we have more than one playable part ...", self, "I")
-				indexCount = 0
-				functionList = []
-
-				for items in self.options:
-					printl(f"item: {items}", self, "D")
-					if items[1] is not None:
-						name = items[1].split('/')[-1]
-						url = items[0]
-						ratingKey = items[5]
-
-					printl(f"name {name}", self, "D")
-					functionList.append((name, indexCount, url, ratingKey))
-					indexCount += 1
-
 				self.session.openWithCallback(self.setSelectedMedia, ChoiceBox, title=_("Select media to play"), list=functionList)
-
 			else:
-				# a single extra (the usual case: one trailer) never played
-				# because setSelectedMedia() bailed out on choice=None
-				items = self.options[0]
-				self.setSelectedMedia((items[1], 0, items[0], items[5]))
+				self.setSelectedMedia(functionList[0])
 
 	def setSelectedMedia(self, choice=None):
-		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
 		printl(f"choice: {choice}", self, "D")
 
 		if choice is not None:
-			http = self.plexInstance.http
-			if str(choice[2]).startswith("http"):
-				# cloud-hosted extras come with an absolute URL already
-				url = str(choice[2])
-			else:
-				url = f"{http}://{self.server}{choice[2]}"
+			plexInstance = self.plexInstance
+			address = f"{plexInstance.http}://{self.server}"
 			ratingKey = choice[3]
+			# cloud-hosted extras come with an absolute URL already
+			url = str(choice[2]) if str(choice[2]).startswith("http") else f"{address}{choice[2]}"
 
-			printl(f"url: {url}", self, "D")
-			printl(f"ratingKey: {ratingKey}", self, "D")
-			isExtraData = ratingKey, url
+			def onTitle(library, error):
+				if not self.execing:  # something else was opened meanwhile
+					return
+				if library and library[0]:
+					from .DP_Player import DP_Player  # see startPlayer()
+					self.themeMusicIsRunning = False
+					# "1": a trailer is always streamed
+					self.session.open(DP_Player, library[0], 0, "Mixed", False, False, "1", isExtraData=(ratingKey, url))
+				else:
+					printl(f"could not load the extra: {error}", self, "W")
+					self.session.open(MessageBox, (_("No extras found ...\n\nPress exit to return.")), MessageBox.TYPE_INFO)
 
-			url = f"{http}://{self.server}/library/metadata/{ratingKey}"
-			listViewList, mediaContainer = self.plexInstance.getMoviesFromSection(url)
-			autoPlayMode = False
-			resumeMode = False  # this is always false because we are in extradata here
-			playbackMode = str(1)  # because we are a trailer we override to streamed self.serverConfig.playbackType.value
-			currentIndex = 0
-			libraryName = "Mixed"
-			forceResume = False
-
-			self.session.open(DP_Player, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=forceResume, isExtraData=isExtraData)
+			runInThread(lambda: plexInstance.getMoviesFromSection(f"{address}/library/metadata/{ratingKey}"), onTitle, screen=self)
 
 	def myCallback(self, stillPlaying):
 		if stillPlaying[0]:  # Bool
@@ -609,7 +569,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			entry = self.listViewList[index]
 			entryData = entry[1]
 
-			if "ratingKey" not in entryData or "server" not in entryData:
+			if not (entryData.get("ratingKey") and entryData.get("server")):
 				printl("no ratingKey/server in entry, skipping marker refresh", self, "D")
 				return
 
@@ -670,6 +630,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 			# the pickle cache of this section is stale now
 			self.forceUpdate = True
+			self.watchStateChanged = True
 		except Exception as e:
 			printl(f"could not refresh entry view state: {e}", self, "W")
 
@@ -718,11 +679,22 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		return visibleIndex
 
+	def askAboutTitle(self, question, onAnswer):
+		"""
+		@param question: callable(server, ratingKey), a request to the server
+		@param onAnswer: callable(server, ratingKey, answer), if nothing else was opened meanwhile
+		"""
+		selection = self["listview"].getCurrent()
+		# a show, a season or a folder has no tracks to choose from
+		if selection is not None and selection[1].get("tagType") in ("Video", "Track") and "ratingKey" in selection[1]:
+			server, media_id = selection[1]["server"], selection[1]["ratingKey"]
+			runInThread(lambda: question(server, media_id), lambda answer, error: onAnswer(server, media_id, answer or []) if self.execing else None, screen=self)
+
 	def onKeyAudio(self):
-		self.displayAudioMenu()
+		self.askAboutTitle(Singleton().getPlexInstance().getAudioById, self.displayAudioMenu)
 
 	def onKeyText(self):
-		self.displaySubtitleMenu()
+		self.askAboutTitle(Singleton().getPlexInstance().getSubtitlesById, self.displaySubtitleMenu)
 
 	def onKeyLeft(self):
 		self.onPreviousPage()
@@ -752,14 +724,14 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		# is the signature of this bug. (Found by the DreamFin fork.)
 		self.setColorFunction(color="blue", level="1", functionList=(_("playback mode '%s'") % self.playbackModes[self.configuredPlaybackMode][1], self.togglePlaybackMode))
 
-		self.setColorFunction(color="red", level="2", functionList=(_("View '") + str(self.currentViewName) + " '", self.onToggleView))
+		self.setColorFunction(color="red", level="2", functionList=(_("View '%s'") % self.currentViewName, self.onToggleView))
 		self.setColorFunction(color="green", level="2", functionList=("", self.toggleFastScroll))  # name is empty because we set it dynamical
 		self.setColorFunction(color="yellow", level="2", functionList=(_("refresh Library"), self.initiateRefresh))
 		self.setColorFunction(color="blue", level="2", functionList=(_("show 'Details'"), self.toggleDetails))
 
 		self.setColorFunction(color="red", level="3", functionList=(_("Server Settings"), self.showServerSettings))
 		self.setColorFunction(color="green", level="3", functionList=(_("Plex Settings"), self.showGeneralSettings))
-		self.setColorFunction(color="yellow", level="3", functionList=(_("delete Medias"), self.deleteMedias))
+		self.setColorFunction(color="yellow", level="3", functionList=(_("delete Media"), self.deleteMedias))
 		self.setColorFunction(color="blue", level="3", functionList=(_("use for Mapping"), self.useForMappingHelper))
 
 		self.setColorFunction(color="red", level="4", functionList=("", self.leaveFilterMode))  # name is empty because we set it dynamical
@@ -770,13 +742,12 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.alterColorFunctionNames(level="1")
 
 	def deleteMedias(self):
-		from os import remove
+		for picture in (self.whatPoster, self.whatBackdrop):
+			# on a folder it is a picture of the skin
+			if picture and picture.startswith(self.mediaPath) and exists(picture):
+				remove(picture)
 
-		remove(self.whatPoster)
-		remove(self.whatBackdrop)
-
-		text = "Successfully removed images!"
-		self.session.open(MessageBox, _("\n%s") % text, MessageBox.TYPE_INFO)
+		self.session.open(MessageBox, _("\n%s") % _("Successfully removed images!"), MessageBox.TYPE_INFO)
 
 	def useForMappingHelper(self):
 		"""Looks for the selected file on the receiver, which can take a while."""
@@ -849,14 +820,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self[f"btn_{color}Text"].setText(_("playmode 'single'"))
 
 	def togglePlayMode(self):
-		color = "red"
-
-		if self.autoPlayMode:
-			self.autoPlayMode = False
-			self[f"btn_{color}Text"].setText(_("playmode 'single'"))
-		else:
-			self.autoPlayMode = True
-			self[f"btn_{color}Text"].setText(_("playmode 'multi'"))
+		self.autoPlayMode = not self.autoPlayMode
+		self.initPlayMode()
 
 	def initResumeMode(self):
 		color = "green"
@@ -867,14 +832,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self[f"btn_{color}Text"].setText(_("resume 'Off'"))
 
 	def toggleResumeMode(self):
-		color = "green"
-
-		if self.resumeMode:
-			self.resumeMode = False
-			self[f"btn_{color}Text"].setText(_("resume 'Off'"))
-		else:
-			self.resumeMode = True
-			self[f"btn_{color}Text"].setText(_("resume 'On'"))
+		self.resumeMode = not self.resumeMode
+		self.initResumeMode()
 
 		# we have to reset here to force changes on the screen that are fastscroll related
 		self.lastTagType = None
@@ -889,16 +848,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self["infoLabel"].hide()
 
 	def toggleFastScroll(self):
-		color = "green"
-
+		self.fastScroll = not self.fastScroll
+		self.initFastScroll()
 		if self.fastScroll:
-			self.fastScroll = False
-			self[f"btn_{color}Text"].setText(_("fastScroll 'Off'"))
-			self["info"].hide()
-			self["infoLabel"].hide()
-		else:
-			self.fastScroll = True
-			self[f"btn_{color}Text"].setText(_("fastScroll 'On'"))
 			self["info"].show()
 			self["infoLabel"].show()
 			self["miniTv"].hide()
@@ -993,6 +945,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.session.open(DPS_Settings)
 
 	def executeLibraryFunction(self):
+		if self.selection is None:  # the first list is still loading
+			return
 		if self.seen:
 			self.markUnwatched()
 		else:
@@ -1062,95 +1016,50 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.onNumberKey(4)
 
 	def onKey5(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(5)
 
 	def onKey6(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(6)
 
 	def onKey7(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(7)
 
 	def onKey8(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(8)
 
 	def onKey9(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(9)
 
 	def onKey0(self):
-		if not self.filterMode:
-			pass
-
-		else:
+		if self.filterMode:
 			self.onNumberKey(0)
 
 	def onKeyBlueLong(self):
 		pass
 
 	def onToggleView(self):
-		if config.plugins.dreamplex.useBackdropVideos.value and self.loadedStillPictureLib:
-			self.stopBackdropVideo()
-		cause = (DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, )
-		self.leaveNow(cause)
+		self.leaveNow((DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, ))
+
+	# the listbox has moved the cursor already
 
 	def onNextEntry(self):
-		# reset subtitlesList
-		self.subtitlesList = None
-
 		self.refresh()
 
 	def onPreviousEntry(self):
-		# reset subtitlesList
-		self.subtitlesList = None
-
 		self.refresh()
 
 	def onNextPage(self):
-		itemsTotal = self["listview"].count()
-		index = self["listview"].getIndex()
-
-		if index >= itemsTotal:
-			index = itemsTotal - 1
-		self["listview"].setIndex(index)
-
-		# reset subtitlesList
-		self.subtitlesList = None
-
 		self.refresh()
 
 	def onPreviousPage(self):
-		index = self["listview"].getIndex()
-
-		if index < 0:
-			index = 0
-		self["listview"].setIndex(index)
-
-		# reset subtitlesList
-		self.subtitlesList = None
-
 		self.refresh()
 
 	def onEnter(self):
-		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
 		self.lastTagType = None
 
 		selection = self["listview"].getCurrent()
@@ -1174,23 +1083,29 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				if config.plugins.dreamplex.useBackdropVideos.value and self.loadedStillPictureLib:
 					self.stopBackdropVideo()
 
-				currentIndex = self["listview"].getIndex()
+				listViewList, currentIndex = self.listViewList, self["listview"].getIndex()
 
-				if self.sessionData and str(self.sessionData[2]) == str(self.listViewList[int(currentIndex)][1]['ratingKey']):
-					self.session.openWithCallback(self.myCallback, DP_Player, self.listViewList, currentIndex, self.libraryName, self.autoPlayMode, self.resumeMode, self.playbackMode, sessionData=self.sessionData)
+				if self.sessionData and str(self.sessionData[2]) == str(entryData.get("ratingKey")):
+					self.startPlayer(listViewList, currentIndex, sessionData=self.sessionData)
+				elif self.serverConfig.useForcedSubtitles.value and self.serverConfig.playbackType.value == "2":
+					self.askAboutTitle(
+						lambda server, ratingKey: Singleton().getPlexInstance().getSelectedSubtitleDataById(server, ratingKey, True),
+						lambda server, ratingKey, subtitleData: self.startPlayer(listViewList, currentIndex, subtitleData=subtitleData or None))
 				else:
-					if self.serverConfig.useForcedSubtitles.value and self.serverConfig.playbackType.value == "2":
-						self.subtitleData = Singleton().getPlexInstance().getSelectedSubtitleDataById(entryData["server"], entryData["ratingKey"], True)  # mh : pass in forcedOnly
-						printl(f"mh: setting subtitleData={self.subtitleData}", self, "D")
-
-					self.session.openWithCallback(self.myCallback, DP_Player, self.listViewList, currentIndex, self.libraryName, self.autoPlayMode, self.resumeMode, self.playbackMode, subtitleData=self.subtitleData)
+					self.startPlayer(listViewList, currentIndex)
 
 			else:
-				# save index here because user moved around for sure
-				self.currentIndexDict[self.viewStep] = self["listview"].getIndex()
+				# save index here because user moved around for sure. EXIT brings
+				# the whole list back, also when a letter filter is active now
+				self.currentIndexDict[self.viewStep] = next((index for index, row in enumerate(self.beforeFilterListViewList) if row[1] is entryData), 0)
 
 				self.viewStep += 1
 				self._load(entryData)
+
+	def startPlayer(self, listViewList, currentIndex, **kwargs):
+		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
+		self.themeMusicIsRunning = False  # the film takes its place
+		self.session.openWithCallback(self.myCallback, DP_Player, listViewList, currentIndex, self.libraryName, self.autoPlayMode, self.resumeMode, self.playbackMode, **kwargs)
 
 	def toggleDetails(self):
 		if self.detailsPaneVisible:
@@ -1240,18 +1155,17 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self[f"{elementName}Label"].hide()
 
 	def onLeave(self):
+		if self.pendingLoad is not None:
+			# the list on the screen is still the one OK was pressed on. Shown
+			# now, the answer would take the place of the level above
+			self.pendingLoad = None
+			self.stopBusy()
+
 		# first decrease by one
 		self.viewStep -= 1
 
-		printl(f"returnTo: {self.returnTo}", self, "D")
-
 		if self.detailsPaneVisible:
 			self.hideDetails()
-
-		if config.plugins.dreamplex.playTheme.value:
-			printl("stoping theme playback", self, "D")
-			if self.themeMusicIsRunning:
-				self.session.nav.stopService()
 
 		if self.viewStep >= 0:
 			restoredList = self.currentEntryDataDict[self.viewStep]
@@ -1264,6 +1178,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			# IndexError and takes enigma2 down with it.
 			self.listViewList = restoredList
 			self.beforeFilterListViewList = restoredList
+			self.mediaContainer = self.mediaContainers.get(self.viewStep, {})
 
 			if self.filterMode:
 				self.toggleFilterMode(quit=True)
@@ -1273,10 +1188,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				self.details = self.selection[1]
 				self.context = self.selection[2]
 
-			if self.viewStep >= 1:
-				self.leaving = False
-			else:
-				self.leaving = True
 		else:
 			self.leaveNow()
 
@@ -1285,18 +1196,24 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if self.loadedStillPictureLib:
 			self.stopBackdropVideo()
 
+		if self.themeMusicIsRunning:
+			self.session.nav.stopService()
+
 		if self.viewStep <= 0:
 			libraryMemory.setTitle(self["listview"].getCurrent())
 		elif self.currentEntryDataDict.get(0):  # the other view is wanted from a season
 			libraryMemory.setTitle(self.currentEntryDataDict[0][self.currentIndexDict[0]])
 		libraryMemory.save()
 
-		# this seems to be uneeded
-		# if not config.plugins.dreamplex.stopLiveTvOnStartup.value and cause is None:
 		if cause is not None:
 			self.close(cause)
 		else:
 			self.close()
+
+	def forgetSavedLists(self):
+		"""The next visit would show the marks of before."""
+		if self.watchStateChanged:
+			libraryMemory.forgetSavedLists()
 
 	def _load(self, entryData=None):
 		printl(f"entryData: {entryData}", self, "D")
@@ -1322,7 +1239,15 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				pass
 		self.startBusy()
 
-		runInThread(lambda: self.loadLibrary(entryData, forceUpdate), self.onLibraryLoaded, screen=self)
+		load = self.pendingLoad = object()
+		loadLibrary = self.loadLibrary
+
+		def onDone(libraryDataArr, error):
+			if self.pendingLoad is load:  # else EXIT or a refresh came first
+				self.pendingLoad = None
+				self.onLibraryLoaded(libraryDataArr, error)
+
+		runInThread(lambda: loadLibrary(entryData, forceUpdate), onDone, screen=self)
 
 	def onLibraryLoaded(self, libraryDataArr, error):
 		# the background request is done: drop the busy spinner (updateList
@@ -1332,17 +1257,18 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if error is not None:
 			printl(f"error while loading library: {error}", self, "E")
 
-		if not libraryDataArr:
+		if not libraryDataArr or not libraryDataArr[0]:
 			printl("no library data", self, "W")
 			self.session.open(MessageBox, _("\n%s") % _("No data in this section!"), MessageBox.TYPE_INFO)
-			self.leaveNow()
+			if self.viewStep > 0:  # back to the list OK was pressed on
+				self.onLeave()
+			else:
+				self.leaveNow()
 
 			return
 
 		# this is the content for the list (must be tuple no dict)
 		self.libraryData = libraryDataArr[0]
-
-		# enable this only if you realy need the information for debuging
 
 		# we need to do this because since we save cache via pickle the seen pic object cant be saved anymore
 		self.listViewList = self.alterViewStateInList(self.libraryData)
@@ -1354,6 +1280,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# we save the list to be able to restore
 		self.currentEntryDataDict[self.viewStep] = self.listViewList
+		self.mediaContainers[self.viewStep] = self.mediaContainer
+		self.viewChangeStorage.pop(self.viewStep, None)
 
 		# now just refresh list
 		self.updateList(libraryMemory.getIndex(self.listViewList) if self.viewStep == 0 else None)
@@ -1366,29 +1294,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.onKey4()
 
 	def alterViewStateInList(self, listViewList):
-		newList = []
+		icons = {"seen": self.seenPic, "started": self.startedPic, "unseen": self.unseenPic}
 		undefinedIcon = loadPicture(f"{defaultSkinsFolderPath}/default/images/picreset.png")
-
-		for listViewEntry in listViewList:
-			viewState = str(listViewEntry[3])
-
-			if listViewEntry is not None:
-				if viewState == 'seen':
-					viewState = self.seenPic
-
-				elif viewState == 'started':
-					viewState = self.startedPic
-
-				elif viewState == 'unseen':
-					viewState = self.unseenPic
-
-				else:
-					viewState = undefinedIcon
-
-			content = (listViewEntry[0], listViewEntry[1], listViewEntry[2], viewState, listViewEntry[4])
-			newList.append(content)
-
-		return newList
+		return [(x[0], x[1], x[2], icons.get(str(x[3]), undefinedIcon), x[4]) for x in listViewList]
 
 	def updateList(self, myIndex=None):
 		self["listview"].setList(self.listViewList)
@@ -1420,7 +1328,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.selection = self["listview"].getCurrent()
 
 		if self.selection is not None:
-			printl(f"selection: {self.selection}", self, "D")
 			self.tagType = self.selection[1]['tagType']
 			self.type = self.selection[1]['type']
 
@@ -1433,18 +1340,11 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				self.isFolder = False
 				if self.currentFunctionLevel == "2":
 					self.showRefreshFunction()
-			printl(f"isFolder: {self.isFolder}", self, "D")
 
 			# we are a xml directory tag
 			if self.tagType != "Directory":
 				self.handleViewStateInformation()
 
-		printl(f"fastScroll: {self.fastScroll}", self, "D")
-		printl(f"self.viewParams: {self.viewParams}", self, "D")
-
-		printl(f"showMedia: {self.showMedia}", self, "D")
-
-		if self.selection is not None:
 			self.details = self.selection[1]
 			self.context = self.selection[2]
 			self.showOnDisplay(self.details)
@@ -1461,7 +1361,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				if self.fastScroll:
 					self.resetGuiElementsInFastScrollMode()
 				else:
-					self.initFastScroll()
+					self["info"].hide()
+					self["infoLabel"].hide()
 
 				# to avoid unneeded skin changes we check here if the type is equal to the last one
 				if self.tagType != self.lastTagType:
@@ -1501,14 +1402,11 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.handlePictures()
 
 		else:
-			self["title"].setText("no data retrieved")
-			self["shortDescription"].setText("no data retrieved")
+			self["title"].setText(_("No data in this section!"))
+			self["shortDescription"].setText("")
 
 	def handleViewStateInformation(self):
-		self.seen = False
-		if "viewCount" in self.selection[1]:
-			if int(self.selection[1]["viewCount"]) > 0:
-				self.seen = True
+		self.seen = int(self.selection[1].get("viewCount") or 0) > 0
 
 		if self.currentFunctionLevel == "1":
 			self.refreshFunctionName()
@@ -1516,10 +1414,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	def refreshFunctionName(self, noInit=False):
 		color = "yellow"
 
-		if self.seen:
-			viewStateName = "set 'Unseen'"
-		else:
-			viewStateName = "set 'Seen'"
+		viewStateName = _("set 'Unseen'") if self.seen else _("set 'Seen'")
 
 		if not noInit:
 			self.initPlayMode()
@@ -1539,21 +1434,24 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self["duration"].setText(durationToTime(duration))
 
 	def setMediaFunctions(self):
-		if self.context is not None:
-			# lets set the urls for context functions of the selected entry
-			self.seenUrl = self.context.get("watchedURL", None)
-			self.unseenUrl = self.context.get("unwatchURL", None)
-			self.deleteUrl = self.context.get("deleteURL", None)
-			self.refreshUrl = self.context.get("libraryRefreshURL", None)
-			printl(f"seenUrl: {self.seenUrl}", self, "D")
-			printl(f"unseenUrl: {self.unseenUrl}", self, "D")
-			printl(f"deleteUrl: {self.deleteUrl}", self, "D")
-			printl(f"refreshUrl: {self.refreshUrl}", self, "D")
+		# lets set the urls for context functions of the selected entry. One
+		# without them must not keep those of the title before
+		context = self.context or {}
+		self.seenUrl = context.get("watchedURL", None)
+		self.unseenUrl = context.get("unwatchURL", None)
+		self.refreshUrl = context.get("libraryRefreshURL", None)
+
+	def getMedia(self):
+		"""@return: the first version of the selected title, empty for one without a file"""
+		return (self.details.get("mediaDataArr") or [{}])[0]
+
+	def setTechnicalDetails(self):
+		media = self.getMedia()
+		for name in ("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec"):
+			self[name].setText(media.get(name, " - "))
+		self["file"].setText((media.get("Parts") or [{}])[0].get("file", " - "))
 
 	def unsetFromDirectoryMode(self):
-		# we need those for fastScroll
-		# this prevents backdrop load on next item
-		self.showMedia = False
 		self.changeBackdrop = True
 
 		self["backdrop"].show()
@@ -1581,24 +1479,12 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			if self.miniTvInUse:
 				self["miniTv"].hide()
 
-		self["title"].setText("Directory")
-		self["tag"].setText("Name:")
-		title = self.details.get("title", " ")
-		title = title
-		self["shortDescription"].setText(title)
+		self["title"].setText(_("Directory:"))
+		self["tag"].setText(_("Name:"))
+		self["shortDescription"].setText(self.details.get("title", " "))
 
 		self.whatPoster = f"{defaultSkinsFolderPath}/default/images/cover-movie-fs8.png"
 		self["poster"].show()
-
-	def showVideoDetails(self):
-		self.toggleElementVisibilityWithLabel("writer")
-		self.toggleElementVisibilityWithLabel("director")
-		self.toggleElementVisibilityWithLabel("cast")
-
-	def hideVideoDetails(self):
-		self.toggleElementVisibilityWithLabel("writer", "hide")
-		self.toggleElementVisibilityWithLabel("director", "hide")
-		self.toggleElementVisibilityWithLabel("cast", "hide")
 
 	def hideRefreshFunction(self):
 		self["btn_yellow"].hide()
@@ -1626,9 +1512,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			if self.changeBackdrop:
 				# check if showiframe lib loaded ...
 				if self.loadedStillPictureLib and "ratingKey" in self.details:
-					printl(f"self.loadedStillPictureLib: {self.loadedStillPictureLib}", self, "D")
-
-					#first we need to remove the file extension
+					# first we need to remove the file extension
 					myFileWoExtension = self.whatBackdrop[:-4]
 
 					# now add the m1v file extension
@@ -1643,14 +1527,12 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 					printl(f"backdropMovie: {backdropMovie}", self, "D")
 
 					# check if the backdrop m1v exists
-					if os.access(backdropMovie, os.F_OK):
-						printl("yes", self, "D")
+					if exists(backdropMovie):
 						self["miniTv"].show()
 						self["stillPicture"].setStillPicture(backdropMovie)
 						self["backdrop"].hide()
 						self.usedStillPicture = True
 					else:
-						printl("no", self, "D")
 						self["miniTv"].hide()
 						self["backdrop"].show()
 
@@ -1698,8 +1580,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		printl("showing backdrop with timeout ...", self, "D")
 		# we use this to give enough time to jump through the list before we start encoding pics and reading all the data that have to be switched = SPEEDUP :-)
-		self.refreshTimer = eTimer()
-		self.refreshTimer.callback.append(self.showBackdrop)
+		if self.refreshTimer is None:
+			self.refreshTimer = eTimer()
+			self.refreshTimer.callback.append(self.showBackdrop)
 		self.refreshTimer.start(500, True)
 
 	def handleNavigationData(self):
@@ -1727,9 +1610,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.session.openWithCallback(self.displayOptionsMenuCallback, ChoiceBox, title=_("Media Functions"), list=functionList)
 
 	def playShuffled(self):
-		from .DP_Player import DP_Player  # see onEnter()
+		from .DP_Player import DP_Player  # see startPlayer()
 		titles = [x for x in self.listViewList if x[1].get("tagType") in ("Video", "Track")]
 		shuffle(titles)
+		self.themeMusicIsRunning = False
 		self.session.openWithCallback(self.onShuffledClosed, DP_Player, titles, 0, self.libraryName, True, False, self.playbackMode)
 
 	def onShuffledClosed(self, stillPlaying):
@@ -1745,17 +1629,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		printl(f"choice: {choice[1]}", self, "D")
 
 		if choice[1].fnc:
-			printl("5", self, "D")
 			choice[1].fnc()
-
-	def getSubtitleList(self):
-		if self.subtitlesList is None:
-			selection = self["listview"].getCurrent()
-
-			self.media_id = selection[1]['ratingKey']
-			self.server = selection[1]['server']
-
-			self.subtitlesList = Singleton().getPlexInstance().getSubtitlesById(self.server, self.media_id)
 
 	def choiceBoxHeading(self, text):
 		"""What to hand a ChoiceBox so that the window is headed with text,
@@ -1775,122 +1649,72 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			pass
 		return {}
 
-	def displaySubtitleMenu(self):
-		self.getSubtitleList()
-
+	def displaySubtitleMenu(self, server, media_id, subtitlesList):
 		functionList = []
 
-		for item in self.subtitlesList:
-			languageText = item.get('language')
-			languageText = languageText
-			myFormat = item.get("myFormat", None)
-			if myFormat:
-				formatText = f" ({myFormat})"
-			else:
-				formatText = ""
+		for item in subtitlesList:
+			name = item.get("language")
+			if item.get("myFormat"):
+				name += f" ({item['myFormat']})"
+			if item["forced"]:
+				name += f" {_('forced')}"
+			if item.get("selected"):
+				name += f" => {_('enabled')}"
 
-			forced = item['forced']
-			if forced:
-				forcedText = " forced"
-			else:
-				forcedText = ""
+			functionList.append((name, media_id, item.get("languageCode", ""), item.get("id", ""), server, item.get("partid", ""), item.get("selected")))
 
-			selected = item.get('selected', None)
-			if selected:
-				enabledText = " => enabled"
-			else:
-				enabledText = ""
-
-			name = languageText + formatText + forcedText + enabledText
-
-			sub_id = item.get('id', "")
-			languageCode = item.get('languageCode', "")
-			part_id = item.get('partid', "")
-
-			functionList.append((name, self.media_id, languageCode, sub_id, self.server, part_id, selected))
-
-		selection = 0
-		for i in range(len(functionList)):
-			if functionList[i][6] == "1":
-				selection = i
-				break
+		selection = next((index for index, x in enumerate(functionList) if x[6] == "1"), 0)
 
 		self.session.openWithCallback(self.displaySubtitleMenuCallback, ChoiceBox, title=_("Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"), list=functionList, selection=selection, **self.choiceBoxHeading(_("Subtitles")))
 
-	def displayAudioMenu(self):
-		selection = self["listview"].getCurrent()
-
-		media_id = selection[1]['ratingKey']
-		server = selection[1]['server']
-
+	def displayAudioMenu(self, server, media_id, audioList):
 		functionList = []
 
-		audioList = Singleton().getPlexInstance().getAudioById(server, media_id)
-
 		for item in audioList:
+			name = item.get("language")
+			if item.get("selected") == "1":
+				name = f"{name} [{_('Currently Enabled')}]"
 
-			selected = item.get('selected', "")
-			name = item.get('language')
-			name = name
-			if selected == "1":
-				name = f"{name} [Currently Enabled]"
+			functionList.append((name, media_id, item.get("languageCode", ""), item.get("id", ""), server, item.get("partid", ""), item.get("selected", "")))
 
-			stream_id = item.get('id', "")
-			languageCode = item.get('languageCode', "")
-			part_id = item.get('partid', "")
-
-			functionList.append((name, media_id, languageCode, stream_id, server, part_id, selected))
-
-		selection = 0
-		for i in range(len(functionList)):
-			if functionList[i][6] == "1":
-				selection = i
-				break
+		selection = next((index for index, x in enumerate(functionList) if x[6] == "1"), 0)
 
 		self.session.openWithCallback(self.displayAudioMenuCallback, ChoiceBox, title=_("Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"), list=functionList, selection=selection, **self.choiceBoxHeading(_("Audio tracks")))
 
 	def markUnwatched(self):
-		self.forceUpdate = True
-
-		# tell the server in the background: the icon is patched locally
-		# anyway, so there is no reason to freeze the GUI for the answer
-		fireAndForget(lambda url=self.unseenUrl: Singleton().getPlexInstance().doRequest(url))
-
-		currentIndex = self["listview"].getIndex()
-		currentSelection = self["listview"].getCurrent()
-		myList = list(currentSelection)
-		myList[3] = self.unseenPic
-		myList[1]["viewCount"] = 0
-		# in the unfiltered list too, or clearing a letter filter brings
-		# the old icon back
-		self.replaceListEntry(myList[1], tuple(myList))
-		# modifyEntry does not repaint the row everywhere, rebuild the list
-		self.updateList(myIndex=currentIndex)
-
-		self.seen = False
-
-		self.refreshFunctionName(noInit=True)
+		entry = self.sendWatchState(False)
+		if entry is not None:
+			self.replaceListEntry(entry[1], entry)
+			self.showWatchState(False)
 
 	def markWatched(self):
-		self.forceUpdate = True
+		entry = self.sendWatchState(True)
+		if entry is not None:
+			self.replaceListEntry(entry[1], entry)
+			self.showWatchState(True)
 
-		# tell the server in the background: the icon is patched locally
-		# anyway, so there is no reason to freeze the GUI for the answer
-		fireAndForget(lambda url=self.seenUrl: Singleton().getPlexInstance().doRequest(url))
-
-		currentIndex = self["listview"].getIndex()
+	def sendWatchState(self, isWatched):
+		"""Tells the server and returns the selected row with its new icon."""
 		currentSelection = self["listview"].getCurrent()
+		if currentSelection is None:
+			return None
+
+		self.forceUpdate = True
+		self.watchStateChanged = True
+
+		# in the background: the icon is patched locally anyway, so there is
+		# no reason to freeze the GUI for the answer
+		fireAndForget(lambda url=self.seenUrl if isWatched else self.unseenUrl: Singleton().getPlexInstance().doRequest(url))
+
 		myList = list(currentSelection)
-		myList[3] = self.seenPic
-		myList[1]["viewCount"] = 1
-		# in the unfiltered list too, or clearing a letter filter brings
-		# the old icon back
-		self.replaceListEntry(myList[1], tuple(myList))
+		myList[3] = self.seenPic if isWatched else self.unseenPic
+		myList[1]["viewCount"] = int(isWatched)
+		return tuple(myList)
+
+	def showWatchState(self, isWatched):
 		# modifyEntry does not repaint the row everywhere, rebuild the list
-		self.updateList(myIndex=currentIndex)
-
-		self.seen = True
-
+		self.updateList(myIndex=self["listview"].getIndex())
+		self.seen = isWatched
 		self.refreshFunctionName(noInit=True)
 
 	def initiateRefresh(self):
@@ -1901,21 +1725,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
 			self.getViewListData()
 
-	def deleteFromLibrary(self):
-		self.session.openWithCallback(self.executeLibraryDelete, MessageBox, _("Are you sure?"), MessageBox.TYPE_YESNO)
-
-	def executeLibraryDelete(self, confirm):
-		if confirm:
-			# the list may only be reloaded once the delete went through
-			def onDeleted(result, error):
-				if error is not None:
-					printl(f"delete failed: {error}", self, "E")
-				self.getViewListData()
-
-			runInThread(lambda url=self.deleteUrl: Singleton().getPlexInstance().doRequest(url), onDeleted, screen=self)
-		else:
-			self.session.open(MessageBox, _("Deleting aborted!"), MessageBox.TYPE_INFO)
-
 	# choice = name, media_id, languageCode, stream_id, server, part_id, selected
 	def displayAudioMenuCallback(self, choice):
 		if choice is None or choice[1] is None:
@@ -1923,7 +1732,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		printl(f"choice{choice}", self, "D")
 
-		Singleton().getPlexInstance().setAudioById(choice[4], choice[3], choice[5])
+		fireAndForget(lambda: Singleton().getPlexInstance().setAudioById(choice[4], choice[3], choice[5]))
 
 	# choice = name, media_id, languageCode, stream_id, server, part_id, selected
 	def displaySubtitleMenuCallback(self, choice):
@@ -1932,14 +1741,14 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		printl(f"choice{choice}", self, "D")
 
-		Singleton().getPlexInstance().setSubtitleById(choice[4], choice[3], choice[5])
+		fireAndForget(lambda: Singleton().getPlexInstance().setSubtitleById(choice[4], choice[3], choice[5]))
 
 	def startThemePlayback(self):
 		if self.lastPlayedTheme != self.details["theme"]:
-			printl("start pĺaying theme", self, "D")
+			printl("start playing theme", self, "D")
 			theme = self.details["theme"]
 			server = self.details["server"]
-			accessToken = Singleton().getPlexInstance().get_aTokenForServer(server)
+			accessToken = Singleton().getPlexInstance().get_aTokenForServer(server) or ""
 			http = Singleton().getPlexInstance().http
 			printl(f"theme: {theme}", self, "D")
 			url = f"{http}://{server}{theme}{accessToken}"
@@ -1952,62 +1761,24 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		else:
 			printl("not starting theme for the same show again", self, "D")
 
+	def showPicture(self, name, loader, picture):
+		if picture is not None:
+			loader.startDecode(picture, 0, 0, False)
+			ptr = loader.getData()
+			if ptr is not None:
+				self[name].instance.setPixmap(ptr)
+
 	def showPoster(self, forceShow=False):
-		if forceShow:
-			if self.whatPoster is not None:
-
-				self.EXpicloadPoster.startDecode(self.whatPoster, 0, 0, False)
-
-				ptr = self.EXpicloadPoster.getData()
-
-				if ptr is not None:
-					self["poster"].instance.setPixmap(ptr)
-
-		elif self.usePicCache:
-			if fileExists(self.whatPoster):
-
-				if self.whatPoster is not None:
-
-					self.EXpicloadPoster.startDecode(self.whatPoster, 0, 0, False)
-
-					ptr = self.EXpicloadPoster.getData()
-
-					if ptr is not None:
-						self["poster"].instance.setPixmap(ptr)
-
-			else:
-				self.downloadPoster()
+		if forceShow or (self.usePicCache and fileExists(self.whatPoster)):
+			self.showPicture("poster", self.EXpicloadPoster, self.whatPoster)
 		else:
-			self.downloadPoster()
-
+			self.downloadPicture("thumb", self.posterWidth, self.posterHeight, self.whatPoster, self.onPosterLoaded)
 
 	def showBackdrop(self, forceShow=False):
-		if forceShow:
-			if self.whatBackdrop is not None:
-
-				self.EXpicloadBackdrop.startDecode(self.whatBackdrop, 0, 0, False)
-
-				ptr = self.EXpicloadBackdrop.getData()
-
-				if ptr is not None:
-					self["backdrop"].instance.setPixmap(ptr)
-
-		elif self.usePicCache:
-			if fileExists(self.whatBackdrop):
-
-				if self.whatBackdrop is not None:
-
-					self.EXpicloadBackdrop.startDecode(self.whatBackdrop, 0, 0, False)
-
-					ptr = self.EXpicloadBackdrop.getData()
-
-					if ptr is not None:
-						self["backdrop"].instance.setPixmap(ptr)
-
-			else:
-				self.downloadBackdrop()
+		if forceShow or (self.usePicCache and fileExists(self.whatBackdrop)):
+			self.showPicture("backdrop", self.EXpicloadBackdrop, self.whatBackdrop)
 		else:
-			self.downloadBackdrop()
+			self.downloadPicture("art", self.backdropWidth, self.backdropHeight, self.whatBackdrop, self.onBackdropLoaded)
 
 	def resetCurrentImages(self):
 		ptr = f"{defaultSkinsFolderPath}/default/images/picreset.png"
@@ -2029,65 +1800,31 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if error is None and target == self.whatBackdrop:
 			self.showBackdrop(forceShow=True)
 
-	def downloadPoster(self):
-		printl(f"self.posterWidth:{self.posterWidth}", self, "D")
-		printl(f"self.posterHeight:{self.posterHeight}", self, "D")
-		printl(f"self.poster_postfix:{self.poster_postfix}", self, "D")
-		printl(f"self.image_prefix:{self.image_prefix}", self, "D")
+	def downloadPicture(self, key, width, height, target, onLoaded):
+		details = self.details
 
-		if "thumb" in self.details:
-			if self.details["thumb"] != "":
-				download_url = self.details["thumb"]
-				download_url = download_url.replace('&width=999&height=999', f"&width={self.posterWidth}&height={self.posterHeight}")
-				printl(f"download url: {download_url}", self, "D")
-				printl("starting download", self, "D")
-				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
-				printl(f"header: {authHeader}", self, "D")
-				# an unknown server has no token
-				downloadToFile(download_url, self.whatPoster, authHeader, self.onPosterLoaded, self)
-			else:
-				self.noPicData()
+		def onDone(name, error):
+			# without the cache all titles have the same file name
+			if self.usePicCache or details is self.details:
+				onLoaded(name, error)
+
+		if details.get(key):
+			url = details[key].replace("&width=999&height=999", f"&width={width}&height={height}")
+			printl(f"download url: {url}", self, "D")
+			# an unknown server has no token
+			downloadToFile(url, target, self.plexInstance.get_hTokenForServer(details["server"]), onDone, self)
 		else:
-			self.noPicData()
-
-	def downloadBackdrop(self):
-		printl(f"self.backdropWidth:{self.backdropWidth}", self, "D")
-		printl(f"self.backdropHeight:{self.backdropHeight}", self, "D")
-		printl(f"self.backdrop_postfix:{self.backdrop_postfix}", self, "D")
-		printl(f"self.image_prefix:{self.image_prefix}", self, "D")
-
-		if "art" in self.details:
-			if self.details["art"] != "":
-				download_url = self.details["art"]
-				download_url = download_url.replace('&width=999&height=999', f"&width={self.backdropWidth}&height={self.backdropHeight}")
-				printl(f"download url: {download_url}", self, "D")
-				printl("starting download", self, "D")
-				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
-				printl(f"header: {authHeader}", self, "D")
-				# an unknown server has no token
-				downloadToFile(download_url, self.whatBackdrop, authHeader, self.onBackdropLoaded, self)
-			else:
-				self.noPicData()
-		else:
-			self.noPicData()
-
-	def noPicData(self):
-
-		printl("no pic data available", self, "D")
+			printl(f"no {key} available", self, "D")
 
 	def finishLayout(self):
 		"""
 		adds buttons pics from xml and handles fastScrollMode function
 		"""
 
-		printl(f"guiElements_key_red{self.guiElements['key_red']}", self, "D")
-
 		# we use this for override playback mode if wanted
 		self.initPlaybackMode()
 
 		self.initColorFunctions()
-
-		self.setLevelActive(currentLevel=1)
 
 		if self.miniTv:
 			self.initMiniTv(self.viewParams["settings"]["backdropVideoWidth"], self.viewParams["settings"]["backdropVideoHeight"])
@@ -2154,36 +1891,21 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.alterGuiElementVisibility(element, visibility)
 
 	def processSubViewElements(self, myType):
-		printl(f"myType: {myType}", self, "D")
+		"""A special subView has its own params, else those of the main view count."""
+		subViewParams = self.viewParams.get("subViews", {}).get(myType, {})
+		# the list is also set again for a changed mark: what counts is how it was before this level
+		storage = self.viewChangeStorage.setdefault(self.viewStep, {})
 
-		# now we check if we are in a special subView with its own params
-		if "subViews" in self.viewParams:
-			if myType in self.viewParams["subViews"]:
-				subViewParams = self.viewParams["subViews"][myType]
-				printl(f"subViewParams: {subViewParams}", self, "D")
+		for element, params in subViewParams.items():
+			before = storage.setdefault(element, {})
+			if "visible" in params:
+				before.setdefault("visible", bool(self[element].getVisible()))
+				self.alterGuiElementVisibility(element, params["visible"])
 
-				self.viewChangeStorage[self.viewStep] = {}
-				for element in subViewParams:
-					printl(f"element: {element}", self, "D")
-					self.viewChangeStorage[self.viewStep][element] = {}
-					params = subViewParams[element]
-					if "visible" in params:
-						visibility = params.get("visible")
-						self.viewChangeStorage[self.viewStep][element]["visible"] = not visibility
-						self.alterGuiElementVisibility(element, visibility)
-
-					if "xCoord" in params and "yCoord" in params:
-						xCoord = params.get("xCoord")
-						yCoord = params.get("yCoord")
-						position = self[element].getPosition()
-						self.viewChangeStorage[self.viewStep][element]["xCoord"] = position[0]
-						self.viewChangeStorage[self.viewStep][element]["yCoord"] = position[1]
-						self.alterGuiElementPosition(element, int(xCoord), int(yCoord))
-
-				printl(f"viewChangeStorage:{self.viewChangeStorage}", self, "D")
-		# it not we use the params form the main view
-		else:
-			pass
+			if "xCoord" in params and "yCoord" in params:
+				if "xCoord" not in before:
+					before["xCoord"], before["yCoord"] = self[element].getPosition()
+				self.alterGuiElementPosition(element, int(params["xCoord"]), int(params["yCoord"]))
 
 	def restoreElementsInViewStep(self):
 		"""
@@ -2192,100 +1914,42 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		printl(f"viewChangeStorage:{self.viewChangeStorage}", self, "D")
 
 		# +1 is the correction for viewStep
-		key = int(self.viewStep) + 1
-		printl(f"key:{key}", self, "D")
+		key = self.viewStep + 1
 
 		# key 0 is when we leave the view there will never be data to change ;-)
-		if key != 0 and key in self.viewChangeStorage:
-			subViewParams = self.viewChangeStorage[key]
-			for element in subViewParams:
-				printl(f"element: {element}", self, "D")
-				params = subViewParams[element]
+		if key != 0:
+			for element, params in self.viewChangeStorage.pop(key, {}).items():
 				if "visible" in params:
-					visibility = params.get("visible")
-					self.alterGuiElementVisibility(element, visibility)
+					self.alterGuiElementVisibility(element, params["visible"])
 
-				if "xCoord" in params and "yCoord" in params:
-					xCoord = params.get("xCoord")
-					yCoord = params.get("yCoord")
-					self.alterGuiElementPosition(element, int(xCoord), int(yCoord))
-		else:
-			printl("key is 0 or not in storage ...", self, "D")
+				if "xCoord" in params:
+					self.alterGuiElementPosition(element, params["xCoord"], params["yCoord"])
 
 	def alterGuiElementVisibility(self, element, visibility):
-		printl(f"element: {element}", self, "D")
-		printl(f"visibility: {visibility}", self, "D")
-		if visibility:
-			self[element].show()
-			try:
-				self[f"{element}Label"].show()
+		names = [element, f"{element}Label"]
+		if element.startswith("btn_"):
+			names.append(f"{element}Text")
 
-				# additional changes
-				if element == "backdrop":
-					self[f"{element}Video"].show()
-
-			except Exception as e:
-				printl(f"Exception: {e}", self, "D")
-
-			try:
-				if element == "btn_red" or element == "green" or element == "btn_yellow" or element == "btn_blue":
-					self[f"{element}Text"].show()
-			except Exception as e:
-				printl(f"Exception: {e}", self, "D")
-
-		else:
-			self[element].hide()
-			try:
-				self[f"{element}Label"].hide()
-
-				# additional changes
-				if element == "backdrop":
-					self[f"{element}Video"].hide()
-			except Exception as e:
-				printl(f"Exception: {e}", self, "D")
-
-			try:
-				if element == "btn_red" or element == "green" or element == "btn_yellow" or element == "btn_blue":
-					self[f"{element}Text"].hide()
-			except Exception as e:
-				printl(f"Exception: {e}", self, "D")
+		for name in names:
+			if name in self:
+				if visibility:
+					self[name].show()
+				else:
+					self[name].hide()
 
 	def alterGuiElementPosition(self, element, xCoord, yCoord):
-		elementPostion = self[element].getPosition()
-		xElement = elementPostion[0]
-		yElement = elementPostion[1]
+		xElement, yElement = self[element].getPosition()
 
-		try:
-			labelPosition = self[f"{element}Label"].getPosition()
-			xLabel = labelPosition[0]
-			yLabel = labelPosition[1]
-			xDiff = int(xLabel) - int(xElement)
-			yDiff = int(yLabel) - int(yElement)
-			printl(f"xDiff: {xDiff}", self, "D")
-			printl(f"yDiff: {yDiff}", self, "D")
-			newX = int(xCoord) - (int(xDiff) * -1)
-			newY = int(yCoord) - (int(yDiff) * -1)
-			printl(f"newX: {newX}", self, "D")
-			printl(f"newY: {newY}", self, "D")
-			self[f"{element}Label"].setPosition(newX, newY)
-		except Exception as e:
-			printl(f"error: {e}", self, "D")
-
-		printl(f"element: {element}", self, "D")
-		printl(f"xCoord: {xCoord}", self, "D")
-		printl(f"yCoord: {yCoord}", self, "D")
+		label = f"{element}Label"
+		if label in self and self[label].instance is not None:  # it moves along
+			xLabel, yLabel = self[label].getPosition()
+			self[label].setPosition(xCoord + xLabel - xElement, yCoord + yLabel - yElement)
 
 		self[element].setPosition(xCoord, yCoord)
 
 	def resetGuiElementsInFastScrollMode(self):
 		# lets hide them so that fastScroll does not show up old information
-		self["rating_stars"].hide()
-		self["codec"].hide()
-		self["aspect"].hide()
-		self["resolution"].hide()
-		self["rated"].hide()
-		self["sound"].hide()
-		self["soundchannels"].hide()
+		self.hideMediaPixmaps()
 
 		if not self.usedStillPicture:
 			self.resetBackdropImage()
@@ -2300,22 +1964,22 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.showPixmapNum("rated", self.RATED_PIXMAPS.get(rating), rating)
 
 	def handleSoundPixmaps(self):
-		media = self.details["mediaDataArr"][0]
+		media = self.getMedia()
 		audio = media.get("audioCodec", "").upper()
 		if audio == "DCA" and media.get("audioProfile", "").lower() in ("ma", "hra"):
 			audio = "DCA-MA"
 		self.showPixmapNum("sound", self.SOUND_PIXMAPS.get(audio), audio)
 
 	def handleSoundChannelsPixmaps(self):
-		channels = self.details["mediaDataArr"][0].get("audioChannels", "")
+		channels = self.getMedia().get("audioChannels", "")
 		self.showPixmapNum("soundchannels", self.CHANNELS_PIXMAPS.get(channels), channels)
 
 	def handleResolutionPixmaps(self):
-		resolution = self.details["mediaDataArr"][0].get("videoResolution", "").upper()
+		resolution = self.getMedia().get("videoResolution", "").upper()
 		self.showPixmapNum("resolution", self.RESOLUTION_PIXMAPS.get(resolution), resolution)
 
 	def handleAspectPixmaps(self):
-		aspect = self.details["mediaDataArr"][0].get("aspectRatio", "")
+		aspect = self.getMedia().get("aspectRatio", "")
 		try:  # the server rounds to 1.33, 1.66, 1.78, 1.85, 2.20 and 2.35
 			ratio = float(aspect)
 			index = next(y for x, y in self.ASPECT_PIXMAPS if ratio < x)
@@ -2325,7 +1989,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def handleCodecPixmaps(self):
 		# we take always the first entry. later we have to chech which one is selected
-		codec = self.details["mediaDataArr"][0].get("videoCodec", "").upper()
+		codec = self.getMedia().get("videoCodec", "").upper()
 		self.showPixmapNum("codec", self.CODEC_PIXMAPS.get(codec), codec)
 
 	def showPixmapNum(self, name, index, value):
@@ -2358,24 +2022,19 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.bname = "temp"
 			self.mediaPath = config.plugins.dreamplex.logfolderpath.value
 
-		printl(f"bname: {self.bname}", self, "D")
-		printl(f"pname: {self.pname}", self, "D")
 		self.whatPoster = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.poster_postfix}"
 		self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.bname}{self.backdrop_postfix}"
 
 		# FIX Wrong backdrop
 		if self.currentViewType.endswith("Backdrop") and self.currentViewMode == "ShowEpisodesDirect" and self.bname != self.pname:
 			alterBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"
-			if not os.path.exists(self.whatBackdrop) and os.path.exists(alterBackdrop):
-				self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"
+			if not exists(self.whatBackdrop) and exists(alterBackdrop):
+				self.whatBackdrop = alterBackdrop
 				self.resetBackdrop = True
 				self.changeBackdrop = True
 
 		printl(f"self.whatPoster : {self.whatPoster}", self, "D")
 		printl(f"self.whatBackdrop: {self.whatBackdrop}", self, "D")
-
-	def showFunctions(self, visible):
-		self.areFunctionsHidden = visible
 
 	def filter(self):
 		if self.onNumberKeyLastChar == " ":
@@ -2388,8 +2047,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			# the last one, once RED had left the cursor deep in the whole list
 			self["listview"].setIndex(0)
 		else:
-			# [:1], not [0]: an empty title would raise
-			matching = [x for x in self.beforeFilterListViewList if x[1]["title"][:1] == self.onNumberKeyLastChar]
+			# [:1], not [0]: an empty title would raise. The letter is a capital
+			matching = [x for x in self.beforeFilterListViewList if x[1].get("title", "")[:1].upper() == self.onNumberKeyLastChar]
 
 			# a letter no title starts with used to leave an empty list and "no
 			# data retrieved" on screen; keep the list that was there instead
@@ -2407,9 +2066,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		super().closePlugin()
 
 	def restoreLiveTv(self):
-		if self.liveTvInViews:
-			printl("restoring liveTv", self, "D")
-			self.session.nav.playService(getLiveTv())
+		printl("restoring liveTv", self, "D")
+		self.session.nav.playService(getLiveTv())
 
 	def stopBackdropVideo(self):
 		# stop the m1v playback to avoid blocking the playback of the movie

@@ -22,10 +22,9 @@ You should have received a copy of the GNU General Public License
 """
 from ctypes import CDLL, c_char_p
 
-from enigma import eWidget, eServiceReference, iPlayableService, eTimer
+from enigma import eWidget
+
 from Components.Renderer.Renderer import Renderer
-from Components.ServiceEventTracker import ServiceEventTracker, InfoBarBase
-from Components.config import config
 
 from .__common__ import printl2 as printl
 
@@ -66,70 +65,15 @@ class eStillPicture(eWidget):
 		pass
 
 
-class StillPicture(Renderer, InfoBarBase):
+class StillPicture(Renderer):
 	GUI_WIDGET = eStillPicture
 
 	element = False
-
 	stillpicture = ""
-	stillpictureDefault = ""
-	isLoop = False
-	session = None
-	poll_timer = None
 
 	def __init__(self, session):
 		Renderer.__init__(self)
-
 		self.showiframe = Showiframe()
-		self.session = session
-		self.poll_timer = eTimer()
-		self.poll_timer.callback.append(self.poll)
-
-	def addEventTracker(self):
-		if self.session is not None and self.session.nav is not None:
-			self.session.nav.event.append(self.event)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-	def removeEventTracker(self):
-		if self.session is not None and self.session.nav is not None:
-			self.session.nav.event.remove(self.event)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-	def event(self, myType):
-		if myType == iPlayableService.evEOF:
-			self.__evEOF()
-
-	def poll(self):
-		if self.session is not None and self.session.nav is not None:
-			service = self.session.nav.getCurrentService()
-			seek = service and service.seek()
-			if seek is not None:
-				seek.getPlayPosition()
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-	def pollStart(self):
-		self.addEventTracker()
-		self.poll_timer.start(500)
-
-	def pollStop(self):
-		self.removeEventTracker()
-		self.poll_timer.stop()
-
-	def __evEOF(self):
-		if self.session is not None and self.session.nav is not None:
-			service = self.session.nav.getCurrentService()
-
-			# FIXME check sh4
-			nosh = True  # platform != 'sh4'
-			if nosh and service and service.seek():
-				service.seek().seekTo(0)
-			else:
-				self.session.nav.playService(eServiceReference(4097, 0, self.getStillpicture()), forceRestart=True)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
 
 	def elementExists(self):
 		return self.element
@@ -137,61 +81,25 @@ class StillPicture(Renderer, InfoBarBase):
 	def getStillpicture(self):
 		return self.stillpicture
 
-	def getStillpictureDefault(self):
-		return self.stillpictureDefault
-
-	def setStillPicture(self, value, default=False, refresh=True, isLoop=False):
-		if default is True:
-			self.stillpictureDefault = f"{config.plugins.dreamplex.mediafolderpath.value}/bootlogo.m1v"
-
+	def setStillPicture(self, value):
 		if self.stillpicture != value:
 			self.stillpicture = value
-			self.isLoop = isLoop
-			if refresh is True:
-				self.changed()
-
-	def setStillPictureToDefault(self):
-		if self.stillpicture != self.stillpictureDefault:
-			self.stillpicture = self.stillpictureDefault
 			self.changed()
 
 	def postWidgetCreate(self, instance):
-		self.sequence = None
-
-		if self.skinAttributes is not None:
-			self.element = True
-			for (attrib, value) in self.skinAttributes:
-				if attrib == "text":
-					self.setStillPicture(value, True, False)
+		self.element = self.skinAttributes is not None
 
 	def showStillPicture(self):
-		if self.elementExists():
+		if self.elementExists() and self.getStillpicture():
 			try:
-				if self.isLoop is False:
-					self.showiframe.showStillpicture(self.getStillpicture())
-				elif self.isLoop is True:
-					if self.session is not None and self.session.nav is not None:
-						printl(f"loop: {self.getStillpicture()}", self)
-						ServiceEventTracker.setActiveInfoBar(self, None, None)
-						self.session.nav.playService(eServiceReference(4097, 0, self.getStillpicture()))
-						self.pollStart()
-					else:
-						printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
+				self.showiframe.showStillpicture(self.getStillpicture())
 			except Exception as ex:
 				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
 	def finishStillPicture(self):
 		if self.elementExists():
 			try:
-				if self.isLoop is False:
-					self.showiframe.finishStillPicture()
-				elif self.isLoop is True:
-					self.pollStop()
-					if self.session is not None and self.session.nav is not None:
-						self.session.nav.stopService()
-						ServiceEventTracker.popActiveInfoBar()
-					else:
-						printl("ARGGHHHH!!! self.session is not None and self.session.nav is None", self, "E")
+				self.showiframe.finishStillPicture()
 			except Exception as ex:
 				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
@@ -199,8 +107,7 @@ class StillPicture(Renderer, InfoBarBase):
 		self.showStillPicture()
 
 	def onHide(self):
-		# We could close the still picutre here, but keep it open for a neatless expereience
-		pass
+		"""It stays, so that nothing flickers from one title to the next."""
 
-	def changed(self):
+	def changed(self, *args):
 		self.showStillPicture()

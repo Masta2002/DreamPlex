@@ -59,15 +59,15 @@ class TestTheSkin(unittest.TestCase):
 		self.root = tempfile.mkdtemp()
 		self.addCleanup(shutil.rmtree, self.root)
 		self.resolution = "FHD"
-		self.used = []
+		self.used, self.loadedFiles, self.isLoaded = [], [], True
 		self.environment = DP_Environment.Environment()
+		self.environment.useSkin = lambda files: self.used.append(os.path.basename(os.path.dirname(files[0])))
 		for name, value in (
 			("resolveFilename", lambda scope, base="": os.path.join(self.root, scope, base)),
 			("getBoxResolution", lambda: self.resolution),
 			("getSkinResolution", lambda: "FHD" if "FHD" in self.used[-1] or "HighRes" in self.used[-1] else "HD"),
-			("setSkinFolder", lambda currentSkinFolder: self.used.append(os.path.basename(currentSkinFolder))),
 			("loadSkinParams", lambda: None),
-			("loadPlexSkin", lambda: self.used.append("loaded")),
+			("skinLoader", mock.Mock(load=lambda path, *x: (self.loadedFiles.append(path), self.used.append("loaded")), isLoaded=lambda: self.isLoaded)),
 			("registerPlexFonts", lambda: None),
 		):
 			patch = mock.patch.object(DP_Environment, name, value)
@@ -117,6 +117,21 @@ class TestTheSkin(unittest.TestCase):
 		self.choose("default")
 		self.assertEqual(len(self.used), count, "the same skin is loaded once")
 		self.assertEqual(self.choose("Plex_Experience"), "Plex_Experience")
+
+	def testTheBoxChangedItsSkin(self):
+		"""openATV does that without a restart and forgets the screens of the plugins"""
+		self.choose("default")
+		count = len(self.used)
+		self.isLoaded = False
+		self.choose("default")
+		self.assertGreater(len(self.used), count)
+
+	def testASkinInTheOneOfTheBox(self):
+		open(os.path.join(self.root, "SCOPE_SKIN", "Metrix", "skin.xml"), "w").close()
+		with open(os.path.join(self.root, "SCOPE_SKIN", "Metrix", "skin_dreamplex.xml"), "w") as handle:
+			handle.write("<skin/>")
+		self.choose("~Metrix")
+		self.assertEqual(os.path.basename(self.loadedFiles[-1]), "skin_dreamplex.xml")
 
 	def testABrokenSkinIsReplaced(self):
 		for body, params in (("<screen>", "<xml/>"), ("", "<xml>"), ('<screen><ePixmap pixmap="/gone/a.png"/></screen>', "<xml/>"), ('<screen><widget pixmaps="/gone/a.png,/gone/b.png"/></screen>', "<xml/>")):

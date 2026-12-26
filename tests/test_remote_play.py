@@ -184,6 +184,7 @@ class _Player(object):
 
 	def __init__(self, session, *args, **kwargs):
 		self.session, self.args, self.did = session, args, []
+		self.startedByRemotePlayer = kwargs.get("startedByRemotePlayer", False)
 
 	def __getattr__(self, name):
 		if name in ("pauseService", "unPauseService", "playNextEntry", "playPreviousEntry", "doSeek", "doSeekRelative", "setVolume"):

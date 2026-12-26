@@ -429,7 +429,7 @@ class TestMediaChoiceName(unittest.TestCase):
 
 	def test_no_file_name_falls_back_to_key_and_stays_str(self):
 		from DreamPlex.__common__ import buildMediaChoiceName
-		items = (u"película", None, u"mkv", u"1048576", u"61")
+		items = (u"película", None, u"mkv", u"1048576", u"61000")
 
 		name = buildMediaChoiceName(items)
 

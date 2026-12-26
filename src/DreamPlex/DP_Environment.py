@@ -21,16 +21,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from os import W_OK, access, listdir
-from os.path import dirname, exists, isdir, isfile, ismount, join, realpath
+from os.path import exists, isdir, isfile, ismount, join, realpath
 from xml.etree import ElementTree
 
 from Components.config import ConfigSelection, config
 from Tools.Directories import SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN, resolveFilename
 
 from . import _, __version__  # _ is translation
-from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadPlexSkin, loadSkinParams, printl2 as printl, registerPlexFonts, setSkinFolder
+from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, printl2 as printl, registerPlexFonts
 from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
+from .DP_SkinLoader import skinLoader
 from .DP_ViewFactory import getAllViews
 from .DPH_Singleton import Singleton
 
@@ -137,7 +138,7 @@ class Environment:
 	def loadSkin(self):
 		name = str(config.plugins.dreamplex.skin.value)
 		files = self.getSkinFiles(name)
-		if files != self.loadedSkin:
+		if files != self.loadedSkin or not skinLoader.isLoaded():
 			problem = None if name == "default" else self.checkSkin(name)
 			if problem is None:
 				self.useSkin(files)
@@ -146,13 +147,13 @@ class Environment:
 			if problem is not None:
 				printl(f"skin {name} cannot be used: {problem}", self, "W")
 				self.skinProblem = _("The DreamPlex skin '%s' cannot be used, the default skin is shown instead.") % name + f"\n\n{problem}"
-				self.useSkin(self.getSkinFiles("default"))
-			loadPlexSkin()
+				files = self.getSkinFiles("default")
+				self.useSkin(files)
+			skinLoader.load(files[0], getSkinResolution(), getBoxResolution())
 			registerPlexFonts()
 			self.loadedSkin = files if problem is None else None
 
 	def useSkin(self, files):
-		setSkinFolder(currentSkinFolder=dirname(files[0]))
 		Singleton().getSkinParamsInstance(ElementTree.parse(files[1]))
 		loadSkinParams()
 

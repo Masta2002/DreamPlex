@@ -22,12 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from .DP_View import DP_View
 
-from .__common__ import encodeThat
 from . import _  # _ is translation
-
-
-def getViewClass():
-	return DPS_ViewMovies
 
 
 class DPS_ViewMovies(DP_View):
@@ -44,36 +39,20 @@ class DPS_ViewMovies(DP_View):
 		self.changeBackdrop = True
 		self.changePoster = True
 
-		if "ratingKey" in self.details:
-			self.pname = self.details["ratingKey"]
-			self.bname = self.details["ratingKey"]
-		else:
-			self.pname = "temp"
-			self.bname = "temp"
+		self.pname = self.bname = self.details.get("ratingKey", "temp")
 
 		# handle content
-		self["title"].setText(encodeThat(self.details.get("title", " ")))
-		self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
-		self["shortDescription"].setText(encodeThat(self.details.get("summary", " ")))
-		self["cast"].setText(encodeThat(self.details.get("cast", " ")))
-		self["writer"].setText(encodeThat(self.details.get("writer", " ")))
-		self["director"].setText(encodeThat(self.details.get("director", " ")))
-		self["studio"].setText(encodeThat(self.details.get("studio", " ")))
-		self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
+		self["title"].setText(self.details.get("title", " "))
+		self["tag"].setText(self.details.get("tagline", " "))
+		self["shortDescription"].setText(self.details.get("summary", " "))
+		self["cast"].setText(self.details.get("cast", " "))
+		self["writer"].setText(self.details.get("writer", " "))
+		self["director"].setText(self.details.get("director", " "))
+		self["studio"].setText(self.details.get("studio", " "))
+		self["genre"].setText(self.details.get("genre", " - "))
 		self["year"].setText(str(self.details.get("year", " - ")))
 
-		# technical details
-		self.mediaDataArr = self.details["mediaDataArr"][0]
-		self.parts = self.mediaDataArr["Parts"][0]
-
-		self["videoCodec"].setText(self.mediaDataArr.get("videoCodec", " - "))
-		self["bitrate"].setText(self.mediaDataArr.get("bitrate", " - "))
-		self["videoFrameRate"].setText(self.mediaDataArr.get("videoFrameRate", " - "))
-		self["audioChannels"].setText(self.mediaDataArr.get("audioChannels", " - "))
-		self["aspectRatio"].setText(self.mediaDataArr.get("aspectRatio", " - "))
-		self["videoResolution"].setText(self.mediaDataArr.get("videoResolution", " - "))
-		self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
-		self["file"].setText(encodeThat(self.parts.get("file", " - ")))
+		self.setTechnicalDetails()
 
 		if not self.fastScroll or self.showMedia:
 			# handle all pixmaps
@@ -93,8 +72,7 @@ class DPS_ViewMovies(DP_View):
 		self.getPictureInformationToLoad()
 
 	def onLeave(self):
-		# first we call the the rest of the onEnter from super
 		super().onLeave()
 
-		# we do the refresh here to be able to handle directory content
-		self.refresh()
+		if self.viewStep >= 0:  # else the screen is closed
+			self.refresh()

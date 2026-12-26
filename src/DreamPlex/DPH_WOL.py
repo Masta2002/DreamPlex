@@ -20,8 +20,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import socket
-import struct
+from socket import AF_INET, SO_BROADCAST, SOCK_DGRAM, SOL_SOCKET, socket
 
 from .__common__ import printl2 as printl
 
@@ -29,25 +28,17 @@ from .__common__ import printl2 as printl
 def wake_on_lan(macaddress, broadcastIp):
 	printl(f"using this mac ... {macaddress}", "DPH_WOL::wake_on_lan", "D")
 
-	# Check macaddress format and try to compensate.
-	if len(macaddress) == 12:
-		pass
-	elif len(macaddress) == 12 + 5:
-		sep = macaddress[2]
-		macaddress = macaddress.replace(sep, '')
-	else:
+	# with or without separators between the pairs
+	if len(macaddress) == 12 + 5:
+		macaddress = macaddress.replace(macaddress[2], '')
+	if len(macaddress) != 12:
 		printl("Incorrect MAC address format", "DPH_WOL::wake_on_lan", "D")
 		raise ValueError('Incorrect MAC address format')
 
-	# Pad the synchronization stream.
-	data = ''.join(['FFFFFFFFFFFF', macaddress * 20])
-	send_data = b''
-
-	# Split up the hex values and pack.
-	for i in range(0, len(data), 2):
-		send_data = b''.join([send_data, struct.pack('B', int(data[i: i + 2], 16))])
+	# six times FF, then the address over and over
+	sendData = bytes.fromhex("FF" * 6 + macaddress * 20)
 
 	# Broadcast it to the LAN.
-	sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-	sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-	sock.sendto(send_data, (broadcastIp, 7))
+	with socket(AF_INET, SOCK_DGRAM) as sock:
+		sock.setsockopt(SOL_SOCKET, SO_BROADCAST, 1)
+		sock.sendto(sendData, (broadcastIp, 7))

@@ -38,7 +38,6 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
 from .DP_Hero import HeroBanner
 from .DP_Memory import libraryMemory
@@ -46,30 +45,21 @@ from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
 
-from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat, isAtHome
+from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, isAtHome
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
-# Subclass of List to support horizontal menu
-
 
 class DPS_List(List):
-	def __init__(self):
-		List.__init__(self)
+	"""with the steps of the horizontal menu"""
 
 	def selectPrevious(self):
-		if self.getIndex() - 1 < 0:
-			self.index = self.count() - 1
-		else:
-			self.index -= 1
-		self.setIndex(self.index)
+		if self.count():
+			self.setIndex((self.getIndex() - 1) % self.count())
 
 	def selectNext(self):
-		if self.getIndex() + 1 >= self.count():
-			self.index = 0
-		else:
-			self.index += 1
-		self.setIndex(self.index)
+		if self.count():
+			self.setIndex((self.getIndex() + 1) % self.count())
 
 
 class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filter, DPH_PlexScreen):
@@ -83,13 +73,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 	# rows, also before the first answer and when none comes: the keys work on it
 	g_serverDataMenu = beforeFilterListViewList = []
-	currentService = None
 	plexInstance = None
 	selectionOverride = None
-	secondRun = False
-	menuStep = 0  # vaule how many steps we made to restore navigation data
-	currentMenuDataDict = {}
-	currentIndexDict = {}
+	menuStep = 0  # how many steps we made, to restore the navigation data
 	isHomeUser = False
 	hero = None
 
@@ -108,8 +94,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		DPH_PlexScreen.__init__(self)
 
 		self.filterKeys = {}  # menuStep: the library whose menu is shown there, see LibraryMemory
+		self.currentMenuDataDict = {}  # menuStep: the list of it
+		self.currentIndexDict = {}  # menuStep: the row OK was pressed on
 		self.selectionOverride = None
-		printl(f"selectionOverride:{self.selectionOverride}", self, "D")
 		self.session = session
 
 		self.g_serverConfig = g_serverConfig
@@ -208,10 +195,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.okbuttonClick()
 
 	def onKeyRed(self):
+		from .DP_Syncer import DPS_Syncer  # only for those who sync
 		self.session.open(DPS_Syncer, "sync", self.g_serverConfig,)
 
 	def onKeyGreen(self):
-		self.displayOptionsMenu()
+		if self.g_serverConfig.myplexHomeUsers.value:  # else there is no such button
+			self.displayOptionsMenu()
 
 	def onKeyBlue(self):
 		self.hero.open()
@@ -246,14 +235,13 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.leaveWithoutUser()
 			return
 
-		printl(f"choice: {choice}", self, "D")
+		printl(f"choice: {choice[0]}", self, "D")  # the rest is the pin and the token
 		self.isHomeUser = choice[3]
 		self.currentHomeUserId = choice[4]
 		self.currentHomeUserPin = choice[1]
 
 		if self.isHomeUser:
 			if choice[1] != "":
-				printl(choice[1], self, "D")
 				# compare against the pin of the CHOSEN user, not the last listed one
 				self.currentPin = choice[1]
 				self.session.openWithCallback(self.askForPin, InputBox, title=_("Please enter the pincode!"), type=Input.PIN)
@@ -267,8 +255,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				self.switchUser()
 
 	def switchUser(self):
-		# TODO add use saved values if we have no internet connection
-
 		plexInstance = self.plexInstance
 		userId, pin = self.currentHomeUserId, self.currentHomeUserPin
 		self.userSwitch = request = object()
@@ -314,7 +300,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if user is None:
 			# we get all the restriction data from plex and not from the local server this means that if we ar not connected no data is coming to check, means no restction
-			self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, message or "No accessToken! Check plex.tv connection and plexPass status.", MessageBox.TYPE_INFO)
+			self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, message or _("No accessToken! Check plex.tv connection and plexPass status."), MessageBox.TYPE_INFO)
 		else:
 			myId, title, token, accessToken = user
 
@@ -332,8 +318,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			# another user, other libraries, and the saved lists hold what the last one has seen
 			revokeCacheFiles()
 			self.plexInstance.g_sectionCache = {}
-			if self.menuStep == 0:
-				self.getServerData(initialLoad=True)
+			# also from a library: EXIT went back to the list of the last user
+			self.menuStep = 0
+			self.getServerData(initialLoad=True)
 
 	def askForPin(self, enteredPin):
 		if enteredPin is None:
@@ -361,7 +348,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			return
 
 		self.currentMenuDataDict[self.menuStep] = self.g_serverDataMenu
-		printl(f"currentMenuDataDict: {self.currentMenuDataDict}", self, "D")
 
 		# first of all we save the data from the current step
 		self.currentIndexDict[self.menuStep] = self["menu"].getIndex()
@@ -434,7 +420,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl(f"entryData: {entryData}", self, "D")
 
 		# nothing on EXIT
-		searchString = encodeThat(searchString or "").strip()
+		searchString = (searchString or "").strip()
 
 		if not searchString:
 			printl("nothing to search for, staying in the menu", self, "D")
@@ -522,7 +508,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			# change the list under a level count that no longer matches it
 			self.pendingLoad = None
 			self.stopBusy()
-			self.setTitle(_("Server Menu"))
+			self.setTitle(self.getMenuTitle(self.g_serverDataMenu or []))
 
 		self.menuStep -= 1
 		printl(f"menuStep: {self.menuStep}", self, "D")
@@ -570,7 +556,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			return
 
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(serverData or []))
+		self.setTitle(self.getMenuTitle(serverData or self.g_serverDataMenu or []))
 
 		if self.g_serverConfig.myplexHomeUsers.value and self.g_serverConfig.myplexCurrentHomeUser.value == "":
 			# known since the first sign-in, which can have been this one
@@ -592,14 +578,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			if self.hero is not None:
 				self.hero.load(self.plexInstance, serverData)
 			self.beforeFilterListViewList = self.g_serverDataMenu
+			self["menu"].setIndex(0)
 			self.refreshMenu()
-			try:
-				self["menu"].top()
-			except Exception:
-				try:
-					self["menu"].setIndex(0)
-				except Exception:
-					pass
 
 		if initialLoad:
 			self.finishInitialData()
@@ -633,7 +613,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 	def onFilterDataReady(self, menuData, error):
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(menuData or []))
+		self.setTitle(self.getMenuTitle(menuData or self.g_serverDataMenu or []))
 
 		if error is not None:
 			printl(f"error while loading filter data: {error}", self, "E")

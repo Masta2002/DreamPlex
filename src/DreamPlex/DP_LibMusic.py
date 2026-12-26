@@ -27,14 +27,7 @@ from .__common__ import printl2 as printl
 
 class DP_LibMusic(DP_LibMain):
 	def __init__(self, session, initalEntryData):
-		libraryName = "music"
-		DP_LibMain.__init__(self, session, libraryName)
+		self.initalEntryData = initalEntryData  # the base class asks for it
+		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
 
-		self.initalEntryData = initalEntryData
-		printl(f"initalEntryData: {self.initalEntryData}")
-
-	def loadLibrary(self, entryData=None, forceUpdate=False):
-		if entryData is None:
-			entryData = self.initalEntryData
-
-		return self.loadLibraryData(entryData, forceUpdate)
+		DP_LibMain.__init__(self, session, "music")

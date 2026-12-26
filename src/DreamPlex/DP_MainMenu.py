@@ -30,14 +30,8 @@ from Components.config import config
 from Screens.MessageBox import MessageBox
 
 from .DP_PlexLibrary import PlexLibrary
-from .DP_SystemCheck import DPS_SystemCheck
-from .DP_Settings import DPS_Settings
-from .DP_Server import DPS_Server
-from .DP_About import DPS_About
-from .DP_CleanUp import CleanUp
 from .DP_MenuLeft import menuLeft
 from .DP_ServerMenu import DPS_ServerMenu, DPS_List
-from .DP_Syncer import DPS_Syncer
 
 from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
@@ -59,7 +53,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	serverCheck = None
 
 	nextExitIsQuit = True
-	currentService = None
 	plexInstance = None
 	selectionOverride = None
 
@@ -70,7 +63,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.allowOverride = allowOverride
 
 		self.selectionOverride = None
-		printl(f"selectionOverride:{self.selectionOverride}", self, "D")
 		self.session = session
 
 		# save liveTvData
@@ -101,7 +93,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
 			self.session.nav.stopService()
 
-		self.onFirstExecBegin.append(self.onExec)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
 
@@ -123,6 +114,12 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.refreshMenu()
 
 	def okbuttonClick(self):
+		# what is chosen now counts, and not the server that is still asked or waited for:
+		# its menu or its message came up over whatever was open by then
+		self.serverCheck = None
+		if self.wolTimer is not None:
+			self.wolTimer.stop()
+
 		# this is used to step in directly into a server when there is only one entry in the serverlist
 		if self.selectionOverride is not None:
 			selection = self.selectionOverride
@@ -145,13 +142,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				if self.selectedEntry == Plugin.MENU_MAIN:
 					printl("found Plugin.MENU_MAIN", self, "D")
 					self["menu"].setList(self.menu_main_list)
-					try:
-						self["menu"].top()
-					except Exception:
-						try:
-							self["menu"].setIndex(0)
-						except Exception:
-							pass
+					self["menu"].setIndex(0)
 
 				elif self.selectedEntry == Plugin.MENU_SERVER:
 					printl("found Plugin.MENU_SERVER", self, "D")
@@ -166,49 +157,40 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				elif self.selectedEntry == Plugin.MENU_SYSTEM:
 					printl("found Plugin.MENU_SYSTEM", self, "D")
 					self["menu"].setList(self.getSettingsMenu())
-					try:
-						self["menu"].top()
-					except Exception:
-						try:
-							self["menu"].setIndex(0)
-						except Exception:
-							pass
+					self["menu"].setIndex(0)
 					self.setTitle(_("System"))
 					self.refreshMenu()
-
-					if self.g_horizontal_menu:
-						self.refreshOrientationHorMenu(0)
 
 			elif type(self.selectedEntry) is str:
 				printl("selected entry is string", self, "D")
 
+				# imported when they are opened: most of the time only a server is
 				if selection[1] == "DPS_Settings":
+					from .DP_Settings import DPS_Settings
 					self.session.open(DPS_Settings)
 
 				elif selection[1] == "DPS_Server":
+					from .DP_Server import DPS_Server
 					self.session.open(DPS_Server)
 
 				elif selection[1] == "DPS_SystemCheck":
+					from .DP_SystemCheck import DPS_SystemCheck
 					self.session.open(DPS_SystemCheck)
 
 				elif selection[1] == "DPS_About":
+					from .DP_About import DPS_About
 					self.session.open(DPS_About)
 
 				elif selection[1] == "LiveTv":
 					self.exit()
 
 				elif selection[1] == "DPS_Syncer":
+					from .DP_Syncer import DPS_Syncer
 					self.session.open(DPS_Syncer, "render")
 
 				elif selection[1] == "CleanUp":
+					from .DP_CleanUp import CleanUp
 					CleanUp(self).start()
-
-			else:
-				pass
-
-	def getSettingsMenuList(self):
-		self["menu"].setList(self.getSettingsMenu())
-		self.refreshMenu()
 
 	def up(self):
 		if self.g_horizontal_menu:
@@ -259,11 +241,10 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			# the next OK opened that server whatever the cursor was on
 			self.getServerList(False)
 
+			self.menu_main_list = self.mainMenuList
 			self["menu"].setList(self.menu_main_list)
 			self.nextExitIsQuit = True
-
-			if self.g_horizontal_menu:
-				self.refreshOrientationHorMenu(0)
+			self.refreshMenu()
 
 	def refreshMenu(self):
 		if self.g_horizontal_menu:
@@ -277,7 +258,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		mainMenuList.append((_("Settings"), "DPS_Settings", "settingsEntry"))
 		mainMenuList.append((_("Server"), "DPS_Server", "settingsEntry"))
-		mainMenuList.append((_("Systemcheck"), "DPS_SystemCheck", "settingsEntry"))
+		mainMenuList.append((_("System check"), "DPS_SystemCheck", "settingsEntry"))
 		mainMenuList.append((_("Backdrops"), "DPS_Syncer", "settingsEntry"))
 		mainMenuList.append((_("Delete stored pictures"), "CleanUp", "settingsEntry"))
 
@@ -305,7 +286,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 					# automatically enter the server if wanted
 					if serverConfig.autostart.value and allowOverride:
-						printl("here", self, "D")
 						self.selectionOverride = [serverName, Plugin.MENU_SERVER, "serverEntry", serverConfig]
 
 			self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
@@ -365,7 +345,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.session.openWithCallback(self.executeWakeOnLan, MessageBox, message, MessageBox.TYPE_YESNO)
 
 	def showOfflineMessage(self):
-		self.session.openWithCallback(self.startServerMenu, MessageBox, _("Plexserver seems to be offline. Please check your your settings or connection!\n Retry?"), MessageBox.TYPE_YESNO)
+		self.session.openWithCallback(self.startServerMenu, MessageBox, _("Plexserver seems to be offline. Please check your settings or connection!\n Retry?"), MessageBox.TYPE_YESNO)
 
 	def executeWakeOnLan(self, confirm):
 		if confirm:
@@ -416,8 +396,3 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.wolTimer.stop()
 
 		self.checkServerState()
-
-# ADDITIONAL STARTUPS
-
-	def onExec(self):
-		pass

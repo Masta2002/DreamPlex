@@ -112,7 +112,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/background2.png" position="0,0" zPosition="-2" size="1280,720" transparent="0" />
     <!-- title -->
-    <eLabel text="Systemcheck" transparent="1" zPosition="4" valign="center" position="2,5" size="157,28" font="OpenSans; 20" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <eLabel text="System check" transparent="1" zPosition="4" valign="center" position="2,5" size="157,28" font="OpenSans; 20" foregroundColor="grey" backgroundColor="background" halign="center" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- header -->
@@ -131,8 +131,8 @@
     <!-- column header -->
     <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="27,93" size="133,33" text="Name" transparent="1" valign="bottom" zPosition="1" />
     <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="313,93" size="133,33" text="IP / plex.tv" transparent="1" valign="bottom" zPosition="1" />
-    <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="600,93" size="133,33" text="Port/EMail" transparent="1" valign="bottom" zPosition="1" />
-    <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="887,93" size="133,33" text="Online" transparent="1" valign="bottom" zPosition="1" />
+    <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="600,93" size="133,33" text="Port / e-mail" transparent="1" valign="bottom" zPosition="1" />
+    <eLabel backgroundColor="background" font="OpenSans; 21" halign="left" position="887,93" size="133,33" text="Active" transparent="1" valign="bottom" zPosition="1" />
     <!-- menu -->
     <widget source="entryList" render="Listbox" position="27,133" size="1213,540" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
@@ -140,7 +140,7 @@
 				"template": [ MultiContentEntryText(pos = (0, 0), size = (300, 27), flags = RT_HALIGN_LEFT, text = 0),
 							  MultiContentEntryText(pos = (300, 0), size = (300, 27), flags = RT_HALIGN_LEFT, text = 1),
 							  MultiContentEntryText(pos = (600, 0), size = (300, 27), flags = RT_HALIGN_LEFT, text = 2),
-							  MultiContentEntryText(pos = (9000, 0), size = (300, 27), flags = RT_HALIGN_LEFT, text = 3)
+							  MultiContentEntryText(pos = (900, 0), size = (300, 27), flags = RT_HALIGN_LEFT, text = 3)
 				],
 				"fonts": [gFont("OpenSans", 20)],
 				"itemHeight": 27 }
@@ -281,6 +281,10 @@
     </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/picons/menu_music.png" zPosition="3" position="967,100" size="233,233" alphatest="blend">
       <convert type="MenuEntryCompare">musicEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/picons/menu_photos.png" zPosition="3" position="967,100" size="233,233" alphatest="blend">
+      <convert type="MenuEntryCompare">pictureEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/picons/dreamplex.png" zPosition="3" position="967,100" size="233,233" alphatest="blend">
@@ -587,26 +591,25 @@
     <!-- Remaining movie time -->
     <widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
       <convert type="ServicePosition">Remaining,Negate</convert>
-      <!--convert type="ServicePosition">Summary</convert-->
     </widget>
   </screen>
   <!-- OLED screen DM800se Color display -->
   <screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
     <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="unffff00" halign="center" valign="top">
+    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="#00ffff00" halign="center" valign="top">
       <convert type="ServiceName">Name</convert>
     </widget>
     <!-- Progress border -->
-    <eLabel position="0,39" size="96,1" backgroundColor="un3d3dff" />
-    <eLabel position="0,39" size="1,8" backgroundColor="un3d3dff" />
-    <eLabel position="95,39" size="1,8" backgroundColor="un3d3dff" />
-    <eLabel position="0,47" size="96,1" backgroundColor="un3d3dff" />
+    <eLabel position="0,39" size="96,1" backgroundColor="#003d3dff" />
+    <eLabel position="0,39" size="1,8" backgroundColor="#003d3dff" />
+    <eLabel position="95,39" size="1,8" backgroundColor="#003d3dff" />
+    <eLabel position="0,47" size="96,1" backgroundColor="#003d3dff" />
     <!-- Current time -->
     <widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="Regular;16" halign="left">
       <convert type="ClockToText">Format:%H:%M</convert>
     </widget>
     <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="unffff00" halign="right">
+    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="#00ffff00" halign="right">
       <convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
     </widget>
   </screen>

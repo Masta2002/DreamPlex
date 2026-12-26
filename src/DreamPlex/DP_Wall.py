@@ -82,9 +82,8 @@ class TitleTexts:
 		return "\n".join(text % value for text, value in lines if value)
 
 	def getFullName(self, data):
-		"""an episode says little without its show"""
-		show = data.get("grandparentTitle", "") if data.get("type") == "episode" else ""
-		return f"{show} - {self.getName(data)}" if show else self.getName(data)
+		"""For a place that shows only this title."""
+		return self.getName(data)
 
 
 titleTexts = TitleTexts()
@@ -188,12 +187,12 @@ class PlaysTitles:
 		from .DP_Player import DP_Player  # loads the whole info bar of enigma2, so only when something is played
 		serverConfig = Singleton().getPlexInstance().g_serverConfig
 		playbackMode = "1" if extra else serverConfig.playbackType.value
-		subtitleData = None
-		self.session.openWithCallback(self.onPlayerClosed, DP_Player, entries, index, libraryName, not extra and len(entries) > 1, False, playbackMode, forceResume=resume, isExtraData=extra, subtitleData=subtitleData)
+		self.session.openWithCallback(self.onPlayerClosed, DP_Player, entries, index, libraryName, not extra and len(entries) > 1, False, playbackMode, forceResume=resume, isExtraData=extra)
 
 	def onPlayerClosed(self, answer=None):
 		if answer and answer[0]:  # left while the title goes on, which only the lists can show
 			self.session.nav.stopService()
+		libraryMemory.forgetSavedLists()
 		self.afterPlayer()
 
 	def afterPlayer(self):
@@ -213,6 +212,7 @@ class PlaysTitles:
 	def setWatched(self, entry, isWatched):
 		url = entry[2]["watchedURL" if isWatched else "unwatchURL"]
 		fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+		libraryMemory.forgetSavedLists()
 		entry[1]["viewCount"] = int(isWatched)
 		entry[1]["viewOffset"] = 0
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
@@ -254,22 +254,22 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		for index in range(self.columns * self.rows):
 			x, y = left + index % self.columns * (self.width + self.GAP), 70 + index // self.columns * step
 			places.append(f"""
-		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="Regular;18" backgroundColor="#00303030" foregroundColor="#00ffffff" horizontalAlignment="center" verticalAlignment="center" zPosition="1" />
+		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="Regular;18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
-		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="#00e69405" horizontalAlignment="center" verticalAlignment="center" zPosition="3" />""")
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="#00e69405" halign="center" valign="center" zPosition="3" />""")
 		keys = "".join(f"""
-		<widget source="key_{name}" render="Label" position="{30 + index * 210},675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{color}" horizontalAlignment="center" verticalAlignment="center" conditional="key_{name}" />""" for index, (name, color) in enumerate((("red", "#009f1313"), ("green", "#001f771f"), ("yellow", "#00a08500"), ("blue", "#0018188b"))))
+		<widget source="key_{name}" render="Label" position="{30 + index * 210},675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{color}" halign="center" valign="center" conditional="key_{name}" />""" for index, (name, color) in enumerate((("red", "#009f1313"), ("green", "#001f771f"), ("yellow", "#00a08500"), ("blue", "#0018188b"))))
 		# with large pictures there is no room for it
 		summary = f"""
 		<widget name="summary" position="30,{below + 72}" size="1220,{592 - below}" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#00101010" />""" if below < 560 else ""
 		return f"""
 	<screen name="DPS_PosterWall" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
-		<widget source="Title" render="Label" position="30,15" size="900,40" font="Regular;28" foregroundColor="#00ffffff" backgroundColor="#00101010" verticalAlignment="center" />
-		<widget name="position" position="1000,15" size="250,40" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" horizontalAlignment="right" verticalAlignment="center" />
-		<widget name="status" position="30,70" size="1220,{self.areaHeight - 17}" font="Regular;26" foregroundColor="#00ffffff" backgroundColor="#00101010" horizontalAlignment="center" verticalAlignment="center" zPosition="5" />
+		<widget source="Title" render="Label" position="30,15" size="900,40" font="Regular;28" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />
+		<widget name="position" position="1000,15" size="250,40" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" halign="right" valign="center" />
+		<widget name="status" position="30,70" size="1220,{self.areaHeight - 17}" font="Regular;26" foregroundColor="#00ffffff" backgroundColor="#00101010" halign="center" valign="center" zPosition="5" />
 		<widget name="frame" position="{left - self.FRAME},66" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00e69405" zPosition="0" />{"".join(places)}
-		<widget name="title" position="30,{below}" size="1220,36" font="Regular;28" foregroundColor="#00e69405" backgroundColor="#00101010" verticalAlignment="center" />
-		<widget name="info" position="30,{below + 38}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00101010" verticalAlignment="center" />
+		<widget name="title" position="30,{below}" size="1220,36" font="Regular;28" foregroundColor="#00e69405" backgroundColor="#00101010" valign="center" />
+		<widget name="info" position="30,{below + 38}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00101010" valign="center" />
 {keys}{summary}
 	</screen>"""
 
@@ -488,22 +488,22 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 
 	def buildSkin(self):
 		tabs = "".join(f"""
-		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00303030" horizontalAlignment="center" verticalAlignment="center" zPosition="2" />""" for index in range(self.TABS))
+		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
 		return f"""
 	<screen name="DPS_TitleDetails" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
 		<widget name="backdrop" position="640,0" size="640,360" scale="1" zPosition="0" />
 		<widget name="poster" position="30,30" size="210,315" scale="1" zPosition="1" />
-		<widget name="title" position="260,25" size="990,50" font="Regular;34" foregroundColor="#00ffffff" backgroundColor="#50101010" verticalAlignment="center" zPosition="2" />
-		<widget name="info" position="260,75" size="990,30" font="Regular;20" foregroundColor="#00e69405" backgroundColor="#50101010" verticalAlignment="center" zPosition="2" />
-		<widget name="tagline" position="260,105" size="990,30" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#50101010" verticalAlignment="center" zPosition="2" />
+		<widget name="title" position="260,25" size="990,50" font="Regular;34" foregroundColor="#00ffffff" backgroundColor="#50101010" valign="center" zPosition="2" />
+		<widget name="info" position="260,75" size="990,30" font="Regular;20" foregroundColor="#00e69405" backgroundColor="#50101010" valign="center" zPosition="2" />
+		<widget name="tagline" position="260,105" size="990,30" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#50101010" valign="center" zPosition="2" />
 		<widget name="summary" position="260,135" size="990,155" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#50101010" zPosition="2" />
 		<widget name="people" position="260,290" size="990,55" font="Regular;18" foregroundColor="#00b0b0b0" backgroundColor="#50101010" zPosition="2" />{tabs}
-		<widget name="tabSelected" position="30,370" size="170,36" font="Regular;20" foregroundColor="#00101010" backgroundColor="#00e69405" horizontalAlignment="center" verticalAlignment="center" zPosition="3" />
+		<widget name="tabSelected" position="30,370" size="170,36" font="Regular;20" foregroundColor="#00101010" backgroundColor="#00e69405" halign="center" valign="center" zPosition="3" />
 		<widget name="list" position="30,415" size="1220,245" font="Regular;22" itemHeight="35" foregroundColor="#00ffffff" backgroundColor="#00101010" foregroundColorSelected="#00ffffff" backgroundColorSelected="#00505050" scrollbarMode="showOnDemand" zPosition="1" />
-		<widget name="status" position="30,415" size="1220,245" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" horizontalAlignment="center" verticalAlignment="center" zPosition="2" />
-		<widget source="key_red" render="Label" position="30,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#009f1313" horizontalAlignment="center" verticalAlignment="center" conditional="key_red" />
-		<widget source="key_green" render="Label" position="240,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#001f771f" horizontalAlignment="center" verticalAlignment="center" conditional="key_green" />
-		<widget source="key_yellow" render="Label" position="450,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00a08500" horizontalAlignment="center" verticalAlignment="center" conditional="key_yellow" />
+		<widget name="status" position="30,415" size="1220,245" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" halign="center" valign="center" zPosition="2" />
+		<widget source="key_red" render="Label" position="30,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
+		<widget source="key_green" render="Label" position="240,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#001f771f" halign="center" valign="center" conditional="key_green" />
+		<widget source="key_yellow" render="Label" position="450,675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00a08500" halign="center" valign="center" conditional="key_yellow" />
 	</screen>"""
 
 	def __init__(self, session, entry, libraryName):
@@ -655,8 +655,9 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		return [(f"{titleTexts.getState(entry) or '  '}  {entry[0]}", lambda index=index: self.playEpisode(episodes, index), entry) for index, entry in enumerate(episodes)]
 
 	def playEpisode(self, episodes, index):
-		if episodes[index][3] == "started":
-			answers = [(_("Resume at %s") % self.getTime(titleTexts.getNumber(episodes[index][1], "viewOffset") // 1000), True), (_("Play from the beginning"), False)]
+		offset = titleTexts.getNumber(episodes[index][1], "viewOffset")  # the yellow button sets it to 0
+		if episodes[index][3] == "started" and offset:
+			answers = [(_("Resume at %s") % self.getTime(offset // 1000), True), (_("Play from the beginning"), False)]
 			self.session.openWithCallback(lambda choice: choice and self.play(episodes, index, "shows", resume=choice[1]), ChoiceBox, title=episodes[index][0], list=answers)
 		else:
 			self.play(episodes, index, "shows")
@@ -674,8 +675,8 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		url = extra[0] if extra[0].startswith("http") else f"{plexInstance.http}://{server}{extra[0]}"
 
 		def onTitle(library, error):
+			self["status"].hide()
 			if library and library[0]:
-				self["status"].hide()
 				self.play(library[0], 0, "Mixed", extra=(extra[5], url))
 			else:
 				self.session.open(MessageBox, str(error or plexInstance.getLastErrorMessage()), MessageBox.TYPE_ERROR)

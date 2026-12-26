@@ -22,9 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 import re
 import threading
-from http.client import HTTPConnection, HTTPSConnection
-
-import traceback
+from http.client import HTTPConnection, HTTPException, HTTPSConnection
 
 from .__common__ import printl2 as printl, fireAndForget, getUUID, getPlexHeaders, getXMLHeader
 
@@ -33,24 +31,18 @@ class SubscriptionManager:
 	def __init__(self):
 		self.lock = threading.RLock()
 		self.subscribers = {}
-		self.info = {}
 		self.lastkey = ""
 		self.volume = 0
-		self.guid = ""
 		self.machineIdentifier = ""  # of the server the title comes from
 		self.server = ""
 		self.protocol = "http"
 		self.port = ""
-		self.playerprops = {}
-		self.sentstopped = True
 		self.progressFromEnigma2 = 0
 		self.playerStateFromEnigma2 = "stopped"
 		self.durationFromEnigma2 = 0
-		self.players = None
 		self.session = None
 
 	def getVolume(self):
-
 		self.volume = self.session.current_dialog.getVolume()
 
 	def msg(self, players):
@@ -104,14 +96,14 @@ class SubscriptionManager:
 			ret += f' protocol="{self.protocol}"'
 			ret += f' address="{self.server}"'
 			ret += f' port="{self.port}"'
-			ret += f' guid="{11111}"'  # info['guid']
+			ret += ' guid="11111"'
 			ret += ' containerKey="%s"' % (self.lastkey or "/library/metadata/900000")
 			ret += ' key="%s"' % (self.lastkey or "/library/metadata/900000")
 			m = re.search(r'(\d+)$', self.lastkey)
 			if m:
 				ret += f' ratingKey="{m.group()}"'
 			ret += f' volume="{self.volume}"'
-			ret += f' shuffle="{0}"'
+			ret += ' shuffle="0"'
 
 		ret += '/>'
 		return ret
@@ -150,25 +142,17 @@ class SubscriptionManager:
 	def removeSubscriber(self, uuid):
 		with self.lock:
 			for sub in list(self.subscribers.values()):
-				if sub.uuid == uuid or sub.host == uuid:
-					sub.cleanup()
+				if uuid in (sub.uuid, sub.host):
 					del self.subscribers[sub.uuid]
 
 	def cleanup(self):
 		with self.lock:
 			for sub in list(self.subscribers.values()):
 				if sub.age > 30:
-					sub.cleanup()
 					del self.subscribers[sub.uuid]
 
 	def getVideoPlayerId(self, players):
 		return players.get("video", {}).get('playerid', 0)
-
-	def getAudioPlayerId(self, players):
-		return players.get("music", {}).get('playerid', 0)
-
-	def getPhotoPlayerId(self, players):
-		return players.get("photo", {}).get('playerid', 0)
 
 
 class Subscriber:
@@ -187,9 +171,6 @@ class Subscriber:
 	def tostr(self):
 		return "uuid=%s,commandID=%i" % (self.uuid, self.commandID)
 
-	def cleanup(self):
-		requests.closeConnection(self.protocol, self.host, self.port)
-
 	def send_update(self, msg, is_nav):
 		self.age += 1
 		if not is_nav:
@@ -202,82 +183,20 @@ class Subscriber:
 		printl(f"sending xml to subscriber {self.tostr()}: {msg}", self, "D")
 		# a phone that is asleep does not answer, and this is the main loop
 		fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", msg.encode("utf-8"), getPlexHeaders(), self.protocol))
-		# if not requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol):
 
 
 class RequestMgr:
-	def __init__(self):
-		self.conns = {}
-
-	def getConnection(self, protocol, host, port):
-		conn = self.conns.get(protocol + host + str(port), False)
-		if not conn:
-			if protocol == "https":
-				conn = HTTPSConnection(host, port, timeout=5)
-			else:
-				conn = HTTPConnection(host, port, timeout=5)
-		return conn
-
-	def closeConnection(self, protocol, host, port):
-		conn = self.conns.get(protocol + host + str(port), False)
-		if conn:
-			conn.close()
-			self.conns.pop(protocol + host + str(port), None)
-
-	def dumpConnections(self):
-		for conn in self.conns.values():
-			conn.close()
-		self.conns = {}
-
-	def post(self, host, port, path, body, header={}, protocol="http"):
-		conn = None
+	def post(self, host, port, path, body, header, protocol="http"):
+		connection = (HTTPSConnection if protocol == "https" else HTTPConnection)(host, port, timeout=5)
 		try:
-			conn = self.getConnection(protocol, host, port)
-			header['Connection'] = "keep-alive"
-			conn.request("POST", path, body, header)
-			data = conn.getresponse()
-
-			if int(data.status) >= 400:
-				printl(f"HTTP response error: {data.status}", self, "W")
-				# this should return false, but I'm hacking it since iOS returns 404 no matter what
-				return data or True
-			elif int(data.status) == 200:
-				data.read()
-			else:
-				return data.read() or True
-		except Exception:
-			printl(f"unable to connect to {host}: {traceback.format_exc()}", self, "W")
-			self.conns.pop(protocol + host + str(port), None)
-			if conn:
-				conn.close()
-			return False
-
-	def getwithparams(self, host, port, path, params, header={}, protocol="http"):
-		newpath = f"{path}?"
-		pairs = []
-		for key in params:
-			pairs.append(f"{key}={params[key]}")
-		newpath += "&".join(pairs)
-		return self.get(host, port, newpath, header, protocol)
-
-	def get(self, host, port, path, header={}, protocol="http"):
-		conn = None
-		try:
-			conn = self.getConnection(protocol, host, port)
-			header['Connection'] = "keep-alive"
-			conn.request("GET", path, headers=header)
-			data = conn.getresponse()
-			if int(data.status) >= 400:
-				printl(f"HTTP response error: {data.status}", self, "W")
-				return False
-			else:
-				return data.read() or True
-		except Exception:
-			printl(f"unable to connect to {host}: {traceback.format_exc()}", self, "W")
-			self.conns.pop(protocol + host + str(port), None)
-			if conn:
-				conn.close()
-			return False
+			connection.request("POST", path, body, header)
+			answer = connection.getresponse()
+			if answer.status >= 400:  # the apps for iOS answer 404 no matter what
+				printl(f"HTTP response error: {answer.status}", self, "D")
+		except (OSError, HTTPException) as e:
+			printl(f"unable to connect to {host}: {e}", self, "W")
+		finally:
+			connection.close()
 
 
 requests = RequestMgr()

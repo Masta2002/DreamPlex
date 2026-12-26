@@ -40,10 +40,9 @@ class GlobalVars:
 		self.nextTitle = None  # waits for the player to close
 		self.global_session = None
 		self.HttpDeamonThread = None
-		self.HttpDeamonThreadConn = None
 		self.HttpDeamonStarted = False
 		self.notifyWatcher = None
-		self.notifyWatcherConn = None
+		self.localTimer = None
 
 
 globalvars = GlobalVars()
@@ -56,7 +55,7 @@ def startRemoteDeamon(session):
 
 	globalvars.HttpDeamonThread.PlayerDataPump.recv_msg.get().append(gotThreadMsg)
 
-	globalvars.HttpDeamonThread.prepareDeamon() # we just prepare. we are starting only on networkStart with HttpDeamonThread.setSession
+	globalvars.HttpDeamonThread.prepareDeamon()  # we just prepare. we are starting only on networkStart with HttpDeamonThread.setSession
 	globalvars.HttpDeamonStarted = globalvars.HttpDeamonThread.getDeamonState()[1]
 
 	if globalvars.HttpDeamonStarted:
@@ -69,7 +68,8 @@ def stopRemoteDeamon():
 
 
 def getHttpDeamonInformation():
-	return globalvars.HttpDeamonThread.getDeamonState()
+	# it starts with enigma2: turned on in the settings a moment ago there is none
+	return globalvars.HttpDeamonThread.getDeamonState() if globalvars.HttpDeamonThread is not None else (False, False)
 
 
 def gotThreadMsg(msg):
@@ -114,7 +114,7 @@ def gotThreadMsg(msg):
 		globalvars.lastKey = None
 		stopPlayback()
 
-	elif command == "idle" or player is None:
+	elif player is None:
 		pass
 
 	elif command == "pause":
@@ -151,13 +151,30 @@ def startPlayback(data, stopPlaybackFirst=False):
 	from .DP_Environment import environment
 	environment.open()  # the player needs the skin
 
-	if stopPlaybackFirst:
+	if stopPlaybackFirst and not globalvars.global_session.current_dialog.startedByRemotePlayer:
+		# opened in the library, so nobody calls onPlayerClosed(): the title
+		# would wait there and start after the next one that was sent
+		globalvars.nextTitle = data
+		stopPlayback()
+		if globalvars.localTimer is None:
+			globalvars.localTimer = eTimer()
+			globalvars.localTimer.callback.append(openAfterLocalPlayer)
+		globalvars.localTimer.start(200, True)
+	elif stopPlaybackFirst:
 		# the player closes on the next turn of the main loop
 		globalvars.nextTitle = data
 		stopPlayback()
 	else:
+		globalvars.nextTitle = None
 		globalvars.liveTv = globalvars.global_session.nav.getCurrentlyPlayingServiceReference()
 		openPlayer(data)
+
+
+def openAfterLocalPlayer():
+	"""The library is on top again and has brought back what it shows."""
+	data, globalvars.nextTitle = globalvars.nextTitle, None
+	if data is not None:
+		startPlayback(data)
 
 
 def openPlayer(data):

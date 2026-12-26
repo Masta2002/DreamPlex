@@ -1,6 +1,6 @@
 from glob import glob
 from os import listdir, makedirs, system
-from os.path import exists, join
+from os.path import basename, exists, join
 from setuptools import Command
 from setuptools.command.build import build as _build
 
@@ -26,11 +26,11 @@ class build_trans(Command):
 					if not exists(destdir):
 						makedirs(destdir)
 					for lang_domain in lang_domains:
-						lang_domain = lang_domain.rsplit('/', 1)[1]
+						lang_domain = basename(lang_domain)
 						dest = join(destdir, lang_domain[:-3] + 'mo')
 						print(f"Language compile {src} -> {dest}")
 						if system(f"msgfmt '{src}' -o '{dest}'") != 0:
-							raise Exception  # NOSONAR - we want to fail if
+							raise RuntimeError(f"msgfmt failed: {src}")  # the build has to stop
 		else:
 			print("we got no domain -> no translation was compiled")
 

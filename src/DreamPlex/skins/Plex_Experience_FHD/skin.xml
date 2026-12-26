@@ -147,7 +147,7 @@
 		<widget name="+1" position="500,435" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
 		<widget name="+2" position="500,535" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
 	</screen>
-		<screen name="DPS_ViewList" position="0,0" size="1920,1080" flags="wfNoBorder" transparent="0" backgroundColor="black" title=" ">
+		<screen name="DPS_ViewList" position="0,0" size="1920,1080" flags="wfNoBorder" transparent="0" backgroundColor="#00000000" title=" ">
 		<widget name="stillPicture" backgroundColor="#ff111111" zPosition="-7" position="0,0" size="1080,1920"/>
 		<ePixmap position="0,0" size="1920,1080" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/bellobackground.jpg" alphatest="blend" zPosition="-6"/>
 		<ePixmap position="0,0" size="1920,1080" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/back-vignette.png" alphatest="blend" zPosition="-5"/>

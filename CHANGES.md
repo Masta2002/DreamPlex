@@ -33,6 +33,12 @@ V 3.0
 * option: pictures of new titles are loaded in the background when a server is opened
 * option: selected title and what is playing on the display of the receiver, with poster on large displays
 * the menu of a server says if it is reached in the local network or by internet
+* complete review of the code: about 100 bugs fixed, 7000 lines of unused code and empty log calls removed
+* another skin of the receiver, also with another resolution, needs no restart; its colors and panels are not changed any more
+* menu key in the lists: mark as watched, refresh, play in random order
+* number of watched episodes in the lists of shows, the setting had no effect before
+* texts of the skins can be translated
+* pictures a third smaller, unused ones removed
 
 V 2.2.0
 ==========

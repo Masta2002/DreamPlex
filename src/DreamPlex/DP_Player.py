@@ -33,7 +33,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.HelpMenu import HelpableScreen
 from Tools.ISO639 import LanguageCodes
 
-from enigma import eServiceReference, iPlayableService, eTimer, eServiceCenter, iServiceInformation, ePicLoad, eDVBVolumecontrol
+from enigma import eServiceReference, iPlayableService, eTimer, iServiceInformation, ePicLoad, eDVBVolumecontrol
 
 from Tools import Notifications
 from Tools.Directories import fileExists
@@ -61,13 +61,9 @@ from .DP_Display import DPS_DisplayPlayer, displayLayout
 from .DP_PlayerExtras import PlayerExtras
 from .DPH_ScreenHelper import DPH_ScreenHelper
 
-from .__common__ import printl2 as printl, buildMediaChoiceName, encodeThat, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile, isServiceAppInstalled
+from .__common__ import printl2 as printl, buildMediaChoiceName, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile, isServiceAppInstalled
 from . import _  # _ is translation
 
-
-# we need this to see the states for subtitles also in audioselction with yellow button
-SUBTITLES_ENABLED = False
-SUBTITLES_CONTENT = None
 
 # how often playback progress is reported to the server. It used to be
 # repeated in four places that could disagree; keep it in one.
@@ -90,7 +86,7 @@ class InfobarAudioSelectionExtended(InfoBarAudioSelection):
 	def audioSelection(self):
 		printl("mh: audioSelection", self, "D")
 		# our own callback: the image's audioSelected() is gone since OpenATV 7.6
-		self.session.openWithCallback(self.audioSelectionClosed, myAudioSelection, infobar=self.session.infobar or self)
+		self.session.openWithCallback(self.audioSelectionClosed, myAudioSelection, infobar=self)
 
 	def audioSelectionClosed(self, result=None):
 		printl(f"result: {result}", self, "D")
@@ -102,13 +98,6 @@ class myAudioSelection(AudioSelection):
 
 		AudioSelection.__init__(self, session, infobar)
 		self.skinName = ["AudioSelection"]
-
-		# check if we are active and we have content
-		if SUBTITLES_CONTENT and SUBTITLES_ENABLED:
-			printl("mh: myAudioSelection.__init__ (2)", self, "D")
-
-			# run to set subtitle active in screen
-			self.enableSubtitle(SUBTITLES_CONTENT)
 
 
 class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
@@ -126,34 +115,21 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	resume = False
 	resumeStamp = 0
 	server = None
+	media_id = None
 	id = None
 	url = None
 	transcodingSession = None
 	universalTranscoder = False
 	transcoderHeartbeat = None
 	videoData = None
-	mediaData = None
-	multiUser = False
-
-	tagline = ""
-	summary = ""
-	year = ""
-	studio = ""
-	duration = ""
-	contentRating = ""
-
-	audioCodec = ""
-	videoCodec = ""
-	videoResolution = ""
-	videoFrameRate = ""
 
 	selection = None
 	audioWatcher = None
 	audioAttempts = 0
-	standbyReached = False
+	isOver = False  # the player only waits for the chance to close
+	loading = None  # one object for each title that is asked for, None while one plays
 	tempPoster = None
-	timeshift_enabled = False
-	isVisible = False
+	ptr = None  # the cover
 	playbackType = None
 	playSessionID = None
 	reportsPlayback = None
@@ -163,12 +139,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	seekwatcherThread = None
 	missingVideoSinkNotified = False
 	whatPoster = None
-	subtitleStreams = None
-	subtitleLanguageCode = None
 	subtitleWatcher = None
-
-	#mh
-	mhSeekHack = 0
+	mhSeekHack = 0  # attempts to resume that came too early
 
 	def __init__(self, session, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=False, isExtraData=False, sessionData=None, subtitleData=None, startedByRemotePlayer=False):
 		Screen.__init__(self, session)
@@ -220,11 +192,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.bufferslider = Slider(0, 100)
 		self["bufferslider"] = self.bufferslider
 
-		self.bufferSeconds = 0
 		self.bufferPercent = 0
-		self.bufferSecondsLeft = 0
-		self.bitrate = 0
-		self.endReached = False
 
 		self["actions"] = ActionMap(["DPS_Player"],
 		{
@@ -245,15 +213,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self["mediaTitle"] = StaticText()
 		self["endingTime"] = Label()
 
-		# init volume object
 		self.volumeHandler = eDVBVolumecontrol.getInstance()
-		# only images >= 05.08.2010, must use try/except
-		try:
-			self.volumeControlInstance = VolumeControl.instance
-		except Exception:
-			pass
+		self.volumeControlInstance = VolumeControl.instance
 
-		# Poster
 		self.EXpicloadPoster = ePicLoad()
 
 		# it will stop up/down/movielist buttons opening standard movielist whilst playing movie in plex
@@ -324,18 +286,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.startTimelineWatcher(clock)
 		self.startExtras()
 
-		if self.timelineWatcher is not None:
-			self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
-
-	# is called automatically
-
 	def createSummary(self):
 		return DPS_DisplayPlayer if displayLayout.isWanted() else InfoBarMoviePlayerSummary
 
 	def getVolume(self):
-		currentVolume = self.volumeHandler.getVolume()
-
-		return currentVolume
+		return self.volumeHandler.getVolume()
 
 	def setVolume(self, volume):
 		# set new volume
@@ -357,7 +312,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.media_id = selection[1]['ratingKey']
 		self.selection = selection
+		mediaId = self.media_id
 		server = selection[1]['server']
+		self.loading = loading = object()
 
 		self.setPoster()
 
@@ -379,14 +336,19 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			# left that read on the previous type - with a server configured as
 			# streamed, the first transcoded play sent its capabilities empty
 			plex.setPlaybackType(str(self.playbackMode))
-			return plex.getMediaOptionsToPlay(self.media_id, server, False, myType=selection[1]['tagType'])
+			return plex.getMediaOptionsToPlay(mediaId, server, False, myType=selection[1]['tagType'])
 
-		runInThread(work, self.onMediaOptionsReady, screen=self)
+		def onDone(mediaOptions, error):
+			# with NEXT pressed twice the first answer is about a title nobody waits for
+			if self.loading is loading:
+				self.onMediaOptionsReady(mediaOptions, error)
+
+		runInThread(work, onDone, screen=self)
 
 	def onMediaOptionsReady(self, mediaOptions, error):
 		if error is not None or not mediaOptions:
 			printl(f"could not get media options: {error}", self, "E")
-			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
+			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % (error or Singleton().getPlexInstance().getLastErrorMessage()), MessageBox.TYPE_INFO)
 
 			return
 
@@ -400,10 +362,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.close((False, ))
 
 	def selectMedia(self, count, options, server):
-		#if we have two or more files for the same movie, then present a screen
+		# if we have two or more files for the same movie, then present a screen
 		self.options = options
 		self.server = server
-		self.dvdplayback = False
 
 		if not self.options:
 			response = Singleton().getPlexInstance().getLastResponse()
@@ -430,7 +391,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				self.setSelectedMedia((None, 0))
 
 	def setSelectedMedia(self, choice=None):
-		result = 0
 		printl(f"choice: {choice}", self, "D")
 
 		if choice is None:
@@ -457,15 +417,21 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def buildPlayerData(self, mediaFileUrl, isExtraData=False):
 		# playLibraryMedia talks to the server (and starting a transcode
 		# session can take seconds): off the main loop it goes
-		def work():
-			return Singleton().getPlexInstance().playLibraryMedia(self.media_id, mediaFileUrl, isExtraData=isExtraData)
+		mediaId, loading = self.media_id, self.loading
 
-		runInThread(work, self.onPlayerDataReady, screen=self)
+		def work():
+			return Singleton().getPlexInstance().playLibraryMedia(mediaId, mediaFileUrl, isExtraData=isExtraData)
+
+		def onDone(playerData, error):
+			if self.loading is loading:  # see playMedia()
+				self.onPlayerDataReady(playerData, error)
+
+		runInThread(work, onDone, screen=self)
 
 	def onPlayerDataReady(self, playerData, error):
 		if error is not None or not playerData:
 			printl(f"could not build player data: {error}", self, "E")
-			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
+			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % (error or Singleton().getPlexInstance().getLastErrorMessage()), MessageBox.TYPE_INFO)
 
 			return
 
@@ -486,7 +452,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			if self.playerData[self.currentIndex]['fallback']:
 				message = _("Sorry I didn't find the file on the provided locations")
 				locations = _("Location:") + "\n " + self.playerData[self.currentIndex]['locations']
-				suggestion = _("Please verify you direct local settings")
+				suggestion = _("Please verify your direct local settings")
 				fallback = _("I will now try to play the file via transcode.")
 
 				self.session.openWithCallback(lambda *x: self.checkResume(resumeStamp), MessageBox, _("Warning:") + f"\n{message}\n\n{locations}\n\n{suggestion}\n\n{fallback}", MessageBox.TYPE_ERROR)
@@ -495,7 +461,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def checkResume(self, resumeStamp):
 		if resumeStamp > 0 and self.resumeMode:
-			#mh - resume locks up too often so disable #
 			self.session.openWithCallback(self.handleResume, MessageBox, _(" This file was partially played.\n\n Do you want to resume?"), MessageBox.TYPE_YESNO)
 		elif self.forceResume:
 			self.play(resume=True)
@@ -563,16 +528,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				number = f"S{int(data['parentIndex']):02d}E{int(data['index']):02d} "
 			except (KeyError, ValueError):
 				number = ""
-			title = f"{encodeThat(show)} - {number}{self.title}"
+			title = f"{show} - {number}{self.title}"
 		else:
 			title = self.title
 		return title
 
 	def setEnigmaServiceId(self):
-		# check for playable services
-		printl("Checking for usable gstreamer service (builtin)... ", self, "I")
-
-		# lets built the sref for the movieplayer out of the gathered information
 		if self.url[:4] == "http":  # this means we are in streaming mode so we will use sref 4097
 			self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 
@@ -583,102 +544,75 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.ENIGMA_SERVICE_ID = self.ENIGMA_SERVIDEM2_ID
 
 		else:  # if we have a real file but no ts but for eg mkv we will use sref 4097
-			if self.isValidServiceId(self.ENIGMA_SERVICEGS_ID):
-				self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
-			else:
-				raise Exception
+			self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 
 		printl(f"self.ENIGMA_SERVICE_ID = {self.ENIGMA_SERVICE_ID}", self, "I")
 
+	def leaveTitle(self, EOF=False):
+		"""This title is over, the next one is not there yet."""
+		if self.loading is None:  # else it has been left already
+			self.reportEnd(EOF)
+
+			# they would go on with this title until the server has answered: the
+			# countdown started the title after the next one, too
+			self.stopWatchers()
+			self.hideHint()
+			self.endWinding()
+			self.resume = False
+			self.session.nav.stopService()
+
 	def playNextEntry(self, EOF=False):
-		# first we write back the state of the current file to the plex server
-		self.handleProgress(EOF)
-
-		printl(f"currentIndex: {self.currentIndex}", self, "D")
-		# increase position
-		self.currentIndex += 1
-
-		printl(f"nextIndex: {self.currentIndex}", self, "D")
-		printl(f"self.listCount: {self.listCount}", self, "D")
-
-		# check if we are at the end of the list we start all over
-		if self.currentIndex > self.listCount:
-			self.currentIndex = 0
-
-		printl(f"finalIndex: {self.currentIndex}", self, "D")
-
-		# stop current playback if exists
-		self.session.nav.stopService()
-
-		# play
-		self.playMedia()
+		if self.listViewList:  # an extra may come without a list
+			self.leaveTitle(EOF)
+			# after the last one we start all over
+			self.currentIndex = self.currentIndex + 1 if self.currentIndex < self.listCount else 0
+			printl(f"nextIndex: {self.currentIndex} of {self.listCount}", self, "D")
+			self.playMedia()
 
 	def playPreviousEntry(self):
-		# first we write back the state of the current file to the plex server
-		self.handleProgress()
-
-		self.currentIndex -= 1
-
-		# check if we are at the begining of the list we start at the end
-		if self.currentIndex < 0:
-			self.currentIndex = self.listCount
-
-		# stop current playback if exists
-		self.session.nav.stopService()
-
-		# play
-		self.playMedia()
+		if self.listViewList:
+			self.leaveTitle()
+			# before the first one we start at the end. A list from another place may be shorter
+			self.currentIndex = self.currentIndex - 1 if 0 < self.currentIndex <= self.listCount else self.listCount
+			self.playMedia()
 
 	def play(self, resume=False):
+		if self.isOver:  # the receiver went into standby while a question was open
+			return
+
+		self.loading = None
 		self.session.nav.stopService()
 
-		# populate self.sref with new data
 		self.setServiceReferenceData()
 
-		# start playback
+		# before the service starts: its first events already ask for it, and
+		# found the answer that was given for the title before
+		self.resume = resume
+		self.mhSeekHack = 0
+
 		self.session.nav.playService(self.sref)
 
 		service1 = self.session.nav.getCurrentService()
 		self.seek = service1 and service1.seek()
 
-		self.resume = resume
-		#if resume == True and self.resumeStamp is not None and self.resumeStamp > 0.0:
 		self.startTimelineWatcher()
 		self.startAudioWatcher()
 		self.startExtras()
 
-		#mh
 		sesd = self.plexInstance.getSelectedEmbeddedSubtitleData()
-		printl(f"mh: g_SelectedEmbeddedSubtitleData={sesd}", self, "D")
 		if sesd is not None:
 			self.subtitleData = sesd
 
 		printl(f"mh: subtitleData={self.subtitleData}", self, "D")
 
-		if self.subtitleData is not None:
-			if self.subtitleData["id"] != -1:
-				printl(f"mh: subtitleData.id={self.subtitleData['id']}", self, "D")
-				# not for a transcoded title: the server draws them into the picture
-				if self.playbackType != "1":
-					self.startSubtitleWatcher()
-			#mh
-			else:
-				self.disableSubtitleNow()
-		#mh
-		else:
+		if self.subtitleData is None or self.subtitleData["id"] == -1:
 			self.disableSubtitleNow()
+		elif self.playbackType != "1":  # not for a transcoded title: the server draws them into the picture
+			self.startSubtitleWatcher()
 
 		printl(f"mh: playbackType={self.playbackType}", self, "D")
 
-		if self.playbackType == "2":
-			self["bufferslider"].setValue(100)
-
-			if self.timelineWatcher is not None:
-				# we start here too because it seems that direct local does not hit the buffer full function
-				self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
-
-		else:
-			self["bufferslider"].setValue(1)
+		self["bufferslider"].setValue(100 if self.playbackType == "2" else 1)
 
 	def startSubtitleWatcher(self):
 		if self.subtitleWatcher is None:
@@ -692,24 +626,19 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			subtitles = self.getCurrentServiceSubtitle()
 			subtitlelist = subtitles.getSubtitleList()
 
-			subtitleStreams = []
-			printl(f"subtitles: {subtitles}", self, "D")
 			printl(f"what: {subtitlelist}", self, "D")
 
-			matched = False
 			foundDefined = False
 
 			if len(subtitlelist):
 				for x in subtitlelist:
 
-					number = str(x[1])
 					description = "?"
 					myLanguage = _("<unknown>")
 					# the label above is translated, so it cannot also serve as the
 					# sentinel further down: in Spanish it reads "<desconocido>" and
 					# any comparison against "<unknown>" silently stops matching.
 					languageIsUnknown = True
-					selected = ""
 
 					if x[4] != "und":
 						foundDefined = True  # mh
@@ -722,20 +651,16 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 					if x[0] == 0:
 						description = "DVB"
-						number = f"{x[1]:x}"
 
 					elif x[0] == 1:
 						description = "TTX"
-						number = f"{x[3]:x}{x[2]:02x}"
 
 					elif x[0] == 2:
-						types = (_("<unknown>"), "UTF-8 text", "SSA", "AAS", ".SRT file", "VOB", "PGS (unsupported)")
-						description = types[x[2]]
+						# newer images know more kinds: one of those must not end the search
+						types = ("?", "UTF-8 text", "SSA", "ASS", ".SRT file", "VOB", "PGS")
+						description = types[x[2]] if x[2] < len(types) else "?"
 
 					printl(f"mh: myLanguage={myLanguage} description={description}", self, "D")
-
-					subs = (x, "", number, description, myLanguage, selected)
-					printl(f"mh: subs={subs}", self, "D")
 
 					myLanguageFromPlex = self.subtitleData["languageCode"]
 
@@ -762,93 +687,29 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 						if myLanguageFromPlex == myLanguage or forceMatch:  # check force match
 							printl("we have a match ...", self, "D")
 
-							if not matched:
-								subtitleStreams.append((x, "", number, description, myLanguage, selected))  # mh
-
-								self.disableSubtitleNow()  # mh : fixes subs being enabled on audio selection dialog but not appearing until toggled - no idea why
-
-								self.enableSubtitleNow(subs[0])
-								self.subtitleWatcher.stop()
-								matched = True
-								break  # mh - uncomment to trace subsequent subs streams for debugging
-							else:
-								printl("already set first match - just continuing for debugging", self, "D")
-
-						else:
-							printl("mh: no match", self, "D")
-							printl(f"subtitleData: {self.subtitleData} language: {myLanguage}", self, "D")
-
-							# just for debugging
-							subtitleStreams.append((x, "", number, description, myLanguage, selected))
+							self.disableSubtitleNow()  # else they are on in the menu but not in the picture until toggled
+							self.enableSubtitleNow(x)
+							self.subtitleWatcher.stop()
+							break
 
 					except Exception as e:
 						printl(f"Subtitle Message (2): {e}", self, "D")
-
-			printl(f"subtitleStreams: {subtitleStreams}", self, "D")
 
 		except Exception as e:
 			printl(f"Subtitle Message: {e}", self, "D")
 
 	def enableSubtitleNow(self, subtitles):
-		success = False
 		try:
-			self.setSelectedSubtitle(subtitles)
-			self.setSubtitlesEnable()
-			success = True
-
+			self.enableSubtitle(subtitles)
 		except Exception as e:
-			printl(f"Subtitle Message: {e}", self, "D")
+			printl(f"Subtitle Message: {e}", self, "W")
 
-			try:
-				printl("maybe we are openpli, trying their subtitle function", self, "D")
-				# maybe we are openpli
-				self.enableSubtitle(subtitles)
-				success = True
-
-			except Exception as e:
-				printl(f"Subtitle Message (2): {e}", self, "D")
-
-		if success:
-			printl("success", self, "D")  # mh
-
-			global SUBTITLES_ENABLED
-			global SUBTITLES_CONTENT
-			SUBTITLES_ENABLED = True
-			SUBTITLES_CONTENT = subtitles
-
-	# mh:
 	def disableSubtitleNow(self):
-		try:
-			self.setSelectedSubtitle(None)
-			self.setSubtitlesEnable(False)
-			self.setSubtitlesDisable()
-
-		except Exception as e:
-			printl(f"Subtitle Message: {e}", self, "D")
-
-			try:
-				printl("maybe we are openpli, trying their subtitle function", self, "D")
-				# maybe we are openpli
-				self.enableSubtitle(None)
-
-			except Exception as e:
-				printl(f"Subtitle Message (2): {e}", self, "D")
-
-		if True:  # success:
-			printl("success", self, "D")  # mh
-
-			global SUBTITLES_ENABLED
-			global SUBTITLES_CONTENT
-			SUBTITLES_ENABLED = False
-			SUBTITLES_CONTENT = None
+		self.enableSubtitleNow(None)
 
 	def startTimelineWatcher(self, clock=None):
 		self.timelineWatcher = eTimer()
 		self.timelineWatcher.callback.append(self.updateTimeline)
-
-		if self.multiUserServer:
-			printl("we are a multiuser server", self, "D")
-			self.multiUser = True
 
 		# our own clock, because in transcoded HLS the decoder never has a
 		# position to offer. Starts at the resume point so the very first
@@ -940,13 +801,23 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
 
 	def unPauseService(self):
+		# the one of the image also ends winding by jumps, which left the sound
+		# off for good, and takes the pause off the display
+		super(DP_Player, self).unPauseService()
+		self.skipToggleShow = False  # it hides nothing here that OK would have to skip
 		self.hide()
-		self.setSeekState(self.SEEK_STATE_PLAY)
 
 		if self.transcoderHeartbeat is not None:
 			self.transcoderHeartbeat.stop()
 
 		# clock and report: onSeekStateChanged(), called by setSeekState()
+
+	def endWinding(self):
+		"""Winding by jumps turns the sound off until it ends."""
+		if self.seekAction:
+			self.seekAction = 0
+			self.LastseekAction = False
+			self.doPause(False)
 
 	def getTitle(self):
 		# applySkin asks for the title while the version-selection dialog is
@@ -960,13 +831,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.playbackData = self.playerData[self.currentIndex]
 		self.videoData = self.playerData[self.currentIndex]['videoData']
 
-		# not used for now
-
-		# go through the data out of the function call
 		self.resumeStamp = int(self.playbackData['resumeStamp']) / 1000  # plex stores seconds * 1000
 		self.server = str(self.playbackData['server'])
 		self.id = str(self.playbackData['id'])
-		self.multiUserServer = self.playbackData['multiUserServer']
 		self.playSessionID = self.playbackData.get('playSessionID')
 
 		# what the queue of reports (sessionReports) tells one playback from
@@ -978,21 +845,13 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.url = str(self.playbackData['playUrl'])
 		self.transcodingSession = str(self.playbackData['transcodingSession'])
 		self.playbackType = str(self.playbackData['playbackType'])
-		self.connectionType = str(self.playbackData['connectionType'])
 		self.universalTranscoder = self.playbackData['universalTranscoder']
-		self.localAuth = self.playbackData['localAuth']
 
-		self.title = encodeThat(self.videoData['title'])
+		self.title = self.videoData['title']
 		self["mediaTitle"].setText(self.title)
 
-		self.shortDescription = encodeThat(self.videoData['summary'])
+		self.shortDescription = self.videoData['summary']
 		self["shortDescription"].setText(self.shortDescription)
-
-	def isValidServiceId(self, myId):
-		testSRef = eServiceReference(myId, 0, "Just a TestReference")
-		info = eServiceCenter.getInstance().info(testSRef)
-
-		return info is not None
 
 	def __evUpdatedBufferInfo(self):
 		if self.playbackType == "2":
@@ -1011,10 +870,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			bufferInfo = self.session.nav.getCurrentService().streamed().getBufferCharge()
 
 			self.bufferPercent = bufferInfo[0]
-			self.buffer1 = bufferInfo[1]
-			self.bufferAvgOutRate = bufferInfo[2]
-			self.buffer3 = bufferInfo[3]
-			self.buffersize = bufferInfo[4]
 
 			if int(self.bufferPercent) > 10:
 				self["bufferslider"].setValue(int(self.bufferPercent))
@@ -1024,7 +879,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			if self.bufferPercent > 95:
 				self.bufferFull()
 
-			if self.bufferPercent == 0 and not self.endReached and (bufferInfo[1] != 0 and bufferInfo[2] != 0):
+			if self.bufferPercent == 0 and (bufferInfo[1] != 0 and bufferInfo[2] != 0):
 				self.bufferEmpty()
 		except Exception:
 			pass
@@ -1145,9 +1000,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 					if not r[0]:
 						printl(f"playbacktime {r[1]}", self, "D")
 
-						if r[1] < 90000:  # ~2 sekunden
+						if r[1] < 90000:  # the first second
 
-							self.mhSeekHack = self.mhSeekHack + 1
+							self.mhSeekHack += 1
 							if self.mhSeekHack < 5:
 
 								printl(f"do not seek yet (mhSeekHack:{self.mhSeekHack}) {r[1]}", self, "D")
@@ -1158,12 +1013,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 						return
 
 					elapsed = self.resumeStamp * 90000
-					# `time` here used to be the imported time function, so the
-					# log read "seeking to <built-in function time>"
 					printl(f"seeking to {self.resumeStamp}s length {length} ", self, "D")
-
-					#mh //if elapsed < 90000:
-					#mh //	return
 
 					self.doSeek(int(elapsed))
 					self.resumeStamp = None
@@ -1172,11 +1022,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			printl(f"exception: {e}", self, "W")
 
 	def bufferFull(self):
-		if self.seekstate != self.SEEK_STATE_PLAY:
-			printl("Buffer filled start playing", self, "I")
-			self.setSeekState(self.SEEK_STATE_PLAY)
-
-		if self.timelineWatcher is not None:
+		# the seek state is left alone: a pause or winding ended by itself as
+		# soon as the buffer was full, or the bar was called up in a pause.
+		# Nor is a timer started that runs: it would never get to its report
+		# while the buffer goes on telling how full it is
+		if self.timelineWatcher is not None and not self.timelineWatcher.isActive():
 			self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
 
 	def bufferEmpty(self):
@@ -1187,17 +1037,19 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.leavePlayerConfirmed(True)
 
 	def exitFunction(self):
-		if config.plugins.dreamplex.exitFunction.value == "2" and self.currentIndex in self.playerData:
+		mode = config.plugins.dreamplex.exitFunction.value
+		if mode == "2" and self.loading is None and self.currentIndex in self.playerData:
 			self.playerData[self.currentIndex]["playbackClock"] = self.playbackClock
 			self.close((True, (self.playerData, self.ptr, self.id, self.currentIndex)))
 
-		elif config.plugins.dreamplex.exitFunction.value == "1":
+		elif mode != "0":  # while a title is loading there is nothing to go on with
 			self.leavePlayer()
 
 	def onPlayerClosed(self):
 		"""No timer may outlive the player."""
 		config.misc.standbyCounter.removeNotifier(self.onStandby)
 		self.stopWatchers()
+		self.endWinding()
 
 	def stopWatchers(self):
 		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer):
@@ -1209,18 +1061,17 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		The sleep timer or the power key: the service is stopped already. The
 		server hears it now, the player closes when the receiver is back.
 		"""
-		if not self.standbyReached:
-			self.standbyReached = True
+		if not self.isOver:
+			self.isOver = True
 			self.stopWatchers()
-			self.handleProgress()
-			if self.playbackType == "1":
-				self.stopTranscoding()
+			self.reportEnd()
+			self.loading = object()  # an answer on its way must not start to play now
 			# else the stream starts again from the beginning on the way out
 			if Standby.inStandby is not None and hasattr(Standby.inStandby, "prev_running_service"):
 				Standby.inStandby.prev_running_service = None
 
 	def leaveAfterStandby(self):
-		if self.standbyReached:
+		if self.isOver:
 			self.session.nav.stopService()
 			self.close((False, ))
 
@@ -1230,29 +1081,26 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		if self.seekwatcherThread is not None:
 			self.seekwatcherThread.stop()
 
-		if answer != "EOF":
-			self.handleProgress()
-
-		else:
-			self.handleProgress(EOF=True)
-
-		if self.playbackType == "1":
-			self.stopTranscoding()
+		self.reportEnd(answer == "EOF")
 
 		if self.tempPoster is not None and fileExists(self.tempPoster):
 			remove(self.tempPoster)
 
-		# we destroy here all variables to be sure that they are away
-		if self.timelineWatcher is not None:
-			self.timelineWatcher.stop()
+		self.stopWatchers()
 
 		# we stop playback here
 		self.session.nav.stopService()
 
-		# if self.startedByRemotePlayer:
-		self.close((False, ))
+		self.isOver = True
+		if self.execing:
+			self.close((False, ))
+		# else a menu is open, enigma2 only closes the screen on top: leaveAfterStandby()
 
 	def doEofInternal(self, playing):
+		# winding to the end tells it twice, and the next title may be on its way
+		if self.isOver or self.loading is not None:
+			return
+
 		if self.autoPlayMode:
 			if not self.nextPlaylistEntryAvailable():
 				self.leavePlayerConfirmed("EOF")
@@ -1264,6 +1112,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def nextPlaylistEntryAvailable(self):
 		return self.currentIndex < self.listCount  # listCount is the last index
+
+	def reportEnd(self, EOF=False):
+		# not again while the next title loads: the position of the clock would
+		# take the place of the one the title before was left at
+		if self.loading is None:
+			self.handleProgress(EOF)
+			if self.playbackType == "1":
+				self.stopTranscoding()
 
 	def handleProgress(self, EOF=False):
 		# this playback is over, whatever is found out below: its progress
@@ -1368,15 +1224,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		sessionReports.send(lambda url=stopUrl: library.doRequest(url))
 
 	def isPlaying(self):
-		try:
-			if self.seekstate != self.SEEK_STATE_PLAY and self.seekstate != self.SEEK_STATE_PAUSE:
-				return False
-			else:
-				return True
-		except Exception:
-			return False
+		return self.seekstate in (self.SEEK_STATE_PLAY, self.SEEK_STATE_PAUSE)
 
-	# audioTrackWatcher
 	def startAudioWatcher(self):
 		if config.plugins.dreamplex.autoLanguage.value:
 			self.audioAttempts = AUDIO_ATTEMPTS
@@ -1461,13 +1310,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def doSeek(self, pts):
 		# keep the clock on the jump target, otherwise every resume or
 		# absolute seek in HLS would leave the estimate at the old spot
-		if self.playbackClock is not None and pts is not None and pts >= 0:
+		# - but not when enigma2 turns the jump down
+		if self.playbackClock is not None and pts is not None and pts >= 0 and self.getSeek() is not None:
 			self.playbackClock.syncTo(int(pts / 90000))
 
 		super(DP_Player, self).doSeek(pts)
 
 	def doSeekRelative(self, pts):
-		if self.playbackClock is not None and pts is not None:
+		if self.playbackClock is not None and pts is not None and self.getSeek() is not None:
 			self.playbackClock.add(int(pts / 90000))
 
 		super(DP_Player, self).doSeekRelative(pts)
@@ -1593,10 +1443,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		return ret
 
 	def getMediaType(self):
-		# todo someday there might be music and photo if needed
-		mediaType = "video"
-
-		return mediaType
+		return "video"
 
 	def setAudioTrack(self):
 		"""
@@ -1621,15 +1468,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			done = True
 		return done
 
-	# tryAudioEnable
 	def getLanguageName(self, code):
 		"""the name of a language given as "de", "ger", "deu", "de-DE" or "German"
 		"""
 		code = str(code).strip()
 		entry = LanguageCodes.get(code.lower()) or LanguageCodes.get(code.lower().split("-")[0].split("_")[0])
 		return entry[0] if entry else code.capitalize()
-
-	# getServiceInterface
 
 	def getServiceInterface(self, iface):
 		service = self.session.nav.getCurrentService()  # self.service
@@ -1670,17 +1514,13 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.session.openWithCallback(self.seekToMinute, MinuteInput)
 
 	def getPlayLength(self):
-		length = self.seek.getLength()
-
-		return length
+		return self.seek.getLength()
 
 	def getPlayPosition(self):
 		try:
-			position = self.seek.getPlayPosition()
+			return self.seek.getPlayPosition()
 		except Exception:
 			return None
-
-		return position
 
 	def buildPosterData(self):
 		mediaPath = config.plugins.dreamplex.mediafolderpath.value
@@ -1705,6 +1545,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.showPoster()
 		else:
 			self["poster"].hide()
+			self.ptr = None
 			if url:
 				url = url.replace("&width=999&height=999", f"&width={self.width}&height={self.height}")
 				downloadToFile(url, self.whatPoster, self.plexInstance.get_hTokenForServer(data["server"]), self.onPosterLoaded, self)
