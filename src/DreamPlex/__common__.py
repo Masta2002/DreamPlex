@@ -1200,15 +1200,14 @@ def getXmlContent(location):
 
 	checkXmlFile(location)
 
-	xml = open(location).read()
-	printl2(f"xml: {xml}", "__common__::getXmlContent", "D")
-
 	tree = None
 
 	try:
-		tree = etree.fromstring(xml)
-	except Exception as e:
-		printl2(f"something weng wrong during xml parsing{e}", __name__, "E")
+		# the old versions wrote the & of a name or a path as it was
+		with open(location, encoding="utf-8", errors="replace") as xmlFile:
+			tree = etree.fromstring(re.sub(r"&(?!#?\w+;)", "&amp;", xmlFile.read()))
+	except (OSError, etree.ParseError) as e:
+		printl2(f"{location} can not be read: {e}", __name__, "E")
 
 	printl2("", "__common__::getXmlContent", "C")
 	return tree
@@ -1223,10 +1222,8 @@ def writeXmlContent(content, location):
 
 	indented = indentXml(content)
 	xmlString = etree.tostring(indented)
-	fobj = open(location, "wb")
-	fobj.write(xmlString)
-	fobj.close()
-	printl2(f"xmlString: {xmlString}", "__common__::getXmlContent", "C")
+	with open(location, "wb") as xmlFile:
+		xmlFile.write(xmlString)
 
 	printl2("", "__common__::getXmlContent", "C")
 

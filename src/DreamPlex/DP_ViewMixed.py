@@ -71,29 +71,23 @@ class DPS_ViewMixed(DP_View):
 
 		self.setMediaFunctions()
 
-		if self.details.get("type") == "movie" or self.details.get("type") == "episode":
-			# handle pictures
-			self.changeBackdrop = True
-			self.changePoster = True
+		# "New" and the search hold shows, seasons and collections next to the titles
+		self.changeBackdrop = True
+		self.changePoster = True
+		self.pname = self.bname = self.details.get("ratingKey", "temp")
 
-			if "ratingKey" in self.details:
-				self.pname = self.details["ratingKey"]
-				self.bname = self.details["ratingKey"]
-			else:
-				self.pname = "temp"
-				self.bname = "temp"
+		self["title"].setText(encodeThat(self.details.get("title", " ")))
+		self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
+		self["shortDescription"].setText(encodeThat(self.details.get("summary") or self.details.get("parentSummary", " ")))
+		self["cast"].setText(encodeThat(self.details.get("cast", " ")))
+		self["writer"].setText(encodeThat(self.details.get("writer", " ")))
+		self["director"].setText(encodeThat(self.details.get("director", " ")))
+		self["studio"].setText(encodeThat(self.details.get("studio", " ")))
+		self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
+		self["year"].setText(str(self.details.get("year", " - ")))
 
-			# handle content
-			self["title"].setText(encodeThat(self.details.get("title", " ")))
-			self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
-			self["shortDescription"].setText(encodeThat(self.details.get("summary", " ")))
-			self["cast"].setText(encodeThat(self.details.get("cast", " ")))
-			self["writer"].setText(encodeThat(self.details.get("writer", " ")))
-			self["director"].setText(encodeThat(self.details.get("director", " ")))
-			self["studio"].setText(encodeThat(self.details.get("studio", " ")))
-			self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
-			self["year"].setText(str(self.details.get("year", " - ")))
-
+		isTitle = bool(self.details.get("mediaDataArr"))
+		if isTitle:
 			# technical details
 			self.mediaDataArr = self.details["mediaDataArr"][0]
 			self.parts = self.mediaDataArr["Parts"][0]
@@ -119,35 +113,10 @@ class DPS_ViewMixed(DP_View):
 
 			# final sets
 			self.setDuration()
-
-		elif self.details.get("type") == "season":
-			# handle pictures
-			self.changeBackdrop = True
-			self.changePoster = True
-
-			if "ratingKey" in self.details:
-				self.pname = self.details["ratingKey"]
-				self.bname = self.details["ratingKey"]
-			else:
-				self.pname = "temp"
-				self.bname = "temp"
-
-			self["title"].setText(encodeThat(self.details.get("title", " ")))
-			self["tag"].setText(encodeThat(self.details.get("tagline", " ")))
-			self["shortDescription"].setText(encodeThat(self.details.get("parentSummary", " ")))
-			self["cast"].setText(encodeThat(self.details.get("cast", " ")))
-			self["writer"].setText(encodeThat(self.details.get("writer", " ")))
-			self["director"].setText(encodeThat(self.details.get("director", " ")))
-			self["studio"].setText(encodeThat(self.details.get("studio", " ")))
-			self["genre"].setText(encodeThat(self.details.get("genre", " - ")))
-			self["year"].setText(str(self.details.get("year", " - ")))
-
+		else:
 			self.hideMediaFunctions()
 
-		else:
-			raise Exception
-
-		self.toggleVisibitlyForType(self.details.get("type"))
+		self.toggleVisibitlyForType(isTitle)
 
 		# now gather information for pictures
 		self.getPictureInformationToLoad()
@@ -157,13 +126,13 @@ class DPS_ViewMixed(DP_View):
 	#===========================================================================
 	#
 	#===========================================================================
-	def toggleVisibitlyForType(self, myType):
+	def toggleVisibitlyForType(self, isTitle):
 		printl("", self, "S")
 
 		content = "writer", "cast", "studio", "genre", "year", "director", "subtitles", "audio", "duration"
 
 		for tag in content:
-			if myType == "season":
+			if not isTitle:
 				self.toggleElementVisibilityWithLabel(tag, "hide")
 			else:
 				self.toggleElementVisibilityWithLabel(tag)

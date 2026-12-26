@@ -16,7 +16,14 @@ from __future__ import absolute_import
 
 import ast
 import os
+import sys
+import threading
+import types
 import unittest
+
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+from xml.etree import ElementTree as etree
 
 try:
 	from tests import helpers, plexmock
@@ -30,6 +37,7 @@ helpers.setup_environment()
 
 import DreamPlex.DP_PlexLibrary as library
 import DreamPlex.DPH_RemoteHandler as remote
+import DreamPlex.DPH_SubscriptionManager as subscriptions
 from DreamPlex.DPH_Singleton import Singleton
 
 KEY = "/library/metadata/7"
@@ -169,50 +177,245 @@ class TestRemotePlayback(unittest.TestCase):
 		self.assertEqual(self.play(), {})
 
 
-class TestTheMessage(unittest.TestCase):
-	"""DP_Remote.py needs the player, which can not be imported offline: its real
-	gotThreadMsg() is compiled out of the source."""
+class _Player(object):
+	"""Stands for DP_Player: it notes what it is told."""
 
-	def test_the_main_loop_shows_it(self):
+	currentIndex, more = 1, True
+
+	def __init__(self, session, *args, **kwargs):
+		self.session, self.args, self.did = session, args, []
+
+	def __getattr__(self, name):
+		if name in ("pauseService", "unPauseService", "playNextEntry", "playPreviousEntry", "doSeek", "doSeekRelative", "setVolume"):
+			return lambda *args: self.did.append((name,) + args)
+		raise AttributeError(name)
+
+	def nextPlaylistEntryAvailable(self):
+		return self.more
+
+	def leavePlayerConfirmed(self, answer):
+		self.session.closed.append(self)
+
+	def getPlayer(self):
+		return {"video": {"playerid": 1, "type": "video"}}
+
+	def getPlayerState(self):
+		return {"progress": "61000", "duration": "120000", "state": "playing", "lastKey": KEY, "server": ("http", "10.0.0.5", "32400", "home")}
+
+	def getVolume(self):
+		return 40
+
+
+class _Session(object):
+	"""A screen closes on the next turn of the main loop, as in the images."""
+
+	def __init__(self):
+		self.current_dialog, self.closed, self.zapped, self.nav = object(), [], [], self
+
+	def openWithCallback(self, callback, screen, *args, **kwargs):
+		self.callback, self.current_dialog = callback, screen(self, *args, **kwargs)
+
+	def turn(self):
+		while self.closed:
+			self.closed.pop()
+			self.current_dialog = object()
+			self.callback(False)
+
+	def getCurrentlyPlayingServiceReference(self):
+		return "live tv"
+
+	def playService(self, service):
+		self.zapped.append(service)
+
+
+class _Standby(object):
+	woken, inStandby = 0, None
+
+	@classmethod
+	def Power(cls):
+		cls.woken += 1
+
+
+class _WithTheMainLoop(unittest.TestCase):
+	"""DP_Remote.py needs the player, which can not be imported offline: its
+	code runs here with the player of above in its place."""
+
+	def setUp(self):
 		path = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Remote.py")
 		with open(path, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=path)
-		module = ast.parse("")
-		module.body = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "gotThreadMsg"]
-		self.assertEqual(len(module.body), 1)
-
-		shown = []
+		tree.body = [node for node in tree.body if not isinstance(node, ast.ImportFrom)]
+		self.shown, self.daemon, self.session = [], [], _Session()
+		_Standby.woken, _Standby.inStandby = 0, None
 
 		class MessageBox(object):
 			TYPE_INFO = 1
 
 		class Notifications(object):
-			AddNotification = staticmethod(lambda screen, text, **kwargs: shown.append((screen, text)))
+			AddNotification = staticmethod(lambda screen, text, **kwargs: self.shown.append(text))
 
-		class globalvars(object):
-			lastKey = "what was played before"
+		self.scope = {"DP_Player": _Player, "Standby": _Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None, "eTimer": None, "HttpDeamon": None}
+		exec(compile(tree, path, "exec"), self.scope)
+		self.scope["startPlayback"].__globals__["globalvars"].global_session = self.session
 
-			class HttpDeamonThread(object):
-				class PlayerData(object):
-					pop = staticmethod(lambda: ({"command": "showError", "message": "why"},))
+		environment = types.ModuleType("DreamPlex.DP_Environment")
+		environment.environment = types.SimpleNamespace(open=lambda: None)
+		self.scope["__name__"], self.scope["__package__"] = "DreamPlex.DP_Remote", "DreamPlex"
+		before = sys.modules.get("DreamPlex.DP_Environment")
+		sys.modules["DreamPlex.DP_Environment"] = environment
+		self.addCleanup(lambda: sys.modules.pop("DreamPlex.DP_Environment") if before is None else sys.modules.__setitem__("DreamPlex.DP_Environment", before))
 
-		class Standby(object):
-			woken = 0
+	def tell(self, command, **data):
+		data["command"] = command
+		self.scope["globalvars"].HttpDeamonThread = types.SimpleNamespace(PlayerData=types.SimpleNamespace(pop=lambda: (data,)))
+		self.scope["gotThreadMsg"](None)
 
-			class inStandby(object):
-				@staticmethod
-				def Power():
-					Standby.woken += 1
+	def send(self, key):
+		self.tell("playMedia", currentKey=key, listViewList=[key], currentIndex=0, libraryName="Mixed", autoPlayMode=False, resumeMode=False, playbackMode="0", forceResume=False, subtitleData=None)
+		self.session.turn()
 
-		scope = {"globalvars": globalvars, "Standby": Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None}
-		exec(compile(module, path, "exec"), scope)
-		scope["gotThreadMsg"](None)
+	def playing(self):
+		dialog = self.session.current_dialog
+		return dialog.args[0][0] if isinstance(dialog, _Player) else None
 
-		self.assertEqual(shown, [(MessageBox, "why")])
-		# the state of now counts, not the one at the start of enigma2
-		self.assertEqual(Standby.woken, 1)
-		# or the same title, sent again, would be dropped as a repetition
-		self.assertEqual(globalvars.lastKey, "what was played before")
+
+class TestTheCommands(_WithTheMainLoop):
+
+	def test_a_message_is_shown(self):
+		_Standby.inStandby = _Standby
+		self.tell("showError", message="why")
+		self.assertEqual((self.shown, _Standby.woken), (["why"], 1))
+
+	def test_only_a_title_wakes_the_receiver(self):
+		_Standby.inStandby = _Standby
+		for command in ("idle", "pause", "stop"):
+			self.tell(command)
+		self.assertEqual(_Standby.woken, 0)
+		self.send("a")
+		self.assertEqual(_Standby.woken, 1)
+
+	def test_the_player_does_what_the_app_says(self):
+		self.send("a")
+		player = self.session.current_dialog
+		for command, data in (("pause", {}), ("play", {}), ("skipNext", {}), ("skipPrevious", {}), ("stepForward", {}), ("stepBack", {}), ("seekTo", {"offset": "61500"}), ("setVolume", {"volume": "30"})):
+			self.tell(command, **data)
+		self.assertEqual(player.did, [("pauseService",), ("unPauseService",), ("playNextEntry",), ("playPreviousEntry",),
+			("doSeekRelative", 2700000), ("doSeekRelative", -1350000), ("doSeek", 5535000), ("setVolume", 30)])
+
+	def test_not_over_the_ends_of_the_list(self):
+		self.send("a")
+		player = self.session.current_dialog
+		player.more, player.currentIndex = False, 0
+		self.tell("skipNext")
+		self.tell("skipPrevious")
+		self.assertEqual(player.did, [])
+
+	def test_without_a_player_nothing_happens(self):
+		for command in ("pause", "play", "skipNext", "skipPrevious", "stepForward", "stepBack", "seekTo", "setVolume", "stop"):
+			self.tell(command)
+		self.assertEqual(self.session.zapped, [])
+
+	def test_the_next_title_replaces_the_one_that_plays(self):
+		self.send("a")
+		self.send("b")
+		self.assertEqual((self.playing(), self.session.zapped), ("b", []))
+
+	def test_the_same_title_again_after_it_was_left_with_the_remote_control(self):
+		self.send("a")
+		self.session.current_dialog.leavePlayerConfirmed(True)
+		self.session.turn()
+		self.assertEqual((self.playing(), self.session.zapped), (None, ["live tv"]))
+		self.send("a")
+		self.assertEqual(self.playing(), "a")
+
+	def test_stop_brings_live_tv_back(self):
+		self.send("a")
+		self.tell("stop")
+		self.session.turn()
+		self.assertEqual((self.playing(), self.session.zapped), (None, ["live tv"]))
+
+
+class TestTheAnswers(unittest.TestCase):
+	"""What the app gets, over a real connection."""
+
+	def setUp(self):
+		self.commands = []
+		self.session = types.SimpleNamespace(current_dialog=object())
+		self.subMgr = subscriptions.SubscriptionManager()
+		self.subMgr.session = self.session
+
+		class Handler(remote.RemoteHandler):
+			session, subMgr = self.session, self.subMgr
+			playerCallback = staticmethod(self.commands.append)
+			protocol_version = "HTTP/1.0"
+
+		self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+		self.server.daemon_threads = True
+		self.addCleanup(self.server.server_close)
+		self.addCleanup(self.server.shutdown)
+		threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
+
+	def ask(self, path):
+		connection = HTTPConnection("127.0.0.1", self.server.server_address[1], timeout=5)
+		self.addCleanup(connection.close)
+		connection.request("GET", path, headers={"X-Plex-Client-Identifier": "phone"})
+		answer = connection.getresponse()
+		self.assertEqual(answer.status, 200, path)
+		return etree.fromstring(answer.read())
+
+	def video(self, tree):
+		return [line for line in tree.findall("Timeline") if line.get("type") == "video"][0]
+
+	def test_every_command_is_answered(self):
+		for name in ("playback/pause", "playback/play", "playback/stop", "playback/skipNext", "playback/skipPrevious", "playback/stepForward", "playback/stepBack",
+				"playback/seekTo?offset=1000", "playback/setParameters?volume=20", "playback/setParameters?shuffle=1", "timeline/unsubscribe", "timeline/subscribe?port=1", "mirror/details"):
+			self.assertEqual(self.ask("/player/" + name).get("status"), "OK", name)
+		self.assertIn({"command": "setVolume", "volume": "20"}, self.commands)
+
+	def test_who_we_are(self):
+		name = helpers.get_config().plugins.dreamplex.boxName
+		self.addCleanup(setattr, name, "value", name.value)
+		name.value = u"Pit's <K\u00fcche>"
+		player = self.ask("/resources").find("Player")
+		self.assertEqual((player.get("title"), player.get("product")), (name.value, "DreamPlex"))
+
+	def test_the_state_without_a_player(self):
+		tree = self.ask("/player/timeline/poll?commandID=5")
+		self.assertEqual((tree.get("commandID"), tree.get("location"), self.video(tree).get("state")), ("5", "navigation", "stopped"))
+
+	def test_the_state_of_the_player(self):
+		self.session.current_dialog = _Player(self.session)
+		tree = self.ask("/player/timeline/poll?commandID=6")
+		line = self.video(tree)
+		self.assertEqual(tree.get("location"), "fullScreenVideo")
+		self.assertEqual([line.get(name) for name in ("state", "time", "duration", "seekRange", "volume", "ratingKey", "address", "port", "machineIdentifier")],
+			["playing", "61000", "120000", "0-120000", "40", "7", "10.0.0.5", "32400", "home"])
+
+
+class TestTheSubscribers(unittest.TestCase):
+
+	def setUp(self):
+		self.addCleanup(setattr, subscriptions.requests, "post", subscriptions.requests.post)
+		self.sent = []
+		subscriptions.requests.post = lambda host, port, path, body, *args: self.sent.append((host, body))
+		self.manager = subscriptions.SubscriptionManager()
+		self.manager.session = types.SimpleNamespace(current_dialog=_Player(None))
+		for name in ("a", "b"):
+			self.manager.addSubscriber("http", name, "1", name, "0")
+
+	def test_one_that_is_silent_is_dropped_the_other_stays(self):
+		for second in range(40):
+			self.manager.updateCommandID("a", str(second))
+			self.manager.notify(self.manager.session.current_dialog.getPlayer())
+		self.assertEqual(list(self.manager.getSubscribersList()), ["a"])
+
+	def test_the_end_of_a_title_is_told_once(self):
+		self.manager.removeSubscriber("b")
+		self.manager.notify({"video": {"playerid": 1, "type": "video"}})
+		self.manager.session.current_dialog = object()
+		for _turn in range(3):
+			self.manager.notify({})
+		self.assertEqual([b'state="playing"' in body for host, body in self.sent], [True, False])
 
 
 if __name__ == "__main__":

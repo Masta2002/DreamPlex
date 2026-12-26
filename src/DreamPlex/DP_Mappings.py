@@ -24,10 +24,7 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
-from enigma import eListboxPythonMultiContent, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
-
 from Components.ActionMap import ActionMap
-from Components.MenuList import MenuList
 from Components.config import config
 from Components.Pixmap import Pixmap
 from Components.Label import Label
@@ -41,6 +38,7 @@ from .__common__ import printl2 as printl, checkXmlFile, getXmlContent, writeXml
 from . import _  # _ is translation
 
 from .DP_PathSelector import DPS_PathSelector
+from .DPH_ScreenHelper import DPH_RowList
 from .DP_ViewFactory import getGuiElements
 
 from xml.etree import ElementTree as etree
@@ -208,7 +206,7 @@ class DPS_Mappings(Screen):
 
 		content = self["content"].getCurrent()
 		if content is not None:
-			currentId = content[1][7]
+			currentId = content[0].get("id")
 			printl(f"currentId: {currentId}", self, "D")
 
 			self["content"].deleteSelectedMapping(currentId)
@@ -221,7 +219,7 @@ class DPS_Mappings(Screen):
 #===============================================================================
 
 
-class DPS_MappingsEntryList(MenuList):
+class DPS_MappingsEntryList(DPH_RowList):
 
 	lastMappingId = 0  # we use this to find the next id if we add a new element
 	location = None
@@ -230,22 +228,9 @@ class DPS_MappingsEntryList(MenuList):
 		printl("", self, "S")
 		self.serverID = serverID
 		self.tree = tree
-		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
-		self.l.setFont(0, gFont("Regular", 20))
-		self.l.setFont(1, gFont("Regular", 18))
+		DPH_RowList.__init__(self, menuList, enableWrapAround)
 
 		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def postWidgetCreate(self, instance):
-		printl("", self, "S")
-
-		MenuList.postWidgetCreate(self, instance)
-		instance.setItemHeight(20)
 
 		printl("", self, "C")
 
@@ -270,11 +255,7 @@ class DPS_MappingsEntryList(MenuList):
 					printl(f"remotePathPart: {remotePathPart}", self, "D")
 					printl(f"localPathPart: {localPathPart}", self, "D")
 
-					res = [mapping]
-					res.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 0, 200, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(self.lastMappingId)))
-					res.append((eListboxPythonMultiContent.TYPE_TEXT, 50, 0, 300, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(localPathPart)))
-					res.append((eListboxPythonMultiContent.TYPE_TEXT, 355, 0, 300, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(remotePathPart)))
-					self.list.append(res)
+					self.list.append(self.getRow(mapping, (5, 80, str(self.lastMappingId)), (90, 520, str(localPathPart)), (620, 560, str(remotePathPart))))
 
 		self.l.setList(self.list)
 		self.moveToIndex(0)
@@ -320,12 +301,12 @@ class DPS_MappingsEntryList(MenuList):
 			if str(server.get('id')) == str(self.serverID):
 				existingServer = True
 
-				server.append(etree.Element('mapping id="' + str(newId) + '" remotePathPart="' + remotePath + '" localPathPart="' + localPath + '"'))
+				etree.SubElement(server, "mapping", {"id": str(newId), "remotePathPart": remotePath, "localPathPart": localPath})
 				writeXmlContent(tree, self.location)
 
 		if not existingServer:  # this server has no node in the xml
 			printl("expanding server list", self, "D")
-			tree.append(etree.Element('server id="' + str(self.serverID) + '"'))
+			etree.SubElement(tree, "server", {"id": str(self.serverID)})
 			writeXmlContent(tree, self.location)
 
 			# now lets go through the xml again to add the mapping to the server

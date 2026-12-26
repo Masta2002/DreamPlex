@@ -26,14 +26,11 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 import re
 import threading
-try:
-	from http.client import HTTPConnection, HTTPSConnection
-except Exception:
-	from httplib import HTTPConnection, HTTPSConnection
+from http.client import HTTPConnection, HTTPSConnection
 
 import traceback
 
-from .__common__ import printl2 as printl, getUUID, timeToMillis, getPlexHeaders, getXMLHeader
+from .__common__ import printl2 as printl, fireAndForget, getUUID, getPlexHeaders, getXMLHeader
 
 #===========================================================================
 #
@@ -42,11 +39,13 @@ from .__common__ import printl2 as printl, getUUID, timeToMillis, getPlexHeaders
 
 class SubscriptionManager:
 	def __init__(self):
+		self.lock = threading.RLock()
 		self.subscribers = {}
 		self.info = {}
 		self.lastkey = ""
 		self.volume = 0
 		self.guid = ""
+		self.machineIdentifier = ""  # of the server the title comes from
 		self.server = ""
 		self.protocol = "http"
 		self.port = ""
@@ -100,6 +99,7 @@ class SubscriptionManager:
 				self.playerStateFromEnigma2 = e2params["state"]
 				self.durationFromEnigma2 = e2params["duration"]
 				self.lastkey = e2params["lastKey"]
+				self.protocol, self.server, self.port, self.machineIdentifier = e2params["server"]
 		except Exception:
 			pass
 
@@ -118,9 +118,9 @@ class SubscriptionManager:
 
 		if playerid > 0:
 			ret += f' duration="{self.durationFromEnigma2}"'
-			ret += f' seekRange="0-{self.progressFromEnigma2}"'
+			ret += f' seekRange="0-{self.durationFromEnigma2}"'
 			ret += f' controllable="{self.controllable()}"'
-			ret += f' machineIdentifier="{getUUID()}"'  # serv.get('uuid', "")
+			ret += f' machineIdentifier="{self.machineIdentifier or getUUID()}"'
 			ret += f' protocol="{self.protocol}"'
 			ret += f' address="{self.server}"'
 			ret += f' port="{self.port}"'
@@ -130,7 +130,7 @@ class SubscriptionManager:
 			m = re.search(r'(\d+)$', self.lastkey)
 			if m:
 				ret += f' ratingKey="{m.group()}"'
-			ret += f' volume="{100}"'
+			ret += f' volume="{self.volume}"'
 			ret += f' shuffle="{0}"'
 
 		ret += '/>'
@@ -142,6 +142,7 @@ class SubscriptionManager:
 	def updateCommandID(self, uuid, commandID):
 		if commandID and self.subscribers.get(uuid, False):
 			self.subscribers[uuid].commandID = int(commandID)
+			self.subscribers[uuid].age = 0  # it is still there
 
 	#===========================================================================
 	#
@@ -154,9 +155,8 @@ class SubscriptionManager:
 		msg = self.msg(players)
 
 		if self.subscribers:
-			with threading.RLock():
+			with self.lock:
 				for sub in self.subscribers.values():
-					pass
 					sub.send_update(msg, len(players) == 0)
 
 		return True
@@ -172,7 +172,7 @@ class SubscriptionManager:
 	#===========================================================================
 	def addSubscriber(self, protocol, host, port, uuid, commandID):
 		sub = Subscriber(protocol, host, port, uuid, commandID)
-		with threading.RLock():
+		with self.lock:
 			self.subscribers[sub.uuid] = sub
 		return sub
 
@@ -186,8 +186,8 @@ class SubscriptionManager:
 	#
 	#===========================================================================
 	def removeSubscriber(self, uuid):
-		with threading.RLock():
-			for sub in self.subscribers.values():
+		with self.lock:
+			for sub in list(self.subscribers.values()):
 				if sub.uuid == uuid or sub.host == uuid:
 					sub.cleanup()
 					del self.subscribers[sub.uuid]
@@ -196,34 +196,11 @@ class SubscriptionManager:
 	#
 	#===========================================================================
 	def cleanup(self):
-		with threading.RLock():
-			for sub in self.subscribers.values():
+		with self.lock:
+			for sub in list(self.subscribers.values()):
 				if sub.age > 30:
 					sub.cleanup()
 					del self.subscribers[sub.uuid]
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getPlayerProperties(self, playerid):
-		info = {}
-		try:
-			# get info from the player
-			props = {}  # jsonrpc("Player.GetProperties", {"playerid": playerid, "properties": ["time", "totaltime", "speed", "shuffled"]})
-			info['time'] = timeToMillis(props['time'])
-			info['duration'] = timeToMillis(props['totaltime'])
-			info['state'] = ("paused", "playing")[int(props['speed'])]
-			info['shuffle'] = ("0", "1")[props.get('shuffled', False)]
-		except Exception:
-			info['time'] = 0
-			info['duration'] = 0
-			info['state'] = "stopped"
-			info['shuffle'] = False
-		# get the volume from the application
-		info['volume'] = self.volume
-		info['guid'] = self.guid
-
-		return info
 
 	#===========================================================================
 	#
@@ -292,7 +269,8 @@ class Subscriber:
 			self.navlocationsent = True
 		msg = re.sub(r"INSERTCOMMANDID", str(self.commandID), msg)
 		printl(f"sending xml to subscriber {self.tostr()}: {msg}", self, "D")
-		requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol)
+		# a phone that is asleep does not answer, and this is the main loop
+		fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", msg.encode("utf-8"), getPlexHeaders(), self.protocol))
 		# if not requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol):
 		# 	printl("removing subcriber ...", self, "D")
 		# 	subMgr.removeSubscriber(self.uuid)
@@ -313,9 +291,9 @@ class RequestMgr:
 		conn = self.conns.get(protocol + host + str(port), False)
 		if not conn:
 			if protocol == "https":
-				conn = HTTPSConnection(host, port)
+				conn = HTTPSConnection(host, port, timeout=5)
 			else:
-				conn = HTTPConnection(host, port)
+				conn = HTTPConnection(host, port, timeout=5)
 		return conn
 
 	#===========================================================================

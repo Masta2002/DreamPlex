@@ -111,7 +111,7 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 	def cancel(self):
 		printl("", self, "S")
 
-		self.close(self["filelist"].getSelection()[0], self.myType)
+		self.close(None, self.myType)
 
 		printl("", self, "C")
 

@@ -24,10 +24,11 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 # IMPORT
 #===============================================================================
-from enigma import eSize, getDesktop, eTimer
+from enigma import RT_HALIGN_LEFT, RT_VALIGN_CENTER, eListboxPythonMultiContent, eSize, eTimer, gFont, getDesktop
 
 from Components.config import config
 from Components.ActionMap import HelpableActionMap
+from Components.MenuList import MenuList
 from Components.VideoWindow import VideoWindow
 from Components.Label import Label
 from Components.Label import MultiColorLabel
@@ -652,3 +653,26 @@ class DPH_Filter(NumericalTextInput):
 		self.refreshMenu()
 
 		printl("", self, "C")
+
+#===============================================================================
+#
+#===============================================================================
+
+
+class DPH_RowList(MenuList):
+	"""A list with columns, in the size of the screen. A row begins with the
+	element it shows; a column is its left edge, its width and its text."""
+
+	ROW_HEIGHT = 26
+
+	def __init__(self, menuList, enableWrapAround=True):
+		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
+		self.scale = getDesktop(0).size().width() / 1280
+		self.l.setFont(0, gFont("Regular", int(20 * self.scale)))
+		self.l.setItemHeight(int(self.ROW_HEIGHT * self.scale))
+
+	def getRow(self, element, *columns):
+		row = [element]
+		for left, width, text in columns:
+			row.append((eListboxPythonMultiContent.TYPE_TEXT, int(left * self.scale), 0, int(width * self.scale), int(self.ROW_HEIGHT * self.scale), 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(text)))
+		return row

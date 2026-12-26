@@ -26,14 +26,19 @@ from Screens import Standby  # the module: inStandby changes while the box runs
 from Screens.MessageBox import MessageBox
 from Tools import Notifications
 
-from .__common__ import getLiveTv, printl2 as printl, saveLiveTv
+from .__common__ import printl2 as printl
 from .DP_Player import DP_Player
 from .DPH_RemoteListener import HttpDeamon
+
+PTS = 90000
+STEP_FORWARD, STEP_BACK = 30, 15  # seconds, as in the app
 
 
 class GlobalVars:
 	def __init__(self):
 		self.lastKey = None
+		self.liveTv = None  # what was on before the app sent a title
+		self.nextTitle = None  # waits for the player to close
 		self.global_session = None
 		self.HttpDeamonThread = None
 		self.HttpDeamonThreadConn = None
@@ -81,196 +86,132 @@ def getHttpDeamonInformation():
 
 
 #===========================================================================
-# msg as second params is needed -. do not remove even if it is not used
-# form outside!!!!
-#===========================================================================
-# noinspection PyUnusedLocal
-
-
 def gotThreadMsg(msg):
-	_msg = globalvars.HttpDeamonThread.PlayerData.pop()
-
-	data = _msg[0]
+	"""The pump hands a message over, it is not used: the command waits in the queue."""
+	data = globalvars.HttpDeamonThread.PlayerData.pop()[0]
 	printl(f"remote command: {data}", "DP_Remote::gotThreadMsg", "D")
 
-	# first we check if we are standby and exit this if needed
-	if Standby.inStandby is not None:
+	command = data.get("command")
+	player = globalvars.global_session.current_dialog if globalvars.global_session is not None else None
+	if not isinstance(player, DP_Player):
+		player = None
+
+	if command in ("playMedia", "showError") and Standby.inStandby is not None:
+		# only what somebody wants to see. The app asks for the state every second
 		Standby.inStandby.Power()
 
-	if "command" in data:
-		command = data["command"]
-		if command == "startNotifier":
-			startNotifier()
+	if command == "startNotifier":
+		startNotifier()
 
-		elif command == "playMedia":
-			if data["currentKey"] != globalvars.lastKey:
-				startPlayback(data)
-			else:
-				printl("this title is playing already", "DP_Remote::gotThreadMsg", "D")
-
-			globalvars.lastKey = data["currentKey"]
-
-		elif command == "showError":
-			Notifications.AddNotification(MessageBox, data["message"], type=MessageBox.TYPE_INFO, timeout=10)
-
-		elif command == "pause":
-			if isinstance(globalvars.global_session.current_dialog, DP_Player):
-				globalvars.global_session.current_dialog.pauseService()
-
-		elif command == "play":
-			if isinstance(globalvars.global_session.current_dialog, DP_Player):
-				globalvars.global_session.current_dialog.unPauseService()
-
-		elif command == "skipNext":
-			globalvars.global_session.current_dialog.playNextEntry()
-
-		elif command == "skipPrevious":
-			globalvars.global_session.current_dialog.playPreviousEntry()
-
-		elif command == "stepForward":
-			globalvars.global_session.current_dialog.seekFwd()
-
-		elif command == "stepBack":
-			globalvars.global_session.current_dialog.seekBack()
-
-		elif command == "seekTo":
-			offset = int(data["offset"]) * 90000
-			globalvars.global_session.current_dialog.doSeek(offset)
-
-		elif command == "setVolume":
-			if isinstance(globalvars.global_session.current_dialog, DP_Player):
-				globalvars.global_session.current_dialog.setVolume(int(data["volume"]))
-
-		elif command == "stop":
-			globalvars.lastKey = None
-			stopPlayback(restartLiveTv=True)
-
-		elif command == "addSubscriber":
-			protocol = data["protocol"]
-			host = data["host"]
-			port = data["port"]
-			uuid = data["uuid"]
-			commandID = data["commandID"]
-
-			globalvars.HttpDeamonThread.addSubscriber(protocol, host, port, uuid, commandID)
-			startNotifier()
-
-		elif command == "removeSubscriber":
-			uuid = data["uuid"]
-
-			globalvars.HttpDeamonThread.removeSubscriber(uuid)
-			updateNotifier()
-
-		elif command == "updateCommandId":
-			uuid = data["uuid"]
-			commandID = data["commandID"]
-			globalvars.HttpDeamonThread.updateCommandID(uuid, commandID)
-
-		elif command == "idle":
-			pass
-
+	elif command == "playMedia":
+		if player is not None and data["currentKey"] == globalvars.lastKey:
+			printl("this title is playing already", "DP_Remote::gotThreadMsg", "D")
 		else:
-			# not handled command
-			printl(f"unknown command: {command}", "DP_Remote::gotThreadMsg", "W")
+			startPlayback(data, stopPlaybackFirst=player is not None)
+		globalvars.lastKey = data["currentKey"]
 
-#===========================================================================
-#
-#===========================================================================
+	elif command == "showError":
+		Notifications.AddNotification(MessageBox, data["message"], type=MessageBox.TYPE_INFO, timeout=10)
+
+	elif command == "addSubscriber":
+		globalvars.HttpDeamonThread.addSubscriber(data["protocol"], data["host"], data["port"], data["uuid"], data["commandID"])
+		startNotifier()
+
+	elif command == "removeSubscriber":
+		globalvars.HttpDeamonThread.removeSubscriber(data["uuid"])
+		updateNotifier()
+
+	elif command == "updateCommandId":
+		globalvars.HttpDeamonThread.updateCommandID(data["uuid"], data["commandID"])
+
+	elif command == "stop":
+		globalvars.lastKey = None
+		stopPlayback()
+
+	elif command == "idle" or player is None:
+		pass
+
+	elif command == "pause":
+		player.pauseService()
+
+	elif command == "play":
+		player.unPauseService()
+
+	elif command == "skipNext":
+		if player.nextPlaylistEntryAvailable():
+			player.playNextEntry()
+
+	elif command == "skipPrevious":
+		if player.currentIndex > 0:
+			player.playPreviousEntry()
+
+	elif command == "stepForward":
+		player.doSeekRelative(STEP_FORWARD * PTS)
+
+	elif command == "stepBack":
+		player.doSeekRelative(-STEP_BACK * PTS)
+
+	elif command == "seekTo":
+		player.doSeek(int(float(data["offset"])) * PTS // 1000)  # the app counts in milliseconds
+
+	elif command == "setVolume":
+		player.setVolume(int(data["volume"]))
+
+	else:
+		printl(f"unknown command: {command}", "DP_Remote::gotThreadMsg", "W")
 
 
 def startPlayback(data, stopPlaybackFirst=False):
 	from .DP_Environment import environment
 	environment.open()  # the player needs the skin
 
-	listViewList = data["listViewList"]
-	currentIndex = data["currentIndex"]
-	libraryName = data["libraryName"]
-	autoPlayMode = data["autoPlayMode"]
-	resumeMode = data["resumeMode"]
-	playbackMode = data["playbackMode"]
-	forceResume = data["forceResume"]
-	subtitleData = data["subtitleData"]
-
 	if stopPlaybackFirst:
+		# the player closes on the next turn of the main loop
+		globalvars.nextTitle = data
 		stopPlayback()
-
-	# save liveTvData
-	saveLiveTv(globalvars.global_session.nav.getCurrentlyPlayingServiceReference())
-
-	if not isinstance(globalvars.global_session.current_dialog, DP_Player):
-		# now we start the player
-		globalvars.global_session.open(DP_Player, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=forceResume, subtitleData=subtitleData, startedByRemotePlayer=True)
-
-#===========================================================================
-#
-#===========================================================================
+	else:
+		globalvars.liveTv = globalvars.global_session.nav.getCurrentlyPlayingServiceReference()
+		openPlayer(data)
 
 
-def stopPlayback(restartLiveTv=False):
+def openPlayer(data):
+	globalvars.global_session.openWithCallback(onPlayerClosed, DP_Player, data["listViewList"], data["currentIndex"], data["libraryName"], data["autoPlayMode"], data["resumeMode"], data["playbackMode"], forceResume=data["forceResume"], subtitleData=data["subtitleData"], startedByRemotePlayer=True)
 
+
+def onPlayerClosed(*answer):
+	data, globalvars.nextTitle = globalvars.nextTitle, None
+	if data is not None:
+		openPlayer(data)
+	else:
+		globalvars.lastKey = None  # or the same title could not be sent again
+		if globalvars.liveTv is not None:
+			globalvars.global_session.nav.playService(globalvars.liveTv)
+			globalvars.liveTv = None
+
+
+def stopPlayback():
 	if isinstance(globalvars.global_session.current_dialog, DP_Player):
 		globalvars.global_session.current_dialog.leavePlayerConfirmed(True)
-		globalvars.global_session.current_dialog.close((True,))
-
-	if restartLiveTv:
-		restartLiveTvNow()
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def restartLiveTvNow():
-	globalvars.global_session.nav.playService(getLiveTv())
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def startNotifier():
-
-	globalvars.notifyWatcher = eTimer()
-	globalvars.notifyWatcher.callback.append(notifySubscribers)
+	if globalvars.notifyWatcher is None:
+		globalvars.notifyWatcher = eTimer()
+		globalvars.notifyWatcher.callback.append(notifySubscribers)
 	globalvars.notifyWatcher.start(1000, False)
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def updateNotifier():
-	if globalvars.notifyWatcher is not None:
-		players = getPlayer()
-		if not players:
-			globalvars.notifyWatcher.stop()
-
-#===========================================================================
-#
-#===========================================================================
+	if globalvars.notifyWatcher is not None and not globalvars.HttpDeamonThread.getSubscribersList():
+		globalvars.notifyWatcher.stop()
 
 
 def notifySubscribers():
-	players = getPlayer()
-
-	if players:
-		globalvars.HttpDeamonThread.notifySubscribers(players)
-
-#===========================================================================
-#
-#===========================================================================
+	"""Also without a player, or the app never learns that the title is over."""
+	globalvars.HttpDeamonThread.notifySubscribers(getPlayer())
+	updateNotifier()
 
 
 def getPlayer():
-	ret = None
-
-	try:
-		ret = {}
-		ret = globalvars.global_session.current_dialog.getPlayer()
-	except Exception:
-		pass
-
-	return ret
-
-#===========================================================================
-#
+	dialog = globalvars.global_session.current_dialog
+	return (dialog.getPlayer() or {}) if isinstance(dialog, DP_Player) else {}

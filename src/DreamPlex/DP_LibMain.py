@@ -67,7 +67,10 @@ class DP_LibMain(Screen):
 			self.currentViewIndex = int(config.plugins.dreamplex.defaultMusicView.value)
 
 		else:
-			self.currentViewIndex = 0
+			self.currentViewIndex = int(config.plugins.dreamplex.defaultMixedView.value)
+
+		if self.currentViewIndex >= len(self._views):
+			self.currentViewIndex = 0  # another skin with fewer views
 
 		self.onFirstExecBegin.append(self.showView)
 

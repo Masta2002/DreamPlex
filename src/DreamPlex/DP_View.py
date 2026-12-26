@@ -26,6 +26,9 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 import os
 
+from os import walk
+from os.path import join
+
 #noinspection PyUnresolvedReferences
 from enigma import eTimer
 
@@ -58,7 +61,7 @@ from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Screen, DPH_Filter
 from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElementsList, getGuiElements
 
-from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, checkXmlFile, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
+from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 from .DP_Config import defaultSkinsFolderPath
@@ -971,66 +974,36 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#
 	#===========================================================================
 	def useForMappingHelper(self):
-		printl("", self, "S")
-		import string
-		from .DP_Mappings import DPS_MappingsEntryList
-
-		isWindowsLocation = False
+		"""Looks for the selected file on the receiver, which can take a while."""
 		remotePath = self["file"].getText()
+		fileName = remotePath.replace("\\", "/").split("/")[-1]
+		self.startBusy()
+		runInThread(lambda: self.searchForLocalFile(fileName), lambda localPath, error: self.onLocalFileSearched(remotePath, localPath), screen=self)
 
-		if "\\" in remotePath:
-			isWindowsLocation = True
-			remotePath = remotePath.replace("\\", "/")
-
-		pathElements = string.split(remotePath, "/")
-		fileName = pathElements[-1]
-
-		# search for the file on the box
-		localPath = self.searchForLocalFile(fileName)
+	#===========================================================================
+	#
+	#===========================================================================
+	def onLocalFileSearched(self, remotePath, localPath):
+		from .DP_Mappings import DPS_MappingsEntryList
+		self.stopBusy()
 
 		if localPath is not None:
-			printl(f"remotePath: {remotePath}", self, "D")
-			printl(f"localPath: {localPath}", self, "D")
-
-			# first we remove the filename itself
-			currentRemotePath, currentLocalPath, reductionSuccessState = self.reduceMappings(remotePath, localPath, fileName)
-
-			# now we reduce the identical folders
-			while reductionSuccessState:
-				pathElements = string.split(currentRemotePath, "/")
-				currentLimiter = pathElements[-2]  # [-1] would lead to " " empty limiter due to the fact that there is a / at the end
-				printl(f"pathElements: {pathElements}", self, "D")
-				currentRemotePath, currentLocalPath, reductionSuccessState = self.reduceMappings(currentRemotePath, currentLocalPath, currentLimiter)
-
-			# finally
-			if isWindowsLocation:
-				currentRemotePath = currentRemotePath.replace("/", "\\")
-
-			printl(f"currentRemotePath: {currentRemotePath}", self, "D")
-			printl(f"currentLocalPath: {currentLocalPath}", self, "D")
-
+			remotePath, localPath = self.reduceMappings(remotePath, localPath)
 			serverID = self.serverConfig.id.value
-			printl(f"serverID: {serverID}", self, "D")
-
-			self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
-			checkXmlFile(self.location)
+			self.location = join(config.plugins.dreamplex.configfolderpath.value, "mountMappings")
 			tree = getXmlContent(self.location)
 
-			isUnique = self.checkForDuplicateMapping(serverID, tree, currentRemotePath, currentLocalPath)
-
-			if isUnique:
+			if tree is not None and self.checkForDuplicateMapping(serverID, tree, remotePath, localPath):
 				mappingsObject = DPS_MappingsEntryList([], serverID, tree)
-				mappingsObject.addNewMapping(currentRemotePath, currentLocalPath)
-				text = f"Mapping added successfully.\n\nRemotePath: {currentRemotePath}\nLocalPath: {currentLocalPath}"
+				mappingsObject.buildList()  # knows the last number afterwards
+				mappingsObject.addNewMapping(remotePath, localPath)
+				text = _("Mapping added successfully.\n\nRemote path: %s\nLocal path: %s") % (remotePath, localPath)
 			else:
-				text = f"Duplicate mapping detected.\n\nRemotePath: {currentRemotePath}\nLocalPath: {currentLocalPath}\n\nWe are not saving this!"
+				text = _("This mapping exists already.\n\nRemote path: %s\nLocal path: %s") % (remotePath, localPath)
 		else:
-			# we did not found the file on the box
-			text = "Couldn't find the file on your box.\n\nPlease check if the mount in /mnt/net/ is working!"
+			text = _("The file was not found on the receiver.\n\nPlease check if the network drive is mounted.")
 
-		self.session.open(MessageBox, _("\n%s") % text, MessageBox.TYPE_INFO)
-
-		printl("", self, "C")
+		self.session.open(MessageBox, text, MessageBox.TYPE_INFO)
 
 	#===========================================================================
 	#
@@ -1057,48 +1030,23 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#
 	#===========================================================================
 
-	def reduceMappings(self, currentRemotePath, currentLocalPath, currentLimiter):
-		printl("", self, "S")
-		printl(f"currentRemotePath: {currentRemotePath}", self, "D")
-		printl(f"currentLocalPath: {currentLocalPath}", self, "D")
-		printl(f"currentLimiter: {currentLimiter}", self, "D")
-
-		localPathIndex = str(currentLocalPath).find(str(currentLimiter))
-		remotePathIndex = str(currentRemotePath).find(str(currentLimiter))
-
-		printl(f"localPathIndex: {localPathIndex}", self, "D")
-		printl(f"remotePathIndex: {remotePathIndex}", self, "D")
-
-		if localPathIndex != -1 and remotePathIndex != -1 and localPathIndex != 0 and remotePathIndex != 0:
-			remotePathResult = str(currentRemotePath)[0:remotePathIndex]
-			localPathResult = str(currentLocalPath)[0:localPathIndex]
-
-			printl(f"remotePathResult: {remotePathResult}", self, "D")
-			printl(f"localPathResult: {localPathResult}", self, "D")
-			reductionSuccessState = True
-		else:
-			reductionSuccessState = False
-			remotePathResult = currentRemotePath
-			localPathResult = currentLocalPath
-
-		printl("", self, "C")
-		return remotePathResult, localPathResult, reductionSuccessState
+	def reduceMappings(self, remotePath, localPath):
+		"""Takes the folders both paths have in common off their ends."""
+		separator = "\\" if "\\" in remotePath else "/"
+		remoteParts, localParts = remotePath.split(separator)[:-1], localPath.split("/")[:-1]
+		while len(remoteParts) > 1 and len(localParts) > 1 and remoteParts[-1] == localParts[-1]:
+			remoteParts.pop()
+			localParts.pop()
+		return separator.join(remoteParts) + separator, "/".join(localParts) + "/"
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def searchForLocalFile(self, fileName):
-		printl("", self, "S")
-		import os
-
-		for root, dirs, files in os.walk("/hdd", topdown=False):
-			for currentFile in files:
-				if currentFile == fileName:
-					localPath = os.path.join(root, currentFile)
-					return localPath
-
-		#if we find nothing we return nothing
-		printl("", self, "C")
+		for folder in ("/media/net", "/media/autofs", "/media/hdd", "/media", "/mnt"):
+			for root, dirs, files in walk(folder):
+				if fileName in files:
+					return join(root, fileName)
 		return None
 
 	#===========================================================================

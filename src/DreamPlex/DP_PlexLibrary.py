@@ -32,11 +32,9 @@ import traceback
 # import uuid
 import pickle
 
-try:
-	from http.client import HTTPConnection, HTTPSConnection
-except Exception:
-	from httplib import HTTPConnection, HTTPSConnection
-
+from http.client import HTTPConnection, HTTPSConnection
+from os.path import isfile
+from unicodedata import normalize
 from urllib.parse import quote_plus, unquote, urljoin
 from urllib.request import urlopen, Request
 
@@ -66,6 +64,8 @@ seed()
 #===============================================================================
 DEFAULT_PORT = "32400"
 PLEXTV_SERVER = "plex.tv"
+CONNECT_TIMEOUT = 15
+ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
 
 #===============================================================================
 #
@@ -1860,9 +1860,11 @@ class PlexLibrary(Screen):
 				self.urlPath = urlPath
 
 				if currentUrl.startswith("https"):
-					conn = HTTPSConnection(server, timeout=30, context=getSslContext(server))
+					conn = HTTPSConnection(server, timeout=CONNECT_TIMEOUT, context=getSslContext(server))
 				else:
-					conn = HTTPConnection(server, timeout=30)
+					conn = HTTPConnection(server, timeout=CONNECT_TIMEOUT)
+				conn.connect()
+				conn.sock.settimeout(ANSWER_TIMEOUT)
 
 				# the very first time it is none
 				# we also have to check if the server that where used changed meanwhile
@@ -1997,7 +1999,7 @@ class PlexLibrary(Screen):
 				self.serverID = str(self.g_serverConfig.id.value)
 				printl(f"serverID: {self.serverID}", self, "D")
 
-				if tree:
+				if tree is not None:
 					for entry in tree.findall("server"):
 						printl(f"servername: {entry.get('id')}", self, "D")
 						if str(entry.get('id')) == str(self.serverID):
@@ -2085,46 +2087,31 @@ class PlexLibrary(Screen):
 	#===========================================================================
 
 	def checkFileLocation(self, remotePathPart, localPathPart):
+		"""The file of the server at the place where the receiver has it mounted."""
 		printl("", self, "S")
 
-		printl("Checking for local file", self, "I")
+		remoteFile = self.currentFile
+		if self.currentType in ("winfile", "UNC"):
+			# whatever kind of slashes was typed in
+			remoteFile, remotePathPart = remoteFile.replace("\\", "/"), remotePathPart.replace("\\", "/")
 
-		printl(f"untouched remotePathPart: {remotePathPart}", self, "D")
+		result = False
+		if remotePathPart and remotePathPart in remoteFile:
+			localFile = remoteFile.replace(remotePathPart, localPathPart, 1)
+			while "//" in localFile:
+				localFile = localFile.replace("//", "/")
 
-		if self.currentType == "winfile" or self.currentType == "UNC":
-			# to prevent wrong configuration errors we change all slashes to backslahes
-			# this is nessesarry if the users enters the path with slashes instead fo backslahes
-			remotePathPart.replace("/", "\\")
+			# a Mac spells an umlaut with two characters, the others with one
+			for candidate in (localFile, unquote(localFile), normalize("NFC", localFile), normalize("NFD", localFile)):
+				if isfile(candidate):
+					printl("Local file found, will use this", self, "I")
+					result = f"file:{candidate}"
+					break
+			else:
+				self.locations += f"{localFile}\n"
 
-		printl(f"remotePathPart: {remotePathPart}", self, "D")
-		printl(f"localPathPart: {localPathPart}", self, "D")
-
-		myFile = self.currentFile
-		printl(f"original file string: {myFile}", self, "D")
-
-		myFile = myFile.replace(remotePathPart, localPathPart)
-
-		# now we change backslahes back to slahes
-		if self.currentType == "winfile" or self.currentType == "UNC":
-			myFile = myFile.replace("\\", "/")
-
-		myFile = unquote(myFile)
-
-		# for some reason there might be double // in the string we remove them
-		myFile = myFile.replace("//", "/")
-
-		printl(f"altered file string: {myFile}", self, "I")
-		try:
-			exists = open(myFile)
-			printl("Local file found, will use this", self, "I")
-			exists.close()
-
-			printl("", self, "C")
-			return f"file:{myFile}"
-		except Exception:
-			self.locations += f"{myFile}\n"
-			printl("", self, "C")
-			return False
+		printl("", self, "C")
+		return result
 
 	#===========================================================================
 	#

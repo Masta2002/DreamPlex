@@ -78,10 +78,11 @@ class _List(users.DPS_UsersEntryList):
 
 	def getCurrent(self):
 		"""The selection: None with nobody in the list, as that of the images."""
-		stored = self.stored()
-		if not stored:
-			return None
-		return [None] + [(None,) * 7 + (text,) for text in stored[self.selected]]
+		stored = list(users.getXmlContent(self.location).iter("user"))
+		return [stored[self.selected]] if stored else None
+
+	def reload(self):
+		pass
 
 
 class _Users(users.DPS_Users):

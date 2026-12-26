@@ -2007,23 +2007,24 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		params = {}
 
 		try:
-			currentTime = self.getPlayPosition()[1] / 90000
-			totalTime = self.getPlayLength()[1] / 90000
+			currentTime = self.getPlaybackPosition() or 0
+			totalTime = self.getMediaDuration() or 0
 
-			params["duration"] = str(totalTime * 1000)
+			params["duration"] = str(int(totalTime * 1000))
 
-			params["progress"] = str(currentTime * 1000)
+			params["progress"] = str(int(currentTime * 1000))
 
 			if self.seekstate == self.SEEK_STATE_PAUSE:
 				params["state"] = "paused"
-			elif self.seekstate == self.SEEK_STATE_PLAY:
-				params["state"] = "playing"
 			elif self.seekstate == self.SEEK_STATE_STOP:
 				params["state"] = "stopped"
-			else:
-				raise Exception
+			else:  # also while winding
+				params["state"] = "playing"
 
 			params["lastKey"] = f"/library/metadata/{self.id}"
+
+			host, separator, port = self.plexInstance.g_currentServer.rpartition(":")
+			params["server"] = (self.plexInstance.http, host, port, self.plexInstance.g_serverConfig.machineIdentifier.value)
 
 			printl("", self, "C")
 			return params
@@ -2040,7 +2041,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		printl("", self, "S")
 		ret = None
 
-		if self.seekstate == self.SEEK_STATE_PAUSE or self.seekstate == self.SEEK_STATE_PLAY:
+		if self.seekstate != self.SEEK_STATE_STOP:
 			ret = {}
 			if self.getMediaType() == "video":
 				player = {}

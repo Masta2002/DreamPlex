@@ -26,7 +26,7 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 from enigma import ePythonMessagePump
 
-from http.server import HTTPServer
+from http.server import ThreadingHTTPServer
 from threading import Thread
 
 from Components.config import config
@@ -128,7 +128,7 @@ class HttpDeamon(Thread):
 		Thread.__init__(self)
 
 		self.HandlerClass = RemoteHandler
-		self.ServerClass = HTTPServer
+		self.ServerClass = ThreadingHTTPServer  # an app that waits does not hold up the others
 		self.protocol = "HTTP/1.0"
 		self.myIp = getMyIp()
 
@@ -188,6 +188,7 @@ class HttpDeamon(Thread):
 
 		self.HandlerClass.protocol_version = self.protocol
 		self.HandlerClass.session = self.session
+		self.HandlerClass.subMgr = self.subMgr
 		self.HandlerClass.playerCallback = self.nowDoIt
 		self.httpd = self.ServerClass(server_address, self.HandlerClass)
 

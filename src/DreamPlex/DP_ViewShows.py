@@ -87,7 +87,7 @@ class DPS_ViewShows(DP_View):
 			#self.setTitle(str(self.mediaContainer.get("title2", " ")))
 			self["leafCount"].setText(self.details.get("leafCount", " "))
 			self["viewedLeafCount"].setText(self.details.get("viewedLeafCount", " "))
-			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount", " ")) - int(self.details.get("viewedLeafCount", " "))))
+			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount") or 0) - int(self.details.get("viewedLeafCount") or 0)))
 			self["childCount"].setText(str(self.details.get("childCount", " ")))
 			self["studio"].setText(encodeThat(self.details.get("studio", " ")))
 			self["genre"].setText(self.details.get("genre", " "))
@@ -129,7 +129,7 @@ class DPS_ViewShows(DP_View):
 
 			self["leafCount"].setText(self.details.get("leafCount", " "))
 			self["viewedLeafCount"].setText(self.details.get("viewedLeafCount", " "))
-			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount", " ")) - int(self.details.get("viewedLeafCount", " "))))
+			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount") or 0) - int(self.details.get("viewedLeafCount") or 0)))
 			self["childCount"].setText(str(self.details.get("childCount", " ")))
 
 			self.parentSeasonNr = self.details["ratingKey"]

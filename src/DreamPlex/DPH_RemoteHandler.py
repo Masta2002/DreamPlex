@@ -29,6 +29,7 @@ import traceback
 
 from time import sleep
 from urllib.parse import urlparse, parse_qs
+from xml.sax.saxutils import escape
 
 from http.server import BaseHTTPRequestHandler
 
@@ -36,9 +37,8 @@ from Components.config import config
 
 from .DPH_Singleton import Singleton
 from .DP_PlexLibrary import PlexLibrary
-from .DPH_SubscriptionManager import SubscriptionManager
 
-from .__common__ import printl2 as printl, getUUID, getVersion, getMyIp, getPlexHeaders, getOKMsg, getXMLHeader
+from .__common__ import printl2 as printl, getUUID, getVersion, getPlexHeaders, getOKMsg, getXMLHeader
 
 #===============================================================================
 #
@@ -51,6 +51,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	"""
 	session = None
 	playerCallback = None
+	subMgr = None  # the one of the daemon
 	progress = None
 	currentCommandId = 0
 	protocol_version = 'HTTP/1.1'
@@ -90,7 +91,6 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header('Connection', 'close')
 		self.setAccessControlHeaders()
 		self.end_headers()
-		self.wfile.close()
 
 		printl("", self, "C")
 
@@ -99,6 +99,9 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	#===========================================================================
 	def response(self, body, headers={}, code=200):
 		printl("", self, "S")
+
+		if isinstance(body, str):
+			body = body.encode("utf-8")
 
 		try:
 			self.send_response(code)
@@ -113,9 +116,8 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 			self.end_headers()
 			self.wfile.write(body)
-			self.wfile.close()
-		except Exception:
-			pass
+		except OSError as e:
+			printl(f"the app is gone: {e}", self, "D")
 
 		printl("", self, "C")
 
@@ -173,28 +175,15 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 			elif request_path == "player/timeline/poll":
 				commandID = params.get('commandID', 0)
-				self.subMgr = SubscriptionManager()
-				try:
-					e2params = self.session.current_dialog.getPlayerState()
-					if e2params:
-						self.subMgr.progressFromEnigma2 = e2params['progress']
-						self.subMgr.playerStateFromEnigma2 = e2params["state"]
-						self.subMgr.durationFromEnigma2 = e2params["duration"]
-						self.subMgr.lastkey = e2params["lastKey"]
-
-					self.answerPoll(commandID)
+				if params.get("wait", "0") == "1":
 					sleep(1)
-				except Exception:
-					print("no params")
-					self.answerPoll(commandID)
-					sleep(1)
+				self.answerPoll(commandID)
 
 			elif request_path == "player/playback/setParameters":
-				volume = params["volume"]
-				data = {"command": "setVolume", "volume": volume}
-
-				self.playerCallback(data)
-				self.resetCallback()
+				self.response(getOKMsg(), getPlexHeaders())
+				if "volume" in params:
+					self.playerCallback({"command": "setVolume", "volume": params["volume"]})
+					self.resetCallback()
 
 			elif request_path == "player/playback/pause":
 				self.response(getOKMsg(), getPlexHeaders())
@@ -327,15 +316,9 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				self.response(getOKMsg(), getPlexHeaders())
 		except Exception:
 				traceback.print_exc()
-				self.wfile.close()
 
 				printl("", self, "C")
 				return
-		try:
-			self.wfile.close()
-		except Exception:
-			pass
-
 		printl("", self, "C")
 
 	#===========================================================================
@@ -345,6 +328,12 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		# we do this due to the fact that the messagepump is triggered mor often than we want to via playercallback for this reason we set to idle so that for example playMedia command is not called more than once
 		data = {"command": "idle"}
 		self.playerCallback(data)
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def log_message(self, format, *args):
+		printl(format % args, self, "D")  # http.server writes to the log of enigma2
 
 	#===========================================================================
 	#
@@ -373,7 +362,8 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	def getResourceXml(self):
 		printl("", self, "S")
 
-		xml = f"<MediaContainer><Player protocolCapabilities='playback, navigation' product='{getMyIp()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{config.plugins.dreamplex.boxName.value}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
+		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
+		xml = f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
 		printl("", self, "C")
 		return xml
@@ -423,11 +413,5 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	#
 	#===========================================================================
 	def getPlayers(self):
-		ret = {}
-
-		try:
-			ret = self.session.current_dialog.getPlayer()
-		except Exception:
-			pass
-
-		return ret
+		getter = getattr(self.session.current_dialog, "getPlayer", None)
+		return (getter() or {}) if getter is not None else {}

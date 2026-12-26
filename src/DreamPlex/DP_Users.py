@@ -24,10 +24,7 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
-from enigma import eListboxPythonMultiContent, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
-
 from Components.ActionMap import ActionMap
-from Components.MenuList import MenuList
 from Components.config import config
 from Components.Pixmap import Pixmap
 from Components.Label import Label
@@ -39,6 +36,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from .__common__ import printl2 as printl, runInThread, checkXmlFile, getXmlContent, writeXmlContent
 from . import _  # _ is translation
 
+from .DPH_ScreenHelper import DPH_RowList
 from .DP_ViewFactory import getGuiElements
 
 from xml.etree import ElementTree as etree
@@ -176,7 +174,7 @@ class DPS_Users(Screen):
 			printl("", self, "C")
 			return
 
-		currentName = content[2][7]
+		currentName = content[0].get("username")
 		self.editMode = True
 
 		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=(_("Enter the username here:")), text=currentName)
@@ -197,7 +195,7 @@ class DPS_Users(Screen):
 
 			if self.editMode:
 				content = self["content"].getCurrent()
-				currentPin = content[3][7]
+				currentPin = content[0].get("pin") or ""
 			else:
 				currentPin = ""
 			self.session.openWithCallback(self.setPinCallback, VirtualKeyBoard, title=(_("Enter the pin here:")), text=currentPin)
@@ -212,7 +210,6 @@ class DPS_Users(Screen):
 
 		if callback is not None:
 			self.pin = str(callback)
-			printl(f"pin: {self.pin}", self, "D")
 
 			plexInstance, username, pin = self.plexInstance, self.username, self.pin
 
@@ -300,6 +297,7 @@ class DPS_Users(Screen):
 			self["content"].deleteSelectedUser(replacedId)
 
 		self["content"].addNewUser(self.username, self.pin, self.authenticationToken, self.myId)
+		self["content"].reload()
 
 		self.editMode = False
 
@@ -313,7 +311,7 @@ class DPS_Users(Screen):
 
 		content = self["content"].getCurrent()
 		if content is not None:
-			currentId = content[1][7]
+			currentId = content[0].get("id")
 			printl(f"currentId: {currentId}", self, "D")
 
 			self["content"].deleteSelectedUser(currentId)
@@ -326,7 +324,7 @@ class DPS_Users(Screen):
 #===============================================================================
 
 
-class DPS_UsersEntryList(MenuList):
+class DPS_UsersEntryList(DPH_RowList):
 
 	lastMappingId = 0  # we use this to find the next id if we add a new element
 	location = None
@@ -336,22 +334,9 @@ class DPS_UsersEntryList(MenuList):
 		self.serverID = serverID
 		self.tree = tree
 
-		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
-		self.l.setFont(0, gFont("Regular", 20))
-		self.l.setFont(1, gFont("Regular", 18))
+		DPH_RowList.__init__(self, menuList, enableWrapAround)
 
 		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def postWidgetCreate(self, instance):
-		printl("", self, "S")
-
-		MenuList.postWidgetCreate(self, instance)
-		instance.setItemHeight(20)
 
 		printl("", self, "C")
 
@@ -369,25 +354,23 @@ class DPS_UsersEntryList(MenuList):
 				self.lastUserId = user.attrib.get("id")
 				username = user.attrib.get("username")
 				pin = user.attrib.get("pin")
-				token = user.attrib.get("token")
 				printl(f"self.lastUserId: {self.lastUserId}", self, "D")
 				printl(f"username: {username}", self, "D")
-				printl(f"pin: {pin}", self, "D")
-				printl(f"token: {token}", self, "D")
 
-				res = [user]
-				res.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 0, 200, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(self.lastUserId)))
-				res.append((eListboxPythonMultiContent.TYPE_TEXT, 50, 0, 300, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(username)))
-				res.append((eListboxPythonMultiContent.TYPE_TEXT, 355, 0, 300, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(pin)))
-				res.append((eListboxPythonMultiContent.TYPE_TEXT, 655, 0, 300, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(token)))
-
-				self.list.append(res)
+				self.list.append(self.getRow(user, (5, 80, str(self.lastUserId)), (90, 520, str(username)), (620, 560, "*" * len(pin or ""))))
 
 			self.l.setList(self.list)
 			self.moveToIndex(0)
 		else:
 			pass
 		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def reload(self):
+		self.tree = getXmlContent(self.location)
+		self.buildList()
 
 	#===========================================================================
 	#
@@ -434,8 +417,6 @@ class DPS_UsersEntryList(MenuList):
 
 		printl(f"newId: {newId}", self, "D")
 		printl(f"username: {username}", self, "D")
-		printl(f"pin: {pin}", self, "D")
-		printl(f"token: {authenticationToken}", self, "D")
 
 		existingServer = False
 
@@ -444,12 +425,12 @@ class DPS_UsersEntryList(MenuList):
 			if str(server.get('id')) == str(self.serverID):
 				existingServer = True
 
-				server.append(etree.Element('user id="' + str(newId) + '" username="' + username + '" pin="' + pin + '" token="' + authenticationToken + '"'))
+				etree.SubElement(server, "user", {"id": str(newId), "username": username, "pin": pin, "token": authenticationToken})
 				writeXmlContent(tree, self.location)
 
 		if not existingServer:  # this server has no node in the xml
 			printl("expanding server list", self, "D")
-			tree.append(etree.Element('server id="' + str(self.serverID) + '"'))
+			etree.SubElement(tree, "server", {"id": str(self.serverID)})
 			writeXmlContent(tree, self.location)
 
 			# now lets go through the xml again to add the mapping to the server
