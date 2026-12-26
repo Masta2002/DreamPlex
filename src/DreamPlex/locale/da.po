@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:51+0100\n"
+"POT-Creation-Date: 2026-12-26 17:05+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -209,10 +209,6 @@ msgstr[1] ""
 msgid "%d seconds"
 msgstr ""
 
-#, python-format
-msgid "%s with ratingKey: %s"
-msgstr ""
-
 msgid "... failed"
 msgstr ""
 
@@ -366,9 +362,6 @@ msgstr ""
 msgid "> Load pictures of new titles in the background"
 msgstr ""
 
-msgid "> Log Folder Path"
-msgstr ""
-
 msgid "> Media Folder Path"
 msgstr ""
 
@@ -450,7 +443,22 @@ msgstr ""
 msgid "> Write debugfile"
 msgstr ""
 
+msgid ">> Log Folder Path"
+msgstr ""
+
+msgid ">> Maximum size of the log file"
+msgstr ""
+
+msgid ">> Older log files to keep"
+msgstr ""
+
 msgid ">> Play Themes in TV Shows"
+msgstr ""
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr ""
+
+msgid "A new file is started when this size is reached."
 msgstr ""
 
 msgid "Abort"
@@ -680,6 +688,9 @@ msgid "Date of release, newest first"
 msgstr ""
 
 msgid "Date of release, oldest first"
+msgstr ""
+
+msgid "Debug Settings"
 msgstr ""
 
 msgid "Default"
@@ -927,9 +938,6 @@ msgstr ""
 msgid "Menus normal"
 msgstr ""
 
-msgid "Misc Settings"
-msgstr ""
-
 msgid "Mixed"
 msgstr ""
 
@@ -1128,6 +1136,9 @@ msgid "Random"
 msgstr ""
 
 msgid "Rating"
+msgstr ""
+
+msgid "Really close without saving settings?"
 msgstr ""
 
 msgid "Really delete this Server Entry?"
@@ -1409,6 +1420,9 @@ msgid ""
 "%s"
 msgstr ""
 
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr ""
+
 msgid ""
 "The file was not found on the receiver.\n"
 "\n"
@@ -1633,6 +1647,9 @@ msgstr ""
 msgid "no Data"
 msgstr ""
 
+msgid "no limit"
+msgstr ""
+
 msgid "normal"
 msgstr ""
 
@@ -1717,10 +1734,6 @@ msgid "small"
 msgstr ""
 
 msgid "stop playback, return to library"
-msgstr ""
-
-#, python-format
-msgid "title: %s"
 msgstr ""
 
 msgid "trying to render backdrop now ...: "

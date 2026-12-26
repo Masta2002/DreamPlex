@@ -48,7 +48,7 @@ from .DP_SignIn import DPS_SignIn
 from .DP_Users import DPS_Users
 from .DP_Syncer import DPS_Syncer
 from .DPH_PlexGdm import PlexGdm
-from .DPH_ScreenHelper import DPH_PlexScreen
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 from .DP_ViewFactory import getGuiElements
 from .DPH_Singleton import Singleton
 
@@ -69,7 +69,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 
 		self.guiElements = getGuiElements()
 
-		self["Title"] = Label(_("System Server"))
+		self.setTitle(_("System Server"))
 
 		self["entryList"] = List(self.builEntryList(), True)
 		self["header"] = Label()
@@ -254,7 +254,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		self.updateList()
 
 
-class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
+class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScreen):
 
 	useMappings = False
 	useHomeUsers = False
@@ -279,11 +279,15 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			"red": self.keyRed,
 			"left": self.keyLeft,
 			"right": self.keyRight,
+			"ok": self.keyOk,
+			"previousGroup": self.previousGroup,
+			"nextGroup": self.nextGroup,
 		}, -2)
 
 		self["help"] = StaticText()
 
-		self["Title"] = Label(_("Server Config"))
+		self.settingsTitle = _("Server Config")
+		self.setTitle(self.settingsTitle)
 
 		self["btn_redText"] = Label()
 		self["btn_red"] = Pixmap()
@@ -358,16 +362,14 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 				self.close()
 
 	def createSetup(self):
-		separator = "".ljust(250, "_")
-
 		self.cfglist = []
-		self.cfglist.append(getConfigListEntry(_("General Settings") + " " + separator, config.plugins.dreamplex.about, "-"))
+		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, "-"))
 		self.cfglist.append(getConfigListEntry(_(" > State"), self.current.state, _("Toggle state to on/off to show this server in the list or not.")))
 		self.cfglist.append(getConfigListEntry(_(" > Autostart"), self.current.autostart, _("Enter this server automatically on startup.")))
 		self.cfglist.append(getConfigListEntry(_(" > Name"), self.current.name, _("Simply a name for better overview")))
 		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("Enable trailer function. Only works with PlexPass or YYTrailer plugin.")))
 
-		self.cfglist.append(getConfigListEntry(_("Connection Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Connection Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_(" > Connection Type"), self.current.connectionType, _("Select your type how the box is reachable.")))
 
 		self.cfglist.append(getConfigListEntry(_(" > Secure connection (https)"), self.current.secureConnection, _("Needed if secure connections are set to required in the settings of the server.")))
@@ -387,7 +389,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		elif self.current.connectionType.value == "2":  # plex.tv
 			self.addMyPlexSettings()
 
-		self.cfglist.append(getConfigListEntry(_("Playback Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Playback Settings"), config.plugins.dreamplex.about, _(" ")))
 
 		self.cfglist.append(getConfigListEntry(_(" > Playback Type"), self.current.playbackType, _(" ")))
 		self.useMappings = self.current.playbackType.value == "2"
@@ -410,25 +412,24 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		elif self.current.playbackType.value == "2":
 			self.cfglist.append(getConfigListEntry(_("> Search and use forced subtitles"), self.current.useForcedSubtitles, _("Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first.")))
 
-			self.cfglist.append(getConfigListEntry(_("Subtitle Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+			self.cfglist.append(getConfigListEntry(_("Subtitle Settings"), config.plugins.dreamplex.about, _(" ")))
 			self.cfglist.append(getConfigListEntry(_(" >> Enable Subtitle renaming in direct local mode"), self.current.srtRenamingForDirectLocal, _("Renames filename.eng.srt automatically to filename.srt so e2 is able to read them.")))
 			if self.current.srtRenamingForDirectLocal.value:
 				self.cfglist.append(getConfigListEntry(_(" >> Target subtitle language"), self.current.subtitlesLanguage, _("Search string that should be removed from srt file.")))
 
-		self.cfglist.append(getConfigListEntry(_("Wake On Lan Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Wake On Lan Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_(" > Use Wake on Lan (WoL)"), self.current.wol, _(" ")))
 
 		if self.current.wol.value:
 			self.cfglist.append(getConfigListEntry(_(" >> Mac address (Size: 12 alphanumeric no separator) only for WoL"), self.current.wol_mac, _(" ")))
 			self.cfglist.append(getConfigListEntry(_(" >> Wait for server delay (max 180 seconds) only for WoL"), self.current.wol_delay, _(" ")))
 
-		self.cfglist.append(getConfigListEntry(_("Sync Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Sync Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_(" > Sync Movies Media"), self.current.syncMovies, _("Sync this content.")))
 		self.cfglist.append(getConfigListEntry(_(" > Sync Shows Media"), self.current.syncShows, _("Sync this content.")))
 		self.cfglist.append(getConfigListEntry(_(" > Sync Music Media"), self.current.syncMusic, _("Sync this content.")))
 
-		self["config"].list = self.cfglist
-		self["config"].l.setList(self.cfglist)
+		self.showSettings()
 
 		self.useHomeUsers = self.current.myplexHomeUsers.value
 
@@ -511,12 +512,14 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			self.createSetup()
 
 	def keyLeft(self):
-		ConfigListScreen.keyLeft(self)
-		self.createSetup()
+		if self.group is not None:
+			ConfigListScreen.keyLeft(self)
+			self.createSetup()
 
 	def keyRight(self):
-		ConfigListScreen.keyRight(self)
-		self.createSetup()
+		if self.group is not None:
+			ConfigListScreen.keyRight(self)
+			self.createSetup()
 
 	def ask(self, work, onAnswer):
 		"""
@@ -610,7 +613,14 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 
 		self.close()
 
+	def keyOk(self):
+		if not self.openGroup():
+			self.keyOK()  # what the image does with it: on/off, the choices or the keyboard
+
 	def keyCancel(self):
+		if self.closeGroup():
+			return
+
 		if self.newmode == 1:
 			config.plugins.dreamplex.Entries.remove(self.current)
 		else:

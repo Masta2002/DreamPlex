@@ -281,24 +281,57 @@ class TestCommon(unittest.TestCase):
 		self.assertNotIn("1234", common.maskSecrets("url = plex.tv/api/home/users/5/switch?pin=1234"))
 		self.assertEqual(common.maskSecrets("mapping: /films"), "mapping: /films")
 
-	def test_the_log_takes_any_name_and_the_time_is_right(self):
+	def startLog(self, **values):
 		folder = tempfile.mkdtemp()
 		self.addCleanup(shutil.rmtree, folder)
 		options = helpers.get_config().plugins.dreamplex
-		self.addCleanup(setattr, options.logfolderpath, "value", options.logfolderpath.value)
-		options.logfolderpath.value = folder + "/"
-		opened = []
-		with mock.patch.object(common, "Singleton", lambda: mock.Mock(getLogFileInstance=opened.append)):
-			common.openLogFile()
-		self.addCleanup(opened[0].close)
-		self.addCleanup(setattr, options.writeDebugFile, "value", options.writeDebugFile.value)
-		options.writeDebugFile.value = True
+		for name, value in dict(values, logfolderpath=folder + "/", writeDebugFile=True).items():
+			item = getattr(options, name)
+			self.addCleanup(setattr, item, "value", item.value)
+			item.value = value
+		log = common.LogFile()
+		self.addCleanup(log.close)
+		return folder, log, options
+
+	def read(self, folder):
+		found = {}
+		for name in os.listdir(folder):
+			with open(os.path.join(folder, name), encoding="utf-8") as handle:
+				found[name] = handle.read()
+		return found
+
+	def test_the_log_takes_any_name_and_the_time_is_right(self):
+		folder, log, options = self.startLog()
 		now = common.datetime.datetime(2026, 1, 2, 3, 4, 5, 12345)
-		with mock.patch.object(common, "Singleton", lambda: mock.Mock(getLogFileInstance=lambda: opened[0])), mock.patch.object(common, "datetime", mock.Mock(datetime=mock.Mock(now=lambda: now))):
-			common.writeToLog("D", "K\u00fcche \udce4 \u0413")
+		with mock.patch.object(common, "datetime", mock.Mock(datetime=mock.Mock(now=lambda: now))):
+			log.write("D", "K\u00fcche \udce4 \u0413")
 		self.assertTrue(options.writeDebugFile.value)
-		with open(f"{folder}/dreamplex.log", encoding="utf-8") as logFile:
-			self.assertEqual(logFile.read(), "03:04:05.012345  >>> D <<<  K\u00fcche ? \u0413\n")
+		self.assertEqual(self.read(folder), {"dreamplex.log": "===== 2026-01-02 =====\n03:04:05.012345  >>> D <<<  K\u00fcche ? \u0413\n"})
+
+	def test_a_new_log_at_the_maximum_size(self):
+		folder, log, options = self.startLog(logMaxSize="1", logKeep="2")
+		for text in "abcd":
+			log.write("D", text * 1024 * 1024)
+			log.write("D", "after")  # the limit is reached: it opens the next one
+		found = self.read(folder)
+		self.assertEqual(sorted(found), ["dreamplex.log", "dreamplex_former.log", "dreamplex_former2.log"])
+		self.assertEqual((found["dreamplex.log"].count("after"), found["dreamplex_former.log"].count("d"), found["dreamplex_former2.log"].count("c")), (1, 1024 * 1024, 1024 * 1024))
+
+	def test_no_older_log_is_kept(self):
+		folder, log, options = self.startLog(logKeep="0")
+		for name in ("dreamplex.log", "dreamplex_former.log", "dreamplex_former3.log"):
+			with open(os.path.join(folder, name), "w", encoding="utf-8") as handle:
+				handle.write("old")
+		log.write("D", "new")
+		found = self.read(folder)
+		self.assertEqual(list(found), ["dreamplex.log"])
+		self.assertNotIn("old", found["dreamplex.log"])
+
+	def test_a_folder_that_is_gone_ends_the_log(self):
+		folder, log, options = self.startLog()
+		options.logfolderpath.value = folder + "/gone/"
+		log.write("D", "text")
+		self.assertFalse(options.writeDebugFile.value)
 
 	def test_the_end_of_a_download_is_not_told_twice(self):
 		folder, calls = tempfile.mkdtemp(), []

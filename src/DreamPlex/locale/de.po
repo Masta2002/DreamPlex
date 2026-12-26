@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:51+0100\n"
+"POT-Creation-Date: 2026-12-26 17:05+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -238,10 +238,6 @@ msgstr[1] "%d Staffeln"
 msgid "%d seconds"
 msgstr "%d Sekunden"
 
-#, python-format
-msgid "%s with ratingKey: %s"
-msgstr "%s mit ratingKey: %s"
-
 msgid "... failed"
 msgstr "... fehlgeschlagen"
 
@@ -395,9 +391,6 @@ msgstr "> Funktion der EXIT-Taste im Player"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Bilder neuer Titel im Hintergrund laden"
 
-msgid "> Log Folder Path"
-msgstr "> Log-Verzeichnis"
-
 msgid "> Media Folder Path"
 msgstr "> Medien-Verzeichnis"
 
@@ -479,8 +472,23 @@ msgstr "> Verwendeter Skin"
 msgid "> Write debugfile"
 msgstr "> Debug-Datei schreiben"
 
+msgid ">> Log Folder Path"
+msgstr ">> Log-Verzeichnis"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Maximale Größe der Log-Datei"
+
+msgid ">> Older log files to keep"
+msgstr ">> Ältere Log-Dateien behalten"
+
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Titelmusik bei Serien abspielen"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Hier wird bei jedem Start eine neue dreamplex.log angelegt. /tmp liegt im Arbeitsspeicher und ist nach einem Neustart leer."
+
+msgid "A new file is started when this size is reached."
+msgstr "Ist diese Größe erreicht, wird eine neue Datei angefangen."
 
 msgid "Abort"
 msgstr "Abbrechen"
@@ -719,6 +727,9 @@ msgstr "Erscheinungsdatum, neueste zuerst"
 
 msgid "Date of release, oldest first"
 msgstr "Erscheinungsdatum, älteste zuerst"
+
+msgid "Debug Settings"
+msgstr "Debug-Einstellungen"
 
 msgid "Default"
 msgstr "Standard"
@@ -976,9 +987,6 @@ msgstr "Menüs in 3D, übereinander"
 msgid "Menus normal"
 msgstr "Menüs normal"
 
-msgid "Misc Settings"
-msgstr "Sonstige Einstellungen"
-
 msgid "Mixed"
 msgstr "Gemischt"
 
@@ -1193,6 +1201,9 @@ msgstr "Zufällig"
 
 msgid "Rating"
 msgstr "Bewertung"
+
+msgid "Really close without saving settings?"
+msgstr "Wirklich schließen, ohne die Einstellungen zu speichern?"
 
 msgid "Really delete this Server Entry?"
 msgstr "Diesen Server wirklich löschen?"
@@ -1480,6 +1491,9 @@ msgstr ""
 "Die Antwort von plex.tv ist nicht lesbar:\n"
 "%s"
 
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Die Datei vom letzten Start zählt dazu, sie heißt dreamplex_former.log."
+
 msgid ""
 "The file was not found on the receiver.\n"
 "\n"
@@ -1725,6 +1739,9 @@ msgstr "nein"
 msgid "no Data"
 msgstr "keine Daten"
 
+msgid "no limit"
+msgstr "keine Grenze"
+
 msgid "normal"
 msgstr "normal"
 
@@ -1813,10 +1830,6 @@ msgstr "klein"
 
 msgid "stop playback, return to library"
 msgstr "Wiedergabe beenden, zurück zur Bibliothek"
-
-#, python-format
-msgid "title: %s"
-msgstr "Titel: %s"
 
 msgid "trying to render backdrop now ...: "
 msgstr "Hintergrundvideo wird erstellt ...: "

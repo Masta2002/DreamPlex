@@ -34,9 +34,11 @@ defaultPlayerTempPath = "/hdd/dreamplex/"
 defaultConfigFolderPath = "/hdd/dreamplex/config/"
 
 config.plugins.dreamplex = ConfigSubsection()
-config.plugins.dreamplex.about = ConfigSelection(default="1", choices=[("1", " ")])  # need this for separator in settings
+config.plugins.dreamplex.about = ConfigSelection(default="1", choices=[("1", ">")])  # marks the headings in the settings, see DPH_SettingsGroups
 config.plugins.dreamplex.debugMode = ConfigYesNo()
 config.plugins.dreamplex.writeDebugFile = ConfigYesNo()
+config.plugins.dreamplex.logMaxSize = ConfigSelection(default="10", choices=[("0", _("no limit"))] + [(str(x), f"{x} MB") for x in (1, 5, 10, 20, 50, 100)])
+config.plugins.dreamplex.logKeep = ConfigSelection(default="1", choices=[(str(x), str(x)) for x in (0, 1, 2, 3, 5, 10)])
 config.plugins.dreamplex.showInMainMenu = ConfigYesNo(default=True)
 config.plugins.dreamplex.showFilter = ConfigYesNo(default=True)
 config.plugins.dreamplex.autoLanguage = ConfigYesNo()

@@ -215,6 +215,72 @@ class DPH_PlexScreen:
 				pass
 
 
+class DPH_SettingsGroups:
+	"""
+	Settings in groups: the first page lists the groups, OK opens one, EXIT
+	goes back, "<" and ">" go to the group before and after it.
+
+	For a ConfigListScreen. createSetup() fills self.cfglist with all rows as
+	one long list, each group below a heading, which is a row with the item
+	config.plugins.dreamplex.about. showSettings() then shows what is open.
+	"""
+
+	group = None  # the text of the heading, None is the list of the groups
+
+	def getGroups(self):
+		groups = []
+		for row in self.cfglist:
+			if row[1] is config.plugins.dreamplex.about:
+				groups.append((row, []))
+			else:
+				# ">" and ">>" were there for the long list
+				name = row[0].strip()
+				groups[-1][1].append((("    " if name.startswith(">>") else "") + name.lstrip("> "), *row[1:]))
+		return groups
+
+	def showSettings(self):
+		groups = self.getGroups()
+		rows = next((x[1] for x in groups if x[0][0] == self.group), None)
+		if rows is None:
+			self.group = None
+			rows = [x[0] for x in groups]
+		self["config"].list = rows
+		self["config"].l.setList(rows)
+		self.setTitle(self.group or self.settingsTitle)
+
+	def showGroup(self, group, index=0):
+		self.group = group
+		self.createSetup()
+		self["config"].setCurrentIndex(index)
+
+	def openGroup(self):
+		"""OK on a heading. False on any other row."""
+		current = self["config"].getCurrent()
+		isHeading = bool(current) and current[1] is config.plugins.dreamplex.about
+		if isHeading:
+			self.showGroup(current[0])
+		return isHeading
+
+	def closeGroup(self):
+		"""EXIT in a group. False if none is open."""
+		isOpen = self.group is not None
+		if isOpen:
+			names = [x[0][0] for x in self.getGroups()]
+			self.showGroup(None, names.index(self.group) if self.group in names else 0)
+		return isOpen
+
+	def moveGroup(self, step):
+		if self.group is not None:
+			names = [x[0][0] for x in self.getGroups()]
+			self.showGroup(names[(names.index(self.group) + step) % len(names)])
+
+	def previousGroup(self):
+		self.moveGroup(-1)
+
+	def nextGroup(self):
+		self.moveGroup(1)
+
+
 class DPH_MultiColorFunctions:
 	def __init__(self):
 		self.colorFunctionContainer = {"red": {}, "green": {}, "yellow": {}, "blue": {}}

@@ -135,35 +135,35 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 
 		if dmode == "E":
 			print(f"[DreamPlex] E  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		elif dmode == "W":
 			print(f"[DreamPlex] W  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		elif dmode == "I":
 			print(f"[DreamPlex] I  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		elif dmode == "D":
 			print(f"[DreamPlex] D  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		elif dmode == "S":
 			print(f"[DreamPlex] S  {out}{STARTING_MESSAGE}")
-			writeToLog(dmode, out + STARTING_MESSAGE)
+			logFile.write(dmode, out + STARTING_MESSAGE)
 
 		elif dmode == "C":
 			print(f"[DreamPlex] C  {out}{CLOSING_MESSAGE}")
-			writeToLog(dmode, out + CLOSING_MESSAGE)
+			logFile.write(dmode, out + CLOSING_MESSAGE)
 
 		elif dmode == "U":
 			print(f"[DreamPlex] U  specify me!!!!!  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		elif dmode == "X":
 			print(f"[DreamPlex] D  {out}")
-			writeToLog(dmode, out)
+			logFile.write(dmode, out)
 
 		else:
 			print(f"[DreamPlex] OLD CHARACTER CHANGE ME !!!!!  {out}")
@@ -434,50 +434,72 @@ def revokeCacheFiles():
 			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
 
 
-def writeToLog(dmode, out):
+class LogFile:
 	"""
-	singleton handler for the log file
-
-	@param dmode: E, W, S, H, A, C, I
-	@param out: message string
-	@return: none
-	"""
-	if config.plugins.dreamplex.writeDebugFile.value:
-		try:
-			instance = Singleton()
-			if instance.getLogFileInstance() == "":
-				openLogFile()
-
-			gLogFile = instance.getLogFileInstance()
-			gLogFile.write(f"{datetime.datetime.now():%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n")
-			gLogFile.flush()
-
-		except Exception as ex:
-			# not saved: the folder may be there again after the next start
-			config.plugins.dreamplex.writeDebugFile.value = False
-
-			printl2(f"Exception({type(ex)}): {ex}", "__common__::writeToLog", "E")
-
-
-def openLogFile():
-	"""
-	singleton instance for logfile
+	dreamplex.log in the folder of the settings. Each start and each time the
+	maximum size is reached begins a new one, the last ones stay as
+	dreamplex_former.log, dreamplex_former2.log and so on.
 	"""
 
-	logDir = config.plugins.dreamplex.logfolderpath.value
+	MOST_KEPT = 10
 
-	try:
-		if os.path.exists(f"{logDir}dreamplex_former.log"):
-			os.remove(f"{logDir}dreamplex_former.log")
+	def __init__(self):
+		self.lock = threading.RLock()  # the threads write as well
+		self.handle = None
+		self.size = 0
+		self.day = None
 
-		if os.path.exists(f"{logDir}dreamplex.log"):
-			shutil.copy2(f"{logDir}dreamplex.log", f"{logDir}dreamplex_former.log")
+	def getPath(self, age):
+		name = f"dreamplex_former{age if age > 1 else ''}.log" if age else "dreamplex.log"
+		return os.path.join(config.plugins.dreamplex.logfolderpath.value, name)
 
-		instance = Singleton()
-		instance.getLogFileInstance(open(f"{logDir}dreamplex.log", "w", encoding="utf-8", errors="replace"))
+	def start(self):
+		self.close()
+		keep = int(config.plugins.dreamplex.logKeep.value)
+		for age in range(max(keep, 1), self.MOST_KEPT + 1):
+			if os.path.exists(self.getPath(age)):
+				os.remove(self.getPath(age))
+		for age in range(keep, 0, -1):
+			if os.path.exists(self.getPath(age - 1)):
+				os.replace(self.getPath(age - 1), self.getPath(age))
+		self.handle = open(self.getPath(0), "w", encoding="utf-8", errors="replace")
+		self.size = 0
+		self.day = None
 
-	except Exception as ex:
-		printl2(f"Exception({type(ex)}): {ex}", "openLogFile", "E")
+	def close(self):
+		if self.handle is not None:
+			self.handle.close()
+			self.handle = None
+
+	def write(self, dmode, out):
+		"""
+		@param dmode: E, W, S, H, A, C, I
+		@param out: message string
+		"""
+		if config.plugins.dreamplex.writeDebugFile.value:
+			with self.lock:
+				try:
+					limit = int(config.plugins.dreamplex.logMaxSize.value) * 1024 * 1024
+					if self.handle is None or 0 < limit <= self.size:
+						self.start()
+					now = datetime.datetime.now()
+					line = f"{now:%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n"
+					if now.date() != self.day:
+						self.day = now.date()
+						line = f"===== {self.day} =====\n{line}"
+					self.handle.write(line)
+					self.handle.flush()
+					self.size += len(line)
+
+				except Exception as ex:
+					# not saved: the folder may be there again after the next start
+					config.plugins.dreamplex.writeDebugFile.value = False
+					self.handle = None
+
+					printl2(f"Exception({type(ex)}): {ex}", "LogFile::write", "E")
+
+
+logFile = LogFile()
 
 
 def testPlexConnectivity(ip, port):

@@ -27,6 +27,7 @@ from Components.config import config, getConfigListEntry, configfile, ConfigBool
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.HelpMenu import HelpableScreen
 
@@ -37,11 +38,11 @@ from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
 from .DP_Display import displayLayout
 from .DP_ThreeD import threeD
-from .DPH_ScreenHelper import DPH_PlexScreen
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 from .DP_ViewFactory import getGuiElements
 
 
-class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
+class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -55,7 +56,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 		self.valuesBefore = [(x, x.value) for x in config.plugins.dreamplex.dict().values() if isinstance(x, ConfigElement)]
 
-		self["Title"] = Label(_("System Settings"))
+		self.settingsTitle = _("System Settings")
 		self["btn_greenText"] = Label()
 		self["btn_green"] = Pixmap()
 
@@ -71,6 +72,8 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 			"right": self.keyRight,
 			"bouquet_up": self.keyBouquetUp,
 			"bouquet_down": self.keyBouquetDown,
+			"previousGroup": self.previousGroup,
+			"nextGroup": self.nextGroup,
 		}, -2)
 
 		self.createSetup()
@@ -86,12 +89,10 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self["btn_green"].hide()
 
 	def createSetup(self):
-		separator = "".ljust(240, "_")
-
 		self.cfglist = []
 
 		# GENERAL SETTINGS
-		self.cfglist.append(getConfigListEntry(_("General Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Boxname"), config.plugins.dreamplex.boxName, _("Enter the name of your box, e.g. Livingroom.")))
 		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
@@ -100,7 +101,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Show Player Poster on external LCD"), config.plugins.dreamplex.lcd4linux, _("e.g. lcd4linux")))
 
 		# USERINTERFACE SETTINGS
-		self.cfglist.append(getConfigListEntry(_("User Interface Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
 		if min(displayLayout.getSize()) > 0:
 			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
@@ -139,7 +140,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
 
 		# VIEW SETTINGS
-		self.cfglist.append(getConfigListEntry(_("View Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Remember the last use of a library"), config.plugins.dreamplex.rememberLibrary, _("Opens a library with the view, the filter and the title that were used last.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Movies"), config.plugins.dreamplex.defaultMovieView, _("Specify what view type should start automatically.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Shows"), config.plugins.dreamplex.defaultShowView, _("Specify what view type should start automatically.")))
@@ -151,7 +152,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Size of the covers in the poster wall"), config.plugins.dreamplex.coverSize, _("Small shows 39 titles, normal 18, large 12.")))
 
 		# PLAYER SETTINGS
-		self.cfglist.append(getConfigListEntry(_("Player Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, _(" ")))
 		if isServiceAppInstalled():
 			self.cfglist.append(getConfigListEntry(_("> Player for streams"), config.plugins.dreamplex.playerService, _("Plays streams with the chosen player.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
@@ -163,29 +164,31 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 
 		# PATH SETTINGS
-		self.cfglist.append(getConfigListEntry(_("Path Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Path Settings"), config.plugins.dreamplex.about, _(" ")))
 
 		self.cfglist.append(getConfigListEntry(_("> Media Folder Path"), config.plugins.dreamplex.mediafolderpath, "/hdd/dreamplex/medias"))
 		self.cfglist.append(getConfigListEntry(_("> Config Folder Path"), config.plugins.dreamplex.configfolderpath, "/hdd/dreamplex/config"))
 		self.cfglist.append(getConfigListEntry(_("> Cache Folder Path"), config.plugins.dreamplex.cachefolderpath, "/hdd/dreamplex/cache"))
 		self.cfglist.append(getConfigListEntry(_("> Player Temp Path"), config.plugins.dreamplex.playerTempPath, "/tmp"))
-		self.cfglist.append(getConfigListEntry(_("> Log Folder Path"), config.plugins.dreamplex.logfolderpath, "/tmp"))
 
 		# REMOTE
-		self.cfglist.append(getConfigListEntry(_("Remote Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Remote Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Activate Remote Player"), config.plugins.dreamplex.remoteAgent, _("Activate to be able to use with any app with remote function for Plex.")))
 		if config.plugins.dreamplex.remoteAgent.value:
 			self.cfglist.append(getConfigListEntry(_("> Remote Player Port"), config.plugins.dreamplex.remotePort, _("Change the port to your needs.")))
 
-		# MISC
-		self.cfglist.append(getConfigListEntry(_("Misc Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		# DEBUG
+		self.cfglist.append(getConfigListEntry(_("Debug Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Debug Mode"), config.plugins.dreamplex.debugMode, _("Enable only if needed. Slows down rapidly.")))
 
 		if config.plugins.dreamplex.debugMode.value:
 			self.cfglist.append(getConfigListEntry(_("> Write debugfile"), config.plugins.dreamplex.writeDebugFile, _("Without this option we just print to console.")))
+			if config.plugins.dreamplex.writeDebugFile.value:
+				self.cfglist.append(getConfigListEntry(_(">> Log Folder Path"), config.plugins.dreamplex.logfolderpath, _("A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart.")))
+				self.cfglist.append(getConfigListEntry(_(">> Maximum size of the log file"), config.plugins.dreamplex.logMaxSize, _("A new file is started when this size is reached.")))
+				self.cfglist.append(getConfigListEntry(_(">> Older log files to keep"), config.plugins.dreamplex.logKeep, _("The file of the last start is one of them. Its name is dreamplex_former.log.")))
 
-		self["config"].list = self.cfglist
-		self["config"].l.setList(self.cfglist)
+		self.showSettings()
 
 	def _changed(self):
 		self["btn_greenText"].show()
@@ -208,11 +211,11 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 	def ok(self):
 		cur = self["config"].getCurrent()
-		if cur:
+		if cur and not self.openGroup():
 			myType = next((x for x, y in self.getPaths().items() if y is cur[1]), None)
 			if myType is not None:
 				self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, cur[1].value, myType)
-			elif cur[1] is not config.plugins.dreamplex.about:  # not a heading
+			else:
 				self.keyOK()  # what the image does with it: on/off, the choices or the keyboard
 
 	def savePathConfig(self, pathValue, myType):
@@ -235,6 +238,14 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		configfile.save()
 		self.close(None)
 
+	def keyCancel(self):
+		if not self.closeGroup():
+			# the image only looks at the rows that are shown
+			if any(item.value != value for item, value in self.valuesBefore):
+				self.session.openWithCallback(self.cancelConfirm, MessageBox, _("Really close without saving settings?"), MessageBox.TYPE_YESNO, default=False)
+			else:
+				self.close()
+
 	def cancelConfirm(self, result):
 		ConfigListScreen.cancelConfirm(self, result)
 		if result:
@@ -245,12 +256,14 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 					item.value = value
 
 	def keyLeft(self):
-		ConfigListScreen.keyLeft(self)
-		self.createSetup()
+		if self.group is not None:
+			ConfigListScreen.keyLeft(self)
+			self.createSetup()
 
 	def keyRight(self):
-		ConfigListScreen.keyRight(self)
-		self.createSetup()
+		if self.group is not None:
+			ConfigListScreen.keyRight(self)
+			self.createSetup()
 
 	def keyBouquetUp(self):
 		self["config"].instance.moveSelection(self["config"].instance.pageUp)

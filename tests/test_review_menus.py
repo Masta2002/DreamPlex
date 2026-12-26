@@ -354,6 +354,7 @@ class TestTheSettings(_Case):
 	def test_ok_on_the_other_rows(self):
 		for row, expected in ((PLEX.boxName, ["image"]), (PLEX.about, [])):
 			screen = self.screen(row)
+			screen.showGroup = lambda group: None
 			screen.ok()
 			self.assertEqual((screen.built, screen.session.opened), (expected, []))
 
@@ -362,6 +363,57 @@ class TestTheSettings(_Case):
 			screen = self.screen(row)
 			screen._changed()
 			self.assertEqual(screen.built, expected)
+
+
+class TestTheGroups(unittest.TestCase):
+
+	def screen(self):
+		class Settings(settings.DPS_Settings):
+			def createSetup(self):
+				self.cfglist = [("First", PLEX.about, ""), ("> Name", PLEX.boxName, "help"), (">> Port", PLEX.remotePort, ""), ("Second", PLEX.about, ""), ("> Skin", PLEX.debugMode, "")]
+				self.showSettings()
+
+		screen = _bare(Settings, settingsTitle="All", titles=[], valuesBefore=[(PLEX.boxName, PLEX.boxName.value)])
+		screen.setTitle = screen.titles.append
+		widget = screen.widgets["config"] = _Widget()
+		widget.l = types.SimpleNamespace(setList=lambda rows: None)
+		widget.setCurrentIndex = lambda index: setattr(widget, "index", index)
+		widget.getCurrent = lambda: widget.list[widget.index]
+		screen.closed = []
+		screen.close = lambda *args: screen.closed.append(args)
+		screen.createSetup()
+		return screen, widget
+
+	def names(self, widget):
+		return [x[0] for x in widget.list]
+
+	def test_ok_opens_a_group_and_exit_goes_back(self):
+		screen, widget = self.screen()
+		self.assertEqual(self.names(widget), ["First", "Second"])
+		screen.keyLeft()  # no value to change here
+		screen.ok()
+		self.assertEqual((self.names(widget), widget.list[0][2], screen.titles[-1]), (["Name", "    Port"], "help", "First"))
+		screen.nextGroup()
+		self.assertEqual(self.names(widget), ["Skin"])
+		screen.nextGroup()
+		self.assertEqual(self.names(widget), ["Name", "    Port"])
+		screen.previousGroup()
+		screen.keyCancel()
+		self.assertEqual((self.names(widget), widget.index, screen.titles[-1], screen.closed), (["First", "Second"], 1, "All", []))
+		screen.keyCancel()
+		self.assertEqual((screen.closed, screen.session.opened), ([()], []))
+
+	def test_a_change_in_a_group_is_asked_about_in_the_list(self):
+		screen, widget = self.screen()
+		self.addCleanup(setattr, PLEX.boxName, "value", PLEX.boxName.value)
+		PLEX.boxName.value += "x"
+		screen.keyCancel()
+		self.assertEqual((screen.closed, len(screen.session.opened)), ([], 1))
+
+	def test_a_group_that_is_gone(self):
+		screen, widget = self.screen()
+		screen.showGroup("Third")
+		self.assertEqual((self.names(widget), screen.group), (["First", "Second"], None))
 
 
 class TestTheFolders(unittest.TestCase):

@@ -28,7 +28,6 @@ class Singleton:
 	"""
 	__we_are_one = {}
 	__plexInstance = ""
-	__logFileInstance = ""
 	__skinParamsInstance = ""
 
 	def __init__(self):
@@ -41,13 +40,6 @@ class Singleton:
 			self.__plexInstance = value
 
 		return self.__plexInstance
-
-	def getLogFileInstance(self, value=None):
-		"""with value you can set the singleton content"""
-		if value:
-			self.__logFileInstance = value
-
-		return self.__logFileInstance
 
 	def getSkinParamsInstance(self, value=None):
 		"""with value you can set the singleton content"""
