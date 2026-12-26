@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:45+0100\n"
+"POT-Creation-Date: 2026-12-26 22:56+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -364,6 +364,9 @@ msgstr "> Fernsteuerung einschalten"
 
 msgid "> Always show the whole picture"
 msgstr "> Immer das ganze Bild zeigen"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Menü eines Servers ordnen"
 
 msgid "> Audio track in the language of the receiver"
 msgstr "> Tonspur in der Sprache des Receivers"
@@ -1190,6 +1193,12 @@ msgstr "Überwacht die Wiedergabe und schaltet Untertitel bei Bedarf von selbst 
 msgid "More filters..."
 msgstr "Weitere Filter ..."
 
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Move up"
+msgstr "Nach oben"
+
 msgid "Movies"
 msgstr "Filme"
 
@@ -1307,6 +1316,9 @@ msgstr "plex.tv/link auf dem Handy oder PC öffnen, anmelden und diesen Code ein
 
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr "Öffnet eine Bibliothek mit der Ansicht, dem Filter und dem Titel vom letzten Mal."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Reihenfolge des Menüs - OK zeigt oder versteckt"
 
 msgid "Other view"
 msgstr "Andere Ansicht"
@@ -1844,6 +1856,9 @@ msgstr ""
 "\n"
 "Bitte prüfen, ob das Netzlaufwerk eingebunden ist."
 
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Die Menü-Taste versteckt dort Bibliotheken und ändert ihre Reihenfolge. Das ist kein Schutz: Die Suche und 'On Deck' finden ihre Titel weiterhin."
+
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Der neue Skin wird beim nächsten Öffnen des Plugins verwendet."
 
@@ -2164,6 +2179,9 @@ msgstr "Grün bis Rot"
 
 msgid "grey"
 msgstr "Grau"
+
+msgid "hidden"
+msgstr "versteckt"
 
 msgid "internet"
 msgstr "Internet"

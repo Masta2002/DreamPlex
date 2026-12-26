@@ -140,7 +140,7 @@ class _Screen(dict):
 		self.did = self.session.done
 		self.plexInstance = plex
 		# the menu of a server
-		self.currentMenuDataDict, self.currentIndexDict, self.filterKeys = {}, {}, {}
+		self.currentMenuDataDict, self.currentIndexDict, self.filterKeys, self.libraryRows = {}, {}, {}, {}
 		self.g_serverConfig = type("Entry", (object,), {"myplexHomeUsers": _Value(False)})
 		# a list
 		self.serverConfig = type("Entry", (object,), {"loadExtraData": _Value("1")})
@@ -179,7 +179,7 @@ class TestAnAnswerForAClosedScreen(unittest.TestCase):
 		self.namespace = {"printl": lambda *args, **kwargs: None, "_": lambda text: text,
 			"config": _Config, "Plugin": _Plugin, "MessageBox": _MessageBox, "Singleton": singleton,
 			"runInThread": common.runInThread, "buildMediaChoiceName": str,
-			"libraryMemory": LibraryMemory(), "newTitles": mock.Mock()}
+			"libraryMemory": LibraryMemory(), "libraryOrder": mock.Mock(arrange=lambda serverConfig, rows: rows), "newTitles": mock.Mock()}
 
 	def screenOf(self, fileName, className):
 		path = os.path.join(SRC, fileName)

@@ -40,6 +40,7 @@ from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
 from .DP_Hero import HeroBanner
+from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
 from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
@@ -95,6 +96,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.filterKeys = {}  # menuStep: the library whose menu is shown there, see LibraryMemory
 		self.currentMenuDataDict = {}  # menuStep: the list of it
+		self.libraryRows = {}  # menuStep: the list as the server sent it, with what is hidden
 		self.currentIndexDict = {}  # menuStep: the row OK was pressed on
 		self.selectionOverride = None
 		self.session = session
@@ -126,6 +128,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				"red": (self.onKeyRed, ""),
 				"green": (self.onKeyGreen, ""),
 				"blue": (self.onKeyBlue, ""),
+				"menu": (self.onKeyMenu, ""),
 			}, -2)
 		self.hero = HeroBanner(self)
 
@@ -204,6 +207,27 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 	def onKeyBlue(self):
 		self.hero.open()
+
+	def onKeyMenu(self):
+		rows = self.libraryRows.get(self.menuStep, ())
+		if self.pendingLoad is None and libraryOrder.isWanted() and any(libraryOrder.isLibrary(x) for x in rows):
+			self.session.openWithCallback(self.onArranged, DPS_LibraryOrder, self.g_serverConfig, rows)
+
+	def onArranged(self, isSaved=False):
+		if isSaved:
+			self.showLibraries(self.libraryRows[self.menuStep])
+
+	def showLibraries(self, rows):
+		self.libraryRows[self.menuStep] = rows
+		# lets save the menu to call it when cancel is pressed
+		self.g_serverDataMenu = libraryOrder.arrange(self.g_serverConfig, rows)
+		self["menu"].setList(self.g_serverDataMenu)
+		newTitles.start(self.plexInstance, self.g_serverDataMenu)
+		if self.hero is not None:
+			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenSections(self.g_serverConfig, rows))
+		self.beforeFilterListViewList = self.g_serverDataMenu
+		self["menu"].setIndex(0)
+		self.refreshMenu()
 
 	def displayOptionsMenu(self):
 		functionList = []
@@ -580,15 +604,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				# the list on the screen is still the one OK was pressed on
 				self.menuStep -= 1
 		else:
-			self.g_serverDataMenu = serverData  # lets save the menu to call it when cancel is pressed
-
-			self["menu"].setList(serverData)
-			newTitles.start(self.plexInstance, serverData)
-			if self.hero is not None:
-				self.hero.load(self.plexInstance, serverData)
-			self.beforeFilterListViewList = self.g_serverDataMenu
-			self["menu"].setIndex(0)
-			self.refreshMenu()
+			self.showLibraries(serverData)
 
 		if initialLoad:
 			self.finishInitialData()
@@ -605,6 +621,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		return title
 
 	def getFilterData(self, entryData):
+		self.libraryRows.pop(self.menuStep, None)
 		load = self.pendingLoad = object()
 
 		def onDone(menuData, error):

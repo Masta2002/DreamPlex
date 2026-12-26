@@ -269,7 +269,7 @@ class TestTheServerMenu(_Case):
 
 	def menu(self, homeUsers=True):
 		entry = helpers.make_server_config(myplexHomeUsers=homeUsers)
-		return _bare(server_menu.DPS_ServerMenu, g_serverConfig=entry, plexInstance=mock.Mock(), currentMenuDataDict={}, currentIndexDict={}, filterKeys={})
+		return _bare(server_menu.DPS_ServerMenu, g_serverConfig=entry, plexInstance=mock.Mock(), currentMenuDataDict={}, currentIndexDict={}, filterKeys={}, libraryRows={})
 
 	def test_no_two_share_their_lists(self):
 		for name in ("currentMenuDataDict", "currentIndexDict"):

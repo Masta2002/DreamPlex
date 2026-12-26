@@ -110,6 +110,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
 		if config.plugins.dreamplex.heroBanner.value:
 			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))
+		self.cfglist.append(getConfigListEntry(_("> Arrange the menu of a server"), config.plugins.dreamplex.arrangeLibraries, _("The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
 		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Sections"), config.plugins.dreamplex.summerizeSections, _("Summarize sections in an additional menu step.")))

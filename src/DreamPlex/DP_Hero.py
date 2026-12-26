@@ -52,7 +52,7 @@ class HeroBanner:
 		self.index = 0
 		self.seconds = 0
 		self.selected = False
-		self.askedFor = None  # the Home user
+		self.askedFor = None  # the Home user and what is hidden
 		for name in self.TEXTS + ("heroFrame",):
 			screen[name] = Label("")
 		screen["heroPoster"] = Pixmap()
@@ -80,24 +80,27 @@ class HeroBanner:
 		for name in self.TEXTS + ("heroFrame", "heroPoster", "heroProgress"):
 			self.screen[name].hide()
 
-	def load(self, plexInstance, menu):
-		"""@param menu: entries of the server, the first library says where it is"""
-		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value
+	def load(self, plexInstance, menu, hiddenSections=()):
+		"""
+		@param menu: entries of the server, the first library says where it is
+		@param hiddenSections: numbers of the libraries that are left out
+		"""
+		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value, sorted(hiddenSections)
 		address = next((x[3].get("address") for x in menu if len(x) > 3 and isinstance(x[3], dict) and x[3].get("isSectionRoot") and x[3].get("address")), None)
 		if address and user != self.askedFor and self.isInSkin() and config.plugins.dreamplex.heroBanner.value:
 			self.askedFor = user
-			runInThread(lambda: self.fetch(plexInstance, address), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
+			runInThread(lambda: self.fetch(plexInstance, address, set(hiddenSections)), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
 
-	def fetch(self, plexInstance, address):
-		entries, known, limit, hidden = [], set(), self.LIMIT, set()
+	def fetch(self, plexInstance, address, hidden):
+		entries, known, limit = [], set(), self.LIMIT
 		if config.plugins.dreamplex.heroWithoutHidden.value:
 			libraries = plexInstance.getXmlTreeFromUrl(plexInstance.getContentUrl(address, "/library/sections"))
 			if not len(libraries):
 				return []  # not known what is hidden, so nothing is shown
-			hidden = {x.get("key") for x in libraries.iter("Directory") if x.get("hidden", "0") != "0"}
-			if hidden:
-				hidden.add(None)  # a title that does not say where it is from
-				limit *= 5  # some of them are left out
+			hidden = hidden | {x.get("key") for x in libraries.iter("Directory") if x.get("hidden", "0") != "0"}
+		if hidden:
+			hidden.add(None)  # a title that does not say where it is from
+			limit *= 5  # some of them are left out
 		for path, kind in (("/library/onDeck", _("Continue watching")), ("/library/recentlyAdded", _("New"))):
 			titles = plexInstance.getMixedContentFromSection(plexInstance.getContentUrl(address, path), limit=limit)[0]
 			for entry in titles:

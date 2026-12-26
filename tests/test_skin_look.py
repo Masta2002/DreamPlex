@@ -13,6 +13,7 @@ import helpers  # noqa: E402
 
 helpers.setup_environment()
 
+import DreamPlex.DP_LibraryOrder as order  # noqa: E402
 import DreamPlex.DP_MenuLeft as menu  # noqa: E402
 import DreamPlex.DP_Photos as photos  # noqa: E402
 import DreamPlex.DP_SkinLook as look  # noqa: E402
@@ -48,6 +49,7 @@ def getScreens():
 		"wall": made.buildSkin(),
 		"covers": covers.buildSkin(),
 		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),
+		"order": order.DPS_LibraryOrder.__new__(order.DPS_LibraryOrder).buildSkin(),
 		"photos": photos.DPS_Photos.__new__(photos.DPS_Photos).buildSkin(),
 		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True)
 	}

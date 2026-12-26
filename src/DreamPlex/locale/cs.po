@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:45+0100\n"
+"POT-Creation-Date: 2026-12-26 22:56+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -335,6 +335,9 @@ msgid "> Activate Remote Player"
 msgstr ""
 
 msgid "> Always show the whole picture"
+msgstr ""
+
+msgid "> Arrange the menu of a server"
 msgstr ""
 
 msgid "> Audio track in the language of the receiver"
@@ -1140,6 +1143,12 @@ msgstr ""
 msgid "More filters..."
 msgstr ""
 
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
 msgid "Movies"
 msgstr "Filmy"
 
@@ -1253,6 +1262,9 @@ msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr ""
 
 msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr ""
+
+msgid "Order of the menu - OK shows or hides"
 msgstr ""
 
 msgid "Other view"
@@ -1773,6 +1785,9 @@ msgid ""
 "Please check if the network drive is mounted."
 msgstr ""
 
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr ""
+
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr ""
 
@@ -2072,6 +2087,9 @@ msgid "green to red"
 msgstr ""
 
 msgid "grey"
+msgstr ""
+
+msgid "hidden"
 msgstr ""
 
 msgid "internet"

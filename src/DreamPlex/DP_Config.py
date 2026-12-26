@@ -54,6 +54,7 @@ config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
 config.plugins.dreamplex.menuLeft = ConfigYesNo()
 config.plugins.dreamplex.heroBanner = ConfigYesNo(default=True)
 config.plugins.dreamplex.heroWithoutHidden = ConfigYesNo(default=True)
+config.plugins.dreamplex.arrangeLibraries = ConfigYesNo()
 config.plugins.dreamplex.useRelay = ConfigYesNo(default=True)
 config.plugins.dreamplex.newTitles = ConfigYesNo()
 config.plugins.dreamplex.displaySkin = ConfigYesNo()
@@ -141,6 +142,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].machineIdentifier = ConfigText(visible_width=50, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", "Plex Pass"), ("2", "YouTube")])
 
+	config.plugins.dreamplex.Entries[i].libraryOrder = ConfigText(visible_width=50, fixed_size=False)  # see DP_LibraryOrder
 	config.plugins.dreamplex.Entries[i].srtRenamingForDirectLocal = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].subtitlesLanguage = ConfigText(default="de", visible_width=10, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].useForcedSubtitles = ConfigYesNo(default=True)
