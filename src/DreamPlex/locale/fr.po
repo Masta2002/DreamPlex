@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:56+0100\n"
+"POT-Creation-Date: 2026-12-26 23:13+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -880,9 +880,6 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr ""
 
-msgid "DreamPlex HD-Blue-Mod. by stein17"
-msgstr ""
-
 #, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr ""
@@ -1089,9 +1086,6 @@ msgstr "Location invalide"
 
 #, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
-msgstr ""
-
-msgid "It is made for a higher resolution than the skin of the receiver."
 msgstr ""
 
 msgid "It is not on the watchlist any more."

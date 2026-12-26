@@ -24,6 +24,10 @@ def addFont(*args, **kwargs):
 	pass
 
 
+def loadSVG(*args, **kwargs):
+	return None
+
+
 def loadPNG(*args, **kwargs):
 	return None
 

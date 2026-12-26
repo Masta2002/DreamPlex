@@ -72,7 +72,7 @@ class TestSkinLoader(unittest.TestCase):
 		self.assertTrue(self.loader.isLoaded())
 		self.reloadBoxSkin()
 		self.assertFalse(self.loader.isLoaded())
-		self.load("default", "HD", "HD")
+		self.load("default_FHD")
 		self.assertTrue(self.loader.isLoaded())
 
 	def testNothingIsLeftOfTheOldSkin(self):
@@ -84,8 +84,8 @@ class TestSkinLoader(unittest.TestCase):
 	def testASkinForAnotherResolutionIsScaled(self):
 		self.load("default_FHD", "FHD", "WQHD")
 		self.assertEqual(self.screens["DPS_Server"][0].get("resolution"), "1920,1080")
-		self.load("default_WQHD", "WQHD", "WQHD")
-		self.assertEqual(self.screens["DPS_Server"][0].get("resolution"), "2560,1440")
+		self.load("default_FHD")
+		self.assertIsNone(self.screens["DPS_Server"][0].get("resolution"))
 
 	def testTheTextsAreTranslated(self):
 		"""enigma2 looks for them in its own catalogue only"""

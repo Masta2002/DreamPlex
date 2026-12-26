@@ -12,3 +12,9 @@ def loadSkin(*args, **kwargs):
 
 def parseColor(value):
 	return value
+
+parameters = {}
+
+
+def getSkinFactor():
+	return 1.5

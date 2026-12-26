@@ -36,7 +36,7 @@ def emptyTexts(root):
 	return found
 
 
-MADE = ("Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
+MADE = ("BlackDon", "Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 
 
 class SkinEmptyTextTest(unittest.TestCase):
@@ -44,7 +44,7 @@ class SkinEmptyTextTest(unittest.TestCase):
 	def test_no_widget_has_an_empty_text(self):
 		paths = sorted(glob.glob(os.path.join(SKINS, "*", "skin.xml")))
 		names = [os.path.basename(os.path.dirname(path)) for path in paths]
-		self.assertEqual(names, sorted(["BlueMod", "default"] + ["%s_%s" % (x, y) for x in ("BlueMod", "default") for y in ("FHD", "WQHD")] + ["%s_%s" % (x, y) for x in MADE for y in ("HD", "FHD", "WQHD")]))
+		self.assertEqual(names, sorted("%s_FHD" % x for x in ("BlueMod", "default") + MADE))
 
 		found = []
 		for name, path in zip(names, paths):

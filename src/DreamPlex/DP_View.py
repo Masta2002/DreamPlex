@@ -1312,7 +1312,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def alterViewStateInList(self, listViewList):
 		icons = {"seen": self.seenPic, "started": self.startedPic, "unseen": self.unseenPic}
-		undefinedIcon = loadPicture(f"{defaultSkinsFolderPath}/default/images/picreset.png")
+		undefinedIcon = loadPicture(f"{defaultSkinsFolderPath}/default_FHD/images/picreset.png")
 		return [(x[0], x[1], x[2], icons.get(str(x[3]), undefinedIcon), x[4]) for x in listViewList]
 
 	def updateList(self, myIndex=None):
@@ -1500,7 +1500,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self["tag"].setText(_("Name:"))
 		self["shortDescription"].setText(self.details.get("title", " "))
 
-		self.whatPoster = f"{defaultSkinsFolderPath}/default/images/cover-movie-fs8.png"
+		self.whatPoster = f"{defaultSkinsFolderPath}/default_FHD/images/cover-movie-fs8.png"
 		self["poster"].show()
 
 	def hideRefreshFunction(self):
@@ -1815,7 +1815,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.downloadPicture("art", self.backdropWidth, self.backdropHeight, self.whatBackdrop, self.onBackdropLoaded)
 
 	def resetCurrentImages(self):
-		ptr = f"{defaultSkinsFolderPath}/default/images/picreset.png"
+		ptr = f"{defaultSkinsFolderPath}/default_FHD/images/picreset.png"
 
 		if self.viewParams["elements"]["poster"]["visible"]:
 			if self.resetPoster:
@@ -1992,7 +1992,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.resetBackdropImage()
 
 	def resetBackdropImage(self):
-		ptr = f"{defaultSkinsFolderPath}/default/images/picreset.png"
+		ptr = f"{defaultSkinsFolderPath}/default_FHD/images/picreset.png"
 		self["backdrop"].instance.setPixmapFromFile(ptr)
 
 	def handleRatedPixmaps(self):

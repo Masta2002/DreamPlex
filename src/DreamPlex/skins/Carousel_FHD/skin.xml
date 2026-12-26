@@ -40,7 +40,7 @@
     <eLabel position="0,64" size="500,1016" zPosition="-1" backgroundColor="background20" />
     <panel name="clockpanel" />
     <panel name="Title" />
-    <widget source="menu" render="Listbox" position="20,90" size="460,960" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_FHD/images/focus_list.png" enableWrapAround="1">
+    <widget source="menu" render="Listbox" position="20,90" size="460,960" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_FHD/images/focus_list.svg" enableWrapAround="1">
       <convert type="TemplatedMultiContent">
         {"template": [ MultiContentEntryText(pos = (22, 0), size = (428, 80), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 32)], "itemHeight": 80, "scrollbarMode": "showNever"}
       </convert>
@@ -101,7 +101,7 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
-    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="OpenSans; 32" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="OpenSans; 32" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
     <widget name="HelpWindow" position="50,730" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
@@ -120,7 +120,7 @@
     <!-- header -->
     <widget name="header" zPosition="3" position="40,80" size="1840,50" transparent="1" backgroundColor="background" font="OpenSans; 32" />
     <!-- content -->
-    <widget name="content" valign="center" zPosition="3" position="40,150" size="1840,870" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" font="Regular; 32" />
+    <widget name="content" valign="center" zPosition="3" position="40,150" size="1840,870" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" font="Regular; 32" />
   </screen>
   <!-- DPS_Server -->
   <screen name="DPS_Server" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -136,7 +136,7 @@
     <eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="900,140" size="200,50" text="Port / e-mail" transparent="1" valign="bottom" zPosition="1" />
     <eLabel backgroundColor="background" font="OpenSans; 32" halign="left" position="1330,140" size="200,50" text="Active" transparent="1" valign="bottom" zPosition="1" />
     <!-- menu -->
-    <widget source="entryList" render="Listbox" position="40,200" size="1820,810" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
+    <widget source="entryList" render="Listbox" position="40,200" size="1820,810" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{
 				"template": [ MultiContentEntryText(pos = (0, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 0),
@@ -169,7 +169,7 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
-    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
     <widget name="HelpWindow" position="50,730" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
@@ -191,7 +191,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
@@ -225,7 +225,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" font="OpenSans; 30" />
+    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" font="OpenSans; 30" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
@@ -264,7 +264,7 @@
     <eLabel position="0,64" size="500,1016" zPosition="-1" backgroundColor="background20" />
     <panel name="clockpanel" />
     <panel name="Title" />
-    <widget source="menu" render="Listbox" position="20,90" size="460,812" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_FHD/images/focus_server.png" >
+    <widget source="menu" render="Listbox" position="20,90" size="460,812" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_FHD/images/focus_server.svg" >
       <convert type="TemplatedMultiContent">
         {"template": [ MultiContentEntryText(pos = (22, 0), size = (428, 58), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 27)], "itemHeight": 58, "scrollbarMode": "showNever"}
       </convert>
@@ -330,7 +330,7 @@
     <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="650,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="pagination" transparent="1" zPosition="50" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
     <!-- content -->
-    <widget source="listview" render="Listbox" zPosition="8" position="950,62" size="950,640" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
+    <widget source="listview" render="Listbox" zPosition="8" position="950,62" size="950,640" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{"template": [ MultiContentEntryText(pos = (40,0), size = (910,40), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0),
 				MultiContentEntryPixmapAlphaTest(pos = (0,4), size = (24,24), png = 3) ],
@@ -344,8 +344,8 @@
     <widget name="title" transparent="1" zPosition="5" halign="left" position="245,722" size="800,50" font="OpenSans;30" foregroundColor="bernstein" backgroundColor="background" />
     
     <widget name="shortDescription" transparent="1" zPosition="99" halign="left" position="245,780" size="990,250" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark-fs8.png" zPosition="83" position="395,602" size="141,29" alphatest="blend" transparent="1" />
-    <widget name="rating_stars" zPosition="84" position="395,602" size="141,29" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright-fs8.png" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" zPosition="83" position="395,602" size="141,29" alphatest="blend" transparent="1" />
+    <widget name="rating_stars" zPosition="84" position="395,602" size="141,29" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
     <widget name="yearLabel" transparent="1" zPosition="4" halign="left" position="1250,725" size="170,35" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="year" transparent="1" zPosition="4" halign="left" position="1400,725" size="500,35" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" />
     <widget name="genreLabel" transparent="1" zPosition="4" halign="left" position="1250,760" size="170,35" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" />
@@ -434,7 +434,7 @@
     <widget name="total" transparent="1" zPosition="4" halign="left" position="500,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="650,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="pagination" transparent="1" zPosition="50" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-       <widget source="listview" render="Listbox" zPosition="8" position="15,611" size="535,400" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
+       <widget source="listview" render="Listbox" zPosition="8" position="15,611" size="535,400" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{"template": [ MultiContentEntryText(pos = (40,0), size = (535,40), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0),
 				MultiContentEntryPixmapAlphaTest(pos = (0,4), size = (24,24), png = 3) ],
@@ -451,8 +451,8 @@
     <widget name="rated" position="1763,611" size="64,64" transparent="1" alphatest="blend" zPosition="51" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg13-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-r-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-nc-17-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-0-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-not-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-6-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-12-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-16-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-18-fs8.png" />
     <widget name="title" transparent="1" zPosition="5" halign="left" valign="bottom" noWrap="1" position="555,596" size="720,45" font="OpenSans; 27" foregroundColor="foreground" backgroundColor="background" />
     <widget name="shortDescription" transparent="1" zPosition="10" halign="left" position="1290,675" size="620,350" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark-fs8.png" zPosition="83" position="600,650" size="141,29" alphatest="blend" transparent="1" />
-    <widget name="rating_stars" zPosition="84" position="600,650" size="141,29" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright-fs8.png" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" zPosition="83" position="600,650" size="141,29" alphatest="blend" transparent="1" />
+    <widget name="rating_stars" zPosition="84" position="600,650" size="141,29" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
     <widget name="yearLabel" transparent="1" zPosition="4" halign="left" position="760,640" size="170,35" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" />
     <widget name="year" transparent="1" zPosition="4" halign="left" position="903,640" size="370,35" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" />
     <widget name="genreLabel" transparent="1" zPosition="4" halign="left" position="760,675" size="170,35" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" />
@@ -551,7 +551,7 @@
     <widget source="session.CurrentService" render="Label" position="1750,855" size="160,38" zPosition="4" font="OpenSans; 32" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Remaining</convert>
     </widget>
-    <widget name="bufferslider" position="37,15" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/progress-fs8.png" />
+    <widget name="bufferslider" position="37,15" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/progress.svg" />
   </screen>
   <!-- DPS_MusicPlayer -->
   <screen name="DPS_MusicPlayer" position="0,0" size="1920,1080" title="InfoBar" flags="wfNoBorder" backgroundColor="transparent">
@@ -579,7 +579,7 @@
     <widget source="session.CurrentService" render="Label" position="1750,855" size="160,38" zPosition="4" font="OpenSans; 32" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Remaining</convert>
     </widget>
-    <widget name="bufferslider" position="37,15" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/progress-fs8.png" />
+    <widget name="bufferslider" position="37,15" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/progress.svg" />
   </screen>
 
 </skin>

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The skins of the package: readable lists, the WQHD ones as made from the
-FHD ones, and a picture for what the server names."""
+"""The skins of the package: readable lists and a picture for what the server names."""
 
 import ast
 import os
@@ -19,7 +18,6 @@ helpers.setup_environment()
 from DreamPlex.DP_View import DP_View  # noqa: E402
 
 SKINS = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "skins")
-MADE = ("Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 LISTS = {"config", "content", "entryList", "filelist", "menu", "listview"}
 
 
@@ -46,29 +44,6 @@ class TestSkins(unittest.TestCase):
 							self.assertIsNotNone(color, f"{name} {screen.get('name')}: without {attribute} the one of the box skin comes through")
 							contrast = (luminance(colors.get(color, color)) + 0.05) / (dark + 0.05)
 							self.assertGreater(contrast, 4.5, f"{name} {screen.get('name')} {attribute}")
-
-	def testWqhd(self):
-		for name in ("default", "BlueMod") + MADE:
-			small, large = (parse(os.path.join(SKINS, f"{name}_{x}", "skin.xml")).getroot() for x in ("FHD", "WQHD"))
-			before, after = (list(x.iter()) for x in (small, large))
-			self.assertEqual(len(before), len(after))
-			for old, new in zip(before, after):
-				self.assertEqual("center" in old.get("position", ""), "center" in new.get("position", ""))
-				if "center," in old.get("position", "") and old.get("position") != "center,center":
-					self.assertEqual(int(new.get("position").split(",")[1]), round(int(old.get("position").split(",")[1]) * 4 / 3), name)
-				if old.get("size", "").replace(" ", "") == "1920,1080":
-					self.assertEqual(new.get("size"), "2560,1440")
-			for screen in large.iter("screen"):
-				if screen.get("name").startswith("DPS_"):
-					self.assertEqual(screen.get("resolution"), "2560,1440", "a box skin in FHD would have it enlarged once more")
-			with open(os.path.join(SKINS, f"{name}_WQHD", "params"), encoding="utf-8") as handle:
-				self.assertIn('resolution="WQHD"', handle.read())
-
-	def testNothingPointsToAnotherResolution(self):
-		for name in ["default_WQHD", "BlueMod_WQHD"] + [f"{x}_{y}" for x in MADE for y in ("HD", "WQHD")]:
-			for part in ("skin.xml", "params"):
-				with open(os.path.join(SKINS, name, part), encoding="utf-8") as handle:
-					self.assertEqual({x for x in re.findall(r"skins/[\w-]+_(\w+)/", handle.read())}, {name.rpartition("_")[2]}, name)
 
 	def testEveryPictureAndFontIsThere(self):
 		"""Also those in the folder of another skin."""

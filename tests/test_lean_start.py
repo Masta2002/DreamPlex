@@ -124,7 +124,7 @@ class TestTheSkin(unittest.TestCase):
 		self.resolution = "WQHD"
 		self.assertEqual(self.choose("BlueMod"), "BlueMod_FHD")
 		self.resolution = "HD"
-		self.assertEqual(self.choose("BlueMod"), "BlueMod")
+		self.assertEqual(self.choose("BlueMod"), "BlueMod_FHD")
 		self.addSkin(self.skins, "BlueMod_HD")
 		self.environment.loadedSkin = None
 		self.assertEqual(self.choose("BlueMod"), "BlueMod_HD")
@@ -158,10 +158,15 @@ class TestTheSkin(unittest.TestCase):
 			self.assertEqual(self.choose("Broken"), "default_FHD", body)
 			self.assertIn("Broken", self.environment.skinProblem)
 
-	def testASkinTooLargeForTheBox(self):
-		self.resolution = "HD"
-		self.assertEqual(self.choose("HighRes"), "default")
-		self.assertIsNotNone(self.environment.skinProblem)
+	def testTheBoxChangedItsResolution(self):
+		"""openATV does that without a restart: the same skin again, in the new size"""
+		with mock.patch.object(DP_Environment.skinScaler, "getFiles", lambda files, resolution: (f"{files[0]}.{resolution}", files[1])):
+			self.choose("default")
+			count = len(self.loadedFiles)
+			self.resolution = "WQHD"
+			self.choose("default")
+		self.assertEqual(len(self.loadedFiles), count + 1)
+		self.assertTrue(self.loadedFiles[-1].endswith(".WQHD"))
 
 	def testTheSkinsOfThePlugin(self):
 		"""no picture is missing in the skins of the package"""

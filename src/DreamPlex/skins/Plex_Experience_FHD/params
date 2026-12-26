@@ -13,13 +13,13 @@
 	<font path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/fonts/Roboto-Light.ttf" size="100" name="youvix-l"/>
 	<font path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/fonts/Roboto-Regular.ttf" size="100" name="DefaultCaps"/>
 	<font path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/fonts/Roboto-Regular.ttf" size="100" name="Default"/>
-		<guiElement name="seenPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/seen-fs8.png"/>
-	<guiElement name="startedPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/started-fs8.png"/>
-	<guiElement name="unseenPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/unseen-fs8.png"/>
-	<guiElement name="key_red" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_red-fs8.png"/>
-	<guiElement name="key_green" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green-fs8.png"/>
-	<guiElement name="key_blue" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_blue-fs8.png"/>
-	<guiElement name="key_yellow" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_yellow-fs8.png"/>
+		<guiElement name="seenPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/seen.svg"/>
+	<guiElement name="startedPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/started.svg"/>
+	<guiElement name="unseenPic" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/icons/unseen.svg"/>
+	<guiElement name="key_red" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_red.svg"/>
+	<guiElement name="key_green" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green.svg"/>
+	<guiElement name="key_blue" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_blue.svg"/>
+	<guiElement name="key_yellow" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_yellow.svg"/>
 	<guiElement name="musicCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/cover-music-fs8.png"/>
 	<guiElement name="videoCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/cover-movie-fs8.png"/>
 		<movieView name="List" type="List" apiLevel="1" itemsPerPage="10" screen="DPS_ViewList" backdropVideos="False" backdropVideoHeight="1080" backdropVideoWidth="1920" miniTv="False" posterHeight="402" posterWidth="315" backdropHeight="1080" backdropWidth="1920">

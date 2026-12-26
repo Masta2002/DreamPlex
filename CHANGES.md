@@ -8,16 +8,17 @@ V 3.0
 * Python 3 only
 * an installed plugin that is not used loads only its settings at the start of enigma2
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
-* the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin, in HD, FHD and WQHD
+* the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server
 * the skin Glass: clear panels above the picture, list on the left, large posters, also with the banner
-* the skins Plexi (after the one by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
+* the skins Plexi and BlackDon (after the ones by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
 * display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
-* skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
+* every skin fits HD, FHD and WQHD: it is in the package once and scaled when it is loaded, simple pictures are SVG
+* readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
 * player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)
 * sign in to plex.tv with a code instead of the password, https connections to the own server

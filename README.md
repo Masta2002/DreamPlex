@@ -19,7 +19,7 @@ Plex client for Enigma2: browse the libraries of a Plex Media Server and play mo
 - **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; skip intro and credits, chapters, countdown to the next title
 - **Views:** lists, covers, poster wall in three sizes with title pages, banners, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
 - **Remote control:** the Plex app can send media to the receiver
-- **Skins:** default, BlueMod, YouPlex (blue, green, purple, red), Plex Experience, Plexi, Blockbuster, Carousel and Glass in HD, FHD and WQHD
+- **Skins:** default, BlueMod, YouPlex (blue, green, purple, red), Plex Experience, Plexi, Blockbuster, BlackDon, Carousel and Glass, each fits HD, FHD and WQHD
 
 Package: `enigma2-plugin-extensions-dreamplex`
 

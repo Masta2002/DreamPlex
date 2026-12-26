@@ -32,6 +32,7 @@ from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, get
 from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
 from .DP_SkinLoader import skinLoader
+from .DP_SkinScaler import skinScaler
 from .DP_ViewFactory import getAllViews
 from .DPH_Singleton import Singleton
 
@@ -111,9 +112,8 @@ class Environment:
 			folder = join(resolveFilename(SCOPE_SKIN), name[1:])
 			params = join(folder, "skin_dreamplex_params.xml")
 			return join(folder, "skin_dreamplex.xml"), params if isfile(params) else self.getSkinFiles("default")[1]
-		resolution = getBoxResolution()
-		# without an own version the FHD one, enigma2 scales it; the HD one can be without a resolution
-		versions = [f"{name}_{resolution}", name] if resolution == "HD" else [f"{name}_{resolution}", f"{name}_FHD", name]
+		# without an own version for the resolution of the box the FHD one, skinScaler scales it
+		versions = [f"{name}_{getBoxResolution()}", f"{name}_FHD", name]
 		folders = [join(x, y) for y in versions for x in (config.plugins.dreamplex.skinfolderpath.value, skins)]
 		folder = next((x for x in folders if isdir(x)), join(skins, name))
 		return join(folder, "skin.xml"), join(folder, "params")
@@ -137,18 +137,14 @@ class Environment:
 
 	def loadSkin(self):
 		name = str(config.plugins.dreamplex.skin.value)
-		files = self.getSkinFiles(name)
+		files = skinScaler.getFiles(self.getSkinFiles(name), getBoxResolution())
 		if files != self.loadedSkin or not skinLoader.isLoaded():
 			problem = None if name == "default" else self.checkSkin(name)
-			if problem is None:
-				self.useSkin(files)
-				if getBoxResolution() == "HD" and getSkinResolution() != "HD":
-					problem = _("It is made for a higher resolution than the skin of the receiver.")
 			if problem is not None:
 				printl(f"skin {name} cannot be used: {problem}", self, "W")
 				self.skinProblem = _("The DreamPlex skin '%s' cannot be used, the default skin is shown instead.") % name + f"\n\n{problem}"
-				files = self.getSkinFiles("default")
-				self.useSkin(files)
+				files = skinScaler.getFiles(self.getSkinFiles("default"), getBoxResolution())
+			self.useSkin(files)
 			skinLoader.load(files[0], getSkinResolution(), getBoxResolution())
 			registerPlexFonts()
 			self.loadedSkin = files if problem is None else None

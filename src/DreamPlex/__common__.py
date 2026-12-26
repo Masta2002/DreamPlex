@@ -37,7 +37,7 @@ from ipaddress import ip_address
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from enigma import addFont, loadPNG, loadJPG, getDesktop
+from enigma import addFont, loadPNG, loadJPG, loadSVG, getDesktop
 from Components.config import config
 from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
@@ -1042,6 +1042,8 @@ def loadPicture(filename):
 		if not ptr:
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
+	elif filename[-4:] == ".svg":
+		ptr = loadSVG(filename)
 	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
 	return ptr
 
