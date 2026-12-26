@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021

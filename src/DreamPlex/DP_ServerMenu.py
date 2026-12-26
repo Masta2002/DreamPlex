@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from os.path import join
 from urllib.parse import quote
 
@@ -53,10 +49,6 @@ from .DP_ViewFactory import getGuiElements
 from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat, isAtHome
 from .__plugin__ import Plugin
 from . import _  # _ is translation
-
-#===============================================================================
-#
-#===============================================================================
 
 # Subclass of List to support horizontal menu
 
@@ -109,11 +101,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	# same here: an answer for a screen already closed finds this None
 	pendingLoad = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session, g_serverConfig):
-		printl("", self, "S")
 		DPH_Screen.__init__(self, session)
 		DPH_ScreenHelper.__init__(self)
 		DPH_Filter.__init__(self)
@@ -174,14 +162,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		# data (menu_main_list, selection override) run in its callback
 		self.onLayoutFinish.append(self.getInitialData)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle(_("Server Menu"))
 
 		# first we set the pics for buttons
@@ -201,25 +182,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				self["text_HomeUser"].setText(self.g_serverConfig.myplexTokenUsername.value)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def getInitialData(self):
-		printl("", self, "S")
-
 		# the follow-up steps need the data, so they run in the callback
 		self.getServerData(initialLoad=True)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def finishInitialData(self):
-		printl("", self, "S")
-
 		# save the mainMenuList for later usage
 		self.menu_main_list = self["menu"].list
 
@@ -234,56 +201,22 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		else:
 			self.checkSelectionOverride()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def checkSelectionOverride(self):
-		printl("", self, "S")
 		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
 
 		if self.selectionOverride is not None:
 			self.okbuttonClick()
 
-		printl("", self, "C")
-
-#===============================================================================
-# KEYSTROKES
-#===============================================================================
-
-	#===============================================================
-	#
-	#===============================================================
 	def onKeyRed(self):
-		printl("", self, "S")
-
 		self.session.open(DPS_Syncer, "sync", self.g_serverConfig,)
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def onKeyGreen(self):
-		printl("", self, "S")
-
 		self.displayOptionsMenu()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKeyBlue(self):
 		self.hero.open()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def displayOptionsMenu(self):
-		printl("", self, "S")
-
 		functionList = []
 
 		# add plex.tv User as first one
@@ -303,21 +236,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.session.openWithCallback(self.displayOptionsMenuCallback, ChoiceBox, title=_("Home Users"), list=functionList)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def leaveWithoutUser(self):
 		if self.userIsRequired:
 			self.exit()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def displayOptionsMenuCallback(self, choice):
-		printl("", self, "S")
-
 		if choice is None or choice[1] is None:
 			printl("choice: None - we pressed exit", self, "D")
 			self.leaveWithoutUser()
@@ -343,14 +266,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				self.switchUser()
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def switchUser(self):
-		printl("", self, "S")
-
 		# TODO add use saved values if we have no internet connection
 
 		plexInstance = self.plexInstance
@@ -382,17 +298,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.startBusy()
 		runInThread(work, onDone, screen=self)
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def onUserSwitched(self, request, result, error):
-		printl("", self, "S")
-
 		if request is not self.userSwitch:
 			printl("screen closed or another user picked, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		self.userSwitch = None
@@ -427,14 +335,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			if self.menuStep == 0:
 				self.getServerData(initialLoad=True)
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def askForPin(self, enteredPin):
-		printl("", self, "S")
-
 		if enteredPin is None:
 			self.leaveWithoutUser()
 		else:
@@ -448,14 +349,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, _("The pin was wrong! Aborting user switch."), MessageBox.TYPE_INFO)
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def okbuttonClick(self):
-		printl("", self, "S")
-
 		if self.hero is not None and self.hero.selected:
 			self.hero.open()
 			return
@@ -464,7 +358,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			# the answer to the last OK is still on its way: a second request
 			# would count one more level, and one more EXIT to leave
 			printl("still loading, OK ignored", self, "D")
-			printl("", self, "C")
 			return
 
 		self.currentMenuDataDict[self.menuStep] = self.g_serverDataMenu
@@ -537,13 +430,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl("no data, leaving ...", self, "D")
 			self.cancel()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def addSearchString(self, entryData, searchString=None):
-		printl("", self, "S")
 		printl(f"entryData: {entryData}", self, "D")
 
 		# nothing on EXIT
@@ -551,7 +438,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if not searchString:
 			printl("nothing to search for, staying in the menu", self, "D")
-			printl("", self, "C")
 			return
 
 		# a copy: the row of the menu is there for the next search
@@ -562,14 +448,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.executeSelectedEntry(searchEntry)
 
-		printl("", self, "C")
-
-	#===========================================================================
 	# this function starts DP_Lib...
-	#===========================================================================
 	def executeSelectedEntry(self, entryData):
-		printl("", self, "S")
-
 		if self.selectedEntry.start is not None:
 			printl("we are startable ...", self, "D")
 			self.session.openWithCallback(self.myCallback, self.selectedEntry.start, entryData)
@@ -581,25 +461,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		if config.plugins.dreamplex.showFilter.value:
 			self.selectedEntry = Plugin.MENU_FILTER  # we overwrite this now to handle correct menu jumps with exit/cancel button
 
-		printl("", self, "C")
-
-	#==========================================================================
-	#
-	#==========================================================================
 	def myCallback(self):
-		printl("", self, "S")
-
 		if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 			self.session.nav.playService(getLiveTv(), forceRestart=True)
 
-		printl("", self, "C")
-
-	#==========================================================================
-	#
-	#==========================================================================
 	def up(self):
-		printl("", self, "S")
-
 		if self.hero is not None and self.hero.select(False):
 			pass  # back in the list, on its last row
 		elif self.g_horizontal_menu:
@@ -607,14 +473,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		else:
 			self["menu"].selectPrevious()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def down(self):
-		printl("", self, "S")
-
 		if self.g_horizontal_menu:
 			self.right()
 		elif self.hero is not None and self.hero.selected:
@@ -625,14 +484,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		else:
 			self["menu"].selectNext()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def right(self):
-		printl("", self, "S")
-
 		try:
 			if self.hero is not None and self.hero.move(1):
 				pass
@@ -644,14 +496,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectNext()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def left(self):
-		printl("", self, "S")
-
 		try:
 			if self.hero is not None and self.hero.move(-1):
 				pass
@@ -663,24 +508,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectPrevious()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def exit(self):
-		printl("", self, "S")
-
 		self.close((True,))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		if self.hero is not None and self.hero.select(False):
 			return
 
@@ -705,25 +536,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		else:
 			self.exit()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def refreshMenu(self):
-		printl("", self, "S")
-
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getServerData(self, filterBy=None, serverFilterActive=False, initialLoad=False):
-		printl("", self, "S")
-
 		# the request can take seconds (or hang on an unreachable plex.tv):
 		# do it off the main loop so the GUI stays alive
 		def work():
@@ -747,17 +564,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.setTitle(_("Loading..."))  # no skin has the busy widget here
 		runInThread(work, onDone, screen=self)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onServerDataReady(self, serverData, error, initialLoad=False):
-		printl("", self, "S")
-
 		if self.plexInstance is None:  # the image empties a screen when it closes it
 			printl("screen closed meanwhile, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		self.stopBusy()
@@ -795,11 +604,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		if initialLoad:
 			self.finishInitialData()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getMenuTitle(self, entries):
 		"""Says how the server is reached, if all entries are of the same kind."""
 		title = _("Server Menu")
@@ -811,12 +615,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			title = _("Server Menu (internet)")
 		return title
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getFilterData(self, entryData):
-		printl("", self, "S")
-
 		load = self.pendingLoad = object()
 
 		def onDone(menuData, error):
@@ -832,14 +631,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.filterKeys[self.menuStep] = "" if entryData.get("localMenu") else libraryMemory.getKey(entryData.get("contentUrl"))
 		runInThread(lambda: self.plexInstance.getSectionFilter(entryData), onDone, screen=self)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onFilterDataReady(self, menuData, error):
-		printl("", self, "S")
-
 		self.stopBusy()
 		self.setTitle(self.getMenuTitle(menuData or []))
 
@@ -860,15 +652,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.beforeFilterListViewList = self.g_serverDataMenu
 			self.refreshMenu()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showNoDataMessage(self):
-		printl("", self, "S")
-
 		text = self.plexInstance.getLastErrorMessage()
 		self.session.open(MessageBox, _("\n%s") % text, MessageBox.TYPE_INFO)
-
-		printl("", self, "C")

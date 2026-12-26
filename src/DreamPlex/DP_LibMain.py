@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import os
 
 import pickle
@@ -40,18 +36,9 @@ from .DPH_Singleton import Singleton
 
 from .__common__ import printl2 as printl
 
-#===============================================================================
-#
-#===============================================================================
-
 
 class DP_LibMain(Screen):
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session, libraryName):
-		printl("", self, "S")
 		printl(f"libraryName: {libraryName}", self, "D")
 
 		Screen.__init__(self, session)
@@ -82,14 +69,7 @@ class DP_LibMain(Screen):
 
 		self.onFirstExecBegin.append(self.showView)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showView(self):
-		printl("", self, "S")
-
 		viewParams = self._views[self.currentViewIndex][2]
 		modulename = self._views[self.currentViewIndex][1]
 		if modulename == 'DP_ViewMovies':
@@ -108,24 +88,13 @@ class DP_LibMain(Screen):
 			from .DP_ViewMixed import DPS_ViewMixed
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewMixed, self._libraryName, self.loadLibrary, viewParams)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def loadLibrary(self):
-		printl("", self, "S")
+		pass
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onViewClosed(self, cause=None):
 		"""
 		Called if View has closed, react on cause for example change to different view
 		"""
-		printl("", self, "S")
 		printl(f"cause: {cause}", self, "D")
 
 		if cause is not None:
@@ -148,19 +117,12 @@ class DP_LibMain(Screen):
 				self.showView()
 
 			else:
-				printl("", self, "C")
 				self.close()
 
 		else:
-			printl("", self, "C")
 			self.close()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def loadLibraryData(self, entryData, forceUpdate):
-		printl("", self, "S")
-
 		url = entryData["contentUrl"]
 
 		if "source" in entryData:
@@ -194,19 +156,12 @@ class DP_LibMain(Screen):
 
 		library, mediaContainer = self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate, isWholeSection)
 
-		printl("", self, "C")
 		return library, mediaContainer
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getLibraryData(self, source, url, nextViewMode, currentViewMode, uuid, forceUpdate=False, isWholeSection=False):
-		printl("", self, "S")
-
 		if config.plugins.dreamplex.useCache.value:
 			pickleFileExists = False
 			regeneratePickleFile = False
-			#noinspection PyAttributeOutsideInit
 			self.pickleName = f"{config.plugins.dreamplex.cachefolderpath.value}{uuid}_{nextViewMode}_all.cache"
 			if os.path.exists(self.pickleName):
 				pickleFileExists = True
@@ -235,28 +190,16 @@ class DP_LibMain(Screen):
 		else:
 			library = self.getLibraryDataFromPlex(url, nextViewMode, currentViewMode)
 
-		printl("", self, "C")
 		return library
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getLibraryDataFromPickle(self):
-		printl("", self, "S")
-
 		fd = open(self.pickleName, "rb")
 		pickleData = pickle.load(fd)
 		fd.close()
 
-		printl("", self, "C")
 		return pickleData
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getLibraryDataFromPlex(self, url, nextViewMode, currentViewMode):
-		printl("", self, "S")
-
 		printl(f"nextViewMode: {nextViewMode}", self, "D")
 		printl(f"currentViewMode: {currentViewMode}", self, "D")
 		library = None
@@ -292,15 +235,9 @@ class DP_LibMain(Screen):
 		elif nextViewMode == "ShowEpisodes":
 			library, mediaContainer = Singleton().getPlexInstance().getEpisodesOfSeason(url)
 
-		printl("", self, "C")
 		return library, mediaContainer
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def generateCacheForSection(self, library):
-		printl("", self, "S")
-
 		try:
 			# up to 2.3.28 the file had no "_all" in its name, and what it held
 			# could be a search or the unwatched: it is not read any more
@@ -316,5 +253,3 @@ class DP_LibMain(Screen):
 				fd.close()
 		except Exception as e:
 			printl(f"Error while saving cache file: {e}", self, "D")
-
-		printl("", self, "C")

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,50 +20,23 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 from .DP_View import DP_View
 
-from .__common__ import printl2 as printl, encodeThat
+from .__common__ import encodeThat
 from . import _  # _ is translation
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getViewClass():
-	printl("", __name__, "S")
-
-	printl("", __name__, "C")
 	return DPS_ViewMovies
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DPS_ViewMovies(DP_View):
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
-		printl("", self, "S")
-
 		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
 
 		self.setTitle(_("Movies"))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def _refresh(self):
-		printl("", self, "S")
-
 		# we use this for filtermode at startup
 		self.filterableContent = True
 
@@ -120,18 +92,9 @@ class DPS_ViewMovies(DP_View):
 		# now gather information for pictures
 		self.getPictureInformationToLoad()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onLeave(self):
-		printl("", self, "S")
-
 		# first we call the the rest of the onEnter from super
-		super(DPS_ViewMovies, self).onLeave()
+		super().onLeave()
 
 		# we do the refresh here to be able to handle directory content
 		self.refresh()
-
-		printl("", self, "C")

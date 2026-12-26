@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 
 from enigma import eTimer
 
@@ -52,10 +48,6 @@ from .__common__ import printl2 as printl, runInThread, testPlexConnectivity, sa
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
-#===============================================================================
-#
-#===============================================================================
-
 
 class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
@@ -71,11 +63,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	plexInstance = None
 	selectionOverride = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session, allowOverride=True):
-		printl("", self, "S")
 		DPH_Screen.__init__(self, session)
 		DPH_ScreenHelper.__init__(self)
 
@@ -117,14 +105,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle(_("Main Menu"))
 
 		if self.miniTv:
@@ -141,14 +122,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.refreshMenu()
 
-		printl("", self, "C")
-
-	#===============================================================
-	#
-	#===============================================================
 	def okbuttonClick(self):
-		printl("", self, "S")
-
 		# this is used to step in directly into a server when there is only one entry in the serverlist
 		if self.selectionOverride is not None:
 			selection = self.selectionOverride
@@ -232,51 +206,23 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			else:
 				pass
 
-			printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getSettingsMenuList(self):
-		printl("", self, "S")
-
 		self["menu"].setList(self.getSettingsMenu())
 		self.refreshMenu()
 
-		printl("", self, "C")
-
-	#==========================================================================
-	#
-	#==========================================================================
 	def up(self):
-		printl("", self, "S")
-
 		if self.g_horizontal_menu:
 			self.left()
 		else:
 			self["menu"].selectPrevious()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def down(self):
-		printl("", self, "S")
-
 		if self.g_horizontal_menu:
 			self.right()
 		else:
 			self["menu"].selectNext()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def right(self):
-		printl("", self, "S")
-
 		try:
 			if self.g_horizontal_menu:
 				self.refreshOrientationHorMenu(+1)
@@ -286,14 +232,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectNext()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def left(self):
-		printl("", self, "S")
-
 		try:
 			if self.g_horizontal_menu:
 				self.refreshOrientationHorMenu(-1)
@@ -303,25 +242,11 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectPrevious()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def exit(self):
-		printl("", self, "S")
-
 		# we call here explict to avoid memory blocking if there are still something
 		self.closePlugin()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		if self.nextExitIsQuit:
 			self.exit()
 
@@ -340,39 +265,14 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			if self.g_horizontal_menu:
 				self.refreshOrientationHorMenu(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def refreshMenu(self):
-		printl("", self, "S")
-
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
 
-		printl("", self, "C")
-
-#===============================================================================
-# HELPER
-#===============================================================================
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def Error(self, error):
-		printl("", self, "S")
-
 		self.session.open(MessageBox, _("UNEXPECTED ERROR:") + f"\n{error}", MessageBox.TYPE_INFO)
 
-		printl("", self, "C")
-
-	#=======================================================================
-	#
-	#=======================================================================
 	def getSettingsMenu(self):
-		printl("", self, "S")
-
 		mainMenuList = []
 
 		mainMenuList.append((_("Settings"), "DPS_Settings", "settingsEntry"))
@@ -383,27 +283,15 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.nextExitIsQuit = False
 
-		printl("", self, "C")
 		return mainMenuList
 
-	#===============================================================================
-	#
-	#===============================================================================
 	def checkSelectionOverride(self):
-		printl("", self, "S")
 		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
 
 		if self.selectionOverride is not None:
 			self.okbuttonClick()
 
-		printl("", self, "C")
-	#===============================================================================
-	#
-	#===============================================================================
-
 	def getServerList(self, allowOverride=True):
-			printl("", self, "S")
-
 			self.mainMenuList = []
 
 			# add servers to list
@@ -424,14 +312,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.mainMenuList.append((_("LiveTv"), "LiveTv", "LiveTv"))
 			self.mainMenuList.append((_("About"), "DPS_About", "aboutEntry"))
 
-			printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def checkServerState(self):
-		printl("", self, "S")
-
 		self.g_wolon = self.g_serverConfig.wol.value
 		self.g_wakeserver = str(self.g_serverConfig.wol_mac.value)
 		self.g_woldelay = int(self.g_serverConfig.wol_delay.value)
@@ -450,13 +331,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.serverCheck = check = object()
 			runInThread(lambda: testPlexConnectivity(*address), lambda isOnline, error: check is self.serverCheck and self.onServerChecked(connectionType, isOnline), screen=self)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onServerChecked(self, connectionType, isOnline):
-		printl("", self, "S")
 		self.serverCheck = None
 
 		if isOnline:
@@ -474,26 +349,13 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		else:
 			self.session.open(DPS_ServerMenu, self.g_serverConfig)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def startServerMenu(self, answer):
-		printl("", self, "S")
 		printl(f"answer: {answer}", self, "D")
 
 		if answer:
 			self.checkServerState()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showWakeMessage(self):
-		printl("", self, "S")
-
 		# the delay has to stay OUT of _(): building the msgid by concatenation
 		# put the number inside it, so it never matched the catalogue and this
 		# message always came out in English. And it no longer promises a
@@ -502,30 +364,16 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.session.openWithCallback(self.executeWakeOnLan, MessageBox, message, MessageBox.TYPE_YESNO)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showOfflineMessage(self):
-		printl("", self, "S")
-
 		self.session.openWithCallback(self.startServerMenu, MessageBox, _("Plexserver seems to be offline. Please check your your settings or connection!\n Retry?"), MessageBox.TYPE_YESNO)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def executeWakeOnLan(self, confirm):
-		printl("", self, "S")
-
 		if confirm:
 			# User said 'yes'
 			printl(f"Wake On LAN: {self.g_wolon}", self, "D")
 
 			for i in range(1, 12):
-				if not self.g_wakeserver == "":
+				if self.g_wakeserver != "":
 					try:
 						printl(f"Waking server {i} with MAC: {self.g_wakeserver}", self, "D")
 						broadcastIp = "%d.%d.%d.255" % (self.g_serverConfig.ip.value[0], self.g_serverConfig.ip.value[1], self.g_serverConfig.ip.value[2])
@@ -540,11 +388,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			# User said 'no'
 			self.refreshMenu()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def sleepNow(self):
 		"""Wait for the server to come up, WITHOUT freezing the GUI.
 
@@ -556,7 +399,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		moved off the main loop. A timer waits just as well and the GUI
 		stays alive meanwhile.
 		"""
-		printl("", self, "S")
 
 		delay = int(self.g_woldelay)
 		printl(f"waiting {delay} s for the server, without blocking", self, "I")
@@ -569,29 +411,13 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.wolTimer.start(delay * 1000, True)  # single shot
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def wolDelayElapsed(self):
-		printl("", self, "S")
-
 		if self.wolTimer is not None:
 			self.wolTimer.stop()
 
 		self.checkServerState()
 
-		printl("", self, "C")
-
-#===============================================================================
 # ADDITIONAL STARTUPS
-#===============================================================================
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def onExec(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
+		pass

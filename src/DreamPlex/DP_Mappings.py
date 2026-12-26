@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Pixmap import Pixmap
@@ -44,17 +40,12 @@ from .DP_ViewFactory import getGuiElements
 from xml.etree import ElementTree as etree
 
 
-#===============================================================================
-#
-#===============================================================================
 class DPS_Mappings(Screen):
 
 	remotePath = None
 	localPath = None
 
 	def __init__(self, session, serverID, serverpaths):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{
@@ -90,14 +81,7 @@ class DPS_Mappings(Screen):
 
 		self.onShown.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
 		self["btn_redText"].setText(_("Delete Entry"))
 
@@ -108,34 +92,13 @@ class DPS_Mappings(Screen):
 			self.session.open(MessageBox, _("Something went wrong while opening mappings xml!"), MessageBox.TYPE_INFO)
 			self.close()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateList(self):
-		printl("", self, "S")
-
 		self["content"].buildList()
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		self.close(False, self.session)
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def greenKey(self):
-		printl("", self, "S")
-
 		self.choice = None
 		indexCount = 0
 		functionList = []
@@ -144,29 +107,13 @@ class DPS_Mappings(Screen):
 			indexCount += 1
 
 		self.session.openWithCallback(self.setSelectedRemotePath, ChoiceBox, title=_("Select plex folder"), list=functionList)
-#		self.session.openWithCallback(self.setLocalPathCallback, DPS_PathSelector, "/", "mapping")
-
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 
 	def setSelectedRemotePath(self, choice=None):
-		printl("", self, "S")
-
 		if choice:
 			self.choice = choice[1]
 		self.session.openWithCallback(self.setLocalPathCallback, DPS_PathSelector, "/", "mapping")
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
-
 	def setLocalPathCallback(self, callback=None, myType=None):
-		printl("", self, "S")
 		printl(f"myType: {myType}", self, "S")
 		printl(f"choice: {self.choice}", self, "S")
 
@@ -181,12 +128,7 @@ class DPS_Mappings(Screen):
 			self.session.open(MessageBox, _("Adding new mapping was not completed"), MessageBox.TYPE_INFO)
 			self.close()
 
-	#===================================================================
-	#
-	#===================================================================
 	def setRemotePathCallback(self, callback=None):
-		printl("", self, "S")
-
 		if callback is not None and len(callback):
 			printl(f"remotePath: {callback}", self, "D")
 			self.remotePath = str(callback)
@@ -196,14 +138,8 @@ class DPS_Mappings(Screen):
 			self.session.open(MessageBox, _("Adding new mapping was not completed"), MessageBox.TYPE_INFO)
 
 		self.close()
-		printl("", self, "C")
 
-	#===================================================================
-	#
-	#===================================================================
 	def redKey(self):
-		printl("", self, "S")
-
 		content = self["content"].getCurrent()
 		if content is not None:
 			currentId = content[0].get("id")
@@ -212,12 +148,6 @@ class DPS_Mappings(Screen):
 			self["content"].deleteSelectedMapping(currentId)
 		self.close()
 
-		printl("", self, "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 class DPS_MappingsEntryList(DPH_RowList):
 
@@ -225,21 +155,13 @@ class DPS_MappingsEntryList(DPH_RowList):
 	location = None
 
 	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
-		printl("", self, "S")
 		self.serverID = serverID
 		self.tree = tree
 		DPH_RowList.__init__(self, menuList, enableWrapAround)
 
 		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def buildList(self):
-		printl("", self, "S")
-
 		self.list = []
 
 		printl(f"serverID: {self.serverID}", self, "D")
@@ -260,13 +182,7 @@ class DPS_MappingsEntryList(DPH_RowList):
 		self.l.setList(self.list)
 		self.moveToIndex(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def deleteSelectedMapping(self, mappingId):
-		printl("", self, "S")
 		tree = getXmlContent(self.location)
 		printl(f"serverID: {self.serverID}", self, "D")
 		for server in tree.findall("server"):
@@ -278,14 +194,8 @@ class DPS_MappingsEntryList(DPH_RowList):
 					if str(mapping.get('id')) == str(mappingId):
 						server.remove(mapping)
 						writeXmlContent(tree, self.location)
-		printl("", self, "C")
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def addNewMapping(self, remotePath, localPath):
-		printl("", self, "S")
-
 		tree = getXmlContent(self.location)
 
 		newId = int(self.lastMappingId) + 1
@@ -311,5 +221,3 @@ class DPS_MappingsEntryList(DPH_RowList):
 
 			# now lets go through the xml again to add the mapping to the server
 			self.addNewMapping(remotePath, localPath)
-
-		printl("", self, "C")

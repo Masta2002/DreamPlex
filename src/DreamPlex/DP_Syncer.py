@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,10 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-#noinspection PyUnresolvedReferences
 from enigma import ePythonMessagePump
 
 from shlex import quote
@@ -60,10 +55,6 @@ from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_PlexScreen
 
 from .__common__ import printl2 as printl, isValidSize, encodeThat, getSkinResolution, getSslContext
 from . import _  # _ is translation
-
-#===========================================================================
-#
-#===========================================================================
 
 
 class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
@@ -131,12 +122,7 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		self.onShown.append(self.finishLayout)
 		self.onClose.append(self.__onClose)
 
-	#===============================================================================
-	#
-	#===============================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle("Server - Syncer")
 
 		# first we set the pics for buttons
@@ -197,32 +183,13 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 
 		self["output"].setText(msg_text)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def __onClose(self):
-		printl("", self, "S")
-
 		self.mediaSyncerInfo.setCallbacks(None, None, None)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def startup(self):
-		printl("", self, "S")
+		pass
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyRed(self):
-		printl("", self, "S")
-
 		if self.mediaSyncerInfo.isRunning():
 			self.cancel()
 			self["btn_greenText"].show()
@@ -234,35 +201,16 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 			self["btn_redText"].hide()
 			self["btn_red"].hide()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyYellow(self):
-		printl("", self, "S")
+		pass
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyBlue(self):
-		printl("", self, "S")
-
 		if self.mediaSyncerInfo.isRunning():
 			self.close(1)
 		else:
 			self.close(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyGreen(self):
-		printl("", self, "S")
-
 		if not self.mediaSyncerInfo.isRunning():
 			self.doMediaSync()
 			self["btn_blueText"].show()
@@ -272,44 +220,16 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 			self["btn_green"].hide()
 			self["btn_greenText"].hide()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyBouquetUp(self):
-		printl("", self, "S")
-
 		self["output"].pageUp()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyBouquetDown(self):
-		printl("", self, "S")
-
 		self["output"].pageDown()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def doMediaSync(self):
-		printl("", self, "S")
-
 		self.mediaSyncerInfo.startSyncing()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def callback_infos(self, info):
-		printl("", self, "S")
-
 		self.counter += 1
 
 		if self.counter > 100:
@@ -320,24 +240,10 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 
 		self["output"].lastPage()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def callback_progress(self, info):
-		printl("", self, "S")
-
 		self["progress"].setText(info)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def callback_finished(self):
-		printl("", self, "S")
-
 		self["output"].appendText(_("\n\nFinished"))
 		self["btn_blueText"].hide()
 		self["btn_blue"].hide()
@@ -345,54 +251,25 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		self["btn_redText"].hide()
 		self["btn_red"].hide()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		self.mediaSyncerInfo.cancel()
 		self["output"].appendText(_("\n\nCancelled!"))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def exit(self):
-		printl("", self, "S")
-
 		if not self.mediaSyncerInfo.isRunning():
 			self.close(0)
 		else:
 			self.session.openWithCallback(self.askForBackground, MessageBox, _("Sync or Renderer is still running!\nContinue in background?"), MessageBox.TYPE_YESNO)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def askForBackground(self, answer):
-		printl("", self, "S")
-
 		if answer:
 			self.close(1)
 
-		printl("", self, "C")
 
-#===========================================================================
-#
-#===========================================================================
-
-
-class MediaSyncerInfo(object):
+class MediaSyncerInfo:
 	instance = None
 
 	def __init__(self):
-		printl("", self, "S")
-
 		assert not MediaSyncerInfo.instance, "only one MediaSyncerInfo instance is allowed!"
 		MediaSyncerInfo.instance = self  # set instance
 		self.syncer = None
@@ -406,14 +283,7 @@ class MediaSyncerInfo(object):
 		self.serverConfig = None
 		self.plexInstance = None
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def startSyncing(self):
-		printl("", self, "S")
-
 		if not self.running:
 			self.backgroundMediaSyncer = BackgroundMediaSyncer()
 
@@ -429,16 +299,9 @@ class MediaSyncerInfo(object):
 			self.backgroundMediaSyncer.startSyncing()
 			self.running = True
 
-		printl("", self, "C")
-
-	#===========================================================================
 	# msg as second params is needed -. do not remove even if it is not used
 	# form outside!!!!
-	#===========================================================================
-	# noinspection PyUnusedLocal
 	def gotThreadMsg(self, msg):
-		printl("", self, "S")
-
 		_msg = self.backgroundMediaSyncer.Message.pop()
 		self.infoCallBack(_msg[1])
 
@@ -447,117 +310,48 @@ class MediaSyncerInfo(object):
 			self.backgroundMediaSyncer.MessagePump.recv_msg.get().remove(self.gotThreadMsg)
 
 			self.callback = None
-			#self.backgroundMediaSyncer = None # this throws a green screen. dont know why
 			self.running = False
 			self.done()
 
-		printl("", self, "C")
-
-	#===========================================================================
 	# msg as second params is needed -. do not remove even if it is not used
 	# form outside!!!!
-	#===========================================================================
-	# noinspection PyUnusedLocal
 	def gotThreadProgressMsg(self, msg):
-		printl("", self, "S")
-
 		_msg = self.backgroundMediaSyncer.Progress.pop()
 		self.progressCallBack(_msg[1])
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setCallbacks(self, callback_infos, callback_finished, callback_progress):
-		printl("", self, "S")
-
 		self.callback_infos = callback_infos
 		self.callback_finished = callback_finished
 		self.callback_progress = callback_progress
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setMode(self, mode):
-		printl("", self, "S")
-
 		self.mode = mode
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getMode(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.mode
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def setServerConfig(self, serverConfig):
-		printl("", self, "S")
-
 		self.serverConfig = serverConfig
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setPlexInstance(self, plexInstance):
-		printl("", self, "S")
-
 		self.plexInstance = plexInstance
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def isRunning(self):
-		printl("", self, "S")
-
 		printl(f"running: {self.running}", self, "D")
 
-		printl("", self, "C")
 		return self.running
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def infoCallBack(self, text):
-		printl("", self, "S")
-
 		printl(f"Message: {text}", self, "D")
 		if text and self.callback_infos:
 			self.callback_infos(text)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def progressCallBack(self, text):
-		printl("", self, "S")
-
 		printl(f"Message: {text}", self, "D")
 		if text and self.callback_progress:
 			self.callback_progress(text)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def done(self):
-		printl("", self, "S")
-
 		if self.callback_finished is not None:
 			printl(f"callback_finished: {self.callback_finished}", self, "D")
 			self.callback_finished()
@@ -569,29 +363,16 @@ class MediaSyncerInfo(object):
 
 		self.running = False
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		if self.backgroundMediaSyncer and self.running:
 			self.backgroundMediaSyncer.Cancel()
 			self.running = False
-
-		printl("", self, "C")
 
 
 # !!! important !!!!
 # this is a singleton implementation so that there is only one instance of this class
 # it can be also imported from other classes with from file import g_mediaSyncerInfo
 g_mediaSyncerInfo = MediaSyncerInfo()
-
-#===========================================================================
-#
-#===========================================================================
 
 
 class BackgroundMediaSyncer(Thread):
@@ -612,110 +393,44 @@ class BackgroundMediaSyncer(Thread):
 
 		self.running = False
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getMessagePump(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.messagePump
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getMessageQueue(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.messages
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getProgressPump(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.progressPump
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getProgressQueue(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.progress
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def setMode(self, mode):
-		printl("", self, "S")
-
 		self.mode = mode
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setServerConfig(self, serverConfig):
-		printl("", self, "S")
-
 		self.serverConfig = serverConfig
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setPlexInstance(self, plexInstance):
-		printl("", self, "S")
-
 		self.plexInstance = plexInstance
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def Cancel(self):
-		printl("", self, "S")
-
 		self.cancel = True
 
-		printl("", self, "C")
-
-	#===========================================================================
 	#PROPERTIES
-	#===========================================================================
 	MessagePump = property(getMessagePump)
 	Message = property(getMessageQueue)
 
 	ProgressPump = property(getProgressPump)
 	Progress = property(getProgressQueue)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def startSyncing(self):
-		printl("", self, "S")
-
 		# Once a thread object is created, its activity must be started by calling the thread’s start() method.
 		# This invokes the run() method in a separate thread of control.
 		self.start()
 		printl(f"mode: {self.mode}", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def run(self):
-		printl("", self, "S")
-
 		if self.mode == "render":
 			self.renderBackdrops()
 
@@ -725,14 +440,7 @@ class BackgroundMediaSyncer(Thread):
 		else:
 			pass
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def renderBackdrops(self):
-		printl("", self, "S")
-
 		self.running = True
 		self.cancel = False
 
@@ -755,7 +463,6 @@ class BackgroundMediaSyncer(Thread):
 			self.messagePump.send(0)
 			return
 
-		#try:
 		if self.resolution != "HD":
 			resolutionString = "*1920x1080_v2.jpg"
 			searchString = "1920x1080_v2.jpg"
@@ -884,20 +591,9 @@ class BackgroundMediaSyncer(Thread):
 		sleep(1)
 		self.running = False
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getCounter(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return f"({self.currentIndex}/{self.count}) "
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def prepareMediaVariants(self):
 		# get params
 		viewTypes = ["movies", "mixed", "shows", "music"]
@@ -947,12 +643,7 @@ class BackgroundMediaSyncer(Thread):
 		printl(f"posterVariants: {self.posterVariants}", self, "D")
 		printl(f"backdropVariants: {self.backdropVariants}", self, "D")
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def syncMedia(self):
-		printl("", self, "S")
-
 		self.running = True
 		self.cancel = False
 		msg_text = _("\n\nstarting ...")
@@ -1012,11 +703,6 @@ class BackgroundMediaSyncer(Thread):
 
 		self.running = False
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cylceThroughLibrary(self, dryRun=True):
 		printl("cylceThroughLibrary", self, "S")
 
@@ -1114,14 +800,7 @@ class BackgroundMediaSyncer(Thread):
 					else:
 						self.albumCount += len(library)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def syncThrougMediaLibrary(self, library, myType):
-		printl("", self, "S")
-
 		for media in library:
 			if self.cancel:
 				break
@@ -1192,14 +871,7 @@ class BackgroundMediaSyncer(Thread):
 			self.progress.push((THREAD_WORKING, msg_text))
 			self.progressPump.send(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def decreaseQueueCount(self, myType):
-		printl("", self, "S")
-
 		if myType == "Movie":
 			self.movieCount -= 1
 
@@ -1221,14 +893,7 @@ class BackgroundMediaSyncer(Thread):
 		else:
 			raise Exception
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def downloadMedia(self, download_url, location, width, height):
-		printl("", self, "S")
-
 		download_url = download_url.replace('&width=999&height=999', f"&width={width}&height={height}")
 		printl(f"download url {download_url}", self, "D")
 
@@ -1251,15 +916,9 @@ class BackgroundMediaSyncer(Thread):
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
 
-		printl("", self, "C")
 		return True
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def initDownloadHeaders(self, server):
-		printl("", self, "S")
-
 		# we work out the headers once here (empty dict = none needed, but not
 		# None, so this only runs once)
 		self.downloadHeaders = {}
@@ -1273,17 +932,11 @@ class BackgroundMediaSyncer(Thread):
 			if authHeader:
 				self.downloadHeaders["X-Plex-Token"] = authHeader["X-Plex-Token"]
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def retrieveToFile(self, download_url, location):
 		"""Download a URL to a file, carrying the server token when needed.
 
 		Replaces URLopener.retrieve(), which no longer exists on Python 3.14.
 		"""
-		printl("", self, "S")
 
 		response = urlopen(Request(download_url, headers=self.downloadHeaders or {}), timeout=30, context=getSslContext(urlparse(download_url).netloc))
 		try:
@@ -1292,34 +945,23 @@ class BackgroundMediaSyncer(Thread):
 		finally:
 			response.close()
 
-		printl("", self, "C")
-
 
 THREAD_WORKING = 1
 THREAD_FINISHED = 2
 THREAD_ERROR = 3
-#===========================================================================
-#
-#===========================================================================
 
 
-class ThreadQueue(object):
+class ThreadQueue:
 	def __init__(self):
 		self.__list = []
 		self.__lock = Lock()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def push(self, val):
 		lock = self.__lock
 		lock.acquire()
 		self.__list.append(val)
 		lock.release()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def pop(self):
 		lock = self.__lock
 		lock.acquire()

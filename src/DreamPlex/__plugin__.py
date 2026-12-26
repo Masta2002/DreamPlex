@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,24 +20,13 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 from .__common__ import printl2 as printl
 
-#===============================================================================
 # GLOBAL
-#===============================================================================
 gPlugins = []
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def registerPlugin(plugin):
-	printl("", "__plugin__::registerPlugin", "S")
-
 	ps = []
 	if type(plugin) is list:
 		ps = plugin
@@ -49,18 +37,9 @@ def registerPlugin(plugin):
 			printl(f"registered: name={p.name} where={p.where}", "__plugin__::registerPlugin", "D")
 			gPlugins.append(p)
 
-	printl("", "__plugin__::registerPlugin", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getPlugins(where=None):
-	printl("", "__plugin__::getPlugins", "S")
-
 	if where is None:
-		printl("", "__plugin__::getPlugins", "C")
 		return gPlugins
 	else:
 		plist = []
@@ -71,33 +50,20 @@ def getPlugins(where=None):
 		plist.sort(key=lambda x: x.weight)
 		printl(str(plist), "__plugin__::getPlugins", "D")
 
-		printl("", "__plugin__::getPlugins", "C")
 		return plist
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getPlugin(pid, where):
-	printl("", "__plugin__::getPlugin", "S")
-
 	for plugin in gPlugins:
 		if plugin.pid == pid and plugin.where == where:
 
 			printl(f"plugin found ... {plugin}", "__plugin__::getPlugin", "D")
-			printl("", "__plugin__::getPlugin", "C")
 			return plugin
 
-	printl("", "__plugin__::getPlugin", "C")
 	return None
 
-#===============================================================================
-#
-#===============================================================================
 
-
-class Plugin(object):
+class Plugin:
 	# constants
 	MENU_SERVER = 1
 	MENU_MAIN = 2
@@ -118,12 +84,7 @@ class Plugin(object):
 	fnc = None
 	where = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, pid, name=None, desc=None, start=None, where=None, fnc=None):
-		printl("", self, "S")
-
 		self.pid = pid
 		self.name = name
 		if desc is None:
@@ -133,5 +94,3 @@ class Plugin(object):
 		self.start = start
 		self.fnc = fnc
 		self.where = where
-
-		printl("", self, "C")

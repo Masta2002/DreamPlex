@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,14 +20,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from . import _  # _ is translation
 
-#===============================================================================
 # fictive setting for translation of returned strings from PlexServer
-#===============================================================================
 
 
 def _StringsForTransalation():

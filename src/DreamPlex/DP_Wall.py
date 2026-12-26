@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -81,7 +80,6 @@ class TitleTexts:
 	def getPeople(self, data):
 		lines = [(_("Director: %s"), data.get("director")), (_("Cast: %s"), data.get("cast"))]
 		return "\n".join(text % value for text, value in lines if value)
-
 
 	def getFullName(self, data):
 		"""an episode says little without its show"""

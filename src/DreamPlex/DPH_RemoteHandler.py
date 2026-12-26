@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import re
 import traceback
 
@@ -40,10 +36,6 @@ from .DP_PlexLibrary import PlexLibrary
 
 from .__common__ import printl2 as printl, getUUID, getVersion, getPlexHeaders, getOKMsg, getXMLHeader
 
-#===============================================================================
-#
-#===============================================================================
-
 
 class RemoteHandler(BaseHTTPRequestHandler):
 	"""
@@ -56,34 +48,15 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	currentCommandId = 0
 	protocol_version = 'HTTP/1.1'
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_HEAD(self):
-		printl("", self, "S")
-
 		printl("Serving HEAD request...", self, "D")
 		self.answer_request()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_GET(self):
-		printl("", self, "S")
-
 		printl("Serving GET request...", self, "D")
 		self.answer_request()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_OPTIONS(self):
-		printl("", self, "S")
-
 		printl("Serving OPTIONS request...", self, "D")
 		self.send_response(200)
 		self.send_header('Content-Length', '0')
@@ -92,14 +65,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.setAccessControlHeaders()
 		self.end_headers()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def response(self, body, headers={}, code=200):
-		printl("", self, "S")
-
 		if isinstance(body, str):
 			body = body.encode("utf-8")
 
@@ -119,14 +85,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		except OSError as e:
 			printl(f"the app is gone: {e}", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def answer_request(self):
-		printl("", self, "S")
-
 		try:
 			request_path = self.path[1:]
 			request_path = re.sub(r"\?.*", "", request_path)
@@ -156,7 +115,6 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				printl(f"commandID: {commandID}", self, "D")
 
 				data = {"command": "addSubscriber", "protocol": protocol, "host": host, "port": port, "uuid": uuid, "commandID": commandID}
-				#subMgr.addSubscriber(protocol, host, port, uuid, commandID)
 				self.playerCallback(data)
 				self.resetCallback()
 
@@ -164,7 +122,6 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				self.response(getOKMsg(), getPlexHeaders())
 				uuid = self.headers.get('X-Plex-Client-Identifier', False) or self.client_address[0]
 				data = {"command": "removeSubscriber", "uuid": uuid}
-				#subMgr.removeSubscriber(uuid)
 				self.playerCallback(data)
 				self.resetCallback()
 
@@ -317,74 +274,38 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		except Exception:
 				traceback.print_exc()
 
-				printl("", self, "C")
 				return
-		printl("", self, "C")
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def resetCallback(self):
 		# we do this due to the fact that the messagepump is triggered mor often than we want to via playercallback for this reason we set to idle so that for example playMedia command is not called more than once
 		data = {"command": "idle"}
 		self.playerCallback(data)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def log_message(self, format, *args):
 		printl(format % args, self, "D")  # http.server writes to the log of enigma2
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def answerPoll(self, commandID):
 		self.response(re.sub(r"INSERTCOMMANDID", str(commandID), self.subMgr.msg(self.getPlayers())), {
 			'Access-Control-Expose-Headers': 'X-Plex-Client-Identifier',
 			'Content-Type': 'text/xml'
 			})
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def address_string(self):
-		printl("", self, "S")
-
 		host, port = self.client_address[:2]
-		#return socket.getfqdn(host)
 
-		printl("", self, "C")
 		return host
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getResourceXml(self):
-		printl("", self, "S")
-
 		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
 		xml = f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
-		printl("", self, "C")
 		return xml
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def setXmlHeader(self, xml):
-		printl("", self, "S")
-
 		self.send_header('Content-type', 'text/xml; charset="utf-8"')
 		self.send_header('Content-Length', str(len(xml)))
 
-		printl("", self, "S")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setAccessControlHeaders(self):
-		printl("", self, "S")
-
 		self.send_header('X-Plex-Client-Identifier', getUUID())
 		self.send_header('Access-Control-Max-Age', '1209600')
 		self.send_header('Access-Control-Allow-Credentials', 'true')
@@ -392,26 +313,15 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
 		self.send_header("Access-Control-Allow-Headers", "x-plex-client-identifier,x-plex-device,x-plex-device-name,x-plex-platform,x-plex-platform-version,x-plex-product,x-plex-target-client-identifier,x-plex-username,x-plex-version")
 
-		printl("", self, "S")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getParams(self):
-		printl("", self, "S")
-
 		params = {}
 		paramarrays = parse_qs(urlparse(self.path).query)
 
 		for key in paramarrays:
 			params[key] = paramarrays[key][0]
 
-		printl("", self, "C")
 		return params
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getPlayers(self):
 		getter = getattr(self.session.current_dialog, "getPlayer", None)
 		return (getter() or {}) if getter is not None else {}

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import sys
 import os
 import binascii
@@ -57,9 +53,7 @@ from .DPH_Singleton import Singleton
 
 from xml.etree import ElementTree as etree
 
-#===============================================================================
 # CONSTANTS
-#===============================================================================
 boxResoltion = None
 skinAuthors = ""
 skinResolution = "HD"
@@ -73,10 +67,6 @@ screens = []
 liveTv = None
 STARTING_MESSAGE = ">>>>>>>>>>"
 CLOSING_MESSAGE = "<<<<<<<<<<"
-#===============================================================================
-#
-#===============================================================================
-
 
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc
@@ -182,10 +172,6 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 		else:
 			print(f"[DreamPlex] OLD CHARACTER CHANGE ME !!!!!  {out}")
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def isScreenClosed(screen):
 	"""
@@ -194,10 +180,6 @@ def isScreenClosed(screen):
 	what its class defines and no more.
 	"""
 	return getattr(screen, "session", None) is None
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def runInThread(work, onDone, screen=None):
@@ -217,7 +199,6 @@ def runInThread(work, onDone, screen=None):
 	@param screen: the screen that asks. EXIT works while the answer is on its
 		way, and onDone is not called for a screen that was closed meanwhile
 	"""
-	printl2("", "__common__::runInThread", "S")
 
 	def deliver(result, error):
 		if screen is not None and isScreenClosed(screen):
@@ -232,7 +213,6 @@ def runInThread(work, onDone, screen=None):
 		except Exception as e:
 			deliver(None, e)
 
-		printl2("", "__common__::runInThread", "C")
 		return
 
 	def worker():
@@ -247,12 +227,6 @@ def runInThread(work, onDone, screen=None):
 	thread = threading.Thread(target=worker)
 	thread.daemon = True
 	thread.start()
-
-	printl2("", "__common__::runInThread", "C")
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread=True):
@@ -290,10 +264,6 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread
 		except Exception as error:
 			deliver(None, error)
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def callOnMainLoop(function, *args):
 	"""
@@ -304,10 +274,6 @@ def callOnMainLoop(function, *args):
 		function(*args)
 	else:
 		reactor.callFromThread(function, *args)
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def fireAndForget(work):
@@ -322,12 +288,8 @@ def fireAndForget(work):
 
 	runInThread(work, onDone)
 
-#===============================================================================
-#
-#===============================================================================
 
-
-class SessionReports(object):
+class SessionReports:
 	"""The reports that tell the server how a playback is going - playing,
 	paused, stopped, tear the transcode down - sent one at a time, in the
 	order they were handed in.
@@ -442,65 +404,33 @@ class SessionReports(object):
 
 sessionReports = SessionReports()
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getVersion():
 	return __version__
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getSkinAuthors():
 	return skinAuthors
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getSkinHighlightedColor():
 	return skinHighlightedColor
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getSkinNormalColor():
 	return skinNormalColor
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getSkinCompatibility():
 	return skinCompatibility
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getSkinDebugMode():
 	return skinDebugMode
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getSkinResolution():
 	return skinResolution
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def revokeCacheFiles():
@@ -509,10 +439,6 @@ def revokeCacheFiles():
 			os.unlink(filename)
 		except OSError as e:
 			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def writeToLog(dmode, out):
@@ -544,16 +470,11 @@ def writeToLog(dmode, out):
 
 			printl2(f"Exception({type(ex)}): {ex}", "__common__::writeToLog", "E")
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def openLogFile():
 	"""
 	singleton instance for logfile
 	"""
-	#printl2("", "openLogFile", "S")
 
 	logDir = config.plugins.dreamplex.logfolderpath.value
 
@@ -570,12 +491,6 @@ def openLogFile():
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "openLogFile", "E")
 
-	#printl2("", "openLogFile", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def testPlexConnectivity(ip, port):
 	"""
@@ -585,7 +500,6 @@ def testPlexConnectivity(ip, port):
 	@param port: e.g. 32400
 	@return: bool
 	"""
-	printl2("", "__common__::testPlexConnectivity", "S")
 
 	import socket
 
@@ -599,19 +513,14 @@ def testPlexConnectivity(ip, port):
 		sock.connect((ip, port))
 		sock.close()
 
-		printl2("", "__common__::testPlexConnectivity", "C")
 		return True
-	except (socket.error, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
+	except (OSError, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
 		printl2(f"Strange error creating socket: {e}", "__common__::testPlexConnectivity", "E")
 		sock.close()
 
-		printl2("", "__common__::testPlexConnectivity", "C")
 		return False
 
 
-#===============================================================================
-#
-#===============================================================================
 def registerPlexFonts():
 	"""
 	registers fonts for skins
@@ -619,7 +528,6 @@ def registerPlexFonts():
 	@param: none
 	@return none
 	"""
-	printl2("", "__common__::registerPlexFonts", "S")
 
 	printl2("adding fonts", "__common__::registerPlexFonts", "D")
 
@@ -638,15 +546,8 @@ def registerPlexFonts():
 		addFont(path, name, size, False)
 		printl2(f"added => {name}", "__common__::registerPlexFonts", "D")
 
-	printl2("", "__common__::registerPlexFonts", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getBoxResolution():
-	printl2("", "__common__::getBoxResolution", "S")
 	global boxResoltion
 
 	if boxResoltion is None:
@@ -662,12 +563,7 @@ def getBoxResolution():
 
 	printl2(f"boxResoltion => {boxResoltion}", "__common__::getBoxResolution", "D")
 
-	printl2("", "__common__::getBoxResolution", "C")
 	return boxResoltion
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def boxSupportsHdr(root=""):
@@ -692,7 +588,7 @@ def _readProc(path, binary=False):
 	try:
 		with open(path, "rb" if binary else "r") as handle:
 			return handle.read()
-	except (IOError, OSError):
+	except OSError:
 		return None
 
 
@@ -812,14 +708,8 @@ def isMissingVideoSinkError(message, root=""):
 	what is missing is the sink."""
 	return (message or "").startswith("GStreamer plugin ") and gstVideoSinkMissing(root)
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def loadSkinParams():
-	printl2("", "__common__::loadSkinParams", "S")
-
 	global skinAuthors
 	global skinCompatibility
 	global skinResolution
@@ -837,12 +727,6 @@ def loadSkinParams():
 		skinHighlightedColor = str(skinParams.get('highlighted'))
 		skinNormalColor = str(skinParams.get('normal'))
 
-	printl2("", "__common__::loadSkinParams", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def loadPlexSkin():
 	"""
@@ -851,17 +735,10 @@ def loadPlexSkin():
 	@param: none
 	@return none
 	"""
-	printl2("", "__common__::loadPlexSkin", "S")
 
 	currentSkin = f"{getSkinFolder()}/skin.xml"
 
 	loadSkin(currentSkin)
-
-	printl2("", "__common__::loadPlexSkin", "C")
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def checkPlexEnvironment():
@@ -871,7 +748,6 @@ def checkPlexEnvironment():
 	@param: none
 	@return none
 	"""
-	printl2("", "__common__::checkPlexEnvironment", "S")
 
 	playerTempFolder = config.plugins.dreamplex.playerTempPath.value
 	logFolder = config.plugins.dreamplex.logfolderpath.value
@@ -887,12 +763,6 @@ def checkPlexEnvironment():
 	checkDirectory(cacheFolder)
 	checkDirectory(homeUsersFolder)
 
-	printl2("", "__common__::checkPlexEnvironment", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def checkDirectory(directory):
 	"""
@@ -901,7 +771,6 @@ def checkDirectory(directory):
 	@param directory: e.g. /media/hdd/
 	@return: none
 	"""
-	printl2("", "__common__::checkDirectory", "S")
 	printl2(f"checking ... {directory}", "__common__::checkDirectory", "D")
 
 	try:
@@ -914,12 +783,6 @@ def checkDirectory(directory):
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "__common__::checkDirectory", "E")
 
-	printl2("", "__common__::checkDirectory", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getServerFromURL(url):  # CHECKED
 	"""
@@ -928,37 +791,22 @@ def getServerFromURL(url):  # CHECKED
 	@param url: with or without protocol
 	@return: the server URL
 	"""
-	printl2("", "__common__::getServerFromURL", "S")
 
 	if url[0:4] == "http" or url[0:4] == "plex":
-
-		printl2("", "__common__::getServerFromURL", "C")
 		return url.split('/')[2]
 	else:
-
-		printl2("", "__common__::getServerFromURL", "C")
 		return url.split('/')[0]
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getBoxInformation():
 	"""
 	@return: manu, model, arch, version
 	"""
-	printl2("", "__common__::getBoxtype", "S")
 
 	if g_boxData is None:
 		setBoxInformation()
 
-	printl2("", "__common__::getBoxtype", "C")
 	return g_boxData
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getUUID():
@@ -972,10 +820,6 @@ def getUUID():
 		identifier.save()
 	return identifier.value
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def newPlaybackId():
 	"""Fresh id for ONE playback, used as X-Plex-Session-Identifier.
@@ -986,12 +830,8 @@ def newPlaybackId():
 	"""
 	return str(uuid.uuid4())
 
-#===============================================================================
-#
-#===============================================================================
 
-
-class PlaybackClock(object):
+class PlaybackClock:
 	"""Wall-clock estimate of the play position.
 
 	enigma2 has no position to offer for a transcoded HLS stream -
@@ -1036,14 +876,8 @@ class PlaybackClock(object):
 
 		return int(self._base + (self._time() - self._mark))
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def setBoxInformation():
-	printl2("", "__common__::_setBoxtype", "C")
-
 	try:
 		from Components.SystemInfo import BoxInfo
 		manu = BoxInfo.getItem("displaybrand", "unknown")
@@ -1060,40 +894,19 @@ def setBoxInformation():
 	global g_boxData
 	g_boxData = (manu, model, arch, oe)
 
-	printl2("", "__common__::_setBoxtype", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def setSkinFolder(currentSkinFolder):
-	printl2("", "__common__::setSkinFolder", "S")
-
 	global skinFolder
 	skinFolder = currentSkinFolder
 
-	printl2("", "__common__::setSkinFolder", "C")
-
-#===========================================================================
 # there is no / at the end
-#===========================================================================
 
 
 def getSkinFolder():
-	printl2("", "__common__::getSkinFolder", "S")
-
-	printl2("", "__common__::getSkinFolder", "C")
 	return skinFolder
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def prettyFormatTime(msec):
-	printl2("", "__common__::prettyFormatTime", "S")
-
 	seconds = msec / 1000
 	hours = seconds // (60 * 60)
 	seconds %= (60 * 60)
@@ -1113,25 +926,16 @@ def prettyFormatTime(msec):
 		secstr += "s"
 
 	if hours > 0:
-		printl2("", "__common__::prettyFormatTime", "C")
 		return "%i %s %02i %s %02i %s" % (hours, hrstr, minutes, minstr, seconds, secstr)
 
 	elif minutes > 0:
-		printl2("", "__common__::prettyFormatTime", "C")
 		return "%i %s %02i %s" % (minutes, minstr, seconds, secstr)
 
 	else:
-		printl2("", "__common__::prettyFormatTime", "C")
 		return "%i %s" % (seconds, secstr)
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def formatTime(msec):
-	printl2("", "__common__::formatTime", "S")
-
 	seconds = msec / 1000
 	hours = seconds // (60 * 60)
 	seconds %= (60 * 60)
@@ -1139,36 +943,20 @@ def formatTime(msec):
 	seconds %= 60
 
 	if hours > 0:
-		printl2("", "__common__::formatTime", "C")
 		return "%i:%02i:%02i" % (hours, minutes, seconds)
 
 	elif minutes > 0:
-		printl2("", "__common__::formatTime", "C")
 		return "%i:%02i" % (minutes, seconds)
 
 	else:
-		printl2("", "__common__::formatTime", "C")
 		return "%i" % seconds
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getScale():
-	printl2("", "__common__::getScale", "S")
-
-	printl2("", "__common__::getScale", "C")
 	return AVSwitch().getFramebufferScale()
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def checkXmlFile(location):
-	printl2("", "__common__::checkXmlFile", "S")
-
 	if not os.path.isfile(location):
 
 		try:
@@ -1177,7 +965,7 @@ def checkXmlFile(location):
 				writefile.write("<xml></xml>")
 				printl2("writing xml file done", "__common__::checkXmlFile", "D")
 
-		except IOError:
+		except OSError:
 			printl2("io error writing xml", "__common__::checkXmlFile", "D")
 
 		except Exception as e:
@@ -1186,16 +974,8 @@ def checkXmlFile(location):
 	else:
 		printl2("found xml file, nothing to do", "__common__::checkXmlFile", "D")
 
-	printl2("", "__common__::checkXmlFile", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def getXmlContent(location):
-	printl2("", "__common__::getXmlContent", "S")
-
 	checkXmlFile(location)
 
 	tree = None
@@ -1207,32 +987,17 @@ def getXmlContent(location):
 	except (OSError, etree.ParseError) as e:
 		printl2(f"{location} can not be read: {e}", __name__, "E")
 
-	printl2("", "__common__::getXmlContent", "C")
 	return tree
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def writeXmlContent(content, location):
-	printl2("", "__common__::writeXmlContent", "S")
-
 	indented = indentXml(content)
 	xmlString = etree.tostring(indented)
 	with open(location, "wb") as xmlFile:
 		xmlFile.write(xmlString)
 
-	printl2("", "__common__::getXmlContent", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def indentXml(elem, level=0, more_sibs=False):
-	printl2("", "__common__::indentXml", "S")
-
 	i = "\n"
 	if level:
 		i += (level - 1) * '  '
@@ -1256,26 +1021,14 @@ def indentXml(elem, level=0, more_sibs=False):
 			if more_sibs:
 				elem.tail += '  '
 
-	printl2("", "__common__::indentXml", "C")
 	return elem
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def durationToTime(duration):
-	printl2("", "__common__::durationToTime", "S")
-
 	m, s = divmod(int(duration) / 1000, 60)
 	h, m = divmod(m, 60)
 
-	printl2("", "__common__::durationToTime", "C")
 	return "%d:%02d:%02d" % (h, m, s)
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def isAtHome(address):
@@ -1292,21 +1045,14 @@ def isAtHome(address):
 	except ValueError:
 		return None
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def convertSize(size):
-	printl2("", "__common__::convertSize", "S")
-
 	try:
 		size = int(size)
 	except (TypeError, ValueError):
 		size = 0
 
 	if size <= 0:
-		printl2("", "__common__::convertSize", "C")
 		return '0 B'
 
 	# the exponent is computed on bytes, so the table must start at bytes -
@@ -1317,12 +1063,7 @@ def convertSize(size):
 	p = math.pow(1024, i)
 	s = round(size / p, 2)
 
-	printl2("", "__common__::convertSize", "C")
 	return f"{s} {size_name[i]}"
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def buildMediaChoiceName(items):
@@ -1335,7 +1076,6 @@ def buildMediaChoiceName(items):
 	Always returns a native str: on Python 2 the enigma2 listbox renders a
 	unicode label (any non-ascii file name) as "<not a string>".
 	"""
-	printl2("", "__common__::buildMediaChoiceName", "S")
 
 	if items[1] is not None:
 		name = items[1].split('/')[-1]
@@ -1362,12 +1102,7 @@ def buildMediaChoiceName(items):
 			pass
 		name = f"[{' / '.join(versionBits)}]  {name}"
 
-	printl2("", "__common__::buildMediaChoiceName", "C")
 	return encodeThat(name)
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getRatingValue(details):
@@ -1387,16 +1122,10 @@ def getRatingValue(details):
 			return value
 	return 0.0
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def loadPicture(filename):
-	printl2("", "__common__::loadPicture", "S")
 	ptr = None
 	if filename is None:
-		printl2("", "__common__::loadPicture", "C")
 		return ptr
 
 	if filename[-4:] == ".png":
@@ -1407,71 +1136,35 @@ def loadPicture(filename):
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
 	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
-	printl2("", "__common__::loadPicture", "C")
 	return ptr
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def isValidSize(size):
-	printl2("", "__common__::isValidSize", "S")
 	valid = False
 	result = size / 16
 	if size % 16 == 0:
 		valid = True
 
-	printl2("", "__common__::isValidSize", "C")
 	return valid, result
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def saveLiveTv(currentService):
-	printl2("", "__common__::saveLiveTv", "S")
-
 	global liveTv
 
 	liveTv = currentService
 
-	printl2("", "__common__::saveLiveTv", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def getLiveTv():
-	printl2("", "__common__::restoreLiveTv", "S")
-
 	printl2(f"liveTv: {liveTv}", "__common__::restoreLiveTv", "D")
 
-	printl2("", "__common__::restoreLiveTv", "C")
 	return liveTv
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def addNewScreen(screen):
-	printl2("", "__common__::addNewScreen", "S")
-
 	screens.append(screen)
-
-	printl2("", "__common__::addNewScreen", "C")
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def closePlugin(session):
-	printl2("", "__common__::closePlugin", "S")
-
 	for screen in screens[:]:
 		if not isScreenClosed(screen):
 			try:
@@ -1482,16 +1175,8 @@ def closePlugin(session):
 		screens.remove(screen)  # else every opening of the plugin kept its screens in memory
 	session.nav.playService(getLiveTv())
 
-	printl2("", "__common__::closePlugin", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def getPlexHeader(g_sessionID, asDict=True):
-	printl2("", "__common__::getPlexHeader", "S")
-
 	boxData = getBoxInformation()
 	boxName = config.plugins.dreamplex.boxName.value
 
@@ -1523,17 +1208,10 @@ def getPlexHeader(g_sessionID, asDict=True):
 		plexHeader.append(f"X-Plex-Client-Identifier:{g_sessionID}")
 		plexHeader.append("X-Plex-Client-Platform:iOS")
 
-	printl2("", "__common__::getPlexHeader", "C")
 	return plexHeader
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getUserAgentHeader(asDict=True):
-	printl2("", "__common__::getUserAgentHeader", "S")
-
 	if asDict:
 		#Create the standard header structure and load with a User Agent to ensure we get back a response.
 		header = {'User-Agent': 'Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)', }
@@ -1541,25 +1219,14 @@ def getUserAgentHeader(asDict=True):
 		header = []
 		header.append('User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)')
 
-	printl2("", "__common__::getUserAgentHeader", "C")
 	return header
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def encodeThat(stringToEncode):
-	#printl2("", "__common__::encodeThat", "S")
 	return stringToEncode
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getMyIp():
-	#printl2("", "__common__::getMyIp", "S")
 	import socket
 
 	try:
@@ -1567,23 +1234,13 @@ def getMyIp():
 		s.connect(('google.com', 0))
 		myIp = s.getsockname()[0]
 
-		#printl2("", "__common__::getMyIp", "S")
 		return str(myIp)
 	except Exception:
-		#printl2("", "__common__::getMyIp", "S")
 		return False
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def timeToMillis(time):
 	return (time['hours'] * 3600 + time['minutes'] * 60 + time['seconds']) * 1000 + time['milliseconds']
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def millisToTime(t):
@@ -1596,36 +1253,16 @@ def millisToTime(t):
 	millis %= 1000
 	return {'hours': hours, 'minutes': minutes, 'seconds': seconds, 'milliseconds': millis}
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def getXMLHeader():
-	#printl("", "getXMLHeader", "S")
-
-	#printl("", "getXMLHeader", "C")
 	return '<?xml version="1.0" encoding="utf-8"?>' + "\r\n"
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getOKMsg():
-	#printl("", "getOKMsg", "S")
-
-	#printl("", "getOKMsg", "C")
 	return getXMLHeader() + '<Response code="200" status="OK" />'
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getPlexHeaders():
-	#printl("", "getPlexHeaders", "S")
-
 	plexHeader = {
 		"Content-type": "application/x-www-form-urlencoded",
 		"X-Plex-Version": getVersion(),
@@ -1639,7 +1276,4 @@ def getPlexHeaders():
 	}
 
 	# if settings['myplex_user']:
-	# plexHeader["X-Plex-Username"] = settings['myplex_user']
-
-	#printl("", "getPlexHeaders", "C")
 	return plexHeader

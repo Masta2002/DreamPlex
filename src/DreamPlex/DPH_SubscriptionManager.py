@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import re
 import threading
 from http.client import HTTPConnection, HTTPSConnection
@@ -31,10 +27,6 @@ from http.client import HTTPConnection, HTTPSConnection
 import traceback
 
 from .__common__ import printl2 as printl, fireAndForget, getUUID, getPlexHeaders, getXMLHeader
-
-#===========================================================================
-#
-#===========================================================================
 
 
 class SubscriptionManager:
@@ -57,16 +49,10 @@ class SubscriptionManager:
 		self.players = None
 		self.session = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getVolume(self):
 
 		self.volume = self.session.current_dialog.getVolume()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def msg(self, players):
 		msg = getXMLHeader()
 		self.updatePlayerState()
@@ -88,9 +74,6 @@ class SubscriptionManager:
 		msg += "\r\n</MediaContainer>"
 		return msg
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def updatePlayerState(self):
 		try:
 			e2params = self.session.current_dialog.getPlayerState()
@@ -103,9 +86,6 @@ class SubscriptionManager:
 		except Exception:
 			pass
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getTimelineXML(self, playerid, ptype):
 		if playerid > 0:
 			state = self.playerStateFromEnigma2
@@ -136,17 +116,11 @@ class SubscriptionManager:
 		ret += '/>'
 		return ret
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateCommandID(self, uuid, commandID):
 		if commandID and self.subscribers.get(uuid, False):
 			self.subscribers[uuid].commandID = int(commandID)
 			self.subscribers[uuid].age = 0  # it is still there
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def notify(self, players, event=False):
 		self.cleanup()
 
@@ -161,30 +135,18 @@ class SubscriptionManager:
 
 		return True
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def controllable(self):
 		return "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def addSubscriber(self, protocol, host, port, uuid, commandID):
 		sub = Subscriber(protocol, host, port, uuid, commandID)
 		with self.lock:
 			self.subscribers[sub.uuid] = sub
 		return sub
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getSubscribersList(self):
 		return self.subscribers
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def removeSubscriber(self, uuid):
 		with self.lock:
 			for sub in list(self.subscribers.values()):
@@ -192,9 +154,6 @@ class SubscriptionManager:
 					sub.cleanup()
 					del self.subscribers[sub.uuid]
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def cleanup(self):
 		with self.lock:
 			for sub in list(self.subscribers.values()):
@@ -202,33 +161,17 @@ class SubscriptionManager:
 					sub.cleanup()
 					del self.subscribers[sub.uuid]
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getVideoPlayerId(self, players):
 		return players.get("video", {}).get('playerid', 0)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getAudioPlayerId(self, players):
 		return players.get("music", {}).get('playerid', 0)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getPhotoPlayerId(self, players):
 		return players.get("photo", {}).get('playerid', 0)
 
-#===========================================================================
-#
-#===========================================================================
-
 
 class Subscriber:
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, protocol, host, port, uuid, commandID):
 		self.protocol = protocol or "http"
 		self.host = host
@@ -238,27 +181,15 @@ class Subscriber:
 		self.navlocationsent = False
 		self.age = 0
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __eq__(self, other):
 		return self.uuid == other.uuid
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def tostr(self):
 		return "uuid=%s,commandID=%i" % (self.uuid, self.commandID)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def cleanup(self):
 		requests.closeConnection(self.protocol, self.host, self.port)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def send_update(self, msg, is_nav):
 		self.age += 1
 		if not is_nav:
@@ -272,21 +203,12 @@ class Subscriber:
 		# a phone that is asleep does not answer, and this is the main loop
 		fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", msg.encode("utf-8"), getPlexHeaders(), self.protocol))
 		# if not requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol):
-		# 	printl("removing subcriber ...", self, "D")
-		# 	subMgr.removeSubscriber(self.uuid)
-
-#===========================================================================
-#
-#===========================================================================
 
 
 class RequestMgr:
 	def __init__(self):
 		self.conns = {}
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getConnection(self, protocol, host, port):
 		conn = self.conns.get(protocol + host + str(port), False)
 		if not conn:
@@ -296,26 +218,17 @@ class RequestMgr:
 				conn = HTTPConnection(host, port, timeout=5)
 		return conn
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def closeConnection(self, protocol, host, port):
 		conn = self.conns.get(protocol + host + str(port), False)
 		if conn:
 			conn.close()
 			self.conns.pop(protocol + host + str(port), None)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def dumpConnections(self):
 		for conn in self.conns.values():
 			conn.close()
 		self.conns = {}
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def post(self, host, port, path, body, header={}, protocol="http"):
 		conn = None
 		try:
@@ -339,9 +252,6 @@ class RequestMgr:
 				conn.close()
 			return False
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getwithparams(self, host, port, path, params, header={}, protocol="http"):
 		newpath = f"{path}?"
 		pairs = []
@@ -350,9 +260,6 @@ class RequestMgr:
 		newpath += "&".join(pairs)
 		return self.get(host, port, newpath, header, protocol)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def get(self, host, port, path, header={}, protocol="http"):
 		conn = None
 		try:

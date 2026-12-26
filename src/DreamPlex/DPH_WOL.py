@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,20 +20,13 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import socket
 import struct
 
 from .__common__ import printl2 as printl
-#===============================================================================
-#
-#===============================================================================
 
 
 def wake_on_lan(macaddress, broadcastIp):
-	printl("", "DPH_WOL::wake_on_lan", "S")
 	printl(f"using this mac ... {macaddress}", "DPH_WOL::wake_on_lan", "D")
 
 	# Check macaddress format and try to compensate.
@@ -59,5 +51,3 @@ def wake_on_lan(macaddress, broadcastIp):
 	sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 	sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
 	sock.sendto(send_data, (broadcastIp, 7))
-
-	printl("", "DPH_WOL::wake_on_lan", "C")

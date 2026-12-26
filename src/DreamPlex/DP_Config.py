@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -160,7 +159,6 @@ def initServerEntryConfig():
 	# hevc carries the same picture in clearly less bitrate, so its ladder
 	# spends that on resolution instead: every step shows what h264 shows one
 	# or two steps higher, and the top ones go beyond 1080p - see
-	# getUniversalTranscoderSettings()
 	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", _("568x320, 320kbps")), ("1", _("720x480, 720 kbps")), ("2", _("1280x720, 1,5mbps")), ("3", _("1280x720, 2mbps")), ("4", _("1920x1080, 3mbps")), ("5", _("1920x1080, 4mbps")), ("6", _("2560x1440, 8mbps"))])
 
 	# TRANSCODED VIA PROXY

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 from enigma import ePythonMessagePump
 
 from http.server import ThreadingHTTPServer
@@ -38,10 +34,6 @@ from .DPH_SubscriptionManager import SubscriptionManager
 
 from .__common__ import printl2 as printl, getMyIp
 
-#===============================================================================
-#
-#===============================================================================
-
 
 class HttpDeamon(Thread):
 
@@ -49,82 +41,42 @@ class HttpDeamon(Thread):
 	httpd = None
 	deamonState = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self):
 		self.playerData = ThreadQueue()
 		self.playerDataPump = ePythonMessagePump()
 		self.subMgr = SubscriptionManager()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getPlayerDataPump(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.playerDataPump
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getPlayerDataQueue(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.playerData
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def setSession(self, session):
 		self.session = session
 		self.subMgr.session = session
 		self.start()
 
-	#===========================================================================
 	#PROPERTIES
-	#===========================================================================
 	PlayerDataPump = property(getPlayerDataPump)
 	PlayerData = property(getPlayerDataQueue)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def notifySubscribers(self, players):
 		self.subMgr.notify(players)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def addSubscriber(self, protocol, host, port, uuid, commandID):
 		self.subMgr.addSubscriber(protocol, host, port, uuid, commandID)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getSubscribersList(self):
 		return self.subMgr.getSubscribersList()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def removeSubscriber(self, uuid):
 		self.subMgr.removeSubscriber(uuid)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateCommandID(self, uuid, commandID):
 		self.subMgr.updateCommandID(uuid, commandID)
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def prepareDeamon(self):
-		printl("", self, "S")
-
 		Thread.__init__(self)
 
 		self.HandlerClass = RemoteHandler
@@ -155,35 +107,16 @@ class HttpDeamon(Thread):
 
 		self.deamonState = True
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getDeamonState(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.registered, self.deamonState
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def stopRemoteDeamon(self):
-		printl("", self, "S")
-
 		self.client.stop_all()
 
 		self.httpd.shutdown()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	#def runHttp(session, playerCallback, HandlerClass = MyHandler,ServerClass = HTTPServer, protocol="HTTP/1.0"):
 	def run(self):
-		printl("", __name__, "S")
 		server_address = ("", config.plugins.dreamplex.remotePort.value)
 
 		self.HandlerClass.protocol_version = self.protocol
@@ -199,15 +132,6 @@ class HttpDeamon(Thread):
 		printl(self.remoteListenerInformation, __name__, "D")
 		self.httpd.serve_forever()
 
-		printl("", __name__, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def nowDoIt(self, data):
-		printl("", __name__, "S")
-
 		self.playerData.push((data,))
 		self.playerDataPump.send(0)
-
-		printl("", __name__, "C")

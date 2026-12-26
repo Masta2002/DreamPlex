@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 PlexGDM.py - Version 0.2
 
@@ -42,9 +41,6 @@ if __name__ == '__main__':
 		print "Unsuccessfully registered"
 	client.stop_all()
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import socket
 import struct
 import threading
@@ -55,18 +51,9 @@ from Components.config import config
 
 from .__common__ import printl2 as printl, getUUID, getBoxInformation, getVersion, getMyIp
 
-#===============================================================================
-#
-#===============================================================================
 
-
-class PlexGdm(object):
-	#===========================================================================
-	#
-	#===========================================================================
+class PlexGdm:
 	def __init__(self, debug=False):
-		printl("", self, "S")
-
 		self.discover_message = 'M-SEARCH * HTTP/1.0'
 		self.client_header = '* HTTP/1.0'
 		self.client_data = None
@@ -87,14 +74,7 @@ class PlexGdm(object):
 		self.client_registered = False
 		self.debug = debug
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setClientDetails(self):
-		printl("", self, "S")
-
 		gBoxType = getBoxInformation()
 		self.client_id = str(getUUID())
 
@@ -109,26 +89,13 @@ class PlexGdm(object):
 		self.client_data += "Protocol-Capabilities: playback, navigation\n"
 		self.client_data += "Device-Class: stb\n"
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getClientDetails(self):
-		printl("", self, "S")
-
 		if not self.client_data:
 			printl("Client data has not been initialised.  Please use PlexGDM.setClientDetails()", self, "D")
 
-		printl("", self, "C")
 		return self.client_data
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def client_update(self):
-		printl("", self, "S")
-
 		update_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
 
 		#Set socket reuse, may not work on all OSs.
@@ -143,7 +110,6 @@ class PlexGdm(object):
 		except Exception:
 			printl(f"Error: Unable to bind to port [{self.client_update_port}] - client will not be registered", self, "D")
 
-			printl("", self, "C")
 			return
 
 		update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 255)
@@ -165,11 +131,10 @@ class PlexGdm(object):
 				data, addr = update_sock.recvfrom(1024)
 				if self.debug:
 					printl(f"Recieved UDP packet from [{addr}] containing [{data.strip()}]", self, "D")
-			except socket.error:
+			except OSError:
 				pass
 			else:
 				if "M-SEARCH * HTTP/1." in data:
-					#printl("Detected client discovery request from %s.  Replying" % addr, self, "D")
 					try:
 						sendstr = f"HTTP/1.0 200 OK\n{self.client_data}"
 						sendstr = sendstr.encode()
@@ -195,20 +160,12 @@ class PlexGdm(object):
 
 		self.client_registered = False
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def check_client_registration(self):
-		printl("", self, "S")
-
 		if self.client_registered and self.discovery_complete:
 
 			if not self.server_list:
 				printl("Server list is empty. Unable to check", self, "D")
 
-				printl("", self, "C")
 				return False
 
 			try:
@@ -222,7 +179,6 @@ class PlexGdm(object):
 					printl("Client registration successful", self, "D")
 					printl(f"Client data is: {client_result}", self, "D")
 
-					printl("", self, "C")
 					return True
 				else:
 					printl("Client registration not found", self, "D")
@@ -231,25 +187,12 @@ class PlexGdm(object):
 			except Exception:
 				printl("Unable to check status", self, "D")
 
-		printl("", self, "C")
 		return False
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getServerList(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.server_list
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def discover(self):
-		printl("", self, "S")
-
-		#noinspection PyArgumentEqualDefault
 		sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
 		# Set a timeout so the socket does not block indefinitely
@@ -264,8 +207,6 @@ class PlexGdm(object):
 			# Send data to the multicast group
 			printl(f"Sending discovery messages: {self.discover_message}", self, "D")
 			discover_message = self.discover_message.encode()
-			# print("discover_group")
-			# print(self.discover_group)
 			sock.sendto(discover_message, self.discover_group)
 
 			# Look for responses from all recipients
@@ -277,7 +218,7 @@ class PlexGdm(object):
 					data = data.decode()
 					returnData.append({'from': server,
 								'data': data})
-				except socket.timeout:
+				except TimeoutError:
 					break
 		finally:
 			sock.close()
@@ -328,35 +269,14 @@ class PlexGdm(object):
 			for items in self.server_list:
 				printl(f"Server Discovered: {items['serverName']}", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setInterval(self, interval):
-		printl("", self, "S")
-
 		self.discovery_interval = interval
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_all(self):
-		printl("", self, "S")
-
 		self.stop_discovery()
 		self.stop_registration()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_discovery(self):
-		printl("", self, "S")
-
 		if self._discovery_is_running:
 			printl("Discovery shutting down", self, "D")
 			self._discovery_is_running = False
@@ -365,14 +285,7 @@ class PlexGdm(object):
 		else:
 			printl("Discovery not running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_registration(self):
-		printl("", self, "S")
-
 		if self._registration_is_running:
 			printl("Registration shutting down", self, "D")
 			self._registration_is_running = False
@@ -381,14 +294,7 @@ class PlexGdm(object):
 		else:
 			printl("Registration not running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def run_discovery_loop(self):
-		printl("", self, "S")
-
 		#Run initial discovery
 		self.discover()
 
@@ -400,14 +306,7 @@ class PlexGdm(object):
 				discovery_count = 0
 			time.sleep(1)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def start_discovery(self, daemon=False):
-		printl("", self, "S")
-
 		if not self._discovery_is_running:
 			printl("Discovery starting up", self, "D")
 			self._discovery_is_running = True
@@ -417,14 +316,7 @@ class PlexGdm(object):
 		else:
 			printl("Discovery already running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def start_registration(self, daemon=False):
-		printl("", self, "S")
-
 		if not self._registration_is_running:
 			printl("Registration starting up", self, "D")
 			self._registration_is_running = True
@@ -434,15 +326,6 @@ class PlexGdm(object):
 		else:
 			printl("Registration already running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def start_all(self, daemon=False):
-		printl("", self, "S")
-
 		self.start_discovery(daemon)
 		self.start_registration(daemon)
-
-		printl("", self, "C")

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from enigma import eListboxPythonMultiContent, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
 
 from Components.ActionMap import ActionMap
@@ -46,10 +42,6 @@ from .DP_ThreeD import threeD
 from .DPH_ScreenHelper import DPH_PlexScreen
 from .DP_ViewFactory import getGuiElements
 
-#===============================================================================
-#
-#===============================================================================
-
 
 class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
@@ -58,8 +50,6 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 	skins = None
 
 	def __init__(self, session):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
 		DPH_PlexScreen.__init__(self)
@@ -94,28 +84,14 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self["config"].onSelectionChanged.append(self.updateHelp)
 		self.onLayoutFinish.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()
 
 		self["btn_greenText"].hide()
 		self["btn_green"].hide()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def createSetup(self):
-		printl("", self, "S")
-
 		separator = "".ljust(240, "_")
 
 		self.cfglist = []
@@ -155,7 +131,6 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		else:
 			# if the live startup stops is not set we have to turn of playtheme automatically
 			config.plugins.dreamplex.playTheme.value = False
-			#config.plugins.dreamplex.useBackdropVideos.value = False
 
 		if config.plugins.dreamplex.useBackdropVideos.value:
 			config.plugins.dreamplex.fastScroll.value = False
@@ -227,40 +202,19 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self["config"].list = self.cfglist
 		self["config"].l.setList(self.cfglist)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def _changed(self):
-		printl("", self, "S")
-
 		self._hasChanged = True
 
 		self["btn_greenText"].show()
 		self["btn_greenText"].setText(_("Save"))
 		self["btn_green"].show()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateHelp(self):
-		printl("", self, "S")
-
 		cur = self["config"].getCurrent()
 		printl(f"cur: {cur}", self, "D")
 		self["help"].text = cur and cur[2] or "empty"
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def ok(self):
-		printl("", self, "S")
-
 		cur = self["config"].getCurrent()
 
 		if cur == self.mediafolderpath:
@@ -278,14 +232,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		elif cur == self.cachefolderpath:
 			self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, self.cachefolderpath[1].value, "cache")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def savePathConfig(self, pathValue, myType):
-		printl("", self, "S")
-
 		printl(f"pathValue: {pathValue}", self, "D")
 		printl(f"type: {myType}", self, "D")
 
@@ -308,96 +255,40 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 		config.plugins.dreamplex.save()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keySave(self):
-		printl("", self, "S")
-
 		config.plugins.dreamplex.entriescount.save()
 		config.plugins.dreamplex.Entries.save()
 		config.plugins.dreamplex.save()
 		configfile.save()
 		self.close(None)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyLeft(self):
-		printl("", self, "S")
-
 		ConfigListScreen.keyLeft(self)
 		self.createSetup()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyRight(self):
-		printl("", self, "S")
-
 		ConfigListScreen.keyRight(self)
 		self.createSetup()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyBouquetUp(self):
-		printl("", self, "S")
-
 		self["config"].instance.moveSelection(self["config"].instance.pageUp)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyBouquetDown(self):
-		printl("", self, "S")
-
 		self["config"].instance.moveSelection(self["config"].instance.pageDown)
 
-		printl("", self, "C")
 
-
-#===============================================================================
-#
-#===============================================================================
 class DPS_ServerEntryList(MenuList):
 
 	def __init__(self, menuList, enableWrapAround=True):
-		printl("", self, "S")
-
 		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
 		self.l.setFont(0, gFont("Regular", 20))
 		self.l.setFont(1, gFont("Regular", 18))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def postWidgetCreate(self, instance):
-		printl("", self, "S")
-
 		MenuList.postWidgetCreate(self, instance)
 		instance.setItemHeight(20)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def buildList(self):
-		printl("", self, "S")
-
 		self.list = []
 
 		for entry in config.plugins.dreamplex.Entries:
@@ -417,5 +308,3 @@ class DPS_ServerEntryList(MenuList):
 
 		self.l.setList(self.list)
 		self.moveToIndex(0)
-
-		printl("", self, "C")

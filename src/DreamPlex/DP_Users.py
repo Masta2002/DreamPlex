@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Pixmap import Pixmap
@@ -42,9 +38,6 @@ from .DP_ViewFactory import getGuiElements
 from xml.etree import ElementTree as etree
 
 
-#===============================================================================
-#
-#===============================================================================
 class DPS_Users(Screen):
 
 	editMode = False
@@ -54,8 +47,6 @@ class DPS_Users(Screen):
 	userRequest = None
 
 	def __init__(self, session, serverID, plexInstance):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{
@@ -94,14 +85,7 @@ class DPS_Users(Screen):
 
 		self.onShown.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
 		self["btn_redText"].setText(_("Delete User"))
 
@@ -115,37 +99,15 @@ class DPS_Users(Screen):
 			self.session.open(MessageBox, _("Something went wrong while opening users xml!"), MessageBox.TYPE_INFO)
 			self.close()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateList(self):
-		printl("", self, "S")
-
 		self["content"].buildList()
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def cancel(self):
-		printl("", self, "S")
-
 		self.close(False, self.session)
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def greenKey(self):
-		printl("", self, "S")
-
 		if self.userRequest is not None:
 			printl("still asking for the last one, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		# an edit that came to nothing leaves this on, and the user that is
@@ -154,24 +116,15 @@ class DPS_Users(Screen):
 
 		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=(_("Enter the username here:")), text="")
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def yellowKey(self):
-		printl("", self, "S")
-
 		if self.userRequest is not None:
 			printl("still asking for the last one, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		content = self["content"].getCurrent()
 		if content is None:
 			# nobody in the list, and the selection of an empty one is None
 			printl("nobody to edit, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		currentName = content[0].get("username")
@@ -179,14 +132,7 @@ class DPS_Users(Screen):
 
 		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=(_("Enter the username here:")), text=currentName)
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
-
 	def setUsernameCallback(self, callback=None, myType=None):
-		printl("", self, "S")
 		printl(f"myType: {myType}", self, "S")
 
 		if callback is not None and len(callback):
@@ -202,12 +148,7 @@ class DPS_Users(Screen):
 		else:
 			self.abortUserConfiguration()
 
-	#===================================================================
-	#
-	#===================================================================
 	def setPinCallback(self, callback=None):
-		printl("", self, "S")
-
 		if callback is not None:
 			self.pin = str(callback)
 
@@ -244,17 +185,9 @@ class DPS_Users(Screen):
 		else:
 			self.abortUserConfiguration()
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def onUserAsked(self, request, replacedId, result, error):
-		printl("", self, "S")
-
 		if request is not self.userRequest:
 			printl("screen closed meanwhile, leaving ...", self, "D")
-			printl("", self, "C")
 			return
 
 		self.userRequest = None
@@ -273,24 +206,10 @@ class DPS_Users(Screen):
 				self.authenticationToken, self.myId = user
 				self.finishUserEntry(replacedId)
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def abortUserConfiguration(self):
-		printl("", self, "S")
-
 		self.session.open(MessageBox, _("Adding new user was not completed"), MessageBox.TYPE_INFO)
-		#self.close()
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
 	def finishUserEntry(self, replacedId):
-		printl("", self, "S")
 		self.session.open(MessageBox, _("Confirmed User from Plex was configured!"), MessageBox.TYPE_INFO)
 
 		if replacedId is not None:
@@ -301,14 +220,7 @@ class DPS_Users(Screen):
 
 		self.editMode = False
 
-		printl("", self, "C")
-	#===================================================================
-	#
-	#===================================================================
-
 	def redKey(self):
-		printl("", self, "S")
-
 		content = self["content"].getCurrent()
 		if content is not None:
 			currentId = content[0].get("id")
@@ -317,12 +229,6 @@ class DPS_Users(Screen):
 			self["content"].deleteSelectedUser(currentId)
 		self.close()
 
-		printl("", self, "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 class DPS_UsersEntryList(DPH_RowList):
 
@@ -330,7 +236,6 @@ class DPS_UsersEntryList(DPH_RowList):
 	location = None
 
 	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
-		printl("", self, "S")
 		self.serverID = serverID
 		self.tree = tree
 
@@ -338,14 +243,7 @@ class DPS_UsersEntryList(DPH_RowList):
 
 		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def buildList(self):
-		printl("", self, "S")
-
 		self.list = []
 
 		homeUsersFromServer = self.getHomeUsersFromServer()
@@ -363,35 +261,21 @@ class DPS_UsersEntryList(DPH_RowList):
 			self.moveToIndex(0)
 		else:
 			pass
-		printl("", self, "C")
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def reload(self):
 		self.tree = getXmlContent(self.location)
 		self.buildList()
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getHomeUsersFromServer(self):
-		printl("", self, "S")
-
 		printl(f"serverID: {self.serverID}", self, "D")
 		for server in self.tree.findall("server"):
 			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
-				printl("", self, "C")
 				return server
 
 		return None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def deleteSelectedUser(self, userId):
-		printl("", self, "S")
 		tree = getXmlContent(self.location)
 		printl(f"serverID: {self.serverID}", self, "D")
 		for server in tree.findall("server"):
@@ -403,14 +287,8 @@ class DPS_UsersEntryList(DPH_RowList):
 					if str(user.get('id')) == str(userId):
 						server.remove(user)
 						writeXmlContent(tree, self.location)
-		printl("", self, "C")
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def addNewUser(self, username, pin, authenticationToken, myId):
-		printl("", self, "S")
-
 		tree = getXmlContent(self.location)
 
 		newId = myId  # int(self.lastMappingId) + 1
@@ -435,5 +313,3 @@ class DPS_UsersEntryList(DPH_RowList):
 
 			# now lets go through the xml again to add the mapping to the server
 			self.addNewUser(username, pin, authenticationToken, newId)
-
-		printl("", self, "C")

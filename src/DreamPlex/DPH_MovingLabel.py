@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -22,7 +21,6 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 
-#noinspection PyUnresolvedReferences
 from Components.Label import MultiColorLabel
 from skin import parseColor
 from .__common__ import printl2 as printl
@@ -30,15 +28,11 @@ from .DPH_Singleton import Singleton
 from . import _  # _ is translation
 
 
-class DPH_HorizontalMenu(object):
+class DPH_HorizontalMenu:
 	highlightedColor = "#e69405"
 	normalColor = "#ffffff"
 
-	#===============================================================================
-	#
-	#===============================================================================
 	def setHorMenuElements(self, depth):
-		printl("", self, "S")
 		self.depth = depth
 
 		self.setRangeList()
@@ -51,14 +45,7 @@ class DPH_HorizontalMenu(object):
 			self[str(i)].foreColors = [highlighted, normal]
 			self[str(i)].show()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def setRangeList(self):
-		printl("", self, "S")
-
 		rangeList = []
 		for i in range(1, (self.depth + 1)):
 			rangeList.append(f"-{i}")
@@ -68,24 +55,11 @@ class DPH_HorizontalMenu(object):
 
 		self.rangeList = rangeList
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def translateNames(self):
-		printl("", self, "S")
-
 		for i in self.rangeList:
 			self.translatePositionToName(int(i), str(i))
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def refreshOrientationHorMenu(self, value=None):
-		printl("", self, "S")
 		printl(f"value: {value}", self, "D")
 
 		if value == 1:
@@ -126,31 +100,17 @@ class DPH_HorizontalMenu(object):
 
 		self.hideUnusedElementsFromMenu(count)
 
-		printl("", self, "C")
 		return True
 
 	_translatePositionToName = {}
-	#===============================================================================
-	#
-	#===============================================================================
 
 	def translatePositionToName(self, name, value=None):
-		#printl("", self, "S")
-
 		if value is None:
-			printl("", self, "C")
 			return self._translatePositionToName[name]
 		else:
 			self._translatePositionToName[name] = value
 
-		#printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def initMenu(self):
-		printl("", self, "S")
-
 		tree = Singleton().getSkinParamsInstance()
 
 		for menuScreen in tree.findall('menuScreen'):
@@ -163,14 +123,7 @@ class DPH_HorizontalMenu(object):
 					self.highlightedColor = str(menuScreen.get('highlighted'))
 					self.normalColor = str(menuScreen.get('normal'))
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def hideUnusedElementsFromMenu(self, count):
-		printl("", self, "S")
-
 		if count == 1:
 			self["-2"].hide()
 			self["-1"].hide()
@@ -191,8 +144,6 @@ class DPH_HorizontalMenu(object):
 
 		elif count == 4:
 			pass
-			#self["-2"].hide()
-
 		elif count >= 5:
 			self["-2"].show()
 			self["-1"].show()
@@ -202,5 +153,3 @@ class DPH_HorizontalMenu(object):
 		else:
 			# this should not happen
 			raise Exception
-
-		printl("", self, "C")

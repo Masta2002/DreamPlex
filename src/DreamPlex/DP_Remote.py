@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -49,10 +48,6 @@ class GlobalVars:
 
 globalvars = GlobalVars()
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def startRemoteDeamon(session):
 	globalvars.global_session = session
@@ -67,25 +62,16 @@ def startRemoteDeamon(session):
 	if globalvars.HttpDeamonStarted:
 		globalvars.HttpDeamonThread.setSession(globalvars.global_session)
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def stopRemoteDeamon():
 	if globalvars.HttpDeamonStarted:
 		globalvars.HttpDeamonThread.stopRemoteDeamon()
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getHttpDeamonInformation():
 	return globalvars.HttpDeamonThread.getDeamonState()
 
 
-#===========================================================================
 def gotThreadMsg(msg):
 	"""The pump hands a message over, it is not used: the command waits in the queue."""
 	data = globalvars.HttpDeamonThread.PlayerData.pop()[0]

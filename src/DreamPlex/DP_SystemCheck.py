@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 
 from Components.ActionMap import ActionMap
 from Components.MenuList import MenuList
@@ -32,13 +28,9 @@ from Components.Label import Label
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
-from .__common__ import printl2 as printl, revokeCacheFiles
+from .__common__ import revokeCacheFiles
 
 from . import _  # _ is translation
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DPS_SystemCheck(Screen):
@@ -48,8 +40,6 @@ class DPS_SystemCheck(Screen):
 	latestVersion = None
 
 	def __init__(self, session):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
@@ -67,26 +57,12 @@ class DPS_SystemCheck(Screen):
 
 		self.onLayoutFinish.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle(_("System - Systemcheck"))
 
 		self["header"].setText(_("Functions List:"))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def startSelection(self):
-		printl("", self, "S")
-
 		selection = self["content"].getCurrent()
 
 		# set package name for object
@@ -96,15 +72,5 @@ class DPS_SystemCheck(Screen):
 			revokeCacheFiles()
 			self.session.openWithCallback(self.close, MessageBox, _("Cache files successfully deleted."), MessageBox.TYPE_INFO)
 
-		printl("", self, "C")
-
-	#===================================================================
-	#
-	#===================================================================
-
 	def cancel(self):
-		printl("", self, "S")
-
 		self.close(False, self.session)
-
-		printl("", self, "C")

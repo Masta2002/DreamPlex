@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 from Components.config import config
 
 from .DP_View import DP_View
@@ -31,20 +27,9 @@ from .DP_View import DP_View
 from .__common__ import printl2 as printl, encodeThat
 from . import _  # _ is translation
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getViewClass():
-	printl("", __name__, "S")
-
-	printl("", __name__, "C")
 	return DPS_ViewShows
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DPS_ViewShows(DP_View):
@@ -52,25 +37,14 @@ class DPS_ViewShows(DP_View):
 	parentSeasonId = None
 	grandparentTitle = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
-		printl("", self, "S")
-
 		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
 
 		self.setTitle(_("Shows"))
 
 		self.playTheme = config.plugins.dreamplex.playTheme.value
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def _refresh(self):
-		printl("", self, "S")
 		# we have to reset it here
 		self.themeMusicIsRunning = False
 
@@ -84,7 +58,6 @@ class DPS_ViewShows(DP_View):
 
 		if self.details["currentViewMode"] == "ShowShows":
 			printl("is ShowShows", self, "D")
-			#self.setTitle(str(self.mediaContainer.get("title2", " ")))
 			self["leafCount"].setText(self.details.get("leafCount", " "))
 			self["viewedLeafCount"].setText(self.details.get("viewedLeafCount", " "))
 			self["unviewedLeafCount"].setText(str(int(self.details.get("leafCount") or 0) - int(self.details.get("viewedLeafCount") or 0)))
@@ -158,7 +131,6 @@ class DPS_ViewShows(DP_View):
 			else:
 				if self.grandparentTitle is not None:
 					self["grandparentTitle"].setText(self.grandparentTitle)
-					#self.setTitle(self.grandparentTitle)
 
 			# technical details
 			self.mediaDataArr = self.details["mediaDataArr"][0]
@@ -213,16 +185,9 @@ class DPS_ViewShows(DP_View):
 		# reset leaving here for next run
 		self.leaving = False
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onLeave(self):
-		printl("", self, "S")
-
 		# first we call the the rest of the onEnter from super
-		super(DPS_ViewShows, self).onLeave()
+		super().onLeave()
 
 		# first restore Elements
 		self.restoreElementsInViewStep()
@@ -232,5 +197,3 @@ class DPS_ViewShows(DP_View):
 
 		# we do the refresh here to be able to handle directory content
 		self.refresh()
-
-		printl("", self, "C")

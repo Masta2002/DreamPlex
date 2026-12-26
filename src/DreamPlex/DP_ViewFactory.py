@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,9 +20,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 import copy
 from Screens.MessageBox import MessageBox
 
@@ -35,44 +31,24 @@ from .DPH_Singleton import Singleton
 from .__common__ import printl2 as printl, getSkinDebugMode
 from . import _  # _ is translation
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def getDefaultCineElementsList():
-	printl("", "DP_ViewFactory::", "S")
-
 	elementsList = ["pagination", "total", "backdrop", "poster", "writer", "resolution", "cast", "audio", "info",
 			"aspect", "codec", "rated", "title", "grandparentTitle", "tag", "shortDescription", "subtitles", "director",
 			"genre", "year", "duration", "rating_stars", "sound", "soundchannels", "pagination", "total", "leafCount", "unviewedLeafCount", "viewedLeafCount",
 			"videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio",
 			"videoResolution", "audioCodec", "file", "childCount", "studio"]
 
-	printl("", "DP_ViewFactory::", "C")
 	return elementsList
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getDefaultDirectoryElementsList():
-	printl("", "DP_ViewFactory::getDefaultDirectoryElementsList", "S")
-
 	elementsList = ["pagination", "total", "title", "tag", "shortDescription"]
 
-	printl("", "DP_ViewFactory::getDefaultDirectoryElementsList", "C")
 	return elementsList
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getNoneDirectoryElements():
-	printl("", "DP_ViewFactory::getNoneDirectoryElements", "S")
-
 	directoryElementsList = getDefaultDirectoryElementsList()
 	cineElementsList = getDefaultCineElementsList()
 
@@ -81,32 +57,19 @@ def getNoneDirectoryElements():
 		if element not in directoryElementsList:
 			noneDirectoryElements.append(element)
 
-	printl("", "DP_ViewFactory::getNoneDirectoryElements", "C")
 	return noneDirectoryElements
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getDefaultSettingsList():
-	printl("", "DP_ViewFactory::getDefaultSettingsList", "S")
-
 	settingsList = ["itemsPerPage", "apiLevel", "screen", "backdropVideos", "name", "backdropVideoHeight", "backdropVideoWidth", "posterHeight", "posterWidth", "backdropHeight", "backdropWidth", "miniTv", "type"]
 
-	printl("", "DP_ViewFactory::getDefaultSettingsList", "C")
 	return settingsList
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getViews(libraryName):
 	"""
 	@return: availableViewList
 	"""
-	printl("", "DP_ViewFactory::getViews", "S")
 
 	if libraryName == "movies":
 		availableViewList = getViewsFromSkinParams("movieView")
@@ -123,12 +86,7 @@ def getViews(libraryName):
 	else:
 		availableViewList = ()
 
-	printl("", "DP_ViewFactory::getViews", "C")
 	return availableViewList
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getAllViews(libraryName):
@@ -140,14 +98,8 @@ def getAllViews(libraryName):
 		views.append((_("Banners"), "DP_BannerWall", None))
 	return views
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getViewsFromSkinParams(myType):
-	printl("", "DP_ViewFactory::getViewsFromSkinParams", "S")
-
 	tree = Singleton().getSkinParamsInstance()
 
 	availableViewList = []
@@ -177,7 +129,6 @@ def getViewsFromSkinParams(myType):
 	for view in tree.findall(myType):
 		# lets copy params to new alterable variable
 		currentParams = copy.deepcopy(defaultParams)
-		#printl("currentParams: " + str(currentParams), __name__, "D")
 
 		useMe, subViewDict = getSubViewParams(view)
 		if useMe:
@@ -213,18 +164,10 @@ def getViewsFromSkinParams(myType):
 
 		availableViewList.append(view)
 
-	#printl("availableViewList: " + str(availableViewList), __name__, "D")
-	printl("", "DP_ViewFactory::getViewsFromSkinParams", "C")
 	return availableViewList
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getSubViewParams(tree):
-	printl("", "DP_ViewFactory::getSubViewParams", "S")
-
 	useMe = False
 	myDict = {}
 
@@ -239,7 +182,6 @@ def getSubViewParams(tree):
 				myDictParams[name] = {}
 
 				params = element.attrib
-				#printl("params: " + str(params), __name__, "D")
 
 				for key, value in params.items():
 					translatedValue = translateValues(value)
@@ -249,16 +191,10 @@ def getSubViewParams(tree):
 
 		myDict[subViewName] = myDictParams
 
-	printl("", "DP_ViewFactory::getSubViewParams", "C")
 	return useMe, myDict
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getMovieViewDefaults():
-	printl("", "DP_ViewFactory::getMovieViewDefaults", "S")
 	params = {}
 
 	params["settings"] = {}
@@ -291,24 +227,11 @@ def getMovieViewDefaults():
 	params["elements"]["file"]["visible"] = False
 
 	# add addional params in elements
-	# params["elements"]["backdrop"]["height"]                       = "315"
-	# params["elements"]["backdrop"]["width"]                        = "560"
-	#params["elements"]["backdrop"]["postfix"]                      = "_backdrop_v2.jpg"
 
-	# params["elements"]["poster"]["height"]                         = "268"
-	# params["elements"]["poster"]["width"]                          = "195"
-	#params["elements"]["poster"]["postfix"]                        = "_poster_v2.jpg"
-
-	printl("", "DP_ViewFactory::getMovieViewDefaults", "C")
 	return params
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getShowViewDefaults():
-	printl("", "DP_ViewFactory::getShowViewDefaults", "S")
 	params = {}
 
 	params["settings"] = {}
@@ -347,24 +270,11 @@ def getShowViewDefaults():
 	params["elements"]["soundchannels"]["visible"] = False
 
 	# add addional params in elements
-	# params["elements"]["backdrop"]["height"]                       = "315"
-	# params["elements"]["backdrop"]["width"]                        = "560"
-	#params["elements"]["backdrop"]["postfix"]                      = "_backdrop_v2.jpg"
 
-	# params["elements"]["poster"]["height"]                         = "268"
-	# params["elements"]["poster"]["width"]                          = "195"
-	#params["elements"]["poster"]["postfix"]                        = "_poster_v2.jpg"
-
-	printl("", "DP_ViewFactory::getShowViewDefaults", "C")
 	return params
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getMusicViewDefaults():
-	printl("", "DP_ViewFactory::getMusicViewDefaults", "S")
 	params = {}
 
 	params["settings"] = {}
@@ -405,25 +315,11 @@ def getMusicViewDefaults():
 	params["elements"]["studio"]["visible"] = False
 
 	# add addional params in elements
-	# params["elements"]["backdrop"]["height"]                       = "315"
-	# params["elements"]["backdrop"]["width"]                        = "560"
-	#params["elements"]["backdrop"]["postfix"]                      = "_backdrop_v2.jpg"
 
-	# params["elements"]["poster"]["height"]                         = "268"
-	# params["elements"]["poster"]["width"]                          = "195"
-	#params["elements"]["poster"]["postfix"]                        = "_poster_v2.jpg"
-
-	printl("", "DP_ViewFactory::getMusicViewDefaults", "C")
 	return params
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def translateValues(value):
-	#printl("", "DP_ViewFactory::translateValues", "S")
-
 	# translate xml value to real true or false
 	if value == "true" or value == "True":
 		value = True
@@ -431,17 +327,10 @@ def translateValues(value):
 	if value == "false" or value == "False":
 		value = False
 
-	#printl("", "DP_ViewFactory::translateValues", "C")
 	return value
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getGuiElements():
-	printl("", "DP_ViewFactory::getGuiElements", "S")
-
 	tree = Singleton().getSkinParamsInstance()
 
 	guiElements = {}
@@ -451,5 +340,4 @@ def getGuiElements():
 		guiElements[name] = path
 
 	printl(f"guiElements: {guiElements}", "DP_ViewFactory::getGuiElements", "D")
-	printl("", "DP_ViewFactory::getGuiElements", "C")
 	return guiElements

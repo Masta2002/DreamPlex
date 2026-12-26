@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,31 +20,18 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.config import config
 
 from Screens.Screen import Screen
 
-from .__common__ import printl2 as printl, getVersion, getSkinAuthors
+from .__common__ import getVersion, getSkinAuthors
 from . import _  # _ is translation
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DPS_About(Screen):
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 
 		self["leftText"] = Label()
@@ -58,37 +44,16 @@ class DPS_About(Screen):
 
 		self.onLayoutFinish.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle(_("About"))
 
 		self["leftText"].setText(self.getLeftText())
 		self["rightText"].setText(self.getRightText())
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def keyCancel(self):
-		printl("", self, "S")
-
 		self.close()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getLeftText(self):
-		printl("", self, "S")
-
 		if config.plugins.dreamplex.remoteAgent.value:
 			from .DP_Remote import getHttpDeamonInformation
 			state, information = getHttpDeamonInformation()
@@ -110,19 +75,12 @@ class DPS_About(Screen):
 		if config.plugins.dreamplex.remoteAgent.value:
 			content += f"\n\nRemotePlayer: {information}"
 
-		printl("", self, "C")
 		return content
 
-		#===========================================================================
-	#
-	#===========================================================================
 	def getRightText(self):
-		printl("", self, "S")
-
 		content = "Visit the DreamPlex Wiki!"
 		content += "\n\n https://github.com/DonDavici/DreamPlex/wiki"
 		content += "\n\n\nFind the git repository here!"
 		content += "\n\n   https://github.com/oe-alliance/DreamPlex"
 
-		printl("", self, "C")
 		return content
