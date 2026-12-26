@@ -24,6 +24,12 @@ V 3.0
 * stored pictures and lists can be deleted in the system menu
 * a library opens with the view, the filter and the title used last
 * option for the player: always show the whole picture (black bars)
+* covers of the poster wall in three sizes, shows with their banners
+* menu key in the player: jump to a time, chapters, picture format, menus in 3D
+* 3D films: marked in the lists, the menus are drawn in 3D (recognized by the name of the file)
+* option: main menu and server menu as a list on the left
+* option: pictures of new titles are loaded in the background when a server is opened
+* option: selected title and what is playing on the display of the receiver, with poster on large displays
 * the menu of a server says if it is reached in the local network or by internet
 
 V 2.2.0

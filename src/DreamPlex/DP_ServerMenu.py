@@ -45,6 +45,8 @@ from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
 from .DP_Memory import libraryMemory
+from .DP_MenuLeft import menuLeft
+from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
 
 from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat, isAtHome
@@ -126,6 +128,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.initScreen("server_menu")
 		self.initMenu()
+		menuLeft.apply(self, "DPS_ServerMenuLeft", hasUser=True)
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
@@ -748,6 +751,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.g_serverDataMenu = serverData  # lets save the menu to call it when cancel is pressed
 
 			self["menu"].setList(serverData)
+			newTitles.start(self.plexInstance, serverData)
 			self.beforeFilterListViewList = self.g_serverDataMenu
 			self.refreshMenu()
 			try:

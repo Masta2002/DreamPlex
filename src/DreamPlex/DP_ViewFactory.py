@@ -132,10 +132,12 @@ def getViews(libraryName):
 
 
 def getAllViews(libraryName):
-	"""Those of the skin, and the wall of posters that needs nothing of it. Without music, covers are square."""
+	"""Those of the skin, and the walls that need nothing of it. Without music, covers are square."""
 	views = list(getViews(libraryName))
 	if libraryName in ("movies", "shows", "mixed"):
 		views.append((_("Poster wall"), "DP_Wall", None))
+	if libraryName == "shows":
+		views.append((_("Banners"), "DP_BannerWall", None))
 	return views
 
 #===============================================================================

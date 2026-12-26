@@ -34,6 +34,9 @@ from Screens.Screen import Screen
 
 from . import _
 from .__common__ import printl2 as printl
+from .DP_Display import ShowsOnDisplay
+from .DP_NewTitles import newTitles
+from .DP_ThreeD import threeD
 
 
 class SkipPlan:
@@ -155,10 +158,11 @@ class WholePicture:
 		self.before = {}
 
 
-class PlayerExtras:
+class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
 	def initExtras(self):
+		self.initDisplay()
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
 		self.chapters = []
@@ -173,18 +177,42 @@ class PlayerExtras:
 		self.wholePicture = WholePicture()
 		if config.plugins.dreamplex.wholePicture.value:
 			self.wholePicture.start()
+		self["menuActions"] = ActionMap(["MenuActions"], {"menu": self.showPlayerMenu}, -5)
 		self.onClose.append(self.closeExtras)
 
 	def closeExtras(self):
 		self.wholePicture.stop()
+		threeD.restore()
 		self.skipTimer.stop()
 		self.session.deleteDialog(self.hint)
+
+	def showPlayerMenu(self):
+		"""Settings for the title that is playing, they end with the player."""
+		def setPicture(isWhole):
+			self.wholePicture.stop()
+			if isWhole:
+				self.wholePicture.start()
+
+		choices = [(_("Go to a time"), self.seekManual)]
+		if self.chapters:
+			choices.append((_("Chapters"), self.showChapters))
+		choices += [(_("Always show the whole picture"), lambda: setPicture(True)), (_("Picture as set for TV"), lambda: setPicture(False))]
+		names = {threeD.OFF: _("Menus normal"), threeD.SIDE_BY_SIDE: _("Menus in 3D, side by side"), threeD.TOP_AND_BOTTOM: _("Menus in 3D, top and bottom")}
+		choices += [(names[x], lambda mode=x: threeD.set(mode)) for x in threeD.getModes()]
+		self.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Player"), list=choices)
 
 	def startExtras(self):
 		"""a title begins, videoData is the one of this title"""
 		settings = config.plugins.dreamplex
 		countdown = int(settings.nextTitleCountdown.value) if self.autoPlayMode and self.nextPlaylistEntryAvailable() else 0
 		self.chapters = self.videoData.get("chapters", [])
+		newTitles.stop()
+		data = self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData
+		threeD.restore()  # the title before could have been one
+		mode = threeD.getMode(data)
+		if settings.threeD.value and mode != threeD.OFF:
+			threeD.set(mode)
+		self.showOnDisplay(data)
 		self.skipPlan = SkipPlan(self.videoData.get("markers", []), self.getMediaDuration(), settings.skipIntro.value, settings.skipCredits.value, countdown)
 		self.hideHint()
 		if self.skipPlan.markers or countdown:

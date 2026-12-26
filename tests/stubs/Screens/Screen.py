@@ -13,4 +13,13 @@ class Screen(object):
 		pass
 
 	def setTitle(self, title):
-		pass
+		self.titleText = title
+
+	def getTitle(self):
+		return getattr(self, "titleText", "")
+
+
+class ScreenSummary(Screen):
+	def __init__(self, session, parent):
+		Screen.__init__(self, session)
+		self.parent = parent

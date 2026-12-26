@@ -62,6 +62,7 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 	InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarCueSheetSupport, InfoBarMoviePlayerSummary
 
 from .DPH_Singleton import Singleton
+from .DP_Display import DPS_DisplayPlayer, displayLayout
 from .DP_PlayerExtras import PlayerExtras
 from .DPH_ScreenHelper import DPH_ScreenHelper
 
@@ -139,6 +140,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		InfoBarServiceNotifications, InfoBarSimpleEventView,
 		InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarExtensions, InfoBarNotifications, DPH_ScreenHelper, PlayerExtras):
 
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 	ENIGMA_SERVICE_ID = None
 	ENIGMA_SERVICETS_ID = 0x1		#1
 	ENIGMA_SERVIDEM2_ID = 0x3		#3
@@ -370,8 +372,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		printl("", self, "S")
 
 		printl("", self, "C")
-		# return DreamplexPlayerSummary
-		return InfoBarMoviePlayerSummary
+		return DPS_DisplayPlayer if displayLayout.isWanted() else InfoBarMoviePlayerSummary
 
 	#==============================================================================
 	#

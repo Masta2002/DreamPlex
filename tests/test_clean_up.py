@@ -16,6 +16,7 @@ from DreamPlex.DP_CleanUp import StoredFiles
 
 LOADED = {
 	StoredFiles.POSTERS: ["plex_1_poster_195x268_v2.jpg", "plex_2_poster_122x183_v2.jpg"],
+	StoredFiles.BANNERS: ["plex_1_banner_396x73_v2.jpg"],
 	StoredFiles.BACKDROPS: ["plex_1_backdrop_1280x720_v2.jpg"],
 	StoredFiles.VIDEOS: ["plex_1_backdrop_1280x720_v2.m1v"],
 }

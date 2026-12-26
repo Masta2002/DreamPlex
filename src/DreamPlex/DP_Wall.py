@@ -35,7 +35,9 @@ from Screens.Screen import Screen
 from . import _, ngettext
 from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DPH_Singleton import Singleton
+from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
+from .DP_ThreeD import threeD
 
 
 class TitleTexts:
@@ -62,6 +64,7 @@ class TitleTexts:
 		media = data.get("mediaDataArr") or [{}]
 		resolution = media[0].get("videoResolution", "")
 		parts.append(f"{resolution}p" if resolution.isdigit() else resolution.upper())
+		parts.append("3D" if threeD.getMode(data) != threeD.OFF else "")
 		parts.append((media[0].get("audioCodec") or "").upper())
 		parts.append(data.get("genre", ""))
 		return "   ".join(x for x in parts if x)
@@ -80,7 +83,30 @@ class TitleTexts:
 		return "\n".join(text % value for text, value in lines if value)
 
 
+	def getFullName(self, data):
+		"""an episode says little without its show"""
+		show = data.get("grandparentTitle", "") if data.get("type") == "episode" else ""
+		return f"{show} - {self.getName(data)}" if show else self.getName(data)
+
+
 titleTexts = TitleTexts()
+
+
+class PictureFiles:
+	"""Where a picture comes from and under which name it is kept."""
+
+	def getUrl(self, data, kind, width, height):
+		url = data.get({"poster": "thumb", "banner": "banner"}.get(kind, "art"), "")
+		if data.get("type") == "episode":  # their lists have the two the other way round
+			url = data.get("parentThumb") or data.get("art", "") if kind == "poster" else data.get("thumb") or data.get("art", "")
+		return url.replace("&width=999&height=999", f"&width={width}&height={height}")
+
+	def getFile(self, plexInstance, data, kind, width, height):
+		"""The lists use the same names, so a poster of the same size is only loaded once."""
+		return join(config.plugins.dreamplex.mediafolderpath.value, f"{plexInstance.getServerName().lower()}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
+
+
+pictureFiles = PictureFiles()
 
 
 class PictureLoader:
@@ -112,17 +138,10 @@ class PictureLoader:
 		self.clear()
 		self.picload.PictureData.get().remove(self.onDecoded)
 
-	def getFile(self, data, kind, width, height):
-		"""The lists use the same names, so a poster of the same size is only loaded once."""
-		prefix = Singleton().getPlexInstance().getServerName().lower()
-		return join(config.plugins.dreamplex.mediafolderpath.value, f"{prefix}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
-
 	def add(self, place, data, kind, width, height):
-		url = data.get("thumb" if kind == "poster" else "art", "")
-		if data.get("type") == "episode":  # their lists have the two the other way round
-			url = data.get("parentThumb") or data.get("art", "") if kind == "poster" else data.get("thumb") or data.get("art", "")
+		url = pictureFiles.getUrl(data, kind, width, height)
 		if url:
-			self.waiting.append((self.page, place, url.replace("&width=999&height=999", f"&width={width}&height={height}"), self.getFile(data, kind, width, height), width, height))
+			self.waiting.append((self.page, place, url, pictureFiles.getFile(Singleton().getPlexInstance(), data, kind, width, height), width, height))
 			self.next()
 
 	def next(self):
@@ -201,48 +220,69 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(Screen, PlaysTitles):
+class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 	"""
 	The titles of a library as a wall of posters.
 
-	For skinners: "Title"; for each of the COLUMNS x ROWS places "poster0" ...
+	For skinners: "Title"; for each of the places "poster0" ...
 	(Pixmap), "name0" ... (Label, shown as long as there is no picture) and
 	"state0" ... (Label, one character: watched or started); "frame" (Label,
 	moves behind the selected poster and is larger by FRAME on each side),
 	"title", "info", "summary", "position", "status" (Label), "key_red" and
-	"key_green", "key_yellow", "key_blue" (StaticText). A skin with another
-	number of places sets them with the parameter DreamPlexWall (columns, rows).
+	"key_green", "key_yellow", "key_blue" (StaticText). The names of the screen
+	are DPS_PosterWall and the one with the size, which counts first:
+	DPS_PosterWallSmall (13 x 3 places), DPS_PosterWallNormal (9 x 2),
+	DPS_PosterWallLarge (6 x 2); the banners are DPS_BannerWall (3 x 5).
 	"""
 
-	COLUMNS, ROWS = 9, 2
-	WIDTH, HEIGHT = 122, 183
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
+
+	KIND = "poster"
+	# columns, rows, size of a place, height of the area with the places
+	SIZES = {"Small": (13, 3, 80, 120, 400), "Normal": (9, 2, 122, 183, 400), "Large": (6, 2, 164, 246, 520)}
+	GAP = 15
 	FRAME = 4
+
+	@classmethod
+	def getLayout(cls):
+		size = str(config.plugins.dreamplex.coverSize.value)
+		return f"DPS_PosterWall{size}", cls.SIZES[size]
 
 	def buildSkin(self):
 		places = []
-		for index in range(self.COLUMNS * self.ROWS):
-			x, y = 30 + index % self.COLUMNS * 137, 70 + index // self.COLUMNS * 200
+		left = (1280 - self.columns * (self.width + self.GAP) + self.GAP) // 2
+		step = (self.areaHeight + self.GAP) // self.rows
+		below = 70 + self.areaHeight
+		for index in range(self.columns * self.rows):
+			x, y = left + index % self.columns * (self.width + self.GAP), 70 + index // self.columns * step
 			places.append(f"""
-		<widget name="name{index}" position="{x},{y}" size="{self.WIDTH},{self.HEIGHT}" font="Regular;18" backgroundColor="#00303030" foregroundColor="#00ffffff" horizontalAlignment="center" verticalAlignment="center" zPosition="1" />
-		<widget name="poster{index}" position="{x},{y}" size="{self.WIDTH},{self.HEIGHT}" scale="1" zPosition="2" />
-		<widget name="state{index}" position="{x + self.WIDTH - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="#00e69405" horizontalAlignment="center" verticalAlignment="center" zPosition="3" />""")
+		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="Regular;18" backgroundColor="#00303030" foregroundColor="#00ffffff" horizontalAlignment="center" verticalAlignment="center" zPosition="1" />
+		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="#00e69405" horizontalAlignment="center" verticalAlignment="center" zPosition="3" />""")
 		keys = "".join(f"""
 		<widget source="key_{name}" render="Label" position="{30 + index * 210},675" size="200,35" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{color}" horizontalAlignment="center" verticalAlignment="center" conditional="key_{name}" />""" for index, (name, color) in enumerate((("red", "#009f1313"), ("green", "#001f771f"), ("yellow", "#00a08500"), ("blue", "#0018188b"))))
+		# with large pictures there is no room for it
+		summary = f"""
+		<widget name="summary" position="30,{below + 72}" size="1220,{592 - below}" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#00101010" />""" if below < 560 else ""
 		return f"""
 	<screen name="DPS_PosterWall" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
 		<widget source="Title" render="Label" position="30,15" size="900,40" font="Regular;28" foregroundColor="#00ffffff" backgroundColor="#00101010" verticalAlignment="center" />
 		<widget name="position" position="1000,15" size="250,40" font="Regular;22" foregroundColor="#00b0b0b0" backgroundColor="#00101010" horizontalAlignment="right" verticalAlignment="center" />
-		<widget name="status" position="30,70" size="1220,383" font="Regular;26" foregroundColor="#00ffffff" backgroundColor="#00101010" horizontalAlignment="center" verticalAlignment="center" zPosition="5" />
-		<widget name="frame" position="26,66" size="{self.WIDTH + 2 * self.FRAME},{self.HEIGHT + 2 * self.FRAME}" backgroundColor="#00e69405" zPosition="0" />{"".join(places)}
-		<widget name="title" position="30,470" size="1220,36" font="Regular;28" foregroundColor="#00e69405" backgroundColor="#00101010" verticalAlignment="center" />
-		<widget name="info" position="30,508" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00101010" verticalAlignment="center" />
-		<widget name="summary" position="30,542" size="1220,120" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#00101010" />{keys}
+		<widget name="status" position="30,70" size="1220,{self.areaHeight - 17}" font="Regular;26" foregroundColor="#00ffffff" backgroundColor="#00101010" horizontalAlignment="center" verticalAlignment="center" zPosition="5" />
+		<widget name="frame" position="{left - self.FRAME},66" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00e69405" zPosition="0" />{"".join(places)}
+		<widget name="title" position="30,{below}" size="1220,36" font="Regular;28" foregroundColor="#00e69405" backgroundColor="#00101010" verticalAlignment="center" />
+		<widget name="info" position="30,{below + 38}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="#00101010" verticalAlignment="center" />
+{keys}{summary}
 	</screen>"""
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		"""@param loadLibrary: callable without arguments, gives the list and its header"""
+		name, layout = self.getLayout()
+		self.columns, self.rows, self.width, self.height, self.areaHeight = layout
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initDisplay()
+		self.skinName = [name, "DPS_PosterWall"] if self.KIND == "poster" else [name]
 		self.isLibrary = isLibrary  # else what a title of it holds, a collection
 		self.libraryName = libraryName
 		self.loadLibrary = loadLibrary
@@ -250,7 +290,7 @@ class DPS_PosterWall(Screen, PlaysTitles):
 		self.entries = []
 		self.index = 0
 		self.page = -1
-		self.places = self.COLUMNS * self.ROWS
+		self.places = self.columns * self.rows
 		for index in range(self.places):
 			self[f"name{index}"] = Label("")
 			self[f"poster{index}"] = Pixmap()
@@ -270,8 +310,8 @@ class DPS_PosterWall(Screen, PlaysTitles):
 			"blue": self.keyView,
 			"left": lambda: self.move(-1),
 			"right": lambda: self.move(1),
-			"up": lambda: self.move(-self.COLUMNS),
-			"down": lambda: self.move(self.COLUMNS),
+			"up": lambda: self.move(-self.columns),
+			"down": lambda: self.move(self.columns),
 			"nextBouquet": lambda: self.move(-self.places),
 			"prevBouquet": lambda: self.move(self.places),
 			**{str(x): lambda digit=x: self.jumpToLetter(digit) for x in range(2, 10)}
@@ -319,9 +359,9 @@ class DPS_PosterWall(Screen, PlaysTitles):
 			if abs(step) == 1:  # over the ends to the other side
 				target %= len(self.entries)
 			elif target > last:
-				target = last if self.index // self.COLUMNS < last // self.COLUMNS else self.index
+				target = last if self.index // self.columns < last // self.columns else self.index
 			elif target < 0:
-				target = self.index % self.COLUMNS if self.index >= self.COLUMNS else self.index
+				target = self.index % self.columns if self.index >= self.columns else self.index
 			self.select(target)
 
 	def jumpToLetter(self, digit):
@@ -350,6 +390,7 @@ class DPS_PosterWall(Screen, PlaysTitles):
 		self["info"].setText(titleTexts.getInfo(data))
 		self["summary"].setText(data.get("summary") or data.get("parentSummary", ""))
 		self["position"].setText(f"{index + 1}/{len(self.entries)}")
+		self.showOnDisplay(data)
 
 	def showPage(self):
 		self.pictures.clear()
@@ -362,7 +403,7 @@ class DPS_PosterWall(Screen, PlaysTitles):
 				self[f"name{place}"].show()
 				self.showState(place, entry)
 				size = self.getPosterSize(place)
-				self.pictures.add(place, entry[1], "poster", size.width(), size.height())
+				self.pictures.add(place, entry[1], self.KIND, size.width(), size.height())
 
 	def showState(self, place, entry):
 		state = titleTexts.getState(entry)
@@ -374,7 +415,7 @@ class DPS_PosterWall(Screen, PlaysTitles):
 
 	def getPosterSize(self, place):
 		instance = self[f"poster{place}"].instance
-		return instance.size() if instance is not None else eSize(self.WIDTH, self.HEIGHT)
+		return instance.size() if instance is not None else eSize(self.width, self.height)
 
 	def showPicture(self, place, picture):
 		self[f"poster{place}"].instance.setPixmap(picture)
@@ -423,7 +464,17 @@ class DPS_PosterWall(Screen, PlaysTitles):
 		self.close(None)
 
 
-class DPS_TitleDetails(Screen, PlaysTitles):
+class DPS_BannerWall(DPS_PosterWall):
+	"""Shows with their banners. For skinners: as DPS_PosterWall."""
+
+	KIND = "banner"
+
+	@classmethod
+	def getLayout(cls):
+		return "DPS_BannerWall", (3, 5, 396, 73, 440)
+
+
+class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
@@ -434,6 +485,7 @@ class DPS_TitleDetails(Screen, PlaysTitles):
 	"key_red", "key_green", "key_yellow" (StaticText).
 	"""
 
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 	TABS = 7
 
 	def buildSkin(self):
@@ -459,6 +511,8 @@ class DPS_TitleDetails(Screen, PlaysTitles):
 	def __init__(self, session, entry, libraryName):
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initDisplay()
+		self.displayData = entry[1]
 		self.entry = entry
 		self.libraryName = libraryName
 		self.isShow = entry[1].get("type") == "show"

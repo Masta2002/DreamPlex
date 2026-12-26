@@ -430,6 +430,7 @@
 		<widget name="file" transparent="1" zPosition="9" halign="left" position="350,608" size="525,60" font="OpenSans; 12" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="casePic" zPosition="49" position="0,390" size="240,292" alphatest="blend" transparent="0" />
 		<widget name="poster" transparent="1" zPosition="50" position="32,400" size="195,268" alphatest="blend" />
+		<widget name="threeD" position="32,400" size="36,24" zPosition="51" font="OpenSans;17" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/frame-fs8.png" position="0,0" zPosition="47" size="1280,720" alphatest="blend" transparent="1" />
 		<widget name="backdrop" transparent="0" zPosition="45" position="25,86" size="555,321" alphatest="blend" />
 		<widget name="stillPicture" backgroundColor="background-pig" zPosition="-3" position="25,86" size="555,321" />
@@ -542,6 +543,7 @@
 	<!-- tv show specific ende-->
 		<widget name="casePic" zPosition="49" position="543,236" size="240,292" alphatest="blend" transparent="0" />
 		<widget name="poster" transparent="1" zPosition="50" position="576,246" size="195,268" alphatest="blend" />
+		<widget name="threeD" position="576,246" size="36,24" zPosition="51" font="OpenSans;17" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<widget name="backdrop" transparent="0" zPosition="-3" position="0,0" size="1280,720" alphatest="blend" />
 		<widget name="stillPicture" backgroundColor="background-pig" zPosition="-30" position="0,0" size="1280,720" />
 		<widget name="miniTv" position="0,0" size="1280,720" zPosition="-4" backgroundColor="background-pig" />

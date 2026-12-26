@@ -41,6 +41,8 @@ from .__common__ import printl2 as printl, isServiceAppInstalled
 from . import _  # _ is translation
 
 from .DP_PathSelector import DPS_PathSelector
+from .DP_Display import displayLayout
+from .DP_ThreeD import threeD
 from .DPH_ScreenHelper import DPH_PlexScreen
 from .DP_ViewFactory import getGuiElements
 
@@ -129,6 +131,9 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Userinterface Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
+		if min(displayLayout.getSize()) > 0:
+			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
 		self.cfglist.append(getConfigListEntry(_("> Summerize Servers"), config.plugins.dreamplex.summerizeServers, _("Summerize servers in an additional menu step. (plex.tv only)")))
 		self.cfglist.append(getConfigListEntry(_("> Summerize Sections"), config.plugins.dreamplex.summerizeSections, _("Summerize sections in an additional menu step.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Filter for Section"), config.plugins.dreamplex.showFilter, _("Show additional filter in an additional menu step e.g. OnDeck")))
@@ -173,6 +178,9 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 		self.cfglist.append(getConfigListEntry(_("> Default View for mixed content"), config.plugins.dreamplex.defaultMixedView, _("Specify what view type should start automatically.")))
 
+		self.cfglist.append(getConfigListEntry(_("> Load pictures of new titles in the background"), config.plugins.dreamplex.newTitles, _("When a server is opened: the 50 newest films and shows of each library, at most once an hour.")))
+		self.cfglist.append(getConfigListEntry(_("> Size of the covers in the poster wall"), config.plugins.dreamplex.coverSize, _("Small shows 39 titles, normal 18, large 12.")))
+
 		# PLAYER SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Player Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
 		if isServiceAppInstalled():
@@ -181,6 +189,8 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
 		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))
+		if threeD.getModes():
+			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 
 		# PATH SETTINGS

@@ -255,12 +255,13 @@ def runInThread(work, onDone, screen=None):
 #===============================================================================
 
 
-def downloadToFile(url, target, headers=None, onDone=None, screen=None):
+def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread=True):
 	"""
 	Load a picture in a worker thread. The file appears under its name only
 	when it is complete: half a cover used to stay in the cache for good.
 
 	@param onDone: callable(target, error) executed on the main loop
+	@param inThread: False for a caller that is in a worker thread itself, onDone is called there
 	"""
 	def work():
 		part = f"{target}.{uuid.uuid4().hex[:8]}.part"
@@ -281,7 +282,13 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None):
 		if onDone is not None:
 			onDone(target, error)
 
-	runInThread(work, deliver, screen)
+	if inThread:
+		runInThread(work, deliver, screen)
+	else:
+		try:
+			deliver(work(), None)
+		except Exception as error:
+			deliver(None, error)
 
 #===============================================================================
 #

@@ -75,6 +75,8 @@ class DPS_Photos(Screen):
 	(Label, says why the list is empty).
 	"""
 
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
+
 	skin = """
 	<screen name="DPS_Photos" position="center,center" size="900,600" title="Pictures" resolution="1280,720">
 		<widget name="menu" position="20,20" size="860,490" font="Regular;24" itemHeight="35" scrollbarMode="showOnDemand" />
@@ -144,6 +146,8 @@ class DPS_Photo(Screen):
 
 	For skinners: "picture" (Pixmap), "text" (Label, name and number).
 	"""
+
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
 	skin = """
 	<screen name="DPS_Photo" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00000000" resolution="1280,720">

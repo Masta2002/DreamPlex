@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:04+0100\n"
+"POT-Creation-Date: 2026-12-26 13:21+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -242,6 +242,9 @@ msgstr "... fehlgeschlagen"
 msgid "... success"
 msgstr "... erfolgreich"
 
+msgid "/"
+msgstr ""
+
 msgid "/hdd/dreamplex/cache"
 msgstr ""
 
@@ -347,6 +350,9 @@ msgstr "96kbps, 128p, 12fps"
 msgid "<unknown>"
 msgstr ""
 
+msgid ">"
+msgstr ""
+
 msgid "> Activate Remote Player"
 msgstr "> Remote Player Dienst aktivieren"
 
@@ -386,7 +392,13 @@ msgstr ""
 msgid "> Detail type for additional data"
 msgstr "> Detaillierter Typ für zusätzliche Daten"
 
+msgid "> DreamPlex on the display of the receiver"
+msgstr ""
+
 msgid "> Exit function in Player"
+msgstr ""
+
+msgid "> Load pictures of new titles in the background"
 msgstr ""
 
 msgid "> Log Folder Path"
@@ -394,6 +406,12 @@ msgstr "> Log-Verzeichnis"
 
 msgid "> Media Folder Path"
 msgstr "> Medien-Verzeichnis"
+
+msgid "> Menus as a list on the left"
+msgstr ""
+
+msgid "> Menus in 3D with 3D films"
+msgstr ""
 
 msgid "> Player Temp Path"
 msgstr "> Player-Temp-Verzeichnis"
@@ -430,6 +448,9 @@ msgstr "> Zeige zusätzliche Daten für den plex.tv Bereich"
 
 msgid "> Show liveTv in Views instead of backdrops"
 msgstr "> Zeige liveTv statt Hintergrundbilder"
+
+msgid "> Size of the covers in the poster wall"
+msgstr ""
 
 msgid "> Skip the credits"
 msgstr ""
@@ -509,6 +530,9 @@ msgstr "Alle Shows"
 msgid "All episodes"
 msgstr "alle Episoden"
 
+msgid "Always show the whole picture"
+msgstr ""
+
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr ""
 
@@ -550,6 +574,9 @@ msgstr "Hintergründe"
 
 msgid "Background"
 msgstr "Hintergrund"
+
+msgid "Banners"
+msgstr ""
 
 msgid "Bitrate:"
 msgstr "Bitrate:"
@@ -784,6 +811,9 @@ msgstr "File:"
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
 msgstr ""
 
+msgid "Finishes at:"
+msgstr ""
+
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is."
 msgstr ""
 
@@ -798,6 +828,9 @@ msgstr "Generelle Einstellungen"
 
 msgid "Genre:"
 msgstr "Genre:"
+
+msgid "Go to a time"
+msgstr ""
 
 msgid "H.264 (compatible)"
 msgstr ""
@@ -862,6 +895,9 @@ msgstr "Position:"
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr ""
+
 #, python-format
 msgid ""
 "Mapping added successfully.\n"
@@ -884,6 +920,15 @@ msgstr "Medien Funktionen"
 
 msgid "Medias:"
 msgstr "Medias:"
+
+msgid "Menus in 3D, side by side"
+msgstr ""
+
+msgid "Menus in 3D, top and bottom"
+msgstr ""
+
+msgid "Menus normal"
+msgstr ""
 
 msgid "Misc Settings"
 msgstr "Sonstige Einstellungen"
@@ -985,6 +1030,9 @@ msgstr "Verzeichniseinstellungen"
 msgid "Pathselector"
 msgstr "Pfadselector"
 
+msgid "Picture as set for TV"
+msgstr ""
+
 msgid "Pictures"
 msgstr "Bilder"
 
@@ -1005,6 +1053,9 @@ msgstr ""
 
 msgid "Playback Settings"
 msgstr "Wiedergabe Einstellungen"
+
+msgid "Player"
+msgstr ""
 
 msgid "Player Settings"
 msgstr ""
@@ -1102,6 +1153,9 @@ msgid "Recently Viewed Shows"
 msgstr "zuletzt  gesehene Shows"
 
 msgid "Recently watched"
+msgstr ""
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
 msgstr ""
 
 msgid "Reconnecting to background task ...\n"
@@ -1210,6 +1264,9 @@ msgstr "Shows"
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
 msgstr ""
 
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr ""
+
 msgid "Sign in to plex.tv"
 msgstr ""
 
@@ -1221,6 +1278,9 @@ msgid "Similar"
 msgstr ""
 
 msgid "Simply a name for better overview"
+msgstr ""
+
+msgid "Small shows 39 titles, normal 18, large 12."
 msgstr ""
 
 msgid "Something went wrong while opening mappings xml!"
@@ -1461,6 +1521,9 @@ msgstr "Geschafft :-)"
 msgid "What do you want to delete? It is loaded again when it is needed."
 msgstr ""
 
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr ""
+
 msgid "Without this option we just print to console."
 msgstr "Ohne diese Option werden die Logmeldungen nur in der Console angezeigt."
 
@@ -1523,8 +1586,14 @@ msgstr ""
 msgid "get local auth Token"
 msgstr "local auth Token holen"
 
+msgid "large"
+msgstr ""
+
 msgid "no Data"
 msgstr "keine Daten"
+
+msgid "normal"
+msgstr ""
 
 msgid "off"
 msgstr ""
@@ -1589,6 +1658,9 @@ msgid "show 'Details'"
 msgstr "Zeige Details"
 
 msgid "skipping because unsupported image type. "
+msgstr ""
+
+msgid "small"
 msgstr ""
 
 #, python-format

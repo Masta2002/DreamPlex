@@ -2,6 +2,7 @@
 """The wall of posters and the page of a title, on a server that answers."""
 import re
 import unittest
+from xml.etree.ElementTree import fromstring
 
 from unittest import mock
 from xml.etree import ElementTree
@@ -275,6 +276,43 @@ class TestTheWall(_Case):
 		self.assertEqual([x[0] for x in opened[2][1]()[0]], ["Dr. No"])
 
 
+class TestTheSizes(_Case):
+
+	def choose(self, size):
+		setting = wall.config.plugins.dreamplex.coverSize
+		self.addCleanup(setattr, setting, "value", setting.value)
+		setting.value = size
+
+	def check(self, screen, count):
+		self.assertEqual(screen.places, count)
+		skin = fromstring(screen.skin)
+		boxes = {}
+		for widget in skin.iter("widget"):
+			x, y = [int(v) for v in widget.get("position").split(",")]
+			width, height = [int(v) for v in widget.get("size").split(",")]
+			boxes[widget.get("name") or widget.get("source")] = (x, y, x + width, y + height)
+			self.assertTrue(x >= 0 and y >= 0 and x + width <= 1280 and y + height <= 720 and width > 0 and height > 0, widget.attrib)
+		places = [boxes["poster%d" % x] for x in range(count)]
+		for index, one in enumerate(places):
+			self.assertLessEqual(one[3], boxes["title"][1], "a picture behind the text")
+			for other in places[index + 1:]:
+				self.assertTrue(one[2] <= other[0] or other[2] <= one[0] or one[3] <= other[1] or other[3] <= one[1])
+		below = [boxes[x] for x in ("title", "info", "summary", "key_red") if x in boxes]
+		for upper, lower in zip(below, below[1:]):
+			self.assertLessEqual(upper[3], lower[1])
+
+	def test_each_fits(self):
+		for size, count in (("Small", 39), ("Normal", 18), ("Large", 12)):
+			self.choose(size)
+			self.check(self.open(wall.DPS_PosterWall, "movies", lambda: self.load("/library/sections/1/all")), count)
+
+	def test_the_banners(self):
+		self.server.add_xml("/library/sections/2/all", '<MediaContainer><Directory ratingKey="1" key="/library/metadata/1/children" type="show" title="A" banner="/b/1" thumb="/t/1"/></MediaContainer>')
+		screen = self.open(wall.DPS_BannerWall, "shows", lambda: self.plex.getShowsFromSection("http://%s/library/sections/2/all" % self.server.address))
+		self.check(screen, 15)
+		self.assertEqual(screen.pictures.wanted, [(0, "1", "banner")])
+
+
 class TestThePage(_Case):
 
 	def show(self):
@@ -361,9 +399,15 @@ class TestTheTexts(unittest.TestCase):
 
 class TestTheSkins(unittest.TestCase):
 
+	def getSkin(self, screen):
+		made = screen.__new__(screen)
+		if screen is wall.DPS_PosterWall:
+			made.columns, made.rows, made.width, made.height, made.areaHeight = screen.getLayout()[1]
+		return made.buildSkin()
+
 	def test_every_place_is_on_the_screen_and_none_on_another(self):
 		for screen in (wall.DPS_PosterWall, wall.DPS_TitleDetails):
-			root = ElementTree.fromstring(screen.buildSkin(screen))
+			root = ElementTree.fromstring(self.getSkin(screen))
 			boxes = []
 			for widget in root:
 				x, y = [int(value) for value in widget.get("position").split(",")]

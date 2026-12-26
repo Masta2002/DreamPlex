@@ -95,9 +95,9 @@ class DP_LibMain(Screen):
 		if modulename == 'DP_ViewMovies':
 			from .DP_ViewMovies import DPS_ViewMovies
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
-		elif modulename == 'DP_Wall':
-			from .DP_Wall import DPS_PosterWall
-			self.session.openWithCallback(self.onViewClosed, DPS_PosterWall, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
+		elif modulename in ('DP_Wall', 'DP_BannerWall'):
+			from .DP_Wall import DPS_BannerWall, DPS_PosterWall
+			self.session.openWithCallback(self.onViewClosed, DPS_PosterWall if modulename == 'DP_Wall' else DPS_BannerWall, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
 		elif modulename == 'DP_ViewShows':
 			from .DP_ViewShows import DPS_ViewShows
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)

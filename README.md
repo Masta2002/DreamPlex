@@ -17,7 +17,7 @@ Plex client for Enigma2: browse the libraries of a Plex Media Server and play mo
 **Key features**
 - **Servers:** by IP address, DNS name or plex.tv account (sign in with a code), Plex Home users included
 - **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; skip intro and credits, chapters, countdown to the next title
-- **Views:** lists, covers, poster wall with title pages, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
+- **Views:** lists, covers, poster wall in three sizes with title pages, banners, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
 - **Remote control:** the Plex app can send media to the receiver
 - **Skins:** default, BlueMod, YouPlex (blue, green, purple, red) and Plex Experience in HD, FHD and WQHD
 

@@ -62,7 +62,9 @@ from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Screen, DPH_Filter
 from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElementsList, getGuiElements
 
+from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
+from .DP_ThreeD import threeD
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
@@ -73,7 +75,7 @@ from .DP_Config import defaultSkinsFolderPath
 #===========================================================================
 
 
-class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter):
+class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 	ON_CLOSED_CAUSE_SAVE_DEFAULT = 2
@@ -167,6 +169,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		"""
 		printl("", self, "S")
 		DPH_Screen.__init__(self, viewClass)
+		self.initDisplay()
 		self.viewParams = viewParams
 		self.miniTv = self.viewParams["settings"]["miniTv"]
 
@@ -282,6 +285,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self["btn_yellowText"] = Label()
 		self["btn_blueText"] = Label()
 		self["btn_greenText"] = Label()
+		self["threeD"] = Label("3D")
 
 		self["sound"] = MultiPixmap()
 
@@ -1965,6 +1969,11 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		if self.selection is not None:
 			self.details = self.selection[1]
 			self.context = self.selection[2]
+			self.showOnDisplay(self.details)
+			if threeD.getMode(self.details) != threeD.OFF:
+				self["threeD"].show()
+			else:
+				self["threeD"].hide()
 
 			# navigation
 			self.handleNavigationData()

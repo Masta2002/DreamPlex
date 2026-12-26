@@ -153,6 +153,7 @@
 		<ePixmap position="0,0" size="2560,1440" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/back-vignette.png" alphatest="blend" zPosition="-5"/>
 		<ePixmap position="1713,185" size="805,1031" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/Poster_Panel.png" alphatest="blend" zPosition="-4"/>
 		<widget name="poster" position="1925,220" size="576,847" alphatest="blend" transparent="1" zPosition="-3"/>
+		<widget name="threeD" position="1925,220" size="72,48" zPosition="-2" font="Default;35" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<ePixmap position="1759,207" size="760,861" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/Poster_Overlay.png" alphatest="blend" zPosition="-2"/>
 		<ePixmap position="989,77" size="1073,1348" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/Info_Panel.png" alphatest="blend" zPosition="-1"/>
 		<ePixmap position="57,13" size="1223,1383" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/List_Panel.png" alphatest="blend" zPosition="2"/>
@@ -198,6 +199,7 @@
 		<ePixmap position="83,112" size="877,1216" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/backdrop/list_panel.png" alphatest="blend" zPosition="-4"/>
 		<ePixmap position="957,361" size="1456,805" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_WQHD/images/backdrop/info_panel.jpg" alphatest="blend" zPosition="-4"/>
 		<widget name="poster" position="972,368" size="528,791" alphatest="blend" transparent="1" zPosition="-3"/>
+		<widget name="threeD" position="972,368" size="72,48" zPosition="-2" font="Default;35" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<widget name="shortDescription" position="1555,405" size="840,420" font="Default;37" foregroundColor="#F0F3FC" transparent="1" backgroundColor="#30000000" zPosition="99" halign="left"/>
 		<widget name="paginationLabel" position="660,120" size="133,47" font="DefaultCaps;37" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="pagination" position="824,120" size="107,47" font="DefaultCaps;37" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>

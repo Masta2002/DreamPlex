@@ -35,7 +35,7 @@ class StoredFiles:
 	count: the folders are chosen by the user and may hold other things.
 	"""
 
-	POSTERS, BACKDROPS, VIDEOS, LISTS = "posters", "backdrops", "videos", "lists"
+	POSTERS, BANNERS, BACKDROPS, VIDEOS, LISTS = "posters", "banners", "backdrops", "videos", "lists"
 
 	def __init__(self, mediaFolder, cacheFolder):
 		self.mediaFolder = mediaFolder
@@ -45,6 +45,8 @@ class StoredFiles:
 		kind = None
 		if name.endswith("_v2.jpg") and "_poster_" in name:
 			kind = self.POSTERS
+		elif name.endswith("_v2.jpg") and "_banner_" in name:
+			kind = self.BANNERS
 		elif name.endswith("_v2.jpg") and "_backdrop_" in name:
 			kind = self.BACKDROPS
 		elif name.endswith("_v2.m1v") and "_backdrop_" in name:
@@ -53,7 +55,7 @@ class StoredFiles:
 
 	def getFiles(self):
 		"""@return: dict of kind: list of (path, size)"""
-		files = {self.POSTERS: [], self.BACKDROPS: [], self.VIDEOS: [], self.LISTS: []}
+		files = {self.POSTERS: [], self.BANNERS: [], self.BACKDROPS: [], self.VIDEOS: [], self.LISTS: []}
 		for folder, isMedia in ((self.mediaFolder, True), (self.cacheFolder, False)):
 			try:
 				names = listdir(folder)
@@ -94,7 +96,7 @@ class CleanUp:
 		runInThread(self.storedFiles.getFiles, self.onFiles, screen=self.screen)
 
 	def onFiles(self, files, error):
-		names = ((StoredFiles.POSTERS, _("Posters")), (StoredFiles.BACKDROPS, _("Backdrops")), (StoredFiles.VIDEOS, _("Backdrop videos")), (StoredFiles.LISTS, _("Lists of the libraries")))
+		names = ((StoredFiles.POSTERS, _("Posters")), (StoredFiles.BANNERS, _("Banners")), (StoredFiles.BACKDROPS, _("Backdrops")), (StoredFiles.VIDEOS, _("Backdrop videos")), (StoredFiles.LISTS, _("Lists of the libraries")))
 		choices = [(f"{name}: {len(files[kind])}, {convertSize(sum(x[1] for x in files[kind]))}", files[kind]) for kind, name in names if files and files[kind]]
 		if choices:
 			self.session.openWithCallback(self.onChoice, ChoiceBox, title=_("What do you want to delete? It is loaded again when it is needed."), list=choices)

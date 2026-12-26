@@ -395,6 +395,8 @@ class DPH_MultiColorFunctions(object):
 
 class DPH_Screen(Screen):
 
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
+
 	#===============================================================================
 	#
 	#===============================================================================

@@ -39,6 +39,7 @@ from .DP_Settings import DPS_Settings
 from .DP_Server import DPS_Server
 from .DP_About import DPS_About
 from .DP_CleanUp import CleanUp
+from .DP_MenuLeft import menuLeft
 from .DP_ServerMenu import DPS_ServerMenu, DPS_List
 from .DP_Syncer import DPS_Syncer
 
@@ -89,6 +90,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.initScreen("main_menu")
 		self.initMenu()
+		menuLeft.apply(self, "DPS_MainMenuLeft")
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
