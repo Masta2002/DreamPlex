@@ -49,7 +49,6 @@ from enigma import ePicLoad
 
 from urllib.parse import quote_plus
 
-from twisted.web.client import downloadPage
 
 from .DP_Player import DP_Player
 from .DP_Settings import DPS_Settings
@@ -60,7 +59,7 @@ from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Screen, DPH_Filter
 from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElementsList, getGuiElements
 
-from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, checkXmlFile, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue
+from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, checkXmlFile, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from .__init__ import _, defaultSkinsFolderPath  # _ is translation
 
@@ -2164,7 +2163,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			for element in self.noneDirectoryElementsList:
 				try:
 					self.toggleElementVisibilityWithLabel(element, "hide")
-				except:
+				except Exception:
 					pass
 
 			self.hideMediaFunctions()
@@ -2788,6 +2787,21 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	#
 	#===========================================================================
+	def onPosterLoaded(self, target, error):
+		# the selection may have moved on meanwhile
+		if error is None and target == self.whatPoster:
+			self.showPoster(forceShow=True)
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onBackdropLoaded(self, target, error):
+		if error is None and target == self.whatBackdrop:
+			self.showBackdrop(forceShow=True)
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def downloadPoster(self):
 		printl("", self, "S")
 		printl(f"self.posterWidth:{self.posterWidth}", self, "D")
@@ -2803,12 +2817,8 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				printl("starting download", self, "D")
 				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
 				printl(f"header: {authHeader}", self, "D")
-				if authHeader is None:  # unknown server -> no token, but never crash
-					authHeader = {}
-				download_url = str(download_url).encode("UTF-8")
-				if 'X-Plex-Token' in authHeader:
-					authHeader = {b'X-Plex-Token': authHeader["X-Plex-Token"].encode("UTF-8")}
-				downloadPage(download_url, self.whatPoster, headers=authHeader).addCallback(lambda _: self.showPoster(forceShow=True))
+				# an unknown server has no token
+				downloadToFile(download_url, self.whatPoster, authHeader, self.onPosterLoaded, self)
 			else:
 				self.noPicData()
 		else:
@@ -2834,12 +2844,8 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				printl("starting download", self, "D")
 				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
 				printl(f"header: {authHeader}", self, "D")
-				if authHeader is None:  # unknown server -> no token, but never crash
-					authHeader = {}
-				download_url = str(download_url).encode("UTF-8")
-				if 'X-Plex-Token' in authHeader:
-					authHeader = {b'X-Plex-Token': authHeader["X-Plex-Token"].encode("UTF-8")}
-				downloadPage(download_url, self.whatBackdrop, headers=authHeader).addCallback(lambda _: self.showBackdrop(forceShow=True))
+				# an unknown server has no token
+				downloadToFile(download_url, self.whatBackdrop, authHeader, self.onBackdropLoaded, self)
 			else:
 				self.noPicData()
 		else:

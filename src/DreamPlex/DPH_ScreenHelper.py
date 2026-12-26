@@ -90,7 +90,6 @@ class DPH_ScreenHelper(object):
 			if width is None or height is None:
 				width, height = self.getMiniTvParams()
 			desk = getDesktop(0)
-			print(str(self["miniTv"].instance))
 			self["miniTv"].instance.setFBSize(desk.size())
 			self["miniTv"].instance.resize(eSize(int(width), int(height)))
 		else:
@@ -266,22 +265,22 @@ class DPH_PlexScreen(object):
 		try:
 			self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
 
-		except:
+		except Exception:
 			pass
 
 		try:
 			self["btn_green"].instance.setPixmapFromFile(self.guiElements["key_green"])
-		except:
+		except Exception:
 			pass
 
 		try:
 			self["btn_yellow"].instance.setPixmapFromFile(self.guiElements["key_yellow"])
-		except:
+		except Exception:
 			pass
 
 		try:
 			self["btn_blue"].instance.setPixmapFromFile(self.guiElements["key_blue"])
-		except:
+		except Exception:
 			pass
 
 #===============================================================================
@@ -324,7 +323,7 @@ class DPH_MultiColorFunctions(object):
 		# we put this into try because if there is no function registered it will come a gs
 		try:
 			return self.colorFunctionContainer[color][level][1]
-		except:
+		except Exception:
 			return False
 
 		printl("", self, "C")
@@ -404,7 +403,7 @@ class DPH_Screen(Screen):
 
 		self["globalActions"] = HelpableActionMap(self, "DP_PluginCloser",
 			{
-			    "stop": (self.closePlugin, ""),
+				"stop": (self.closePlugin, ""),
 			}, -2)
 
 		self.onLayoutFinish.append(self.addNewScreen)

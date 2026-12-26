@@ -30,9 +30,9 @@ from Screens.Standby import inStandby
 from Tools import Notifications
 
 try:
-	from Components.Network import iNetworkInfo
-except:
-	from Components.Network import iNetwork
+	pass
+except Exception:
+	pass
 
 from Components.config import config, configfile
 
@@ -78,7 +78,7 @@ def main(session, **kwargs):
 def DPS_MainMenu(*args, **kwargs):
 	from . import DP_MainMenu
 
- 	# this loads the skin
+		# this loads the skin
 	startEnvironment()
 
 	return DP_MainMenu.DPS_MainMenu(*args, **kwargs)
@@ -341,7 +341,7 @@ def getPlayer():
 	try:
 		ret = {}
 		ret = globalvars.global_session.current_dialog.getPlayer()
-	except:
+	except Exception:
 		pass
 
 	return ret

@@ -24,7 +24,6 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 # IMPORT
 #===============================================================================
-import threading
 
 from os import remove
 from time import sleep, localtime, time, strftime
@@ -37,7 +36,7 @@ from Screens.HelpMenu import HelpableScreen
 from Tools.ISO639 import LanguageCodes
 
 #noinspection PyUnresolvedReferences
-from enigma import eServiceReference, eConsoleAppContainer, iPlayableService, eTimer, eServiceCenter, iServiceInformation, ePicLoad, eDVBVolumecontrol
+from enigma import eServiceReference, iPlayableService, eTimer, eServiceCenter, iServiceInformation, ePicLoad, eDVBVolumecontrol
 
 from Tools import Notifications
 from Tools.Directories import fileExists
@@ -262,7 +261,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# only images >= 05.08.2010, must use try/except
 		try:
 			self.volumeControlInstance = VolumeControl.instance
-		except:
+		except Exception:
 			pass
 
 		# Poster
@@ -636,7 +635,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		try:
 			self["poster"].instance.setPixmap(self.ptr)
-		except:
+		except Exception:
 			pass
 
 		printl("", self, "C")
@@ -764,7 +763,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		#mh
 		sesd = self.plexInstance.getSelectedEmbeddedSubtitleData()
 		printl(f"mh: g_SelectedEmbeddedSubtitleData={sesd}", self, "D")
-		if sesd != None:
+		if sesd is not None:
 			self.subtitleData = sesd
 
 		printl(f"mh: subtitleData={self.subtitleData}", self, "D")
@@ -852,11 +851,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 					if x[0] == 0:
 						description = "DVB"
-						number = "%x" % (x[1])
+						number = f"{x[1]:x}"
 
 					elif x[0] == 1:
 						description = "TTX"
-						number = "%x%02x" % (x[3], x[2])
+						number = f"{x[3]:x}{x[2]:02x}"
 
 					elif x[0] == 2:
 						types = (_("<unknown>"), "UTF-8 text", "SSA", "AAS", ".SRT file", "VOB", "PGS (unsupported)")
@@ -878,11 +877,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 						#mh : external force subs are first in list and are undefined
 						forceMatch = False
 						if self.plexInstance.getServerConfig().useForcedSubtitles.value:
-							if foundDefined == False:
+							if not foundDefined:
 								if languageIsUnknown:
 									if description == "UTF-8 text":
 										try:
-											if self.playerData[self.currentIndex]['usingExtForcedSubs'] == True:
+											if self.playerData[self.currentIndex]['usingExtForcedSubs'] is True:
 												forceMatch = True
 												printl("mh: force match", self, "D")
 
@@ -893,7 +892,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 						if myLanguageFromPlex == myLanguage or forceMatch:  # check force match
 							printl("we have a match ...", self, "D")
 
-							if matched == False:
+							if not matched:
 								subtitleStreams.append((x, "", number, description, myLanguage, selected))  # mh
 
 								self.disableSubtitleNow()  # mh : fixes subs being enabled on audio selection dialog but not appearing until toggled - no idea why
@@ -907,9 +906,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 						else:
 							printl("mh: no match", self, "D")
-							print(self.subtitleData)
-							print(myLanguage)
-							#mh //raise Exception
+							printl(f"subtitleData: {self.subtitleData} language: {myLanguage}", self, "D")
 
 							# just for debugging
 							subtitleStreams.append((x, "", number, description, myLanguage, selected))
@@ -963,12 +960,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	#===========================================================================
 	def disableSubtitleNow(self):
 		printl("", self, "S")
-		success = False
 		try:
 			self.setSelectedSubtitle(None)
 			self.setSubtitlesEnable(False)
 			self.setSubtitlesDisable()
-			success = True
 
 		except Exception as e:
 			printl(f"Subtitle Message: {e}", self, "D")
@@ -977,7 +972,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				printl("maybe we are openpli, trying their subtitle function", self, "D")
 				# maybe we are openpli
 				self.enableSubtitle(None)
-				success = True
 
 			except Exception as e:
 				printl(f"Subtitle Message (2): {e}", self, "D")
@@ -1067,15 +1061,15 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		the reports used to hang on pauseService()/unPauseService() instead:
 
 		- unPauseService() is not the only way out of a pause. With "last
-		  speed" picked for the pause key in the image's seek settings that
-		  key ends the pause through setSeekState(), and nothing restarted
-		  the report timer or the clock (read in InfoBarGenerics of OpenATV
-		  6.4, 7.6 and 8.0);
+				speed" picked for the pause key in the image's seek settings that
+				key ends the pause through setSeekState(), and nothing restarted
+				the report timer or the clock (read in InfoBarGenerics of OpenATV
+				6.4, 7.6 and 8.0);
 		- a pause that enigma2 turns down (a service that cannot pause) was
-		  taken for one: the clock and the timer stopped with the video
-		  still running;
+				taken for one: the clock and the timer stopped with the video
+				still running;
 		- the pause was reported once and then nothing, for as long as it
-		  lasted.
+				lasted.
 
 		The seek state covers the three. It is read from self.seekstate, as
 		updateTimeline() reads it: while winding by jumps the state handed
@@ -1235,7 +1229,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 			if self.bufferPercent == 0 and not self.endReached and (bufferInfo[1] != 0 and bufferInfo[2] != 0):
 				self.bufferEmpty()
-		except:
+		except Exception:
 			pass
 
 		#printl("", self, "C")
@@ -1249,7 +1243,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		try:
 			currPlay = self.session.nav.getCurrentService()
 			sTagAudioCodec = currPlay.info().getInfoString(iServiceInformation.sTagAudioCodec)
-			printl("audio-codec %s can't be decoded by hardware" % sTagAudioCodec, self, "I")
+			printl(f"audio-codec {sTagAudioCodec} can't be decoded by hardware", self, "I")
 			Notifications.AddNotification(MessageBox, _("This Box can't decode %s streams!") % sTagAudioCodec, type=MessageBox.TYPE_INFO, timeout=10)
 
 		except Exception as e:
@@ -1266,7 +1260,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		try:
 			currPlay = self.session.nav.getCurrentService()
 			sTagVideoCodec = currPlay.info().getInfoString(iServiceInformation.sTagVideoCodec)
-			printl("video-codec %s can't be decoded by hardware" % sTagVideoCodec, self, "I")
+			printl(f"video-codec {sTagVideoCodec} can't be decoded by hardware", self, "I")
 			Notifications.AddNotification(MessageBox, _("This Box can't decode %s streams!") % sTagVideoCodec, type=MessageBox.TYPE_INFO, timeout=10)
 
 		except Exception as e:
@@ -1593,7 +1587,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 			if not EOF and currentTime is not None and currentTime > 0 and totalTime is not None and totalTime > 0:
 				progress = currentTime / float(totalTime / 100.0)
-				printl("played time is %s secs of %s @ %s%%" % (currentTime, totalTime, progress), self, "I")
+				printl(f"played time is {currentTime} secs of {totalTime} @ {progress}%", self, "I")
 			else:
 				progress = 100
 				printl("End of file reached", self, "D")
@@ -1630,7 +1624,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 					scrobbleUrl = f"{http}://{self.server}/:/scrobble?key={self.id}&identifier=com.plexapp.plugins.library"
 					sessionReports.send(lambda url=scrobbleUrl: library.doRequest(url))
 
-		except:
+		except Exception:
 			printl("no progress data maybe playback never started, returning ...", self, "D")
 			return
 
@@ -1685,7 +1679,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 				printl("", self, "C")
 				return True
-		except:
+		except Exception:
 
 			printl("", self, "C")
 			return False
@@ -1698,7 +1692,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		printl("", self, "S")
 
 		try:
-			while self.nTracks == False and self is not None:
+			while self.nTracks is False and self is not None:
 				self.setAudioTrack()
 				sleep(1)
 
@@ -1845,7 +1839,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				return True
 
 			progress = int((float(currentTime) / float(totalTime)) * 100)
-		except:
+		except Exception:
 			return
 
 		if self.calculateEndingTime:
@@ -1873,7 +1867,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			else:
 				state = "playing"
 
-			printl("Movies %s time: %s secs of %s @ %s%%" % (state.upper(), currentTime, totalTime, progress), self, "D")
+			printl(f"Movies {state.upper()} time: {currentTime} secs of {totalTime} @ {progress}%", self, "D")
 
 			# this runs on a timer WHILE playing: a slow server here would
 			# stutter the GUI on every tick, so it goes out in the background.
@@ -1919,7 +1913,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			printl("", self, "C")
 			return params
 
-		except:
+		except Exception:
 
 			printl("", self, "C")
 			return False
@@ -2093,7 +2087,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		try:
 			position = self.seek.getPlayPosition()
-		except:
+		except Exception:
 			return None
 
 		printl("", self, "C")

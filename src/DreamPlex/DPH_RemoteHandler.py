@@ -114,7 +114,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 			self.end_headers()
 			self.wfile.write(body)
 			self.wfile.close()
-		except:
+		except Exception:
 			pass
 
 		printl("", self, "C")
@@ -129,7 +129,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 			request_path = self.path[1:]
 			request_path = re.sub(r"\?.*", "", request_path)
 
-			printl("request path is: [%s]" % request_path, self, "D")
+			printl(f"request path is: [{request_path}]", self, "D")
 
 			# first we get all params form url
 			params = self.getParams()
@@ -184,7 +184,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 					self.answerPoll(commandID)
 					sleep(1)
-				except:
+				except Exception:
 					print("no params")
 					self.answerPoll(commandID)
 					sleep(1)
@@ -325,7 +325,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 			else:
 				self.response(getOKMsg(), getPlexHeaders())
-		except:
+		except Exception:
 				traceback.print_exc()
 				self.wfile.close()
 
@@ -333,7 +333,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				return
 		try:
 			self.wfile.close()
-		except:
+		except Exception:
 			pass
 
 		printl("", self, "C")
@@ -427,7 +427,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 		try:
 			ret = self.session.current_dialog.getPlayer()
-		except:
+		except Exception:
 			pass
 
 		return ret

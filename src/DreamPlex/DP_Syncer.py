@@ -25,12 +25,11 @@ You should have received a copy of the GNU General Public License
 # IMPORT
 #===============================================================================
 #noinspection PyUnresolvedReferences
-from enigma import eTimer, ePythonMessagePump, eConsoleAppContainer
+from enigma import ePythonMessagePump
 
 from threading import Thread
 from threading import Lock
 from time import sleep
-import traceback
 
 from Screens.MessageBox import MessageBox
 from Tools import Notifications
@@ -46,6 +45,7 @@ from Components.Pixmap import Pixmap
 # old fallbacks pointed at the same removed symbol, so importing it took the
 # whole plugin - and, being an Autostart plugin, enigma2 itself - down on
 # OpenATV 8.0. Use the modern API.
+from urllib.parse import urlparse
 from urllib.request import urlopen, Request
 
 from Screens.Screen import Screen
@@ -57,7 +57,7 @@ from .DP_ViewFactory import getViews, getGuiElements
 from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_PlexScreen
 
-from .__common__ import printl2 as printl, isValidSize, encodeThat, getSkinResolution
+from .__common__ import printl2 as printl, isValidSize, encodeThat, getSkinResolution, getSslContext
 from .__init__ import _  # _ is translation
 
 #===========================================================================
@@ -1284,7 +1284,7 @@ class BackgroundMediaSyncer(Thread):
 		"""
 		printl("", self, "S")
 
-		response = urlopen(Request(download_url, headers=self.downloadHeaders or {}))
+		response = urlopen(Request(download_url, headers=self.downloadHeaders or {}), timeout=30, context=getSslContext(urlparse(download_url).netloc))
 		try:
 			with open(location, "wb") as target:
 				target.write(response.read())

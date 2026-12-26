@@ -23,7 +23,6 @@ You should have received a copy of the GNU General Public License
 """
 
 #noinspection PyUnresolvedReferences
-from enigma import eTimer
 from Components.Label import MultiColorLabel
 from skin import parseColor
 from .__common__ import printl2 as printl

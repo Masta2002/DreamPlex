@@ -139,8 +139,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				"up": (self.up, ""),
 				"down": (self.down, ""),
 				"cancel": (self.cancel, ""),
-			    "red": (self.onKeyRed, ""),
-			    "green": (self.onKeyGreen, ""),
+				"red": (self.onKeyRed, ""),
+				"green": (self.onKeyGreen, ""),
 			}, -2)
 
 		self["btn_green"] = Pixmap()
@@ -732,10 +732,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.refreshMenu()
 			try:
 				self["menu"].top()
-			except:
+			except Exception:
 				try:
 					self["menu"].setIndex(0)
-				except:
+				except Exception:
 					pass
 
 		if initialLoad:

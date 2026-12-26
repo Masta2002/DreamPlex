@@ -24,7 +24,6 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
-import time
 
 from enigma import eTimer
 
@@ -170,10 +169,10 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 					self["menu"].setList(self.menu_main_list)
 					try:
 						self["menu"].top()
-					except:
+					except Exception:
 						try:
 							self["menu"].setIndex(0)
-						except:
+						except Exception:
 							pass
 
 				elif self.selectedEntry == Plugin.MENU_SERVER:
@@ -191,10 +190,10 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 					self["menu"].setList(self.getSettingsMenu())
 					try:
 						self["menu"].top()
-					except:
+					except Exception:
 						try:
 							self["menu"].setIndex(0)
-						except:
+						except Exception:
 							pass
 					self.setTitle(_("System"))
 					self.refreshMenu()
@@ -448,7 +447,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		printl(f"Plexserver State: {stateText}", self, "I")
 		if not isOnline:
-			if self.g_wolon == True and connectionType == "0":
+			if self.g_wolon and connectionType == "0":
 				self.showWakeMessage()
 
 			else:
@@ -541,7 +540,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		printl("", self, "S")
 
 		delay = int(self.g_woldelay)
-		printl("waiting %s s for the server, without blocking" % delay, self, "I")
+		printl(f"waiting {delay} s for the server, without blocking", self, "I")
 
 		# never replace a live timer: that drops the last reference to one
 		# whose callback may be on the stack

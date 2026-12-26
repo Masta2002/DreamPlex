@@ -37,7 +37,6 @@ from .DP_View import DP_View
 from .DPH_Singleton import Singleton
 
 from .__common__ import printl2 as printl
-from . import defaultPluginFolderPath
 
 #===============================================================================
 #
@@ -117,10 +116,6 @@ class DP_LibMain(Screen):
 
 		if cause is not None:
 			if cause[0] == DP_View.ON_CLOSED_CAUSE_SAVE_DEFAULT:
-				selection = None
-
-				if len(cause) >= 2 and cause[1] is not None:
-					selection = cause[1]
 				self.close()
 
 			elif cause[0] == DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW or cause[0] == DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW_FORCE_UPDATE:
@@ -156,7 +151,7 @@ class DP_LibMain(Screen):
 			try:
 				source = entryData["source"]
 				uuid = entryData["uuid"]
-			except:
+			except Exception:
 				source = "plex"
 				uuid = None
 		else:
@@ -206,7 +201,7 @@ class DP_LibMain(Screen):
 				try:
 					library = self.getLibraryDataFromPickle()
 					printl("from pickle", self, "D")
-				except:
+				except Exception:
 					printl("cache file not found", self, "D")
 					library = self.getLibraryDataFromPlex(url, nextViewMode, currentViewMode)
 					regeneratePickleFile = True

@@ -28,11 +28,10 @@ import re
 import threading
 try:
 	from http.client import HTTPConnection, HTTPSConnection
-except:
+except Exception:
 	from httplib import HTTPConnection, HTTPSConnection
 
 import traceback
-import string
 
 from .__common__ import printl2 as printl, getUUID, timeToMillis, getPlexHeaders, getXMLHeader
 
@@ -82,7 +81,7 @@ class SubscriptionManager:
 			self.mainlocation = f"fullScreen{maintype[0:1].upper()}{maintype[1:].lower()}"
 		else:
 			self.mainlocation = "navigation"
-		msg += ' location="%s">' % self.mainlocation
+		msg += f' location="{self.mainlocation}">'
 
 		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='music'></Timeline>"
 		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='photo'></Timeline>"
@@ -101,7 +100,7 @@ class SubscriptionManager:
 				self.playerStateFromEnigma2 = e2params["state"]
 				self.durationFromEnigma2 = e2params["duration"]
 				self.lastkey = e2params["lastKey"]
-		except:
+		except Exception:
 			pass
 
 	#===========================================================================
@@ -115,24 +114,24 @@ class SubscriptionManager:
 			state = "stopped"
 			time = 0
 
-		ret = "\r\n" + '<Timeline location="%s" state="%s" time="%s" type="%s"' % (self.mainlocation, state, time, ptype)
+		ret = "\r\n" + f'<Timeline location="{self.mainlocation}" state="{state}" time="{time}" type="{ptype}"'
 
 		if playerid > 0:
-			ret += ' duration="%s"' % self.durationFromEnigma2
-			ret += ' seekRange="0-%s"' % self.progressFromEnigma2
-			ret += ' controllable="%s"' % self.controllable()
-			ret += ' machineIdentifier="%s"' % getUUID()  # serv.get('uuid', "")
-			ret += ' protocol="%s"' % self.protocol
-			ret += ' address="%s"' % self.server
-			ret += ' port="%s"' % self.port
-			ret += ' guid="%s"' % 11111  # info['guid']
+			ret += f' duration="{self.durationFromEnigma2}"'
+			ret += f' seekRange="0-{self.progressFromEnigma2}"'
+			ret += f' controllable="{self.controllable()}"'
+			ret += f' machineIdentifier="{getUUID()}"'  # serv.get('uuid', "")
+			ret += f' protocol="{self.protocol}"'
+			ret += f' address="{self.server}"'
+			ret += f' port="{self.port}"'
+			ret += f' guid="{11111}"'  # info['guid']
 			ret += ' containerKey="%s"' % (self.lastkey or "/library/metadata/900000")
 			ret += ' key="%s"' % (self.lastkey or "/library/metadata/900000")
 			m = re.search(r'(\d+)$', self.lastkey)
 			if m:
-				ret += ' ratingKey="%s"' % m.group()
-			ret += ' volume="%s"' % 100
-			ret += ' shuffle="%s"' % 0
+				ret += f' ratingKey="{m.group()}"'
+			ret += f' volume="{100}"'
+			ret += f' shuffle="{0}"'
 
 		ret += '/>'
 		return ret
@@ -215,7 +214,7 @@ class SubscriptionManager:
 			info['duration'] = timeToMillis(props['totaltime'])
 			info['state'] = ("paused", "playing")[int(props['speed'])]
 			info['shuffle'] = ("0", "1")[props.get('shuffled', False)]
-		except:
+		except Exception:
 			info['time'] = 0
 			info['duration'] = 0
 			info['state'] = "stopped"
@@ -348,17 +347,15 @@ class RequestMgr:
 			data = conn.getresponse()
 
 			if int(data.status) >= 400:
-				print(f"HTTP response error: {data.status}")
+				printl(f"HTTP response error: {data.status}", self, "W")
 				# this should return false, but I'm hacking it since iOS returns 404 no matter what
 				return data or True
 			elif int(data.status) == 200:
-				print("got 200 OK")
-				print(f"data: {data.read()}")
+				data.read()
 			else:
 				return data.read() or True
-		except:
-			print(f"Unable to connect to {host}\nReason:")
-			traceback.print_exc()
+		except Exception:
+			printl(f"unable to connect to {host}: {traceback.format_exc()}", self, "W")
 			self.conns.pop(protocol + host + str(port), None)
 			if conn:
 				conn.close()
@@ -372,27 +369,29 @@ class RequestMgr:
 		pairs = []
 		for key in params:
 			pairs.append(f"{key}={params[key]}")
-		newpath += string.join(pairs, '&')
+		newpath += "&".join(pairs)
 		return self.get(host, port, newpath, header, protocol)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def get(self, host, port, path, header={}, protocol="http"):
+		conn = None
 		try:
 			conn = self.getConnection(protocol, host, port)
 			header['Connection'] = "keep-alive"
 			conn.request("GET", path, headers=header)
 			data = conn.getresponse()
 			if int(data.status) >= 400:
-				print(f"HTTP response error: {data.status}")
+				printl(f"HTTP response error: {data.status}", self, "W")
 				return False
 			else:
 				return data.read() or True
-		except:
-			print(f"Unable to connect to {host}\nReason: {traceback.print_exc()}")
+		except Exception:
+			printl(f"unable to connect to {host}: {traceback.format_exc()}", self, "W")
 			self.conns.pop(protocol + host + str(port), None)
-			conn.close()
+			if conn:
+				conn.close()
 			return False
 
 

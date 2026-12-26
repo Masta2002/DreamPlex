@@ -24,7 +24,6 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
-import time
 
 from enigma import eTimer
 
@@ -97,13 +96,13 @@ class DPS_Server(Screen, DPH_PlexScreen):
 
 		self["actions"] = ActionMap(["WizardActions", "MenuActions", "ShortcutActions"],
 			{
-			 "ok": self.keyOk,
-			 "back": self.keyClose,
-			 "red": self.keyRed,
-			 "yellow": self.keyYellow,
-			 "green": self.keyGreen,
-			 "blue": self.keyBlue,
-			 }, -1)
+				"ok": self.keyOk,
+				"back": self.keyClose,
+				"red": self.keyRed,
+				"yellow": self.keyYellow,
+				"green": self.keyGreen,
+				"blue": self.keyBlue,
+				}, -1)
 		self.what = what
 
 		self.onLayoutFinish.append(self.finishLayout)
@@ -376,7 +375,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		{
 			"green": self.keySave,
 			"cancel": self.keyCancel,
-		    "exit": self.keyCancel,
+			"exit": self.keyCancel,
 			"yellow": self.keyYellow,
 			"blue": self.keyBlue,
 			"red": self.keyRed,
@@ -431,7 +430,6 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 	#===========================================================================
 	def finishLayout(self):
 		printl("", self, "S")
-		print("here")
 
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()

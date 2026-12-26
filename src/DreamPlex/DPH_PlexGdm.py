@@ -102,7 +102,7 @@ class PlexGdm(object):
 		self.client_data += f"Resource-Identifier: {self.client_id}\n"
 		self.client_data += f"Name: {config.plugins.dreamplex.boxName.value}\n"
 		self.client_data += f"Port: {config.plugins.dreamplex.remotePort.value}\n"
-		self.client_data += "Product: %s\n" % gBoxType[1] + " (" + str(getMyIp()) + ")"
+		self.client_data += f"Product: {gBoxType[1]}\n" + " (" + str(getMyIp()) + ")"
 		self.client_data += f"Version: {getVersion()}\n"
 		self.client_data += "Protocol: plex\n"
 		self.client_data += "Protocol-Version: 1\n"
@@ -134,13 +134,13 @@ class PlexGdm(object):
 		#Set socket reuse, may not work on all OSs.
 		try:
 			update_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-		except:
+		except Exception:
 			pass
 
 		#Attempt to bind to the socket to recieve and send data.  If we can;t do this, then we cannot send registration
 		try:
 			update_sock.bind(('0.0.0.0', self.client_update_port))
-		except:
+		except Exception:
 			printl(f"Error: Unable to bind to port [{self.client_update_port}] - client will not be registered", self, "D")
 
 			printl("", self, "C")
@@ -156,7 +156,7 @@ class PlexGdm(object):
 			sendstr = f"HELLO {self.client_header}\n{self.client_data}"
 			sendstr = sendstr.encode()
 			update_sock.sendto(sendstr, self.client_register_group)
-		except:
+		except Exception:
 			printl("Error: Unable to send registeration message", self, "D")
 
 		#Now, listen for client discovery reguests and respond.
@@ -174,7 +174,7 @@ class PlexGdm(object):
 						sendstr = f"HTTP/1.0 200 OK\n{self.client_data}"
 						sendstr = sendstr.encode()
 						update_sock.sendto(sendstr, addr)
-					except:
+					except Exception:
 						printl("Error: Unable to send client update message", self, "D")
 
 					if self.debug:
@@ -190,7 +190,7 @@ class PlexGdm(object):
 			sendstr = f"BYE {self.client_header}\n{self.client_data}"
 			sendstr = sendstr.encode()
 			update_sock.sendto(sendstr, self.client_register_group)
-		except:
+		except Exception:
 			printl("Error: Unable to send client update message", self, "D")
 
 		self.client_registered = False
@@ -220,15 +220,15 @@ class PlexGdm(object):
 				client_result = f.read()
 				if self.client_id in client_result:
 					printl("Client registration successful", self, "D")
-					printl("Client data is: %s" % client_result, self, "D")
+					printl(f"Client data is: {client_result}", self, "D")
 
 					printl("", self, "C")
 					return True
 				else:
 					printl("Client registration not found", self, "D")
-					printl("Client data is: %s" % client_result, self, "D")
+					printl(f"Client data is: {client_result}", self, "D")
 
-			except:
+			except Exception:
 				printl("Unable to check status", self, "D")
 
 		printl("", self, "C")
@@ -276,7 +276,7 @@ class PlexGdm(object):
 					printl(f"Data received is:\n {data}", self, "D")
 					data = data.decode()
 					returnData.append({'from': server,
-					                   'data': data})
+								'data': data})
 				except socket.timeout:
 					break
 		finally:

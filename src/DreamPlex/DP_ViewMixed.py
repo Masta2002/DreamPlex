@@ -24,7 +24,6 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 # IMPORT
 #===============================================================================
-from Components.config import config
 
 from .DP_View import DP_View
 
@@ -108,7 +107,7 @@ class DPS_ViewMixed(DP_View):
 			self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
 			self["file"].setText(encodeThat(self.parts.get("file", " - ")))
 
-			if self.fastScroll == False or self.showMedia == True:
+			if not self.fastScroll or self.showMedia:
 				# handle all pixmaps
 				self.handlePopularityPixmaps()
 				self.handleCodecPixmaps()

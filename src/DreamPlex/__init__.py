@@ -47,9 +47,9 @@ PluginLanguageDomain = "DreamPlex"
 __version__ = "3.0"  # before the own modules: __common__ reads it
 
 from .DPH_Singleton import Singleton  # noqa: E402
-from .DP_ViewFactory import getViews
+from .DP_ViewFactory import getViews  # noqa: E402
 
-from .__common__ import getVersion, registerPlexFonts, loadSkinParams, loadPlexSkin, checkPlexEnvironment, getBoxInformation, printl2 as printl, getXmlContent, getBoxResolution, getSkinFolder, setSkinFolder, getSkinResolution
+from .__common__ import getVersion, registerPlexFonts, loadSkinParams, loadPlexSkin, checkPlexEnvironment, getBoxInformation, printl2 as printl, getXmlContent, getBoxResolution, setSkinFolder, getSkinResolution  # noqa: E402
 
 #===============================================================================
 #

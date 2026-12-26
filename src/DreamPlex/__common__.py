@@ -27,6 +27,8 @@ You should have received a copy of the GNU General Public License
 import sys
 import os
 import binascii
+import re
+import ssl
 import datetime
 import shutil
 import math
@@ -35,6 +37,8 @@ import uuid
 import glob
 import threading
 from collections import deque
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 from enigma import addFont, loadPNG, loadJPG, getDesktop
 from skin import loadSkin
@@ -73,6 +77,38 @@ CLOSING_MESSAGE = "<<<<<<<<<<"
 #===============================================================================
 
 
+SECRET_PATTERNS = (
+	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc
+	re.compile(r"((?:token|password)[\"']?\s*[=:]\s*b?[\"']?)(?!None\b)([^\s\"'&<>,}]+)", re.IGNORECASE),
+	re.compile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
+)
+
+
+def maskSecrets(text):
+	"""Tokens and passwords never reach the log: users post it in forums."""
+	text = str(text)
+	for pattern in SECRET_PATTERNS:
+		text = pattern.sub(r"\1********", text)
+	return text
+
+
+sslContexts = {}
+
+
+def getSslContext(host):
+	"""plex.tv gets the account data, so its certificate is checked. A server in
+	the local network has no certificate that fits its address."""
+	name = host.partition(":")[0].lower()
+	verified = f".{name}".endswith((".plex.tv", ".plex.direct"))
+	if verified not in sslContexts:  # reading the list of authorities takes time on a receiver
+		context = ssl.create_default_context()
+		if not verified:
+			context.check_hostname = False
+			context.verify_mode = ssl.CERT_NONE
+		sslContexts[verified] = context
+	return sslContexts[verified]
+
+
 def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 	"""
 	@param string:
@@ -91,18 +127,12 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 
 	if debugMode:
 
-		offset = string.find("X-Plex-Token")
-		if not string.find("X-Plex-Token") == -1:
-			steps = 8
-			start = offset + 13
-			end = start + steps
-			new_string = f"{string[0:start]}********{string[end:]}"
-			string = new_string
+		string = maskSecrets(string)
 
 		if obfuscate is True:
-			string = string[:-steps]
-			for i in range(steps):
-				string += "*"
+			# only the name stays readable, also with a short password
+			head, sep, value = string.partition(": ")
+			string = f"{head}{sep}********" if sep else "********"
 
 		if parent is None:
 			out = str(string)
@@ -218,6 +248,39 @@ def runInThread(work, onDone, screen=None):
 	thread.start()
 
 	printl2("", "__common__::runInThread", "C")
+
+#===============================================================================
+#
+#===============================================================================
+
+
+def downloadToFile(url, target, headers=None, onDone=None, screen=None):
+	"""
+	Load a picture in a worker thread. The file appears under its name only
+	when it is complete: half a cover used to stay in the cache for good.
+
+	@param onDone: callable(target, error) executed on the main loop
+	"""
+	def work():
+		part = f"{target}.{uuid.uuid4().hex[:8]}.part"
+		try:
+			with urlopen(Request(url, headers=headers or {}), timeout=20, context=getSslContext(urlparse(url).netloc)) as response, open(part, "wb") as localFile:
+				shutil.copyfileobj(response, localFile)
+			if not os.path.getsize(part):
+				raise ValueError("empty answer")
+			os.replace(part, target)
+		finally:
+			if os.path.exists(part):
+				os.remove(part)
+		return target
+
+	def deliver(result, error):
+		if error is not None:
+			printl2(f"download failed: {error}", "__common__::downloadToFile", "W")
+		if onDone is not None:
+			onDone(target, error)
+
+	runInThread(work, deliver, screen)
 
 #===============================================================================
 #

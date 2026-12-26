@@ -189,7 +189,7 @@ class DPS_ViewShows(DP_View):
 			self.resetPoster = False
 			self.resetBackdrop = False
 
-			if self.fastScroll == False or self.showMedia == True:
+			if not self.fastScroll or self.showMedia:
 				# handle all pixmaps
 				self.handlePopularityPixmaps()
 				self.handleCodecPixmaps()

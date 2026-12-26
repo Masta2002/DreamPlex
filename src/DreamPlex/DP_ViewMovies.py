@@ -103,7 +103,7 @@ class DPS_ViewMovies(DP_View):
 		self["audioCodec"].setText(self.mediaDataArr.get("audioCodec", " - "))
 		self["file"].setText(encodeThat(self.parts.get("file", " - ")))
 
-		if self.fastScroll == False or self.showMedia == True:
+		if not self.fastScroll or self.showMedia:
 			# handle all pixmaps
 			self.handlePopularityPixmaps()
 			self.handleCodecPixmaps()

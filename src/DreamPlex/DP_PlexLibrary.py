@@ -34,7 +34,7 @@ import pickle
 
 try:
 	from http.client import HTTPConnection, HTTPSConnection
-except:
+except Exception:
 	from httplib import HTTPConnection, HTTPSConnection
 
 from urllib.parse import quote_plus, unquote, urljoin
@@ -49,7 +49,7 @@ from Tools.Directories import fileExists, copyfile
 from Screens.Screen import Screen
 
 from .__plugin__ import getPlugin, Plugin
-from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, encodeThat, getUUID, newPlaybackId, revokeCacheFiles, boxSupportsHdr, callOnMainLoop
+from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, encodeThat, getUUID, newPlaybackId, revokeCacheFiles, boxSupportsHdr, callOnMainLoop, getSslContext
 from . import _, defaultPluginFolderPath  # _ is translation
 
 from xml.etree import ElementTree as etree
@@ -1473,7 +1473,7 @@ class PlexLibrary(Screen):
 			fd.close()
 			printl("section chache data loaded", self, "D")
 			self.sectionCacheLoaded = True
-		except:
+		except Exception:
 			printl("section chache data not loaded", self, "D")
 			self.g_sectionCache = {}
 
@@ -1765,13 +1765,13 @@ class PlexLibrary(Screen):
 		base64string = base64string.decode()
 
 		myplex_header = getPlexHeader(self.g_sessionID)
-		myplex_header['Authorization'] = "Basic %s" % base64string
+		myplex_header['Authorization'] = f"Basic {base64string}"
 		myplex_header['X-Plex-Username'] = self.g_myplex_username
 
 		# same as getXmlTreeFromPlex: a plex.tv HTTPS failure (network or an
 		# old box's OpenSSL) must not crash the login, just report no token
 		try:
-			conn = HTTPSConnection(PLEXTV_SERVER, timeout=20, port=443, context=ssl._create_unverified_context())
+			conn = HTTPSConnection(PLEXTV_SERVER, timeout=20, port=443, context=getSslContext(PLEXTV_SERVER))
 			conn.request(url="/users/sign_in.xml", method="POST", headers=myplex_header)
 			data = conn.getresponse()
 			response = data.read()
@@ -1858,9 +1858,7 @@ class PlexLibrary(Screen):
 				self.urlPath = urlPath
 
 				if currentUrl.startswith("https"):
-					# same trust model as getXmlTreeFromPlex: local boxes
-					# have no CA store for the PMS certificate
-					conn = HTTPSConnection(server, timeout=30, context=ssl._create_unverified_context())
+					conn = HTTPSConnection(server, timeout=30, context=getSslContext(server))
 				else:
 					conn = HTTPConnection(server, timeout=30)
 
@@ -2121,7 +2119,7 @@ class PlexLibrary(Screen):
 
 			printl("", self, "C")
 			return f"file:{myFile}"
-		except:
+		except Exception:
 			self.locations += f"{myFile}\n"
 			printl("", self, "C")
 			return False
@@ -2165,7 +2163,7 @@ class PlexLibrary(Screen):
 		printl(f"server +  myId: {server} / {myId}", self, "D")
 
 		tree = self.getStreamDataById(server, myId)
-		if tree == None:
+		if tree is None:
 			printl("error getStreamDataById is None", self, "D")
 			return {}
 
@@ -2175,7 +2173,7 @@ class PlexLibrary(Screen):
 		for part in fromParts:
 			try:
 				partitem = part.get('id'), part.get('file')
-			except:
+			except Exception:
 				pass
 
 		tags = tree.iter('Stream')
@@ -2218,7 +2216,7 @@ class PlexLibrary(Screen):
 									'partid': partitem[0]
 							}
 						printl(f"selectedSubtitle = {selectedSubtitle}", self, "D")
-				except:
+				except Exception:
 					printl("Unable to read subtitles due to XML parsing error", self, "E")
 
 		printl("", self, "C")
@@ -2238,7 +2236,7 @@ class PlexLibrary(Screen):
 		subtitlesList = []
 
 		tree = self.getStreamDataById(server, myId)
-		if tree == None:
+		if tree is None:
 			printl("error getStreamDataById is None", self, "D")
 			return {}
 
@@ -2248,15 +2246,15 @@ class PlexLibrary(Screen):
 		for part in fromParts:
 			try:
 				partitem = part.get('id'), part.get('file')
-			except:
+			except Exception:
 				pass
 
 		tags = tree.iter('Stream')
 
 		subtitle = {'id': 0,
-		                'language': "None",
+				'language': "None",
 						'partid': partitem[0],
-		                'forced': False
+				'forced': False
 					}
 
 		subtitlesList.append(subtitle)
@@ -2297,7 +2295,7 @@ class PlexLibrary(Screen):
 					printl(f"subtitle = {subtitle}", self, "D")
 
 					subtitlesList.append(subtitle)
-				except:
+				except Exception:
 					printl("Unable to set subtitles due to XML parsing error", self, "E")
 					pass
 
@@ -2320,7 +2318,7 @@ class PlexLibrary(Screen):
 		audioList = []
 
 		tree = self.getStreamDataById(server, myId)
-		if tree == None:
+		if tree is None:
 			printl("error getStreamDataById is None", self, "D")
 			return []
 
@@ -2330,7 +2328,7 @@ class PlexLibrary(Screen):
 		for part in fromParts:
 			try:
 				partitem = part.get('id'), part.get('file')
-			except:
+			except Exception:
 				pass
 
 		tags = tree.iter('Stream')
@@ -2349,7 +2347,7 @@ class PlexLibrary(Screen):
 								}
 
 					audioList.append(audio)
-				except:
+				except Exception:
 					printl("Unable to set audio due to XML parsing error", self, "E")
 					pass
 
@@ -2446,7 +2444,7 @@ class PlexLibrary(Screen):
 									bits = part.get('key'), f"{video.get('type')}: {video.get('title')} ({media.get('width')}x{media.get('height')})", part.get('container'), video.get("type"), video.get("duration")
 									parts.append(bits)
 									partsCount += 1
-								except:
+								except Exception:
 									pass
 				except Exception:
 					pass
@@ -2460,7 +2458,7 @@ class PlexLibrary(Screen):
 						bits = part.get('key'), part.get('file'), part.get('container'), part.get('size'), part.get('duration')
 						parts.append(bits)
 						partsCount += 1
-					except:
+					except Exception:
 						pass
 
 					if myType == "Video":
@@ -2483,7 +2481,7 @@ class PlexLibrary(Screen):
 											printl(f"Found preferred audio id: {stream['id']}", self, "I")
 											audio = stream
 											selectedAudioOffset = audioOffset
-									except:
+									except Exception:
 										pass
 
 								elif stream['streamType'] == '3':  # subtitle
@@ -2493,7 +2491,7 @@ class PlexLibrary(Screen):
 											printl(f"Found external subtitles id : {stream['id']}", self, "I")
 											external = stream
 											external['key'] = f"{self.http}://{server}{external['key']}"
-									except:
+									except Exception:
 										#Otherwise it's probably embedded
 										try:
 											if stream['selected'] == "1":
@@ -2501,7 +2499,7 @@ class PlexLibrary(Screen):
 												subCount += 1
 												subtitle = stream
 												selectedSubOffset = subOffset
-										except:
+										except Exception:
 											pass
 						else:
 								printl("Stream selection is set OFF", self, "I")
@@ -2835,7 +2833,7 @@ class PlexLibrary(Screen):
 				printl(f"extension {extension}", self, "D")
 				printl(f"myFile {myFile}", self, "D")
 
-				if self.g_setSubtitleById_None == True:
+				if self.g_setSubtitleById_None is True:
 					printl(f"mh: skipping external forced subs check becase g_setSubtitleById_None={self.g_setSubtitleById_None}", self, "D")
 				else:
 					#mh: look for forced subs
@@ -2871,7 +2869,7 @@ class PlexLibrary(Screen):
 
 		try:
 			resume = int(int(self.streams['videoData']['viewOffset']))
-		except:
+		except Exception:
 			resume = 0
 
 		printl(f"Resume has been set to {resume}", self, "I")
@@ -2929,7 +2927,7 @@ class PlexLibrary(Screen):
 				printl("mh: using found forced temp subtitle file: ", str(subtitleFileTemp), self, "D")
 				playerData["subtitleFileTemp"] = subtitleFileTemp
 				playerData["usingExtForcedSubs"] = True
-			elif subtitleFileTemp != None:
+			elif subtitleFileTemp is not None:
 				printl("mh: using found temp subtitle file", self, "D")
 				playerData["subtitleFileTemp"] = subtitleFileTemp
 			printl(f"mh: subtitleFileTemp={subtitleFileTemp}", self, "D")
@@ -2969,7 +2967,7 @@ class PlexLibrary(Screen):
 					if audio['selected'] == "1":
 						printl(f"Found preferred language at index {stream['audioOffset']}", self, "I")
 						printl("Audio set", self, "I")
-				except:
+				except Exception:
 					pass
 
 		#Try and set embedded subtitles
@@ -2984,7 +2982,7 @@ class PlexLibrary(Screen):
 					return True
 				else:
 					printl("No embedded subtitles to set", self, "I")
-			except:
+			except Exception:
 				printl("Unable to set subtitles", self, "I")
 
 		if self.g_streamControl == "1" or self.g_streamControl == "2":
@@ -3005,12 +3003,12 @@ class PlexLibrary(Screen):
 							printl("mh: setting external", self, "D")
 							printl("", self, "C")
 							return True
-					except:
+					except Exception:
 						#printl("mh: 333", self , "D")
 						pass
 				else:
 					printl("No external subtitles available. Will turn off subs", self, "I")
-			except:
+			except Exception:
 				printl("No External subs to set", self, "I")
 
 		printl("", self, "C")
@@ -3052,7 +3050,7 @@ class PlexLibrary(Screen):
 		lastException = None
 		for attempt in range(2):
 			try:
-				conn = HTTPSConnection(PLEXTV_SERVER, timeout=8, port=443, context=ssl._create_unverified_context())
+				conn = HTTPSConnection(PLEXTV_SERVER, timeout=8, port=443, context=getSslContext(PLEXTV_SERVER))
 				conn.request(url=url, method=requestType, headers=myplex_header)
 				data = conn.getresponse()
 				response = data.read()
@@ -3454,7 +3452,7 @@ class PlexLibrary(Screen):
 		printl("", self, "C")
 		try:
 			return self.g_myplex_accessTokenDict[server]["hToken"]
-		except:
+		except Exception:
 			revokeCacheFiles()
 			return None
 
@@ -3467,7 +3465,7 @@ class PlexLibrary(Screen):
 		printl("", self, "C")
 		try:
 			return self.g_myplex_accessTokenDict[server]["aToken"]
-		except:
+		except Exception:
 			revokeCacheFiles()
 			return None
 
@@ -3533,7 +3531,7 @@ class PlexLibrary(Screen):
 		printl("", self, "C")
 		try:
 			return self.g_myplex_accessTokenDict[server]["uToken"]
-		except:
+		except Exception:
 			revokeCacheFiles()
 			return None
 
@@ -3744,7 +3742,7 @@ class PlexLibrary(Screen):
 			streamPath = "video/:/transcode/universal"
 			streamFile = 'start.m3u8'
 			transcode.append(f"path={quote_plus('http://127.0.0.1:32400')}{quote_plus(self.urlPath)}")
-			transcode.append("session=%s" % session)
+			transcode.append(f"session={session}")
 			transcode.append("protocol=hls")
 			transcode.append("offset=0")
 			transcode.append("3g=0")
@@ -3767,10 +3765,10 @@ class PlexLibrary(Screen):
 			streamPath = "video/:/transcode/segmented"
 			streamFile = 'start.m3u8'
 			transcode.append("identifier=com.plexapp.plugins.library")
-			transcode.append("ratingKey=%s" % myID)
+			transcode.append(f"ratingKey={myID}")
 			transcode.append("offset=0")
 			transcode.append("quality=%d" % int(self.serverConfig_quality))
-			transcode.append("session=%s" % session)
+			transcode.append(f"session={session}")
 			transcode.append("secondsPerSegment=%d" % int(self.g_segments))
 			transcode.append(f"url={quote_plus('http://127.0.0.1:32400/')}{quote_plus(filename)}")
 			transcode.append(f"key={quote_plus('http://127.0.0.1:32400/library/metadata/')}{myID}")
@@ -3807,7 +3805,7 @@ class PlexLibrary(Screen):
 
 		urls = []
 		try:
-			resp = urlopen(req)
+			resp = urlopen(req, timeout=30, context=getSslContext(server))
 			try:
 				payload = resp.read()
 			finally:

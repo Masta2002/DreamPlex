@@ -142,7 +142,7 @@ class HttpDeamon(Thread):
 			self.client = PlexGdm()
 			self.client.setClientDetails()
 			self.client.start_registration()
-		except:
+		except Exception:
 			self.deamonState = False
 			return
 
