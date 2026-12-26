@@ -83,7 +83,7 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="config" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
-                <widget name="HelpWindow" position="907,1080" size="1,1" conditional="HelpWindow" />
+                <widget name="HelpWindow" position="907,1020" size="1,1" conditional="HelpWindow" />
                 <widget source="help" render="Label" position="107,1020" size="787,200" font="youvix-r;29" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
         <widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_WQHD/buttons/btn_green-fs8.png" position="107,1375" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_greenText" position="160,1377" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
@@ -112,7 +112,7 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="header" position="907,212" size="1547,51" font="youvix-r;43" foregroundColor="#00ff1919" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="3"/>
-                <widget name="content" foregroundColorSelected="#00ffffff" position="907,280" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+                <widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="907,280" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
     </screen>
         <screen name="DPS_Server" position="0,0" size="2560,1440" resolution="2560,1440" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
         		<eLabel text="DreamPlex" position="113,7" size="400,60" font="youvix-r;53" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
@@ -184,7 +184,7 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="config" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
-                <widget name="HelpWindow" position="907,1080" size="1,1" conditional="HelpWindow" />
+                <widget name="HelpWindow" position="907,1020" size="1,1" conditional="HelpWindow" />
                 <widget source="help" render="Label" position="107,1020" size="787,200" font="youvix-r;29" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
                 <widget name="btn_red" position="107,1315" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_redText" position="160,1316" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
@@ -218,7 +218,7 @@
 		<widget source="global.CurrentTime" render="Label" position="2427,0" size="133,67" font="youvix-r;35" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
-                <widget name="content" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+                <widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
 		        <widget name="btn_red" position="107,1315" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_redText" position="160,1316" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_green" position="107,1375" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
@@ -278,7 +278,7 @@
 		<widget source="global.CurrentTime" render="Label" position="2427,0" size="133,67" font="youvix-r;35" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
-                <widget name="content" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+                <widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
                 <widget name="btn_red" position="107,1315" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_redText" position="160,1316" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_green" position="107,1375" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>

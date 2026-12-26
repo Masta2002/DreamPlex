@@ -89,7 +89,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="33,53" size="1227,533" transparent="1" font="OpenSans; 21" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" />
-    <widget name="HelpWindow" position="33,517" size="1,1" conditional="HelpWindow" />
+    <widget name="HelpWindow" position="33,487" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/hintbox.png" position="27,593" zPosition="1" size="1240,87" transparent="0" />
     <widget source="help" render="Label" position="37,600" size="1227,80" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -107,7 +107,7 @@
     <!-- header -->
     <widget name="header" zPosition="3" position="27,53" size="1227,33" transparent="1" backgroundColor="background" font="OpenSans; 21" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="27,100" size="1227,580" transparent="1" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" font="Regular; 21" />
+    <widget name="content" valign="center" zPosition="3" position="27,100" size="1227,580" transparent="1" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" font="Regular; 21" />
   </screen>
   <!-- DPS_Server -->
   <screen name="DPS_Server" position="0,0" size="1280,720" resolution="1280,720" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -157,7 +157,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="33,53" size="1227,533" transparent="1" font="OpenSans; 20" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" />
-    <widget name="HelpWindow" position="33,517" size="1,1" conditional="HelpWindow" />
+    <widget name="HelpWindow" position="33,487" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/hintbox.png" position="27,593" zPosition="1" size="1240,87" transparent="0" />
     <widget source="help" render="Label" position="37,600" size="1227,80" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -178,7 +178,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="24,5" size="856,28" font="OpenSans; 20" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="33,53" size="1227,600" transparent="1" font="OpenSans; 20" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" />
+    <widget name="content" valign="center" zPosition="3" position="33,53" size="1227,600" transparent="1" font="OpenSans; 20" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
@@ -212,7 +212,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="24,5" size="856,28" font="OpenSans; 20" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="33,53" size="1227,600" transparent="1" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" font="OpenSans; 20" />
+    <widget name="content" valign="center" zPosition="3" position="33,53" size="1227,600" transparent="1" itemHeight="27" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_HD/images/sel_bg.png" font="OpenSans; 20" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
@@ -394,6 +394,7 @@
     <widget name="L2" position="1209,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L3" position="1224,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L4" position="1239,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <eLabel position="473,684" size="787,32" zPosition="1" backgroundColor="#40080c10" />
     <widget name="btn_red" position="480,687" size="20,27" zPosition="6" alphatest="blend" />
     <widget name="btn_redText" position="505,687" size="131,27" zPosition="6" font="OpenSans; 15" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
     <widget name="btn_green" position="663,687" size="20,27" zPosition="6" alphatest="blend" />
@@ -508,6 +509,7 @@
     <widget name="L2" position="1209,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L3" position="1224,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L4" position="1239,88" size="15,17" zPosition="10" font="OpenSans; 12" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <eLabel position="473,684" size="787,32" zPosition="1" backgroundColor="#40080c10" />
     <widget name="btn_red" position="480,687" size="20,27" zPosition="6" alphatest="blend" />
     <widget name="btn_redText" position="505,687" size="131,27" zPosition="6" font="OpenSans; 15" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
     <widget name="btn_green" position="663,687" size="20,27" zPosition="6" alphatest="blend" />

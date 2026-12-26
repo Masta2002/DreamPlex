@@ -128,9 +128,16 @@ class TestTheMenu(_Settings):
 		self.assertTrue(menu.g_horizontal_menu)
 		self.choose("menuLeft", True)
 		menuLeft.apply(menu, "DPS_ServerMenuLeft", hasUser=True)
-		self.assertEqual((menu.g_horizontal_menu, menu.miniTv, menu.skinName, menu.width, menu.height), (False, True, ["DPS_ServerMenuLeft"], 720, 405))
+		self.assertEqual((menu.g_horizontal_menu, menu.miniTv, menu.skinName, menu.width, menu.height), (False, True, ["DPS_ServerMenuLeft"], 544, 306))
 		names = [x.get("name") or x.get("source") for x in ElementTree.fromstring(menu.skin).iter("widget")]
-		self.assertEqual(names, ["Title", "global.CurrentTime", "menu", "miniTv", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText"])
+		self.assertEqual(names, ["Title", "global.CurrentTime", "menu", "miniTv", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText", "heroFrame", "heroPoster", "heroKind", "heroProgress", "heroTitle", "heroMeta", "heroSummary", "heroKey"])
+		self.choose("heroBanner", False)
+		menuLeft.apply(menu, "DPS_ServerMenuLeft", hasUser=True)
+		self.assertEqual((menu.width, menu.height), (720, 405))
+		self.assertNotIn("hero", menu.skin)
+		self.choose("heroBanner", True)
+		menuLeft.apply(menu, "DPS_MainMenuLeft")
+		self.assertNotIn("hero", menu.skin)
 
 
 class _Size(object):

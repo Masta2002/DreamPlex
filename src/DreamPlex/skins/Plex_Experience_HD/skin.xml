@@ -14,7 +14,7 @@
 		<screen name="DPS_About" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-2.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="133,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
 				<widget name="leftText" position="116,125" size="356,456" font="youvix-r;19" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
 				<widget name="rightText" position="543,125" size="390,457" font="youvix-r;19" foregroundColor="#CC7C19" backgroundColor="#30000000" transparent="1" zPosition="3"/>
 				<widget name="qrcode" zPosition="3" position="947,125" size="160,160" conditional="qrcode" />
@@ -22,9 +22,9 @@
 		<screen name="DPS_Settings" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-2.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="133,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="config" foregroundColorSelected="#00ffffff" position="543,125" size="627,447" font="DefaultCaps;17" itemHeight="40" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/SelectionBar-940.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
-				<widget name="HelpWindow" position="543,502" size="1,1" conditional="HelpWindow" />
+				<widget name="HelpWindow" position="543,472" size="1,1" conditional="HelpWindow" />
 				<widget source="help" render="Label" position="116,125" size="356,456" font="youvix-r;19" foregroundColor="#999900" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
 		<widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/buttons/btn_green-fs8.png" position="53,687" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_greenText" position="80,689" size="179,23" font="youvix-r;16" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
@@ -32,14 +32,14 @@
 		<screen name="DPS_SystemCheck" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 		<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="267,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="header" position="340,143" size="773,23" font="youvix-r;19" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
-		<widget name="content" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+		<widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
 	</screen>
 		<screen name="DPS_Server" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 		<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="133,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="header" position="340,143" size="773,23" font="youvix-r;19" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
 				<widget name="columnHeader" position="340,185" size="773,23" font="youvix-r;16" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="4"/>
 				<widget source="entryList" render="Listbox" foregroundColorSelected="#00ffffff" position="340,221" size="773,300" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1">
@@ -66,9 +66,9 @@
 		<screen name="DPS_ServerConfig" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-2.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="133,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="config" foregroundColorSelected="#00ffffff" position="543,125" size="627,447" font="DefaultCaps;17" itemHeight="40" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/SelectionBar-940.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
-				<widget name="HelpWindow" position="543,502" size="1,1" conditional="HelpWindow" />
+				<widget name="HelpWindow" position="543,472" size="1,1" conditional="HelpWindow" />
 				<widget source="help" render="Label" position="116,125" size="356,456" font="youvix-r;19" foregroundColor="#999900" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
 				<widget name="btn_red" position="1227,567" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_redText" position="1000,567" size="210,23" font="youvix-r;16" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
@@ -82,8 +82,8 @@
 		<screen name="DPS_Mappings" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="267,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
-				<widget name="content" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+				<widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
 				<widget name="btn_red" position="1227,567" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_redText" position="1000,567" size="210,23" font="youvix-r;16" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
 		<widget name="btn_green" position="1227,600" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
@@ -92,8 +92,8 @@
 	<screen name="DPS_Users" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="267,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
-				<widget name="content" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
+				<widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="340,185" size="773,500" font="youvix-r;19" itemHeight="33" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_HD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
 				<widget name="btn_red" position="1227,567" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_redText" position="1000,567" size="210,23" font="youvix-r;16" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
 		<widget name="btn_green" position="1227,600" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
@@ -113,7 +113,7 @@
 		<screen name="DPS_Syncer" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-3.jpg" alphatest="blend" zPosition="-1"/>
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
-		<widget source="Title" render="Label" position="241,40" size="267,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
+		<widget source="Title" render="Label" position="241,40" size="733,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
 				<widget name="output" position="339,173" size="773,245" font="youvix-r;17" itemHeight="27" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="1"/>
 		<widget name="progress" position="339,417" size="773,122" font="youvix-r;19" foregroundColor="#003499cc" backgroundColor="#30000000" transparent="1" halign="left" valign="center" zPosition="15"/>
 				<widget name="btn_red" position="1227,567" size="23,23" alphatest="blend" transparent="1" zPosition="1"/>
@@ -156,13 +156,13 @@
             </convert>
 		</widget>
 		<widget name="shortDescription" position="621,177" size="341,358" font="Default;19" foregroundColor="#F0F3FC" transparent="1" backgroundColor="#30000000" zPosition="99" halign="left"/>
-		<widget name="durationLabel" position="633,87" size="107,23" font="DefaultCaps;19" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+		<widget name="durationLabel" position="633,87" size="107,23" font="DefaultCaps;19" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="duration" position="733,87" size="107,23" font="DefaultCaps;19" foregroundColor="#F0F3FC" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
-		<widget name="castLabel" position="633,115" size="57,23" font="DefaultCaps;19" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
-		<widget name="cast" position="693,115" size="254,47" font="Default;17" noWrap="0" foregroundColor="#F0F3FC" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="top"/>
-		<widget name="paginationLabel" position="461,54" size="67,23" font="DefaultCaps;19" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
-		<widget name="pagination" position="543,54" size="53,23" font="DefaultCaps;19" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
-		<widget name="title" position="633,115" size="323,47" font="DefaultCaps;19" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="12" halign="left" valign="center"/>
+		<widget name="castLabel" position="633,115" size="97,23" font="DefaultCaps;19" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+		<widget name="cast" position="733,115" size="223,47" font="Default;17" noWrap="0" foregroundColor="#F0F3FC" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="top"/>
+		<widget name="paginationLabel" position="461,54" size="67,23" font="DefaultCaps;19" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+		<widget name="pagination" position="543,54" size="53,23" font="DefaultCaps;19" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+		<widget name="title" position="633,115" size="323,47" font="DefaultCaps;19" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="12" halign="left" valign="center"/>
 				<widget name="number_key_popup" position="299,57" size="50,53" font="DefaultCaps;47" foregroundColor="#003499cc" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="51"/>
 		<widget name="L1" position="477,76" size="20,23" font="DefaultCaps;16" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="11"/>
 		<widget name="L2" position="497,76" size="20,23" font="DefaultCaps;16" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="11"/>

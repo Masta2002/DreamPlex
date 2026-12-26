@@ -19,6 +19,7 @@ You should have received a copy of the GNU General Public License
 """
 from enigma import eTimer
 
+from Components.config import config
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Components.ProgressBar import ProgressBar
@@ -33,8 +34,8 @@ class HeroBanner:
 	Suggestions in the menu of a server that take turns: what was started, then
 	what is new. After an idea of the skin Carousel.
 
-	For skinners: only a skin with "heroTitle" in DPS_ServerMenu has it. The
-	others are "heroPoster" (Pixmap), "heroMeta", "heroSummary", "heroKind",
+	For skinners: only a skin with "heroTitle" in DPS_ServerMenu has it, and the
+	menus as a list on the left (DP_MenuLeft). The others are "heroPoster" (Pixmap), "heroMeta", "heroSummary", "heroKind",
 	"heroKey" (Label, for the blue key), "heroBack" (Label, behind all of it),
 	"heroFrame" (Label, shown while OK belongs to the banner) and "heroProgress"
 	(progress).
@@ -78,7 +79,7 @@ class HeroBanner:
 		"""@param menu: entries of the server, the first library says where it is"""
 		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value
 		address = next((x[3].get("address") for x in menu if len(x) > 3 and isinstance(x[3], dict) and x[3].get("isSectionRoot") and x[3].get("address")), None)
-		if address and user != self.askedFor and self.isInSkin():
+		if address and user != self.askedFor and self.isInSkin() and config.plugins.dreamplex.heroBanner.value:
 			self.askedFor = user
 			runInThread(lambda: self.fetch(plexInstance, address), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
 

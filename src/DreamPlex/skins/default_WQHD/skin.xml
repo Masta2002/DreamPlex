@@ -106,7 +106,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 43" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
-    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
+    <widget name="HelpWindow" position="67,973" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -124,7 +124,7 @@
     <!-- header -->
     <widget name="header" zPosition="3" position="53,107" size="2453,67" transparent="1" backgroundColor="background" font="OpenSans; 43" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="53,200" size="2453,1160" transparent="1" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" font="Regular; 43" />
+    <widget name="content" valign="center" zPosition="3" position="53,200" size="2453,1160" transparent="1" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" font="Regular; 43" />
   </screen>
   <!-- DPS_Server -->
   <screen name="DPS_Server" position="0,0" size="2560,1440" resolution="2560,1440" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -174,7 +174,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 40" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
-    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
+    <widget name="HelpWindow" position="67,973" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -195,7 +195,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="48,11" size="1712,56" font="OpenSans; 40" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="67,107" size="2453,1200" transparent="1" font="OpenSans; 40" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
+    <widget name="content" valign="center" zPosition="3" position="67,107" size="2453,1200" transparent="1" font="OpenSans; 40" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
@@ -229,7 +229,7 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="48,11" size="1712,56" font="OpenSans; 40" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
-    <widget name="content" zPosition="3" position="67,107" size="2453,1200" transparent="1" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" font="OpenSans; 40" />
+    <widget name="content" valign="center" zPosition="3" position="67,107" size="2453,1200" transparent="1" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" font="OpenSans; 40" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->

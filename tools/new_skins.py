@@ -58,12 +58,12 @@ def frame(box, color):
 	return [area(z, color, 0) for z in ((x, y, width, 2), (x, y + height - 2, width, 2), (x, y, 2, height), (x + width - 2, y, 2, height))]
 
 
-def drawBar(path, size, color):
-	"""For the selected row, fades out to the right."""
-	bar = Image.new("RGBA", size)
+def drawBar(path, size, color, ground):
+	"""For the selected row, fades out to the right. Enigma2 leaves out what is half transparent, so it is mixed with the ground here."""
+	bar = Image.new("RGB", size)
 	for x in range(size[0]):
-		ImageDraw.Draw(bar).line((x, 0, x, size[1]), fill=color + (int(130 - 100 * x / size[0]),))
-	ImageDraw.Draw(bar).rectangle((0, 0, 5, size[1]), fill=color + (255,))
+		ImageDraw.Draw(bar).line((x, 0, x, size[1]), fill=tuple(int(under + (over - under) * (130 - 100 * x / size[0]) / 255) for over, under in zip(color, ground)))
+	ImageDraw.Draw(bar).rectangle((0, 0, 5, size[1]), fill=color)
 	bar.save(path, optimize=True)
 
 
@@ -159,13 +159,14 @@ class Carousel:
 		write(self.NAME, "params", params)
 		folder = join(SKINS, self.NAME, "images")
 		assert isfile(join(folder, "hero_filler.png")), "the picture from the pull request"
-		drawBar(join(folder, "focus_list.png"), (460, 80), (230, 148, 5))
-		drawBar(join(folder, "focus_server.png"), (460, 58), (230, 148, 5))
+		drawBar(join(folder, "focus_list.png"), (460, 80), (230, 148, 5), (33, 33, 33))
+		drawBar(join(folder, "focus_server.png"), (460, 58), (230, 148, 5), (33, 33, 33))
 
 
 class Glass:
 	NAME = "Glass_FHD"
 	PANEL, LINE, ACCENT = "#40080c10", "#0050606a", "#0040c4d8"
+	SELECTED = "#1d5866"
 
 	def __init__(self):
 		self.images = f"{BOX}/{self.NAME}/images"
@@ -182,7 +183,7 @@ class Glass:
 		return self.panel((40, 30, 640, height)) + [area((40, 30, 6, height), self.ACCENT, 1), title, area((62, 106, 596, 2), self.LINE, 1)]
 
 	def getKeys(self):
-		keys = []
+		keys = [area((710, 1026, 1180, 48), self.PANEL, 1)]  # the picture behind it can be white
 		for x, width, color in ((720, 235, "red"), (995, 200, "green"), (1235, 225, "yellow"), (1500, 373, "blue")):  # the texts of blue are the longest
 			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1030, width - 38, 40), 23, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
 		return keys
@@ -265,7 +266,7 @@ class Glass:
 			skin = skin.replace(f"{DEFAULT}/images/{name}.png", f"{self.images}/{name}.png")
 		skin = skin.replace('name="bernstein" value="#00f0a30a"', f'name="bernstein" value="{self.ACCENT}"')
 		write(self.NAME, "skin.xml", skin)
-		params = read("default_FHD", "params").replace('type="horizontal"', 'type="vertical"').replace("#e69405", self.ACCENT[0] + self.ACCENT[3:])
+		params = read("default_FHD", "params").replace('type="horizontal"', 'type="vertical"').replace("#e69405", self.ACCENT[0] + self.ACCENT[3:]).replace("#af6f01", self.SELECTED)
 		params = reCompile(r'(<screen name="(?:main|server)_menu") miniTv="True" height="\d+" width="\d+"').sub(r'\1 miniTv="False"', params)
 		params = self.makeViews(params)
 		write(self.NAME, "params", params)
@@ -306,7 +307,7 @@ class Glass:
 		ImageDraw.Draw(box).rectangle((0, 0, 1859, 129), outline=(80, 96, 106), width=2)
 		box.save(join(folder, "hintbox.png"), optimize=True)
 		for name, size in (("focus_list", (628, 60)), ("focus_settings", (1840, 40))):
-			drawBar(join(folder, f"{name}.png"), size, accent)
+			drawBar(join(folder, f"{name}.png"), size, accent, (16, 24, 30))
 		Image.new("RGBA", (500, 8), accent + (255,)).save(join(folder, "progress-fs8.png"), optimize=True)
 		return ("background2", "hintbox", "focus_list", "focus_settings", "progress-fs8")
 

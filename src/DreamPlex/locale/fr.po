@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:34+0100\n"
+"POT-Creation-Date: 2026-12-26 21:29+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -362,6 +362,9 @@ msgid "> Always show the whole picture"
 msgstr ""
 
 msgid "> Audio track in the language of the receiver"
+msgstr ""
+
+msgid "> Banner with suggestions"
 msgstr ""
 
 msgid "> Boxname"
@@ -951,6 +954,9 @@ msgid "If server summarize is off you can here add additional information for be
 msgstr "Si le résumé du serveur est désactivé, vous pouvez ici ajouter des informations supplémentaires pour une meilleure vue d'ensemble."
 
 msgid "Image"
+msgstr ""
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
 msgstr ""
 
 msgid "Info:"
