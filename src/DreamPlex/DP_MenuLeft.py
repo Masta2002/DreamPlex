@@ -89,6 +89,8 @@ class MenuLeft:
 			screen.skinName = [name]
 			screen.skin = self.getSkin(name, hasUser)
 			screen.miniTv = True
+			if self.hasBanner(hasUser):
+				screen.onLayoutFinish.append(lambda: skinLook.showWholeLines(screen["heroSummary"], 17))
 			width, height = self.TV_ABOVE_BANNER if self.hasBanner(hasUser) else self.TV
 			screen.width, screen.height = width * size.width() // 1280, height * size.height() // 720
 

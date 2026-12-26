@@ -120,7 +120,7 @@ class TestTheMenu(_Settings):
 
 	def test_only_if_it_is_wanted(self):
 		class Menu(object):
-			g_horizontal_menu, miniTv = True, False
+			g_horizontal_menu, miniTv, onLayoutFinish = True, False, []
 
 		menu = Menu()
 		self.choose("menuLeft", False)

@@ -77,6 +77,15 @@ class eWidget(object):
 		pass
 
 
+class fontRenderClass(object):
+	@staticmethod
+	def getInstance():
+		return fontRenderClass()
+
+	def getLineHeight(self, font):
+		return 0
+
+
 class eListboxPythonMultiContent(object):
 	TYPE_TEXT = 0
 

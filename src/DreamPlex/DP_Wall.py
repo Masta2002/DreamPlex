@@ -313,6 +313,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		}, -1)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.reload)
+		self.onLayoutFinish.append(lambda: skinLook.showWholeLines(self["summary"], 20))
 		self.onClose.append(self.pictures.close)
 
 	def remember(self):
@@ -538,6 +539,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		self["list"].onSelectionChanged.append(self.showSelected)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.start)
+		self.onLayoutFinish.append(lambda: skinLook.showWholeLines(self["summary"], 20))
 		self.onClose.append(self.pictures.close)
 
 	def start(self):

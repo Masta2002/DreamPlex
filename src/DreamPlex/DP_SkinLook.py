@@ -23,6 +23,8 @@ You should have received a copy of the GNU General Public License
 from re import sub
 from xml.etree.ElementTree import tostring
 
+from enigma import eSize, fontRenderClass, getDesktop, gFont
+
 from skin import domScreens
 
 from .__common__ import getSkinHighlightedColor, getSkinSelectedColor
@@ -65,6 +67,14 @@ class SkinLook:
 			if color.startswith("#") and len(color) in (7, 9):
 				self.highlight = f"#00{color[-6:]}"
 			self.selected = f"#00{getSkinSelectedColor()[-6:]}"
+
+	def showWholeLines(self, widget, fontSize):
+		"""Shorter by the part of a line that is left below the last whole one. Each font has other lines."""
+		if widget.instance is not None:
+			size = widget.instance.size()
+			line = int(fontRenderClass.getInstance().getLineHeight(gFont(self.font, fontSize * getDesktop(0).size().height() // 720)))
+			if 0 < line < size.height():
+				widget.instance.resize(eSize(size.width(), size.height() // line * line))
 
 	def getBox(self, element):
 		try:

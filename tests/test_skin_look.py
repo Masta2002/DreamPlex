@@ -82,6 +82,18 @@ class TestEachSkin(unittest.TestCase):
 		useSkin(self, "Glass_FHD")
 		self.assertIn("#0040c4d8", getScreens()["wall"])
 
+	def test_no_half_line(self):
+		size = mock.Mock()
+		size.width.return_value, size.height.return_value = 1220, 100
+		widget = mock.Mock()
+		widget.instance.size.return_value = size
+		for line, expected in ((28, [mock.call(1220, 84)]), (0, []), (120, [])):
+			with mock.patch.object(look, "fontRenderClass", create=True) as fonts, mock.patch.object(look, "eSize") as newSize, mock.patch.object(look, "getDesktop") as desktop, mock.patch.object(look, "gFont"):
+				desktop.return_value.size.return_value.height.return_value = 1080
+				fonts.getInstance.return_value.getLineHeight.return_value = line
+				look.skinLook.showWholeLines(widget, 20)
+				self.assertEqual(newSize.mock_calls, expected)
+
 	def test_without_a_skin(self):
 		for xml in getScreens().values():
 			self.assertEqual(ElementTree.fromstring(xml).get("size"), "1280,720")
