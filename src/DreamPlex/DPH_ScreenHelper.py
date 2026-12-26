@@ -246,7 +246,12 @@ class DPH_SettingsGroups:
 			rows = [x[0] for x in groups]
 		self["config"].list = rows
 		self["config"].l.setList(rows)
-		self.setTitle(self.group or self.settingsTitle)
+		title = self.settingsTitle
+		if self.group is not None:
+			# the keys "<" and ">" lead to the others
+			place = [x[0][0] for x in groups].index(self.group) + 1
+			title = f"{self.group}   < {place}/{len(groups)} >"
+		self.setTitle(title)
 
 	def showGroup(self, group, index=0):
 		self.group = group

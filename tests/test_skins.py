@@ -19,7 +19,7 @@ helpers.setup_environment()
 from DreamPlex.DP_View import DP_View  # noqa: E402
 
 SKINS = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "skins")
-MADE = ("Carousel", "Glass", "Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
+MADE = ("Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 LISTS = {"config", "content", "entryList", "filelist", "menu", "listview"}
 
 

@@ -24,7 +24,7 @@ from importlib.util import find_spec
 from os import W_OK, access
 from os.path import exists, getsize, isdir
 from platform import python_version
-from shutil import disk_usage
+from shutil import disk_usage, which
 from time import localtime
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -36,8 +36,9 @@ from Components.config import config
 from Components.SystemInfo import BoxInfo
 
 from . import _
-from .__common__ import convertSize, getSslContext, gstVideoSinkMissing, isAtHome, isServiceAppInstalled, logFile
+from .__common__ import convertSize, getSslContext, gstVideoSinkMissing, isAtHome, logFile
 from .DP_CleanUp import StoredFiles
+from .DP_Players import players
 
 
 class SystemInfo:
@@ -136,6 +137,10 @@ class SystemInfo:
 		lines.append((_("Log file"), f"{path}, {convertSize(getsize(path))}" if exists(path) else _("not written")))
 		return lines
 
+	def getMissingVideoTools(self):
+		"""The programs that make videos of the backdrops, all of them come with mjpegtools."""
+		return [x for x in ("jpeg2yuv", "mpeg2enc") if which(x) is None]
+
 	def getChecks(self, servers, folders, playerService, backdropVideos):
 		"""@return: list of (name, True if it is fine, what to do about it)"""
 		checks = [(_("Date and time"), localtime().tm_year >= 2026, _("The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."))]
@@ -151,9 +156,10 @@ class SystemInfo:
 		checks.append((_("Python library for pictures"), find_spec("PIL") is not None, _("Backdrop videos cannot be made without it. Install the package %s from the feed.") % "python3-pillow"))
 		if backdropVideos:
 			hasLibrary = any(exists(f"{x}/libshowiframe.so.0") for x in ("/usr/lib", "/usr/lib64"))
+			checks.append((_("Programs for backdrop videos"), not self.getMissingVideoTools(), _("Backdrop videos cannot be made without it. Install the package %s from the feed.") % "mjpegtools"))
 			checks.append((_("Backdrop videos"), hasLibrary, _("They cannot be shown without it. Install the package %s from the feed.") % "libshowiframe0"))
-		if playerService != "4097":
-			checks.append(("ServiceApp", isServiceAppInstalled(), _("It is chosen as the player and not installed. Install it from the feed or choose another player in the settings.")))
+		for name, isFine, package in players.getChecks(playerService):
+			checks.append((name, isFine, _("It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings.") % package))
 		if not servers:
 			checks.append((_("Server"), False, _("There is none yet. Add one at System > Server, blue searches for it.")))
 		for server in servers:

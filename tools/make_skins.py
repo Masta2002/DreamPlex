@@ -39,7 +39,7 @@ ICONS = (
 	("audio-pcm", "audio-aac", "audio-flac", "PCM"),
 	("aspect-2.20", "aspect-2.35", "aspect-2.35", "2.20"),
 )
-MADE = ("Carousel", "Glass", "Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")  # HD and WQHD
+MADE = ("Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")  # HD and WQHD
 WQHD = ("default", "BlueMod") + MADE
 WIDTHS = {"HD": 1280, "WQHD": 2560}
 

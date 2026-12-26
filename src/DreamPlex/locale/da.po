@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:04+0100\n"
+"POT-Creation-Date: 2026-12-26 22:28+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -227,6 +227,9 @@ msgid "/"
 msgstr ""
 
 msgid "1.5Mbps, 480p"
+msgstr ""
+
+msgid "100 % is as large as it fits."
 msgstr ""
 
 msgid "1024x768, 2mbps"
@@ -463,16 +466,60 @@ msgstr ""
 msgid "> Write debugfile"
 msgstr ""
 
+msgid ">> Alignment of the times"
+msgstr ""
+
+msgid ">> Color of the progress bar"
+msgstr ""
+
+msgid ">> Font size on the display"
+msgstr ""
+
+msgid ">> Frame of the progress bar"
+msgstr ""
+
+msgid ">> How often a title scrolls"
+msgstr ""
+
+msgid ">> Kind of picture"
+msgstr ""
+
+msgid ">> Lines between the times"
+msgstr ""
+
 msgid ">> Log Folder Path"
+msgstr ""
+
+msgid ">> Long titles on the display"
 msgstr ""
 
 msgid ">> Maximum size of the log file"
 msgstr ""
 
+msgid ">> Names above the times"
+msgstr ""
+
 msgid ">> Older log files to keep"
 msgstr ""
 
+#, python-format
+msgid ">> On the right, line %d"
+msgstr ""
+
+msgid ">> Own folder"
+msgstr ""
+
+msgid ">> Picture on the display"
+msgstr ""
+
 msgid ">> Play Themes in TV Shows"
+msgstr ""
+
+#, python-format
+msgid ">> Size of line %d"
+msgstr ""
+
+msgid ">> Times with seconds"
 msgstr ""
 
 msgid ">> Without hidden libraries"
@@ -482,6 +529,9 @@ msgid "A new dreamplex.log is started here at each start. /tmp is in the memory 
 msgstr ""
 
 msgid "A new file is started when this size is reached."
+msgstr ""
+
+msgid "A small text above each line, e.g. Remaining."
 msgstr ""
 
 msgid "Abort"
@@ -579,6 +629,9 @@ msgid "Backdrops"
 msgstr ""
 
 msgid "Background"
+msgstr ""
+
+msgid "Background picture"
 msgstr ""
 
 msgid "Banners"
@@ -714,6 +767,9 @@ msgstr ""
 msgid "DNS"
 msgstr ""
 
+msgid "Date"
+msgstr ""
+
 msgid "Date added"
 msgstr ""
 
@@ -766,6 +822,12 @@ msgstr ""
 msgid "Discover"
 msgstr ""
 
+msgid "Display Settings"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
 msgid "DreamPlex"
 msgstr ""
 
@@ -809,6 +871,9 @@ msgid "Enable only if needed. Slows down rapidly."
 msgstr ""
 
 msgid "Enable trailer function. Only works with PlexPass or YYTrailer plugin."
+msgstr ""
+
+msgid "Ends at"
 msgstr ""
 
 msgid "Enter the name of your box, e.g. Livingroom."
@@ -880,6 +945,12 @@ msgstr ""
 msgid "Folder for the cache"
 msgstr ""
 
+msgid "Folder for the logs of enigma2"
+msgstr ""
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr ""
+
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr ""
 
@@ -942,6 +1013,9 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr ""
+
 msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
 msgstr ""
 
@@ -957,7 +1031,8 @@ msgstr ""
 msgid "Invalid Location"
 msgstr ""
 
-msgid "It is chosen as the player and not installed. Install it from the feed or choose another player in the settings."
+#, python-format
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr ""
 
 msgid "It is made for a higher resolution than the skin of the receiver."
@@ -969,7 +1044,13 @@ msgstr ""
 msgid "It is on the watchlist now."
 msgstr ""
 
+msgid "Larger text leaves less room for the picture."
+msgstr ""
+
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr ""
+
+msgid "Length"
 msgstr ""
 
 msgid "Lists of the libraries"
@@ -1158,6 +1239,9 @@ msgstr ""
 msgid "Other view"
 msgstr ""
 
+msgid "Own folder"
+msgstr ""
+
 msgid "Pages:"
 msgstr ""
 
@@ -1198,6 +1282,9 @@ msgid "Play with another player"
 msgstr ""
 
 msgid "Playback Settings"
+msgstr ""
+
+msgid "Played"
 msgstr ""
 
 msgid "Player"
@@ -1253,10 +1340,16 @@ msgstr ""
 msgid "Port / e-mail"
 msgstr ""
 
+msgid "Poster"
+msgstr ""
+
 msgid "Poster wall"
 msgstr ""
 
 msgid "Posters"
+msgstr ""
+
+msgid "Press OK to choose the folder."
 msgstr ""
 
 msgid "Problem"
@@ -1269,6 +1362,9 @@ msgstr ""
 msgid ""
 "Process aborted.\n"
 "Press Exit to close."
+msgstr ""
+
+msgid "Programs for backdrop videos"
 msgstr ""
 
 msgid "Project page and help"
@@ -1323,6 +1419,9 @@ msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switch
 msgstr ""
 
 msgid "Reconnecting to background task ...\n"
+msgstr ""
+
+msgid "Remaining"
 msgstr ""
 
 msgid "Remote Settings"
@@ -1614,6 +1713,9 @@ msgid ""
 "%s"
 msgstr ""
 
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr ""
+
 msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
 msgstr ""
 
@@ -1656,6 +1758,17 @@ msgstr ""
 msgid ""
 "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
 "Install it from the feed and restart the interface."
+msgstr ""
+
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"Install the package %s from the feed.\n"
+"Press Exit to close."
+msgstr ""
+
+msgid "Then it stands still."
 msgstr ""
 
 msgid "There are no lyrics for this song."
@@ -1705,6 +1818,9 @@ msgid ""
 "This will download all media from the selected server.\n"
 "\n"
 "Additional to this we download the pictures in 1920x1080 for better fullscreen backdrops."
+msgstr ""
+
+msgid "Time"
 msgstr ""
 
 msgid "Toggle state to on/off to show this server in the list or not."
@@ -1801,7 +1917,13 @@ msgstr ""
 msgid "What do you want to delete? It is loaded again when it is needed."
 msgstr ""
 
+msgid "What happens with a title that does not fit."
+msgstr ""
+
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr ""
+
+msgid "Where the picture is, and how much room it gets."
 msgstr ""
 
 msgid "Without this option we just print to console."
@@ -1837,16 +1959,28 @@ msgstr ""
 msgid "backdrop video exists under the location "
 msgstr ""
 
-msgid "delete Media"
+msgid "beside the title"
 msgstr ""
 
-msgid "e.g. lcd4linux"
+msgid "blue"
+msgstr ""
+
+msgid "centered"
+msgstr ""
+
+msgid "cyan"
+msgstr ""
+
+msgid "delete Media"
 msgstr ""
 
 msgid "enabled"
 msgstr ""
 
 msgid "exteplayer3 only for DTS and TrueHD"
+msgstr ""
+
+msgid "extra large"
 msgstr ""
 
 msgid "fastScroll 'Off'"
@@ -1875,13 +2009,37 @@ msgstr ""
 msgid "get local auth Token"
 msgstr ""
 
+msgid "green"
+msgstr ""
+
+msgid "green to red"
+msgstr ""
+
+msgid "grey"
+msgstr ""
+
 msgid "internet"
 msgstr ""
 
 msgid "large"
 msgstr ""
 
+msgid "large, times on the right"
+msgstr ""
+
+msgid "large, title and times below"
+msgstr ""
+
+msgid "let it scroll"
+msgstr ""
+
+msgid "like the bar"
+msgstr ""
+
 msgid "local network"
+msgstr ""
+
+msgid "magenta"
 msgstr ""
 
 msgid "no"
@@ -1890,7 +2048,13 @@ msgstr ""
 msgid "no Data"
 msgstr ""
 
+msgid "no frame"
+msgstr ""
+
 msgid "no limit"
+msgstr ""
+
+msgid "no picture"
 msgstr ""
 
 msgid "normal"
@@ -1905,10 +2069,19 @@ msgstr ""
 msgid "not written"
 msgstr ""
 
+msgid "nothing"
+msgstr ""
+
 msgid "off"
 msgstr ""
 
 msgid "on"
+msgstr ""
+
+msgid "orange"
+msgstr ""
+
+msgid "page by page"
 msgstr ""
 
 #, python-format
@@ -1958,6 +2131,9 @@ msgstr ""
 msgid "press 'Text'"
 msgstr ""
 
+msgid "red"
+msgstr ""
+
 msgid "refresh Library"
 msgstr ""
 
@@ -1965,6 +2141,9 @@ msgid "resume 'Off'"
 msgstr ""
 
 msgid "resume 'On'"
+msgstr ""
+
+msgid "right"
 msgstr ""
 
 msgid "search library while playing"
@@ -1997,6 +2176,9 @@ msgstr ""
 msgid "small"
 msgstr ""
 
+msgid "smaller text"
+msgstr ""
+
 msgid "stop playback, return to library"
 msgstr ""
 
@@ -2012,7 +2194,16 @@ msgstr ""
 msgid "user"
 msgstr ""
 
+msgid "very large"
+msgstr ""
+
+msgid "white"
+msgstr ""
+
 msgid "with the id:"
+msgstr ""
+
+msgid "yellow"
 msgstr ""
 
 msgid "yes"

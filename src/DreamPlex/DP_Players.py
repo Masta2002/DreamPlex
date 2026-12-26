@@ -38,7 +38,7 @@ class Players:
 
 	DEFAULT, GSTPLAYER, EXTEPLAYER3 = 4097, 5001, 5002
 	ONLY_DTS = "5002dts"  # value of the setting: exteplayer3 for DTS and TrueHD, the rest with the default
-	PROGRAMS = {GSTPLAYER: "/usr/bin/gstplayer", EXTEPLAYER3: "/usr/bin/exteplayer3"}
+	PROGRAMS = {GSTPLAYER: ("/usr/bin/gstplayer2", "/usr/bin/gstplayer"), EXTEPLAYER3: ("/usr/bin/exteplayer3",)}  # the newer one first
 	SOUND_TO_CONVERT = ("dca", "dca-ma", "dts", "truehd", "mlp")
 	XCODE_AC3 = 1  # what exteplayer3 reports when it can make AC3 of them
 
@@ -46,8 +46,27 @@ class Players:
 		"""@return: list of (name, number), the default first"""
 		players = [(_("Default"), self.DEFAULT)]
 		if isServiceAppInstalled():
-			players += [(f"ServiceApp {y.rsplit('/', 1)[-1]}", x) for x, y in self.PROGRAMS.items() if exists(y)]
+			players += [(f"ServiceApp {self.getProgram(x)}", x) for x in self.PROGRAMS if self.getProgram(x)]
 		return players
+
+	def getProgram(self, number):
+		"""@return: name of the program behind a player of ServiceApp, empty if it is not installed"""
+		return next((x.rsplit("/", 1)[-1] for x in self.PROGRAMS[number] if exists(x)), "")
+
+	def getChecks(self, setting):
+		"""
+		For the system check: the player that is chosen has to be there, any other is only named.
+		@return: list of (name, True if it is fine, name of the package)
+		"""
+		wanted = {str(self.GSTPLAYER): self.GSTPLAYER, str(self.EXTEPLAYER3): self.EXTEPLAYER3, self.ONLY_DTS: self.EXTEPLAYER3}.get(setting)
+		checks = [("ServiceApp", True, "")] if isServiceAppInstalled() else []
+		if wanted and not checks:
+			checks.append(("ServiceApp", False, "enigma2-plugin-systemplugins-serviceapp"))
+		for number, paths in self.PROGRAMS.items():
+			name = self.getProgram(number)
+			if name or number == wanted:
+				checks.append((name or paths[0].rsplit("/", 1)[-1], bool(name), paths[0].rsplit("/", 1)[-1]))
+		return checks
 
 	def isConvertible(self, codec):
 		return (codec or "").lower() in self.SOUND_TO_CONVERT
@@ -64,7 +83,7 @@ class Players:
 			number = self.EXTEPLAYER3 if self.isConvertible(codec) else self.DEFAULT
 		else:
 			number = int(setting)
-		return number if number == self.DEFAULT or isServiceAppInstalled() else self.DEFAULT
+		return number if number == self.DEFAULT or (isServiceAppInstalled() and self.getProgram(number)) else self.DEFAULT
 
 	def canConvertSound(self, serviceId):
 		"""Whether this player makes AC3 of DTS and TrueHD itself."""

@@ -455,9 +455,20 @@ class LogFile:
 		self.size = 0
 		self.day = None
 
+	def getFolder(self):
+		place = config.plugins.dreamplex.logPlace.value
+		if place == "enigma2":
+			crash = getattr(config, "crash", None)
+			folder = crash.debug_path.value if hasattr(crash, "debug_path") else "/home/root/logs/"
+		elif place == "own":
+			folder = config.plugins.dreamplex.logfolderpath.value
+		else:
+			folder = place
+		return folder
+
 	def getPath(self, age):
 		name = f"dreamplex_former{age if age > 1 else ''}.log" if age else "dreamplex.log"
-		return os.path.join(config.plugins.dreamplex.logfolderpath.value, name)
+		return os.path.join(self.getFolder(), name)
 
 	def start(self):
 		self.close()
@@ -486,7 +497,8 @@ class LogFile:
 			with self.lock:
 				try:
 					limit = int(config.plugins.dreamplex.logMaxSize.value) * 1024 * 1024
-					if self.handle is None or 0 < limit <= self.size:
+					# the folder can be another one since the last line
+					if self.handle is None or 0 < limit <= self.size or self.handle.name != self.getPath(0):
 						self.start()
 					now = datetime.datetime.now()
 					line = f"{now:%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n"

@@ -26,6 +26,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 try:
 	from tests import helpers, plexmock
@@ -36,6 +37,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 from DreamPlex import _
+import DreamPlex.DP_Syncer as DP_Syncer
 from DreamPlex.DP_Syncer import BackgroundMediaSyncer, THREAD_WORKING
 
 
@@ -109,6 +111,18 @@ class TestSyncerDownload(unittest.TestCase):
 
 	def lastRequestToken(self):
 		return self.mock.requests[-1]["headers"].get("x-plex-token")
+
+	def test_says_which_programs_for_the_videos_are_missing(self):
+		syncer = DP_Syncer.BackgroundMediaSyncer.__new__(DP_Syncer.BackgroundMediaSyncer)
+		said = []
+		syncer.messages = mock.Mock(push=said.append)
+		syncer.messagePump = mock.Mock()
+		with mock.patch.object(DP_Syncer.systemInfo, "getMissingVideoTools", return_value=["mpeg2enc"]):
+			syncer.renderBackdrops()
+		self.assertFalse(syncer.running)
+		self.assertEqual(len(said), 1)
+		self.assertIn("mpeg2enc", said[0][1])
+		self.assertIn("mjpegtools", said[0][1])
 
 	def test_downloads_the_bytes_to_the_file(self):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"BINARY-POSTER-DATA")

@@ -36,7 +36,7 @@ def emptyTexts(root):
 	return found
 
 
-MADE = ("Carousel", "Glass", "Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
+MADE = ("Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 
 
 class SkinEmptyTextTest(unittest.TestCase):

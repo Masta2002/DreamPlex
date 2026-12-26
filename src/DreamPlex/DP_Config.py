@@ -57,6 +57,20 @@ config.plugins.dreamplex.heroWithoutHidden = ConfigYesNo(default=True)
 config.plugins.dreamplex.useRelay = ConfigYesNo(default=True)
 config.plugins.dreamplex.newTitles = ConfigYesNo()
 config.plugins.dreamplex.displaySkin = ConfigYesNo()
+config.plugins.dreamplex.displayPicture = ConfigSelection(default="beside", choices=[("beside", _("beside the title")), ("large", _("large, title and times below")), ("side", _("large, times on the right")), ("none", _("no picture"))])
+config.plugins.dreamplex.displayArt = ConfigSelection(default="poster", choices=[("poster", _("Poster")), ("art", _("Background picture"))])
+config.plugins.dreamplex.displayFont = ConfigSelection(default="normal", choices=[("normal", _("normal")), ("large", _("large")), ("xlarge", _("very large")), ("xxlarge", _("extra large"))])
+config.plugins.dreamplex.displaySeconds = ConfigYesNo(default=True)
+config.plugins.dreamplex.displayLongTitles = ConfigSelection(default="scroll", choices=[("scroll", _("let it scroll")), ("pages", _("page by page")), ("shrink", _("smaller text"))])
+config.plugins.dreamplex.displayRuns = ConfigSelection(default="2", choices=[("0", _("no limit"))] + [(str(x), str(x)) for x in (1, 2, 3, 5)])
+config.plugins.dreamplex.displayLabels = ConfigYesNo()
+config.plugins.dreamplex.displayAlign = ConfigSelection(default="right", choices=[("right", _("right")), ("center", _("centered"))])
+config.plugins.dreamplex.displayLines = ConfigYesNo(default=True)
+config.plugins.dreamplex.displayBarColor = ConfigSelection(default="orange", choices=[("orange", _("orange")), ("red", _("red")), ("green", _("green")), ("blue", _("blue")), ("yellow", _("yellow")), ("cyan", _("cyan")), ("magenta", _("magenta")), ("white", _("white")), ("gradient", _("green to red"))])
+config.plugins.dreamplex.displayBarFrame = ConfigSelection(default="white", choices=[("white", _("white")), ("grey", _("grey")), ("same", _("like the bar")), ("none", _("no frame"))])
+for number, kind in enumerate(("clock", "end", "remaining", "none"), 1):
+	setattr(config.plugins.dreamplex, f"displayRow{number}", ConfigSelection(default=kind, choices=[("none", _("nothing")), ("clock", _("Time")), ("date", _("Date")), ("end", _("Ends at")), ("remaining", _("Remaining")), ("elapsed", _("Played")), ("length", _("Length")), ("percent", _("Done"))]))
+	setattr(config.plugins.dreamplex, f"displayRowSize{number}", ConfigSelection(default="100", choices=[(str(x), f"{x} %") for x in range(50, 101, 10)]))
 config.plugins.dreamplex.coverSize = ConfigSelection(default="Normal", choices=[("Small", _("small")), ("Normal", _("normal")), ("Large", _("large"))])
 config.plugins.dreamplex.startWithFilterMode = ConfigYesNo()
 config.plugins.dreamplex.summerizeSections = ConfigYesNo(default=True)
@@ -84,6 +98,11 @@ config.plugins.dreamplex.remoteAgent = ConfigYesNo()
 config.plugins.dreamplex.remotePort = ConfigInteger(default=32400, limits=(1, 65535))
 
 config.plugins.dreamplex.logfolderpath = ConfigDirectory(default=defaultLogFolderPath, visible_width=50)
+# a folder chosen before there were these choices stays in use
+config.plugins.dreamplex.logPlace = ConfigSelection(
+	default="/tmp/" if config.plugins.dreamplex.logfolderpath.value == defaultLogFolderPath else "own",
+	choices=[("/tmp/", "/tmp"), ("/home/root/logs/", "/home/root/logs"), ("/hdd/", "/hdd"), ("enigma2", _("Folder for the logs of enigma2")), ("own", _("Own folder"))]
+)
 config.plugins.dreamplex.cachefolderpath = ConfigDirectory(default=defaultCacheFolderPath, visible_width=50)
 config.plugins.dreamplex.mediafolderpath = ConfigDirectory(default=defaultMediaFolderPath, visible_width=50)
 config.plugins.dreamplex.configfolderpath = ConfigDirectory(default=defaultConfigFolderPath, visible_width=50)

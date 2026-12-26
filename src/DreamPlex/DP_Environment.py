@@ -28,7 +28,7 @@ from Components.config import ConfigSelection, config
 from Tools.Directories import SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN, resolveFilename
 
 from . import _, __version__  # _ is translation
-from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, printl2 as printl, registerPlexFonts
+from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
 from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
 from .DP_SkinLoader import skinLoader
@@ -80,7 +80,7 @@ class Environment:
 				item.value = default.replace("/hdd/", f"{storage}/") if storage else fallback
 				printl(f"{default} cannot be used, taking {item.value}", self, "W")
 				checkDirectory(item.value)
-		checkDirectory(plexConfig.logfolderpath.value)
+		checkDirectory(logFile.getFolder())
 
 	# skin
 
@@ -187,7 +187,7 @@ class Environment:
 		printl(f"version: {__version__}", self, "I")
 		printl(f"box: {getBoxInformation()}", self, "I")
 		printl(f"resolution: {getBoxResolution()} skin of the box: {resolveFilename(SCOPE_CURRENT_SKIN)}", self, "I")
-		for name in ("boxName", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
+		for name in ("boxName", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
 			printl(f"{name}: {getattr(config.plugins.dreamplex, name).value}", self, "I")
 
 

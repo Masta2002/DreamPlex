@@ -1573,8 +1573,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				downloadToFile(url, self.whatPoster, self.plexInstance.get_hTokenForServer(data["server"]), self.onPosterLoaded, self)
 
 	def preparePosterForExternalUsage(self):
-		tempPath = config.plugins.dreamplex.logfolderpath.value
-		self.tempPoster = f"{tempPath}dreamplex.jpg"
+		self.tempPoster = "/tmp/dreamplex.jpg"  # for programs that show it on a display
 
 		try:
 			copy2(self.whatPoster, self.tempPoster)

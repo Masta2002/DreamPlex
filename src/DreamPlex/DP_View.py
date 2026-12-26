@@ -2059,7 +2059,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if not self.usePicCache:
 			self.pname = "temp"
 			self.bname = "temp"
-			self.mediaPath = config.plugins.dreamplex.logfolderpath.value
+			self.mediaPath = "/tmp/"
 
 		self.whatPoster = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.poster_postfix}"
 		self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.bname}{self.backdrop_postfix}"

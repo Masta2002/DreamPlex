@@ -11,6 +11,9 @@ V 3.0
 * the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin, in HD, FHD and WQHD
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server
 * the skin Glass: clear panels above the picture, list on the left, large posters, also with the banner
+* the skins Plexi (after the one by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
+* the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
+* display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
 * skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
 * player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)

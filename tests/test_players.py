@@ -68,6 +68,27 @@ class TestTheChoice(_Setup, unittest.TestCase):
 		self.use(installed=False)
 		self.assertEqual([x[1] for x in players.getInstalled()], [4097])
 
+	def test_the_program_of_a_player(self):
+		self.use("5001")
+		with mock.patch.object(module, "exists", lambda path: path == "/usr/bin/gstplayer"):
+			self.assertEqual(players.getProgram(5001), "gstplayer")  # the old one
+			self.assertEqual(players.getServiceId(), 5001)
+			self.assertEqual(players.getServiceId(wanted=5002), 4097)
+			self.assertEqual(players.getInstalled()[1:], [("ServiceApp gstplayer", 5001)])
+		self.assertEqual(players.getProgram(5001), "gstplayer2")
+
+	def test_the_system_check(self):
+		self.use()
+		self.assertEqual([x[:2] for x in players.getChecks("4097")], [("ServiceApp", True), ("gstplayer2", True), ("exteplayer3", True)])
+		with mock.patch.object(module, "exists", lambda path: "gstplayer" in path):
+			self.assertEqual([x[:2] for x in players.getChecks("4097")], [("ServiceApp", True), ("gstplayer2", True)])
+			self.assertEqual(players.getChecks("5002dts")[-1], ("exteplayer3", False, "exteplayer3"))
+		self.doCleanups()
+		self.use(installed=False)
+		with mock.patch.object(module, "exists", lambda path: False):
+			self.assertEqual(players.getChecks("4097"), [])
+			self.assertEqual([x[:2] for x in players.getChecks("5001")], [("ServiceApp", False), ("gstplayer2", False)])
+
 	def test_options(self):
 		self.use()
 		self.assertEqual(players.getOptions(4097, 1, True), "")

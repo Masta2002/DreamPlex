@@ -4,8 +4,10 @@ import os
 import shutil
 import tempfile
 import unittest
+from itertools import product
 from unittest import mock
 from xml.etree import ElementTree
+from zlib import decompress
 
 try:
 	from tests import helpers, plexmock
@@ -156,22 +158,80 @@ class TestTheDisplay(_Settings):
 	def use(self, *size):
 		self.patch(display.displayLayout, "getSize", lambda: size)
 
+	def getBoxes(self, size, isPlayer):
+		"""The boxes of the skin for this size, checked against each other."""
+		self.use(*size)
+		root = ElementTree.fromstring(display.displayLayout.buildSkin("X", isPlayer))
+		boxes = {}
+		for widget in list(root.iter("widget")) + list(root.iter("eLabel")):
+			x, y = [int(v) for v in widget.get("position").split(",")]
+			width, height = [int(v) for v in widget.get("size").split(",")]
+			name = widget.get("name") or widget.get("source") or f"label{len(boxes)}"
+			self.assertTrue(x >= 0 and y >= 0 and width > 0 and height > 0 and x + width <= size[0] and y + height <= size[1], (size, widget.attrib))
+			if widget.get("font"):
+				self.assertLessEqual(int(widget.get("font").split(";")[1]), height, (size, widget.attrib))
+			boxes[f"{name} {len(boxes)}"] = (x, y, x + width, y + height)
+		for one, a in boxes.items():
+			for two, b in boxes.items():
+				self.assertTrue(one == two or a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], (size, one, a, two, b))
+		return [x.split()[0] for x in boxes]
+
 	def test_everything_is_on_it_and_nothing_on_another(self):
-		for size in ((800, 480), (800, 320), (480, 320), (400, 240), (320, 240), (220, 176), (255, 64), (140, 32), (132, 64), (128, 32), (96, 64)):
-			self.use(*size)
+		for size in ((255, 64), (140, 32), (132, 64), (128, 32), (96, 64)):
 			for isPlayer in (False, True):
-				root = ElementTree.fromstring(display.displayLayout.buildSkin("X", isPlayer))
-				boxes = []
-				for widget in root.iter("widget"):
-					x, y = [int(v) for v in widget.get("position").split(",")]
-					width, height = [int(v) for v in widget.get("size").split(",")]
-					self.assertTrue(x >= 0 and y >= 0 and width > 0 and height > 0 and x + width <= size[0] and y + height <= size[1], (size, widget.attrib))
-					boxes.append((x, y, x + width, y + height))
-					if widget.get("font"):
-						self.assertLessEqual(int(widget.get("font").split(";")[1]), height, (size, widget.attrib))
-				for a in boxes:
-					for b in boxes:
-						self.assertTrue(a is b or a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], (size, a, b))
+				self.getBoxes(size, isPlayer)
+
+	def test_the_large_ones_with_each_choice(self):
+		for picture, art, font, titles in product(("beside", "large", "side", "none"), ("poster", "art"), ("normal", "xxlarge"), ("scroll", "pages")):
+			for name, value in (("displayPicture", picture), ("displayArt", art), ("displayFont", font), ("displayLongTitles", titles)):
+				self.choose(name, value)
+			for size in ((800, 480), (800, 320), (480, 320), (400, 240), (320, 240), (220, 176)):
+				for isPlayer in (False, True):
+					names = self.getBoxes(size, isPlayer)
+					self.assertEqual("poster" in names, picture != "none")
+					self.assertIn("titleText" if titles == "scroll" else "title", names)
+					self.assertEqual("progress" in names, isPlayer)
+
+	def test_the_column_with_the_times(self):
+		self.choose("displayPicture", "side")
+		self.choose("displayLabels", True)
+		for number, kind in enumerate(("elapsed", "date", "percent", "length"), 1):
+			self.choose(f"displayRow{number}", kind)
+		names = self.getBoxes((400, 240), True)
+		self.assertEqual([x for x in names if x in display.DPS_DisplayPlayer.TIMES], ["elapsed", "percent", "length"])
+		self.assertEqual(names.count("global.CurrentTime"), 1)
+		self.assertNotIn("percent", self.getBoxes((400, 240), False))
+		for number in range(1, 5):
+			self.choose(f"displayRow{number}", "none")
+		self.assertIn("remaining", self.getBoxes((400, 240), True))  # then the times are below
+
+	def test_the_times(self):
+		player = display.DPS_DisplayPlayer.__new__(display.DPS_DisplayPlayer)
+		now = display.datetime(2026, 1, 2, 23, 0, 0)
+		self.choose("displaySeconds", True)
+		self.assertEqual(player.getTimes(1800, 7200, now), (25, ("30:00", "-1:30:00", "2:00:00", "00:30", "25 %")))
+		self.choose("displaySeconds", False)
+		self.assertEqual(player.getTimes(1800, 7200, now)[1][:3], ("0:30", "-1:30", "2:00"))
+		self.assertEqual(player.getTimes(None, 7200, now), (0, ("",) * 5))
+		self.assertEqual(player.getTimes(5, 0, now), (0, ("",) * 5))
+		self.assertEqual(player.getTimes(8000, 7200, now)[0], 100)
+
+	def test_a_long_title(self):
+		text = "A title that is really far too long for a small display of a receiver, whatever the size of its letters"
+		self.choose("displayLongTitles", "pages")
+		size, pages = display.displayLayout.fitTitle(text, (200, 50, 20))
+		self.assertGreater(len(pages), 1)
+		self.assertEqual(" ".join(pages).split(), text.split())
+		self.choose("displayLongTitles", "shrink")
+		self.assertEqual(len(display.displayLayout.fitTitle(text, (200, 50, 20))[1]), 1)
+		self.assertEqual(display.displayLayout.fitTitle("Short", (200, 50, 20)), (20, ["Short"]))
+		self.assertEqual(display.displayLayout.fitTitle("", (200, 50, 20)), (20, [""]))
+
+	def test_the_picture_of_the_bar(self):
+		picture = display.displayBar.drawGradient(30, 4)
+		self.assertTrue(picture.startswith(b"\x89PNG"))
+		row = decompress(picture[picture.index(b"IDAT") + 4:picture.index(b"IEND") - 8])
+		self.assertEqual((len(row), tuple(row[1:4]), tuple(row[88:91])), (4 * 91, (0, 192, 0), (255, 0, 0)))
 
 	def test_only_if_it_is_wanted(self):
 		screen = display.ShowsOnDisplay()

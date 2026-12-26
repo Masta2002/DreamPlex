@@ -32,7 +32,7 @@ from Screens.Screen import Screen
 from Screens.HelpMenu import HelpableScreen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
-from .__common__ import printl2 as printl, isServiceAppInstalled
+from .__common__ import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
 from . import _  # _ is translation
 
 from .DP_Memory import libraryMemory
@@ -103,7 +103,6 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Save plex server answers in cache to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
-		self.cfglist.append(getConfigListEntry(_("> Show Player Poster on external LCD"), config.plugins.dreamplex.lcd4linux, _("e.g. lcd4linux")))
 
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, _(" ")))
@@ -111,8 +110,6 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
 		if config.plugins.dreamplex.heroBanner.value:
 			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))
-		if min(displayLayout.getSize()) > 0:
-			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
 		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Sections"), config.plugins.dreamplex.summerizeSections, _("Summarize sections in an additional menu step.")))
@@ -147,6 +144,9 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
 		if config.plugins.dreamplex.showDetailsInList.value:
 			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
+
+		# DISPLAY SETTINGS
+		self.addDisplaySettings()
 
 		# VIEW SETTINGS
 		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, _(" ")))
@@ -193,11 +193,50 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		if config.plugins.dreamplex.debugMode.value:
 			self.cfglist.append(getConfigListEntry(_("> Write debugfile"), config.plugins.dreamplex.writeDebugFile, _("Without this option we just print to console.")))
 			if config.plugins.dreamplex.writeDebugFile.value:
-				self.cfglist.append(getConfigListEntry(_(">> Log Folder Path"), config.plugins.dreamplex.logfolderpath, _("A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart.")))
+				self.cfglist.append(getConfigListEntry(_(">> Log Folder Path"), config.plugins.dreamplex.logPlace, _("A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart.") + "\n" + logFile.getPath(0)))
+				if config.plugins.dreamplex.logPlace.value == "own":
+					self.cfglist.append(getConfigListEntry(_(">> Own folder"), config.plugins.dreamplex.logfolderpath, _("Press OK to choose the folder.")))
 				self.cfglist.append(getConfigListEntry(_(">> Maximum size of the log file"), config.plugins.dreamplex.logMaxSize, _("A new file is started when this size is reached.")))
 				self.cfglist.append(getConfigListEntry(_(">> Older log files to keep"), config.plugins.dreamplex.logKeep, _("The file of the last start is one of them. Its name is dreamplex_former.log.")))
 
 		self.showSettings()
+
+	def addDisplaySettings(self):
+		plexConfig = config.plugins.dreamplex
+		width, height = displayLayout.getSize()
+		rows = [(_("Display Settings"), plexConfig.about, _(" "))]
+		if min(width, height) > 0:
+			rows.append((_("> DreamPlex on the display of the receiver"), plexConfig.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
+			if plexConfig.displaySkin.value:
+				rows += self.getDisplaySettings(displayLayout.isLarge(width, height))
+		rows.append((_("> Show Player Poster on external LCD"), plexConfig.lcd4linux, _("For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg.")))
+		self.cfglist += [getConfigListEntry(*x) for x in rows]
+
+	def getDisplaySettings(self, isLarge):
+		plexConfig = config.plugins.dreamplex
+		rows = []
+		if isLarge:
+			rows.append((_(">> Picture on the display"), plexConfig.displayPicture, _("Where the picture is, and how much room it gets.")))
+			if plexConfig.displayPicture.value != "none":
+				rows.append((_(">> Kind of picture"), plexConfig.displayArt, _("The background picture is wide and fills more of the display when it is large.")))
+			if plexConfig.displayPicture.value == "side":
+				for number in range(1, displayLayout.ROWS + 1):
+					row = getattr(plexConfig, f"displayRow{number}")
+					rows.append((_(">> On the right, line %d") % number, row, _("In lists only time and date are shown, the others need a title that is playing.")))
+					if row.value != "none":
+						rows.append((_(">> Size of line %d") % number, getattr(plexConfig, f"displayRowSize{number}"), _("100 % is as large as it fits.")))
+				rows.append((_(">> Names above the times"), plexConfig.displayLabels, _("A small text above each line, e.g. Remaining.")))
+				rows.append((_(">> Alignment of the times"), plexConfig.displayAlign, ""))
+				rows.append((_(">> Lines between the times"), plexConfig.displayLines, ""))
+			rows.append((_(">> Font size on the display"), plexConfig.displayFont, _("Larger text leaves less room for the picture.")))
+		rows.append((_(">> Times with seconds"), plexConfig.displaySeconds, ""))
+		rows.append((_(">> Long titles on the display"), plexConfig.displayLongTitles, _("What happens with a title that does not fit.")))
+		if plexConfig.displayLongTitles.value == "scroll":
+			rows.append((_(">> How often a title scrolls"), plexConfig.displayRuns, _("Then it stands still.")))
+		if isLarge:
+			rows.append((_(">> Color of the progress bar"), plexConfig.displayBarColor, ""))
+			rows.append((_(">> Frame of the progress bar"), plexConfig.displayBarFrame, ""))
+		return rows
 
 	def _changed(self):
 		self["btn_greenText"].show()
@@ -253,6 +292,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		config.plugins.dreamplex.entriescount.save()
 		config.plugins.dreamplex.Entries.save()
 		config.plugins.dreamplex.save()
+		checkDirectory(logFile.getFolder())
 		configfile.save()
 		self.askForRestart()
 

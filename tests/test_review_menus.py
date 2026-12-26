@@ -401,7 +401,7 @@ class TestTheGroups(unittest.TestCase):
 		self.assertEqual(self.names(widget), ["First", "Second"])
 		screen.keyLeft()  # no value to change here
 		screen.ok()
-		self.assertEqual((self.names(widget), widget.list[0][2], screen.titles[-1]), (["Name", "    Port"], "help", "First"))
+		self.assertEqual((self.names(widget), widget.list[0][2], screen.titles[-1]), (["Name", "    Port"], "help", "First   < 1/2 >"))
 		screen.nextGroup()
 		self.assertEqual(self.names(widget), ["Skin"])
 		screen.nextGroup()

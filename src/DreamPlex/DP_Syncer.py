@@ -42,6 +42,7 @@ from Screens.Screen import Screen
 from Tools.Directories import fileExists
 
 from .DP_PlexLibrary import PlexLibrary
+from .DP_SystemInfo import systemInfo
 from .DP_ViewFactory import getViews, getGuiElements
 from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_PlexScreen
@@ -416,6 +417,13 @@ class BackgroundMediaSyncer(Thread):
 	def renderBackdrops(self):
 		self.running = True
 
+		missing = systemInfo.getMissingVideoTools()
+		if missing:
+			self.running = False
+			self.messages.push((THREAD_FINISHED, "\n\n" + _("The videos can not be made, these programs are missing: %s\n\nInstall the package %s from the feed.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")))
+			self.messagePump.send(0)
+			return
+
 		if self.resolution != "HD":
 			msg_text = _("\n\nStarting to search for picture files with 1920x1080 in its name ...")
 		else:
@@ -533,7 +541,7 @@ class BackgroundMediaSyncer(Thread):
 								printl("File does not exist after rendering!", self, "D")
 								printl(f"Error: {response}", self, "D")
 
-								self.messages.push((THREAD_WORKING, _("Error: ") + str(response) + "Location: " + imageLocation))
+								self.messages.push((THREAD_WORKING, _("Error: ") + f"{response}\n{imageLocation}"))
 								self.messagePump.send(0)
 
 								sleep(1)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:04+0100\n"
+"POT-Creation-Date: 2026-12-26 22:28+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -258,6 +258,9 @@ msgstr "/"
 msgid "1.5Mbps, 480p"
 msgstr "1.5Mbps, 480p"
 
+msgid "100 % is as large as it fits."
+msgstr "100 % ist so groß, wie es passt."
+
 msgid "1024x768, 2mbps"
 msgstr "1024x768, 2mbps"
 
@@ -492,17 +495,61 @@ msgstr "> Umweg über plex.tv (Relay)"
 msgid "> Write debugfile"
 msgstr "> Debug-Datei schreiben"
 
+msgid ">> Alignment of the times"
+msgstr ">> Ausrichtung der Zeiten"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Farbe des Fortschrittsbalkens"
+
+msgid ">> Font size on the display"
+msgstr ">> Schriftgröße auf dem Display"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Rahmen des Fortschrittsbalkens"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Wie oft ein Titel durchläuft"
+
+msgid ">> Kind of picture"
+msgstr ">> Art des Bildes"
+
+msgid ">> Lines between the times"
+msgstr ">> Linien zwischen den Zeiten"
+
 msgid ">> Log Folder Path"
 msgstr ">> Log-Verzeichnis"
+
+msgid ">> Long titles on the display"
+msgstr ">> Lange Titel auf dem Display"
 
 msgid ">> Maximum size of the log file"
 msgstr ">> Maximale Größe der Log-Datei"
 
+msgid ">> Names above the times"
+msgstr ">> Bezeichnung über den Zeiten"
+
 msgid ">> Older log files to keep"
 msgstr ">> Ältere Log-Dateien behalten"
 
+#, python-format
+msgid ">> On the right, line %d"
+msgstr ">> Rechts, Zeile %d"
+
+msgid ">> Own folder"
+msgstr ">> Eigenes Verzeichnis"
+
+msgid ">> Picture on the display"
+msgstr ">> Bild auf dem Display"
+
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Titelmusik bei Serien abspielen"
+
+#, python-format
+msgid ">> Size of line %d"
+msgstr ">> Größe von Zeile %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Zeiten mit Sekunden"
 
 msgid ">> Without hidden libraries"
 msgstr ">> Ohne ausgeblendete Bibliotheken"
@@ -512,6 +559,9 @@ msgstr "Hier wird bei jedem Start eine neue dreamplex.log angelegt. /tmp liegt i
 
 msgid "A new file is started when this size is reached."
 msgstr "Ist diese Größe erreicht, wird eine neue Datei angefangen."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Ein kleiner Text über jeder Zeile, z. B. Restzeit."
 
 msgid "Abort"
 msgstr "Abbrechen"
@@ -612,6 +662,9 @@ msgstr "Hintergründe"
 
 msgid "Background"
 msgstr "Hintergrund"
+
+msgid "Background picture"
+msgstr "Hintergrundbild"
 
 msgid "Banners"
 msgstr "Banner"
@@ -752,6 +805,9 @@ msgstr "Zurzeit eingeschaltet"
 msgid "DNS"
 msgstr "DNS"
 
+msgid "Date"
+msgstr "Datum"
+
 msgid "Date added"
 msgstr "Hinzugefügt am"
 
@@ -804,6 +860,12 @@ msgstr "Verzeichnis:"
 msgid "Discover"
 msgstr "Suchen"
 
+msgid "Display Settings"
+msgstr "Einstellungen des Displays"
+
+msgid "Done"
+msgstr "Fortschritt"
+
 msgid "DreamPlex"
 msgstr "DreamPlex"
 
@@ -855,6 +917,9 @@ msgstr "Nur bei Bedarf einschalten. Macht das Plugin deutlich langsamer."
 
 msgid "Enable trailer function. Only works with PlexPass or YYTrailer plugin."
 msgstr "Schaltet die Trailer ein. Geht nur mit Plex Pass oder dem Plugin YTTrailer."
+
+msgid "Ends at"
+msgstr "Ende um"
 
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Name des Receivers, z. B. Wohnzimmer."
@@ -930,6 +995,12 @@ msgstr "Verzeichnis für Einstellungen"
 msgid "Folder for the cache"
 msgstr "Verzeichnis für den Zwischenspeicher"
 
+msgid "Folder for the logs of enigma2"
+msgstr "Log-Verzeichnis von Enigma2"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Für Programme wie lcd4linux: Das Poster des laufenden Titels liegt unter /tmp/dreamplex.jpg."
+
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Für Fernseher und Receiver ohne DTS. Der Server wandelt nur den Ton um und lässt das Bild, wie es ist. Mit ServiceApp und exteplayer3 macht das der Receiver selbst."
 
@@ -992,6 +1063,9 @@ msgstr "Sind die Server nicht zusammengefasst, können hier zusätzliche Angaben
 msgid "Image"
 msgstr "Image"
 
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "In Listen erscheinen nur Uhrzeit und Datum, für die anderen muss ein Titel laufen."
+
 msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
 msgstr "Im Servermenü: was angefangen wurde und was neu ist. Für Menüs auf der linken Seite und für die Skins Carousel und Glass."
 
@@ -1007,8 +1081,9 @@ msgstr "Bibliothek aktualisieren"
 msgid "Invalid Location"
 msgstr "Ungültiger Ort"
 
-msgid "It is chosen as the player and not installed. Install it from the feed or choose another player in the settings."
-msgstr "ServiceApp ist als Player gewählt, aber nicht installiert. Installiere es aus dem Feed oder wähle in den Einstellungen einen anderen Player."
+#, python-format
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Als Player ausgewählt, aber nicht installiert. Installiere das Paket %s aus dem Feed oder wähle in den Einstellungen einen anderen Player."
 
 msgid "It is made for a higher resolution than the skin of the receiver."
 msgstr "Er ist für eine höhere Auflösung gemacht als der Skin des Receivers."
@@ -1019,8 +1094,14 @@ msgstr "Der Titel steht nicht mehr auf der Merkliste."
 msgid "It is on the watchlist now."
 msgstr "Der Titel steht jetzt auf der Merkliste."
 
+msgid "Larger text leaves less room for the picture."
+msgstr "Größerer Text lässt weniger Platz für das Bild."
+
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
 msgstr "Benutzername oder Passwort leer lassen, um sich mit einem Code anzumelden: Blau drücken und den Code auf plex.tv/link eingeben."
+
+msgid "Length"
+msgstr "Länge"
 
 msgid "Lists of the libraries"
 msgstr "Listen der Bibliotheken"
@@ -1215,6 +1296,9 @@ msgstr "Öffnet eine Bibliothek mit der Ansicht, dem Filter und dem Titel vom le
 msgid "Other view"
 msgstr "Andere Ansicht"
 
+msgid "Own folder"
+msgstr "Eigenes Verzeichnis"
+
 msgid "Pages:"
 msgstr "Seiten:"
 
@@ -1256,6 +1340,9 @@ msgstr "Mit anderem Player abspielen"
 
 msgid "Playback Settings"
 msgstr "Wiedergabe-Einstellungen"
+
+msgid "Played"
+msgstr "Gespielt"
 
 msgid "Player"
 msgstr "Player"
@@ -1320,11 +1407,17 @@ msgstr ""
 msgid "Port / e-mail"
 msgstr "Port / E-Mail"
 
+msgid "Poster"
+msgstr "Poster"
+
 msgid "Poster wall"
 msgstr "Posterwand"
 
 msgid "Posters"
 msgstr "Poster"
+
+msgid "Press OK to choose the folder."
+msgstr "Mit OK das Verzeichnis auswählen."
 
 msgid "Problem"
 msgstr "Problem"
@@ -1339,6 +1432,9 @@ msgid ""
 msgstr ""
 "Vorgang abgebrochen.\n"
 "Schließen mit EXIT."
+
+msgid "Programs for backdrop videos"
+msgstr "Programme für Hintergrundvideos"
 
 msgid "Project page and help"
 msgstr "Projektseite und Hilfe"
@@ -1393,6 +1489,9 @@ msgstr "Wird am Dateinamen erkannt, z. B. 3D.HSBS. Der Fernseher muss selbst auf
 
 msgid "Reconnecting to background task ...\n"
 msgstr "Verbindung zum Vorgang im Hintergrund wird hergestellt ...\n"
+
+msgid "Remaining"
+msgstr "Restzeit"
 
 msgid "Remote Settings"
 msgstr "Fernsteuerung"
@@ -1695,6 +1794,9 @@ msgstr ""
 "Die Antwort von plex.tv ist nicht lesbar:\n"
 "%s"
 
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Das Hintergrundbild ist breit und füllt bei großer Darstellung mehr vom Display."
+
 msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
 msgstr "Das Banner lässt die Bibliotheken weg, die in den Einstellungen des Plex-Servers von der Startseite ausgeschlossen sind."
 
@@ -1743,6 +1845,21 @@ msgid ""
 msgstr ""
 "Das Video kann nicht gezeigt werden: Auf diesem Receiver fehlt das Paket gstreamer1.0-plugin-dvbmediasink.\n"
 "Bitte aus dem Feed installieren und die Oberfläche neu starten."
+
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"Install the package %s from the feed.\n"
+"Press Exit to close."
+msgstr ""
+"Die Videos können nicht erstellt werden, diese Programme fehlen: %s\n"
+"\n"
+"Installiere das Paket %s aus dem Feed.\n"
+"Schließen mit EXIT."
+
+msgid "Then it stands still."
+msgstr "Danach bleibt er stehen."
 
 msgid "There are no lyrics for this song."
 msgstr "Zu diesem Lied gibt es keinen Text."
@@ -1802,6 +1919,9 @@ msgstr ""
 "Es werden alle Bilder vom ausgewählten Server heruntergeladen.\n"
 "\n"
 "Zusätzlich werden die Bilder in 1920x1080 geladen, damit die Hintergründe im Vollbild besser aussehen."
+
+msgid "Time"
+msgstr "Uhrzeit"
 
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Legt fest, ob dieser Server in der Liste erscheint."
@@ -1901,8 +2021,14 @@ msgstr "Geschafft :-)"
 msgid "What do you want to delete? It is loaded again when it is needed."
 msgstr "Was soll gelöscht werden? Bei Bedarf wird es neu geladen."
 
+msgid "What happens with a title that does not fit."
+msgstr "Was mit einem Titel passiert, der nicht hineinpasst."
+
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Beim Öffnen eines Servers: die 50 neuesten Filme und Serien jeder Bibliothek, höchstens einmal pro Stunde."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Wo das Bild steht und wie viel Platz es bekommt."
 
 msgid "Without this option we just print to console."
 msgstr "Ohne diese Option erscheinen die Meldungen nur in der Konsole."
@@ -1939,17 +2065,29 @@ msgstr "Hintergrundbild nicht vorhanden, wird heruntergeladen ..."
 msgid "backdrop video exists under the location "
 msgstr "Das Hintergrundvideo gibt es schon "
 
+msgid "beside the title"
+msgstr "neben dem Titel"
+
+msgid "blue"
+msgstr "Blau"
+
+msgid "centered"
+msgstr "mittig"
+
+msgid "cyan"
+msgstr "Cyan"
+
 msgid "delete Media"
 msgstr "Medien löschen"
-
-msgid "e.g. lcd4linux"
-msgstr "z. B. lcd4linux"
 
 msgid "enabled"
 msgstr "eingeschaltet"
 
 msgid "exteplayer3 only for DTS and TrueHD"
 msgstr "exteplayer3 nur bei DTS und TrueHD"
+
+msgid "extra large"
+msgstr "besonders groß"
 
 msgid "fastScroll 'Off'"
 msgstr "schnell blättern 'Aus'"
@@ -1977,14 +2115,38 @@ msgstr "Poster vorhanden - Größe(%sx%s)"
 msgid "get local auth Token"
 msgstr "Lokalen Token holen"
 
+msgid "green"
+msgstr "Grün"
+
+msgid "green to red"
+msgstr "Grün bis Rot"
+
+msgid "grey"
+msgstr "Grau"
+
 msgid "internet"
 msgstr "Internet"
 
 msgid "large"
 msgstr "groß"
 
+msgid "large, times on the right"
+msgstr "groß, Zeiten rechts"
+
+msgid "large, title and times below"
+msgstr "groß, Titel und Zeiten darunter"
+
+msgid "let it scroll"
+msgstr "durchlaufen"
+
+msgid "like the bar"
+msgstr "wie der Balken"
+
 msgid "local network"
 msgstr "lokales Netzwerk"
+
+msgid "magenta"
+msgstr "Magenta"
 
 msgid "no"
 msgstr "nein"
@@ -1992,8 +2154,14 @@ msgstr "nein"
 msgid "no Data"
 msgstr "keine Daten"
 
+msgid "no frame"
+msgstr "kein Rahmen"
+
 msgid "no limit"
 msgstr "keine Grenze"
+
+msgid "no picture"
+msgstr "kein Bild"
 
 msgid "normal"
 msgstr "normal"
@@ -2007,11 +2175,20 @@ msgstr "nicht erreichbar"
 msgid "not written"
 msgstr "wird nicht geschrieben"
 
+msgid "nothing"
+msgstr "nichts"
+
 msgid "off"
 msgstr "aus"
 
 msgid "on"
 msgstr "ein"
+
+msgid "orange"
+msgstr "Orange"
+
+msgid "page by page"
+msgstr "seitenweise"
 
 #, python-format
 msgid "playback mode '%s'"
@@ -2063,6 +2240,9 @@ msgstr "drücke 'Info'"
 msgid "press 'Text'"
 msgstr "drücke 'Text'"
 
+msgid "red"
+msgstr "Rot"
+
 msgid "refresh Library"
 msgstr "Bibliothek aktualisieren"
 
@@ -2071,6 +2251,9 @@ msgstr "fortsetzen 'Aus'"
 
 msgid "resume 'On'"
 msgstr "fortsetzen 'Ein'"
+
+msgid "right"
+msgstr "rechts"
 
 msgid "search library while playing"
 msgstr "während der Wiedergabe in der Bibliothek blättern"
@@ -2102,6 +2285,9 @@ msgstr "übersprungen, dieser Bildtyp wird nicht unterstützt. "
 msgid "small"
 msgstr "klein"
 
+msgid "smaller text"
+msgstr "kleinere Schrift"
+
 msgid "stop playback, return to library"
 msgstr "Wiedergabe beenden, zurück zur Bibliothek"
 
@@ -2117,8 +2303,17 @@ msgstr "für Zuordnung nutzen"
 msgid "user"
 msgstr "Benutzer"
 
+msgid "very large"
+msgstr "sehr groß"
+
+msgid "white"
+msgstr "Weiß"
+
 msgid "with the id:"
 msgstr "mit der ID:"
+
+msgid "yellow"
+msgstr "Gelb"
 
 msgid "yes"
 msgstr "ja"

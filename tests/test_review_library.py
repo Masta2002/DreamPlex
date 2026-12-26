@@ -285,7 +285,7 @@ class TestCommon(unittest.TestCase):
 		folder = tempfile.mkdtemp()
 		self.addCleanup(shutil.rmtree, folder)
 		options = helpers.get_config().plugins.dreamplex
-		for name, value in dict(values, logfolderpath=folder + "/", writeDebugFile=True).items():
+		for name, value in dict(values, logPlace="own", logfolderpath=folder + "/", writeDebugFile=True).items():
 			item = getattr(options, name)
 			self.addCleanup(setattr, item, "value", item.value)
 			item.value = value
@@ -326,6 +326,29 @@ class TestCommon(unittest.TestCase):
 		found = self.read(folder)
 		self.assertEqual(list(found), ["dreamplex.log"])
 		self.assertNotIn("old", found["dreamplex.log"])
+
+	def test_the_folder_of_the_log_can_be_chosen(self):
+		folder, log, options = self.startLog()
+		self.assertEqual(log.getPath(0), os.path.join(folder + "/", "dreamplex.log"))
+		for place, expected in (("/tmp/", "/tmp/"), ("/home/root/logs/", "/home/root/logs/"), ("/hdd/", "/hdd/"), ("enigma2", "/home/root/logs/")):
+			options.logPlace.value = place
+			self.assertEqual(log.getFolder(), expected)
+		options.logPlace.value = "enigma2"
+		crash = mock.Mock()
+		crash.debug_path.value = "/media/usb/logs/"
+		with mock.patch.object(helpers.get_config(), "crash", crash, create=True):
+			self.assertEqual(log.getFolder(), "/media/usb/logs/")
+
+	def test_the_log_moves_to_another_folder_at_once(self):
+		folder, log, options = self.startLog()
+		log.write("D", "first")
+		other = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, other)
+		options.logfolderpath.value = other + "/"
+		log.write("D", "second")
+		log.close()
+		self.assertIn("first", self.read(folder)["dreamplex.log"])
+		self.assertIn("second", self.read(other)["dreamplex.log"])
 
 	def test_a_folder_that_is_gone_ends_the_log(self):
 		folder, log, options = self.startLog()
