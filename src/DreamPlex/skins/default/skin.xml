@@ -48,7 +48,7 @@
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/background2-fs8.png" position="0,0" zPosition="-1" size="1280,720" transparent="0"/>
 
 		<!-- title -->
-		<widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="28,13" size="190,30" font="OpenSans; 18" foregroundColor="TitleColor" backgroundColor="#000000" halign="left"/>
+		<widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="28,13" size="290,30" font="OpenSans; 18" foregroundColor="TitleColor" backgroundColor="#000000" halign="left"/>
 
 		<!-- clock -->
 		<panel name="clockpanel" />
@@ -304,8 +304,8 @@
 		<panel name="TemplateBaseScreen" />
 
 		<!-- information -->
-		<widget name="totalLabel" transparent="1" zPosition="-88" halign="left" position="35,13" size="60,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#000000"/>
-		<widget name="total" transparent="1" zPosition="4" halign="left" position="225,14" size="100,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
+		<widget name="totalLabel" transparent="1" zPosition="4" halign="left" position="330,13" size="105,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#000000"/>
+		<widget name="total" transparent="1" zPosition="4" halign="left" position="440,13" size="100,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
 
 		<widget name="paginationLabel" transparent="1" zPosition="50" halign="left" position="650,13" size="60,32" font="OpenSans; 18" foregroundColor="#C8C8C8" backgroundColor="#0f0f0f"/>
 		<widget name="pagination" transparent="1" zPosition="50" halign="left" position="716,13" size="150,32" font="OpenSans; 18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
@@ -324,7 +324,7 @@
 				
 		<!-- general -->
 		<widget name="title" transparent="1" zPosition="5" halign="left" position="245,433" size="650,33" font="OpenSans;24" foregroundColor="#FF8C00" backgroundColor="#212121"/>
-		<widget name="tag" transparent="1" zPosition="51" halign="left" valign="left" noWrap="1" position="245,455" size="650,51" font="OpenSans; 18" foregroundColor="#C8C8C8" backgroundColor="#212121"/>
+		<widget name="tag" transparent="1" zPosition="51" halign="left" valign="top" noWrap="1" position="245,455" size="650,51" font="OpenSans; 18" foregroundColor="#C8C8C8" backgroundColor="#212121"/>
 
 		<widget name="shortDescription" transparent="1" zPosition="99" halign="left" position="245,489" size="630,140" font="OpenSans;16" foregroundColor="#ffffff" backgroundColor="#212121"/>
 
@@ -427,8 +427,8 @@
 
 		<!-- information -->
 
-		<widget name="totalLabel" transparent="1" zPosition="-88" halign="left" position="35,13" size="60,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#000000"/>
-		<widget name="total" transparent="1" zPosition="4" halign="left" position="88,14" size="100,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
+		<widget name="totalLabel" transparent="1" zPosition="4" halign="left" position="330,13" size="105,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#000000"/>
+		<widget name="total" transparent="1" zPosition="4" halign="left" position="440,13" size="100,30" font="OpenSans;18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
 
 		<widget name="paginationLabel" transparent="1" zPosition="50" halign="left" position="650,13" size="60,32" font="OpenSans; 18" foregroundColor="#C8C8C8" backgroundColor="#0f0f0f"/>
 		<widget name="pagination" transparent="1" zPosition="50" halign="left" position="716,13" size="150,32" font="OpenSans; 18" foregroundColor="#FF8C00" backgroundColor="#0f0f0f"/>
@@ -614,41 +614,6 @@
 
 	</screen>
 
-    <!-- LCD screen -->
-	<screen name="DreamPlexPlayerSummary" position="0,0" size="132,64" id="1">
-		<!-- Movie name -->
-		<widget source="session.CurrentService" render="Label" position="1,1" size="130,37" font="Regular;16" halign="center">
-		<convert type="ServiceName">Name</convert>
-		</widget>
-		<!-- Current time -->
-		<widget source="global.CurrentTime" render="Label" position="1,44" size="58,20" font="Regular;17" halign="center">
-		<convert type="ClockToText">Format:%H:%M</convert>
-		</widget>
-		<!-- Remaining movie time -->
-		<widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
-		<convert type="ServicePosition">Remaining,Negate</convert>
-		</widget>
-	</screen>
 
-	<!-- OLED screen DM800se Color display -->
-	<screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
-		<!-- Movie name -->
-		<widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="#FFFF00" halign="center" valign="top" >
-		<convert type="ServiceName">Name</convert>
-		</widget>
-		<!-- Progress border -->
-		<eLabel position="0,39" size="96,1" backgroundColor="#3D3DFF" />
-		<eLabel position="0,39" size="1,8" backgroundColor="#3D3DFF" />
-		<eLabel position="95,39" size="1,8" backgroundColor="#3D3DFF" />
-		<eLabel position="0,47" size="96,1" backgroundColor="#3D3DFF" />
-		<!-- Current time -->
-		<widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="Regular;16" halign="left" >
-		<convert type="ClockToText">Format:%H:%M</convert>
-		</widget>
-		<!-- Remaining movie time -->
-		<widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="#FFFF00" halign="right">
-		<convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
-		</widget>
-	</screen>
 
 </skin>

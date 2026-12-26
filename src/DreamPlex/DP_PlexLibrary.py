@@ -237,6 +237,7 @@ class PlexLibrary(Screen):
 		fullList.append((_("Movies"), Plugin.MENU_MOVIES, "movieEntry", entryData))
 		fullList.append((_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry", entryData))
 		fullList.append((_("Music"), Plugin.MENU_MUSIC, "musicEntry", entryData))
+		fullList.append((_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry", entryData))
 
 		printl(f"mainMenuList: {fullList}", self, "D")
 		return fullList
@@ -425,7 +426,7 @@ class PlexLibrary(Screen):
 						fullList.append((entryName, Plugin.MENU_FILTER, "musicEntry", entryData))
 
 					elif entryData.get('type') == 'photo':
-						if myFilter is None:
+						if myFilter in (None, "pictures"):
 							entryData["contentUrl"] = self.getContentUrl(entryData["address"], f"{entryData['path'].removesuffix('/all')}/all")
 							fullList.append((entryName, getPlugin("pictures", Plugin.MENU_PICTURES), "pictureEntry", entryData))
 
@@ -437,7 +438,7 @@ class PlexLibrary(Screen):
 			printl(f"g_myplex_accessTokenDict: {self.g_myplex_accessTokenDict}", self, "D")
 
 			if len(sharedServersCount) <= 1:
-				if entryData is not None:
+				if entryData is not None and myFilter != "pictures":
 					onDeck = {}
 					onDeck["contentUrl"] = self.getContentUrl(entryData['address'], "/library/onDeck")
 					onDeck["type"] = "movie"
@@ -452,9 +453,8 @@ class PlexLibrary(Screen):
 					recentlyAdded["nextViewMode"] = "mixed"
 					fullList.insert(1, (_("New"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", recentlyAdded))
 
-					if myFilter is None:
-						playlists = {"type": "playlist", "contentUrl": self.getContentUrl(entryData["address"], "/playlists")}
-						fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", playlists))
+					playlists = {"type": "playlist", "contentUrl": self.getContentUrl(entryData["address"], "/playlists")}
+					fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", playlists))
 
 			# with the sections of several servers too, or none of their lists is ever read from its file
 			if entryData is not None and config.plugins.dreamplex.useCache.value:

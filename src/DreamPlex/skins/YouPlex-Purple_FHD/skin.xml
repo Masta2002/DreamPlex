@@ -155,8 +155,8 @@
         <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_yellow" position="635,986" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_yellowText" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
-        <widget name="btn_Purple" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
-        <widget name="btn_PurpleText" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
+        <widget name="btn_blue" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+        <widget name="btn_blueText" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
     </screen>
         <screen name="DPS_ServerConfig" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
         		<eLabel text="DreamPlex" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
@@ -189,8 +189,8 @@
         <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_yellow" position="635,986" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_yellowText" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
-        <widget name="btn_Purple" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
-        <widget name="btn_PurpleText" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
+        <widget name="btn_blue" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+        <widget name="btn_blueText" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
     </screen>
         <screen name="DPS_Mappings" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
         		<eLabel text="DreamPlex" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
@@ -310,8 +310,8 @@
         <widget name="btn_redText" position="120,987" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green-fs8.png" position="80,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
-        <widget name="btn_Purple" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_blue-fs8.png" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
-        <widget name="txt_Purple" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
+        <widget name="btn_blue" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_blue-fs8.png" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+        <widget name="btn_blueText" position="363,1031" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
     </screen>
         <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
         		<eLabel text="DreamPlex" position="85,5" size="300,45" font="youvix-r;40" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
@@ -369,8 +369,8 @@
 		<widget source="global.CurrentTime" render="Label" position="1820,0" size="100,50" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" noWrap="1" halign="left" valign="center" zPosition="1">
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
-		        <widget name="totalLabel" position="90,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
-        <widget name="total" position="170,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
+        <widget name="totalLabel" position="90,165" size="150,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
+        <widget name="total" position="248,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
         <widget name="paginationLabel" position="510,165" size="80,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
         <widget name="pagination" position="606,165" size="150,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="1" halign="left" valign="center"/>
 		        <widget source="listview" render="Listbox" foregroundColorSelected="#00ffffff" position="80,210" size="590,700" foregroundColor="#00ffffff" backgroundColor="#17000000" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Purple_FHD/selectionbars/MenuSelectionBar_H50x590.png" transparent="1" scrollbarMode="showNever" zPosition="8">
@@ -435,8 +435,8 @@
         <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
         <widget name="btn_yellow" position="635,986" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_yellowText" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
-        <widget name="btn_Purple" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
-        <widget name="btn_PurpleText" position="343,1031" size="288,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
+        <widget name="btn_blue" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+        <widget name="btn_blueText" position="343,1031" size="288,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>
 	</screen>
         <screen name="DPS_ViewBackdrop" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 	    <widget name="backdrop" position="0,0" size="1920,1080" transparent="0" zPosition="1" alphatest="blend"/>
@@ -461,8 +461,8 @@
 		<widget source="global.CurrentTime" render="Label" position="1820,0" size="100,50" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" noWrap="1" halign="left" valign="center" zPosition="11">
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
-		        <widget name="totalLabel" position="90,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
-        <widget name="total" position="170,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+        <widget name="totalLabel" position="90,165" size="150,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
+        <widget name="total" position="248,165" size="100,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
         <widget name="paginationLabel" position="510,165" size="80,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
         <widget name="pagination" position="606,165" size="150,35" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		        <widget source="listview" render="Listbox" foregroundColorSelected="#00ffffff" position="80,210" size="590,700" foregroundColor="#00ffffff" backgroundColor="#17000000" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Purple_FHD/selectionbars/MenuSelectionBar_H50x590.png" transparent="1" scrollbarMode="showNever" zPosition="11">
@@ -527,8 +527,8 @@
         <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="11"/>
         <widget name="btn_yellow" position="635,986" size="35,35" alphatest="blend" transparent="1" zPosition="11"/>
         <widget name="btn_yellowText" position="363,987" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="11"/>
-        <widget name="btn_Purple" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="11"/>
-        <widget name="btn_PurpleText" position="343,1031" size="288,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="11"/>
+        <widget name="btn_blue" position="635,1031" size="35,35" alphatest="blend" transparent="1" zPosition="11"/>
+        <widget name="btn_blueText" position="343,1031" size="288,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="11"/>
     </screen>
         <screen name="DPS_VideoPlayer" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title="InfoBar">
 				<ePixmap position="center,905" size="1517,156" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/moviebar.png" zPosition="-1" />
@@ -580,30 +580,4 @@
 			<convert type="ServicePosition">Length</convert>
 		</widget>
     </screen>
-	    <screen name="DreamPlexPlayerSummary" position="0,0" size="132,64" id="1">
-                <widget source="session.CurrentService" render="Label" position="1,1" size="130,37" font="youvix-r;16" halign="center">
-        <convert type="ServiceName">Name</convert>
-        </widget>
-                <widget source="global.CurrentTime" render="Label" position="1,44" size="58,20" font="youvix-r;17" halign="center">
-        <convert type="ClockToText">Format:%H:%M</convert>
-        </widget>
-                <widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="youvix-r;17" halign="center">
-        <convert type="ServicePosition">Remaining,Negate</convert>
-                </widget>
-    </screen>
-        <screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
-                <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="youvix-r;17" foregroundColor="#FFFF00" halign="center" valign="top" >
-        <convert type="ServiceName">Name</convert>
-        </widget>
-                <eLabel position="0,39" size="96,1" backgroundColor="#3D3DFF" />
-        <eLabel position="0,39" size="1,8" backgroundColor="#3D3DFF" />
-        <eLabel position="95,39" size="1,8" backgroundColor="#3D3DFF" />
-        <eLabel position="0,47" size="96,1" backgroundColor="#3D3DFF" />
-                <widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="youvix-r;16" halign="left" >
-        <convert type="ClockToText">YouPlex-Purple</convert>
-        </widget>
-                <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="youvix-r;16" foregroundColor="#FFFF00" halign="right">
-        <convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
-        </widget>
-	</screen>
 </skin>

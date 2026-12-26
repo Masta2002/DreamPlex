@@ -71,6 +71,15 @@ class TestSections(_WithServer):
 		self.server.add_xml("/library/sections", '<MediaContainer><Directory key="1" type="clip" title="New"/><Directory key="2" type="movie" title="Films"/></MediaContainer>')
 		self.assertIn("Films", [x[0] for x in self.plex().getAllSections()])
 
+	def test_pictures_and_playlists_are_found_with_summarized_sections(self):
+		"""This is the default, and there the lists come with a filter."""
+		self.server.add_xml("/library/sections", '<MediaContainer><Directory key="1" type="photo" title="Trips"/><Directory key="2" type="movie" title="Films"/></MediaContainer>')
+		self.assertIn("pictureEntry", [x[2] for x in self.plex().getSectionTypes()])
+		self.assertEqual([x[0] for x in self.plex().getAllSections(myFilter="pictures")], ["Trips"])
+		films = [x[0] for x in self.plex().getAllSections(myFilter="movies")]
+		self.assertIn("Playlists", films)
+		self.assertNotIn("Trips", films)
+
 	def test_a_cache_folder_that_takes_nothing_hides_no_section(self):
 		self.server.add_xml("/library/sections", '<MediaContainer><Directory key="2" type="movie" title="Films" uuid="a"/></MediaContainer>')
 		self.option("useCache", True)

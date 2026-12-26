@@ -107,7 +107,7 @@ class TestTheBanner(unittest.TestCase):
 		self.assertFalse(self.screen["heroBack"].visible)
 
 	def test_a_skin_without_it(self):
-		self.screen["heroTitle"].instance = None
+		self.screen["heroTitle"].skinAttributes = None
 		self.load([test_wall.video("1", "A")])
 		self.assertEqual(self.banner.entries, [])
 

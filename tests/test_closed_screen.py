@@ -57,7 +57,7 @@ class _Config(object):
 
 
 class _Plugin(object):
-	MENU_MOVIES, MENU_TVSHOWS, MENU_MUSIC, MENU_FILTER, MENU_SERVERFILTER = range(5)
+	MENU_MOVIES, MENU_TVSHOWS, MENU_MUSIC, MENU_PICTURES, MENU_FILTER, MENU_SERVERFILTER = range(6)
 
 
 class _MessageBox(object):

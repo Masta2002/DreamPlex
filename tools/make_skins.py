@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Makes the parts of the skins that nobody draws by hand. Needs Pillow.
+"""Makes the parts of the skins that nobody draws by hand. Needs Pillow and numpy.
 
 - the icons that are only a word (TrueHD, DTS-HD, FLAC, PCM, 2.20), in the
   size of the ones next to them, and their entry at the end of "pixmaps"
@@ -19,6 +19,7 @@ from re import compile as reCompile
 from shutil import copyfile, rmtree
 from xml.etree.ElementTree import fromstring
 
+from numpy import array, array_split, asarray, bincount, concatenate, unique
 from PIL import Image, ImageDraw, ImageFont
 
 try:
@@ -82,11 +83,10 @@ class SkinMaker:
 			rmtree(target)
 		makedirs(target)
 		skin = self.read(join(source, "skin.xml"))
-		main, mark, summaries = skin.partition('<screen name="DreamPlexPlayerSummary"')  # the display keeps its size
-		main = self.scaleSkin(main)
+		skin = self.scaleSkin(skin)
 		size = f"{self.width},{self.width * 9 // 16}"
-		main = reCompile(rf'(<screen name="DPS_[^>]*?size="{size}")').sub(rf'\1 resolution="{size}"', main)
-		skin = self.useFolders(main + mark + summaries)
+		skin = reCompile(rf'(<screen name="DPS_[^>]*?size="{size}")').sub(rf'\1 resolution="{size}"', skin)
+		skin = self.useFolders(skin)
 		fromstring(skin)
 		self.write(join(target, "skin.xml"), skin)
 		params = self.useFolders(self.scaleParams(self.read(join(source, "params"))))
@@ -108,7 +108,7 @@ class SkinMaker:
 	def scaleSkin(self, content):
 		for pattern in (r'(\s(?:position|size|shadowOffset)=")(-?\d+)(\s*,\s*)(-?\d+)', r'(\b(?:pos|size)\s*=\s*\(\s*)(-?\d+)(\s*,\s*)(-?\d+)'):
 			content = reCompile(pattern).sub(self.scalePair, content)
-		for pattern in (r'(\sfont="[^";]*;\s*)(\d+)', r'(gFont\("[^"]*",\s*)(\d+)', r'(\s(?:itemHeight|scrollbarWidth)=")(\d+)', r'("itemHeight":\s*)(\d+)'):
+		for pattern in (r'(\sfont="[^";]*;\s*)(\d+)', r'(gFont\("[^"]*",\s*)(\d+)', r'(\s(?:itemHeight|scrollbarWidth)=")(\d+)', r'("itemHeight":\s*)(\d+)', r'(\sposition="center\s*,\s*)(-?\d+)', r'(\sposition=")(-?\d+)(?=\s*,\s*center)'):
 			content = reCompile(pattern).sub(self.scaleOne, content)
 		return content
 
@@ -149,8 +149,27 @@ class SkinMaker:
 			# palette pictures with alpha: through RGBA, back to a palette of the same kind
 			scaled = image.convert("RGBA").resize(size, Image.LANCZOS)
 			if image.mode == "P":
-				scaled = scaled.quantize(256, method=Image.Quantize.FASTOCTREE)
+				scaled = self.usePalette(scaled, image.convert("RGBA"))
 			scaled.save(target, optimize=True)
+
+	def usePalette(self, scaled, original):
+		"""The colors of the original and the most frequent new ones. The
+		quantizers of Pillow that know alpha leave steps in dark gradients."""
+		pixels, places = unique(asarray(scaled).reshape(-1, 4), axis=0, return_inverse=True)
+		colors, counts = unique(asarray(original).reshape(-1, 4), axis=0, return_counts=True)
+		colors = colors[(-counts).argsort()][:256]
+		order = pixels[(-bincount(places.ravel())).argsort()]
+		known = set(map(tuple, colors.tolist()))
+		colors = array(colors.tolist() + [x for x in order.tolist() if tuple(x) not in known][:256 - len(colors)])
+		nearest = concatenate([self.getNearest(x, colors) for x in array_split(pixels, len(pixels) // 4000 + 1)])
+		result = Image.fromarray(nearest[places.ravel()].astype("uint8").reshape(scaled.size[::-1]), "L")
+		result.putpalette(colors.astype("uint8").tobytes(), "RGBA")
+		return result
+
+	def getNearest(self, pixels, colors):
+		# a color that nobody sees through its alpha does not count
+		first, second = ((x[:, :3] * (x[:, 3:] / 255), x[:, 3:]) for x in (pixels.astype(float), colors.astype(float)))
+		return sum(((x[:, None] - y[None]) ** 2).sum(axis=2) for x, y in zip(first, second)).argmin(axis=1)
 
 	def squeeze(self, folder):
 		"""A picture with a palette keeps it: as gray or RGBA the file can be

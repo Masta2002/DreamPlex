@@ -183,8 +183,8 @@ class Glass:
 
 	def getKeys(self):
 		keys = []
-		for x, color in zip((720, 1010, 1300, 1590), ("red", "green", "yellow", "blue")):
-			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1030, 245, 40), 23, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
+		for x, width, color in ((720, 235, "red"), (995, 200, "green"), (1235, 225, "yellow"), (1500, 373, "blue")):  # the texts of blue are the longest
+			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1030, width - 38, 40), 23, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
 		return keys
 
 	def getView(self, old, poster, info, text, step=34):
@@ -230,7 +230,7 @@ class Glass:
 			body.append(label(name, (text[0] + 195, top, text[2] - 195, max(34, text[1] + text[3] - top) if name == "file" else 34), 22, "foreground", 'halign="left"', 9))
 		body += [f'    <widget name="{x}" position="0,0" size="1920,1080" zPosition="{y}" backgroundColor="{z}" />' for x, y, z in (("backdrop", -3, "background40"), ("stillPicture", -30, "background-pig"), ("miniTv", -4, "background-pig"))]
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
-		body += [label(f"L{x}", (1870 if x > 2 else 1850, 120 + x % 2 * 20, 18, 18), 14, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		body += [label(f"L{x}", (1770 + x * 22, 132, 22, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
 		return "\n".join(body + self.getKeys())
 
 	def getPlayer(self):

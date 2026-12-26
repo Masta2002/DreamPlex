@@ -317,7 +317,7 @@ class TestOpeningAServer(_Case):
 		menu = _Menu(plex)
 		self.assertEqual(self.plextv.asked, [])
 		self.answer()
-		self.assertEqual((self.plextv.asked, self.stored()[0], len(menu["menu"].list)), ([SIGNED_IN], "token", 3))
+		self.assertEqual((self.plextv.asked, self.stored()[0], len(menu["menu"].list)), ([SIGNED_IN], "token", 4))
 
 	def test_exit_is_the_end_of_it(self):
 		for answers in (False, True):

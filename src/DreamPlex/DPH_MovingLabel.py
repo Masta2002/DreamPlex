@@ -67,35 +67,12 @@ class DPH_HorizontalMenu:
 		elif value == -1:
 			self["menu"].selectPrevious()
 
-		currentIndex = self["menu"].index
 		content = self["menu"].list
 		count = len(content)
-
-		try:
-			self[self.translatePositionToName(0)].setText(content[currentIndex][0])
-
-			for i in range(1, (self.depth + 1)):
-				targetIndex = currentIndex + i
-				if targetIndex < count:
-					self[self.translatePositionToName(+i)].setText(content[targetIndex][0])
-				else:
-					firstResult = targetIndex - count
-					printl(f"firstResult: {firstResult}", self, "D")
-					if firstResult >= count:
-						firstResult = currentIndex
-
-					self[self.translatePositionToName(+i)].setText(content[firstResult][0])
-
-				targetIndex = currentIndex - i
-				if targetIndex >= 0:
-					self[self.translatePositionToName(-i)].setText(content[targetIndex][0])
-				else:
-					secondResult = count + targetIndex
-					printl(f"secondResult: {secondResult}", self, "D")
-					self[self.translatePositionToName(-i)].setText(content[secondResult][0])
-		except Exception:
+		for i in range(-self.depth, self.depth + 1) if count else ():
+			self[self.translatePositionToName(i)].setText(content[(self["menu"].index + i) % count][0])
+		if not count:
 			self[self.translatePositionToName(0)].setText(_("no Data"))
-			count = 1
 		self[self.translatePositionToName(0)].setForegroundColorNum(0)
 
 		self.hideUnusedElementsFromMenu(count)
@@ -124,30 +101,10 @@ class DPH_HorizontalMenu:
 					self.normalColor = str(menuScreen.get('normal'))
 
 	def hideUnusedElementsFromMenu(self, count):
-		if count == 1:
-			self["-2"].hide()
-			self["-1"].hide()
-			self["+1"].hide()
-			self["+2"].hide()
-
-		elif count == 2:
-			self["-2"].hide()
-			self["-1"].hide()
-			self["+1"].show()
-			self["+2"].hide()
-
-		elif count == 3:
-			self["-2"].hide()
-			self["-1"].show()
-			self["+1"].show()
-			self["+2"].hide()
-
-		elif count >= 4:
-			self["-2"].show()
-			self["-1"].show()
-			self["+1"].show()
-			self["+2"].show()
-
-		else:
-			# this should not happen
-			raise Exception
+		"""A short menu stands there once, not with an entry at both ends."""
+		for i in range(1, self.depth + 1):
+			for name, wanted in ((f"-{i}", 2 * i < count), (f"+{i}", 2 * i <= count)):
+				if wanted:
+					self[name].show()
+				else:
+					self[name].hide()

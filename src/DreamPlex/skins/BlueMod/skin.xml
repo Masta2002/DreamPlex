@@ -63,7 +63,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background-fs8.png" position="0,0" zPosition="-2" size="1280,720" transparent="1" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="center" />
     <!-- menu -->
     <widget source="menu" render="Listbox" position="10,232" size="1,1" zPosition="0">
       <convert type="TemplatedMultiContent">
@@ -110,7 +110,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- left content -->
     <widget name="leftText" zPosition="3" position="125,110" size="450,500" transparent="1" font="OpenSans;18" backgroundColor="background" foregroundColor="foreground" />
     <!-- right content -->
@@ -127,7 +127,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Settings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="System Settings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -160,7 +160,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Server" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="System Server" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- header -->
     <widget name="header" zPosition="3" position="20,65" size="840,20" foregroundColor="foreground" backgroundColor="background" transparent="1" font="OpenSans;18" />
     <!-- column header -->
@@ -197,7 +197,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Config" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="Server Config" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -222,7 +222,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Mappings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="Mappings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="20,65" size="840,590" transparent="1" itemHeight="35" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" font="Regular; 18" />
     <!-- clock -->
@@ -240,7 +240,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -260,7 +260,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Home Users" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="Home Users" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="20,65" size="840,600" transparent="1" itemHeight="35" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" font="Regular; 18" />
     <!-- clock -->
@@ -280,7 +280,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="-1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Syncer" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" text="Server Syncer" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
@@ -302,7 +302,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background-fs8.png" position="0,0" zPosition="-2" size="1280,720" transparent="1" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- menu -->
     <widget source="menu" render="Listbox" position="630,65" size="630,597" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="white" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" enableWrapAround="1" zPosition="2">
         <convert type="TemplatedMultiContent">{"template": [	
@@ -360,12 +360,12 @@
 	<!-- background -->
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background1-fs8.png" position="0,0" zPosition="-1" size="1280,720" transparent="0" />
 	<!-- title -->
-		<widget source="Title" render="Label" transparent="1" zPosition="4" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+		<widget source="Title" render="Label" transparent="1" zPosition="4" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
 	<!-- clock -->
 		<panel name="clockpanel" />
 	<!-- information -->
-		<widget name="totalLabel" transparent="1" zPosition="-88" halign="left" position="35,13" size="60,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="total" transparent="1" zPosition="4" halign="left" position="180,11" size="100,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
+		<widget name="totalLabel" transparent="1" zPosition="4" halign="left" position="330,11" size="105,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
+		<widget name="total" transparent="1" zPosition="4" halign="left" position="440,11" size="100,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="paginationLabel" transparent="1" zPosition="50" halign="left" position="650,11" size="60,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" />
 		<widget name="pagination" transparent="1" zPosition="50" halign="left" position="716,11" size="150,30" font="OpenSans; 18" foregroundColor="bernstein" backgroundColor="background" />
 	<!-- content -->
@@ -469,12 +469,12 @@
 	<!-- background -->
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background3-fs8.png" position="0,0" zPosition="-1" size="1280,720" transparent="0" alphatest="blend" />
 	<!-- title -->
-		<widget source="Title" render="Label" transparent="1" zPosition="4" position="6,11" size="140,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+		<widget source="Title" render="Label" transparent="1" zPosition="4" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
 	<!-- clock -->
 		<panel name="clockpanel" />
 	<!-- information -->
-		<widget name="totalLabel" transparent="1" zPosition="-88" halign="left" position="35,13" size="60,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="total" transparent="1" zPosition="4" halign="left" position="180,11" size="100,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
+		<widget name="totalLabel" transparent="1" zPosition="4" halign="left" position="330,11" size="105,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
+		<widget name="total" transparent="1" zPosition="4" halign="left" position="440,11" size="100,30" font="OpenSans;18" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="paginationLabel" transparent="1" zPosition="50" halign="left" position="650,11" size="60,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" />
 		<widget name="pagination" transparent="1" zPosition="50" halign="left" position="716,11" size="150,30" font="OpenSans; 18" foregroundColor="bernstein" backgroundColor="background" />
 		<widget source="listview" render="Listbox" zPosition="8" position="15,243" size="535,420" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="white" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_list-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png">
@@ -622,40 +622,5 @@
 		</widget>
 		<widget name="bufferslider" position="37,15" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/progress-fs8.png" />
 	</screen>
-	<!-- LCD screen -->
-	<screen name="DreamPlexPlayerSummary" position="0,0" size="132,64" id="1">
-    <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="1,1" size="130,37" font="Regular;16" halign="center">
-      <convert type="ServiceName">Name</convert>
-    </widget>
-    <!-- Current time -->
-    <widget source="global.CurrentTime" render="Label" position="1,44" size="58,20" font="Regular;17" halign="center">
-      <convert type="ClockToText">Format:%H:%M</convert>
-    </widget>
-    <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
-      <convert type="ServicePosition">Remaining,Negate</convert>
-    </widget>
-	</screen>
-	<!-- OLED screen DM800se Color display -->
-	<screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
-    <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="#00ffff00" halign="center" valign="top">
-      <convert type="ServiceName">Name</convert>
-    </widget>
-    <!-- Progress border -->
-    <eLabel position="0,39" size="96,1" backgroundColor="#003d3dff" />
-    <eLabel position="0,39" size="1,8" backgroundColor="#003d3dff" />
-    <eLabel position="95,39" size="1,8" backgroundColor="#003d3dff" />
-    <eLabel position="0,47" size="96,1" backgroundColor="#003d3dff" />
-    <!-- Current time -->
-    <widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="Regular;16" halign="left">
-      <convert type="ClockToText">Default</convert>
-    </widget>
-    <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="#00ffff00" halign="right">
-      <convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
-    </widget>
-  </screen>
 
 </skin>

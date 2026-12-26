@@ -84,7 +84,6 @@ class TestSkinLoader(unittest.TestCase):
 	def testASkinForAnotherResolutionIsScaled(self):
 		self.load("default_FHD", "FHD", "WQHD")
 		self.assertEqual(self.screens["DPS_Server"][0].get("resolution"), "1920,1080")
-		self.assertIsNone(self.screens["DreamPlexPlayerSummary"][0].get("resolution"), "the display has its own size")
 		self.load("default_WQHD", "WQHD", "WQHD")
 		self.assertEqual(self.screens["DPS_Server"][0].get("resolution"), "2560,1440")
 

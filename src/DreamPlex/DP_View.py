@@ -1941,7 +1941,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		xElement, yElement = self[element].getPosition()
 
 		label = f"{element}Label"
-		if label in self and self[label].instance is not None:  # it moves along
+		if label in self and self[label].skinAttributes is not None:  # it moves along
 			xLabel, yLabel = self[label].getPosition()
 			self[label].setPosition(xCoord + xLabel - xElement, yCoord + yLabel - yElement)
 

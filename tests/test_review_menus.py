@@ -240,18 +240,20 @@ class TestTheMainMenu(_Case):
 
 class TestTheHorizontalMenu(unittest.TestCase):
 
-	def test_four_entries_after_one(self):
+	def test_a_short_menu_stands_there_once(self):
 		class Menu(dict, DPH_HorizontalMenu):
 			depth = 2
 
 		menu = Menu({x: _Widget() for x in ("0", "-1", "-2", "+1", "+2", "menu")})
 		menu.setRangeList()
 		menu.translateNames()
-		for count in (1, 4, 5):
+		for count, shown in ((0, ""), (1, ""), (2, "+1"), (3, "-1 +1"), (4, "-1 +1 +2"), (5, "-2 -1 +1 +2"), (9, "-2 -1 +1 +2")):
 			menu["menu"].list = [(str(x),) for x in range(count)]
 			menu.refreshOrientationHorMenu(0)
-			self.assertEqual([menu[x].visible for x in ("-2", "-1", "+1", "+2")], [count > 1] * 4, count)
-			self.assertEqual(menu["-1"].text, str(count - 1))
+			self.assertEqual(" ".join(x for x in ("-2", "-1", "+1", "+2") if menu[x].visible), shown, count)
+			self.assertEqual(menu["0"].text, "0" if count else "no Data")
+			if count:
+				self.assertEqual(menu["-1"].text, str(count - 1))
 
 
 class TestTheServerMenu(_Case):

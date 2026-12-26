@@ -72,6 +72,7 @@ class _Instance(object):
 class _Widget(object):
 	def __init__(self, text=""):
 		self.text, self.visible, self.instance = text, True, _Instance()
+		self.skinAttributes = []
 
 	def setText(self, text):
 		self.text = text

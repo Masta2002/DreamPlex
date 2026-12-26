@@ -375,17 +375,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			if type(self.selectedEntry) is int:
 				printl("selected entry is int", self, "D")
 
-				if self.selectedEntry == Plugin.MENU_MOVIES:
-					printl("found Plugin.MENU_MOVIES", self, "D")
-					self.getServerData("movies")
-
-				elif self.selectedEntry == Plugin.MENU_TVSHOWS:
-					printl("found Plugin.MENU_TVSHOWS", self, "D")
-					self.getServerData("tvshow")
-
-				elif self.selectedEntry == Plugin.MENU_MUSIC:
-					printl("found Plugin.MENU_MUSIC", self, "D")
-					self.getServerData("music")
+				sections = {Plugin.MENU_MOVIES: "movies", Plugin.MENU_TVSHOWS: "tvshow", Plugin.MENU_MUSIC: "music", Plugin.MENU_PICTURES: "pictures"}
+				if self.selectedEntry in sections:
+					self.getServerData(sections[self.selectedEntry])
 
 				elif self.selectedEntry == Plugin.MENU_FILTER:
 					printl("found Plugin.MENU_FILTER", self, "D")

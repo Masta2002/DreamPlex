@@ -186,7 +186,7 @@
 	</showView>
 
 	<!-- MUSIC VIEWS -->
-	<musicView name="List" type="List" apiLevel="1" itemsPerPage="12" screen="DPS_ViewList" backdropVideos="True" backdropVideoHeight="214" backdropVideoWidth="370" miniTv="True" posterHeight="179" posterWidth="130" backdropHeight="210" backdropWidth="373">
+	<musicView name="List" type="List" apiLevel="1" itemsPerPage="12" screen="DPS_ViewList" backdropVideos="True" backdropVideoHeight="308" backdropVideoWidth="548" miniTv="True" posterHeight="179" posterWidth="130" backdropHeight="308" backdropWidth="548">
 		<subView name="ShowArtists">
 
 		</subView>

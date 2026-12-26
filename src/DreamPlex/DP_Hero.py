@@ -68,7 +68,7 @@ class HeroBanner:
 		self.pictures.close()
 
 	def isInSkin(self):
-		return self.screen["heroTitle"].instance is not None
+		return self.screen["heroTitle"].skinAttributes is not None  # an instance is there without it, too
 
 	def hide(self):
 		for name in self.TEXTS + ("heroFrame", "heroPoster", "heroProgress"):

@@ -83,7 +83,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Settings" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="System Settings" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
@@ -112,7 +112,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Server" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="System Server" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- header -->
     <widget name="header" zPosition="3" position="40,80" size="1820,50" foregroundColor="foreground" backgroundColor="background" transparent="1" font="OpenSans; 32" />
     <!-- column header -->
@@ -150,7 +150,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Config" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="Server Config" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
@@ -173,7 +173,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Mappings" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="Mappings" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="50,80" size="1840,900" transparent="1" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
     <!-- clock -->
@@ -189,7 +189,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- content -->
@@ -207,7 +207,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Home Users" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="Home Users" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="50,80" size="1840,900" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" font="OpenSans; 30" />
     <!-- clock -->
@@ -225,7 +225,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Syncer" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" text="Server Syncer" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
@@ -387,18 +387,18 @@
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
     <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />
-    <widget name="L1" position="1850,140" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L2" position="1850,120" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L3" position="1870,140" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L4" position="1870,120" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L1" position="1792,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L2" position="1814,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="1010,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1048,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1300,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1338,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1590,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1628,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_ViewBackdrop -->
   <screen name="DPS_ViewBackdrop" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
@@ -501,18 +501,18 @@
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
     <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />
-    <widget name="L1" position="1850,140" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L2" position="1850,120" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L3" position="1870,140" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L4" position="1870,120" size="18,18" zPosition="10" font="OpenSans; 14" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L1" position="1792,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L2" position="1814,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="1010,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1048,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1300,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1338,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1590,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1628,1030" size="245,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_VideoPlayer -->
   <screen name="DPS_VideoPlayer" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
@@ -597,41 +597,6 @@
     <widget name="endingTime" position="1470,786" size="380,50" zPosition="5" font="OpenSans; 28" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" noWrap="1" />
     <widget name="shortDescription" position="280,840" size="1570,114" zPosition="5" font="OpenSans; 26" foregroundColor="grey" backgroundColor="background" transparent="1" />
     <widget name="bufferslider" position="280,1034" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/progress-fs8.png" />
-  </screen>
-  <!-- LCD screen -->
-  <screen name="DreamPlexPlayerSummary" position="0,0" size="132,64" id="1">
-    <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="1,1" size="130,37" font="Regular;16" halign="center">
-      <convert type="ServiceName">Name</convert>
-    </widget>
-    <!-- Current time -->
-    <widget source="global.CurrentTime" render="Label" position="1,44" size="58,20" font="Regular;17" halign="center">
-      <convert type="ClockToText">Format:%H:%M</convert>
-    </widget>
-    <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="60,44" size="72,20" font="Regular;17" halign="center">
-      <convert type="ServicePosition">Remaining,Negate</convert>
-    </widget>
-  </screen>
-  <!-- OLED screen DM800se Color display -->
-  <screen name="DreamPlexPlayerSummary" position="0,0" size="96,64" id="2">
-    <!-- Movie name -->
-    <widget source="session.CurrentService" render="Label" position="0,-3" size="96,40" font="Regular;17" foregroundColor="#00ffff00" halign="center" valign="top">
-      <convert type="ServiceName">Name</convert>
-    </widget>
-    <!-- Progress border -->
-    <eLabel position="0,39" size="96,1" backgroundColor="#003d3dff" />
-    <eLabel position="0,39" size="1,8" backgroundColor="#003d3dff" />
-    <eLabel position="95,39" size="1,8" backgroundColor="#003d3dff" />
-    <eLabel position="0,47" size="96,1" backgroundColor="#003d3dff" />
-    <!-- Current time -->
-    <widget source="global.CurrentTime" render="Label" position="0,48" size="48,16" font="Regular;16" halign="left">
-      <convert type="ClockToText">Format:%H:%M</convert>
-    </widget>
-    <!-- Remaining movie time -->
-    <widget source="session.CurrentService" render="Label" position="48,48" size="48,16" font="Regular;16" foregroundColor="#00ffff00" halign="right">
-      <convert type="ServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert>
-    </widget>
   </screen>
 
 </skin>

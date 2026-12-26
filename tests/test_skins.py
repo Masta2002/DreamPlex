@@ -2,10 +2,12 @@
 """The skins of the package: readable lists, the WQHD ones as made from the
 FHD ones, and a picture for what the server names."""
 
+import ast
 import os
 import re
 import sys
 import unittest
+from glob import glob
 from xml.etree.ElementTree import parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,6 +53,9 @@ class TestSkins(unittest.TestCase):
 			before, after = (list(x.iter()) for x in (small, large))
 			self.assertEqual(len(before), len(after))
 			for old, new in zip(before, after):
+				self.assertEqual("center" in old.get("position", ""), "center" in new.get("position", ""))
+				if "center," in old.get("position", "") and old.get("position") != "center,center":
+					self.assertEqual(int(new.get("position").split(",")[1]), round(int(old.get("position").split(",")[1]) * 4 / 3), name)
 				if old.get("size", "").replace(" ", "") == "1920,1080":
 					self.assertEqual(new.get("size"), "2560,1440")
 			for screen in large.iter("screen"):
@@ -78,6 +83,29 @@ class TestSkins(unittest.TestCase):
 		screens = {name: {x.get("name") for x in root.iter("screen") if x.get("name").startswith("DPS_")} for name, root in self.eachSkin()}
 		for name, own in screens.items():
 			self.assertEqual(own, screens["default_FHD"], name)
+
+	def testEachWidgetHasItsComponent(self):
+		"""One without it is an error in the log of the box, one with a wrong name is a missing key."""
+		classes = {}
+		for path in glob(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "*.py")):
+			with open(path, encoding="utf-8") as handle:
+				for node in ast.walk(ast.parse(handle.read())):
+					if isinstance(node, ast.ClassDef):
+						keys = [x.slice for x in ast.walk(node) if isinstance(x, ast.Subscript) and isinstance(x.ctx, ast.Store) and ast.unparse(x.value) == "self"]
+						classes[node.name] = {x.value for x in keys if isinstance(x, ast.Constant)}, [ast.unparse(x) for x in node.bases]
+		classes.update(DPS_VideoPlayer=(set(), ["DP_Player"]), DPS_MusicPlayer=(set(), ["DP_Player"]), DPS_ViewList=(set(), ["DP_View"]), DPS_ViewBackdrop=(set(), ["DP_View"]))
+		made = re.compile(r"[+-]?\d|L\d|Title|config|hero[A-Z]\w+|(session|global)\..*")  # made in a loop or by enigma2
+
+		def getNames(name):
+			own, bases = classes.get(name, (set(), []))
+			return own.union(*(getNames(x) for x in bases))
+
+		for name, root in self.eachSkin():
+			for screen in root.iter("screen"):
+				if screen.get("name").startswith("DPS_"):
+					self.assertIn(screen.get("name"), classes, name)
+					widgets = {x.get("name") or x.get("source") for x in screen.iter("widget")}
+					self.assertEqual({x for x in widgets - getNames(screen.get("name")) if not made.fullmatch(x)}, set(), f"{name} {screen.get('name')}")
 
 	def testThePicturesAreAllThere(self):
 		tables = {"codec": DP_View.CODEC_PIXMAPS, "sound": DP_View.SOUND_PIXMAPS, "resolution": DP_View.RESOLUTION_PIXMAPS, "rated": DP_View.RATED_PIXMAPS, "aspect": dict(DP_View.ASPECT_PIXMAPS)}
