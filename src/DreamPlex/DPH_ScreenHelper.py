@@ -89,9 +89,10 @@ class DPH_ScreenHelper(object):
 		if not self.stopLiveTvOnStartup or self.forceMiniTv:
 			if width is None or height is None:
 				width, height = self.getMiniTvParams()
-			desk = getDesktop(0)
-			self["miniTv"].instance.setFBSize(desk.size())
-			self["miniTv"].instance.resize(eSize(int(width), int(height)))
+			instance = self["miniTv"].instance
+			if instance is not None:  # a skin may do without
+				instance.setFBSize(getDesktop(0).size())
+				instance.resize(eSize(int(width), int(height)))
 		else:
 			self["miniTv"].hide()
 

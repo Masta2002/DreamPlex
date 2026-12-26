@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""The skins of the package: readable lists, the WQHD ones as made from the
+FHD ones, and a picture for what the server names."""
+
+import os
+import re
+import sys
+import unittest
+from xml.etree.ElementTree import parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import helpers  # noqa: E402
+
+helpers.setup_environment()
+
+from DreamPlex.DP_View import DP_View  # noqa: E402
+
+SKINS = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "skins")
+LISTS = {"config", "content", "entryList", "filelist", "menu", "listview"}
+
+
+def luminance(color):
+	parts = [int(color[-6:][x:x + 2], 16) / 255 for x in (0, 2, 4)]
+	red, green, blue = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in parts]
+	return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+class TestSkins(unittest.TestCase):
+	def eachSkin(self):
+		for name in sorted(os.listdir(SKINS)):
+			yield name, parse(os.path.join(SKINS, name, "skin.xml")).getroot()
+
+	def testTheListsAreReadable(self):
+		dark = luminance("212121")
+		for name, root in self.eachSkin():
+			colors = {x.get("name"): x.get("value") for x in root.iter("color")}
+			for screen in root.iter("screen"):
+				for widget in screen.iter("widget"):
+					if (widget.get("name") or widget.get("source")) in LISTS and widget.get("render") != "Pixmap" and widget.get("size") not in ("1,1", "1,0"):
+						for attribute in ("foregroundColor", "foregroundColorSelected"):
+							color = widget.get(attribute)
+							self.assertIsNotNone(color, f"{name} {screen.get('name')}: without {attribute} the one of the box skin comes through")
+							contrast = (luminance(colors.get(color, color)) + 0.05) / (dark + 0.05)
+							self.assertGreater(contrast, 4.5, f"{name} {screen.get('name')} {attribute}")
+
+	def testWqhd(self):
+		for name in ("default", "BlueMod"):
+			small, large = (parse(os.path.join(SKINS, f"{name}_{x}", "skin.xml")).getroot() for x in ("FHD", "WQHD"))
+			before, after = (list(x.iter()) for x in (small, large))
+			self.assertEqual(len(before), len(after))
+			for old, new in zip(before, after):
+				if old.get("size", "").replace(" ", "") == "1920,1080":
+					self.assertEqual(new.get("size"), "2560,1440")
+			for screen in large.iter("screen"):
+				if screen.get("name").startswith("DPS_"):
+					self.assertEqual(screen.get("resolution"), "2560,1440", "a box skin in FHD would have it enlarged once more")
+			with open(os.path.join(SKINS, f"{name}_WQHD", "params"), encoding="utf-8") as handle:
+				self.assertIn('resolution="WQHD"', handle.read())
+
+	def testNothingPointsToAnotherResolution(self):
+		for name in ("default_WQHD", "BlueMod_WQHD"):
+			with open(os.path.join(SKINS, name, "skin.xml"), encoding="utf-8") as handle:
+				self.assertEqual(re.findall(r"skins/\w+_FHD/", handle.read()), [])
+
+	def testThePicturesAreAllThere(self):
+		tables = {"codec": DP_View.CODEC_PIXMAPS, "sound": DP_View.SOUND_PIXMAPS, "resolution": DP_View.RESOLUTION_PIXMAPS, "rated": DP_View.RATED_PIXMAPS, "aspect": dict(DP_View.ASPECT_PIXMAPS)}
+		for name, root in self.eachSkin():
+			for widget in root.iter("widget"):
+				if widget.get("name") in tables and widget.get("pixmaps"):
+					self.assertGreater(len(widget.get("pixmaps").split(",")), max(tables[widget.get("name")].values()), f"{name} {widget.get('name')}")
+
+
+class Widget(object):
+	def __init__(self, count):
+		self.pixmaps, self.number = [None] * count, None
+
+	def setPixmapNum(self, number):
+		self.number = number
+
+	def show(self):
+		pass
+
+	def hide(self):
+		self.number = None
+
+
+class TestThePictures(unittest.TestCase):
+	def shown(self, widget, method, count=20, **media):
+		view = {"widget": Widget(count)}
+		screen = type("View", (DP_View,), {"__init__": lambda x: None, "__getitem__": lambda x, name: view["widget"]})()
+		screen.details = dict(media, mediaDataArr=[media])
+		getattr(screen, method)()
+		return view["widget"].number
+
+	def testSound(self):
+		for codec, profile, number in (("dca", "", 0), ("dca", "ma", 8), ("truehd", "", 7), ("ac3", "", 1), ("wma", "", None), ("", "", None)):
+			self.assertEqual(self.shown("sound", "handleSoundPixmaps", audioCodec=codec, audioProfile=profile), number, codec)
+
+	def testAnOlderSkinHasFewer(self):
+		self.assertIsNone(self.shown("sound", "handleSoundPixmaps", count=7, audioCodec="truehd"))
+
+	def testAspect(self):
+		for aspect, number in (("1.33", 0), ("1.78", 1), ("1.85", 1), ("2.20", 3), ("2.35", 2), ("2.39", 2), ("", None)):
+			self.assertEqual(self.shown("aspect", "handleAspectPixmaps", aspectRatio=aspect), number, aspect)
+
+	def testRated(self):
+		for rating, number in (("de/6", 6), ("6", 6), ("FSK 12", 7), ("de/0", 4), ("PG-13", 0), ("Not Rated", 5), ("gb/15", None)):
+			self.assertEqual(self.shown("rated", "handleRatedPixmaps", contentRating=rating), number, rating)
+
+	def testVideo(self):
+		self.assertEqual(self.shown("codec", "handleCodecPixmaps", videoCodec="hevc"), 4)
+		self.assertEqual(self.shown("resolution", "handleResolutionPixmaps", videoResolution="4k"), 3)
+
+
+if __name__ == "__main__":
+	unittest.main()

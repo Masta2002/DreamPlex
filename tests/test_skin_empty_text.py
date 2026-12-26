@@ -41,7 +41,7 @@ class SkinEmptyTextTest(unittest.TestCase):
 	def test_no_widget_has_an_empty_text(self):
 		paths = sorted(glob.glob(os.path.join(SKINS, "*", "skin.xml")))
 		names = [os.path.basename(os.path.dirname(path)) for path in paths]
-		self.assertEqual(names, ["BlueMod", "BlueMod_FHD", "default", "default_FHD"])
+		self.assertEqual(names, ["BlueMod", "BlueMod_FHD", "BlueMod_WQHD", "default", "default_FHD", "default_WQHD"])
 
 		found = []
 		for name, path in zip(names, paths):

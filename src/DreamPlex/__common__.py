@@ -50,7 +50,7 @@ try:
 except ImportError:
 	reactor = None
 
-from . import __version__
+from . import DP_Config, __version__  # noqa: F401 (DP_Config creates the settings the log asks for)
 from .DPH_Singleton import Singleton
 
 from xml.etree import ElementTree as etree
@@ -655,7 +655,9 @@ def getBoxResolution():
 		screenwidth = getDesktop(0).size().width()
 		printl2(f"screenwidth => {screenwidth}", "__common__::getBoxResolution", "D")
 
-		if screenwidth and screenwidth == 1920:
+		if screenwidth and screenwidth >= 2560:
+			boxResoltion = "WQHD"
+		elif screenwidth and screenwidth >= 1920:
 			boxResoltion = "FHD"
 		else:
 			boxResoltion = "HD"
@@ -1451,15 +1453,15 @@ def addNewScreen(screen):
 def closePlugin(session):
 	printl2("", "__common__::closePlugin", "S")
 
-	for screen in screens:
-		try:
-			screen.close()
-		except Exception:
-			# TODO check for memory usage if we are really free after close
-			# this could take place if the screen was closed already manually
-			pass
-		finally:
-			session.nav.playService(getLiveTv())
+	for screen in screens[:]:
+		if not isScreenClosed(screen):
+			try:
+				screen.close()
+			except Exception:
+				# only the screen on top can be closed, the others stay in the list
+				continue
+		screens.remove(screen)  # else every opening of the plugin kept its screens in memory
+	session.nav.playService(getLiveTv())
 
 	printl2("", "__common__::closePlugin", "C")
 

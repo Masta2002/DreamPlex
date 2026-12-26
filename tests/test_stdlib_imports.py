@@ -136,16 +136,16 @@ class TestAutostartIsGuarded(unittest.TestCase):
 		with open(path, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=path)
 
-		autostart = self._function(tree, "Autostart")
+		autostart = self._function(tree, "autostart")
 		self.assertTrue(
-			self._calls_inside_try(autostart, "prepareEnvironment"),
-			"Autostart() must call prepareEnvironment() inside a try/except, "
+			self._calls_inside_try(autostart, "initPlexServerConfig"),
+			"autostart() must call initPlexServerConfig() inside a try/except, "
 			"otherwise a plugin failure stops enigma2 from booting")
 
 		session_start = self._function(tree, "sessionStart")
 		self.assertTrue(
-			self._calls_inside_try(session_start, "startEnvironment"),
-			"sessionStart() must call startEnvironment() inside a try/except")
+			self._calls_inside_try(session_start, "startRemoteDeamon"),
+			"sessionStart() must call startRemoteDeamon() inside a try/except")
 
 
 class TestStdlibImports(unittest.TestCase):

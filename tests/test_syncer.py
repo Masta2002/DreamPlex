@@ -35,7 +35,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex.__init__ import _
+from DreamPlex import _
 from DreamPlex.DP_Syncer import BackgroundMediaSyncer, THREAD_WORKING
 
 

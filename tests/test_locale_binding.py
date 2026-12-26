@@ -73,7 +73,7 @@ class TestLocaleBinding(unittest.TestCase):
 
 		self.src._("anything")
 
-		self.assertTrue(self.calls[0][1].endswith("Extensions/DreamPlex/locale/"),
+		self.assertTrue(self.calls[0][1].replace("\\", "/").endswith("Extensions/DreamPlex/locale/"),
 				"bound the wrong directory: %r" % (self.calls[0][1],))
 
 	def test_it_binds_once_and_not_on_every_lookup(self):

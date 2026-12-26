@@ -48,7 +48,7 @@ from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen
 
 from .__common__ import printl2 as printl, testPlexConnectivity, saveLiveTv
 from .__plugin__ import Plugin
-from .__init__ import _  # _ is translation
+from . import _  # _ is translation
 
 #===============================================================================
 #

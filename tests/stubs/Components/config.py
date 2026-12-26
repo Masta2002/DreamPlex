@@ -55,6 +55,12 @@ class ConfigSelection(ConfigElement):
 		ConfigElement.__init__(self, default=default, **kwargs)
 		self.choices = choices or []
 
+	def setChoices(self, choices, default=None):
+		self.choices = choices
+		known = [x[0] if isinstance(x, tuple) else x for x in choices]
+		if self.value not in known:
+			self.value = default
+
 
 class ConfigInteger(ConfigElement):
 	def __init__(self, default=0, limits=None, **kwargs):

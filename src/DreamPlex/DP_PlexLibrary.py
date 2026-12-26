@@ -50,7 +50,8 @@ from Screens.Screen import Screen
 
 from .__plugin__ import getPlugin, Plugin
 from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, encodeThat, getUUID, newPlaybackId, revokeCacheFiles, boxSupportsHdr, callOnMainLoop, getSslContext
-from . import _, defaultPluginFolderPath  # _ is translation
+from . import _  # _ is translation
+from .DP_Config import defaultPluginFolderPath
 
 from xml.etree import ElementTree as etree
 

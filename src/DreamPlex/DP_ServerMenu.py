@@ -48,7 +48,7 @@ from .DP_Users import DPS_Users
 
 from .__common__ import printl2 as printl, getLiveTv, runInThread, encodeThat
 from .__plugin__ import Plugin
-from .__init__ import _  # _ is translation
+from . import _  # _ is translation
 
 #===============================================================================
 #

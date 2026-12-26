@@ -58,7 +58,7 @@ from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_PlexScreen
 
 from .__common__ import printl2 as printl, isValidSize, encodeThat, getSkinResolution, getSslContext
-from .__init__ import _  # _ is translation
+from . import _  # _ is translation
 
 #===========================================================================
 #
@@ -181,13 +181,13 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 			self["btn_blue"].hide()
 
 		if self._mode == "render" and not isRunning:
-			if self.resolution == "FHD":
+			if self.resolution != "HD":
 				msg_text = _("Please note to run at least once the sync media function within the server menu.\nThis will download the needed files in the right size of 1920x1080.")
 			else:
 				msg_text = _("Please note to run at least once the sync media function within the server menu.\nThis will download the needed files in the right size of 1280x720.")
 
 		elif self._mode == "sync" and not isRunning:
-			if self.resolution == "FHD":
+			if self.resolution != "HD":
 				msg_text = _("This will download all medias from the selected server.\n\nAdditional to this we download the pictures in 1920x1080 for better fullscreen backdrops.")
 			else:
 				msg_text = _("This will download all medias from the selected server.\n\nAdditional to this we download the pictures in 1280x720 for better fullscreen backdrops.")
@@ -735,7 +735,7 @@ class BackgroundMediaSyncer(Thread):
 		self.running = True
 		self.cancel = False
 
-		if self.resolution == "FHD":
+		if self.resolution != "HD":
 			msg_text = _("\n\nStarting to search for picture files with 1920x1080 in its name ...")
 		else:
 			msg_text = _("\n\nStarting to search for picture files with 1280x720 in its name ...")
@@ -755,7 +755,7 @@ class BackgroundMediaSyncer(Thread):
 			return
 
 		#try:
-		if self.resolution == "FHD":
+		if self.resolution != "HD":
 			resolutionString = "*1920x1080_v2.jpg"
 			searchString = "1920x1080_v2.jpg"
 		else:
@@ -838,7 +838,7 @@ class BackgroundMediaSyncer(Thread):
 
 							printl(f"started rendering : {videoLocation}", self, "D")
 
-							if self.resolution == "FHD":
+							if self.resolution != "HD":
 								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
 							else:
 								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
@@ -926,7 +926,7 @@ class BackgroundMediaSyncer(Thread):
 				else:
 					self.backdropVariants.append(variant)
 
-		if self.resolution == "FHD":
+		if self.resolution != "HD":
 			l_height = "1080"
 			l_width = "1920"
 			l_postfix = "_backdrop_1920x1080_v2.jpg"

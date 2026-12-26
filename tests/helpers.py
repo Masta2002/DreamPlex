@@ -52,7 +52,7 @@ def fixture(name):
 def get_config():
 	setup_environment()
 	from Components.config import config
-	import DreamPlex  # noqa: F401  (creates config.plugins.dreamplex)
+	import DreamPlex.DP_Config  # noqa: F401  (creates config.plugins.dreamplex)
 	return config
 
 
@@ -61,9 +61,9 @@ def make_server_config(host="127.0.0.1", port=32400, name="TestServer",
 					myplexLocalToken="", universalTranscoder=True, **extraValues):
 	"""Create a server entry through the real initServerEntryConfig()."""
 	setup_environment()
-	import DreamPlex
+	from DreamPlex.DP_Config import initServerEntryConfig
 
-	serverConfig = DreamPlex.initServerEntryConfig()
+	serverConfig = initServerEntryConfig()
 	serverConfig.name.value = name
 	serverConfig.connectionType.value = "0"  # IP
 	serverConfig.ip.value = [int(x) for x in host.split(".")]

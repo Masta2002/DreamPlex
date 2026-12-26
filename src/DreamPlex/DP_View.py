@@ -50,7 +50,6 @@ from enigma import ePicLoad
 from urllib.parse import quote_plus
 
 
-from .DP_Player import DP_Player
 from .DP_Settings import DPS_Settings
 from .DP_Server import DPS_Server
 
@@ -61,7 +60,8 @@ from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElement
 
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, checkXmlFile, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
-from .__init__ import _, defaultSkinsFolderPath  # _ is translation
+from . import _  # _ is translation
+from .DP_Config import defaultSkinsFolderPath
 
 #===========================================================================
 #
@@ -85,6 +85,17 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	forceUpdate = False
 	lastTagType = None
 	sessionData = False
+
+	# position in the "pixmaps" of the skin; new ones only at the end
+	CODEC_PIXMAPS = {"VC1": 0, "H264": 1, "MPEG4": 2, "MPEG2VIDEO": 3, "HEVC": 4, "H265": 4, "AV1": 5, "VP9": 6}
+	SOUND_PIXMAPS = {"DCA": 0, "AC3": 1, "MP2": 2, "MP3": 3, "EAC3": 4, "AAC": 5, "OPUS": 6, "TRUEHD": 7, "DCA-MA": 8, "FLAC": 9, "PCM": 10}
+	CHANNELS_PIXMAPS = {"2": 0, "3": 1, "6": 2, "7": 3, "8": 4, "9": 5}
+	RESOLUTION_PIXMAPS = {"1080": 0, "720": 1, "480": 2, "576": 2, "SD": 2, "2160": 3, "4K": 3}
+	ASPECT_PIXMAPS = ((1.5, 0), (2.1, 1), (2.28, 3), (99, 2))  # up to this ratio: 4:3, 16:9, 2.20, 2.35
+	RATED_PIXMAPS = {
+		"PG-13": 0, "TV-14": 0, "PG": 1, "TV-PG": 1, "R": 2, "14A": 2, "NC-17": 3, "TV-MA": 3, "G": 4, "TV-G": 4, "TV-Y": 4, "0": 4,
+		"NOT RATED": 5, "NR": 5, "UNRATED": 5, "6": 6, "TV-Y7": 6, "12": 7, "16": 8, "18": 9
+	}
 
 	backdrop_postfix = ""
 	poster_postfix = ""
@@ -636,6 +647,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def setSelectedMedia(self, choice=None):
 		printl("", self, "S")
+		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
 		printl(f"choice: {choice}", self, "D")
 
 		if choice is not None:
@@ -1630,6 +1642,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def onEnter(self):
 		printl("", self, "S")
+		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
 		self.lastTagType = None
 
 		selection = self["listview"].getCurrent()
@@ -1902,7 +1915,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 		#printl("listViewList: " + str(listViewList), self, "S")
 		newList = []
-		undefinedIcon = loadPicture('/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/picreset.png')
+		undefinedIcon = loadPicture(f"{defaultSkinsFolderPath}/default/images/picreset.png")
 
 		for listViewEntry in listViewList:
 			viewState = str(listViewEntry[3])
@@ -2178,8 +2191,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		title = title
 		self["shortDescription"].setText(title)
 
-		# FIXME there is no /all/folder-fs8.png
-		self.whatPoster = f"{defaultSkinsFolderPath}/{config.plugins.dreamplex.skin.value}/all/folder-fs8.png"
+		self.whatPoster = f"{defaultSkinsFolderPath}/default/images/cover-movie-fs8.png"
 		self["poster"].show()
 
 		printl("", self, "C")
@@ -2268,7 +2280,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 					# now add the m1v file extension
 					backdropMovie = f"{myFileWoExtension}.m1v"
 
-					if self.skinResulution == "FHD":
+					if self.skinResulution != "HD":
 						new_backdrop_postfix = "_backdrop_1920x1080_v2"
 					else:
 						new_backdrop_postfix = "_backdrop_1280x720_v2"
@@ -2772,7 +2784,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	def resetCurrentImages(self):
 		printl("", self, "S")
 
-		ptr = f"/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/{config.plugins.dreamplex.skin.value}/images/picreset.png"
+		ptr = f"{defaultSkinsFolderPath}/default/images/picreset.png"
 
 		if self.viewParams["elements"]["poster"]["visible"]:
 			if self.resetPoster:
@@ -3134,7 +3146,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	def resetBackdropImage(self):
 		printl("", self, "S")
 
-		ptr = f"/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/{config.plugins.dreamplex.skin.value}/images/picreset.png"
+		ptr = f"{defaultSkinsFolderPath}/default/images/picreset.png"
 		self["backdrop"].instance.setPixmapFromFile(ptr)
 
 		printl("", self, "C")
@@ -3143,287 +3155,72 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#
 	#===========================================================================
 	def handleRatedPixmaps(self):
-		printl("", self, "S")
-
-		mpaa = self.details.get("contentRating", "unknown").upper()
-		printl(f"contentRating: {mpaa}", self, "D")
-
-		if mpaa == "PG-13" or mpaa == "TV-14":
-			found = True
-			self["rated"].setPixmapNum(0)
-
-		elif mpaa == "PG" or mpaa == "TV-PG":
-			found = True
-			self["rated"].setPixmapNum(1)
-
-		elif mpaa == "R" or mpaa == "14A":
-			found = True
-			self["rated"].setPixmapNum(2)
-
-		elif mpaa == "NC-17" or mpaa == "TV-MA":
-			found = True
-			self["rated"].setPixmapNum(3)
-
-		elif mpaa == "DE/0" or mpaa == "G":
-			found = True
-			self["rated"].setPixmapNum(4)
-
-		elif mpaa == "NOT RATED" or mpaa == "G" or mpaa == "NR":
-			found = True
-			self["rated"].setPixmapNum(5)
-
-		elif mpaa == "DE/6":
-			found = True
-			self["rated"].setPixmapNum(6)
-
-		elif mpaa == "DE/12":
-			found = True
-			self["rated"].setPixmapNum(7)
-
-		elif mpaa == "DE/16":
-			found = True
-			self["rated"].setPixmapNum(8)
-
-		elif mpaa == "DE/18":
-			found = True
-			self["rated"].setPixmapNum(9)
-
-		elif mpaa == "UNKNOWN" or mpaa == "":
-			found = False
-
-		else:
-			printl(f"we have a value but no match!! mpaa: {mpaa}", self, "I")
-			found = False
-
-		if found:
-			self["rated"].show()
-		else:
-			self["rated"].hide()
-
-		printl("", self, "C")
+		# german ratings come as "de/12", "DE/FSK 12" or just "12"
+		rating = self.details.get("contentRating", "").upper().replace("DE/", "").replace("FSK", "").strip(" -")
+		self.showPixmapNum("rated", self.RATED_PIXMAPS.get(rating), rating)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def handleSoundPixmaps(self):
-		printl("", self, "S")
-
-		audio = self.details["mediaDataArr"][0].get("audioCodec", "unknown").upper()
-		printl(f"audioCodec: {audio}", self, "D")
-
-		if audio == "DCA":
-			found = True
-			self["sound"].setPixmapNum(0)
-
-		elif audio == "AC3":
-			found = True
-			self["sound"].setPixmapNum(1)
-
-		elif audio == "MP2":
-			found = True
-			self["sound"].setPixmapNum(2)
-
-		elif audio == "MP3":
-			found = True
-			self["sound"].setPixmapNum(3)
-
-		elif audio == "EAC3":
-			found = True
-			self["sound"].setPixmapNum(4)
-
-		elif audio == "AAC":
-			found = True
-			self["sound"].setPixmapNum(5)
-
-		elif audio == "OPUS":
-			found = True
-			self["sound"].setPixmapNum(6)
-
-		elif audio == "UNKNOWN" or audio == "":
-			found = False
-
-		else:
-			printl(f"we have a value but no match!! audio: {audio}", self, "I")
-			found = False
-
-		if found:
-			self["sound"].show()
-		else:
-			self["sound"].hide()
-
-		printl("", self, "C")
+		media = self.details["mediaDataArr"][0]
+		audio = media.get("audioCodec", "").upper()
+		if audio == "DCA" and media.get("audioProfile", "").lower() in ("ma", "hra"):
+			audio = "DCA-MA"
+		self.showPixmapNum("sound", self.SOUND_PIXMAPS.get(audio), audio)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def handleSoundChannelsPixmaps(self):
-		printl("", self, "S")
-
-		soundchannels = self.details["mediaDataArr"][0].get("audioChannels", "unknown").upper()
-		printl(f"soundchannels: {soundchannels}", self, "D")
-
-		if soundchannels == "2":  # 2.0
-			found = True
-			self["soundchannels"].setPixmapNum(0)
-
-		elif soundchannels == "3":  # 2.1
-			found = True
-			self["soundchannels"].setPixmapNum(1)
-
-		elif soundchannels == "6":
-			found = True
-			self["soundchannels"].setPixmapNum(2)
-
-		elif soundchannels == "7":
-			found = True
-			self["soundchannels"].setPixmapNum(3)
-
-		elif soundchannels == "8":
-			found = True
-			self["soundchannels"].setPixmapNum(4)
-
-		elif soundchannels == "9":
-			found = True
-			self["soundchannels"].setPixmapNum(5)
-
-		elif soundchannels == "UNKNOWN" or soundchannels == "":
-			found = False
-
-		else:
-			printl(f"we have a value but no match!! soundchannels: {soundchannels}", self, "I")
-			found = False
-
-		if found:
-			self["soundchannels"].show()
-		else:
-			self["soundchannels"].hide()
-
-		printl("", self, "C")
+		channels = self.details["mediaDataArr"][0].get("audioChannels", "")
+		self.showPixmapNum("soundchannels", self.CHANNELS_PIXMAPS.get(channels), channels)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def handleResolutionPixmaps(self):
-		printl("", self, "S")
-
-		resolution = self.details["mediaDataArr"][0].get("videoResolution", "unknown").upper()
-		printl(f"videoResolution: {resolution}", self, "D")
-
-		if resolution == "1080":
-			found = True
-			self["resolution"].setPixmapNum(0)
-
-		elif resolution == "720":
-			found = True
-			self["resolution"].setPixmapNum(1)
-
-		elif resolution == "480" or resolution == "576" or resolution == "SD":
-			found = True
-			self["resolution"].setPixmapNum(2)
-
-		elif resolution == "2160" or resolution == "4K":
-			found = True
-			self["resolution"].setPixmapNum(3)
-
-		elif resolution == "UNKNOWN" or resolution == "":
-			found = False
-
-		else:
-			printl(f"we have a value but no match!! resolution: {resolution}", self, "I")
-			found = False
-
-		if found:
-			self["resolution"].show()
-		else:
-			self["resolution"].hide()
-
-		printl("", self, "C")
+		resolution = self.details["mediaDataArr"][0].get("videoResolution", "").upper()
+		self.showPixmapNum("resolution", self.RESOLUTION_PIXMAPS.get(resolution), resolution)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def handleAspectPixmaps(self):
-		printl("", self, "S")
-
-		aspect = self.details["mediaDataArr"][0].get("aspectRatio", "unknown").upper()
-		printl(f"aspectRatio: {aspect}", self, "D")
-
-		if aspect == "1.33":
-			found = True
-			self["aspect"].setPixmapNum(0)
-
-		elif aspect == "1.66" or aspect == "1.78" or aspect == "1.85":
-			found = True
-			self["aspect"].setPixmapNum(1)
-
-		elif aspect == "2.35":  # 21:9
-			found = True
-			self["aspect"].setPixmapNum(2)
-
-		elif aspect == "UNKNOWN" or aspect == "":
-			found = False
-
-		else:
-			printl(f"we have a value but no match!! aspect: {aspect}", self, "I")
-			found = False
-
-		if found:
-			self["aspect"].show()
-		else:
-			self["aspect"].hide()
-
-		printl("", self, "C")
+		aspect = self.details["mediaDataArr"][0].get("aspectRatio", "")
+		try:  # the server rounds to 1.33, 1.66, 1.78, 1.85, 2.20 and 2.35
+			ratio = float(aspect)
+			index = next(y for x, y in self.ASPECT_PIXMAPS if ratio < x)
+		except ValueError:
+			index = None
+		self.showPixmapNum("aspect", index, aspect)
 
 	#===========================================================================
 	#
 	#===========================================================================
 	def handleCodecPixmaps(self):
-		printl("", self, "S")
 		# we take always the first entry. later we have to chech which one is selected
-		codec = self.details["mediaDataArr"][0].get("videoCodec", "unknown").upper()
-		printl(f"videoCodec: {codec}", self, "D")
+		codec = self.details["mediaDataArr"][0].get("videoCodec", "").upper()
+		self.showPixmapNum("codec", self.CODEC_PIXMAPS.get(codec), codec)
 
-		if codec == "VC1":
-			found = True
-			self["codec"].setPixmapNum(0)
+	#===========================================================================
+	#
+	#===========================================================================
+	def showPixmapNum(self, name, index, value):
+		"""
+		Show the picture that stands for a value, or none.
 
-		elif codec == "H264":
-			found = True
-			self["codec"].setPixmapNum(1)
-
-		elif codec == "MPEG4":
-			found = True
-			self["codec"].setPixmapNum(2)
-
-		elif codec == "MPEG2VIDEO":
-			found = True
-			self["codec"].setPixmapNum(3)
-
-		elif codec == "HEVC" or codec == "H265":
-			found = True
-			self["codec"].setPixmapNum(4)
-
-		elif codec == "AV1":
-			found = True
-			self["codec"].setPixmapNum(5)
-
-		elif codec == "VP9":
-			found = True
-			self["codec"].setPixmapNum(6)
-
-		elif codec == "UNKNOWN" or codec == "":
-			found = False
-
+		@param index: position in the "pixmaps" of the widget in the skin. A
+			skin made before a picture was added has fewer of them
+		"""
+		count = len(getattr(self[name], "iconGlyphs", None) or self[name].pixmaps)
+		if index is not None and index < count:
+			self[name].setPixmapNum(index)
+			self[name].show()
 		else:
-			printl(f"we have a value but no match!! codec: {codec}", self, "I")
-			found = False
-
-		if found:
-			self["codec"].show()
-		else:
-			self["codec"].hide()
-
-		printl("", self, "C")
+			if value:
+				printl(f"no picture for {name}: {value}", self, "I")
+			self[name].hide()
 
 	#===========================================================================
 	#

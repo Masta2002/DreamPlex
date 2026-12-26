@@ -5,6 +5,12 @@ V 3.0
 ==========
 * repairs for current Plex servers (libraries, transcoding, plex.tv, Plex Home), taken from the fork of jrodzar
 * new folder structure as in the other oe-alliance-plugins, built with setuptools
+* Python 3 only
+* an installed plugin that is not used loads only its settings at the start of enigma2
+* works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
+* skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
+* player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
+* plex.tv is only used with a valid certificate, no tokens in the log
 
 V 2.2.0
 ==========

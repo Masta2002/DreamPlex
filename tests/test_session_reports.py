@@ -68,7 +68,6 @@ HANDLERS = (
 # by the method they are made in, and why they stay out of the queue
 NOT_A_REPORT = {
 	"keepTranscoderAlive": "a ping every ten seconds: it says nothing about where the playback is",
-	"downloadPoster": "fetches a picture and waits for it",
 }
 
 WAIT = 10    # seconds a test waits for something that has to happen
@@ -398,6 +397,7 @@ class PlayerCase(unittest.TestCase):
 			"config": _Anything(),
 			"eTimer": _Timer,
 			"TIMELINE_INTERVAL_MS": 5000,
+			"END_OF_TITLE": 0.85,
 		}
 		handlers, attributes = _compile_player(namespace)
 		members = dict(attributes)

@@ -21,7 +21,7 @@ import unittest
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 MAINMENU = os.path.join(SRC, "DP_MainMenu.py")
-INIT = os.path.join(SRC, "__init__.py")
+INIT = os.path.join(SRC, "DP_Config.py")
 
 
 def readSource(path):

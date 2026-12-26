@@ -30,7 +30,7 @@ helpers.setup_environment()
 import DreamPlex.DP_HelperScreens as helper_screens
 import DreamPlex.DP_ServerMenu as server_menu
 import DreamPlex.__plugin__ as plugins
-from DreamPlex.__init__ import _
+from DreamPlex import _
 
 Plugin = server_menu.Plugin
 MOVIES, SHOWS, MUSIC = "/library/sections/1", "/library/sections/2", "/library/sections/3"

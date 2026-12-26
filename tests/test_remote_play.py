@@ -170,11 +170,11 @@ class TestRemotePlayback(unittest.TestCase):
 
 
 class TestTheMessage(unittest.TestCase):
-	"""plugin.py needs the player, which can not be imported offline: its real
+	"""DP_Remote.py needs the player, which can not be imported offline: its real
 	gotThreadMsg() is compiled out of the source."""
 
 	def test_the_main_loop_shows_it(self):
-		path = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "plugin.py")
+		path = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Remote.py")
 		with open(path, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=path)
 		module = ast.parse("")
@@ -196,11 +196,21 @@ class TestTheMessage(unittest.TestCase):
 				class PlayerData(object):
 					pop = staticmethod(lambda: ({"command": "showError", "message": "why"},))
 
-		scope = {"globalvars": globalvars, "inStandby": None, "MessageBox": MessageBox, "Notifications": Notifications}
+		class Standby(object):
+			woken = 0
+
+			class inStandby(object):
+				@staticmethod
+				def Power():
+					Standby.woken += 1
+
+		scope = {"globalvars": globalvars, "Standby": Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None}
 		exec(compile(module, path, "exec"), scope)
 		scope["gotThreadMsg"](None)
 
 		self.assertEqual(shown, [(MessageBox, "why")])
+		# the state of now counts, not the one at the start of enigma2
+		self.assertEqual(Standby.woken, 1)
 		# or the same title, sent again, would be dropped as a repetition
 		self.assertEqual(globalvars.lastKey, "what was played before")
 

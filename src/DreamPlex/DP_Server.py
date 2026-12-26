@@ -42,7 +42,8 @@ from Screens.InputBox import InputBox
 from Screens.Screen import Screen
 
 from .__common__ import printl2 as printl, runInThread
-from .__init__ import initServerEntryConfig, _  # _ is translation
+from . import _  # _ is translation
+from .DP_Config import initServerEntryConfig
 
 from .DP_PlexLibrary import PlexLibrary
 from .DP_Mappings import DPS_Mappings
@@ -120,7 +121,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 
 		self["header"].setText(_("Server List:"))
 
-		if self.skinResolution == "FHD":  # FHD is used for FULL HD Boxes with new framebuffer
+		if self.skinResolution != "HD":  # FHD is used for FULL HD Boxes with new framebuffer
 			self["columnHeader"].setText(_("Name                                         IP/plex.tv                                            Port/Email                                        Active"))
 		else:
 			self["columnHeader"].setText(_("Name                                         IP/plex.tv                                 Port/Email                                  Active"))

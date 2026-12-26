@@ -1,0 +1,175 @@
+# -*- coding: utf-8 -*-
+"""
+DreamPlex Plugin by DonDavici, 2012
+and jbleyel 2021
+
+Original -> https://github.com/oe-alliance/DreamPlex
+Fork -> https://github.com/oe-alliance/DreamPlex
+
+Some of the code is from other plugins:
+all credits to the coders :-)
+
+DreamPlex Plugin is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+
+DreamPlex Plugin is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+"""
+from Components.config import ConfigDirectory, ConfigInteger, ConfigIP, ConfigPIN, ConfigSelection, ConfigSubList, ConfigSubsection, ConfigText, ConfigYesNo, config
+from Tools.Directories import SCOPE_PLUGINS, resolveFilename
+
+from . import _
+
+defaultPluginFolderPath = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/")
+defaultSkinsFolderPath = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins")
+defaultLogFolderPath = "/tmp/"
+defaultCacheFolderPath = "/hdd/dreamplex/cache/"
+defaultMediaFolderPath = "/hdd/dreamplex/media/"
+defaultPlayerTempPath = "/hdd/dreamplex/"
+defaultConfigFolderPath = "/hdd/dreamplex/config/"
+
+config.plugins.dreamplex = ConfigSubsection()
+config.plugins.dreamplex.about = ConfigSelection(default="1", choices=[("1", " ")])  # need this for seperator in settings
+config.plugins.dreamplex.debugMode = ConfigYesNo()
+config.plugins.dreamplex.writeDebugFile = ConfigYesNo()
+config.plugins.dreamplex.showInMainMenu = ConfigYesNo(default=True)
+config.plugins.dreamplex.showFilter = ConfigYesNo(default=True)
+config.plugins.dreamplex.autoLanguage = ConfigYesNo()
+config.plugins.dreamplex.playTheme = ConfigYesNo()
+config.plugins.dreamplex.showUnSeenCounts = ConfigYesNo()
+config.plugins.dreamplex.fastScroll = ConfigYesNo()
+config.plugins.dreamplex.liveTvInViews = ConfigYesNo()
+config.plugins.dreamplex.startWithFilterMode = ConfigYesNo()
+config.plugins.dreamplex.summerizeSections = ConfigYesNo(default=True)
+config.plugins.dreamplex.summerizeServers = ConfigYesNo(default=True)
+config.plugins.dreamplex.stopLiveTvOnStartup = ConfigYesNo()
+config.plugins.dreamplex.useCache = ConfigYesNo(default=True)
+config.plugins.dreamplex.usePicCache = ConfigYesNo(default=True)
+config.plugins.dreamplex.useBackdropVideos = ConfigYesNo()
+config.plugins.dreamplex.showDetailsInList = ConfigYesNo()
+config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="1", choices=[("1", "user"), ("2", "server")])
+config.plugins.dreamplex.boxName = ConfigText(default="DreamPlex", visible_width=50, fixed_size=False)
+config.plugins.dreamplex.lcd4linux = ConfigYesNo()
+config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", "Nothing"), ("1", "stop playback, return to library"), ("2", "search library while playing")])
+
+config.plugins.dreamplex.pluginfolderpath = ConfigDirectory(default=defaultPluginFolderPath)
+config.plugins.dreamplex.skinfolderpath = ConfigDirectory(default=defaultSkinsFolderPath)
+
+config.plugins.dreamplex.remoteAgent = ConfigYesNo()
+config.plugins.dreamplex.remotePort = ConfigInteger(default=32400, limits=(1, 65535))
+config.plugins.dreamplex.seekTime = ConfigInteger(default=5, limits=(1, 30))
+
+config.plugins.dreamplex.logfolderpath = ConfigDirectory(default=defaultLogFolderPath, visible_width=50)
+config.plugins.dreamplex.cachefolderpath = ConfigDirectory(default=defaultCacheFolderPath, visible_width=50)
+config.plugins.dreamplex.mediafolderpath = ConfigDirectory(default=defaultMediaFolderPath, visible_width=50)
+config.plugins.dreamplex.configfolderpath = ConfigDirectory(default=defaultConfigFolderPath, visible_width=50)
+config.plugins.dreamplex.playerTempPath = ConfigDirectory(default=defaultPlayerTempPath, visible_width=50)
+
+config.plugins.dreamplex.entriescount = ConfigInteger(0)
+config.plugins.dreamplex.Entries = ConfigSubList()
+
+
+def initServerEntryConfig():
+
+	config.plugins.dreamplex.Entries.append(ConfigSubsection())
+	i = len(config.plugins.dreamplex.Entries) - 1
+
+	defaultName = "PlexServer"
+	defaultIp = [192, 168, 0, 1]
+	defaultPort = 32400
+
+	# SERVER SETTINGS
+	config.plugins.dreamplex.Entries[i].id = ConfigInteger(i)
+	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
+	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].connectionType = ConfigSelection(default="0", choices=[("0", _("IP")), ("1", _("DNS")), ("2", _("plex.tv"))])
+	config.plugins.dreamplex.Entries[i].ip = ConfigIP(default=defaultIp)
+	config.plugins.dreamplex.Entries[i].dns = ConfigText(default="my.dns.url", visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].port = ConfigInteger(default=defaultPort, limits=(1, 65535))
+	config.plugins.dreamplex.Entries[i].playbackType = ConfigSelection(default="0", choices=[("0", _("Streamed")), ("1", _("Transcoded")), ("2", _("Direct Local"))])
+	config.plugins.dreamplex.Entries[i].localAuth = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].machineIdentifier = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", "None"), ("1", "Plex Pass"), ("2", "YTTrailer")])
+
+	config.plugins.dreamplex.Entries[i].srtRenamingForDirectLocal = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].subtitlesLanguage = ConfigText(default="de", visible_width=10, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].useForcedSubtitles = ConfigYesNo(default=True)
+
+	# plex.tv
+	config.plugins.dreamplex.Entries[i].myplexUrl = ConfigText(default="plex.tv", visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexUsername = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexId = ConfigInteger(default=0, limits=(1, 999999999999))
+	config.plugins.dreamplex.Entries[i].myplexPassword = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexPinProtect = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].myplexPin = ConfigPIN(default=0000)
+	config.plugins.dreamplex.Entries[i].myplexToken = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexLocalToken = ConfigText(visible_width=50, fixed_size=False)
+	# manually entered X-Plex-Token, wins over any other token source
+	config.plugins.dreamplex.Entries[i].accessToken = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexTokenUsername = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexHomeUsers = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].protectSettings = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].settingsPin = ConfigPIN(default=0000)
+	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUser = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserPin = ConfigText(visible_width=4)
+	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserAccessToken = ConfigText(visible_width=4)
+	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserId = ConfigInteger(default=0, limits=(1, 999999999999))
+
+	# STREAMED
+	# no options at the moment
+
+	# TRANSCODED
+	config.plugins.dreamplex.Entries[i].universalTranscoder = ConfigYesNo(default=True)
+
+	# old transcoder settings
+	config.plugins.dreamplex.Entries[i].quality = ConfigSelection(default="7", choices=[("0", _("64kbps, 128p, 3fps")), ("1", _("96kbps, 128p, 12fps")), ("2", _("208kbps, 160p, 15fps")), ("3", _("320kbps, 240p")), ("4", _("720kbps, 320p")), ("5", _("1.5Mbps, 480p")), ("6", _("2Mbps, 720p")), ("7", _("3Mbps, 720p")), ("8", _("4Mbps, 720p")), ("9", _("8Mbps, 1080p")), ("10", _("10Mbps, 1080p")), ("11", _("12Mbps, 1080p")), ("12", _("20Mbps, 1080p"))])
+	config.plugins.dreamplex.Entries[i].segments = ConfigInteger(default=5, limits=(1, 10))
+
+	# universal transcoder settings
+	config.plugins.dreamplex.Entries[i].uniQuality = ConfigSelection(default="3", choices=[("0", _("420x240, 320kbps")), ("1", _("576x320, 720 kbps")), ("2", _("720x480, 1,5mbps")), ("3", _("1024x768, 2mbps")), ("4", _("1280x720, 3mbps")), ("5", _("1280x720, 4mbps")), ("6", _("1920x1080, 8mbps")), ("7", _("1920x1080, 10mbps")), ("8", _("1920x1080, 12mbps")), ("9", _("1920x1080, 20mbps"))])
+	# codec the universal transcoder should encode to. h264 is what every
+	# server and decoder handles; hevc needs a Plex Pass server with hardware
+	# encoding enabled and is silently ignored (falling back to h264) when the
+	# server cannot honour it - see getTranscodeProfileExtra()
+	config.plugins.dreamplex.Entries[i].transcodeVideoCodec = ConfigSelection(default="h264", choices=[("h264", _("H.264 (compatible)")), ("hevc", _("HEVC/H.265 (experimental)"))])
+	# hevc carries the same picture in clearly less bitrate, so its ladder
+	# spends that on resolution instead: every step shows what h264 shows one
+	# or two steps higher, and the top ones go beyond 1080p - see
+	# getUniversalTranscoderSettings()
+	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", _("568x320, 320kbps")), ("1", _("720x480, 720 kbps")), ("2", _("1280x720, 1,5mbps")), ("3", _("1280x720, 2mbps")), ("4", _("1920x1080, 3mbps")), ("5", _("1920x1080, 4mbps")), ("6", _("2560x1440, 8mbps"))])
+
+	# TRANSCODED VIA PROXY
+
+	# DIRECT LOCAL
+
+	# DIRECT REMOTE
+	config.plugins.dreamplex.Entries[i].smbUser = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].smbPassword = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].nasOverrideIp = ConfigIP(default=[192, 168, 0, 1])
+	config.plugins.dreamplex.Entries[i].nasRoot = ConfigText(default="/", visible_width=50, fixed_size=False)
+
+	# WOL
+	config.plugins.dreamplex.Entries[i].wol = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].wol_mac = ConfigText(default="00AA00BB00CC", visible_width=12, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].wol_delay = ConfigInteger(default=60, limits=(1, 180))
+
+	config.plugins.dreamplex.Entries[i].syncMovies = ConfigYesNo(default=True)
+	config.plugins.dreamplex.Entries[i].syncShows = ConfigYesNo(default=True)
+	config.plugins.dreamplex.Entries[i].syncMusic = ConfigYesNo(default=True)
+
+	return config.plugins.dreamplex.Entries[i]
+
+
+def initPlexServerConfig():
+	"""The entries have to exist at the start of enigma2, also when nobody opens
+	the plugin: a ConfigSubList only saves what it holds, so the next save of
+	any other setting would lose the servers."""
+	while len(config.plugins.dreamplex.Entries) < config.plugins.dreamplex.entriescount.value:
+		initServerEntryConfig()

@@ -37,7 +37,7 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from .__common__ import printl2 as printl, runInThread, checkXmlFile, getXmlContent, writeXmlContent
-from .__init__ import _  # _ is translation
+from . import _  # _ is translation
 
 from .DP_ViewFactory import getGuiElements
 

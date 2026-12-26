@@ -31,8 +31,7 @@ from Components.config import config
 from Screens.Screen import Screen
 
 from .__common__ import printl2 as printl, getVersion, getSkinAuthors
-from .__init__ import _  # _ is translation
-from .plugin import getHttpDeamonInformation
+from . import _  # _ is translation
 
 #===============================================================================
 #
@@ -91,6 +90,7 @@ class DPS_About(Screen):
 		printl("", self, "S")
 
 		if config.plugins.dreamplex.remoteAgent.value:
+			from .DP_Remote import getHttpDeamonInformation
 			state, information = getHttpDeamonInformation()
 
 		content = ""
