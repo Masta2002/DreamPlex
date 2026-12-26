@@ -189,18 +189,20 @@ class Glass:
 
 	def getKeys(self):
 		keys = [area((710, 1026, 1180, 48), self.PANEL, 1)]  # the picture behind it can be white
-		for x, width, color in ((720, 235, "red"), (995, 200, "green"), (1235, 225, "yellow"), (1500, 373, "blue")):  # the texts of blue are the longest
-			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1030, width - 38, 40), 23, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
+		for x, width, color in ((720, 285, "red"), (1005, 285, "green"), (1290, 295, "yellow"), (1585, 300, "blue")):
+			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 36, 1030, width - 38, 40), 21, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
 		return keys
 
-	def getView(self, old, poster, info, text, step=34):
+	def getView(self, old, poster, info, text, step=34, head=0):
 		"""
 		@param old: screen of the default skin, its pictures for codec and so on are taken
 		@param poster, info, text: the boxes of the poster, the rows with facts and the summary
 		@param step: height of a row
+		@param head: width of the title, if it is not the one of the facts
 		"""
 		icons = f"{DEFAULT}/icons"
 		x, y, width = info
+		head = head or width
 		body = self.getHead(1020) + self.getClock()
 		body.append(listbox("listview", (46, 120, 628, 850), 50, 28, "MultiContentEntryText(pos = (52, 0), size = (566, 50), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), MultiContentEntryPixmapAlphaTest(pos = (16, 13), size = (24, 24), png = 3)", f"{self.images}/focus_list.svg"))
 		for name, left, wide, align in (("totalLabel", 62, 130, "left"), ("total", 196, 80, "left"), ("paginationLabel", 420, 130, "right"), ("pagination", 558, 100, "left")):
@@ -208,10 +210,10 @@ class Glass:
 		body.append(element("poster", poster, 'zPosition="50" alphatest="blend" transparent="1"'))
 		body.append(element("threeD", (poster[0], poster[1], 54, 36), 'zPosition="51" font="OpenSans; 26" halign="center" valign="center" foregroundColor="#00ffffff" backgroundColor="#00c04000"'))
 		body.append(element("casePic", (poster[0], 1176, 240, 292), 'zPosition="49" alphatest="blend"'))
-		body.append(label("title", (x, y, width, 56), 38, "foreground", 'halign="left" valign="center" noWrap="1"'))
-		body.append(label("tag", (x, y + 56, width - 160, 34), 23, "grey", 'halign="left" valign="center" noWrap="1"'))
-		body.append(picture(f"{icons}/five_stars_dark.svg", (x + width - 141, y + 60, 141, 29), 'alphatest="blend" transparent="1"', 8))
-		body.append(element("rating_stars", (x + width - 141, y + 60, 141, 29), f'zPosition="9" transparent="1" orientation="orHorizontal" pixmap="{icons}/five_stars_bright.svg"'))
+		body.append(label("title", (x, y, head, 56), 38, "foreground", 'halign="left" valign="center" noWrap="1"'))
+		body.append(label("tag", (x, y + 56, head - 160, 34), 23, "grey", 'halign="left" valign="center" noWrap="1"'))
+		body.append(picture(f"{icons}/five_stars_dark.svg", (x + head - 141, y + 60, 141, 29), 'alphatest="blend" transparent="1"', 8))
+		body.append(element("rating_stars", (x + head - 141, y + 60, 141, 29), f'zPosition="9" transparent="1" orientation="orHorizontal" pixmap="{icons}/five_stars_bright.svg"'))
 		place = x
 		for name, wide, high in (("resolution", 102, 38), ("sound", 80, 38), ("aspect", 64, 48), ("codec", 100, 48), ("rated", 64, 64)):
 			pixmaps = reCompile(rf'<widget name="{name}"[^>]*pixmaps="([^"]*)"').search(old)[1]
@@ -263,7 +265,7 @@ class Glass:
 	def getViews(self, old):
 		"""@return: DPS_ViewList with a large poster, and DPS_ViewBackdrop with all of the picture and the facts below it"""
 		large = "\n".join(self.panel((710, 130, 1180, 890))) + "\n" + self.getView(old, (1350, 160, 520, 780), (735, 145, 590), (735, 665, 590, 345))
-		return large, "\n".join(self.panel((710, 540, 1180, 480))) + "\n" + self.getView(old, (730, 574, 274, 412), (1024, 550, 440), (1484, 550, 390, 460), 30)
+		return large, "\n".join(self.panel((710, 540, 1180, 480))) + "\n" + self.getView(old, (730, 574, 274, 412), (1024, 550, 440), (1484, 646, 390, 364), 30, 850)
 
 	def make(self):
 		skin = read("default_FHD", "skin.xml")

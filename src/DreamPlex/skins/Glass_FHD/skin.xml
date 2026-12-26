@@ -396,13 +396,13 @@
     <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <eLabel position="710,1026" size="1180,48" zPosition="1" backgroundColor="#40080c10" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="756,1030" size="247,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="1005,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1041,1030" size="247,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1290,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1326,1030" size="257,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1585,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1621,1030" size="262,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_ViewBackdrop -->
   <screen name="DPS_ViewBackdrop" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
@@ -446,10 +446,10 @@
     <widget name="poster" position="730,574" size="274,412" zPosition="50" alphatest="blend" transparent="1" />
     <widget name="threeD" position="730,574" size="54,36" zPosition="51" font="OpenSans; 26" halign="center" valign="center" foregroundColor="#00ffffff" backgroundColor="#00c04000" />
     <widget name="casePic" position="730,1176" size="240,292" zPosition="49" alphatest="blend" />
-    <widget name="title" position="1024,550" size="440,56" zPosition="5" font="OpenSans; 38" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="tag" position="1024,606" size="280,34" zPosition="5" font="OpenSans; 23" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" position="1323,610" size="141,29" zPosition="8" alphatest="blend" transparent="1" />
-    <widget name="rating_stars" position="1323,610" size="141,29" zPosition="9" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
+    <widget name="title" position="1024,550" size="850,56" zPosition="5" font="OpenSans; 38" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="tag" position="1024,606" size="690,34" zPosition="5" font="OpenSans; 23" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" position="1733,610" size="141,29" zPosition="8" alphatest="blend" transparent="1" />
+    <widget name="rating_stars" position="1733,610" size="141,29" zPosition="9" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
     <widget name="resolution" position="1024,663" size="102,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-1080-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-720-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-sd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-4k-fs8.png" />
     <widget name="sound" position="1133,663" size="80,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dts-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-ac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-stereo-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-mp3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-eac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-aac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-opus-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-truehd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dtshd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-flac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-pcm-fs8.png" />
     <widget name="aspect" position="1220,658" size="64,48" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-4_3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-16_9-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.35-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.20-fs8.png" />
@@ -484,23 +484,23 @@
     <widget name="studio" position="1169,956" size="295,30" zPosition="5" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="durationLabel" position="1024,986" size="140,30" zPosition="5" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="duration" position="1169,986" size="295,30" zPosition="5" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="shortDescription" position="1484,550" size="390,460" zPosition="10" font="OpenSans; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoCodecLabel" position="1484,550" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoCodec" position="1679,550" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="bitrateLabel" position="1484,584" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrate" position="1679,584" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoFrameRateLabel" position="1484,618" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRate" position="1679,618" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioChannelsLabel" position="1484,652" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannels" position="1679,652" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="aspectRatioLabel" position="1484,686" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatio" position="1679,686" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoResolutionLabel" position="1484,720" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolution" position="1679,720" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioCodecLabel" position="1484,754" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodec" position="1679,754" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="fileLabel" position="1484,788" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="file" position="1679,788" size="195,222" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="shortDescription" position="1484,646" size="390,364" zPosition="10" font="OpenSans; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoCodecLabel" position="1484,646" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="1679,646" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="bitrateLabel" position="1484,680" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="1679,680" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoFrameRateLabel" position="1484,714" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="1679,714" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioChannelsLabel" position="1484,748" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="1679,748" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="aspectRatioLabel" position="1484,782" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="1679,782" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoResolutionLabel" position="1484,816" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="1679,816" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioCodecLabel" position="1484,850" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="1679,850" size="195,34" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="fileLabel" position="1484,884" size="190,34" zPosition="9" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="1679,884" size="195,126" zPosition="9" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
@@ -511,13 +511,13 @@
     <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <eLabel position="710,1026" size="1180,48" zPosition="1" backgroundColor="#40080c10" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="OpenSans; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="756,1030" size="247,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="1005,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1041,1030" size="247,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1290,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1326,1030" size="257,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1585,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1621,1030" size="262,40" zPosition="6" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_VideoPlayer -->
   <screen name="DPS_VideoPlayer" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">

@@ -469,7 +469,7 @@ msgid "Authors"
 msgstr "Autoren"
 
 msgid "Backdrop"
-msgstr "Hintergrundbild"
+msgstr "Hintergrund"
 
 #, python-format
 msgid "Backdrop %d of %d"

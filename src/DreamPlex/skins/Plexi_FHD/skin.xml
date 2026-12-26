@@ -406,13 +406,13 @@
     <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="756,1030" size="247,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="1005,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1041,1030" size="247,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1290,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1326,1030" size="257,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1585,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1621,1030" size="262,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_ViewBackdrop -->
   <screen name="DPS_ViewBackdrop" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
@@ -503,13 +503,13 @@
     <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="756,1030" size="247,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="1005,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1041,1030" size="247,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1290,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1326,1030" size="257,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1585,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1621,1030" size="262,40" zPosition="6" font="PlexiLight; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
   </screen>
   <!-- DPS_VideoPlayer -->
   <screen name="DPS_VideoPlayer" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
