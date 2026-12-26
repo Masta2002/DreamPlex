@@ -84,6 +84,19 @@ class TestSkins(unittest.TestCase):
 		for name, own in screens.items():
 			self.assertEqual(own, screens["default_FHD"], name)
 
+	def testTheCountersOfTheSyncAreNotOnItsMessages(self):
+		for name, root in self.eachSkin():
+			screen = next(x for x in root.iter("screen") if x.get("name") == "DPS_Syncer")
+			boxes = {}
+			for widget in screen.iter("widget"):
+				if widget.get("name") in ("output", "progress"):
+					left, top = (int(x) for x in widget.get("position").split(","))
+					width, height = (int(x) for x in widget.get("size").split(","))
+					boxes[widget.get("name")] = left, top, left + width, top + height
+			output, progress = boxes["output"], boxes["progress"]
+			overlap = [min(output[x + 2], progress[x + 2]) - max(output[x], progress[x]) for x in (0, 1)]
+			self.assertLessEqual(min(overlap), 1, name)  # 1: from rounding
+
 	def testEachWidgetHasItsComponent(self):
 		"""One without it is an error in the log of the box, one with a wrong name is a missing key."""
 		classes = {}

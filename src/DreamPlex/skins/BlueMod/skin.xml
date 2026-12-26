@@ -127,7 +127,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Settings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -160,7 +160,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="System Server" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- header -->
     <widget name="header" zPosition="3" position="20,65" size="840,20" foregroundColor="foreground" backgroundColor="background" transparent="1" font="OpenSans;18" />
     <!-- column header -->
@@ -197,7 +197,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Config" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- mini-tv -->
@@ -222,7 +222,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Mappings" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="20,65" size="840,590" transparent="1" itemHeight="35" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" font="Regular; 18" />
     <!-- clock -->
@@ -260,7 +260,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Home Users" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- content -->
     <widget name="content" zPosition="3" position="20,65" size="840,600" transparent="1" itemHeight="35" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" font="Regular; 18" />
     <!-- clock -->
@@ -280,12 +280,12 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/background2-fs8.png" position="0,0" zPosition="-1" size="1280,720" transparent="0" />
     <!-- title -->
-    <widget source="Title" text="Server Syncer" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="output" zPosition="99" position="630,65" size="640,450" font="OpenSans; 18" backgroundColor="background" foregroundColor="foreground" transparent="1" />
-    <widget name="progress" zPosition="99" position="20,440" size="670,230" font="OpenSans; 18" backgroundColor="background" foregroundColor="foreground" transparent="1" />
+    <widget name="progress" zPosition="99" position="20,440" size="600,200" font="OpenSans; 18" backgroundColor="background" foregroundColor="foreground" transparent="1" />
     <!-- mini-tv -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/frame-fs8.png" position="0,0" zPosition="11" size="1280,720" alphatest="blend" transparent="1" />
     <widget name="miniTv" position="25,86" size="555,321" zPosition="10" backgroundColor="background-pig" />

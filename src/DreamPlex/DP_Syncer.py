@@ -82,7 +82,7 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		# we use this counter to reset scorll label every x entries to stay responsive
 		self.counter = 0
 
-		self["Title"] = Label(_("Server Syncer"))
+		self.setTitle(_("Server Syncer"))
 
 		self["btn_greenText"] = Label()
 		if self._mode == "sync":
@@ -783,11 +783,7 @@ class BackgroundMediaSyncer(Thread):
 			if self.cancel:
 				break
 			printl(f"media: {media}", self, "D")
-			msg_text = "\n" + _("%s with ratingKey: %s") % (myType, media[1]["ratingKey"])
-			self.messages.push((THREAD_WORKING, msg_text))
-			self.messagePump.send(0)
-			msg_text = _("title: %s") % media[1]["title"]
-			self.messages.push((THREAD_WORKING, msg_text))
+			self.messages.push((THREAD_WORKING, "\n" + media[1]["title"]))
 			self.messagePump.send(0)
 
 			for variant in self.backdropVariants:
