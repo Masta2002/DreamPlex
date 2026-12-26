@@ -21,14 +21,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from importlib.util import find_spec
-from os import W_OK, access
+from os import access, W_OK
 from os.path import exists, getsize, isdir
 from platform import python_version
 from shutil import disk_usage, which
 from time import localtime
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
-from xml.etree.ElementTree import ParseError, fromstring
+from xml.etree.ElementTree import fromstring, ParseError
 
 from enigma import getGStreamerVersionString
 

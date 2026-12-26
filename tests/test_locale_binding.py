@@ -22,7 +22,6 @@ what it already was, never an exception thrown at enigma2 while it is reading
 the plugin list.
 """
 
-import gettext
 import unittest
 
 try:
@@ -39,12 +38,12 @@ class TestLocaleBinding(unittest.TestCase):
 		import DreamPlex
 
 		self.src = DreamPlex
-		self.originalBind = gettext.bindtextdomain
+		self.originalBind = self.src.bindtextdomain
 		self.originalTried = DreamPlex._localeBindTried
 		self.calls = []
 
 	def tearDown(self):
-		gettext.bindtextdomain = self.originalBind
+		self.src.bindtextdomain = self.originalBind
 		self.src._localeBindTried = self.originalTried
 
 	def _recordBinds(self, raises=None):
@@ -55,7 +54,7 @@ class TestLocaleBinding(unittest.TestCase):
 
 			return directory
 
-		gettext.bindtextdomain = fake
+		self.src.bindtextdomain = fake
 
 	def test_it_binds_our_domain_on_the_first_translation(self):
 		self._recordBinds()

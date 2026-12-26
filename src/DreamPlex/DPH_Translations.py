@@ -22,6 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from . import _  # _ is translation
 
+
 def stringsForTranslation():
 	"""Never called: the names that a server sends, for the catalogues."""
 	_("All")

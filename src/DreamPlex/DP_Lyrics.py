@@ -18,7 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from re import compile as reCompile
-from xml.etree.ElementTree import ParseError, fromstring
+from xml.etree.ElementTree import fromstring, ParseError
 
 from enigma import eTimer
 

@@ -149,7 +149,6 @@ class TestSyncerDownload(unittest.TestCase):
 		self.assertEqual(self.lastRequestToken(), "tok-123",
 				"the second download has to reuse the prepared token")
 
-
 	def test_a_missing_token_does_not_crash_the_download(self):
 		# get_hTokenForServer() returns None whenever the token is not cached.
 		# Indexing that during the lazy set-up raised a TypeError BEFORE the

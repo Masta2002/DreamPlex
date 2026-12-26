@@ -35,12 +35,13 @@ V 3.0
 * option for the player: always show the whole picture (black bars)
 * covers of the poster wall in three sizes, shows with their banners
 * menu key in the player: jump to a time, chapters, picture format, menus in 3D
+* the media sync reads a library once instead of twice and goes on after a damaged picture
 * 3D films: marked in the lists, the menus are drawn in 3D (recognized by the name of the file)
 * option: main menu and server menu as a list on the left
 * option: pictures of new titles are loaded in the background when a server is opened
 * option: selected title and what is playing on the display of the receiver, with poster on large displays
 * the menu of a server says if it is reached in the local network or by internet
-* complete review of the code: about 100 bugs fixed, 7000 lines of unused code and empty log calls removed
+* two complete reviews of the code: about 200 bugs fixed, 7000 lines of unused code and empty log calls removed
 * another skin of the receiver, also with another resolution, needs no restart; its colors and panels are not changed any more
 * menu key in the lists: mark as watched, refresh, play in random order
 * number of watched episodes in the lists of shows, the setting had no effect before

@@ -34,30 +34,26 @@ from Components.Pixmap import MultiPixmap, Pixmap
 from Components.ProgressBar import ProgressBar
 from Components.ScrollLabel import ScrollLabel
 from Components.Sources.List import List
-
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
-
 from Tools.Directories import fileExists
 
-from .DP_Settings import DPS_Settings
-from .DP_Server import DPS_Server
-
-from .DPH_StillPicture import StillPicture
-from .DPH_Singleton import Singleton
-from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Screen, DPH_Filter
-from .DP_ViewFactory import MEDIA_DETAILS, TITLE_ELEMENTS, getGuiElements
-
+from . import _
+from .__common__ import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
+from .__plugin__ import Plugin
+from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
 from .DP_Players import players
+from .DP_Server import DPS_Server
+from .DP_Settings import DPS_Settings
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
+from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
 from .DP_YouTube import YouTubeTrailer
-from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
-from .__plugin__ import Plugin
-from . import _  # _ is translation
-from .DP_Config import defaultSkinsFolderPath
+from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
+from .DPH_Singleton import Singleton
+from .DPH_StillPicture import StillPicture
 
 
 class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):

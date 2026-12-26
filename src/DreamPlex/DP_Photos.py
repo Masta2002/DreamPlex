@@ -32,8 +32,8 @@ from Screens.Screen import Screen
 
 from . import _
 from .__common__ import downloadToFile, isScreenClosed, runInThread
-from .DPH_Singleton import Singleton
 from .DP_SkinLook import skinLook
+from .DPH_Singleton import Singleton
 
 
 class PhotoAlbum:

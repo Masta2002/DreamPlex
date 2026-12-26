@@ -125,7 +125,9 @@ class TestTheLocalFile(_Folder):
 class TestTheHelper(unittest.TestCase):
 
 	def test_the_common_folders_go(self):
-		reduce = lambda *paths: view.DP_View.reduceMappings(None, *paths)
+		def reduce(*paths):
+			return view.DP_View.reduceMappings(None, *paths)
+
 		self.assertEqual(reduce("/volume1/video/Films/A/a.mkv", "/media/net/nas/Films/A/a.mkv"), ("/volume1/video/", "/media/net/nas/"))
 		self.assertEqual(reduce("D:\\Films\\A\\a.mkv", "/media/net/nas/Films/A/a.mkv"), ("D:\\", "/media/net/nas/"))
 		self.assertEqual(reduce("/films/a.mkv", "/films/a.mkv"), ("/", "/"))

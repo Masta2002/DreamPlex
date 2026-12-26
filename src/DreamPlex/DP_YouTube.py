@@ -19,7 +19,7 @@ You should have received a copy of the GNU General Public License
 """
 from json import loads
 from os.path import exists
-from subprocess import TimeoutExpired, run
+from subprocess import run, TimeoutExpired
 
 from enigma import eServiceReference
 

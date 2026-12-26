@@ -20,17 +20,15 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from Screens.Screen import Screen
-from Components.Pixmap import Pixmap
 from Components.ActionMap import ActionMap
-
 from Components.FileList import FileList
 from Components.Label import Label
+from Components.Pixmap import Pixmap
+from Screens.Screen import Screen
 
+from . import _
 from .DP_ViewFactory import getGuiElements
 from .DPH_ScreenHelper import DPH_PlexScreen
-
-from . import _  # _ is translation
 
 
 class DPS_PathSelector(Screen, DPH_PlexScreen):

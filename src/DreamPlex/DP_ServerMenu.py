@@ -24,31 +24,29 @@ from os.path import join
 from urllib.parse import quote
 
 from Components.ActionMap import HelpableActionMap
+from Components.config import config
 from Components.Input import Input
+from Components.Label import Label
+from Components.Pixmap import MultiPixmap, Pixmap
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
-from Components.config import config
-from Components.Pixmap import Pixmap, MultiPixmap
-from Components.Label import Label
-
-from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
+from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
-from .DPH_Singleton import Singleton
-from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
+from . import _
+from .__common__ import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
+from .__plugin__ import Plugin
 from .DP_Hero import HeroBanner
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
 from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
-
-from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, isAtHome
-from .__plugin__ import Plugin
-from . import _  # _ is translation
+from .DPH_MovingLabel import DPH_HorizontalMenu
+from .DPH_ScreenHelper import DPH_Filter, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
+from .DPH_Singleton import Singleton
 
 
 class DPS_List(List):

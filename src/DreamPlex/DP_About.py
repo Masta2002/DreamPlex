@@ -21,9 +21,8 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from Components.ActionMap import ActionMap
-from Components.Label import Label
 from Components.config import config
-
+from Components.Label import Label
 from Screens.Screen import Screen
 
 try:

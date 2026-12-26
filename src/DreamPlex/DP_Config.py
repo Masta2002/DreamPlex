@@ -20,8 +20,8 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from Components.config import ConfigDirectory, ConfigInteger, ConfigIP, ConfigPIN, ConfigSelection, ConfigSubList, ConfigSubsection, ConfigText, ConfigYesNo, config
-from Tools.Directories import SCOPE_PLUGINS, resolveFilename
+from Components.config import config, ConfigDirectory, ConfigInteger, ConfigIP, ConfigPIN, ConfigSelection, ConfigSubList, ConfigSubsection, ConfigText, ConfigYesNo
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _
 
@@ -163,7 +163,6 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].askForUser = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].settingsPin = ConfigPIN(default=0000)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUser = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserPin = ConfigText(visible_width=4)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserAccessToken = ConfigText(visible_width=4)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserId = ConfigInteger(default=0, limits=(1, 999999999999))
 
@@ -191,12 +190,6 @@ def initServerEntryConfig():
 	# spends that on resolution instead: every step shows what h264 shows one
 	# or two steps higher, and the top ones go beyond 1080p
 	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", "568x320, 320 kbps"), ("1", "720x480, 720 kbps"), ("2", "1280x720, 1.5 Mbps"), ("3", "1280x720, 2 Mbps"), ("4", "1920x1080, 3 Mbps"), ("5", "1920x1080, 4 Mbps"), ("6", "2560x1440, 8 Mbps")])
-
-	# DIRECT REMOTE
-	config.plugins.dreamplex.Entries[i].smbUser = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].smbPassword = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].nasOverrideIp = ConfigIP(default=[192, 168, 0, 1])
-	config.plugins.dreamplex.Entries[i].nasRoot = ConfigText(default="/", visible_width=50, fixed_size=False)
 
 	# WOL
 	config.plugins.dreamplex.Entries[i].wol = ConfigYesNo()

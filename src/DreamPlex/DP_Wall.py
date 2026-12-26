@@ -33,7 +33,6 @@ from Screens.Screen import Screen
 
 from . import _, ngettext
 from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThread
-from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
 from .DP_Players import players
@@ -41,7 +40,8 @@ from .DP_PlexExtras import PlexExtras
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
-from .DP_YouTube import YouTubeTrailer, youTube
+from .DP_YouTube import youTube, YouTubeTrailer
+from .DPH_Singleton import Singleton
 
 
 class TitleTexts:

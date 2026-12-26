@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -22,7 +21,7 @@ from xml.etree import ElementTree
 
 from skin import colors, domScreens, loadSkin
 
-from . import _  # _ is translation
+from . import _
 
 
 class SkinLoader:

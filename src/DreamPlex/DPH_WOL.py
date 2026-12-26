@@ -20,7 +20,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from socket import AF_INET, SO_BROADCAST, SOCK_DGRAM, SOL_SOCKET, socket
+from socket import AF_INET, SO_BROADCAST, SOCK_DGRAM, socket, SOL_SOCKET
 
 from .__common__ import printl2 as printl
 

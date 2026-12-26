@@ -23,11 +23,11 @@ You should have received a copy of the GNU General Public License
 from os.path import join
 from xml.etree.ElementTree import SubElement
 
-from enigma import RT_HALIGN_LEFT, RT_VALIGN_CENTER, eListboxPythonMultiContent, eSize, eTimer, gFont, getDesktop
+from enigma import eListboxPythonMultiContent, eSize, eTimer, getDesktop, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
 
 from skin import parseColor
 from Components.ActionMap import HelpableActionMap
-from Components.config import NumericalTextInput, config
+from Components.config import config, NumericalTextInput
 from Components.Label import Label, MultiColorLabel
 from Components.MenuList import MenuList
 from Components.VideoWindow import VideoWindow

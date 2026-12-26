@@ -20,9 +20,10 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import gettext
 
-from Tools.Directories import SCOPE_PLUGINS, resolveFilename
+from gettext import bindtextdomain, dgettext, dngettext, gettext
+
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 PluginLanguageDomain = "DreamPlex"
 __version__ = "3.0"
@@ -46,7 +47,7 @@ def bindOwnCatalogue():
 	_localeBindTried = True  # set first: never retry on every single lookup
 
 	try:
-		gettext.bindtextdomain(PluginLanguageDomain, resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/locale/"))
+		bindtextdomain(PluginLanguageDomain, resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/locale/"))
 	except Exception as e:
 		print(f"[DreamPlex] could not bind the translation catalogue: {e}")
 
@@ -57,13 +58,13 @@ def _(txt):
 
 	bindOwnCatalogue()
 
-	text = gettext.dgettext(PluginLanguageDomain, txt)
+	text = dgettext(PluginLanguageDomain, txt)
 	if text == txt:
-		text = gettext.gettext(txt)
+		text = gettext(txt)
 
 	return text
 
 
 def ngettext(singular, plural, number):
 	bindOwnCatalogue()
-	return gettext.dngettext(PluginLanguageDomain, singular, plural, number)
+	return dngettext(PluginLanguageDomain, singular, plural, number)

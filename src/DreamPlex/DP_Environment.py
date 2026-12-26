@@ -20,14 +20,14 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from os import W_OK, access, listdir
+from os import access, listdir, W_OK
 from os.path import exists, isdir, isfile, ismount, join, realpath
 from xml.etree import ElementTree
 
-from Components.config import ConfigSelection, config
-from Tools.Directories import SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN, resolveFilename
+from Components.config import config, ConfigSelection
+from Tools.Directories import resolveFilename, SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN
 
-from . import _, __version__  # _ is translation
+from . import _, __version__
 from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
 from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig

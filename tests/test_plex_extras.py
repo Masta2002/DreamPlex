@@ -165,7 +165,9 @@ class TestTheWatchlist(_Case):
 		self.addCleanup(patch.stop)
 
 	def test_only_with_an_account(self):
-		names = lambda: [x[0] for x in self.plex.getMenuOfServer("x")]
+		def names():
+			return [x[0] for x in self.plex.getMenuOfServer("x")]
+
 		self.assertEqual(names(), ["Search everywhere", "Watchlist"])
 		self.plex.serverConfig_myplexToken = ""
 		self.assertEqual(names(), ["Search everywhere"])

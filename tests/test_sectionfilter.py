@@ -98,7 +98,6 @@ class TestSynthesizedMovieMenu(SectionFilterTestCase):
 		self.assertEqual(action[3]["contentUrl"],
 						"http://%s/library/sections/1/all?genre=101" % self.mock.address)
 
-
 	def test_the_second_page_is_built_here(self):
 		plex = self.newPlex()
 		menu = plex.getSectionFilter(self.sectionEntryData(plex, "Movies"))

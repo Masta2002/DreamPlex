@@ -21,20 +21,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from Components.ActionMap import ActionMap
-from Components.Pixmap import Pixmap
 from Components.Label import Label
-
+from Components.Pixmap import Pixmap
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
-from .__common__ import printl2 as printl, getXmlContent
-from . import _  # _ is translation
-
+from . import _
+from .__common__ import getXmlContent, printl2 as printl
 from .DP_PathSelector import DPS_PathSelector
-from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 from .DP_ViewFactory import getGuiElements
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 
 
 class DPS_Mappings(Screen, DPH_PlexScreen):

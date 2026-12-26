@@ -20,9 +20,8 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from . import _
 from .DP_View import DP_View
-
-from . import _  # _ is translation
 
 
 class DPS_ViewMixed(DP_View):

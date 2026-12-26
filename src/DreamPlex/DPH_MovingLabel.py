@@ -21,11 +21,12 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 
-from Components.Label import MultiColorLabel
 from skin import parseColor
+from Components.Label import MultiColorLabel
+
+from . import _
 from .__common__ import printl2 as printl
 from .DPH_Singleton import Singleton
-from . import _  # _ is translation
 
 
 class DPH_HorizontalMenu:

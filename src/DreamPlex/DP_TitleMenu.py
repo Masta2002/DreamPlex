@@ -23,10 +23,10 @@ from Screens.MessageBox import MessageBox
 
 from . import _
 from .__common__ import runInThread
-from .DPH_Singleton import Singleton
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
+from .DPH_Singleton import Singleton
 
 
 class TitleFunctions:

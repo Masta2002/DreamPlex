@@ -25,7 +25,7 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
 MA 02110-1301, USA.
 """
-import socket
+from socket import AF_INET, inet_aton, IP_ADD_MEMBERSHIP, IP_MULTICAST_TTL, IPPROTO_IP, IPPROTO_UDP, SO_REUSEADDR, SOCK_DGRAM, socket, SOL_SOCKET
 from threading import Event, Thread
 from time import sleep
 
@@ -72,12 +72,12 @@ class PlexGdm:
 		))
 
 	def client_update(self):
-		with socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP) as update_sock:
+		with socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) as update_sock:
 			try:
-				update_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+				update_sock.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
 				update_sock.bind(('0.0.0.0', self.client_update_port))
-				update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 255)
-				update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, socket.inet_aton(self._multicast_address) + socket.inet_aton('0.0.0.0'))
+				update_sock.setsockopt(IPPROTO_IP, IP_MULTICAST_TTL, 255)
+				update_sock.setsockopt(IPPROTO_IP, IP_ADD_MEMBERSHIP, inet_aton(self._multicast_address) + inet_aton('0.0.0.0'))
 			except OSError as e:
 				printl(f"Error: Unable to listen on port [{self.client_update_port}] - client will not be registered: {e}", self, "W")
 				return
@@ -117,12 +117,12 @@ class PlexGdm:
 	def discover(self):
 		answers = []
 		try:
-			with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+			with socket(AF_INET, SOCK_DGRAM) as sock:
 				# Set a timeout so the socket does not block indefinitely
 				sock.settimeout(0.6)
 
 				# Set the time-to-live for messages to 1 for local network
-				sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+				sock.setsockopt(IPPROTO_IP, IP_MULTICAST_TTL, 1)
 
 				printl(f"Sending discovery messages: {self.discover_message}", self, "D")
 				sock.sendto(self.discover_message.encode(), self.discover_group)

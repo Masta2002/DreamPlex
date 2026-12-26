@@ -24,23 +24,20 @@ You should have received a copy of the GNU General Public License
 from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
-from Components.Sources.StaticText import StaticText
 from Components.config import config
-
+from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 
-from .DP_PlexLibrary import PlexLibrary
-from .DP_MenuLeft import menuLeft
-from .DP_ServerMenu import DPS_ServerMenu, DPS_List
-
-from .DPH_Singleton import Singleton
-from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_WOL import wake_on_lan
-from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen
-
+from . import _
 from .__common__ import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .__plugin__ import Plugin
-from . import _  # _ is translation
+from .DP_MenuLeft import menuLeft
+from .DP_PlexLibrary import PlexLibrary
+from .DP_ServerMenu import DPS_List, DPS_ServerMenu
+from .DPH_MovingLabel import DPH_HorizontalMenu
+from .DPH_ScreenHelper import DPH_Screen, DPH_ScreenHelper
+from .DPH_Singleton import Singleton
+from .DPH_WOL import wake_on_lan
 
 
 class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):

@@ -25,30 +25,28 @@ from os.path import isfile, join
 from enigma import eTimer
 
 from Components.ActionMap import ActionMap
+from Components.config import config, ConfigBoolean, configfile, ConfigSelection, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
-from Components.Sources.StaticText import StaticText
-from Components.Sources.List import List
+from Components.Input import Input
 from Components.Label import Label
 from Components.Pixmap import Pixmap
-from Components.config import config, getConfigListEntry, configfile, ConfigBoolean, ConfigSelection
-from Components.Input import Input
-
-from Screens.MessageBox import MessageBox
+from Components.Sources.List import List
+from Components.Sources.StaticText import StaticText
 from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
+from . import _
 from .__common__ import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
-from . import _  # _ is translation
 from .DP_Config import initServerEntryConfig
-
-from .DP_PlexLibrary import PlexLibrary
 from .DP_Mappings import DPS_Mappings
+from .DP_PlexLibrary import PlexLibrary
 from .DP_SignIn import DPS_SignIn
 from .DP_Users import DPS_Users
+from .DP_ViewFactory import getGuiElements
 from .DPH_PlexGdm import PlexGdm
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
-from .DP_ViewFactory import getGuiElements
 from .DPH_Singleton import Singleton
 
 # how many one-second polls to wait for the GDM search before giving up, so a

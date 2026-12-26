@@ -20,25 +20,29 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import sys
-import os
-import binascii
-import re
-import ssl
-import datetime
-import shutil
-import time
-import uuid
-import glob
-import threading
+from binascii import unhexlify
 from collections import deque
+from datetime import datetime
+from glob import escape, glob
 from ipaddress import ip_address
+from os import makedirs, remove, replace, unlink
+from os.path import exists, getsize, isdir, isfile, join
+from re import compile as reCompile, IGNORECASE, sub
+from shutil import copyfileobj
+from socket import AF_INET, SOCK_DGRAM, socket
+from ssl import CERT_NONE, create_default_context
+from sys import _getframe
+from threading import Lock, RLock, Thread
+from time import gmtime, monotonic, strftime
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from uuid import uuid4
+from xml.etree import ElementTree as etree
 
-from enigma import addFont, loadPNG, loadJPG, loadSVG, getDesktop
+from enigma import addFont, getDesktop, loadJPG, loadPNG, loadSVG
+
 from Components.config import config
-from Tools.Directories import SCOPE_PLUGINS, resolveFilename
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 try:
 	from twisted.internet import reactor
@@ -47,8 +51,6 @@ except ImportError:
 
 from . import DP_Config, __version__  # noqa: F401 (DP_Config creates the settings the log asks for)
 from .DPH_Singleton import Singleton
-
-from xml.etree import ElementTree as etree
 
 # CONSTANTS
 skinAuthors = ""
@@ -64,10 +66,10 @@ CLOSING_MESSAGE = "<<<<<<<<<<"
 
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
-	re.compile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", re.IGNORECASE),
-	re.compile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", re.IGNORECASE),  # of the Home users
-	re.compile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
-	re.compile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
+	reCompile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
+	reCompile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", IGNORECASE),  # of the Home users
+	reCompile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
+	reCompile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
 )
 
 
@@ -88,10 +90,10 @@ def getSslContext(host):
 	name = host.partition(":")[0].lower()
 	verified = f".{name}".endswith((".plex.tv", ".plex.direct"))
 	if verified not in sslContexts:  # reading the list of authorities takes time on a receiver
-		context = ssl.create_default_context()
+		context = create_default_context()
 		if not verified:
 			context.check_hostname = False
-			context.verify_mode = ssl.CERT_NONE
+			context.verify_mode = CERT_NONE
 		sslContexts[verified] = context
 	return sslContexts[verified]
 
@@ -117,7 +119,7 @@ def printl2(string, parent=None, dmode="D", obfuscate=False):
 		elif isinstance(parent, str):
 			out = f"{parent} -> {string}"
 		else:
-			out = f"{type(parent).__name__}::{sys._getframe(1).f_code.co_name} -> {string}"
+			out = f"{type(parent).__name__}::{_getframe(1).f_code.co_name} -> {string}"
 		out += {"S": STARTING_MESSAGE, "C": CLOSING_MESSAGE}.get(dmode, "")
 
 		print(f"[DreamPlex] {dmode}  {out}")
@@ -175,7 +177,7 @@ def runInThread(work, onDone, screen=None):
 		# hop back onto the main loop before touching any GUI state
 		reactor.callFromThread(deliver, result, error)
 
-	thread = threading.Thread(target=worker)
+	thread = Thread(target=worker)
 	thread.daemon = True
 	thread.start()
 
@@ -189,16 +191,16 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread
 	@param inThread: False for a caller that is in a worker thread itself, onDone is called there
 	"""
 	def work():
-		part = f"{target}.{uuid.uuid4().hex[:8]}.part"
+		part = f"{target}.{uuid4().hex[:8]}.part"
 		try:
 			with urlopen(Request(url, headers=headers or {}), timeout=20, context=getSslContext(urlparse(url).netloc)) as response, open(part, "wb") as localFile:
-				shutil.copyfileobj(response, localFile)
-			if not os.path.getsize(part):
+				copyfileobj(response, localFile)
+			if not getsize(part):
 				raise ValueError("empty answer")
-			os.replace(part, target)
+			replace(part, target)
 		finally:
-			if os.path.exists(part):
-				os.remove(part)
+			if exists(part):
+				remove(part)
 		return target
 
 	def deliver(result, error):
@@ -270,7 +272,7 @@ class SessionReports:
 	CLOSED_KEPT = 8  # playbacks whose late progress is still refused
 
 	def __init__(self):
-		self._lock = threading.Lock()
+		self._lock = Lock()
 		self._queue = deque()
 		self._working = False
 		self._waiting = {}  # playback -> its progress entry still in the queue
@@ -327,7 +329,7 @@ class SessionReports:
 			return
 
 		self._working = True
-		thread = threading.Thread(target=self._work)
+		thread = Thread(target=self._work)
 		thread.daemon = True
 		try:
 			thread.start()
@@ -383,9 +385,9 @@ def getSkinResolution():
 
 
 def revokeCacheFiles():
-	for filename in glob.glob(os.path.join(glob.escape(config.plugins.dreamplex.cachefolderpath.value), "*.cache")):
+	for filename in glob(join(escape(config.plugins.dreamplex.cachefolderpath.value), "*.cache")):
 		try:
-			os.unlink(filename)
+			unlink(filename)
 		except OSError as e:
 			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
 
@@ -400,7 +402,7 @@ class LogFile:
 	MOST_KEPT = 10
 
 	def __init__(self):
-		self.lock = threading.RLock()  # the threads write as well
+		self.lock = RLock()  # the threads write as well
 		self.handle = None
 		self.size = 0
 		self.day = None
@@ -418,17 +420,17 @@ class LogFile:
 
 	def getPath(self, age):
 		name = f"dreamplex_former{age if age > 1 else ''}.log" if age else "dreamplex.log"
-		return os.path.join(self.getFolder(), name)
+		return join(self.getFolder(), name)
 
 	def start(self):
 		self.close()
 		keep = int(config.plugins.dreamplex.logKeep.value)
 		for age in range(max(keep, 1), self.MOST_KEPT + 1):
-			if os.path.exists(self.getPath(age)):
-				os.remove(self.getPath(age))
+			if exists(self.getPath(age)):
+				remove(self.getPath(age))
 		for age in range(keep, 0, -1):
-			if os.path.exists(self.getPath(age - 1)):
-				os.replace(self.getPath(age - 1), self.getPath(age))
+			if exists(self.getPath(age - 1)):
+				replace(self.getPath(age - 1), self.getPath(age))
 		self.handle = open(self.getPath(0), "w", encoding="utf-8", errors="replace")
 		self.size = 0
 		self.day = None
@@ -450,7 +452,7 @@ class LogFile:
 					# the folder can be another one since the last line
 					if self.handle is None or 0 < limit <= self.size or self.handle.name != self.getPath(0):
 						self.start()
-					now = datetime.datetime.now()
+					now = datetime.now()
 					line = f"{now:%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n"
 					if now.date() != self.day:
 						self.day = now.date()
@@ -479,9 +481,7 @@ def testPlexConnectivity(ip, port):
 	@return: bool
 	"""
 
-	import socket
-
-	sock = socket.socket()
+	sock = socket()
 
 	printl2(f"IP => {ip}", "__common__::testPlexConnectivity", "I")
 	printl2(f"PORT => {port}", "__common__::testPlexConnectivity", "I")
@@ -570,14 +570,14 @@ def _boxCanOutputHdr(root):
 	modes = _readProc(f"{root}/proc/stb/video/videomode_choices")
 	if modes is not None and "2160p" not in modes:
 		return False
-	if os.path.exists(f"{root}/proc/stb/hdmi/hlg_support_choices"):
+	if exists(f"{root}/proc/stb/hdmi/hlg_support_choices"):
 		return True
-	if os.path.exists(f"{root}/sys/class/amhdmitx/amhdmitx0/config"):
+	if exists(f"{root}/sys/class/amhdmitx/amhdmitx0/config"):
 		return True
 	choices = _readProc(f"{root}/proc/stb/video/hdmi_hdrtype_choices")
 	if choices is not None:
 		return "hdr10" in choices.lower() or "hlg" in choices.lower()
-	return os.path.exists(f"{root}/proc/stb/video/hdmi_hdrtype")
+	return exists(f"{root}/proc/stb/video/hdmi_hdrtype")
 
 
 def _userTurnedHdrOff(root):
@@ -614,8 +614,8 @@ def edidTakesHdr(raw):
 	text = bytes(edid).strip()
 	if text and all(c in _HEX_TEXT for c in bytearray(text)):
 		try:
-			edid = bytearray(binascii.unhexlify(b"".join(text.split())))
-		except (TypeError, ValueError, binascii.Error):
+			edid = bytearray(unhexlify(b"".join(text.split())))
+		except (TypeError, ValueError):  # binascii.Error is a ValueError
 			return None
 	if len(edid) < 128 or edid[:8] != bytearray(b"\x00\xff\xff\xff\xff\xff\xff\x00"):
 		return None
@@ -658,15 +658,15 @@ def gstVideoSinkMissing(root=""):
 	looked = False
 	for libdir in ("/usr/lib", "/usr/lib64"):
 		plugins = f"{root}{libdir}/gstreamer-1.0"
-		if os.path.isdir(plugins):
-			if os.path.exists(f"{plugins}/libgstdvbvideosink.so"):
+		if isdir(plugins):
+			if exists(f"{plugins}/libgstdvbvideosink.so"):
 				return False
 			looked = True
 	return looked
 
 
 def isServiceAppInstalled():
-	return os.path.isdir(resolveFilename(SCOPE_PLUGINS, "SystemPlugins/ServiceApp"))
+	return isdir(resolveFilename(SCOPE_PLUGINS, "SystemPlugins/ServiceApp"))
 
 
 def isMissingVideoSinkError(message, root=""):
@@ -704,8 +704,8 @@ def checkDirectory(directory):
 	printl2(f"checking ... {directory}", "__common__::checkDirectory", "D")
 
 	try:
-		if not os.path.exists(directory):
-			os.makedirs(directory)
+		if not exists(directory):
+			makedirs(directory)
 			printl2("directory not found ... added", "__common__::checkDirectory", "D")
 		else:
 			printl2("directory found ... nothing to do", "__common__::checkDirectory", "D")
@@ -732,7 +732,7 @@ def getUUID():
 	"""
 	identifier = config.plugins.dreamplex.clientIdentifier
 	if not identifier.value:
-		identifier.value = str(uuid.uuid4())
+		identifier.value = str(uuid4())
 		identifier.save()
 	return identifier.value
 
@@ -743,7 +743,7 @@ def newPlaybackId():
 	getUUID() identifies the box; this one has to change with every media
 	started, because the server keys the session in its dashboard on it.
 	"""
-	return str(uuid.uuid4())
+	return str(uuid4())
 
 
 class PlaybackClock:
@@ -758,7 +758,7 @@ class PlaybackClock:
 	"""
 
 	def __init__(self, timeSource=None):
-		self._time = timeSource or time.monotonic  # the clock of the box jumps when a channel or NTP sets it
+		self._time = timeSource or monotonic  # the clock of the box jumps when a channel or NTP sets it
 		self._base = 0
 		self._mark = None  # wall time the clock started running, None = paused
 
@@ -815,7 +815,7 @@ def setBoxInformation():
 
 def checkXmlFile(location):
 	"""An empty list, so that there is something to add to."""
-	if not os.path.isfile(location):
+	if not isfile(location):
 		try:
 			with open(location, "w", encoding="utf-8") as writefile:
 				writefile.write("<xml></xml>")
@@ -831,7 +831,7 @@ def getXmlContent(location):
 	try:
 		# the old versions wrote the & of a name or a path as it was
 		with open(location, encoding="utf-8", errors="replace") as xmlFile:
-			tree = etree.fromstring(re.sub(r"&(?!#?\w+;)", "&amp;", xmlFile.read()))
+			tree = etree.fromstring(sub(r"&(?!#?\w+;)", "&amp;", xmlFile.read()))
 	except (OSError, etree.ParseError) as e:
 		printl2(f"{location} can not be read: {e}", __name__, "E")
 
@@ -844,7 +844,7 @@ def writeXmlContent(content, location):
 	# a full disk or a power cut while it is written must not cost the old one
 	with open(f"{location}.part", "wb") as xmlFile:
 		xmlFile.write(xmlString)
-	os.replace(f"{location}.part", location)
+	replace(f"{location}.part", location)
 
 
 def indentXml(elem, level=0, more_sibs=False):
@@ -924,7 +924,7 @@ def buildMediaChoiceName(items):
 		name = items[1].split('/')[-1]
 	else:
 		size = convertSize(int(items[3]))
-		duration = time.strftime('%H:%M:%S', time.gmtime(int(items[4] or 0) // 1000))
+		duration = strftime('%H:%M:%S', gmtime(int(items[4] or 0) // 1000))
 		# this is the case when there is no information of the real file name
 		name = f"{items[0]} ({items[2]} / {size} / {duration})"
 
@@ -1034,10 +1034,9 @@ def getPlexHeader(g_sessionID):
 
 
 def getMyIp():
-	import socket
 
 	try:
-		with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+		with socket(AF_INET, SOCK_DGRAM) as s:
 			# sends nothing, only picks the way out. An address, as a name has
 			# to be looked up, and that fails at home without the internet
 			s.connect(("192.0.2.1", 9))

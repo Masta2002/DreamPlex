@@ -21,26 +21,24 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from Components.ActionMap import ActionMap
+from Components.config import config, ConfigBoolean, ConfigElement, configfile, ConfigSelection, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
-from Components.Sources.StaticText import StaticText
-from Components.config import config, getConfigListEntry, configfile, ConfigBoolean, ConfigElement, ConfigSelection
 from Components.Label import Label
 from Components.Pixmap import Pixmap
-
+from Components.Sources.StaticText import StaticText
+from Screens.HelpMenu import HelpableScreen
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
-from Screens.HelpMenu import HelpableScreen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
+from . import _
 from .__common__ import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
-from . import _  # _ is translation
-
+from .DP_Display import displayLayout
 from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
-from .DP_Display import displayLayout
 from .DP_ThreeD import threeD
-from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 from .DP_ViewFactory import getGuiElements
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 
 
 class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):

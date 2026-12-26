@@ -21,6 +21,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from enigma import eTimer
+
 from Screens import Standby  # the module: inStandby changes while the box runs
 from Screens.MessageBox import MessageBox
 from Tools import Notifications

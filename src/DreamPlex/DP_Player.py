@@ -24,45 +24,37 @@ You should have received a copy of the GNU General Public License
 from os import remove
 from os.path import join
 from shutil import copy2
-from time import localtime, time, strftime
+from time import localtime, strftime, time
 
+from enigma import eDVBVolumecontrol, ePicLoad, eServiceReference, eTimer, iPlayableService, iServiceInformation
+
+from Components.ActionMap import ActionMap
+from Components.config import config
+from Components.Label import Label
+from Components.Language import language
+from Components.Pixmap import Pixmap
+from Components.ServiceEventTracker import InfoBarBase, ServiceEventTracker
+from Components.Slider import Slider
+from Components.Sources.StaticText import StaticText
+from Components.VolumeControl import VolumeControl
 from Screens import Standby  # inStandby changes, so the module
-from Screens.Screen import Screen
-from Screens.MessageBox import MessageBox
-from Screens.MinuteInput import MinuteInput
+from Screens.AudioSelection import AudioSelection
 from Screens.ChoiceBox import ChoiceBox
 from Screens.HelpMenu import HelpableScreen
-
-from enigma import eServiceReference, iPlayableService, eTimer, iServiceInformation, ePicLoad, eDVBVolumecontrol
-
+from Screens.InfoBarGenerics import InfoBarAudioSelection, InfoBarCueSheetSupport, InfoBarExtensions, InfoBarMoviePlayerSummary, InfoBarNotifications, InfoBarSeek, InfoBarServiceErrorPopupSupport, InfoBarServiceNotifications, InfoBarShowHide, InfoBarSimpleEventView, InfoBarSubtitleSupport
+from Screens.MessageBox import MessageBox
+from Screens.MinuteInput import MinuteInput
+from Screens.Screen import Screen
 from Tools import Notifications
 from Tools.Directories import fileExists
 
-from Components.VolumeControl import VolumeControl
-from Components.config import config
-from Components.Pixmap import Pixmap
-from Components.Label import Label
-from Components.ActionMap import ActionMap
-from Components.Slider import Slider
-from Components.Sources.StaticText import StaticText
-from Components.Language import language
-from Components.ServiceEventTracker import ServiceEventTracker, InfoBarBase
-
-from Screens.AudioSelection import AudioSelection
-from Screens.InfoBarGenerics import InfoBarShowHide, \
-	InfoBarSeek, InfoBarAudioSelection, \
-	InfoBarServiceNotifications, InfoBarSimpleEventView, \
-	InfoBarExtensions, InfoBarNotifications, \
-	InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarCueSheetSupport, InfoBarMoviePlayerSummary
-
-from .DPH_Singleton import Singleton
-from .DP_Display import DPS_DisplayPlayer, displayLayout
+from . import _
+from .__common__ import buildMediaChoiceName, downloadToFile, fireAndForget, isMissingVideoSinkError, PlaybackClock, printl2 as printl, runInThread, sessionReports
+from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlayerExtras
 from .DP_Players import players
 from .DPH_ScreenHelper import DPH_ScreenHelper
-
-from .__common__ import printl2 as printl, buildMediaChoiceName, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile
-from . import _  # _ is translation
+from .DPH_Singleton import Singleton
 
 
 PTS = 90000  # of a second
@@ -195,8 +187,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.bufferslider = Slider(0, 100)
 		self["bufferslider"] = self.bufferslider
-
-		self.bufferPercent = 0
 
 		self["actions"] = ActionMap(["DPS_Player"],
 		{

@@ -21,18 +21,17 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from Components.ActionMap import ActionMap
-from Components.MenuList import MenuList
-from Components.Label import Label
 from Components.config import config
-
+from Components.Label import Label
+from Components.MenuList import MenuList
 from Screens.Console import Console
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
+from . import _
 from .__common__ import isServiceAppInstalled, runInThread
 from .DP_SystemInfo import systemInfo
-from . import _  # _ is translation
 
 
 class DPS_SystemCheck(Screen):

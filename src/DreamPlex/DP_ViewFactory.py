@@ -20,10 +20,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from .DPH_Singleton import Singleton
-
+from . import _
 from .__common__ import printl2 as printl
-from . import _  # _ is translation
+from .DPH_Singleton import Singleton
 
 # only shown with "show 'Details'"
 MEDIA_DETAILS = ("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")

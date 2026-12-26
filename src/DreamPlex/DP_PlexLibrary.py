@@ -32,7 +32,7 @@ from pickle import dump, load
 from posixpath import split as splitPosixPath
 from shutil import copyfile
 from socket import gaierror, gethostbyname
-import sys
+from sys import version_info
 from threading import Lock
 from traceback import print_exc
 from unicodedata import normalize
@@ -42,18 +42,19 @@ from xml.etree import ElementTree as etree
 
 from Components.config import config
 
+from . import _
 from .__common__ import boxSupportsHdr, callOnMainLoop, getIpText, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printl2 as printl
 from .__plugin__ import getPlugin, Plugin
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
 from .DPH_Relay import relays
-from . import _  # _ is translation
 
 PLEXTV_SERVER = "plex.tv"
 SOUND_ONLY_PROFILE = "add-transcode-target(type=videoProfile&context=streaming&protocol=hls&container=mpegts&videoCodec=h264,hevc,mpeg2video&audioCodec=ac3,eac3,aac&replace=true)"
 CONNECT_TIMEOUT = 15
 ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
 ERROR_LENGTH = 200  # of an answer that is shown in a message, it can be a whole web page
+
 
 def videoRangeOfPart(part):
 	"""HDR kind of one version, read from its video stream: "DV", "HDR10",
@@ -120,7 +121,7 @@ class PlexLibrary:
 		@param machineIdentifier: of that server
 		"""
 		self.signInLock = Lock()
-		printl(f"running on {sys.version_info}", self, "I")
+		printl(f"running on {version_info}", self, "I")
 
 		# per-address cache of section uuid -> numeric section id
 		self.g_sectionKeyMaps = {}
@@ -465,11 +466,11 @@ class PlexLibrary:
 			entryData["type"] = sectionType
 
 			# the server names the "all" filter after the section on movie
-			# libraries (e.g. "All Pel·lis"), so it never matches a catalogue
+			# libraries, with the name the user gave it, so it never matches a catalogue
 			# entry and shows untranslated; on show/artist libraries it is the
 			# generic "All Shows"/"All Artists" which the catalogue does cover.
 			# Use the same translatable label the synthesized menu uses, so
-			# "Todos" is consistent regardless of section name or server.
+			# it is consistent regardless of section name or server.
 			key, name = entryData.get("key", ""), entryData.get("title", "")
 			label = self.getNameOfAll(sectionType) if key == "all" else _(name)
 			entryData["title"] = label  # the wall shows it above the posters
@@ -1105,7 +1106,7 @@ class PlexLibrary:
 		currentUrl = relays.getUrl(url if "://" in url else f"{self.http}://{url}")
 		extraHeaders = extraHeaders or {}
 		redirectsLeft = 3
-		server = self.getServerFromURL(currentUrl)
+		server = tokenOwner = self.getServerFromURL(currentUrl)
 
 		try:
 			while True:
@@ -1119,7 +1120,7 @@ class PlexLibrary:
 					conn.sock.settimeout(ANSWER_TIMEOUT)
 
 					# of this request only: several threads ask at the same time
-					headers = {**(self.get_hTokenForServer(server) or {}), **getPlexHeader(self.g_sessionID), **extraHeaders}
+					headers = {**(self.get_hTokenForServer(tokenOwner) or {}), **getPlexHeader(self.g_sessionID), **extraHeaders}
 					conn.request(myType, self.getUrlPathFormURL(currentUrl), headers=headers)
 
 					data = conn.getresponse()
@@ -1138,9 +1139,10 @@ class PlexLibrary:
 						redirectsLeft -= 1
 						# Location may be absolute or relative
 						currentUrl = urljoin(currentUrl, location)
-						if self.getServerFromURL(currentUrl) != server:
+						server = self.getServerFromURL(currentUrl)
+						if self.getHostOfServer(server) != self.getHostOfServer(tokenOwner):
 							# the token of the account is for the one that was asked
-							server = self.getServerFromURL(currentUrl)
+							tokenOwner = server
 							extraHeaders = {x: y for x, y in extraHeaders.items() if x != "X-Plex-Token"}
 
 						if status == 303:
@@ -1793,7 +1795,10 @@ class PlexLibrary:
 		"""@return: name or ip of the server and its port"""
 		return str(url).split("://", 1)[-1].split("/", 1)[0]
 
-# GETTER FUNCTIONS
+	def getHostOfServer(self, server):
+		"""@return: name or ip without the port. 10-0-0-5.abc.plex.direct is the server at 10.0.0.5"""
+		host = server.rpartition(":")[0] or server
+		return host.partition(".")[0].replace("-", ".") if host.endswith(".plex.direct") else host
 
 	def setCapability(self):
 		"""What a server is told that has to transcode."""

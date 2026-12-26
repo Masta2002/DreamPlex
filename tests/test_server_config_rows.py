@@ -73,13 +73,15 @@ def _screen(**settings):
 	scope = _real(*names)
 
 	class _Screen(object):
-		setKeyNames = lambda self: None
+		def setKeyNames(self):
+			pass
 
 		def showSettings(self):
 			self["config"].list = self.cfglist
 			self["config"].setList(self.cfglist)
 
-		__getitem__ = lambda self, key: self.widgets[key]
+		def __getitem__(self, key):
+			return self.widgets[key]
 
 		def rows(self):
 			return [row[1] for row in self["config"].list]

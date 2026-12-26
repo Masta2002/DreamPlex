@@ -302,8 +302,8 @@ class TestCommon(unittest.TestCase):
 
 	def test_the_log_takes_any_name_and_the_time_is_right(self):
 		folder, log, options = self.startLog()
-		now = common.datetime.datetime(2026, 1, 2, 3, 4, 5, 12345)
-		with mock.patch.object(common, "datetime", mock.Mock(datetime=mock.Mock(now=lambda: now))):
+		now = common.datetime(2026, 1, 2, 3, 4, 5, 12345)
+		with mock.patch.object(common, "datetime", mock.Mock(now=lambda: now)):
 			log.write("D", "K\u00fcche \udce4 \u0413")
 		self.assertTrue(options.writeDebugFile.value)
 		self.assertEqual(self.read(folder), {"dreamplex.log": "===== 2026-01-02 =====\n03:04:05.012345  >>> D <<<  K\u00fcche ? \u0413\n"})
@@ -377,7 +377,7 @@ class TestCommon(unittest.TestCase):
 			self.assertEqual(screens, [second])
 
 	def test_the_address_of_the_receiver_needs_no_name_server(self):
-		with mock.patch("socket.socket") as made:
+		with mock.patch.object(common, "socket") as made:
 			made.return_value.__enter__.return_value.getsockname.return_value = ("10.0.0.2", 1)
 			self.assertEqual(common.getMyIp(), "10.0.0.2")
 			host = made.return_value.__enter__.return_value.connect.call_args[0][0][0]

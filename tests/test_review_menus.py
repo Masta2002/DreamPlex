@@ -572,7 +572,6 @@ class TestTheSync(_Case):
 		self.assertFalse(self.info.isRunning())
 		self.assertIn("no answer", self.said[-2])
 
-
 	def test_the_servers_of_plex_tv(self):
 		"""With one row for each server nothing was synced, and it said "We did it"."""
 		films, shows, music = ("Films", 1, "movieEntry", {}), ("Shows", 1, "showEntry", {}), ("Music", 1, "musicEntry", {})

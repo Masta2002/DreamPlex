@@ -405,9 +405,8 @@ class TestTheSearch(unittest.TestCase):
 			def sendto(self, data, address):
 				sent.append((data.split()[0], address[0]))
 
-		names = {x: getattr(socket, x) for x in dir(socket) if x.isupper()}
 		self.addCleanup(setattr, gdm, "socket", gdm.socket)
-		gdm.socket = types.SimpleNamespace(socket=Socket, inet_aton=socket.inet_aton, **names)
+		gdm.socket = Socket
 		client._registration_is_running = True
 		client.client_update()
 		self.assertEqual(sent, [(b"HELLO", "239.0.0.250"), (b"HTTP/1.0", "app"), (b"BYE", "239.0.0.250"), "closed"])
