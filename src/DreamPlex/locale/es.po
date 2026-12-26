@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:26+0100\n"
+"POT-Creation-Date: 2026-12-26 16:51+0100\n"
 "PO-Revision-Date: 2015-04-06 20:16+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -1248,6 +1248,9 @@ msgstr "Guardar"
 
 msgid "Save plex server answers in cache to speed up a bit."
 msgstr "Guarda en caché las respuestas del servidor Plex para ir más rápido."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr ""
 
 msgid "Search Episodes..."
 msgstr "Buscar Episodios..."

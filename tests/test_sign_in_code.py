@@ -38,7 +38,7 @@ class Label(object):
 
 class Screen(DP_SignIn.DPS_SignIn):
 	def __init__(self):
-		self.widgets, self.closed, self.pin = {"code": Label(), "status": Label()}, [], None
+		self.widgets, self.closed, self.pin = {"code": Label(), "status": Label(), "qrcode": Label()}, [], None
 		self.timer = type("timer", (), {"start": lambda *x: None, "stop": lambda *x: None})()
 
 	def __getitem__(self, name):
@@ -75,6 +75,21 @@ class TestTheCode(unittest.TestCase):
 		self.answer()
 		self.assertEqual(self.screen.closed, [({"token": "secret", "username": "a@b", "id": 7},)])
 		self.assertEqual(self.screen.pin.asked[-1], ("GET", "/api/v2/user", "secret"))
+
+	def testTheQRCodeFollowsTheCode(self):
+		self.addCleanup(setattr, DP_SignIn, "QRCode", DP_SignIn.QRCode)
+		DP_SignIn.QRCode = Label
+		self.answer()
+		self.assertEqual(self.screen["qrcode"].text, "https://plex.tv/link?pin=AB3D")
+		self.screen.requestCode()
+		self.assertEqual(self.screen["qrcode"].text, "")
+
+	def testAnImageWithoutQRCodes(self):
+		self.addCleanup(setattr, DP_SignIn, "QRCode", DP_SignIn.QRCode)
+		DP_SignIn.QRCode = None
+		del self.screen.widgets["qrcode"]
+		self.answer()
+		self.assertEqual(self.screen["code"].text, "AB3D")
 
 	def testANewCodeWhenTheOldOneIsOver(self):
 		self.answer()

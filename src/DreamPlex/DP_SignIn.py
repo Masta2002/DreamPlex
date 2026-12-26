@@ -31,6 +31,11 @@ from Components.Label import Label
 from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 
+try:
+	from Components.QRCode import QRCode
+except ImportError:  # only openATV has it
+	QRCode = None
+
 from . import _
 from .__common__ import getPlexHeader, getSslContext, getUUID, printl2 as printl, runInThread
 
@@ -43,6 +48,7 @@ class PlexTvPin:
 	"""
 
 	HOST = "plex.tv"
+	LINK = "https://plex.tv/link?pin=%s"
 
 	def __init__(self):
 		self.pinId = None
@@ -83,8 +89,9 @@ class PlexTvPin:
 class DPS_SignIn(Screen):
 	"""
 	For skinners: "Title", "key_red" and "key_green" (StaticText), "text" (what
-	to do, several lines), "code" (four characters, as large as possible) and
-	"status" (one line).
+	to do, several lines), "code" (four characters, as large as possible),
+	"status" (one line) and, only if the image can draw it, "qrcode" (QRCode,
+	a square of at least 250 pixels).
 	"""
 
 	skin = """
@@ -96,12 +103,28 @@ class DPS_SignIn(Screen):
 		<widget source="key_green" render="Label" position="240,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#001f771f" halign="center" valign="center" conditional="key_green" />
 	</screen>"""
 
+	skinWithQRCode = """
+	<screen name="DPS_SignIn" position="center,center" size="960,430" title="plex.tv" resolution="1280,720">
+		<widget name="qrcode" position="30,30" size="320,320" />
+		<widget name="text" position="380,30" size="550,120" font="Regular;24" halign="center" valign="center" />
+		<widget name="code" position="380,155" size="550,120" font="Regular;90" halign="center" valign="center" foregroundColor="#00e69405" />
+		<widget name="status" position="380,290" size="550,60" font="Regular;22" halign="center" valign="center" />
+		<widget source="key_red" render="Label" position="30,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#009f1313" halign="center" valign="center" conditional="key_red" />
+		<widget source="key_green" render="Label" position="240,375" size="200,40" font="Regular;22" foregroundColor="#00ffffff" backgroundColor="#001f771f" halign="center" valign="center" conditional="key_green" />
+	</screen>"""
+
 	INTERVAL_MS = 3000
 
 	def __init__(self, session):
+		if QRCode:
+			self.skin = self.skinWithQRCode
 		Screen.__init__(self, session)
 		self.setTitle(_("Sign in to plex.tv"))
-		self["text"] = Label(_("Open plex.tv/link on your phone or PC, sign in and enter this code:"))
+		if QRCode:
+			self["qrcode"] = QRCode()
+			self["text"] = Label(_("Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"))
+		else:
+			self["text"] = Label(_("Open plex.tv/link on your phone or PC, sign in and enter this code:"))
 		self["code"] = Label("")
 		self["status"] = Label("")
 		self["key_red"] = StaticText(_("Close"))
@@ -117,9 +140,14 @@ class DPS_SignIn(Screen):
 		self.onFirstExecBegin.append(self.requestCode)
 		self.onClose.append(self.timer.stop)
 
+	def showCode(self, code):
+		self["code"].setText(code)
+		if QRCode:
+			self["qrcode"].setText(PlexTvPin.LINK % code if code else "")
+
 	def requestCode(self):
 		self.timer.stop()
-		self["code"].setText("")
+		self.showCode("")
 		self["status"].setText(_("Loading..."))
 		self.pin = pin = PlexTvPin()
 		runInThread(pin.request, lambda code, error: self.onCode(pin, error), screen=self)
@@ -127,7 +155,7 @@ class DPS_SignIn(Screen):
 	def onCode(self, pin, error):
 		if pin is self.pin:  # else a newer one was asked for
 			if error is None:
-				self["code"].setText(pin.code)
+				self.showCode(pin.code)
 				self["status"].setText(_("Waiting for plex.tv ..."))
 				self.timer.start(self.INTERVAL_MS, True)
 			else:
