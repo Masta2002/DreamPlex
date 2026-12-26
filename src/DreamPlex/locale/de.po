@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:48+0100\n"
+"POT-Creation-Date: 2026-12-26 22:04+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -486,6 +486,9 @@ msgstr "> Schnelles Blättern als Standard"
 msgid "> Used Skin"
 msgstr "> Verwendeter Skin"
 
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Umweg über plex.tv (Relay)"
+
 msgid "> Write debugfile"
 msgstr "> Debug-Datei schreiben"
 
@@ -676,6 +679,9 @@ msgstr "Der Abgleich kann nicht starten, weil noch Hintergrundvideos erstellt we
 msgid "Cancel"
 msgstr "Abbrechen"
 
+msgid "Cast"
+msgstr "Besetzung"
+
 msgid "Cast:"
 msgstr "Besetzung:"
 
@@ -776,8 +782,14 @@ msgstr "Benutzer löschen"
 msgid "Delete stored pictures"
 msgstr "Bilder löschen"
 
+msgid "Details with covers"
+msgstr "Details mit Covern"
+
 msgid "Direct Local"
 msgstr "Direkt lokal"
+
+msgid "Director"
+msgstr "Regie"
 
 msgid "Director:"
 msgstr "Regisseur:"
@@ -956,6 +968,9 @@ msgstr "Fehler bei der HTTP-Weiterleitung: %s"
 msgid "HTTP response error: %s"
 msgstr "Fehler in der HTTP-Antwort: %s"
 
+msgid "Hide the lyrics"
+msgstr "Liedtext ausblenden"
+
 msgid "Home Users"
 msgstr "Home-Benutzer"
 
@@ -967,6 +982,9 @@ msgstr "IP"
 
 msgid "IP / plex.tv"
 msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Falls ein Server von außen nicht erreichbar ist. Langsam, der Server muss das Bild verkleinern. Nur für Server von plex.tv."
 
 msgid "If server summarize is off you can here add additional information for better overview."
 msgstr "Sind die Server nicht zusammengefasst, können hier zusätzliche Angaben für mehr Übersicht angezeigt werden."
@@ -994,6 +1012,12 @@ msgstr "ServiceApp ist als Player gewählt, aber nicht installiert. Installiere 
 
 msgid "It is made for a higher resolution than the skin of the receiver."
 msgstr "Er ist für eine höhere Auflösung gemacht als der Skin des Receivers."
+
+msgid "It is not on the watchlist any more."
+msgstr "Der Titel steht nicht mehr auf der Merkliste."
+
+msgid "It is on the watchlist now."
+msgstr "Der Titel steht jetzt auf der Merkliste."
 
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
 msgstr "Benutzername oder Passwort leer lassen, um sich mit einem Code anzumelden: Blau drücken und den Code auf plex.tv/link eingeben."
@@ -1076,6 +1100,10 @@ msgstr "Filme"
 msgid "Music"
 msgstr "Musik"
 
+#, python-format
+msgid "My rating: %s"
+msgstr "Meine Wertung: %s"
+
 msgid "Name"
 msgstr "Name"
 
@@ -1116,8 +1144,15 @@ msgstr ""
 "\n"
 "Zurück mit EXIT."
 
+msgid "No rating"
+msgstr "Keine Wertung"
+
 msgid "No server answered the search."
 msgstr "Kein Server hat auf die Suche geantwortet."
+
+#, python-format
+msgid "No subtitles found: %s"
+msgstr "Keine Untertitel gefunden: %s"
 
 msgid "No update for additional information in media views to speed up."
 msgstr "Lädt in den Listen keine zusätzlichen Angaben nach, dadurch geht das Blättern schneller."
@@ -1131,8 +1166,14 @@ msgstr "Nicht alle Dateien konnten gelöscht werden."
 msgid "Nothing"
 msgstr "Nichts"
 
+msgid "Nothing is on the watchlist."
+msgstr "Die Merkliste ist leer."
+
 msgid "Nothing to do here."
 msgstr "Hier ist nichts zu tun."
+
+msgid "Nothing was found."
+msgstr "Nichts gefunden."
 
 msgid "OK"
 msgstr "OK"
@@ -1308,8 +1349,14 @@ msgstr "Python-Bibliothek für Bilder"
 msgid "Random"
 msgstr "Zufällig"
 
+msgid "Rate"
+msgstr "Bewerten"
+
 msgid "Rating"
 msgstr "Bewertung"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Wertung, Untertitel, Merkliste"
 
 msgid "Really close without saving settings?"
 msgstr "Wirklich schließen, ohne die Einstellungen zu speichern?"
@@ -1384,8 +1431,17 @@ msgstr "Episoden suchen ..."
 msgid "Search Shows..."
 msgstr "Serien suchen ..."
 
+msgid "Search everywhere"
+msgstr "Überall suchen"
+
+msgid "Search in another language"
+msgstr "In einer anderen Sprache suchen"
+
 msgid "Search string that should be removed from srt file."
 msgstr "Text, der aus dem Namen der srt-Datei entfernt werden soll."
+
+msgid "Search subtitles online"
+msgstr "Untertitel online suchen"
 
 msgid "Search..."
 msgstr "Suchen ..."
@@ -1454,6 +1510,9 @@ msgstr "Zeigt weitere Filter in einem eigenen Menüschritt, z. B. On Deck"
 msgid "Show live tv while you are navigating through your libs."
 msgstr "Zeigt das laufende Fernsehbild, während durch die Bibliotheken geblättert wird."
 
+msgid "Show the lyrics"
+msgstr "Liedtext anzeigen"
+
 msgid "Shows"
 msgstr "Serien"
 
@@ -1500,6 +1559,15 @@ msgstr "Legt fest, was die EXIT-Taste im Player macht."
 msgid "Specify what view type should start automatically."
 msgstr "Legt fest, mit welcher Ansicht gestartet wird."
 
+msgid "Speed: double, without sound"
+msgstr "Tempo: doppelt, ohne Ton"
+
+msgid "Speed: half, without sound"
+msgstr "Tempo: halb, ohne Ton"
+
+msgid "Speed: normal"
+msgstr "Tempo: normal"
+
 msgid "Start Rendering"
 msgstr "Videos erstellen"
 
@@ -1541,6 +1609,10 @@ msgstr "Untertitel-Einstellungen"
 
 msgid "Subtitles"
 msgstr "Untertitel"
+
+#, python-format
+msgid "Subtitles found: %s"
+msgstr "Untertitel gefunden: %s"
 
 msgid "Subtitles:"
 msgstr "Untertitel:"
@@ -1656,6 +1728,12 @@ msgstr "Der Server antwortet, verweigert aber den Zugriff. Öffne seine Einstell
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Der Server antwortet nicht. Ist er eingeschaltet, und stimmen Adresse und Port?"
 
+msgid "The server has not got the subtitles."
+msgstr "Der Server hat die Untertitel nicht bekommen."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Die Untertitel sind da und für diesen Titel ausgewählt."
+
 msgid "The user was not found!"
 msgstr "Der Benutzer wurde nicht gefunden!"
 
@@ -1665,6 +1743,9 @@ msgid ""
 msgstr ""
 "Das Video kann nicht gezeigt werden: Auf diesem Receiver fehlt das Paket gstreamer1.0-plugin-dvbmediasink.\n"
 "Bitte aus dem Feed installieren und die Oberfläche neu starten."
+
+msgid "There are no lyrics for this song."
+msgstr "Zu diesem Lied gibt es keinen Text."
 
 msgid "There is no playlist on this server."
 msgstr "Auf diesem Server gibt es keine Playlist."
@@ -1697,6 +1778,12 @@ msgstr ""
 "\n"
 "Pfad auf dem Server: %s\n"
 "Pfad auf dem Receiver: %s"
+
+msgid "This player can not do that."
+msgstr "Dieser Player kann das nicht."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Dieser Titel steht auf der Merkliste, ist aber nicht auf diesem Server."
 
 msgid ""
 "This will download all media from the selected server.\n"
@@ -1802,6 +1889,12 @@ msgstr "Warnung:"
 msgid "Watched"
 msgstr "Gesehen"
 
+msgid "Watchlist"
+msgstr "Merkliste"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Merkliste: hinzufügen oder entfernen"
+
 msgid "We did it :-)"
 msgstr "Geschafft :-)"
 
@@ -1864,6 +1957,9 @@ msgstr "schnell blättern 'Aus'"
 msgid "fastScroll 'On'"
 msgstr "schnell blättern 'Ein'"
 
+msgid "for the deaf"
+msgstr "für Hörgeschädigte"
+
 msgid "for the user:"
 msgstr "für den Benutzer:"
 
@@ -1901,6 +1997,9 @@ msgstr "keine Grenze"
 
 msgid "normal"
 msgstr "normal"
+
+msgid "not on this server"
+msgstr "nicht auf diesem Server"
 
 msgid "not reachable"
 msgstr "nicht erreichbar"

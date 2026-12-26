@@ -297,7 +297,7 @@ class TestOpeningAServer(_Case):
 	def test_nobody_answers_and_the_server_is_at_home(self):
 		self.open("0", localAuth=True)
 		self.answer()
-		self.assertEqual((self.menu["menu"].list[-2][0], self.messages), ("Films", []))
+		self.assertEqual((self.menu["menu"].list[-3][0], self.messages), ("Films", []))
 
 	def test_a_home_user_that_was_chosen_stays(self):
 		self.plex_tv_lets_in()

@@ -42,8 +42,11 @@ def useSkin(case, name):
 def getScreens():
 	made = wall.DPS_PosterWall.__new__(wall.DPS_PosterWall)
 	made.columns, made.rows, made.width, made.height, made.areaHeight = made.getLayout()[1]
+	covers = wall.DPS_CoverWall.__new__(wall.DPS_CoverWall)
+	covers.columns, covers.rows, covers.width, covers.height, covers.areaHeight = covers.getLayout()[1]
 	return {
 		"wall": made.buildSkin(),
+		"covers": covers.buildSkin(),
 		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),
 		"photos": photos.DPS_Photos.__new__(photos.DPS_Photos).buildSkin(),
 		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True)

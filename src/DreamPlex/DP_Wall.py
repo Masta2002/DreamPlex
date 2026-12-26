@@ -19,7 +19,7 @@ You should have received a copy of the GNU General Public License
 """
 from os.path import exists, join
 
-from enigma import ePicLoad, ePoint, eSize
+from enigma import ePicLoad, ePoint, eSize, eTimer
 
 from Components.ActionMap import ActionMap
 from Components.config import config
@@ -37,8 +37,10 @@ from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
 from .DP_Players import players
+from .DP_PlexExtras import PlexExtras
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
+from .DP_TitleMenu import TitleFunctions
 
 
 class TitleTexts:
@@ -61,10 +63,13 @@ class TitleTexts:
 			parts.append(durationToTime(data["duration"]))
 		if data.get("rating") or data.get("audienceRating"):
 			parts.append("\u2605 " + str(data.get("rating") or data.get("audienceRating")))
+		if data.get("userRating"):
+			parts.append(_("My rating: %s") % f"{float(data['userRating']) / 2:g}/5")
 		parts.append(data.get("contentRating", "").split("/")[-1])
 		media = data.get("mediaDataArr") or [{}]
 		resolution = media[0].get("videoResolution", "")
 		parts.append(f"{resolution}p" if resolution.isdigit() else resolution.upper())
+		parts.append(_("not on this server") if data.get("tagType") == "Online" else "")
 		parts.append("3D" if threeD.getMode(data) != threeD.OFF else "")
 		parts.append((media[0].get("audioCodec") or "").upper())
 		parts.append(data.get("genre", ""))
@@ -220,7 +225,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
+class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -277,7 +282,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
 		self.initDisplay()
-		self.skinName = [name, "DPS_PosterWall"] if self.KIND == "poster" else [name]
+		self.skinName = [name, "DPS_PosterWall"] if name.startswith("DPS_PosterWall") else [name]
 		self.isLibrary = isLibrary  # else what a title of it holds, a collection
 		self.libraryName = libraryName
 		self.loadLibrary = loadLibrary
@@ -296,13 +301,14 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
 		self["key_blue"] = StaticText(_("Other view"))
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "NumberActions", "ChannelSelectBaseActions"], {
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions"], {
 			"ok": self.keyOk,
 			"cancel": self.keyCancel,
 			"red": self.keyCancel,
 			"green": self.keyPlay,
 			"yellow": self.keyWatched,
 			"blue": self.keyView,
+			"menu": self.keyMenu,
 			"left": lambda: self.move(-1),
 			"right": lambda: self.move(1),
 			"up": lambda: self.move(-self.columns),
@@ -313,8 +319,11 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		}, -1)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.reload)
-		self.onLayoutFinish.append(lambda: skinLook.showWholeLines(self["summary"], 20))
+		self.onLayoutFinish.append(self.showWholeSummary)  # enigma2 takes only methods there, no lambda
 		self.onClose.append(self.pictures.close)
+
+	def showWholeSummary(self):
+		skinLook.showWholeLines(self["summary"], 20)
 
 	def remember(self):
 		if self.isLibrary:
@@ -421,11 +430,17 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 		if self.entries:
 			entry = self.entries[self.index]
 			data = entry[1]
-			if data.get("tagType") in ("Video", "Track") or data.get("type") in ("show", "season"):
+			if data.get("type") == "track":
+				tracks = [x for x in self.entries if x[1].get("type") == "track"]
+				self.play(tracks, tracks.index(entry), "music")
+			elif data.get("tagType") in ("Video", "Track") or data.get("type") in ("show", "season"):
 				self.session.openWithCallback(self.onDetailsClosed, DPS_TitleDetails, entry, self.libraryName)
-			else:  # a collection or a folder
+			elif data.get("tagType") == "Online":
+				self.showResult(_("This title is on the watchlist, but not on this server."))
+			else:  # a collection, a folder or music
 				plexInstance = Singleton().getPlexInstance()
-				self.session.open(DPS_PosterWall, "mixed", lambda: plexInstance.getMixedContentFromSection(entry[4]), entry[0], False)
+				read = plexInstance.getMusicTracks if data.get("type") == "album" else plexInstance.getMixedContentFromSection
+				self.session.open(DPS_PosterWall, "mixed", lambda: read(entry[4]), entry[0], False)
 
 	def afterPlayer(self):
 		index = self.index
@@ -451,6 +466,14 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles):
 			entry = self.entries[self.index]
 			self.replace(self.setWatched(entry, entry[3] != "seen"))
 
+	def keyMenu(self):
+		if self.entries:
+			self.openTitleMenu(self.entries[self.index])
+
+	def onTitleChanged(self, entry):
+		if self.entries and self.entries[self.index] is entry:
+			self["info"].setText(titleTexts.getInfo(entry[1]))
+
 	def keyView(self):
 		self.remember()
 		self.close((1, ))  # DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW
@@ -470,7 +493,68 @@ class DPS_BannerWall(DPS_PosterWall):
 		return "DPS_BannerWall", (3, 5, 396, 73, 440)
 
 
-class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
+class DPS_CoverWall(DPS_PosterWall):
+	"""
+	The covers on the right, on the left all about the selected title.
+
+	For skinners: as DPS_PosterWall with 5 x 3 places, and "backdrop" (Pixmap)
+	and "people" (Label).
+	"""
+
+	DELAY = 300  # ms, not for each title that is passed on the way
+
+	@classmethod
+	def getLayout(cls):
+		return "DPS_CoverWall", (5, 3, 114, 171, 543)
+
+	def buildSkin(self):
+		skinLook.read()
+		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
+		places = []
+		for index in range(self.columns * self.rows):
+			x, y = 620 + index % self.columns * (self.width + self.GAP), 66 + index // self.columns * (self.height + self.GAP)
+			places.append(f"""
+		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
+		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
+		return skinLook.build("DPS_CoverWall", f"""<widget name="status" position="620,66" size="630,543" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
+		<widget name="frame" position="{620 - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
+		<widget name="backdrop" position="30,66" size="560,315" scale="1" zPosition="1" />
+		<widget name="title" position="30,388" size="560,36" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
+		<widget name="info" position="30,424" size="560,30" font="Regular;18" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
+		<widget name="summary" position="30,458" size="560,150" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
+		<widget name="people" position="30,616" size="1070,54" font="{font};18" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
+		<widget name="position" position="1110,616" size="140,30" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />""", ("red", "green", "yellow", "blue"))
+
+	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
+		DPS_PosterWall.__init__(self, session, libraryName, loadLibrary, title or _("Details with covers"), isLibrary)
+		self["people"] = Label("")
+		self["backdrop"] = Pixmap()
+		self.backdrops = PictureLoader(self, self.showBackdrop)
+		self.backdropTimer = eTimer()
+		self.backdropTimer.callback.append(self.loadBackdrop)
+		self.onClose.append(self.backdropTimer.stop)
+		self.onClose.append(self.backdrops.close)
+
+	def select(self, index):
+		DPS_PosterWall.select(self, index)
+		self["people"].setText(titleTexts.getPeople(self.entries[index][1]))
+		self.backdrops.clear()  # one that comes too late is of another title
+		self["backdrop"].hide()
+		self.backdropTimer.start(self.DELAY, True)
+
+	def loadBackdrop(self):
+		if self.entries:
+			instance = self["backdrop"].instance
+			size = instance.size() if instance is not None else eSize(560, 315)
+			self.backdrops.add("backdrop", self.entries[self.index][1], "backdrop", size.width(), size.height())
+
+	def showBackdrop(self, name, picture):
+		self[name].instance.setPixmap(picture)
+		self[name].show()
+
+
+class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
@@ -525,8 +609,9 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions"], {
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions"], {
 			"ok": self.keyOk,
+			"menu": self.keyMenu,
 			"cancel": self.keyCancel,
 			"red": self.keyCancel,
 			"green": self.keyPlay,
@@ -539,8 +624,11 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		self["list"].onSelectionChanged.append(self.showSelected)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.start)
-		self.onLayoutFinish.append(lambda: skinLook.showWholeLines(self["summary"], 20))
+		self.onLayoutFinish.append(self.showWholeSummary)  # enigma2 takes only methods there, no lambda
 		self.onClose.append(self.pictures.close)
+
+	def showWholeSummary(self):
+		skinLook.showWholeLines(self["summary"], 20)
 
 	def start(self):
 		self.showTexts(self.entry[1])
@@ -552,7 +640,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		elif self.entry[1].get("type") == "season":
 			self.setTabs([(self.entry[0], lambda: self.loadEpisodes(self.entry[4]))])
 		else:
-			self.setTabs([(_("Play"), self.getWaysToPlay), (_("Extras"), self.loadExtras), (_("Similar"), self.loadSimilar)])
+			self.setTabs([(_("Play"), self.getWaysToPlay), (_("Extras"), self.loadExtras), (_("Similar"), self.loadSimilar), (_("Cast"), self.loadPeople)])
 
 	def load(self, work, onDone):
 		"""The answer of the last question counts, a slow one before it does not."""
@@ -579,10 +667,10 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 	def onSeasons(self, seasons, error):
 		seasons = [x for x in seasons or [] if x[1].get("type") in ("season", "episode")]
 		if seasons and seasons[0][1].get("type") == "episode":  # the server or the settings leave the seasons out
-			self.setTabs([(_("Episodes"), lambda: self.getRowsOfEpisodes(seasons))])
+			self.setTabs([(_("Episodes"), lambda: self.getRowsOfEpisodes(seasons)), (_("Cast"), self.loadPeople)])
 		elif seasons:
 			unseen = [index for index, x in enumerate(seasons) if x[3] != "seen" and x[1].get("index") != "0"]
-			self.setTabs([(x[0], lambda url=x[4]: self.loadEpisodes(url)) for x in seasons], unseen[0] if unseen else 0)
+			self.setTabs([(x[0], lambda url=x[4]: self.loadEpisodes(url)) for x in seasons] + [(_("Cast"), self.loadPeople)], unseen[0] if unseen else 0)
 		else:
 			self.setTabs([])
 			self.showRows([], error)
@@ -641,6 +729,8 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		rows.append((_("Play from the beginning"), lambda: self.play([self.entry], 0, self.libraryName), self.entry))
 		if len(players.getInstalled()) > 1:
 			rows.append((_("Play with another player"), self.choosePlayer, self.entry))
+		if self.getTitleFunctions(self.entry):
+			rows.append((_("Rating, subtitles, watchlist"), lambda: self.openTitleMenu(self.entry), self.entry))
 		return rows
 
 	def choosePlayer(self):
@@ -694,7 +784,23 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		titles = plexInstance.getMixedContentFromSection(f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}/similar?count=30")[0]
 		return [(f"{x[0]} ({x[1]['year']})" if x[1].get("year") else x[0], lambda entry=x: self.session.open(DPS_TitleDetails, entry, self.libraryName), x) for x in titles]
 
+	def loadPeople(self):
+		data = self.entry[1]
+		people = PlexExtras(Singleton().getPlexInstance()).getPeople(data["server"], data["ratingKey"])
+		return [(f"{name}  ({_('Director') if kind == 'director' else role})" if role or kind == "director" else name, lambda name=name, kind=kind, number=number: self.showTitlesOf(name, kind, number), None) for name, role, kind, number in people]
+
+	def showTitlesOf(self, name, kind, number):
+		extras = PlexExtras(Singleton().getPlexInstance())
+		self.session.open(DPS_PosterWall, "mixed", lambda: extras.getTitlesOf(self.entry[1]["server"], kind, number), name, False)
+
 	# keys
+
+	def keyMenu(self):
+		row = self.getSelected()
+		self.openTitleMenu(row[2] if row is not None and row[2] is not None and row[2][1].get("type") == "episode" else self.entry)
+
+	def onTitleChanged(self, entry):
+		self["info"].setText(titleTexts.getInfo(entry[1]))
 
 	def getSelected(self):
 		index = self["list"].getSelectedIndex()

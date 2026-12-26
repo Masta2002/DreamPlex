@@ -53,13 +53,14 @@ from .DP_Display import ShowsOnDisplay
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_ThreeD import threeD
+from .DP_TitleMenu import TitleFunctions
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 from .DP_Config import defaultSkinsFolderPath
 
 
-class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter):
+class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 	ON_CLOSED_CAUSE_SAVE_DEFAULT = 2
@@ -119,7 +120,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	autoPlayMode = False
 	resumeMode = True
 	currentFunctionLevel = "1"
+	firstFunctionLevel = "1"  # of the next view, DP_LibMain sets it: the one with the key for the view stays while they are changed
 	miniTvInUse = False
+	chosenLevel = "1"  # by the user. In a folder level 1 is not there and 2 stands in for it
 	keyOneDisabled = False
 	filterMode = False
 	playbackMode = "default"
@@ -899,10 +902,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	def toggleFilterMode(self, quit=False):
 		if self.filterMode or quit:
 			self.filterMode = False
-			if self.keyOneDisabled:
-				self.onKey2()
-			else:
-				self.onKey1()  # we return to normal functions
+			self.showChosenLevel()
+			if not self.keyOneDisabled:
+				self.lastTagType = None
 				self["L1"].show()
 
 			self["L2"].show()
@@ -974,9 +976,21 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if func:
 			func()
 
+	def showChosenLevel(self):
+		"""Another list, another view or the end of the filter: the colour keys stay at the level of the user."""
+		level = self.chosenLevel
+		if level == "3":
+			self.onKey3()
+		elif level == "2" or self.keyOneDisabled:
+			self.onKey2()
+		else:
+			self.onKey1()
+		self.chosenLevel = level
+
 	def onKey1(self, initial=False):
 		if not self.filterMode:
 			if not self.keyOneDisabled:
+				self.chosenLevel = "1"
 				self.setLevelActive(currentLevel="1")
 				self.alterColorFunctionNames(level="1")
 
@@ -990,8 +1004,11 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def onKey2(self):
 		if not self.filterMode:
+			self.chosenLevel = "2"
 			self.setLevelActive(currentLevel="2")
 			self.alterColorFunctionNames(level="2")
+			if self.detailsPaneVisible:
+				self["btn_blueText"].setText(_("show 'Description'"))
 
 			self.initFastScroll()
 
@@ -1000,6 +1017,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def onKey3(self):
 		if not self.filterMode:
+			self.chosenLevel = "3"
 			self.setLevelActive(currentLevel="3")
 			self.alterColorFunctionNames(level="3")
 
@@ -1558,7 +1576,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self.keyOneDisabled = True
 		if not self.filterMode:
-			self.onKey2()
+			self.showChosenLevel()
 		self["L1"].hide()
 
 	def showMediaFunctions(self):
@@ -1573,7 +1591,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self.keyOneDisabled = False
 		if not self.filterMode:
-			self.onKey1()
+			self.showChosenLevel()
 			self["L1"].show()
 
 	def handleBackdrop(self):
@@ -1609,6 +1627,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		functionList.append((_("Mark media unwatched"), Plugin("View", fnc=self.markUnwatched), ))
 		functionList.append((_("Mark media watched"), Plugin("View", fnc=self.markWatched), ))
 		functionList.append((_("Initiate Library refresh"), Plugin("View", fnc=self.initiateRefresh), ))
+
+		selection = self["listview"].getCurrent()
+		if selection is not None:
+			functionList += [(text, Plugin("View", fnc=function)) for text, function in self.getTitleFunctions(selection)]
 
 		self.session.openWithCallback(self.displayOptionsMenuCallback, ChoiceBox, title=_("Media Functions"), list=functionList)
 
@@ -1844,7 +1866,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.initMiniTv(self.viewParams["settings"]["backdropVideoWidth"], self.viewParams["settings"]["backdropVideoHeight"])
 
 		# we do like we pressed the button to init the right names
-		self.onKey1(initial=True)
+		if DP_View.firstFunctionLevel == "2":
+			self.onKey2()
+		else:
+			self.onKey1(initial=True)
 
 		# first we set the pics for buttons
 		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])

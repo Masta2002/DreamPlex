@@ -328,7 +328,7 @@ class TestThePage(_Case):
 
 	def test_a_show_opens_where_one_would_go_on(self):
 		screen = self.show()
-		self.assertEqual((screen["tab0"].text, screen["tab1"].text, screen["tab2"].visible), ("Season 1", "Season 2", False))
+		self.assertEqual((screen["tab0"].text, screen["tab1"].text, screen["tab2"].text, screen["tab3"].visible), ("Season 1", "Season 2", "Cast", False))
 		self.assertEqual((screen["tabSelected"].text, screen["list"].index, screen["tagline"].text), ("Season 2", 1, "2. Adrift"))
 
 	def test_an_episode_that_was_begun_asks(self):
@@ -347,7 +347,7 @@ class TestThePage(_Case):
 		screen = self.show()
 		screen.press("left")
 		self.assertEqual((screen["tabSelected"].text, len(screen.rows)), ("Season 1", 1))
-		screen.press("left")
+		screen.press("left", "left")
 		self.assertEqual(screen["tabSelected"].text, "Season 2")
 
 	def test_yellow_is_for_the_episode(self):
@@ -363,16 +363,16 @@ class TestThePage(_Case):
 		return self.open(wall.DPS_TitleDetails, self.load("/library/sections/1/all")[0][0], "movies")
 
 	def test_the_ways_to_play_a_film(self):
-		self.assertEqual(self.film()["list"].rows, ["Play from the beginning"])
+		self.assertEqual(self.film()["list"].rows, ["Play from the beginning", "Rating, subtitles, watchlist"])
 		screen = self.film('viewOffset="3725000"')
-		self.assertEqual(screen["list"].rows, ["Resume at 1:02:05", "Play from the beginning"])
+		self.assertEqual(screen["list"].rows, ["Resume at 1:02:05", "Play from the beginning", "Rating, subtitles, watchlist"])
 		for keys, resume in ((("ok",), True), (("down", "ok"), False), (("green",), True)):
 			screen.press(*keys)
 			self.assertEqual(screen.session.opened[-1][3]["forceResume"], resume)
 
 	def test_similar_titles_open_their_own_page(self):
 		screen = self.film()
-		screen.press("left")
+		screen.press("left", "left")
 		self.assertEqual(screen["list"].rows, ["Aliens (1986)"])
 		screen.press("ok")
 		self.assertEqual((screen.session.opened[-1][1], screen.session.opened[-1][2][0][0]), (wall.DPS_TitleDetails, "Aliens"))
@@ -402,12 +402,12 @@ class TestTheSkins(unittest.TestCase):
 
 	def getSkin(self, screen):
 		made = screen.__new__(screen)
-		if screen is wall.DPS_PosterWall:
+		if screen is not wall.DPS_TitleDetails:
 			made.columns, made.rows, made.width, made.height, made.areaHeight = screen.getLayout()[1]
 		return made.buildSkin()
 
 	def test_every_place_is_on_the_screen_and_none_on_another(self):
-		for screen in (wall.DPS_PosterWall, wall.DPS_TitleDetails):
+		for screen in (wall.DPS_PosterWall, wall.DPS_CoverWall, wall.DPS_TitleDetails):
 			root = ElementTree.fromstring(self.getSkin(screen))
 			boxes = []
 			for widget in root:

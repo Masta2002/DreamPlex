@@ -418,6 +418,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl("nothing to search for, staying in the menu", self, "D")
 			return
 
+		if entryData.get("special"):
+			self.openSpecial(entryData, searchString)
+			return
+
 		# a copy: the row of the menu is there for the next search
 		searchEntry = dict(entryData)
 		# an address with a blank or an accent in it is not even sent
@@ -426,9 +430,22 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.executeSelectedEntry(searchEntry)
 
+	def openSpecial(self, entryData, text=""):
+		"""Titles of all libraries of the server."""
+		from .DP_PlexExtras import PlexExtras
+		from .DP_Wall import DPS_PosterWall
+		extras = PlexExtras(self.plexInstance)
+		if entryData["special"] == "search":
+			title, load = f"{_('Search everywhere')}: {text}", lambda: extras.search(entryData["address"], text)
+		else:
+			title, load = _("Watchlist"), lambda: extras.getWatchlist(entryData["address"])
+		self.session.open(DPS_PosterWall, "mixed", load, title, False)
+
 	# this function starts DP_Lib...
 	def executeSelectedEntry(self, entryData):
-		if self.selectedEntry.start is not None:
+		if entryData.get("special"):
+			self.openSpecial(entryData)
+		elif self.selectedEntry.start is not None:
 			printl("we are startable ...", self, "D")
 			self.session.openWithCallback(self.myCallback, self.selectedEntry.start, entryData)
 

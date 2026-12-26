@@ -98,7 +98,11 @@ class DPS_Photos(Screen):
 		self.path = []  # the albums above this one, with the cursor in them
 		self.album = None
 		self.entries = []
-		self.onFirstExecBegin.append(lambda: self.openAlbum(entryData["contentUrl"]))
+		self.firstUrl = entryData["contentUrl"]
+		self.onFirstExecBegin.append(self.openFirstAlbum)  # enigma2 takes only methods there, no lambda
+
+	def openFirstAlbum(self):
+		self.openAlbum(self.firstUrl)
 
 	def openAlbum(self, url, index=0):
 		self.album = album = PhotoAlbum(Singleton().getPlexInstance(), url)

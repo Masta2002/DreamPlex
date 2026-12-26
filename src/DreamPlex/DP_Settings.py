@@ -114,6 +114,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		if min(displayLayout.getSize()) > 0:
 			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
+		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Sections"), config.plugins.dreamplex.summerizeSections, _("Summarize sections in an additional menu step.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Filter for Section"), config.plugins.dreamplex.showFilter, _("Show additional filter in an additional menu step e.g. OnDeck")))
 		self.cfglist.append(getConfigListEntry(_("> Show Seen/Unseen count in TvShows"), config.plugins.dreamplex.showUnSeenCounts, _("Calculate and show them for tv shows.")))

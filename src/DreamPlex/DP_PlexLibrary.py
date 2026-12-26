@@ -46,7 +46,9 @@ from Screens.Screen import Screen
 
 from .__plugin__ import getPlugin, Plugin
 from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, getUUID, newPlaybackId, boxSupportsHdr, callOnMainLoop, getSslContext
+from .DPH_Relay import relays
 from .DP_Players import players
+from .DP_PlexExtras import PlexExtras
 from . import _  # _ is translation
 
 from xml.etree import ElementTree as etree
@@ -244,9 +246,22 @@ class PlexLibrary(Screen):
 		fullList.append((_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry", entryData))
 		fullList.append((_("Music"), Plugin.MENU_MUSIC, "musicEntry", entryData))
 		fullList.append((_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry", entryData))
+		if self.isAddressKnown():
+			fullList += self.getMenuOfServer(self.g_currentServer)
 
 		printl(f"mainMenuList: {fullList}", self, "D")
 		return fullList
+
+	def isAddressKnown(self):
+		"""Before the libraries are read. With plex.tv they say where they are."""
+		return self.serverConfig_connectionType != "2" and bool(self.g_currentServer)
+
+	def getMenuOfServer(self, address):
+		"""What is not about one library: DP_ServerMenu opens it itself."""
+		menu = [(_("Search everywhere"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "search", "hasPromptTag": True})]
+		if PlexExtras(self).getAccountToken():
+			menu.append((_("Watchlist"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "watchlist"}))
+		return menu
 
 	def getServerSectionPaths(self):
 		sectionpaths = []
@@ -302,6 +317,7 @@ class PlexLibrary(Screen):
 
 		# an error of an earlier request is not the reason if this one has none
 		self.lastError = None
+		relays.forget()
 
 		# sections tree
 		tree = self.getAllSectionsXmlTree()
@@ -357,7 +373,7 @@ class PlexLibrary(Screen):
 
 					# add specific data to entryData if needed
 					if self.serverConfig_connectionType == "2":  # plex.tv
-						entryData["address"] = f"{entryData['address']}:{entryData['port']}"
+						entryData["address"] = relays.getAddress(self, f"{entryData['address']}:{entryData['port']}", entryData.get("machineIdentifier"))
 
 						# we have to do this because via plex.tv there could be diffrent servers with other tokens
 						self.setAccessTokenHeader(address=str(entryData.get('address')), accessToken=str(entryData.get('accessToken')), serverVersion=str(entryData.get('serverVersion')))
@@ -461,6 +477,8 @@ class PlexLibrary(Screen):
 
 					playlists = {"type": "playlist", "contentUrl": self.getContentUrl(entryData["address"], "/playlists")}
 					fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", playlists))
+					if myFilter is None or not self.isAddressKnown():
+						fullList += self.getMenuOfServer(entryData["address"])
 
 			# with the sections of several servers too, or none of their lists is ever read from its file
 			if entryData is not None and config.plugins.dreamplex.useCache.value:
@@ -942,10 +960,13 @@ class PlexLibrary(Screen):
 		return self.getMediaData(url, tagType="Video", nextViewMode=nextViewMode, currentViewMode=currentViewMode, switchMedias=True)
 
 	def getMediaData(self, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False, limit=None):
-		fullList = []
-
 		# get xml from url
 		tree = self.getXmlTreeFromUrlPaged(url, limit=limit)
+
+		return self.readMediaTree(tree, url, tagType, nextViewMode, currentViewMode, switchMedias, fromRemotePlayer)
+
+	def readMediaTree(self, tree, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False):
+		fullList = []
 		server = str(self.getServerFromURL(url))
 
 		if not len(tree):
@@ -1513,7 +1534,7 @@ class PlexLibrary(Screen):
 		# whatever comes of it: the server may not ask for a token at home
 		self.signIn()
 
-		currentUrl = url if "://" in url else f"{self.http}://{url}"
+		currentUrl = relays.getUrl(url if "://" in url else f"{self.http}://{url}")
 		redirectsLeft = 3
 		server = currentUrl
 
@@ -2231,8 +2252,9 @@ class PlexLibrary(Screen):
 
 	def getXmlTreeFromUrl(self, url):
 		self.lastError = None  # of a request before, see getLastErrorMessage()
-		html = self.doRequest(url)
+		return self.readXml(self.doRequest(url), url)
 
+	def readXml(self, html, url):
 		try:
 			return etree.fromstring(html)
 		except Exception as e:
@@ -2339,7 +2361,7 @@ class PlexLibrary(Screen):
 		transcode_url = None
 
 		if width is not None and height is not None:
-			transcode_url = f"{self.http}://{server}/photo/:/transcode?url={quote_plus(url)}&width={width}&height={height}"
+			transcode_url = relays.getUrl(f"{self.http}://{server}/photo/:/transcode?url={quote_plus(url)}&width={width}&height={height}")
 		else:
 			printl("unspecified width and height", self, "D")
 
@@ -2431,6 +2453,7 @@ class PlexLibrary(Screen):
 		if not url:
 			return url
 
+		url = relays.getUrl(url)
 		if "X-Plex-Token=" in url:
 			return url
 
@@ -2716,7 +2739,7 @@ class PlexLibrary(Screen):
 			transcode.append("userAgent=")
 
 		streamParams = f"{streamPath}/{streamFile}?{'&'.join(transcode)}"
-		streamURL = f"{self.http}://{server}/{streamParams}"
+		streamURL = relays.getUrl(f"{self.http}://{server}/{streamParams}")
 		printl(f"Encoded HTTP Stream URL: {streamURL}", self, "I")
 
 		# prefetch the master playlist: the PMS spins up the transcode

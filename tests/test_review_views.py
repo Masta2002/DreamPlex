@@ -17,6 +17,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 import DreamPlex.DP_Hero as hero
+import DreamPlex.DP_LibMain as lib_main
 import DreamPlex.DP_LibMusic as lib_music
 import DreamPlex.DP_Photos as photos
 import DreamPlex.DP_View as view
@@ -281,6 +282,55 @@ class TestTheLevels(_View):
 		screen["listview"].setIndex(1)
 		screen.refresh()  # no file: this one crashed too
 		self.assertEqual((screen["title"].text, screen["file"].text), ("Lost", " - "))
+
+
+class TestTheLevelOfTheColourKeys(_View):
+	"""It went back to 1 with every other list and every other view."""
+
+	FILM = [row("1", "Alien", "ShowMovies", "Video"), row("2", "Bones", "ShowMovies", "Video")]
+	SHOWS, SEASONS = TestTheLevels.SHOWS, TestTheLevels.SEASONS
+
+	def test_a_film_is_started(self):
+		screen = self.open(self.FILM)
+		with mock.patch.object(screen, "startPlayer"):
+			for key, level in ((screen.onKey2, "2"), (screen.onKey3, "3"), (screen.onKey1, "1")):
+				key()
+				screen.onKeyOk()
+				screen.refresh()
+				self.assertEqual(screen.currentFunctionLevel, level)
+
+	def test_the_library_is_read_again(self):
+		screen = self.open(self.FILM)
+		screen.onKey2()
+		screen.refreshUrl = "x"
+		screen.initiateRefresh()
+		self.answer(self.FILM)
+		self.assertEqual(screen.currentFunctionLevel, "2")
+
+	def test_the_filter_ends(self):
+		screen = self.open(self.FILM)
+		screen.onKey2()
+		screen.onKey4()
+		self.assertEqual(screen.currentFunctionLevel, "4")
+		screen.leaveFilterMode()
+		self.assertEqual(screen.currentFunctionLevel, "2")
+
+	def test_a_folder_stands_in_for_level_1_only(self):
+		for chosen, below in (("1", "2"), ("2", "2"), ("3", "3")):
+			screen = self.open(self.FILM)
+			getattr(screen, "onKey" + chosen)()
+			screen.hideMediaFunctions()
+			self.assertEqual(screen.currentFunctionLevel, below)
+			screen.showMediaFunctions()
+			self.assertEqual(screen.currentFunctionLevel, chosen)
+
+	def test_the_next_view(self):
+		library = lib_main.DP_LibMain.__new__(lib_main.DP_LibMain)
+		library._views, library.currentViewIndex, library.defaultViewIndex = [("A", "a", {}), ("B", "b", {})], 0, 0
+		self.addCleanup(setattr, view.DP_View, "firstFunctionLevel", "1")
+		with mock.patch.object(library, "showView"):
+			library.onViewClosed((view.DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, ))
+		self.assertEqual((library.currentViewIndex, view.DP_View.firstFunctionLevel), (1, "2"))
 
 
 class TestTheKeys(_View):

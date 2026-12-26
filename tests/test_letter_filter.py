@@ -186,6 +186,7 @@ class FakeView(object):
 	keyOneDisabled = False
 	filterMode = False
 	currentFunctionLevel = "1"
+	chosenLevel, detailsPaneVisible = "1", False
 	forceUpdate = False
 	selection = None
 	seen = False

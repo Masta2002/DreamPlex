@@ -251,11 +251,11 @@ class TestTheMenu(_Case):
 		self.mock.add_xml(SECTIONS, helpers.fixture("sections.xml"))
 		for menu in self.menus(self.plex):
 			self.assertEqual(menu.session.messages, [])
-			self.assertEqual(menu.rows, ["On Deck", "New", "Movies", "TV Shows", "Music", "Playlists"])
+			self.assertEqual(menu.rows, ["On Deck", "New", "Movies", "TV Shows", "Music", "Playlists", "Search everywhere"])
 			menu.letter("T")
 			self.assertEqual(menu.rows, ["TV Shows"])
 			menu.letter(" ")
-			self.assertEqual(len(menu.rows), 6)
+			self.assertEqual(len(menu.rows), 7)
 
 
 class TestTheSync(_Case):

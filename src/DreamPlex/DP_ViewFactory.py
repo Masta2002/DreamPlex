@@ -92,6 +92,8 @@ def getAllViews(libraryName):
 		views.append((_("Poster wall"), "DP_Wall", None))
 	if libraryName == "shows":
 		views.append((_("Banners"), "DP_BannerWall", None))
+	if libraryName in ("movies", "shows", "mixed"):  # at the end, the settings hold the number of a view
+		views.append((_("Details with covers"), "DP_CoverWall", None))
 	return views
 
 

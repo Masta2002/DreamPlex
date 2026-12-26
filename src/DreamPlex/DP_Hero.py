@@ -26,6 +26,7 @@ from Components.ProgressBar import ProgressBar
 
 from . import _
 from .__common__ import runInThread
+from .DP_SkinLook import skinLook
 from .DP_Wall import DPS_TitleDetails, PictureLoader, titleTexts
 
 
@@ -60,6 +61,7 @@ class HeroBanner:
 		self.timer = eTimer()
 		self.timer.callback.append(self.tick)
 		screen.onLayoutFinish.append(self.hide)
+		screen.onLayoutFinish.append(self.showWholeSummary)
 		screen.onShow.append(self.resume)
 		screen.onHide.append(self.timer.stop)
 		screen.onClose.append(self.close)
@@ -67,6 +69,9 @@ class HeroBanner:
 	def close(self):
 		self.timer.stop()
 		self.pictures.close()
+
+	def showWholeSummary(self):
+		skinLook.showWholeLines(self.screen["heroSummary"], 17)
 
 	def isInSkin(self):
 		return self.screen["heroTitle"].skinAttributes is not None  # an instance is there without it, too

@@ -29,12 +29,16 @@ from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Label import Label
 from Screens.ChoiceBox import ChoiceBox
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import printl2 as printl
+from .__common__ import printl2 as printl, runInThread
+from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
+from .DP_Lyrics import DPS_Lyrics
 from .DP_NewTitles import newTitles
+from .DP_PlexExtras import PlexExtras
 from .DP_ThreeD import threeD
 
 
@@ -165,6 +169,7 @@ class PlayerExtras(ShowsOnDisplay):
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
 		self.chapters = []
+		self.lyrics = None  # screen with the words of the song, while they are wanted
 		self.hint = self.session.instantiateDialog(DPS_PlayerHint)
 		self.skipTimer = eTimer()
 		self.skipTimer.callback.append(self.checkSkip)
@@ -184,6 +189,7 @@ class PlayerExtras(ShowsOnDisplay):
 		threeD.restore()
 		self.skipTimer.stop()
 		self.session.deleteDialog(self.hint)
+		self.hideLyrics()
 
 	def showPlayerMenu(self):
 		"""Settings for the title that is playing, they end with the player."""
@@ -195,10 +201,50 @@ class PlayerExtras(ShowsOnDisplay):
 		choices = [(_("Go to a time"), self.seekManual)]
 		if self.chapters:
 			choices.append((_("Chapters"), self.showChapters))
+		if self.getTitleData().get("type") == "track":
+			choices.append((_("Hide the lyrics"), self.hideLyrics) if self.lyrics is not None else (_("Show the lyrics"), self.showLyrics))
+		if self.isSpeedPossible():
+			choices += [(text, lambda state=state: self.setSpeed(state)) for text, state in ((_("Speed: normal"), self.SEEK_STATE_PLAY), (_("Speed: double, without sound"), self.makeStateForward(2)), (_("Speed: half, without sound"), self.makeStateSlowMotion(2)))]
 		choices += [(_("Always show the whole picture"), lambda: setPicture(True)), (_("Picture as set for TV"), lambda: setPicture(False))]
 		names = {threeD.OFF: _("Menus normal"), threeD.SIDE_BY_SIDE: _("Menus in 3D, side by side"), threeD.TOP_AND_BOTTOM: _("Menus in 3D, top and bottom")}
 		choices += [(names[x], lambda mode=x: threeD.set(mode)) for x in threeD.getModes()]
 		self.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Player"), list=choices)
+
+	def getTitleData(self):
+		return self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData
+
+	def isSpeedPossible(self):
+		"""Not with what the server converts: nobody would know the position."""
+		position = self.getPlayPosition()
+		return position[0] == 0 and position[1] > 0
+
+	def setSpeed(self, state):
+		self.setSeekState(state)
+		if self.seekstate != state:  # enigma2 stops the picture if the player knows no slow motion
+			self.setSeekState(self.SEEK_STATE_PLAY)
+			self.session.open(MessageBox, _("This player can not do that."), MessageBox.TYPE_INFO, timeout=5)
+
+	def showLyrics(self):
+		if self.lyrics is None:
+			self.lyrics = self.session.instantiateDialog(DPS_Lyrics, self.getPlaybackPosition, self.getMediaDuration)
+		self.lyrics.showText(_("Loading..."))
+		self.lyrics.show()
+		data = self.getTitleData()
+		screen = self.lyrics
+
+		def onLyrics(answer, error):
+			if self.lyrics is screen and data is self.getTitleData():  # else there is another song by now
+				if error is None:
+					screen.setData(answer)
+				else:
+					screen.showText(str(error))
+
+		runInThread(lambda: PlexExtras(Singleton().getPlexInstance()).getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
+
+	def hideLyrics(self):
+		if self.lyrics is not None:
+			self.session.deleteDialog(self.lyrics)
+			self.lyrics = None
 
 	def startExtras(self):
 		"""a title begins, videoData is the one of this title"""
@@ -206,7 +252,12 @@ class PlayerExtras(ShowsOnDisplay):
 		countdown = int(settings.nextTitleCountdown.value) if self.autoPlayMode and self.nextPlaylistEntryAvailable() else 0
 		self.chapters = self.videoData.get("chapters", [])
 		newTitles.stop()
-		data = self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData
+		data = self.getTitleData()
+		if self.lyrics is not None:
+			if data.get("type") == "track":
+				self.showLyrics()
+			else:
+				self.hideLyrics()
 		threeD.restore()  # the title before could have been one
 		mode = threeD.getMode(data)
 		if settings.threeD.value and mode != threeD.OFF:

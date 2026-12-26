@@ -67,6 +67,7 @@ class DP_LibMain(Screen):
 		if libraryMemory.get("view") in names:
 			self.currentViewIndex = names.index(libraryMemory.get("view"))
 
+		DP_View.firstFunctionLevel = "1"
 		self.onFirstExecBegin.append(self.showView)
 
 	def showView(self):
@@ -75,9 +76,10 @@ class DP_LibMain(Screen):
 		if modulename == 'DP_ViewMovies':
 			from .DP_ViewMovies import DPS_ViewMovies
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
-		elif modulename in ('DP_Wall', 'DP_BannerWall'):
-			from .DP_Wall import DPS_BannerWall, DPS_PosterWall
-			self.session.openWithCallback(self.onViewClosed, DPS_PosterWall if modulename == 'DP_Wall' else DPS_BannerWall, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
+		elif modulename in ('DP_Wall', 'DP_BannerWall', 'DP_CoverWall'):
+			from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall
+			screen = {'DP_BannerWall': DPS_BannerWall, 'DP_CoverWall': DPS_CoverWall}.get(modulename, DPS_PosterWall)
+			self.session.openWithCallback(self.onViewClosed, screen, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
 		elif modulename == 'DP_ViewShows':
 			from .DP_ViewShows import DPS_ViewShows
 			self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)
@@ -114,6 +116,7 @@ class DP_LibMain(Screen):
 
 				# only what differs from the settings, they can still be changed
 				libraryMemory.set("view", str(self._views[self.currentViewIndex][0]) if self.currentViewIndex != self.defaultViewIndex else None)
+				DP_View.firstFunctionLevel = "2"  # so the red key goes on to the next view
 				self.showView()
 
 			else:

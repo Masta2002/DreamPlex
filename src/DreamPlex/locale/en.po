@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2-plugin-extentions-dreamplex 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:48+0100\n"
+"POT-Creation-Date: 2026-12-26 22:04+0100\n"
 "PO-Revision-Date: 2014-01-06 15:26+0100\n"
 "Last-Translator: Andy Blackburn <andyblac@icloud.com>\n"
 "Language-Team: none\n"
@@ -458,6 +458,9 @@ msgstr "> Use fastScroll as default"
 msgid "> Used Skin"
 msgstr "> Used Skin"
 
+msgid "> Way round over plex.tv (relay)"
+msgstr ""
+
 msgid "> Write debugfile"
 msgstr ""
 
@@ -645,6 +648,9 @@ msgstr ""
 msgid "Cancel"
 msgstr "Cancel"
 
+msgid "Cast"
+msgstr ""
+
 msgid "Cast:"
 msgstr ""
 
@@ -739,8 +745,14 @@ msgstr ""
 msgid "Delete stored pictures"
 msgstr ""
 
+msgid "Details with covers"
+msgstr ""
+
 msgid "Direct Local"
 msgstr "Direct Local"
+
+msgid "Director"
+msgstr ""
 
 msgid "Director:"
 msgstr ""
@@ -907,6 +919,9 @@ msgstr ""
 msgid "HTTP response error: %s"
 msgstr ""
 
+msgid "Hide the lyrics"
+msgstr ""
+
 msgid "Home Users"
 msgstr ""
 
@@ -917,6 +932,9 @@ msgid "IP"
 msgstr "IP"
 
 msgid "IP / plex.tv"
+msgstr ""
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
 msgstr ""
 
 msgid "If server summarize is off you can here add additional information for better overview."
@@ -944,6 +962,12 @@ msgid "It is chosen as the player and not installed. Install it from the feed or
 msgstr ""
 
 msgid "It is made for a higher resolution than the skin of the receiver."
+msgstr ""
+
+msgid "It is not on the watchlist any more."
+msgstr ""
+
+msgid "It is on the watchlist now."
 msgstr ""
 
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
@@ -1023,6 +1047,10 @@ msgstr "Movies"
 msgid "Music"
 msgstr "Music"
 
+#, python-format
+msgid "My rating: %s"
+msgstr ""
+
 msgid "Name"
 msgstr "Name"
 
@@ -1060,7 +1088,14 @@ msgid ""
 "Press exit to return."
 msgstr ""
 
+msgid "No rating"
+msgstr ""
+
 msgid "No server answered the search."
+msgstr ""
+
+#, python-format
+msgid "No subtitles found: %s"
 msgstr ""
 
 msgid "No update for additional information in media views to speed up."
@@ -1075,7 +1110,13 @@ msgstr ""
 msgid "Nothing"
 msgstr ""
 
+msgid "Nothing is on the watchlist."
+msgstr ""
+
 msgid "Nothing to do here."
+msgstr ""
+
+msgid "Nothing was found."
 msgstr ""
 
 msgid "OK"
@@ -1242,7 +1283,13 @@ msgstr ""
 msgid "Random"
 msgstr ""
 
+msgid "Rate"
+msgstr ""
+
 msgid "Rating"
+msgstr ""
+
+msgid "Rating, subtitles, watchlist"
 msgstr ""
 
 msgid "Really close without saving settings?"
@@ -1318,7 +1365,16 @@ msgstr "Search Episodes..."
 msgid "Search Shows..."
 msgstr "Search Shows..."
 
+msgid "Search everywhere"
+msgstr ""
+
+msgid "Search in another language"
+msgstr ""
+
 msgid "Search string that should be removed from srt file."
+msgstr ""
+
+msgid "Search subtitles online"
 msgstr ""
 
 msgid "Search..."
@@ -1388,6 +1444,9 @@ msgstr ""
 msgid "Show live tv while you are navigating through your libs."
 msgstr ""
 
+msgid "Show the lyrics"
+msgstr ""
+
 msgid "Shows"
 msgstr "Shows"
 
@@ -1434,6 +1493,15 @@ msgstr ""
 msgid "Specify what view type should start automatically."
 msgstr ""
 
+msgid "Speed: double, without sound"
+msgstr ""
+
+msgid "Speed: half, without sound"
+msgstr ""
+
+msgid "Speed: normal"
+msgstr ""
+
 msgid "Start Rendering"
 msgstr ""
 
@@ -1471,6 +1539,10 @@ msgid "Subtitle Settings"
 msgstr ""
 
 msgid "Subtitles"
+msgstr ""
+
+#, python-format
+msgid "Subtitles found: %s"
 msgstr ""
 
 msgid "Subtitles:"
@@ -1575,12 +1647,21 @@ msgstr ""
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr ""
 
+msgid "The server has not got the subtitles."
+msgstr ""
+
+msgid "The subtitles are there and chosen for this title."
+msgstr ""
+
 msgid "The user was not found!"
 msgstr ""
 
 msgid ""
 "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
 "Install it from the feed and restart the interface."
+msgstr ""
+
+msgid "There are no lyrics for this song."
 msgstr ""
 
 msgid "There is no playlist on this server."
@@ -1609,6 +1690,12 @@ msgid ""
 "\n"
 "Remote path: %s\n"
 "Local path: %s"
+msgstr ""
+
+msgid "This player can not do that."
+msgstr ""
+
+msgid "This title is on the watchlist, but not on this server."
 msgstr ""
 
 msgid ""
@@ -1705,6 +1792,12 @@ msgstr "Warning:"
 msgid "Watched"
 msgstr ""
 
+msgid "Watchlist"
+msgstr ""
+
+msgid "Watchlist: put on it or take off"
+msgstr ""
+
 msgid "We did it :-)"
 msgstr ""
 
@@ -1767,6 +1860,9 @@ msgstr ""
 msgid "fastScroll 'On'"
 msgstr ""
 
+msgid "for the deaf"
+msgstr ""
+
 msgid "for the user:"
 msgstr "for the user:"
 
@@ -1803,6 +1899,9 @@ msgid "no limit"
 msgstr ""
 
 msgid "normal"
+msgstr ""
+
+msgid "not on this server"
 msgstr ""
 
 msgid "not reachable"
