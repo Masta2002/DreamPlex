@@ -507,7 +507,7 @@
 		<panel name="clockpanel" />
 	<!-- information -->
 		<widget name="totalLabel" transparent="1" zPosition="4" halign="left" position="1090,990" size="120,34" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="total" transparent="1" zPosition="4" halign="left" position="1220,990" size="70,34" font="OpenSans; 24" backgroundColor="background" render="Label" />
+		<widget name="total" transparent="1" zPosition="4" halign="left" position="1220,990" size="70,34" font="OpenSans; 24" backgroundColor="background" />
 		<widget name="paginationLabel" transparent="1" zPosition="50" halign="center" position="560,990" size="120,34" font="OpenSans; 24" backgroundColor="background" foregroundColor="bernstein" />
 		<widget name="pagination" transparent="1" zPosition="50" halign="left" position="660,990" size="70,34" font="OpenSans; 24" backgroundColor="background" />
 		<widget source="listview" render="Listbox" zPosition="8" position="15,600" size="535,425" scrollbarMode="showNever" foregroundColor="grey1" backgroundColorSelected="background" foregroundColorSelected="white" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/focus_list.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
@@ -530,21 +530,21 @@
 		<ePixmap position="580,645" size="180,36" zPosition="85" transparent="1" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_dark.svg" />
 		<widget name="rating_stars" position="580,645" size="180,36" zPosition="86" alphatest="blend" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_bright.svg" />
 		<widget name="yearLabel" transparent="1" zPosition="4" halign="left" position="783,640" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="year" transparent="1" zPosition="4" halign="left" position="903,640" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="year" transparent="1" zPosition="4" halign="left" position="923,640" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="genreLabel" transparent="1" zPosition="4" halign="left" position="783,675" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="genre" transparent="1" zPosition="4" halign="left" position="903,675" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="genre" transparent="1" zPosition="4" halign="left" position="923,675" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="writerLabel" transparent="1" zPosition="4" halign="left" position="783,710" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="writer" transparent="1" zPosition="4" halign="left" position="903,710" size="390,60" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="writer" transparent="1" zPosition="4" halign="left" position="923,710" size="370,60" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="directorLabel" transparent="1" zPosition="4" halign="left" position="783,770" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="director" transparent="1" zPosition="4" halign="left" position="903,770" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="director" transparent="1" zPosition="4" halign="left" position="923,770" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="castLabel" transparent="1" zPosition="4" halign="left" position="783,840" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="cast" transparent="1" zPosition="4" halign="left" position="903,840" size="390,60" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="cast" transparent="1" zPosition="4" halign="left" position="923,840" size="370,60" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="subtitlesLabel" transparent="1" zPosition="4" halign="left" position="783,930" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="subtitles" transparent="1" zPosition="4" halign="left" position="903,930" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="subtitles" transparent="1" zPosition="4" halign="left" position="923,930" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="audioLabel" transparent="1" zPosition="4" halign="left" position="783,960" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="audio" transparent="1" zPosition="4" halign="left" position="903,960" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="audio" transparent="1" zPosition="4" halign="left" position="923,960" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="studioLabel" transparent="1" zPosition="4" halign="left" position="783,805" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="studio" transparent="1" zPosition="4" halign="left" position="903,805" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="studio" transparent="1" zPosition="4" halign="left" position="923,805" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="durationLabel" transparent="1" zPosition="4" halign="left" position="783,990" size="170,34" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="duration" transparent="1" zPosition="4" halign="left" position="903,990" size="150,34" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 	<!-- detail pane -->
@@ -568,15 +568,15 @@
 	<!-- tbd -->
 		<widget name="grandparentTitle" transparent="1" zPosition="5" halign="left" position="565,600" size="730,40" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="childCountLabel" transparent="1" zPosition="6" halign="left" position="783,770" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="childCount" transparent="1" zPosition="6" halign="left" position="903,770" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="childCount" transparent="1" zPosition="6" halign="left" position="923,770" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="leafCountLabel" transparent="1" zPosition="6" halign="left" position="783,805" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="leafCount" transparent="1" zPosition="6" halign="left" position="903,805" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="leafCount" transparent="1" zPosition="6" halign="left" position="923,805" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="viewedLeafCountLabel" transparent="1" zPosition="6" halign="left" position="783,840" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="viewedLeafCount" transparent="1" zPosition="6" halign="left" position="903,840" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="viewedLeafCount" transparent="1" zPosition="6" halign="left" position="923,840" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="unviewedLeafCountLabel" transparent="1" zPosition="6" halign="left" position="783,875" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="unviewedLeafCount" transparent="1" zPosition="6" halign="left" position="903,875" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="unviewedLeafCount" transparent="1" zPosition="6" halign="left" position="923,875" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="infoLabel" transparent="1" zPosition="9" halign="left" position="783,900" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
-		<widget name="info" transparent="1" zPosition="9" halign="left" position="903,900" size="390,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
+		<widget name="info" transparent="1" zPosition="9" halign="left" position="923,900" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 	<!-- tv show specific end-->
 		<widget name="poster" transparent="1" zPosition="50" position="560,686" size="210,289" alphatest="blend" />
 		<widget name="threeD" position="560,686" size="54,36" zPosition="51" font="OpenSans;26" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />

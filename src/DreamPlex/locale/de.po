@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:56+0100\n"
+"POT-Creation-Date: 2026-12-27 00:28+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -468,6 +468,9 @@ msgstr "Audio:"
 msgid "Authors"
 msgstr "Autoren"
 
+msgid "Backdrop"
+msgstr "Hintergrundbild"
+
 #, python-format
 msgid "Backdrop %d of %d"
 msgstr "Hintergrundbild %d von %d"
@@ -526,6 +529,9 @@ msgstr "nach Jahrzehnt"
 
 msgid "By Director"
 msgstr "nach Regisseur"
+
+msgid "By Edition"
+msgstr "nach Edition"
 
 msgid "By First Letter"
 msgstr "nach Anfangsbuchstabe"
@@ -600,6 +606,9 @@ msgstr "Verbindung"
 
 msgid "Connection Settings"
 msgstr "Verbindungs-Einstellungen"
+
+msgid "Continue Watching"
+msgstr "Weiterschauen"
 
 msgid "Continue watching"
 msgstr "Weiterschauen"
@@ -941,6 +950,9 @@ msgstr "Länge"
 
 msgid "Library for backdrop videos"
 msgstr "Bibliothek für Hintergrundvideos"
+
+msgid "List"
+msgstr "Liste"
 
 msgid "Lists of the libraries"
 msgstr "Listen der Bibliotheken"
@@ -2089,7 +2101,7 @@ msgid "plex.tv username or password missing in the server settings"
 msgstr "In den Server-Einstellungen fehlt der plex.tv Benutzername oder das Passwort"
 
 msgid "press 'Audio' or 'Radio'"
-msgstr "drücke 'Audio' oder 'Radio'"
+msgstr "drücke 'Audio'"
 
 msgid "press 'Info'"
 msgstr "drücke 'Info'"

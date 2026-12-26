@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:56+0100\n"
+"POT-Creation-Date: 2026-12-27 00:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -467,6 +467,9 @@ msgstr ""
 msgid "Authors"
 msgstr ""
 
+msgid "Backdrop"
+msgstr ""
+
 #, python-format
 msgid "Backdrop %d of %d"
 msgstr ""
@@ -524,6 +527,9 @@ msgid "By Decade"
 msgstr ""
 
 msgid "By Director"
+msgstr ""
+
+msgid "By Edition"
 msgstr ""
 
 msgid "By First Letter"
@@ -598,6 +604,9 @@ msgid "Connection"
 msgstr ""
 
 msgid "Connection Settings"
+msgstr ""
+
+msgid "Continue Watching"
 msgstr ""
 
 msgid "Continue watching"
@@ -925,6 +934,9 @@ msgid "Length"
 msgstr ""
 
 msgid "Library for backdrop videos"
+msgstr ""
+
+msgid "List"
 msgstr ""
 
 msgid "Lists of the libraries"

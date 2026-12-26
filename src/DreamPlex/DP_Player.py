@@ -970,7 +970,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		if self.execing:
 			self.close((False, ))
 		# else a menu is open, enigma2 only closes the screen on top: leaveAfterStandby()
-		# else a menu is open, enigma2 only closes the screen on top: leaveAfterStandby()
 
 	def doEofInternal(self, playing):
 		# winding to the end tells it twice, and the next title may be on its way

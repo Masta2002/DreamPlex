@@ -17,7 +17,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from os.path import exists, join
+from os.path import dirname, exists, join
 
 from enigma import ePicLoad, ePoint, eSize, eTimer
 
@@ -266,7 +266,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 			places.append(f"""
 		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
-		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
 		# with large pictures there is no room for it
 		summary = f"""
 		<widget name="summary" position="30,{below + 66}" size="1220,{616 - below}" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />""" if below < 556 else ""
@@ -518,7 +518,7 @@ class DPS_CoverWall(DPS_PosterWall):
 			places.append(f"""
 		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
-		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#40000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
 		return skinLook.build("DPS_CoverWall", f"""<widget name="status" position="620,66" size="630,543" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
 		<widget name="frame" position="{620 - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
 		<widget name="backdrop" position="30,66" size="560,315" scale="1" zPosition="1" />
@@ -561,7 +561,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
 
-	For skinners: "backdrop" and "poster" (Pixmap), "title", "info", "tagline",
+	For skinners: "backdrop", "shade" and "poster" (Pixmap), "title", "info", "tagline",
 	"summary", "people", "status" (Label), "tab0" ... "tab6" (Label, the
 	selected one is "tabSelected", which moves in front of it), "list" (list),
 	"key_red", "key_green", "key_yellow" (StaticText).
@@ -573,16 +573,17 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	def buildSkin(self):
 		skinLook.read()
 		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
-		half = "#50101010"  # over the backdrop
+		dark = f'backgroundColor="{background}" transparent="1"'  # a text with a half transparent background shows the TV instead of the picture
 		tabs = "".join(f"""
 		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
 		return skinLook.build("DPS_TitleDetails", f"""<widget name="backdrop" position="720,60" size="530,298" scale="1" zPosition="0" />
+		<widget name="shade" pixmap="{join(dirname(__file__), "shade.svg")}" position="720,60" size="530,298" alphatest="blend" scale="1" zPosition="1" />
 		<widget name="poster" position="30,60" size="198,298" scale="1" zPosition="1" />
-		<widget name="title" position="248,60" size="1002,44" font="{font};32" foregroundColor="{highlight}" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
-		<widget name="info" position="248,104" size="1002,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
-		<widget name="tagline" position="248,134" size="1002,28" font="{font};20" foregroundColor="{grey}" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
-		<widget name="summary" position="248,162" size="1002,141" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{half}" zPosition="2" />
-		<widget name="people" position="248,303" size="1002,55" font="{font};18" foregroundColor="{grey}" backgroundColor="{half}" zPosition="2" />{tabs}
+		<widget name="title" position="248,60" size="1002,44" font="{font};32" foregroundColor="{highlight}" {dark} valign="center" noWrap="1" zPosition="2" />
+		<widget name="info" position="248,104" size="1002,30" font="Regular;20" foregroundColor="#00ffffff" {dark} valign="center" noWrap="1" zPosition="2" />
+		<widget name="tagline" position="248,134" size="1002,28" font="{font};20" foregroundColor="{grey}" {dark} valign="center" noWrap="1" zPosition="2" />
+		<widget name="summary" position="248,162" size="1002,141" font="{font};20" foregroundColor="#00ffffff" {dark} zPosition="2" />
+		<widget name="people" position="248,303" size="1002,55" font="{font};18" foregroundColor="{grey}" {dark} zPosition="2" />{tabs}
 		<widget name="tabSelected" position="30,370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{skinLook.selected}" halign="center" valign="center" zPosition="3" />
 		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" zPosition="1" />
 		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
@@ -606,6 +607,8 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		for index in range(self.TABS):
 			self[f"tab{index}"] = Label("")
 		self["backdrop"] = Pixmap()
+		self["shade"] = Pixmap()  # makes the backdrop darker, the texts are in front of it
+		self["shade"].hide()
 		self["poster"] = Pixmap()
 		self["list"] = MenuList([])
 		self["key_red"] = StaticText(_("Close"))
@@ -660,6 +663,8 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 
 	def showPicture(self, name, picture):
 		self[name].instance.setPixmap(picture)
+		if name == "backdrop":
+			self["shade"].show()
 
 	# tabs
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:56+0100\n"
+"POT-Creation-Date: 2026-12-27 00:28+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -469,6 +469,9 @@ msgstr "Audio:"
 msgid "Authors"
 msgstr ""
 
+msgid "Backdrop"
+msgstr ""
+
 #, python-format
 msgid "Backdrop %d of %d"
 msgstr ""
@@ -527,6 +530,9 @@ msgstr "Podle desetiletí"
 
 msgid "By Director"
 msgstr "Podle režiséra"
+
+msgid "By Edition"
+msgstr ""
 
 msgid "By First Letter"
 msgstr "Podle prvního písmene"
@@ -601,6 +607,9 @@ msgstr ""
 
 msgid "Connection Settings"
 msgstr "Nastavení připojení"
+
+msgid "Continue Watching"
+msgstr ""
 
 msgid "Continue watching"
 msgstr ""
@@ -927,6 +936,9 @@ msgid "Length"
 msgstr ""
 
 msgid "Library for backdrop videos"
+msgstr ""
+
+msgid "List"
 msgstr ""
 
 msgid "Lists of the libraries"
