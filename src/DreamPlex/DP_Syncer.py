@@ -229,7 +229,7 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 
 	def cancel(self):
 		self.mediaSyncerInfo.cancel()
-		self["output"].appendText(_("\n\nCancelled!"))
+		self["output"].appendText(_("\n\nCancelled!") + "\n")  # lines of the thread can still follow
 
 	def exit(self):
 		if not self.mediaSyncerInfo.isRunning() or self.mediaSyncerInfo.isCancelled():
