@@ -125,10 +125,12 @@ def gotThreadMsg(msg):
 		if player is not None:
 			player.leavePlayerConfirmed(True)
 
-	elif player is None:
-		pass
+	elif player is not None:
+		controlPlayer(player, command, data)
 
-	elif command == "pause":
+
+def controlPlayer(player, command, data):
+	if command == "pause":
 		player.pauseService()
 
 	elif command == "play":
@@ -155,7 +157,7 @@ def gotThreadMsg(msg):
 		player.setVolume(int(data["volume"]))
 
 	else:
-		printl(f"unknown command: {command}", "DP_Remote::gotThreadMsg", "W")
+		printl(f"unknown command: {command}", "DP_Remote::controlPlayer", "W")
 
 
 def startPlayback(data, player=None):
