@@ -112,9 +112,10 @@
     <!-- title -->
     <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="6,11" size="310,30" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" halign="left" />
     <!-- left content -->
-    <widget name="leftText" zPosition="3" position="125,110" size="450,500" transparent="1" font="OpenSans;18" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="leftText" zPosition="3" position="125,110" size="450,327" transparent="1" font="OpenSans;18" backgroundColor="background" foregroundColor="foreground" />
     <!-- right content -->
     <widget name="rightText" zPosition="3" position="700,330" size="450,330" transparent="1" font="OpenSans;18" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="qrcode" zPosition="3" position="125,450" size="160,160" conditional="qrcode" />
     <!-- clock -->
     <panel name="clockpanel" />
 	<!-- mini-tv -->

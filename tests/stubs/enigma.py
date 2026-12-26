@@ -130,3 +130,7 @@ RT_VALIGN_CENTER = 4
 class ePoint(object):
 	def __init__(self, x=0, y=0):
 		pass
+
+
+def getGStreamerVersionString():
+	return "GStreamer 1.26.9"

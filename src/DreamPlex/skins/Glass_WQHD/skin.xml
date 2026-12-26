@@ -70,9 +70,10 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_WQHD/images/background2.png" position="0,0" zPosition="1" size="2560,1440" transparent="0" />
       <!-- left content -->
-    <widget name="leftText" zPosition="3" position="93,147" size="1000,1067" transparent="1" font="OpenSans;43" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="leftText" zPosition="3" position="93,147" size="1000,720" transparent="1" font="OpenSans;43" backgroundColor="background" foregroundColor="foreground" />
     <!-- right content -->
     <widget name="rightText" zPosition="3" position="1333,147" size="1000,1067" transparent="1" font="OpenSans;43" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="qrcode" zPosition="3" position="93,893" size="320,320" conditional="qrcode" />
   <!-- clock -->
   <panel name="clockpanel" />
   <!-- title -->

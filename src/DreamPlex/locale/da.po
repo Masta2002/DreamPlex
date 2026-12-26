@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:05+0100\n"
+"POT-Creation-Date: 2026-12-26 17:19+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -207,6 +207,14 @@ msgstr[1] ""
 
 #, python-format
 msgid "%d seconds"
+msgstr ""
+
+#, python-format
+msgid "%s: account at plex.tv"
+msgstr ""
+
+#, python-format
+msgid "%s: connection to the server"
 msgstr ""
 
 msgid "... failed"
@@ -542,10 +550,14 @@ msgstr ""
 msgid "Audio:"
 msgstr ""
 
-msgid "Author:"
+msgid "Authors"
 msgstr ""
 
 msgid "Backdrop videos"
+msgstr ""
+
+#, python-format
+msgid "Backdrop videos cannot be made without it. Install the package %s from the feed."
 msgstr ""
 
 msgid "Backdrops"
@@ -608,9 +620,6 @@ msgstr ""
 msgid "By Year"
 msgstr ""
 
-msgid "Cache files successfully deleted."
-msgstr ""
-
 msgid "Calculate and show them for tv shows."
 msgstr ""
 
@@ -649,13 +658,19 @@ msgstr ""
 msgid "Confirmed User from Plex was configured!"
 msgstr ""
 
+msgid "Connection"
+msgstr ""
+
 msgid "Connection Settings"
 msgstr ""
 
 msgid "Continue watching"
 msgstr ""
 
-msgid "Contributors:"
+msgid "Contributors"
+msgstr ""
+
+msgid "Converted streams (HLS)"
 msgstr ""
 
 #, python-format
@@ -682,6 +697,9 @@ msgid "DNS"
 msgstr ""
 
 msgid "Date added"
+msgstr ""
+
+msgid "Date and time"
 msgstr ""
 
 msgid "Date of release, newest first"
@@ -727,18 +745,28 @@ msgstr ""
 msgid "DreamPlex"
 msgstr ""
 
-msgid "DreamPlex - a plex client for Enigma2"
-msgstr ""
-
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr ""
 
 msgid "DreamPlex HD-Blue-Mod. by stein17"
 msgstr ""
 
+#, python-format
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr ""
+
 msgid ""
 "DreamPlex crashed due to a skin error!\n"
 "Switching back to default in settings.\n"
+msgstr ""
+
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
 msgstr ""
 
 msgid "DreamPlex: Mediasync finished!\n"
@@ -796,6 +824,9 @@ msgstr ""
 msgid "Error: "
 msgstr ""
 
+msgid "Everything is fine."
+msgstr ""
+
 msgid "Extras"
 msgstr ""
 
@@ -805,10 +836,24 @@ msgstr ""
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
 msgstr ""
 
-msgid "Find the git repository here!"
+#, python-format
+msgid "Films have no picture without it. Install the package %s from the feed."
+msgstr ""
+
+#, python-format
+msgid "Films that the server converts do not play without it. Install the package %s from the feed."
 msgstr ""
 
 msgid "Finishes at:"
+msgstr ""
+
+msgid "Folder for pictures"
+msgstr ""
+
+msgid "Folder for settings"
+msgstr ""
+
+msgid "Folder for the cache"
 msgstr ""
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is."
@@ -817,7 +862,10 @@ msgstr ""
 msgid "Framerate:"
 msgstr ""
 
-msgid "Functions List:"
+msgid "Free"
+msgstr ""
+
+msgid "Free space for pictures"
 msgstr ""
 
 msgid "General Settings"
@@ -861,7 +909,7 @@ msgstr ""
 msgid "If server summarize is off you can here add additional information for better overview."
 msgstr ""
 
-msgid "If you like my work you can buy me a beer :-)"
+msgid "Image"
 msgstr ""
 
 msgid "Info:"
@@ -870,13 +918,13 @@ msgstr ""
 msgid "InfoBar"
 msgstr ""
 
-msgid "Information"
-msgstr ""
-
 msgid "Initiate Library refresh"
 msgstr ""
 
 msgid "Invalid Location"
+msgstr ""
+
+msgid "It is chosen as the player and not installed. Install it from the feed or choose another player in the settings."
 msgstr ""
 
 msgid "It is made for a higher resolution than the skin of the receiver."
@@ -898,6 +946,9 @@ msgid "Local Token:"
 msgstr ""
 
 msgid "Location:"
+msgstr ""
+
+msgid "Log file"
 msgstr ""
 
 msgid "Main Menu"
@@ -939,6 +990,9 @@ msgid "Menus normal"
 msgstr ""
 
 msgid "Mixed"
+msgstr ""
+
+msgid "Model"
 msgstr ""
 
 msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
@@ -1005,6 +1059,12 @@ msgstr ""
 msgid "Nothing"
 msgstr ""
 
+msgid "Nothing to do here."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
 msgid "OK: skip the credits"
 msgstr ""
 
@@ -1015,6 +1075,10 @@ msgid "Ok"
 msgstr ""
 
 msgid "On Deck"
+msgstr ""
+
+#, python-format
+msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr ""
 
 msgid "Only if the server has found it, that needs a Plex Pass."
@@ -1045,6 +1109,9 @@ msgid "Path selector"
 msgstr ""
 
 msgid "Picture as set for TV"
+msgstr ""
+
+msgid "Picture output of GStreamer"
 msgstr ""
 
 msgid "Pictures"
@@ -1127,9 +1194,22 @@ msgstr ""
 msgid "Posters"
 msgstr ""
 
+msgid "Problem"
+msgstr ""
+
+#, python-format
+msgid "Problems: %d. OK shows what to do."
+msgstr ""
+
 msgid ""
 "Process aborted.\n"
 "Press Exit to close."
+msgstr ""
+
+msgid "Project page and help"
+msgstr ""
+
+msgid "Python library for pictures"
 msgstr ""
 
 msgid "Random"
@@ -1142,6 +1222,9 @@ msgid "Really close without saving settings?"
 msgstr ""
 
 msgid "Really delete this Server Entry?"
+msgstr ""
+
+msgid "Receiver"
 msgstr ""
 
 msgid "Recently Added"
@@ -1174,8 +1257,7 @@ msgstr ""
 msgid "Remote Settings"
 msgstr ""
 
-#, python-format
-msgid "RemotePlayer: %s"
+msgid "Remote control"
 msgstr ""
 
 msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
@@ -1186,9 +1268,6 @@ msgstr ""
 
 #, python-format
 msgid "Resume at %s"
-msgstr ""
-
-msgid "Revoke cache files manually"
 msgstr ""
 
 msgid "Runtime:"
@@ -1248,6 +1327,10 @@ msgstr ""
 msgid "Server"
 msgstr ""
 
+#, python-format
+msgid "Server %s"
+msgstr ""
+
 msgid "Server Config"
 msgstr ""
 
@@ -1300,9 +1383,6 @@ msgstr ""
 msgid "Simply a name for better overview"
 msgstr ""
 
-msgid "Skin:"
-msgstr ""
-
 msgid "Small shows 39 titles, normal 18, large 12."
 msgstr ""
 
@@ -1336,7 +1416,16 @@ msgstr ""
 msgid "Start with filtermode in any media view."
 msgstr ""
 
+msgid "State"
+msgstr ""
+
 msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Stored files"
 msgstr ""
 
 msgid "Streamed"
@@ -1416,8 +1505,20 @@ msgstr ""
 
 #, python-format
 msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+
+#, python-format
+msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
+msgstr ""
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr ""
 
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
@@ -1438,6 +1539,12 @@ msgstr ""
 msgid "The pin was wrong! Returning ..."
 msgstr ""
 
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr ""
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr ""
+
 msgid "The user was not found!"
 msgstr ""
 
@@ -1449,10 +1556,17 @@ msgstr ""
 msgid "There is no playlist on this server."
 msgstr ""
 
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr ""
+
 msgid "There is nothing here."
 msgstr ""
 
 msgid "There is nothing to delete."
+msgstr ""
+
+#, python-format
+msgid "They cannot be shown without it. Install the package %s from the feed."
 msgstr ""
 
 #, python-format
@@ -1536,7 +1650,7 @@ msgstr ""
 msgid "User Interface Settings"
 msgstr ""
 
-msgid "Version:"
+msgid "Version"
 msgstr ""
 
 msgid "Video Codec:"
@@ -1547,9 +1661,6 @@ msgid "View '%s'"
 msgstr ""
 
 msgid "View Settings"
-msgstr ""
-
-msgid "Visit the DreamPlex Wiki!"
 msgstr ""
 
 msgid "Waiting for plex.tv ..."
@@ -1638,7 +1749,13 @@ msgstr ""
 msgid "get local auth Token"
 msgstr ""
 
+msgid "internet"
+msgstr ""
+
 msgid "large"
+msgstr ""
+
+msgid "local network"
 msgstr ""
 
 msgid "no"
@@ -1651,6 +1768,12 @@ msgid "no limit"
 msgstr ""
 
 msgid "normal"
+msgstr ""
+
+msgid "not reachable"
+msgstr ""
+
+msgid "not written"
 msgstr ""
 
 msgid "off"
@@ -1683,6 +1806,12 @@ msgid ""
 msgstr ""
 
 msgid "plex.tv Token:"
+msgstr ""
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr ""
+
+msgid "plex.tv is not reachable. Check the internet connection."
 msgstr ""
 
 msgid "plex.tv username or password missing in the server settings"
@@ -1725,6 +1854,12 @@ msgid "show 'Description'"
 msgstr ""
 
 msgid "show 'Details'"
+msgstr ""
+
+msgid "sign-in refused"
+msgstr ""
+
+msgid "signed in"
 msgstr ""
 
 msgid "skipping because unsupported image type. "

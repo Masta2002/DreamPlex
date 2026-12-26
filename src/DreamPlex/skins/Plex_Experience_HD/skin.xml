@@ -16,7 +16,8 @@
 				<ePixmap position="96,37" size="133,35" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
 		<widget source="Title" render="Label" position="241,40" size="133,27" font="youvix-l;24" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>
 				<widget name="leftText" position="116,125" size="356,456" font="youvix-r;19" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
-				<widget name="rightText" position="543,125" size="563,457" font="youvix-r;19" foregroundColor="#CC7C19" backgroundColor="#30000000" transparent="1" zPosition="3"/>
+				<widget name="rightText" position="543,125" size="390,457" font="youvix-r;19" foregroundColor="#CC7C19" backgroundColor="#30000000" transparent="1" zPosition="3"/>
+				<widget name="qrcode" zPosition="3" position="947,125" size="160,160" conditional="qrcode" />
 	</screen>
 		<screen name="DPS_Settings" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
 				<ePixmap position="0,0" size="1280,720" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_HD/images/bellobackground-plex-2.jpg" alphatest="blend" zPosition="-1"/>

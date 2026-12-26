@@ -83,9 +83,10 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/background2.png" position="0,0" zPosition="1" size="1280,720" transparent="0" />
       <!-- left content -->
-    <widget name="leftText" zPosition="3" position="47,73" size="500,533" transparent="1" font="OpenSans;21" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="leftText" zPosition="3" position="47,73" size="500,360" transparent="1" font="OpenSans;21" backgroundColor="background" foregroundColor="foreground" />
     <!-- right content -->
     <widget name="rightText" zPosition="3" position="667,73" size="500,533" transparent="1" font="OpenSans;21" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="qrcode" zPosition="3" position="47,447" size="160,160" conditional="qrcode" />
   <!-- clock -->
   <panel name="clockpanel" />
   <!-- title -->

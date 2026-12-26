@@ -410,6 +410,33 @@ class TestTheGroups(unittest.TestCase):
 		screen.keyCancel()
 		self.assertEqual((screen.closed, len(screen.session.opened)), ([], 1))
 
+	def test_a_restart_is_offered_when_a_setting_needs_one(self):
+		"""Changed, what the message names, the answer, how it goes on."""
+		for changes, named, answer, opened, closed in (
+			({"boxName": "y"}, None, None, 0, [(None,)]),  # nobody looks for the receiver
+			({"remoteAgent": True, "boxName": "x"}, ["Remote", "Name"], True, 2, []),
+			({"remoteAgent": True}, ["Remote"], False, 1, [(None,)]),
+			({"menuLeft": True}, ["List"], True, 1, [("restart",)]),
+			({"menuLeft": True}, ["List"], False, 1, [(None,)]),
+		):
+			screen, widget = self.screen()
+			before = {x: getattr(PLEX, x).value for x in ("boxName", "remoteAgent", "menuLeft", "remotePort")}
+			before.update(remoteAgent=False, menuLeft=False)
+			for name, value in before.items():
+				self.addCleanup(setattr, getattr(PLEX, name), "value", getattr(PLEX, name).value)
+				getattr(PLEX, name).value = value
+			screen.valuesBefore = [(getattr(PLEX, x), y) for x, y in before.items()]
+			screen.cfglist = [("Group", PLEX.about, ""), ("> Name", PLEX.boxName, ""), ("> Remote", PLEX.remoteAgent, ""), (">> Port", PLEX.remotePort, ""), ("> List", PLEX.menuLeft, "")]
+			for name, value in changes.items():
+				getattr(PLEX, name).value = value
+			with mock.patch.object(PLEX, "skin", mock.Mock(), create=True):  # made when the plugin is opened
+				screen.askForRestart()
+			if named:
+				question = str(screen.session.opened[0])
+				self.assertEqual([x for x in ("Name", "Remote", "Port", "List") if x in question.split("settings:")[1]], sorted(named))
+				screen.restart(answer, "remoteAgent" in changes)
+			self.assertEqual((len(screen.session.opened), screen.closed), (opened, closed), changes)
+
 	def test_a_group_that_is_gone(self):
 		screen, widget = self.screen()
 		screen.showGroup("Third")

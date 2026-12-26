@@ -42,7 +42,8 @@ def main(session, **kwargs):
 	from .DP_MainMenu import DPS_MainMenu
 
 	problem = environment.open()
-	session.open(DPS_MainMenu)
+	# the settings ask for it when one of them is only read at the start
+	session.openWithCallback(lambda isRestart=False: main(session) if isRestart else None, DPS_MainMenu)
 	if problem:
 		AddPopup(problem, MessageBox.TYPE_WARNING, 15, "DreamPlexSkin")
 

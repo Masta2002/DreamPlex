@@ -38,7 +38,7 @@ from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_WOL import wake_on_lan
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen
 
-from .__common__ import printl2 as printl, runInThread, testPlexConnectivity, saveLiveTv
+from .__common__ import printl2 as printl, runInThread, testPlexConnectivity, getLiveTv, saveLiveTv
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
@@ -167,7 +167,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				# imported when they are opened: most of the time only a server is
 				if selection[1] == "DPS_Settings":
 					from .DP_Settings import DPS_Settings
-					self.session.open(DPS_Settings)
+					self.session.openWithCallback(lambda answer=None: self.restart() if answer == DPS_Settings.RESTART else None, DPS_Settings)
 
 				elif selection[1] == "DPS_Server":
 					from .DP_Server import DPS_Server
@@ -227,6 +227,11 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	def exit(self):
 		# we call here explict to avoid memory blocking if there are still something
 		self.closePlugin()
+
+	def restart(self):
+		"""Closes the plugin and lets main() in plugin.py open it again."""
+		self.session.nav.playService(getLiveTv())
+		self.close(True)
 
 	def cancel(self):
 		if self.nextExitIsQuit:

@@ -56,7 +56,8 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="leftText" position="67,110" size="393,500" font="youvix-r;19" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
-                <widget name="rightText" position="453,110" size="773,500" font="youvix-r;19" foregroundColor="#00b400ff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
+                <widget name="rightText" position="453,110" size="600,500" font="youvix-r;19" foregroundColor="#00b400ff" backgroundColor="#30000000" transparent="1" zPosition="3"/>
+                <widget name="qrcode" zPosition="3" position="1067,110" size="160,160" conditional="qrcode" />
     </screen>
         <screen name="DPS_Settings" position="0,0" size="1280,720" resolution="1280,720" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">
         		<eLabel text="DreamPlex" position="57,3" size="200,30" font="youvix-r;27" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1"/>

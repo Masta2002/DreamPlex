@@ -118,10 +118,11 @@
 		<panel name="TemplateBaseScreen" />
 
 		<!-- left content -->
-		<widget name="leftText" zPosition="3" position="125,110" size="450,500" transparent="1" font="OpenSans;18" backgroundColor="#222222" foregroundColor="#ffffff"/>
+		<widget name="leftText" zPosition="3" position="125,110" size="450,327" transparent="1" font="OpenSans;18" backgroundColor="#222222" foregroundColor="#ffffff"/>
 
 		<!-- right content -->
 		<widget name="rightText" zPosition="3" position="700,110" size="450,500" transparent="1" font="OpenSans;18" backgroundColor="#222222" foregroundColor="#ffffff"/>
+		<widget name="qrcode" zPosition="3" position="125,450" size="160,160" conditional="qrcode" />
 
 	</screen>
 

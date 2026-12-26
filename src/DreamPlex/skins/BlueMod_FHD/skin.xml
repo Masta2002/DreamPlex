@@ -118,9 +118,10 @@
 	<!-- title -->
 		<widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="30,12" size="1290,50" font="OpenSans; 32" foregroundColor="grey" backgroundColor="background" halign="left" />
 	<!-- left content -->
-		<widget name="leftText" zPosition="3" position="70,110" size="750,800" transparent="1" font="OpenSans;24" backgroundColor="background" foregroundColor="foreground" />
+		<widget name="leftText" zPosition="3" position="70,110" size="750,540" transparent="1" font="OpenSans;24" backgroundColor="background" foregroundColor="foreground" />
 	<!-- right content -->
 		<widget name="rightText" zPosition="3" position="1070,496" size="750,520" transparent="1" font="OpenSans;24" backgroundColor="background" foregroundColor="foreground" />
+		<widget name="qrcode" zPosition="3" position="70,670" size="240,240" conditional="qrcode" />
 	<!-- clock -->
 		<panel name="clockpanel" />
 		<eLabel text="DreamPlex FHD-Blue-Mod. by stein17" position="70,915" size="750,50" font="OpenSans;24" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1" zPosition="100" />

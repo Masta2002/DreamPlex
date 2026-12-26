@@ -30,6 +30,7 @@ from Components.Pixmap import Pixmap
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.HelpMenu import HelpableScreen
+from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from .__common__ import printl2 as printl, isServiceAppInstalled
 from . import _  # _ is translation
@@ -43,6 +44,8 @@ from .DP_ViewFactory import getGuiElements
 
 
 class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
+
+	RESTART = "restart"  # the answer to the main menu, that opens the plugin again
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -236,7 +239,33 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		config.plugins.dreamplex.Entries.save()
 		config.plugins.dreamplex.save()
 		configfile.save()
-		self.close(None)
+		self.askForRestart()
+
+	def getRestartSettings(self):
+		"""@return: the changed settings that are only read at the start of enigma2, and at the start of the plugin"""
+		plexConfig = config.plugins.dreamplex
+		needGui = [plexConfig.showInMainMenu, plexConfig.remoteAgent]
+		if plexConfig.remoteAgent.value:
+			needGui += [plexConfig.remotePort, plexConfig.boxName]  # the apps find the receiver by them
+		needPlugin = [plexConfig.skin, plexConfig.menuLeft, plexConfig.displaySkin, plexConfig.stopLiveTvOnStartup]
+		changed = [item for item, value in self.valuesBefore if item.value != value]
+		return [x for x in needGui if x in changed], [x for x in needPlugin if x in changed]
+
+	def askForRestart(self):
+		needGui, needPlugin = self.getRestartSettings()
+		if needGui or needPlugin:
+			names = "\n".join(x[0].lstrip("> ") for x in self.cfglist if x[1] in needGui + needPlugin)
+			question = _("The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?") if needGui else _("DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?")
+			self.session.openWithCallback(lambda isWanted: self.restart(isWanted, bool(needGui)), MessageBox, question % names, MessageBox.TYPE_YESNO)
+		else:
+			self.close(None)
+
+	def restart(self, isWanted, isGui):
+		if isWanted and isGui:
+			# it asks itself when a recording is running, and comes back here after a no
+			self.session.openWithCallback(lambda *args: self.close(None), TryQuitMainloop, QUIT_RESTART)
+		else:
+			self.close(self.RESTART if isWanted else None)
 
 	def keyCancel(self):
 		if not self.closeGroup():

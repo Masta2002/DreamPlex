@@ -26,57 +26,68 @@ from Components.config import config
 
 from Screens.Screen import Screen
 
-from .__common__ import getVersion, getSkinAuthors
+try:
+	from Components.QRCode import QRCode
+except ImportError:  # only openATV has it
+	QRCode = None
+
+from .__common__ import getVersion, getSkinAuthors, getSkinResolution, runInThread
+from .DP_SystemInfo import systemInfo
 from . import _  # _ is translation
 
 
 class DPS_About(Screen):
+	"""
+	For skinners: "leftText" (plugin and receiver, about 12 lines), "rightText"
+	(servers and storage, about 14 lines) and, only if the image can draw it,
+	"qrcode" (QRCode, a square of at least 150 pixels, conditional="qrcode").
+	"""
+
+	REPOSITORY = "https://github.com/oe-alliance/DreamPlex"
+
 	def __init__(self, session):
 		Screen.__init__(self, session)
 
 		self["leftText"] = Label()
 		self["rightText"] = Label()
+		if QRCode:
+			self["qrcode"] = QRCode(self.REPOSITORY)
 
 		self["setupActions"] = ActionMap(["SetupActions", "ColorActions"],
 		{
-			"cancel": self.keyCancel,
+			"cancel": self.close,
+			"ok": self.close,
 		}, -2)
 
 		self.onLayoutFinish.append(self.finishLayout)
 
 	def finishLayout(self):
 		self.setTitle(_("About"))
-
 		self["leftText"].setText(self.getLeftText())
-		self["rightText"].setText(self.getRightText())
+		self["rightText"].setText(_("Loading..."))
+		servers, folders = systemInfo.getServers(), systemInfo.getFolders()
+		runInThread(lambda: self.getRightText(servers, folders), self.onRightText, screen=self)
 
-	def keyCancel(self):
-		self.close()
+	def onRightText(self, text, error):
+		self["rightText"].setText(_("Error: ") + str(error) if error else text)
+
+	def getBlock(self, title, lines):
+		return "\n".join([title] + [f"  {name}: {value}" for name, value in lines])
 
 	def getLeftText(self):
-		content = _("Information") + "\n\n"
-		content += _("DreamPlex - a plex client for Enigma2") + "\n"
-		content += _("Version:") + f" \t{getVersion()}\n\n"
-		content += _("Author:") + " \t DonDavici, jbleyel\n"
-		content += "\n"
-		content += _("Skin:") + f" \t{getSkinAuthors()}\n"
-		content += "\n"
-		content += _("Contributors:") + " \t wezhunter\n"
-		content += "\t andyblac \n"
-		content += "\t rossi2000 \n"
-		content += "\t jbleyel \n"
-		content += "\n\n" + _("If you like my work you can buy me a beer :-)") + "\n\ndondavici@gmail.com"
-
+		plugin = [
+			(_("Version"), getVersion()),
+			("Skin", f"{config.plugins.dreamplex.skin.value} {getSkinResolution()} ({getSkinAuthors()})"),
+			(_("Authors"), "DonDavici, jbleyel"),
+			(_("Contributors"), "wezhunter, andyblac, rossi2000")
+		]
 		if config.plugins.dreamplex.remoteAgent.value:
-			from .DP_Remote import getHttpDeamonInformation
-			content += "\n\n" + _("RemotePlayer: %s") % (_("on") if getHttpDeamonInformation()[1] else _("off"))
+			from .DP_Remote import getHttpDeamonInformation  # only for those who use it
+			plugin.append((_("Remote control"), _("on") if getHttpDeamonInformation()[1] else _("off")))
+		return self.getBlock("DreamPlex", plugin) + "\n\n" + self.getBlock(_("Receiver"), systemInfo.getReceiver())
 
-		return content
-
-	def getRightText(self):
-		content = _("Visit the DreamPlex Wiki!")
-		content += "\n\n https://github.com/DonDavici/DreamPlex/wiki"
-		content += "\n\n\n" + _("Find the git repository here!")
-		content += "\n\n   https://github.com/oe-alliance/DreamPlex"
-
-		return content
+	def getRightText(self, servers, folders):
+		blocks = [self.getBlock(_("Server %s") % x["name"], systemInfo.getServerLines(x)) for x in servers]
+		blocks.append(self.getBlock(_("Storage"), systemInfo.getStorage(folders)))
+		blocks.append(_("Project page and help") + f"\n  {self.REPOSITORY}")
+		return "\n\n".join(blocks)

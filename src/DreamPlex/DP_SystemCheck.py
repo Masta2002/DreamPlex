@@ -20,53 +20,55 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-
 from Components.ActionMap import ActionMap
 from Components.MenuList import MenuList
 from Components.Label import Label
+from Components.config import config
 
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
-from .__common__ import revokeCacheFiles
-
+from .__common__ import runInThread
+from .DP_SystemInfo import systemInfo
 from . import _  # _ is translation
 
 
 class DPS_SystemCheck(Screen):
+	"""Looks for what keeps DreamPlex from working. OK on a row says what to do."""
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
 
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{
-		"ok": self.startSelection,
-		"cancel": self.cancel,
-		"red": self.cancel,
+			"ok": self.showHint,
+			"cancel": self.close,
+			"red": self.close,
 		}, -1)
 
-		vlist = []
-		vlist.append((_("Revoke cache files manually"), "revoke_cache"))
-
 		self["header"] = Label()
-		self["content"] = MenuList(vlist)
+		self["content"] = MenuList([])
 
 		self.onLayoutFinish.append(self.finishLayout)
 
 	def finishLayout(self):
 		self.setTitle(_("System - System check"))
+		self["header"].setText(_("Loading..."))
+		servers, folders = systemInfo.getServers(), systemInfo.getFolders()
+		player, videos = config.plugins.dreamplex.playerService.value, config.plugins.dreamplex.useBackdropVideos.value
+		runInThread(lambda: systemInfo.getChecks(servers, folders, player, videos), self.onChecks, screen=self)
 
-		self["header"].setText(_("Functions List:"))
+	def onChecks(self, checks, error):
+		if error:
+			self["header"].setText(_("Error: ") + str(error))
+		else:
+			problems = [x for x in checks if not x[1]]
+			self["header"].setText(_("Problems: %d. OK shows what to do.") % len(problems) if problems else _("Everything is fine."))
+			rows = problems + [x for x in checks if x[1]]
+			self["content"].setList([(f"{_('OK') if isFine else _('Problem')}  -  {name}", isFine, hint) for name, isFine, hint in rows])
 
-	def startSelection(self):
-		selection = self["content"].getCurrent()
-
-		# set package name for object
-		content = selection[1]
-
-		if content == "revoke_cache":
-			revokeCacheFiles()
-			self.session.openWithCallback(self.close, MessageBox, _("Cache files successfully deleted."), MessageBox.TYPE_INFO)
-
-	def cancel(self):
-		self.close(False, self.session)
+	def showHint(self):
+		current = self["content"].getCurrent()
+		if current:
+			text, isFine, hint = current
+			self.session.open(MessageBox, _("Nothing to do here.") if isFine else hint, MessageBox.TYPE_INFO if isFine else MessageBox.TYPE_WARNING)
