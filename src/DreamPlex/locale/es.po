@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:28+0100\n"
+"POT-Creation-Date: 2026-12-26 22:30+0100\n"
 "PO-Revision-Date: 2015-04-06 20:16+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -654,8 +654,10 @@ msgstr ""
 msgid "Backdrop videos"
 msgstr ""
 
-#, python-format
-msgid "Backdrop videos cannot be made without it. Install the package %s from the feed."
+msgid "Backdrop videos cannot be made without it."
+msgstr ""
+
+msgid "Backdrop videos cannot be shown without it."
 msgstr ""
 
 msgid "Backdrops"
@@ -969,12 +971,10 @@ msgstr "Fichero:"
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
 msgstr "Se rellena solo tras un inicio de sesión correcto. También puedes pegar aquí un token emitido en otro sitio; déjalo vacío para forzar un nuevo inicio de sesión con el usuario y la contraseña de arriba."
 
-#, python-format
-msgid "Films have no picture without it. Install the package %s from the feed."
+msgid "Films have no picture without it."
 msgstr ""
 
-#, python-format
-msgid "Films that the server converts do not play without it. Install the package %s from the feed."
+msgid "Films that the server converts do not play without it."
 msgstr ""
 
 msgid "Finishes at:"
@@ -1072,6 +1072,16 @@ msgstr ""
 msgid "Initiate Library refresh"
 msgstr "Iniciar actualización de la Biblioteca"
 
+msgid "Install from the feed"
+msgstr ""
+
+msgid "Install it from the feed now?"
+msgstr ""
+
+#, python-format
+msgid "Install the package %s from the feed."
+msgstr ""
+
 msgid "Invalid Location"
 msgstr "Ubicación no válida"
 
@@ -1095,6 +1105,9 @@ msgid "Leave username or password empty to sign in with a code: press blue, then
 msgstr ""
 
 msgid "Length"
+msgstr ""
+
+msgid "Library for backdrop videos"
 msgstr ""
 
 msgid "Lists of the libraries"
@@ -1411,6 +1424,10 @@ msgid "Problem"
 msgstr ""
 
 #, python-format
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr ""
+
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr ""
 
@@ -1587,6 +1604,9 @@ msgstr "Ajustes del Servidor"
 
 msgid "Server Syncer"
 msgstr "Sincronizador del Servidor"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr ""
 
 msgid "Settings"
 msgstr "Ajustes"
@@ -1828,7 +1848,7 @@ msgstr ""
 msgid ""
 "The videos can not be made, these programs are missing: %s\n"
 "\n"
-"Install the package %s from the feed.\n"
+"System > System check installs the package %s.\n"
 "Press Exit to close."
 msgstr ""
 
@@ -1848,10 +1868,6 @@ msgid "There is nothing here."
 msgstr ""
 
 msgid "There is nothing to delete."
-msgstr ""
-
-#, python-format
-msgid "They cannot be shown without it. Install the package %s from the feed."
 msgstr ""
 
 #, python-format

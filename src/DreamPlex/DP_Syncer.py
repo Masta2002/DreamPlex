@@ -420,7 +420,7 @@ class BackgroundMediaSyncer(Thread):
 		missing = systemInfo.getMissingVideoTools()
 		if missing:
 			self.running = False
-			self.messages.push((THREAD_FINISHED, "\n\n" + _("The videos can not be made, these programs are missing: %s\n\nInstall the package %s from the feed.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")))
+			self.messages.push((THREAD_FINISHED, "\n\n" + _("The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")))
 			self.messagePump.send(0)
 			return
 

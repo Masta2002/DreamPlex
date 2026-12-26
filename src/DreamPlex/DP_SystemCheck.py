@@ -25,16 +25,23 @@ from Components.MenuList import MenuList
 from Components.Label import Label
 from Components.config import config
 
+from Screens.Console import Console
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
-from .__common__ import runInThread
+from .__common__ import isServiceAppInstalled, runInThread
 from .DP_SystemInfo import systemInfo
 from . import _  # _ is translation
 
 
 class DPS_SystemCheck(Screen):
-	"""Looks for what keeps DreamPlex from working. OK on a row says what to do."""
+	"""
+	Looks for what keeps DreamPlex from working. OK on a row says what to do
+	and installs a missing package, green installs all of them.
+	"""
+
+	SERVICE_APP = "enigma2-plugin-systemplugins-serviceapp"
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -44,31 +51,70 @@ class DPS_SystemCheck(Screen):
 			"ok": self.showHint,
 			"cancel": self.close,
 			"red": self.close,
+			"green": self.installAll,
 		}, -1)
 
 		self["header"] = Label()
 		self["content"] = MenuList([])
+		self.packages = []  # all that are missing
+		self.wanted = []  # those that are installed now
 
 		self.onLayoutFinish.append(self.finishLayout)
 
 	def finishLayout(self):
 		self.setTitle(_("System - System check"))
+		self.startChecks()
+
+	def startChecks(self):
 		self["header"].setText(_("Loading..."))
+		self.packages = []
 		servers, folders = systemInfo.getServers(), systemInfo.getFolders()
-		player, videos = config.plugins.dreamplex.playerService.value, config.plugins.dreamplex.useBackdropVideos.value
-		runInThread(lambda: systemInfo.getChecks(servers, folders, player, videos), self.onChecks, screen=self)
+		player = config.plugins.dreamplex.playerService.value
+		runInThread(lambda: systemInfo.getChecks(servers, folders, player), self.onChecks, screen=self)
 
 	def onChecks(self, checks, error):
 		if error:
 			self["header"].setText(_("Error: ") + str(error))
 		else:
 			problems = [x for x in checks if not x[1]]
-			self["header"].setText(_("Problems: %d. OK shows what to do.") % len(problems) if problems else _("Everything is fine."))
+			self.packages = list(dict.fromkeys(x[3] for x in problems if x[3]))
+			if self.packages:
+				text = _("Problems: %d. OK shows what to do, green installs what is missing.") % len(problems)
+			elif problems:
+				text = _("Problems: %d. OK shows what to do.") % len(problems)
+			else:
+				text = _("Everything is fine.")
+			self["header"].setText(text)
 			rows = problems + [x for x in checks if x[1]]
-			self["content"].setList([(f"{_('OK') if isFine else _('Problem')}  -  {name}", isFine, hint) for name, isFine, hint in rows])
+			self["content"].setList([(f"{_('OK') if isFine else _('Problem')}  -  {name}", isFine, hint, package) for name, isFine, hint, package in rows])
 
 	def showHint(self):
 		current = self["content"].getCurrent()
 		if current:
-			text, isFine, hint = current
-			self.session.open(MessageBox, _("Nothing to do here.") if isFine else hint, MessageBox.TYPE_INFO if isFine else MessageBox.TYPE_WARNING)
+			text, isFine, hint, package = current
+			if not isFine and package:
+				self.askToInstall([package], hint)
+			else:
+				self.session.open(MessageBox, _("Nothing to do here.") if isFine else hint, MessageBox.TYPE_INFO if isFine else MessageBox.TYPE_WARNING)
+
+	def installAll(self):
+		if self.packages:
+			self.askToInstall(self.packages, "\n".join(self.packages))
+
+	def askToInstall(self, packages, text):
+		self.wanted = packages
+		self.session.openWithCallback(self.install, MessageBox, f"{text}\n\n{_('Install it from the feed now?')}", MessageBox.TYPE_YESNO)
+
+	def install(self, isWanted):
+		if isWanted:
+			# text and no tuples: the console of OpenViX takes nothing else
+			self.session.openWithCallback(self.onInstalled, Console, _("Install from the feed"), ["opkg update", f"opkg install {' '.join(self.wanted)}"])
+
+	def onInstalled(self, *args):
+		self.startChecks()
+		if self.SERVICE_APP in self.wanted and isServiceAppInstalled():
+			self.session.openWithCallback(self.restart, MessageBox, _("ServiceApp is only used after a restart of the GUI. Restart it now?"), MessageBox.TYPE_YESNO)
+
+	def restart(self, isWanted):
+		if isWanted:
+			self.session.open(TryQuitMainloop, QUIT_RESTART)

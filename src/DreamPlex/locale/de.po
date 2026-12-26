@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:28+0100\n"
+"POT-Creation-Date: 2026-12-26 22:30+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -653,9 +653,11 @@ msgstr "Autoren"
 msgid "Backdrop videos"
 msgstr "Hintergrundvideos"
 
-#, python-format
-msgid "Backdrop videos cannot be made without it. Install the package %s from the feed."
-msgstr "Ohne sie können keine Hintergrundvideos erstellt werden. Installiere das Paket %s aus dem Feed."
+msgid "Backdrop videos cannot be made without it."
+msgstr "Ohne das lassen sich keine Hintergrundvideos erstellen."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Ohne das lassen sich keine Hintergrundvideos anzeigen."
 
 msgid "Backdrops"
 msgstr "Hintergründe"
@@ -975,13 +977,11 @@ msgstr "Datei:"
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
 msgstr "Wird nach der Anmeldung von selbst ausgefüllt. Hier kann auch ein anderswo erzeugter Token stehen. Ist das Feld leer, wird mit dem Benutzernamen und Passwort oben neu angemeldet."
 
-#, python-format
-msgid "Films have no picture without it. Install the package %s from the feed."
-msgstr "Ohne sie haben Filme kein Bild. Installiere das Paket %s aus dem Feed."
+msgid "Films have no picture without it."
+msgstr "Ohne das haben Filme kein Bild."
 
-#, python-format
-msgid "Films that the server converts do not play without it. Install the package %s from the feed."
-msgstr "Ohne diese Erweiterung laufen Filme nicht, die der Server umwandelt. Installiere das Paket %s aus dem Feed."
+msgid "Films that the server converts do not play without it."
+msgstr "Ohne das laufen Filme nicht, die der Server umwandelt."
 
 msgid "Finishes at:"
 msgstr "Endet um:"
@@ -1078,6 +1078,16 @@ msgstr "Infoleiste"
 msgid "Initiate Library refresh"
 msgstr "Bibliothek aktualisieren"
 
+msgid "Install from the feed"
+msgstr "Aus dem Feed installieren"
+
+msgid "Install it from the feed now?"
+msgstr "Jetzt aus dem Feed installieren?"
+
+#, python-format
+msgid "Install the package %s from the feed."
+msgstr "Installiere das Paket %s aus dem Feed."
+
 msgid "Invalid Location"
 msgstr "Ungültiger Ort"
 
@@ -1102,6 +1112,9 @@ msgstr "Benutzername oder Passwort leer lassen, um sich mit einem Code anzumelde
 
 msgid "Length"
 msgstr "Länge"
+
+msgid "Library for backdrop videos"
+msgstr "Bibliothek für Hintergrundvideos"
 
 msgid "Lists of the libraries"
 msgstr "Listen der Bibliotheken"
@@ -1423,6 +1436,10 @@ msgid "Problem"
 msgstr "Problem"
 
 #, python-format
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Probleme: %d. OK zeigt, was zu tun ist, Grün installiert, was fehlt."
+
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Probleme: %d. OK zeigt, was zu tun ist."
 
@@ -1599,6 +1616,9 @@ msgstr "Server-Einstellungen"
 
 msgid "Server Syncer"
 msgstr "Serverabgleich"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp wird erst nach einem Neustart der GUI benutzt. Jetzt neu starten?"
 
 msgid "Settings"
 msgstr "Einstellungen"
@@ -1850,12 +1870,12 @@ msgstr ""
 msgid ""
 "The videos can not be made, these programs are missing: %s\n"
 "\n"
-"Install the package %s from the feed.\n"
+"System > System check installs the package %s.\n"
 "Press Exit to close."
 msgstr ""
 "Die Videos können nicht erstellt werden, diese Programme fehlen: %s\n"
 "\n"
-"Installiere das Paket %s aus dem Feed.\n"
+"System > Systemprüfung installiert das Paket %s.\n"
 "Schließen mit EXIT."
 
 msgid "Then it stands still."
@@ -1875,10 +1895,6 @@ msgstr "Hier ist nichts."
 
 msgid "There is nothing to delete."
 msgstr "Es gibt nichts zu löschen."
-
-#, python-format
-msgid "They cannot be shown without it. Install the package %s from the feed."
-msgstr "Ohne die nötige Bibliothek werden sie nicht angezeigt. Installiere das Paket %s aus dem Feed."
 
 #, python-format
 msgid "This Box can't decode %s streams!"

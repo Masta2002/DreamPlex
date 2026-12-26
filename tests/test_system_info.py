@@ -54,8 +54,8 @@ class _Case(unittest.TestCase):
 	def server(self, **more):
 		return {**{"name": "Home", "host": self.pms.host, "url": f"http://{self.pms.host}:{self.pms.port}", "token": TOKEN, "usesPlexTv": False}, **more}
 
-	def checks(self, servers, player="4097", videos=False):
-		return {x[0]: x[1:] for x in info.systemInfo.getChecks(servers, self.folders, player, videos)}
+	def checks(self, servers, player="4097"):
+		return {x[0]: x[1:3] for x in info.systemInfo.getChecks(servers, self.folders, player)}
 
 
 class TestTheServer(_Case):
@@ -99,8 +99,13 @@ class TestTheReceiver(_Case):
 
 	def test_only_what_is_used_is_checked(self):
 		names = set(self.checks([]))
-		self.assertFalse({"ServiceApp", "Backdrop videos"} & names)
-		self.assertTrue({"ServiceApp", "Backdrop videos"} <= set(self.checks([], "5002", True)))
+		self.assertNotIn("ServiceApp", names)
+		self.assertTrue({"ServiceApp", "exteplayer3"} <= set(self.checks([], "5002")))
+
+	def test_the_packages(self):
+		with mock.patch.object(info, "which", return_value=None):
+			packages = {x[0]: x[3] for x in info.systemInfo.getChecks([], self.folders, "4097") if not x[1]}
+		self.assertEqual((packages["Programs for backdrop videos"], packages["Server"]), ("mjpegtools", ""))
 
 	def test_no_server(self):
 		self.assertFalse(self.checks([])["Server"][0])
@@ -120,7 +125,7 @@ class TestTheScreens(_Case):
 		widgets = {"header": _Label(), "content": _List()}
 		screen.session = mock.Mock()
 		with mock.patch.object(check.DPS_SystemCheck, "__getitem__", lambda self, name: widgets[name], create=True):
-			screen.onChecks([("Clock", True, "a"), ("Folder", False, "do this")], None)
+			screen.onChecks([("Clock", True, "a", ""), ("Folder", False, "do this", "")], None)
 			self.assertEqual([x[0] for x in widgets["content"].rows], ["Problem  -  Folder", "OK  -  Clock"])
 			self.assertIn("1", widgets["header"].text)
 			screen.showHint()
@@ -145,6 +150,39 @@ class TestTheScreens(_Case):
 			self.assertIn(text, right)
 		self.assertNotIn(TOKEN, right)
 		self.assertLessEqual(len(left.split("\n")), 13)
+
+
+class TestTheInstallation(unittest.TestCase):
+
+	def setUp(self):
+		self.screen = check.DPS_SystemCheck.__new__(check.DPS_SystemCheck)
+		self.screen.__dict__["widgets"] = {"header": _Label(), "content": _List()}
+		patch = mock.patch.object(check.DPS_SystemCheck, "__getitem__", lambda screen, name: screen.widgets[name], create=True)
+		patch.start()
+		self.addCleanup(patch.stop)
+		self.screen.session = self.session = mock.Mock()
+		self.screen.startChecks = mock.Mock()
+		self.screen.packages, self.screen.wanted = [], []
+
+	def test_green_installs_all_and_ok_one(self):
+		self.screen.onChecks([("Fine", True, "", "a"), ("Tools", False, "Needs b", "b"), ("Server", False, "None", ""), ("Library", False, "Needs c", "c")], None)
+		self.assertEqual(self.screen.packages, ["b", "c"])
+		self.screen.installAll()
+		self.screen.install(True)
+		self.assertEqual(self.session.openWithCallback.call_args[0][-1], ["opkg update", "opkg install b c"])
+		self.screen.showHint()
+		self.screen.install(True)
+		self.assertEqual(self.session.openWithCallback.call_args[0][-1], ["opkg update", "opkg install b"])
+		self.screen.onInstalled()
+		self.screen.startChecks.assert_called_once_with()
+
+	def test_nothing_without_a_yes_or_a_package(self):
+		self.screen.onChecks([("Server", False, "None", "")], None)
+		self.screen.installAll()
+		self.screen.showHint()
+		self.screen.install(False)
+		self.session.openWithCallback.assert_not_called()
+		self.assertEqual(self.session.open.call_args[0][1], "None")
 
 
 if __name__ == "__main__":

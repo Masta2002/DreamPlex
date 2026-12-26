@@ -141,8 +141,8 @@ class SystemInfo:
 		"""The programs that make videos of the backdrops, all of them come with mjpegtools."""
 		return [x for x in ("jpeg2yuv", "mpeg2enc") if which(x) is None]
 
-	def getChecks(self, servers, folders, playerService, backdropVideos):
-		"""@return: list of (name, True if it is fine, what to do about it)"""
+	def getChecks(self, servers, folders, playerService):
+		"""@return: list of (name, True if it is fine, what to do about it, the package if one brings it)"""
 		checks = [(_("Date and time"), localtime().tm_year >= 2026, _("The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."))]
 		for name, folder in ((_("Folder for pictures"), folders["media"]), (_("Folder for settings"), folders["config"]), (_("Folder for the cache"), folders["cache"])):
 			isWritable = isdir(folder) and access(folder, W_OK)
@@ -150,16 +150,19 @@ class SystemInfo:
 			if folder == folders["media"] and isWritable:
 				free = disk_usage(folder).free
 				checks.append((_("Free space for pictures"), free >= self.MIN_FREE, _("Only %s are free. Delete stored pictures or choose another folder.") % convertSize(free)))
-		checks.append((_("Picture output of GStreamer"), not gstVideoSinkMissing(), _("Films have no picture without it. Install the package %s from the feed.") % "gstreamer1.0-plugin-dvbmediasink"))
 		hasHls = any(exists(f"{x}/{name}") for x in self.GST_PLUGINS for name in ("libgsthls.so", "libgstadaptivedemux2.so"))
-		checks.append((_("Converted streams (HLS)"), hasHls, _("Films that the server converts do not play without it. Install the package %s from the feed.") % "gstreamer1.0-plugins-bad-hls"))
-		checks.append((_("Python library for pictures"), find_spec("PIL") is not None, _("Backdrop videos cannot be made without it. Install the package %s from the feed.") % "python3-pillow"))
-		if backdropVideos:
-			hasLibrary = any(exists(f"{x}/libshowiframe.so.0") for x in ("/usr/lib", "/usr/lib64"))
-			checks.append((_("Programs for backdrop videos"), not self.getMissingVideoTools(), _("Backdrop videos cannot be made without it. Install the package %s from the feed.") % "mjpegtools"))
-			checks.append((_("Backdrop videos"), hasLibrary, _("They cannot be shown without it. Install the package %s from the feed.") % "libshowiframe0"))
+		hasShowiframe = any(exists(f"{x}/libshowiframe.so.0") for x in ("/usr/lib", "/usr/lib64"))
+		install = _("Install the package %s from the feed.")
+		for name, isFine, effect, package in (
+			(_("Picture output of GStreamer"), not gstVideoSinkMissing(), _("Films have no picture without it."), "gstreamer1.0-plugin-dvbmediasink"),
+			(_("Converted streams (HLS)"), hasHls, _("Films that the server converts do not play without it."), "gstreamer1.0-plugins-bad-hls"),
+			(_("Python library for pictures"), find_spec("PIL") is not None, _("Backdrop videos cannot be made without it."), "python3-pillow"),
+			(_("Programs for backdrop videos"), not self.getMissingVideoTools(), _("Backdrop videos cannot be made without it."), "mjpegtools"),
+			(_("Library for backdrop videos"), hasShowiframe, _("Backdrop videos cannot be shown without it."), "libshowiframe0")
+		):
+			checks.append((name, isFine, f"{effect} {install % package}", package))
 		for name, isFine, package in players.getChecks(playerService):
-			checks.append((name, isFine, _("It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings.") % package))
+			checks.append((name, isFine, _("It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings.") % package, package))
 		if not servers:
 			checks.append((_("Server"), False, _("There is none yet. Add one at System > Server, blue searches for it.")))
 		for server in servers:
@@ -170,7 +173,7 @@ class SystemInfo:
 				version, isSignedIn, error = self.askServer(server)
 				hint = _("The server answers and refuses access. Open its settings and sign in again.") if version else _("The server does not answer. Is it switched on, and are address and port right?")
 				checks.append((_("%s: connection to the server") % server["name"], isSignedIn, f"{hint}\n\n{server['url']}\n{error}"))
-		return checks
+		return [(*x, "")[:4] for x in checks]
 
 
 systemInfo = SystemInfo()
