@@ -80,7 +80,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.allowOverride = allowOverride
 
 		self.selectionOverride = None
-		printl("selectionOverride:" + str(self.selectionOverride), self, "D")
+		printl(f"selectionOverride:{self.selectionOverride}", self, "D")
 		self.session = session
 
 		# save liveTvData
@@ -155,12 +155,12 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		else:
 			selection = self["menu"].getCurrent()
 
-		printl("selection = " + str(selection), self, "D")
+		printl(f"selection = {selection}", self, "D")
 
 		if selection is not None:
 
 			self.selectedEntry = selection[1]
-			printl("selected entry " + str(self.selectedEntry), self, "D")
+			printl(f"selected entry {self.selectedEntry}", self, "D")
 
 			if type(self.selectedEntry) is int:
 				printl("selected entry is int", self, "D")
@@ -277,7 +277,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			else:
 				self["menu"].pageDown()
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "W")
+			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectNext()
 
 		printl("", self, "C")
@@ -294,7 +294,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			else:
 				self["menu"].pageUp()
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "W")
+			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectPrevious()
 
 		printl("", self, "C")
@@ -322,7 +322,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		else:
 			self.setTitle(_("Main Menu"))
 
-			printl("selectedEntry " + str(self.selectedEntry), self, "D")
+			printl(f"selectedEntry {self.selectedEntry}", self, "D")
 			# back from the System menu: the list is rebuilt, but a server set
 			# to open by itself does so when the plugin opens, not here - else
 			# the next OK opened that server whatever the cursor was on
@@ -357,7 +357,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	def Error(self, error):
 		printl("", self, "S")
 
-		self.session.open(MessageBox, _("UNEXPECTED ERROR:") + "\n%s" % error, MessageBox.TYPE_INFO)
+		self.session.open(MessageBox, _("UNEXPECTED ERROR:") + f"\n{error}", MessageBox.TYPE_INFO)
 
 		printl("", self, "C")
 
@@ -384,7 +384,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	#===============================================================================
 	def checkSelectionOverride(self):
 		printl("", self, "S")
-		printl("self.selectionOverride: " + str(self.selectionOverride), self, "D")
+		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
 
 		if self.selectionOverride is not None:
 			self.okbuttonClick()
@@ -446,7 +446,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		else:
 			stateText = "Offline"
 
-		printl("Plexserver State: " + str(stateText), self, "I")
+		printl(f"Plexserver State: {stateText}", self, "I")
 		if not isOnline:
 			if self.g_wolon == True and connectionType == "0":
 				self.showWakeMessage()
@@ -463,7 +463,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	#===========================================================================
 	def startServerMenu(self, answer):
 		printl("", self, "S")
-		printl("answer: " + str(answer), self, "D")
+		printl(f"answer: {answer}", self, "D")
 
 		if answer:
 			self.checkServerState()
@@ -504,19 +504,19 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		if confirm:
 			# User said 'yes'
-			printl("Wake On LAN: " + str(self.g_wolon), self, "D")
+			printl(f"Wake On LAN: {self.g_wolon}", self, "D")
 
 			for i in range(1, 12):
 				if not self.g_wakeserver == "":
 					try:
-						printl("Waking server " + str(i) + " with MAC: " + self.g_wakeserver, self, "D")
+						printl(f"Waking server {i} with MAC: {self.g_wakeserver}", self, "D")
 						broadcastIp = "%d.%d.%d.255" % (self.g_serverConfig.ip.value[0], self.g_serverConfig.ip.value[1], self.g_serverConfig.ip.value[2])
-						printl("broadcast ip: " + broadcastIp, self, "D")
+						printl(f"broadcast ip: {broadcastIp}", self, "D")
 						wake_on_lan(self.g_wakeserver, broadcastIp)
 					except ValueError:
-						printl("Incorrect MAC address format for server " + str(i), self, "D")
+						printl(f"Incorrect MAC address format for server {i}", self, "D")
 					except Exception as e:
-						printl("WOL Error: " + str(e), self, "D")
+						printl(f"WOL Error: {e}", self, "D")
 			self.sleepNow()
 		else:
 			# User said 'no'

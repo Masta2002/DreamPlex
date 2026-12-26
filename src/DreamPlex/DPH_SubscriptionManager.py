@@ -79,7 +79,7 @@ class SubscriptionManager:
 			maintype = "music"
 			for p in players.values():
 				maintype = p.get('type')
-			self.mainlocation = "fullScreen" + maintype[0:1].upper() + maintype[1:].lower()
+			self.mainlocation = f"fullScreen{maintype[0:1].upper()}{maintype[1:].lower()}"
 		else:
 			self.mainlocation = "navigation"
 		msg += ' location="%s">' % self.mainlocation
@@ -292,7 +292,7 @@ class Subscriber:
 		else:
 			self.navlocationsent = True
 		msg = re.sub(r"INSERTCOMMANDID", str(self.commandID), msg)
-		printl("sending xml to subscriber %s: %s" % (self.tostr(), msg), self, "D")
+		printl(f"sending xml to subscriber {self.tostr()}: {msg}", self, "D")
 		requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol)
 		# if not requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol):
 		# 	printl("removing subcriber ...", self, "D")
@@ -348,16 +348,16 @@ class RequestMgr:
 			data = conn.getresponse()
 
 			if int(data.status) >= 400:
-				print("HTTP response error: " + str(data.status))
+				print(f"HTTP response error: {data.status}")
 				# this should return false, but I'm hacking it since iOS returns 404 no matter what
 				return data or True
 			elif int(data.status) == 200:
 				print("got 200 OK")
-				print("data: " + str(data.read()))
+				print(f"data: {data.read()}")
 			else:
 				return data.read() or True
 		except:
-			print("Unable to connect to %s\nReason:" % host)
+			print(f"Unable to connect to {host}\nReason:")
 			traceback.print_exc()
 			self.conns.pop(protocol + host + str(port), None)
 			if conn:
@@ -368,10 +368,10 @@ class RequestMgr:
 	#
 	#===========================================================================
 	def getwithparams(self, host, port, path, params, header={}, protocol="http"):
-		newpath = path + '?'
+		newpath = f"{path}?"
 		pairs = []
 		for key in params:
-			pairs.append(str(key) + '=' + str(params[key]))
+			pairs.append(f"{key}={params[key]}")
 		newpath += string.join(pairs, '&')
 		return self.get(host, port, newpath, header, protocol)
 
@@ -385,12 +385,12 @@ class RequestMgr:
 			conn.request("GET", path, headers=header)
 			data = conn.getresponse()
 			if int(data.status) >= 400:
-				print("HTTP response error: " + str(data.status))
+				print(f"HTTP response error: {data.status}")
 				return False
 			else:
 				return data.read() or True
 		except:
-			print("Unable to connect to %s\nReason: %s" % (host, traceback.print_exc()))
+			print(f"Unable to connect to {host}\nReason: {traceback.print_exc()}")
 			self.conns.pop(protocol + host + str(port), None)
 			conn.close()
 			return False

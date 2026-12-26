@@ -45,7 +45,7 @@ class DP_LibMusic(DP_LibMain):
 		DP_LibMain.__init__(self, session, libraryName)
 
 		self.initalEntryData = initalEntryData
-		printl("initalEntryData: " + str(self.initalEntryData))
+		printl(f"initalEntryData: {self.initalEntryData}")
 
 		printl("", self, "C")
 

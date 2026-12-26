@@ -46,12 +46,8 @@ from Tools.Directories import fileExists
 from enigma import eServiceReference
 from enigma import ePicLoad
 
-from six import PY2
 
-try:
-	from urllib.parse import quote_plus
-except:
-	from urllib import quote_plus
+from urllib.parse import quote_plus
 
 from twisted.web.client import downloadPage
 
@@ -169,14 +165,14 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		self.initScreen(libraryName)
 
-		printl("viewParams: " + str(self.viewParams), self, "D")
-		printl("libraryName: " + str(libraryName), self, "D")
+		printl(f"viewParams: {self.viewParams}", self, "D")
+		printl(f"libraryName: {libraryName}", self, "D")
 
 		self.skinName = self.viewParams["settings"]["screen"]
-		printl("self.skinName: " + str(self.skinName), self, "D")
+		printl(f"self.skinName: {self.skinName}", self, "D")
 
 		self.currentViewName = str(self.viewParams["settings"]["name"])
-		printl("self.currentViewName: " + str(self.currentViewName), self, "D")
+		printl(f"self.currentViewName: {self.currentViewName}", self, "D")
 
 		self.currentViewType = str(self.viewParams["settings"]["type"])
 
@@ -404,13 +400,13 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.EXpicloadPoster = ePicLoad()
 		self.posterHeight = self.viewParams["settings"]["posterHeight"]
 		self.posterWidth = self.viewParams["settings"]["posterWidth"]
-		self.poster_postfix = "_poster_" + self.posterWidth + "x" + self.posterHeight + "_v2.jpg"
+		self.poster_postfix = f"_poster_{self.posterWidth}x{self.posterHeight}_v2.jpg"
 
 		# Backdrops
 		self.EXpicloadBackdrop = ePicLoad()
 		self.backdropHeight = self.viewParams["settings"]["backdropHeight"]
 		self.backdropWidth = self.viewParams["settings"]["backdropWidth"]
-		self.backdrop_postfix = "_backdrop_" + self.backdropWidth + "x" + self.backdropHeight + "_v2.jpg"
+		self.backdrop_postfix = f"_backdrop_{self.backdropWidth}x{self.backdropHeight}_v2.jpg"
 
 		# now we try to enable stillPictureSupport
 		if self.stillPictureEnabledInSettings and self.stillPictureEnabledInView:
@@ -424,7 +420,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				self.loadedStillPictureLib = True
 
 			except Exception as ex:
-				printl("Exception: " + str(ex), self, "D")
+				printl(f"Exception: {ex}", self, "D")
 				printl("was not able to import lib for stillpictures", self, "D")
 
 				# we need this as dummy
@@ -481,7 +477,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		self.itemsPerPage = int(self.viewParams["settings"]['itemsPerPage'])
 
-		printl("self.itemsPerPage: " + str(self.itemsPerPage), self, "D")
+		printl(f"self.itemsPerPage: {self.itemsPerPage}", self, "D")
 
 		printl("", self, "C")
 
@@ -580,7 +576,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 			def onDone(mediaOptions, error):
 				if error is not None or not mediaOptions:
-					printl("could not load extras: " + str(error), self, "W")
+					printl(f"could not load extras: {error}", self, "W")
 					self.session.open(MessageBox, (_("No extras found ...\n\nPress exit to return.")), MessageBox.TYPE_INFO)
 					return
 				count, options, extraServer = mediaOptions
@@ -616,13 +612,13 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				functionList = []
 
 				for items in self.options:
-					printl("item: " + str(items), self, "D")
+					printl(f"item: {items}", self, "D")
 					if items[1] is not None:
 						name = items[1].split('/')[-1]
 						url = items[0]
 						ratingKey = items[5]
 
-					printl("name " + str(name), self, "D")
+					printl(f"name {name}", self, "D")
 					functionList.append((name, indexCount, url, ratingKey))
 					indexCount += 1
 
@@ -641,7 +637,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def setSelectedMedia(self, choice=None):
 		printl("", self, "S")
-		printl("choice: " + str(choice), self, "D")
+		printl(f"choice: {choice}", self, "D")
 
 		if choice is not None:
 			http = self.plexInstance.http
@@ -649,14 +645,14 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				# cloud-hosted extras come with an absolute URL already
 				url = str(choice[2])
 			else:
-				url = "%s://%s%s" % (http, self.server, choice[2])
+				url = f"{http}://{self.server}{choice[2]}"
 			ratingKey = choice[3]
 
-			printl("url: " + str(url), self, "D")
-			printl("ratingKey: " + str(ratingKey), self, "D")
+			printl(f"url: {url}", self, "D")
+			printl(f"ratingKey: {ratingKey}", self, "D")
 			isExtraData = ratingKey, url
 
-			url = "%s://%s/library/metadata/%s" % (http, self.server, ratingKey)
+			url = f"{http}://{self.server}/library/metadata/{ratingKey}"
 			listViewList, mediaContainer = self.plexInstance.getMoviesFromSection(url)
 			autoPlayMode = False
 			resumeMode = False  # this is always false because we are in extradata here
@@ -716,7 +712,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				return
 
 			plexInstance = Singleton().getPlexInstance()
-			url = "%s://%s/library/metadata/%s" % (plexInstance.http, entryData["server"], entryData["ratingKey"])
+			url = f"{plexInstance.http}://{entryData['server']}/library/metadata/{entryData['ratingKey']}"
 
 			# fetch off the main loop, then patch the row in the callback. The
 			# callback gets the row's dict, not its index: by the time the answer
@@ -725,7 +721,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 					lambda result, error: self.applyRefreshedViewState(entryData, result, error), screen=self)
 
 		except Exception as e:
-			printl("could not refresh entry view state: " + str(e), self, "W")
+			printl(f"could not refresh entry view state: {e}", self, "W")
 
 		printl("", self, "C")
 
@@ -737,7 +733,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		try:
 			if error is not None:
-				printl("could not refresh entry view state: " + str(error), self, "W")
+				printl(f"could not refresh entry view state: {error}", self, "W")
 				printl("", self, "C")
 				return
 
@@ -783,7 +779,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			# the pickle cache of this section is stale now
 			self.forceUpdate = True
 		except Exception as e:
-			printl("could not refresh entry view state: " + str(e), self, "W")
+			printl(f"could not refresh entry view state: {e}", self, "W")
 
 		printl("", self, "C")
 
@@ -982,8 +978,8 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		localPath = self.searchForLocalFile(fileName)
 
 		if localPath is not None:
-			printl("remotePath: " + str(remotePath), self, "D")
-			printl("localPath: " + str(localPath), self, "D")
+			printl(f"remotePath: {remotePath}", self, "D")
+			printl(f"localPath: {localPath}", self, "D")
 
 			# first we remove the filename itself
 			currentRemotePath, currentLocalPath, reductionSuccessState = self.reduceMappings(remotePath, localPath, fileName)
@@ -992,20 +988,20 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			while reductionSuccessState:
 				pathElements = string.split(currentRemotePath, "/")
 				currentLimiter = pathElements[-2]  # [-1] would lead to " " empty limiter due to the fact that there is a / at the end
-				printl("pathElements: " + str(pathElements), self, "D")
+				printl(f"pathElements: {pathElements}", self, "D")
 				currentRemotePath, currentLocalPath, reductionSuccessState = self.reduceMappings(currentRemotePath, currentLocalPath, currentLimiter)
 
 			# finally
 			if isWindowsLocation:
 				currentRemotePath = currentRemotePath.replace("/", "\\")
 
-			printl("currentRemotePath: " + str(currentRemotePath), self, "D")
-			printl("currentLocalPath: " + str(currentLocalPath), self, "D")
+			printl(f"currentRemotePath: {currentRemotePath}", self, "D")
+			printl(f"currentLocalPath: {currentLocalPath}", self, "D")
 
 			serverID = self.serverConfig.id.value
-			printl("serverID: " + str(serverID), self, "D")
+			printl(f"serverID: {serverID}", self, "D")
 
-			self.location = config.plugins.dreamplex.configfolderpath.value + "mountMappings"
+			self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
 			checkXmlFile(self.location)
 			tree = getXmlContent(self.location)
 
@@ -1014,9 +1010,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			if isUnique:
 				mappingsObject = DPS_MappingsEntryList([], serverID, tree)
 				mappingsObject.addNewMapping(currentRemotePath, currentLocalPath)
-				text = "Mapping added successfully.\n\nRemotePath: " + str(currentRemotePath) + "\nLocalPath: " + str(currentLocalPath)
+				text = f"Mapping added successfully.\n\nRemotePath: {currentRemotePath}\nLocalPath: {currentLocalPath}"
 			else:
-				text = "Duplicate mapping detected.\n\nRemotePath: " + str(currentRemotePath) + "\nLocalPath: " + str(currentLocalPath) + "\n\nWe are not saving this!"
+				text = f"Duplicate mapping detected.\n\nRemotePath: {currentRemotePath}\nLocalPath: {currentLocalPath}\n\nWe are not saving this!"
 		else:
 			# we did not found the file on the box
 			text = "Couldn't find the file on your box.\n\nPlease check if the mount in /mnt/net/ is working!"
@@ -1032,9 +1028,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 		isUnique = True
 
-		printl("serverID: " + str(serverID), self, "D")
+		printl(f"serverID: {serverID}", self, "D")
 		for server in tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(serverID):
 
 				for mapping in server.findall('mapping'):
@@ -1052,22 +1048,22 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 	def reduceMappings(self, currentRemotePath, currentLocalPath, currentLimiter):
 		printl("", self, "S")
-		printl("currentRemotePath: " + str(currentRemotePath), self, "D")
-		printl("currentLocalPath: " + str(currentLocalPath), self, "D")
-		printl("currentLimiter: " + str(currentLimiter), self, "D")
+		printl(f"currentRemotePath: {currentRemotePath}", self, "D")
+		printl(f"currentLocalPath: {currentLocalPath}", self, "D")
+		printl(f"currentLimiter: {currentLimiter}", self, "D")
 
 		localPathIndex = str(currentLocalPath).find(str(currentLimiter))
 		remotePathIndex = str(currentRemotePath).find(str(currentLimiter))
 
-		printl("localPathIndex: " + str(localPathIndex), self, "D")
-		printl("remotePathIndex: " + str(remotePathIndex), self, "D")
+		printl(f"localPathIndex: {localPathIndex}", self, "D")
+		printl(f"remotePathIndex: {remotePathIndex}", self, "D")
 
 		if localPathIndex != -1 and remotePathIndex != -1 and localPathIndex != 0 and remotePathIndex != 0:
 			remotePathResult = str(currentRemotePath)[0:remotePathIndex]
 			localPathResult = str(currentLocalPath)[0:localPathIndex]
 
-			printl("remotePathResult: " + str(remotePathResult), self, "D")
-			printl("localPathResult: " + str(localPathResult), self, "D")
+			printl(f"remotePathResult: {remotePathResult}", self, "D")
+			printl(f"localPathResult: {localPathResult}", self, "D")
 			reductionSuccessState = True
 		else:
 			reductionSuccessState = False
@@ -1103,9 +1099,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		color = "red"
 
 		if self.autoPlayMode:
-			self["btn_" + color + "Text"].setText(_("playmode 'multi'"))
+			self[f"btn_{color}Text"].setText(_("playmode 'multi'"))
 		else:
-			self["btn_" + color + "Text"].setText(_("playmode 'single'"))
+			self[f"btn_{color}Text"].setText(_("playmode 'single'"))
 
 		printl("", self, "C")
 
@@ -1118,10 +1114,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		if self.autoPlayMode:
 			self.autoPlayMode = False
-			self["btn_" + color + "Text"].setText(_("playmode 'single'"))
+			self[f"btn_{color}Text"].setText(_("playmode 'single'"))
 		else:
 			self.autoPlayMode = True
-			self["btn_" + color + "Text"].setText(_("playmode 'multi'"))
+			self[f"btn_{color}Text"].setText(_("playmode 'multi'"))
 
 		printl("", self, "C")
 
@@ -1134,9 +1130,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		color = "green"
 
 		if self.resumeMode:
-			self["btn_" + color + "Text"].setText(_("resume 'On'"))
+			self[f"btn_{color}Text"].setText(_("resume 'On'"))
 		else:
-			self["btn_" + color + "Text"].setText(_("resume 'Off'"))
+			self[f"btn_{color}Text"].setText(_("resume 'Off'"))
 
 		printl("", self, "C")
 
@@ -1149,10 +1145,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		if self.resumeMode:
 			self.resumeMode = False
-			self["btn_" + color + "Text"].setText(_("resume 'Off'"))
+			self[f"btn_{color}Text"].setText(_("resume 'Off'"))
 		else:
 			self.resumeMode = True
-			self["btn_" + color + "Text"].setText(_("resume 'On'"))
+			self[f"btn_{color}Text"].setText(_("resume 'On'"))
 
 		# we have to reset here to force changes on the screen that are fastscroll related
 		self.lastTagType = None
@@ -1167,9 +1163,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		color = "green"
 		if self.fastScroll:
-			self["btn_" + color + "Text"].setText(_("fastScroll 'On'"))
+			self[f"btn_{color}Text"].setText(_("fastScroll 'On'"))
 		else:
-			self["btn_" + color + "Text"].setText(_("fastScroll 'Off'"))
+			self[f"btn_{color}Text"].setText(_("fastScroll 'Off'"))
 			self["info"].hide()
 			self["infoLabel"].hide()
 
@@ -1185,12 +1181,12 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		if self.fastScroll:
 			self.fastScroll = False
-			self["btn_" + color + "Text"].setText(_("fastScroll 'Off'"))
+			self[f"btn_{color}Text"].setText(_("fastScroll 'Off'"))
 			self["info"].hide()
 			self["infoLabel"].hide()
 		else:
 			self.fastScroll = True
-			self["btn_" + color + "Text"].setText(_("fastScroll 'On'"))
+			self[f"btn_{color}Text"].setText(_("fastScroll 'On'"))
 			self["info"].show()
 			self["infoLabel"].show()
 			self["miniTv"].hide()
@@ -1243,7 +1239,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.playbackMode = self.nextPlaybackMode
 
 		# this one was not even marked for translation
-		self["btn_" + color + "Text"].setText(_("playback mode '%s'") % myName)
+		self[f"btn_{color}Text"].setText(_("playback mode '%s'") % myName)
 
 		printl("", self, "C")
 
@@ -1259,7 +1255,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self["L2"].hide()
 		self["L3"].hide()
 
-		self["btn_" + color + "Text"].setText(_("turn filter mode off"))
+		self[f"btn_{color}Text"].setText(_("turn filter mode off"))
 
 		printl("", self, "C")
 
@@ -1651,7 +1647,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			entryData["contentUrl"] = nextContentUrl
 
 			self.currentViewMode = entryData['currentViewMode']
-			printl("currentViewMode: " + str(self.currentViewMode), self, "D")
+			printl(f"currentViewMode: {self.currentViewMode}", self, "D")
 
 			# we need this for onEnter-func in child lib
 
@@ -1666,7 +1662,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				else:
 					if self.serverConfig.useForcedSubtitles.value and self.serverConfig.playbackType.value == "2":
 						self.subtitleData = Singleton().getPlexInstance().getSelectedSubtitleDataById(entryData["server"], entryData["ratingKey"], True)  # mh : pass in forcedOnly
-						printl("mh: setting subtitleData=" + str(self.subtitleData), self, "D")
+						printl(f"mh: setting subtitleData={self.subtitleData}", self, "D")
 
 					self.session.openWithCallback(self.myCallback, DP_Player, self.listViewList, currentIndex, self.libraryName, self.autoPlayMode, self.resumeMode, self.playbackMode, subtitleData=self.subtitleData)
 
@@ -1702,7 +1698,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		self.detailsPaneVisible = False
 		self["shortDescription"].show()
-		self["btn_" + color + "Text"].setText(_("show 'Details'"))
+		self[f"btn_{color}Text"].setText(_("show 'Details'"))
 
 		self.toggleElementVisibilityWithLabel("videoCodec", "hide")
 		self.toggleElementVisibilityWithLabel("bitrate", "hide")
@@ -1725,7 +1721,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		self.detailsPaneVisible = True
 		self["shortDescription"].hide()
-		self["btn_" + color + "Text"].setText(_("show 'Description'"))
+		self[f"btn_{color}Text"].setText(_("show 'Description'"))
 
 		self.toggleElementVisibilityWithLabel("videoCodec")
 		self.toggleElementVisibilityWithLabel("bitrate")
@@ -1745,10 +1741,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		if action == "show":
 			self[elementName].show()
-			self[elementName + "Label"].show()
+			self[f"{elementName}Label"].show()
 		elif action == "hide":
 			self[elementName].hide()
-			self[elementName + "Label"].hide()
+			self[f"{elementName}Label"].hide()
 
 	#===========================================================================
 	#
@@ -1759,7 +1755,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		# first decrease by one
 		self.viewStep -= 1
 
-		printl("returnTo: " + str(self.returnTo), self, "D")
+		printl(f"returnTo: {self.returnTo}", self, "D")
 
 		if self.detailsPaneVisible:
 			self.hideDetails()
@@ -1823,7 +1819,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def _load(self, entryData=None):
 		printl("", self, "S")
-		printl("entryData: " + str(entryData), self, "D")
+		printl(f"entryData: {entryData}", self, "D")
 
 		# fetching a library can take seconds (big sections, slow or
 		# unreachable server): keep it off the enigma2 main loop so the GUI
@@ -1861,7 +1857,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.stopBusy()
 
 		if error is not None:
-			printl("error while loading library: " + str(error), self, "E")
+			printl(f"error while loading library: {error}", self, "E")
 
 		if not libraryDataArr:
 			printl("no library data", self, "W")
@@ -1883,7 +1879,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		# mediaContainer on top of xml
 		self.mediaContainer = libraryDataArr[1]
-		printl("mediaContainer: " + str(self.mediaContainer), self, "D")
+		printl(f"mediaContainer: {self.mediaContainer}", self, "D")
 
 		# we save the list to be able to restore
 		self.currentEntryDataDict[self.viewStep] = self.listViewList
@@ -1950,7 +1946,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		# none is possible if there is no data in the section
 		if self.selection is not None:
 			self.currentViewMode = self.selection[1]["currentViewMode"]
-			printl("currentViewMode: " + str(self.currentViewMode), self, "D")
+			printl(f"currentViewMode: {self.currentViewMode}", self, "D")
 			self.processSubViewElements(myType=self.currentViewMode)
 		else:
 			text = _("No data in this section!")
@@ -1974,7 +1970,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.selection = self["listview"].getCurrent()
 
 		if self.selection is not None:
-			printl("selection: " + str(self.selection), self, "D")
+			printl(f"selection: {self.selection}", self, "D")
 			self.tagType = self.selection[1]['tagType']
 			self.type = self.selection[1]['type']
 
@@ -1987,16 +1983,16 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				self.isFolder = False
 				if self.currentFunctionLevel == "2":
 					self.showRefreshFunction()
-			printl("isFolder: " + str(self.isFolder), self, "D")
+			printl(f"isFolder: {self.isFolder}", self, "D")
 
 			# we are a xml directory tag
 			if self.tagType != "Directory":
 				self.handleViewStateInformation()
 
-		printl("fastScroll: " + str(self.fastScroll), self, "D")
-		printl("self.viewParams: " + str(self.viewParams), self, "D")
+		printl(f"fastScroll: {self.fastScroll}", self, "D")
+		printl(f"self.viewParams: {self.viewParams}", self, "D")
 
-		printl("showMedia: " + str(self.showMedia), self, "D")
+		printl(f"showMedia: {self.showMedia}", self, "D")
 
 		if self.selection is not None:
 			self.details = self.selection[1]
@@ -2088,7 +2084,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			self.initPlayMode()
 			self.initResumeMode()
 
-		self["btn_" + color + "Text"].setText(viewStateName)
+		self[f"btn_{color}Text"].setText(viewStateName)
 
 		printl("", self, "C")
 
@@ -2127,10 +2123,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			self.unseenUrl = self.context.get("unwatchURL", None)
 			self.deleteUrl = self.context.get("deleteURL", None)
 			self.refreshUrl = self.context.get("libraryRefreshURL", None)
-			printl("seenUrl: " + str(self.seenUrl), self, "D")
-			printl("unseenUrl: " + str(self.unseenUrl), self, "D")
-			printl("deleteUrl: " + str(self.deleteUrl), self, "D")
-			printl("refreshUrl: " + str(self.refreshUrl), self, "D")
+			printl(f"seenUrl: {self.seenUrl}", self, "D")
+			printl(f"unseenUrl: {self.unseenUrl}", self, "D")
+			printl(f"deleteUrl: {self.deleteUrl}", self, "D")
+			printl(f"refreshUrl: {self.refreshUrl}", self, "D")
 
 		printl("", self, "C")
 
@@ -2180,11 +2176,11 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self["title"].setText("Directory")
 		self["tag"].setText("Name:")
 		title = self.details.get("title", " ")
-		title = title.encode('utf-8') if PY2 else title
+		title = title
 		self["shortDescription"].setText(title)
 
 		# FIXME there is no /all/folder-fs8.png
-		self.whatPoster = defaultSkinsFolderPath + "/" + config.plugins.dreamplex.skin.value + "/all/folder-fs8.png"
+		self.whatPoster = f"{defaultSkinsFolderPath}/{config.plugins.dreamplex.skin.value}/all/folder-fs8.png"
 		self["poster"].show()
 
 		printl("", self, "C")
@@ -2265,13 +2261,13 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			if self.changeBackdrop:
 				# check if showiframe lib loaded ...
 				if self.loadedStillPictureLib and "ratingKey" in self.details:
-					printl("self.loadedStillPictureLib: " + str(self.loadedStillPictureLib), self, "D")
+					printl(f"self.loadedStillPictureLib: {self.loadedStillPictureLib}", self, "D")
 
 					#first we need to remove the file extension
 					myFileWoExtension = self.whatBackdrop[:-4]
 
 					# now add the m1v file extension
-					backdropMovie = myFileWoExtension + ".m1v"
+					backdropMovie = f"{myFileWoExtension}.m1v"
 
 					if self.skinResulution == "FHD":
 						new_backdrop_postfix = "_backdrop_1920x1080_v2"
@@ -2279,7 +2275,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 						new_backdrop_postfix = "_backdrop_1280x720_v2"
 
 					backdropMovie = backdropMovie.replace(self.backdrop_postfix[:-4], new_backdrop_postfix)
-					printl("backdropMovie: " + str(backdropMovie), self, "D")
+					printl(f"backdropMovie: {backdropMovie}", self, "D")
 
 					# check if the backdrop m1v exists
 					if os.access(backdropMovie, os.F_OK):
@@ -2382,7 +2378,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		# numbers are not translatable: these asked gettext for "9" and "1/9"
 		self["total"].setText(str(itemsTotal))
-		self["pagination"].setText("%s/%s" % (pageCurrent, pageTotal))
+		self["pagination"].setText(f"{pageCurrent}/{pageTotal}")
 
 		printl("", self, "C")
 
@@ -2413,7 +2409,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			printl("choice: None - we pressed exit", self, "D")
 			return
 
-		printl("choice: " + str(choice[1]), self, "D")
+		printl(f"choice: {choice[1]}", self, "D")
 
 		if choice[1].fnc:
 			printl("5", self, "D")
@@ -2470,10 +2466,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		for item in self.subtitlesList:
 			languageText = item.get('language')
-			languageText = languageText.encode("utf-8", "") if PY2 else languageText
+			languageText = languageText
 			myFormat = item.get("myFormat", None)
 			if myFormat:
-				formatText = " (" + myFormat + ")"
+				formatText = f" ({myFormat})"
 			else:
 				formatText = ""
 
@@ -2526,9 +2522,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 			selected = item.get('selected', "")
 			name = item.get('language')
-			name = name.encode("utf-8", "") if PY2 else name
+			name = name
 			if selected == "1":
-				name = name + " [Currently Enabled]"
+				name = f"{name} [Currently Enabled]"
 
 			stream_id = item.get('id', "")
 			languageCode = item.get('languageCode', "")
@@ -2636,7 +2632,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			# the list may only be reloaded once the delete went through
 			def onDeleted(result, error):
 				if error is not None:
-					printl("delete failed: " + str(error), self, "E")
+					printl(f"delete failed: {error}", self, "E")
 				self.getViewListData()
 
 			runInThread(lambda url=self.deleteUrl: Singleton().getPlexInstance().doRequest(url), onDeleted, screen=self)
@@ -2654,7 +2650,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		if choice is None or choice[1] is None:
 			return
 
-		printl("choice" + str(choice), self, "D")
+		printl(f"choice{choice}", self, "D")
 
 		Singleton().getPlexInstance().setAudioById(choice[4], choice[3], choice[5])
 
@@ -2669,7 +2665,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		if choice is None or choice[1] is None:
 			return
 
-		printl("choice" + str(choice), self, "D")
+		printl(f"choice{choice}", self, "D")
 
 		Singleton().getPlexInstance().setSubtitleById(choice[4], choice[3], choice[5])
 
@@ -2687,10 +2683,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			server = self.details["server"]
 			accessToken = Singleton().getPlexInstance().get_aTokenForServer(server)
 			http = Singleton().getPlexInstance().http
-			printl("theme: " + str(theme), self, "D")
-			url = "%s://%s%s%s" % (http, str(server), str(theme), str(accessToken))
-			sref = "4097:0:0:0:0:0:0:0:0:0:%s" % quote_plus(url)
-			printl("sref: " + str(sref), self, "D")
+			printl(f"theme: {theme}", self, "D")
+			url = f"{http}://{server}{theme}{accessToken}"
+			sref = f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}"
+			printl(f"sref: {sref}", self, "D")
 			self.session.nav.stopService()
 			self.session.nav.playService(eServiceReference(sref))
 			self.themeMusicIsRunning = True
@@ -2777,7 +2773,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	def resetCurrentImages(self):
 		printl("", self, "S")
 
-		ptr = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/" + config.plugins.dreamplex.skin.value + "/images/picreset.png"
+		ptr = f"/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/{config.plugins.dreamplex.skin.value}/images/picreset.png"
 
 		if self.viewParams["elements"]["poster"]["visible"]:
 			if self.resetPoster:
@@ -2794,23 +2790,23 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def downloadPoster(self):
 		printl("", self, "S")
-		printl("self.posterWidth:" + str(self.posterWidth), self, "D")
-		printl("self.posterHeight:" + str(self.posterHeight), self, "D")
-		printl("self.poster_postfix:" + str(self.poster_postfix), self, "D")
-		printl("self.image_prefix:" + str(self.image_prefix), self, "D")
+		printl(f"self.posterWidth:{self.posterWidth}", self, "D")
+		printl(f"self.posterHeight:{self.posterHeight}", self, "D")
+		printl(f"self.poster_postfix:{self.poster_postfix}", self, "D")
+		printl(f"self.image_prefix:{self.image_prefix}", self, "D")
 
 		if "thumb" in self.details:
 			if self.details["thumb"] != "":
 				download_url = self.details["thumb"]
-				download_url = download_url.replace('&width=999&height=999', '&width=' + self.posterWidth + '&height=' + self.posterHeight)
-				printl("download url: " + download_url, self, "D")
+				download_url = download_url.replace('&width=999&height=999', f"&width={self.posterWidth}&height={self.posterHeight}")
+				printl(f"download url: {download_url}", self, "D")
 				printl("starting download", self, "D")
 				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
-				printl("header: " + str(authHeader), self, "D")
+				printl(f"header: {authHeader}", self, "D")
 				if authHeader is None:  # unknown server -> no token, but never crash
 					authHeader = {}
-				download_url = str(download_url) if PY2 else str(download_url).encode("UTF-8")
-				if not PY2 and 'X-Plex-Token' in authHeader:
+				download_url = str(download_url).encode("UTF-8")
+				if 'X-Plex-Token' in authHeader:
 					authHeader = {b'X-Plex-Token': authHeader["X-Plex-Token"].encode("UTF-8")}
 				downloadPage(download_url, self.whatPoster, headers=authHeader).addCallback(lambda _: self.showPoster(forceShow=True))
 			else:
@@ -2825,23 +2821,23 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def downloadBackdrop(self):
 		printl("", self, "S")
-		printl("self.backdropWidth:" + str(self.backdropWidth), self, "D")
-		printl("self.backdropHeight:" + str(self.backdropHeight), self, "D")
-		printl("self.backdrop_postfix:" + str(self.backdrop_postfix), self, "D")
-		printl("self.image_prefix:" + str(self.image_prefix), self, "D")
+		printl(f"self.backdropWidth:{self.backdropWidth}", self, "D")
+		printl(f"self.backdropHeight:{self.backdropHeight}", self, "D")
+		printl(f"self.backdrop_postfix:{self.backdrop_postfix}", self, "D")
+		printl(f"self.image_prefix:{self.image_prefix}", self, "D")
 
 		if "art" in self.details:
 			if self.details["art"] != "":
 				download_url = self.details["art"]
-				download_url = download_url.replace('&width=999&height=999', '&width=' + self.backdropWidth + '&height=' + self.backdropHeight)
-				printl("download url: " + download_url, self, "D")
+				download_url = download_url.replace('&width=999&height=999', f"&width={self.backdropWidth}&height={self.backdropHeight}")
+				printl(f"download url: {download_url}", self, "D")
 				printl("starting download", self, "D")
 				authHeader = self.plexInstance.get_hTokenForServer(self.details["server"])
-				printl("header: " + str(authHeader), self, "D")
+				printl(f"header: {authHeader}", self, "D")
 				if authHeader is None:  # unknown server -> no token, but never crash
 					authHeader = {}
-				download_url = str(download_url) if PY2 else str(download_url).encode("UTF-8")
-				if not PY2 and 'X-Plex-Token' in authHeader:
+				download_url = str(download_url).encode("UTF-8")
+				if 'X-Plex-Token' in authHeader:
 					authHeader = {b'X-Plex-Token': authHeader["X-Plex-Token"].encode("UTF-8")}
 				downloadPage(download_url, self.whatBackdrop, headers=authHeader).addCallback(lambda _: self.showBackdrop(forceShow=True))
 			else:
@@ -2867,7 +2863,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		"""
 		printl("", self, "S")
 
-		printl("guiElements_key_red" + self.guiElements["key_red"], self, "D")
+		printl(f"guiElements_key_red{self.guiElements['key_red']}", self, "D")
 
 		# we use this for override playback mode if wanted
 		self.initPlaybackMode()
@@ -2905,7 +2901,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		# enable audio and subtitles information if we have transcoding active
 		if self.serverConfig.playbackType.value == "1":  # transcoded
-			printl("audio: " + str(self.viewParams["elements"]["audio"]), self, "D")
+			printl(f"audio: {self.viewParams['elements']['audio']}", self, "D")
 			if self.viewParams["elements"]["audio"]["visible"]:
 				self.toggleElementVisibilityWithLabel("audio")
 			else:
@@ -2930,13 +2926,13 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		self.seenPic = loadPicture(str(self.guiElements["seenPic"]))
-		printl("self.seenPic: " + str(self.seenPic), self, "D")
+		printl(f"self.seenPic: {self.seenPic}", self, "D")
 
 		self.startedPic = loadPicture(str(self.guiElements["startedPic"]))
-		printl("self.startedPic: " + str(self.startedPic), self, "D")
+		printl(f"self.startedPic: {self.startedPic}", self, "D")
 
 		self.unseenPic = loadPicture(str(self.guiElements["unseenPic"]))
-		printl("self.unseenPic: " + str(self.unseenPic), self, "D")
+		printl(f"self.unseenPic: {self.unseenPic}", self, "D")
 
 		printl("", self, "C")
 
@@ -2949,7 +2945,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		# this is always the case when the view starts the first time
 
 		for element in self.viewParams["elements"]:
-			printl("element:" + str(element), self, "D")
+			printl(f"element:{element}", self, "D")
 			visibility = self.viewParams["elements"][element]["visible"]
 
 			self.alterGuiElementVisibility(element, visibility)
@@ -2962,17 +2958,17 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	def processSubViewElements(self, myType):
 		printl("", self, "S")
 
-		printl("myType: " + str(myType), self, "D")
+		printl(f"myType: {myType}", self, "D")
 
 		# now we check if we are in a special subView with its own params
 		if "subViews" in self.viewParams:
 			if myType in self.viewParams["subViews"]:
 				subViewParams = self.viewParams["subViews"][myType]
-				printl("subViewParams: " + str(subViewParams), self, "D")
+				printl(f"subViewParams: {subViewParams}", self, "D")
 
 				self.viewChangeStorage[self.viewStep] = {}
 				for element in subViewParams:
-					printl("element: " + str(element), self, "D")
+					printl(f"element: {element}", self, "D")
 					self.viewChangeStorage[self.viewStep][element] = {}
 					params = subViewParams[element]
 					if "visible" in params:
@@ -2988,7 +2984,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 						self.viewChangeStorage[self.viewStep][element]["yCoord"] = position[1]
 						self.alterGuiElementPosition(element, int(xCoord), int(yCoord))
 
-				printl("viewChangeStorage:" + str(self.viewChangeStorage), self, "D")
+				printl(f"viewChangeStorage:{self.viewChangeStorage}", self, "D")
 		# it not we use the params form the main view
 		else:
 			pass
@@ -3003,17 +2999,17 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		restores gui elements according to the self.viewChangeStorage dict and self.viewStep
 		"""
 		printl("", self, "S")
-		printl("viewChangeStorage:" + str(self.viewChangeStorage), self, "D")
+		printl(f"viewChangeStorage:{self.viewChangeStorage}", self, "D")
 
 		# +1 is the correction for viewStep
 		key = int(self.viewStep) + 1
-		printl("key:" + str(key), self, "D")
+		printl(f"key:{key}", self, "D")
 
 		# key 0 is when we leave the view there will never be data to change ;-)
 		if key != 0 and key in self.viewChangeStorage:
 			subViewParams = self.viewChangeStorage[key]
 			for element in subViewParams:
-				printl("element: " + str(element), self, "D")
+				printl(f"element: {element}", self, "D")
 				params = subViewParams[element]
 				if "visible" in params:
 					visibility = params.get("visible")
@@ -3033,42 +3029,42 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def alterGuiElementVisibility(self, element, visibility):
 		printl("", self, "C")
-		printl("element: " + str(element), self, "D")
-		printl("visibility: " + str(visibility), self, "D")
+		printl(f"element: {element}", self, "D")
+		printl(f"visibility: {visibility}", self, "D")
 		if visibility:
 			self[element].show()
 			try:
-				self[element + "Label"].show()
+				self[f"{element}Label"].show()
 
 				# additional changes
 				if element == "backdrop":
-					self[element + "Video"].show()
+					self[f"{element}Video"].show()
 
 			except Exception as e:
-				printl("Exception: " + str(e), self, "D")
+				printl(f"Exception: {e}", self, "D")
 
 			try:
 				if element == "btn_red" or element == "green" or element == "btn_yellow" or element == "btn_blue":
-					self[element + "Text"].show()
+					self[f"{element}Text"].show()
 			except Exception as e:
-				printl("Exception: " + str(e), self, "D")
+				printl(f"Exception: {e}", self, "D")
 
 		else:
 			self[element].hide()
 			try:
-				self[element + "Label"].hide()
+				self[f"{element}Label"].hide()
 
 				# additional changes
 				if element == "backdrop":
-					self[element + "Video"].hide()
+					self[f"{element}Video"].hide()
 			except Exception as e:
-				printl("Exception: " + str(e), self, "D")
+				printl(f"Exception: {e}", self, "D")
 
 			try:
 				if element == "btn_red" or element == "green" or element == "btn_yellow" or element == "btn_blue":
-					self[element + "Text"].hide()
+					self[f"{element}Text"].hide()
 			except Exception as e:
-				printl("Exception: " + str(e), self, "D")
+				printl(f"Exception: {e}", self, "D")
 
 		printl("", self, "C")
 
@@ -3083,24 +3079,24 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		yElement = elementPostion[1]
 
 		try:
-			labelPosition = self[element + "Label"].getPosition()
+			labelPosition = self[f"{element}Label"].getPosition()
 			xLabel = labelPosition[0]
 			yLabel = labelPosition[1]
 			xDiff = int(xLabel) - int(xElement)
 			yDiff = int(yLabel) - int(yElement)
-			printl("xDiff: " + str(xDiff), self, "D")
-			printl("yDiff: " + str(yDiff), self, "D")
+			printl(f"xDiff: {xDiff}", self, "D")
+			printl(f"yDiff: {yDiff}", self, "D")
 			newX = int(xCoord) - (int(xDiff) * -1)
 			newY = int(yCoord) - (int(yDiff) * -1)
-			printl("newX: " + str(newX), self, "D")
-			printl("newY: " + str(newY), self, "D")
-			self[element + "Label"].setPosition(newX, newY)
+			printl(f"newX: {newX}", self, "D")
+			printl(f"newY: {newY}", self, "D")
+			self[f"{element}Label"].setPosition(newX, newY)
 		except Exception as e:
-			printl("error: " + str(e), self, "D")
+			printl(f"error: {e}", self, "D")
 
-		printl("element: " + str(element), self, "D")
-		printl("xCoord: " + str(xCoord), self, "D")
-		printl("yCoord: " + str(yCoord), self, "D")
+		printl(f"element: {element}", self, "D")
+		printl(f"xCoord: {xCoord}", self, "D")
+		printl(f"yCoord: {yCoord}", self, "D")
 
 		self[element].setPosition(xCoord, yCoord)
 
@@ -3132,7 +3128,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	def resetBackdropImage(self):
 		printl("", self, "S")
 
-		ptr = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/" + config.plugins.dreamplex.skin.value + "/images/picreset.png"
+		ptr = f"/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/{config.plugins.dreamplex.skin.value}/images/picreset.png"
 		self["backdrop"].instance.setPixmapFromFile(ptr)
 
 		printl("", self, "C")
@@ -3144,7 +3140,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		mpaa = self.details.get("contentRating", "unknown").upper()
-		printl("contentRating: " + str(mpaa), self, "D")
+		printl(f"contentRating: {mpaa}", self, "D")
 
 		if mpaa == "PG-13" or mpaa == "TV-14":
 			found = True
@@ -3190,7 +3186,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! mpaa: " + str(mpaa), self, "I")
+			printl(f"we have a value but no match!! mpaa: {mpaa}", self, "I")
 			found = False
 
 		if found:
@@ -3207,7 +3203,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		audio = self.details["mediaDataArr"][0].get("audioCodec", "unknown").upper()
-		printl("audioCodec: " + str(audio), self, "D")
+		printl(f"audioCodec: {audio}", self, "D")
 
 		if audio == "DCA":
 			found = True
@@ -3241,7 +3237,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! audio: " + str(audio), self, "I")
+			printl(f"we have a value but no match!! audio: {audio}", self, "I")
 			found = False
 
 		if found:
@@ -3258,7 +3254,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		soundchannels = self.details["mediaDataArr"][0].get("audioChannels", "unknown").upper()
-		printl("soundchannels: " + str(soundchannels), self, "D")
+		printl(f"soundchannels: {soundchannels}", self, "D")
 
 		if soundchannels == "2":  # 2.0
 			found = True
@@ -3288,7 +3284,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! soundchannels: " + str(soundchannels), self, "I")
+			printl(f"we have a value but no match!! soundchannels: {soundchannels}", self, "I")
 			found = False
 
 		if found:
@@ -3305,7 +3301,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		resolution = self.details["mediaDataArr"][0].get("videoResolution", "unknown").upper()
-		printl("videoResolution: " + str(resolution), self, "D")
+		printl(f"videoResolution: {resolution}", self, "D")
 
 		if resolution == "1080":
 			found = True
@@ -3327,7 +3323,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! resolution: " + str(resolution), self, "I")
+			printl(f"we have a value but no match!! resolution: {resolution}", self, "I")
 			found = False
 
 		if found:
@@ -3344,7 +3340,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		aspect = self.details["mediaDataArr"][0].get("aspectRatio", "unknown").upper()
-		printl("aspectRatio: " + str(aspect), self, "D")
+		printl(f"aspectRatio: {aspect}", self, "D")
 
 		if aspect == "1.33":
 			found = True
@@ -3362,7 +3358,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! aspect: " + str(aspect), self, "I")
+			printl(f"we have a value but no match!! aspect: {aspect}", self, "I")
 			found = False
 
 		if found:
@@ -3379,7 +3375,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 		# we take always the first entry. later we have to chech which one is selected
 		codec = self.details["mediaDataArr"][0].get("videoCodec", "unknown").upper()
-		printl("videoCodec: " + str(codec), self, "D")
+		printl(f"videoCodec: {codec}", self, "D")
 
 		if codec == "VC1":
 			found = True
@@ -3413,7 +3409,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			found = False
 
 		else:
-			printl("we have a value but no match!! codec: " + str(codec), self, "I")
+			printl(f"we have a value but no match!! codec: {codec}", self, "I")
 			found = False
 
 		if found:
@@ -3449,21 +3445,21 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			self.bname = "temp"
 			self.mediaPath = config.plugins.dreamplex.logfolderpath.value
 
-		printl("bname: " + str(self.bname), self, "D")
-		printl("pname: " + str(self.pname), self, "D")
-		self.whatPoster = self.mediaPath + self.image_prefix + "_" + self.pname + self.poster_postfix
-		self.whatBackdrop = self.mediaPath + self.image_prefix + "_" + self.bname + self.backdrop_postfix
+		printl(f"bname: {self.bname}", self, "D")
+		printl(f"pname: {self.pname}", self, "D")
+		self.whatPoster = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.poster_postfix}"
+		self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.bname}{self.backdrop_postfix}"
 
 		# FIX Wrong backdrop
 		if self.currentViewType == "Backdrop" and self.currentViewMode == str("ShowEpisodesDirect") and self.bname != self.pname:
-			alterBackdrop = self.mediaPath + self.image_prefix + "_" + self.pname + self.backdrop_postfix
+			alterBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"
 			if not os.path.exists(self.whatBackdrop) and os.path.exists(alterBackdrop):
-				self.whatBackdrop = self.mediaPath + self.image_prefix + "_" + self.pname + self.backdrop_postfix
+				self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"
 				self.resetBackdrop = True
 				self.changeBackdrop = True
 
-		printl("self.whatPoster : " + str(self.whatPoster), self, "D")
-		printl("self.whatBackdrop: " + str(self.whatBackdrop), self, "D")
+		printl(f"self.whatPoster : {self.whatPoster}", self, "D")
+		printl(f"self.whatBackdrop: {self.whatBackdrop}", self, "D")
 
 		printl("", self, "C")
 

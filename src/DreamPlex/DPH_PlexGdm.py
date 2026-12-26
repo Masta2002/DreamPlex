@@ -49,11 +49,7 @@ import socket
 import struct
 import threading
 import time
-from six import PY2, PY3
-try:
-	from urllib.request import urlopen
-except:
-	from urllib2 import urlopen
+from urllib.request import urlopen
 
 from Components.config import config
 
@@ -103,11 +99,11 @@ class PlexGdm(object):
 		self.client_id = str(getUUID())
 
 		self.client_data = "Content-Type: plex/media-player\n"
-		self.client_data += "Resource-Identifier: %s\n" % self.client_id
-		self.client_data += "Name: %s\n" % config.plugins.dreamplex.boxName.value
-		self.client_data += "Port: %s\n" % config.plugins.dreamplex.remotePort.value
+		self.client_data += f"Resource-Identifier: {self.client_id}\n"
+		self.client_data += f"Name: {config.plugins.dreamplex.boxName.value}\n"
+		self.client_data += f"Port: {config.plugins.dreamplex.remotePort.value}\n"
 		self.client_data += "Product: %s\n" % gBoxType[1] + " (" + str(getMyIp()) + ")"
-		self.client_data += "Version: %s\n" % str(getVersion())
+		self.client_data += f"Version: {getVersion()}\n"
 		self.client_data += "Protocol: plex\n"
 		self.client_data += "Protocol-Version: 1\n"
 		self.client_data += "Protocol-Capabilities: playback, navigation\n"
@@ -145,7 +141,7 @@ class PlexGdm(object):
 		try:
 			update_sock.bind(('0.0.0.0', self.client_update_port))
 		except:
-			printl("Error: Unable to bind to port [%s] - client will not be registered" % self.client_update_port, self, "D")
+			printl(f"Error: Unable to bind to port [{self.client_update_port}] - client will not be registered", self, "D")
 
 			printl("", self, "C")
 			return
@@ -153,13 +149,12 @@ class PlexGdm(object):
 		update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 255)
 		update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, socket.inet_aton(self._multicast_address) + socket.inet_aton('0.0.0.0'))
 		update_sock.setblocking(0)
-		printl("Sending registration data: HELLO %s\n%s" % (self.client_header, self.client_data), self, "D")
+		printl(f"Sending registration data: HELLO {self.client_header}\n{self.client_data}", self, "D")
 
 		#Send initial client registration
 		try:
-			sendstr = "HELLO %s\n%s" % (self.client_header, self.client_data)
-			if PY3:
-				sendstr = sendstr.encode()
+			sendstr = f"HELLO {self.client_header}\n{self.client_data}"
+			sendstr = sendstr.encode()
 			update_sock.sendto(sendstr, self.client_register_group)
 		except:
 			printl("Error: Unable to send registeration message", self, "D")
@@ -169,33 +164,31 @@ class PlexGdm(object):
 			try:
 				data, addr = update_sock.recvfrom(1024)
 				if self.debug:
-					printl("Recieved UDP packet from [%s] containing [%s]" % (addr, data.strip()), self, "D")
+					printl(f"Recieved UDP packet from [{addr}] containing [{data.strip()}]", self, "D")
 			except socket.error:
 				pass
 			else:
 				if "M-SEARCH * HTTP/1." in data:
 					#printl("Detected client discovery request from %s.  Replying" % addr, self, "D")
 					try:
-						sendstr = "HTTP/1.0 200 OK\n%s" % self.client_data
-						if PY3:
-							sendstr = sendstr.encode()
+						sendstr = f"HTTP/1.0 200 OK\n{self.client_data}"
+						sendstr = sendstr.encode()
 						update_sock.sendto(sendstr, addr)
 					except:
 						printl("Error: Unable to send client update message", self, "D")
 
 					if self.debug:
-						printl("Sending registration data: HTTP/1.0 200 OK\n%s" % self.client_data, self, "D")
+						printl(f"Sending registration data: HTTP/1.0 200 OK\n{self.client_data}", self, "D")
 					self.client_registered = True
 			time.sleep(0.5)
 
 		printl("Client Update loop stopped", self, "D")
 
 		#When we are finished, then send a final goodbye message to deregister cleanly.
-		printl("Sending registration data: BYE %s\n%s" % (self.client_header, self.client_data), self, "D")
+		printl(f"Sending registration data: BYE {self.client_header}\n{self.client_data}", self, "D")
 		try:
-			sendstr = "BYE %s\n%s" % (self.client_header, self.client_data)
-			if PY3:
-				sendstr = sendstr.encode()
+			sendstr = f"BYE {self.client_header}\n{self.client_data}"
+			sendstr = sendstr.encode()
 			update_sock.sendto(sendstr, self.client_register_group)
 		except:
 			printl("Error: Unable to send client update message", self, "D")
@@ -222,8 +215,8 @@ class PlexGdm(object):
 				media_server = self.server_list[0]['server']
 				media_port = self.server_list[0]['port']
 
-				printl("Checking server [%s] on port [%s]" % (media_server, media_port), self, "D")
-				f = urlopen('http://%s:%s/clients' % (media_server, media_port))
+				printl(f"Checking server [{media_server}] on port [{media_port}]", self, "D")
+				f = urlopen(f"http://{media_server}:{media_port}/clients")
 				client_result = f.read()
 				if self.client_id in client_result:
 					printl("Client registration successful", self, "D")
@@ -269,20 +262,19 @@ class PlexGdm(object):
 		returnData = []
 		try:
 			# Send data to the multicast group
-			printl("Sending discovery messages: %s" % str(self.discover_message), self, "D")
-			discover_message = self.discover_message if PY2 else self.discover_message.encode()
+			printl(f"Sending discovery messages: {self.discover_message}", self, "D")
+			discover_message = self.discover_message.encode()
 			# print("discover_group")
 			# print(self.discover_group)
-#			discover_group = self.discover_group if PY2 else self.discover_group.encode()
 			sock.sendto(discover_message, self.discover_group)
 
 			# Look for responses from all recipients
 			while True:
 				try:
 					data, server = sock.recvfrom(1024)
-					printl("Received data from %s" % str(server), self, "D")
-					printl("Data received is:\n %s" % str(data), self, "D")
-					data = data if PY2 else data.decode()
+					printl(f"Received data from {server}", self, "D")
+					printl(f"Data received is:\n {data}", self, "D")
+					data = data.decode()
 					returnData.append({'from': server,
 					                   'data': data})
 				except socket.timeout:
@@ -332,9 +324,9 @@ class PlexGdm(object):
 		if not self.server_list:
 			printl("No servers have been discovered", self, "D")
 		else:
-			printl("Number of servers Discovered: %s" % str(len(self.server_list)), self, "D")
+			printl(f"Number of servers Discovered: {len(self.server_list)}", self, "D")
 			for items in self.server_list:
-				printl("Server Discovered: %s" % str(items['serverName']), self, "D")
+				printl(f"Server Discovered: {items['serverName']}", self, "D")
 
 		printl("", self, "C")
 

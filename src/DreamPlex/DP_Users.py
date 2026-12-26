@@ -41,22 +41,7 @@ from .__init__ import _  # _ is translation
 
 from .DP_ViewFactory import getGuiElements
 
-#===============================================================================
-# import cProfile
-#===============================================================================
-try:
-# Python 2.5
-	import xml.etree.cElementTree as etree
-	#printl2("running with cElementTree on Python 2.5+", __name__, "D")
-except ImportError:
-	try:
-		# Python 2.5
-		import xml.etree.ElementTree as etree
-		#printl2("running with ElementTree on Python 2.5+", __name__, "D")
-	except ImportError:
-		etree = None
-		raise Exception
-		#printl2("something weng wrong during xml parsing" + str(e), self, "E")
+from xml.etree import ElementTree as etree
 
 
 #===============================================================================
@@ -85,7 +70,7 @@ class DPS_Users(Screen):
 		self.guiElements = getGuiElements()
 		self.plexInstance = plexInstance
 
-		self.location = config.plugins.dreamplex.configfolderpath.value + "homeUsers"
+		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
 
 		checkXmlFile(self.location)
 
@@ -204,10 +189,10 @@ class DPS_Users(Screen):
 
 	def setUsernameCallback(self, callback=None, myType=None):
 		printl("", self, "S")
-		printl("myType: " + str(myType), self, "S")
+		printl(f"myType: {myType}", self, "S")
 
 		if callback is not None and len(callback):
-			printl("username: " + str(callback), self, "D")
+			printl(f"username: {callback}", self, "D")
 			self.username = str(callback)
 
 			if self.editMode:
@@ -227,7 +212,7 @@ class DPS_Users(Screen):
 
 		if callback is not None:
 			self.pin = str(callback)
-			printl("pin: " + str(self.pin), self, "D")
+			printl(f"pin: {self.pin}", self, "D")
 
 			plexInstance, username, pin = self.plexInstance, self.username, self.pin
 
@@ -280,7 +265,7 @@ class DPS_Users(Screen):
 
 		if error is not None:
 			# one of these: an answer of plex.tv without a user in it
-			printl("error while asking for the user: " + repr(error), self, "E")
+			printl(f"error while asking for the user: {repr(error)}", self, "E")
 			self.abortUserConfiguration()
 		else:
 			user, message = result
@@ -329,7 +314,7 @@ class DPS_Users(Screen):
 		content = self["content"].getCurrent()
 		if content is not None:
 			currentId = content[1][7]
-			printl("currentId: " + str(currentId), self, "D")
+			printl(f"currentId: {currentId}", self, "D")
 
 			self["content"].deleteSelectedUser(currentId)
 		self.close()
@@ -355,7 +340,7 @@ class DPS_UsersEntryList(MenuList):
 		self.l.setFont(0, gFont("Regular", 20))
 		self.l.setFont(1, gFont("Regular", 18))
 
-		self.location = config.plugins.dreamplex.configfolderpath.value + "homeUsers"
+		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
 
 		printl("", self, "C")
 
@@ -385,10 +370,10 @@ class DPS_UsersEntryList(MenuList):
 				username = user.attrib.get("username")
 				pin = user.attrib.get("pin")
 				token = user.attrib.get("token")
-				printl("self.lastUserId: " + str(self.lastUserId), self, "D")
-				printl("username: " + str(username), self, "D")
-				printl("pin: " + str(pin), self, "D")
-				printl("token: " + str(token), self, "D")
+				printl(f"self.lastUserId: {self.lastUserId}", self, "D")
+				printl(f"username: {username}", self, "D")
+				printl(f"pin: {pin}", self, "D")
+				printl(f"token: {token}", self, "D")
 
 				res = [user]
 				res.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 0, 200, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(self.lastUserId)))
@@ -410,9 +395,9 @@ class DPS_UsersEntryList(MenuList):
 	def getHomeUsersFromServer(self):
 		printl("", self, "S")
 
-		printl("serverID: " + str(self.serverID), self, "D")
+		printl(f"serverID: {self.serverID}", self, "D")
 		for server in self.tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 				printl("", self, "C")
 				return server
@@ -425,13 +410,13 @@ class DPS_UsersEntryList(MenuList):
 	def deleteSelectedUser(self, userId):
 		printl("", self, "S")
 		tree = getXmlContent(self.location)
-		printl("serverID: " + str(self.serverID), self, "D")
+		printl(f"serverID: {self.serverID}", self, "D")
 		for server in tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 
 				for user in server.findall('user'):
-					printl("user: " + str(user.get('id')), self, "D")
+					printl(f"user: {user.get('id')}", self, "D")
 					if str(user.get('id')) == str(userId):
 						server.remove(user)
 						writeXmlContent(tree, self.location)
@@ -447,15 +432,15 @@ class DPS_UsersEntryList(MenuList):
 
 		newId = myId  # int(self.lastMappingId) + 1
 
-		printl("newId: " + str(newId), self, "D")
-		printl("username: " + str(username), self, "D")
-		printl("pin: " + str(pin), self, "D")
-		printl("token: " + str(authenticationToken), self, "D")
+		printl(f"newId: {newId}", self, "D")
+		printl(f"username: {username}", self, "D")
+		printl(f"pin: {pin}", self, "D")
+		printl(f"token: {authenticationToken}", self, "D")
 
 		existingServer = False
 
 		for server in tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 				existingServer = True
 

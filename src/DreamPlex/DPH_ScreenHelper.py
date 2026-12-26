@@ -36,7 +36,6 @@ from Components.config import NumericalTextInput
 from Screens.Screen import Screen
 
 from skin import parseColor
-from six import PY2
 
 from .DPH_Singleton import Singleton
 from .DP_ViewFactory import translateValues
@@ -107,13 +106,13 @@ class DPH_ScreenHelper(object):
 
 		width = 400
 		height = 225
-		printl("screenName: " + str(self.screenName), self, "D")
+		printl(f"screenName: {self.screenName}", self, "D")
 
 		if self.height is not None and self.width is not None:
 			height = self.height
 			width = self.width
 
-		printl("width: " + str(width) + " - height: " + str(height), self, "D")
+		printl(f"width: {width} - height: {height}", self, "D")
 		printl("", self, "C")
 		return int(width), int(height)
 
@@ -195,7 +194,7 @@ class DPH_ScreenHelper(object):
 			widget.setPixmapNum(0)
 			widget.show()
 		except Exception as e:
-			printl("could not show busy widget: " + str(e), self, "W")
+			printl(f"could not show busy widget: {e}", self, "W")
 
 		caption = self.getBusyTextWidget()
 		if caption is not None:
@@ -342,15 +341,15 @@ class DPH_MultiColorFunctions(object):
 
 			if functionList is not None:
 				# if it is not already visible we change this now
-				if self["btn_" + color + "Text"].getVisible() == 0:
-					self["btn_" + color + "Text"].show()
-					self["btn_" + color].show()
+				if self[f"btn_{color}Text"].getVisible() == 0:
+					self[f"btn_{color}Text"].show()
+					self[f"btn_{color}"].show()
 
-				self["btn_" + color + "Text"].setText(self.colorFunctionContainer[color][level][0])
+				self[f"btn_{color}Text"].setText(self.colorFunctionContainer[color][level][0])
 			else:
-				if self["btn_" + color + "Text"].getVisible() == 1:
-					self["btn_" + color + "Text"].hide()
-					self["btn_" + color].hide()
+				if self[f"btn_{color}Text"].getVisible() == 1:
+					self[f"btn_{color}Text"].hide()
+					self[f"btn_{color}"].hide()
 
 		printl("", self, "C")
 
@@ -365,9 +364,9 @@ class DPH_MultiColorFunctions(object):
 		dp_normal = parseColor(getSkinNormalColor())
 
 		for i in range(1, int(levels) + 1):
-			self["L" + str(i)] = MultiColorLabel()
-			self["L" + str(i)].foreColors = [dp_highlighted, dp_normal]
-			self["L" + str(i)].setText(str(i))
+			self[f"L{i}"] = MultiColorLabel()
+			self[f"L{i}"].foreColors = [dp_highlighted, dp_normal]
+			self[f"L{i}"].setText(str(i))
 
 		printl("", self, "C")
 
@@ -378,13 +377,13 @@ class DPH_MultiColorFunctions(object):
 		printl("", self, "S")
 
 		self.currentFunctionLevel = currentLevel
-		printl("currentFunctionLevel: " + str(self.currentFunctionLevel), self, "D")
+		printl(f"currentFunctionLevel: {self.currentFunctionLevel}", self, "D")
 
 		for i in range(1, int(self.levels) + 1):
 			if int(self.currentFunctionLevel) == int(i):
-				self["L" + str(i)].setForegroundColorNum(0)
+				self[f"L{i}"].setForegroundColorNum(0)
 			else:
-				self["L" + str(i)].setForegroundColorNum(1)
+				self[f"L{i}"].setForegroundColorNum(1)
 
 		printl("", self, "C")
 
@@ -579,7 +578,7 @@ class DPH_Filter(NumericalTextInput):
 
 		key = self.getKey(number)
 		if key is not None:
-			keyvalue = key.encode("utf-8") if PY2 else key
+			keyvalue = key
 			if len(keyvalue) == 1:
 				self.onNumberKeyLastChar = keyvalue[0].upper()
 				self.onNumberKeyPopup(self.onNumberKeyLastChar, True)

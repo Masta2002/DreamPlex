@@ -169,15 +169,15 @@ def getViewsFromSkinParams(myType):
 			currentParams["subViews"] = subViewDict
 
 		name = str(view.get("name"))
-		printl("viewMe:" + str(view), "DP_ViewFactory::getViewsFromSkinParams", "D")
+		printl(f"viewMe:{view}", "DP_ViewFactory::getViewsFromSkinParams", "D")
 
 		# settings
 		settings = defaultParams["settings"]
 		for setting in settings:
-			printl("setting:" + str(setting), "DP_ViewFactory::getViewsFromSkinParams", "D")
+			printl(f"setting:{setting}", "DP_ViewFactory::getViewsFromSkinParams", "D")
 			#check if there are params that we have to override
 			value = view.get(setting, None)
-			printl("value: " + str(value), "DP_ViewFactory::getViewsFromSkinParams", "D")
+			printl(f"value: {value}", "DP_ViewFactory::getViewsFromSkinParams", "D")
 
 			# check if this value is mandatory
 			# if we are mandatory we stop here
@@ -189,7 +189,7 @@ def getViewsFromSkinParams(myType):
 					configfile.save()
 					Notifications.AddNotification(MessageBox, "DreamPlex crashed due to a skin error!\nSwitching back to default in settings.\n", type=MessageBox.TYPE_INFO, timeout=10)
 				else:
-					printl("this value: " + str(value) + "is misssing ....", "DP_ViewFactory::getViewsFromSkinParams", "D")
+					printl(f"this value: {value}is misssing ....", "DP_ViewFactory::getViewsFromSkinParams", "D")
 					raise Exception
 			else:
 				currentParams["settings"][setting] = translateValues(value)
@@ -435,6 +435,6 @@ def getGuiElements():
 		path = str(guiElement.get('path'))
 		guiElements[name] = path
 
-	printl("guiElements: " + str(guiElements), "DP_ViewFactory::getGuiElements", "D")
+	printl(f"guiElements: {guiElements}", "DP_ViewFactory::getGuiElements", "D")
 	printl("", "DP_ViewFactory::getGuiElements", "C")
 	return guiElements

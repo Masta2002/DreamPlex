@@ -227,7 +227,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		printl("", self, "S")
 
 		cur = self["config"].getCurrent()
-		printl("cur: " + str(cur), self, "D")
+		printl(f"cur: {cur}", self, "D")
 		self["help"].text = cur and cur[2] or "empty"
 
 		printl("", self, "C")
@@ -263,8 +263,8 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 	def savePathConfig(self, pathValue, myType):
 		printl("", self, "S")
 
-		printl("pathValue: " + str(pathValue), self, "D")
-		printl("type: " + str(myType), self, "D")
+		printl(f"pathValue: {pathValue}", self, "D")
+		printl(f"type: {myType}", self, "D")
 
 		if pathValue is not None:
 

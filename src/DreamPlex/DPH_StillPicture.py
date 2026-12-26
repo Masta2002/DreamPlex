@@ -52,7 +52,7 @@ class Showiframe(object):
 		try:
 			self.load()
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "E")
+			printl(f"Exception({type(ex)}): {ex}", self, "E")
 
 		printl("", self, "C")
 
@@ -70,25 +70,25 @@ class Showiframe(object):
 		import _ctypes
 		self.ctypes = _ctypes
 
-		printl("libname: " + str(libname), self, "D")
+		printl(f"libname: {libname}", self, "D")
 		self.finishShowSinglePic = None
 
-		libsi = libsFolder + "/" + libname
-		printl("LIB_PATH=" + str(libsi), self, "I")
+		libsi = f"{libsFolder}/{libname}"
+		printl(f"LIB_PATH={libsi}", self, "I")
 		self.showiframe = self.ctypes.dlopen(libsi)
-		printl("showiframe" + str(self.showiframe), self, "D")
+		printl(f"showiframe{self.showiframe}", self, "D")
 
 		try:
 			self.showSinglePic = self.ctypes.dlsym(self.showiframe, "showSinglePic")
 			self.finishShowSinglePic = self.ctypes.dlsym(self.showiframe, "finishShowSinglePic")
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "W")
+			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			printl("self.ctypes.dlsym - FAILED!!! trying next ...", self, "W")
 			try:
 				self.showSinglePic = self.ctypes.dlsym(self.showiframe, "_Z13showSinglePicPKc")
 				self.finishShowSinglePic = self.ctypes.dlsym(self.showiframe, "_Z19finishShowSinglePicv")
 			except Exception as ex2:
-				printl("Exception(" + str(type(ex2)) + "): " + str(ex2), self, "E")
+				printl(f"Exception({type(ex2)}): {ex2}", self, "E")
 				printl("self.ctypes.dlsym - FAILED AGAIN !!!", self, "E")
 
 				printl("", self, "C")
@@ -308,7 +308,7 @@ class StillPicture(Renderer, InfoBarBase):
 		printl("", self, "S")
 
 		if default is True:
-			self.stillpictureDefault = config.plugins.dreamplex.mediafolderpath.value + "/bootlogo.m1v"
+			self.stillpictureDefault = f"{config.plugins.dreamplex.mediafolderpath.value}/bootlogo.m1v"
 
 		if self.stillpicture != value:
 			self.stillpicture = value
@@ -358,14 +358,14 @@ class StillPicture(Renderer, InfoBarBase):
 					self.showiframe.showStillpicture(self.getStillpicture())
 				elif self.isLoop is True:
 					if self.session is not None and self.session.nav is not None:
-						printl("loop: " + str(self.getStillpicture()), self)
+						printl(f"loop: {self.getStillpicture()}", self)
 						ServiceEventTracker.setActiveInfoBar(self, None, None)
 						self.session.nav.playService(eServiceReference(4097, 0, self.getStillpicture()))
 						self.pollStart()
 					else:
 						printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
 			except Exception as ex:
-				printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "E")
+				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
 		printl("", self, "C")
 
@@ -387,7 +387,7 @@ class StillPicture(Renderer, InfoBarBase):
 					else:
 						printl("ARGGHHHH!!! self.session is not None and self.session.nav is None", self, "E")
 			except Exception as ex:
-				printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "E")
+				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
 		printl("", self, "C")
 

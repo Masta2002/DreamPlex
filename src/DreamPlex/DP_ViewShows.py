@@ -118,7 +118,7 @@ class DPS_ViewShows(DP_View):
 
 		elif self.details["currentViewMode"] == "ShowSeasons":
 			printl("is ShowSeasons", self, "D")
-			printl("self.mediaContainer: " + str(self.mediaContainer), self, "D")
+			printl(f"self.mediaContainer: {self.mediaContainer}", self, "D")
 
 			if self.mediaContainer["title2"] == self.details["title"]:
 				self.grandparentTitle = str(self.mediaContainer.get("title1", " "))
@@ -153,7 +153,7 @@ class DPS_ViewShows(DP_View):
 			self["writer"].setText(encodeThat(self.details.get("writer", " ")))
 
 			if self.details["currentViewMode"] == "ShowEpisodesDirect":
-				self["tag"].setText("Season: " + encodeThat(self.details.get("parentIndex", " ")))
+				self["tag"].setText(f"Season: {encodeThat(self.details.get('parentIndex', ' '))}")
 				self["title"].setText(str(self.details.get("grandparentTitle", " ")))
 			else:
 				if self.grandparentTitle is not None:

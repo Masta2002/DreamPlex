@@ -50,7 +50,7 @@ class DPS_InputBox(InputBox, DPH_ScreenHelper):
 
 		self.initScreen("input_box")
 
-		printl("entryData: " + str(self.entryData), self, "D")
+		printl(f"entryData: {self.entryData}", self, "D")
 
 		self.setTitle(_("Search ..."))
 

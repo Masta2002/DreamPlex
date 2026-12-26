@@ -112,7 +112,7 @@ def Autostart(reason, session=None, **kwargs):
 			prepareEnvironment()
 			getUUID()
 		except Exception as e:
-			print("[DreamPlex] autostart failed, plugin disabled for this boot: %s" % str(e))
+			print(f"[DreamPlex] autostart failed, plugin disabled for this boot: {e}")
 			import traceback
 			traceback.print_exc()
 
@@ -325,7 +325,7 @@ def updateNotifier():
 
 def notifySubscribers():
 	players = getPlayer()
-	print("subscribers: " + str(globalvars.HttpDeamonThread.getSubscribersList()))
+	print(f"subscribers: {globalvars.HttpDeamonThread.getSubscribersList()}")
 
 	if players:
 		globalvars.HttpDeamonThread.notifySubscribers(players)
@@ -365,7 +365,7 @@ def sessionStart(reason, **kwargs):
 			# load skin data here as well
 			startEnvironment()
 		except Exception as e:
-			print("[DreamPlex] session start failed, plugin disabled for this boot: %s" % str(e))
+			print(f"[DreamPlex] session start failed, plugin disabled for this boot: {e}")
 			import traceback
 			traceback.print_exc()
 

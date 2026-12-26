@@ -42,7 +42,7 @@ class DP_LibMixed(DP_LibMain):
 		printl("", self, "S")
 
 		self.initalEntryData = initalEntryData
-		printl("initalEntryData: " + str(self.initalEntryData))
+		printl(f"initalEntryData: {self.initalEntryData}")
 
 		libraryName = "mixed"
 		DP_LibMain.__init__(self, session, libraryName)
