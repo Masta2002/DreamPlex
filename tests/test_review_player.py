@@ -144,6 +144,13 @@ class TestLeaving(PlayerCase):
 		self.player.leaveAfterStandby()  # the menu is gone
 		self.assertEqual(self.closed, [(False, )])
 
+	def testThePlayerClosesWhereEnigma2LetsIt(self):
+		"""close() in onExecBegin is kept for the next time by enigma2: the screen stayed black and took no key."""
+		with open(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Player.py"), encoding="utf-8") as handle:
+			source = handle.read()
+		self.assertIn("self.onShown.append(self.leaveAfterStandby)", source)
+		self.assertNotIn("onExecBegin.append", source)
+
 	def testStandbyWhileATitleLoads(self):
 		self.player.onPlayerDataReady = lambda *args: self.fail("it starts in standby")
 		self.player.media_id = "1"

@@ -234,7 +234,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.resume = False
 
 		config.misc.standbyCounter.addNotifier(self.onStandby, initial_call=False)
-		self.onExecBegin.append(self.leaveAfterStandby)
+		self.onShown.append(self.leaveAfterStandby)  # a close() in onExecBegin waits for the next time, which never comes
 		self.onClose.append(self.onPlayerClosed)
 		self.initExtras()
 
