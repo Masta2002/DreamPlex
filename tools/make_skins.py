@@ -12,7 +12,7 @@ Run it after a change to an FHD skin. Do not edit the folders it makes.
 
 from concurrent.futures import ProcessPoolExecutor
 from os import listdir, makedirs
-from os.path import dirname, exists, isdir, join
+from os.path import basename, dirname, exists, isdir, join
 from re import compile as reCompile
 from shutil import copyfile, rmtree
 from xml.etree.ElementTree import fromstring
@@ -31,7 +31,7 @@ ICONS = (
 	("audio-pcm", "audio-aac", "audio-flac", "PCM"),
 	("aspect-2.20", "aspect-2.35", "aspect-2.35", "2.20"),
 )
-MADE = ("Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")  # HD and WQHD
+MADE = ("Carousel", "Glass", "Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")  # HD and WQHD
 WQHD = ("default", "BlueMod") + MADE
 WIDTHS = {"HD": 1280, "WQHD": 2560}
 
@@ -86,6 +86,8 @@ class SkinMaker:
 		fromstring(params)
 		self.write(join(target, "params"), params)
 		self.copyPictures(source, target)
+		if resolution == "HD":
+			self.copyDefault(target)
 
 	def scale(self, value):
 		return str(round(int(value) * self.width / 1920))
@@ -109,6 +111,16 @@ class SkinMaker:
 
 	def useFolders(self, content):
 		return reCompile(rf"/skins/({'|'.join(WQHD)})_FHD/").sub(rf"/skins/\1_{self.resolution}/", content)
+
+	def copyDefault(self, target):
+		"""There is no default_HD, and the names in the old one for HD are others: its own ones."""
+		pattern = reCompile(r"/skins/default_HD/([\w./-]+)")
+		for part in ("skin.xml", "params"):
+			content = self.read(join(target, part))
+			for name in sorted(set(pattern.findall(content))):
+				makedirs(dirname(join(target, name)), exist_ok=True)
+				self.scalePicture(join(SKINS, "default_FHD", name), join(target, name))
+			self.write(join(target, part), pattern.sub(rf"/skins/{basename(target)}/\1", content))
 
 	def copyPictures(self, source, target):
 		for name in sorted(listdir(source)):

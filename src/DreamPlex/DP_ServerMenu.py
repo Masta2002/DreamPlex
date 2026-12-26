@@ -44,6 +44,7 @@ from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
+from .DP_Hero import HeroBanner
 from .DP_Memory import libraryMemory
 from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
@@ -98,6 +99,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	currentMenuDataDict = {}
 	currentIndexDict = {}
 	isHomeUser = False
+	hero = None
 
 	# the switch of user that is under way. The image empties a screen when it
 	# closes it, so an answer that comes after that finds this None
@@ -148,7 +150,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				"cancel": (self.cancel, ""),
 				"red": (self.onKeyRed, ""),
 				"green": (self.onKeyGreen, ""),
+				"blue": (self.onKeyBlue, ""),
 			}, -2)
+		self.hero = HeroBanner(self)
 
 		self["btn_green"] = Pixmap()
 		self["btn_green"].hide()
@@ -267,6 +271,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.displayOptionsMenu()
 
 		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onKeyBlue(self):
+		self.hero.open()
 
 	#===========================================================================
 	#
@@ -446,6 +456,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	def okbuttonClick(self):
 		printl("", self, "S")
 
+		if self.hero is not None and self.hero.selected:
+			self.hero.open()
+			return
+
 		if self.pendingLoad is not None:
 			# the answer to the last OK is still on its way: a second request
 			# would count one more level, and one more EXIT to leave
@@ -586,7 +600,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	def up(self):
 		printl("", self, "S")
 
-		if self.g_horizontal_menu:
+		if self.hero is not None and self.hero.select(False):
+			pass  # back in the list, on its last row
+		elif self.g_horizontal_menu:
 			self.left()
 		else:
 			self["menu"].selectPrevious()
@@ -601,6 +617,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if self.g_horizontal_menu:
 			self.right()
+		elif self.hero is not None and self.hero.selected:
+			self.hero.select(False)
+			self["menu"].top()
+		elif self.hero is not None and self["menu"].getIndex() >= self["menu"].count() - 1 and self.hero.select(True):
+			pass  # below the last row is the banner
 		else:
 			self["menu"].selectNext()
 
@@ -613,7 +634,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl("", self, "S")
 
 		try:
-			if self.g_horizontal_menu:
+			if self.hero is not None and self.hero.move(1):
+				pass
+			elif self.g_horizontal_menu:
 				self.refreshOrientationHorMenu(+1)
 			else:
 				self["menu"].pageDown()
@@ -630,7 +653,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl("", self, "S")
 
 		try:
-			if self.g_horizontal_menu:
+			if self.hero is not None and self.hero.move(-1):
+				pass
+			elif self.g_horizontal_menu:
 				self.refreshOrientationHorMenu(-1)
 			else:
 				self["menu"].pageUp()
@@ -655,6 +680,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	#===========================================================================
 	def cancel(self):
 		printl("", self, "S")
+
+		if self.hero is not None and self.hero.select(False):
+			return
 
 		if self.pendingLoad is not None:
 			# EXIT before the answer came: the screen still shows the list the
@@ -752,6 +780,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 			self["menu"].setList(serverData)
 			newTitles.start(self.plexInstance, serverData)
+			if self.hero is not None:
+				self.hero.load(self.plexInstance, serverData)
 			self.beforeFilterListViewList = self.g_serverDataMenu
 			self.refreshMenu()
 			try:

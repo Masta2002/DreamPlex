@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:21+0100\n"
+"POT-Creation-Date: 2026-12-26 13:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -642,6 +642,9 @@ msgstr ""
 msgid "Connection Settings"
 msgstr ""
 
+msgid "Continue watching"
+msgstr ""
+
 #, python-format
 msgid ""
 "Could not reach plex.tv:\n"
@@ -971,6 +974,9 @@ msgid "Online"
 msgstr ""
 
 msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"

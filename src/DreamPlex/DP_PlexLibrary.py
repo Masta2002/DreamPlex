@@ -961,12 +961,12 @@ class PlexLibrary(Screen):
 	#===========================================================================
 	#
 	#===========================================================================
-	def getMixedContentFromSection(self, url, fromRemotePlayer=False):
+	def getMixedContentFromSection(self, url, fromRemotePlayer=False, limit=None):
 		printl("", self, "S")
 		printl(f"url: {url}", self, "D")
 
 		printl("", self, "C")
-		return self.getMediaData(url, tagType="Video", nextViewMode="play", currentViewMode="ShowMovies", fromRemotePlayer=fromRemotePlayer)
+		return self.getMediaData(url, tagType="Video", nextViewMode="play", currentViewMode="ShowMovies", fromRemotePlayer=fromRemotePlayer, limit=limit)
 
 	#===============================================================================
 	#
@@ -1172,12 +1172,12 @@ class PlexLibrary(Screen):
 	#===========================================================================
 	#
 	#===========================================================================
-	def getMediaData(self, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False):
+	def getMediaData(self, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False, limit=None):
 		printl("", self, "S")
 		fullList = []
 
 		# get xml from url
-		tree = self.getXmlTreeFromUrlPaged(url)
+		tree = self.getXmlTreeFromUrlPaged(url, limit=limit)
 		server = str(self.getServerFromURL(url))
 
 		if not tree:
@@ -1248,7 +1248,8 @@ class PlexLibrary(Screen):
 
 				if entryData["type"] == "season":
 					entryData["nextViewMode"] = "ShowEpisodes"
-					entryData["title"] = f"{entryData['parentTitle']} - " + _("Season") + " " + entryData["index"]
+					if entryData.get("parentTitle") and entryData.get("index"):
+						entryData["title"] = f"{entryData['parentTitle']} - " + _("Season") + " " + entryData["index"]
 
 				# now we populate entryData with the transcode data for images
 				entryData = self.getImageData(entryData, entry, server)
@@ -3077,17 +3078,20 @@ class PlexLibrary(Screen):
 	#===============================================================================
 	#
 	#===============================================================================
-	def getXmlTreeFromUrlPaged(self, url, pageSize=200):
+	def getXmlTreeFromUrlPaged(self, url, pageSize=200, limit=None):
 		"""
 		Fetch a container page by page using the X-Plex-Container-Start/Size
 		headers and merge all children into one tree. Servers that ignore
 		paging (no totalSize in the answer) are handled with one request.
+
+		@param limit: only the first ones, in one request
 		"""
 		printl("", self, "S")
 		printl(f"url: {url}", self, "D")
 
 		mergedTree = None
 		start = 0
+		pageSize = limit or pageSize
 
 		while True:
 			pagingHeaders = {
@@ -3111,7 +3115,7 @@ class PlexLibrary(Screen):
 			pageItemCount = len(tree)
 			totalSize = tree.get("totalSize")
 
-			if totalSize is None:
+			if limit or totalSize is None:
 				# server ignored the paging headers and answered everything
 				break
 

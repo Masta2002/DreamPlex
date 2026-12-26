@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2-plugin-extentions-dreamplex 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:21+0100\n"
+"POT-Creation-Date: 2026-12-26 13:40+0100\n"
 "PO-Revision-Date: 2014-01-06 15:26+0100\n"
 "Last-Translator: Andy Blackburn <andyblac@icloud.com>\n"
 "Language-Team: none\n"
@@ -644,6 +644,9 @@ msgstr ""
 msgid "Connection Settings"
 msgstr "Connection Settings"
 
+msgid "Continue watching"
+msgstr ""
+
 #, python-format
 msgid ""
 "Could not reach plex.tv:\n"
@@ -973,6 +976,9 @@ msgid "Online"
 msgstr ""
 
 msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr ""
+
+msgid "Open"
 msgstr ""
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
