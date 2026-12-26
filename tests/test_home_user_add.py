@@ -101,6 +101,20 @@ class _Users(users.DPS_Users):
 			self.session.keyboards.pop()[0](text)
 
 
+class TestReadingTheListAgain(unittest.TestCase):
+
+	def test_only_from_a_file_that_can_be_read(self):
+		entries = users.DPS_UsersEntryList.__new__(users.DPS_UsersEntryList)
+		entries.location, entries.tree, built = "homeUsers", "old", []
+		entries.buildList = lambda: built.append(entries.tree)
+		self.addCleanup(setattr, users, "getXmlContent", users.getXmlContent)
+		for answer, expected in ((None, []), ("new", ["new"])):
+			users.getXmlContent = lambda location, tree=answer: tree
+			entries.reload()
+			self.assertEqual(built, expected)
+		self.assertEqual(entries.tree, "new")
+
+
 class TestAddingAUser(unittest.TestCase):
 
 	def setUp(self):

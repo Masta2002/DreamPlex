@@ -260,8 +260,10 @@ class DPS_UsersEntryList(DPH_RowList):
 			self.moveToIndex(0)
 
 	def reload(self):
-		self.tree = getXmlContent(self.location)
-		self.buildList()
+		tree = getXmlContent(self.location)
+		if tree is not None:  # else the list stays as it is
+			self.tree = tree
+			self.buildList()
 
 	def getHomeUsersFromServer(self):
 		printl(f"serverID: {self.serverID}", self, "D")
