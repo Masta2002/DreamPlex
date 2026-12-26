@@ -46,7 +46,7 @@ class MenuLeft:
 	<screen name="{name}" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#00101010" resolution="1280,720">
 		<eLabel position="0,0" size="440,720" backgroundColor="#00252525" zPosition="-1" />
 		<widget source="Title" render="Label" position="30,25" size="400,45" font="Regular;30" foregroundColor="#00e69405" backgroundColor="#00252525" valign="center" noWrap="1" />
-		<widget source="menu" render="Listbox" position="0,90" size="440,600" font="Regular;26" itemHeight="50" foregroundColor="#00ffffff" backgroundColor="#00252525" foregroundColorSelected="#00101010" backgroundColorSelected="#00e69405" scrollbarMode="showOnDemand" enableWrapAround="1">
+		<widget source="menu" render="Listbox" position="30,90" size="390,600" font="Regular;26" itemHeight="50" valign="center" foregroundColor="#00ffffff" backgroundColor="#00252525" foregroundColorSelected="#00101010" backgroundColorSelected="#00e69405" scrollbarMode="showOnDemand" enableWrapAround="1">
 			<convert type="StringList" />
 		</widget>
 		<widget source="global.CurrentTime" render="Label" position="1050,25" size="200,45" font="Regular;30" foregroundColor="#00ffffff" backgroundColor="#00101010" halign="right" valign="center">
