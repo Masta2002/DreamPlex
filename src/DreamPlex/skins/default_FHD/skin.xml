@@ -307,20 +307,6 @@
     <widget name="btn_green" zPosition="15" position="510,1034" size="30,40" alphatest="blend" />
     <widget name="btn_greenText" position="550,1034" zPosition="15" size="360,40" font="OpenSans; 27" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
   </screen>
-  <!-- DPS_InputBox -->
-  <screen name="DPS_InputBox" position="0,0" size="1920,1080" title=" " backgroundColor="background40" flags="wfNoBorder">
-    <!-- background -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/background2.png" position="0,0" zPosition="1" size="1920,1080" transparent="0" />
-    <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
-    <widget name="text" zPosition="10" position="40,660" transparent="1" size="810,50" font="OpenSans; 30" backgroundColor="background" halign="left" />
-    <widget name="input" zPosition="10" position="575,660" transparent="1" size="1200,50" backgroundColor="background" font="OpenSans; 30" />
-    <!-- mini-tv -->
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/frame-fs8.png" position="0,0" zPosition="11" size="1920,1080" alphatest="blend" transparent="1" />
-    <widget name="miniTv" position="55,130" size="818,460" zPosition="10" backgroundColor="background-pig" />
-    <!-- clock -->
-    <panel name="clockpanel" />
-  </screen>
   <!-- DPS_ViewList -->
   <screen name="DPS_ViewList" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
     <!-- background -->

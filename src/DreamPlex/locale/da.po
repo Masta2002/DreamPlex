@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 10:41+0100\n"
+"POT-Creation-Date: 2026-12-26 12:04+0100\n"
 "Language-Team: none\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -100,6 +100,9 @@ msgstr ""
 msgid " > Playback Type"
 msgstr ""
 
+msgid " > Secure connection (https)"
+msgstr ""
+
 msgid " > State"
 msgstr ""
 
@@ -116,6 +119,12 @@ msgid " > Trailer"
 msgstr ""
 
 msgid " > Use Wake on Lan (WoL)"
+msgstr ""
+
+msgid " >> Ask for the user at the start"
+msgstr ""
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
 msgstr ""
 
 msgid " >> DNS"
@@ -184,7 +193,20 @@ msgid ""
 " Do you want to resume?"
 msgstr ""
 
-msgid "(re)create plex.tv Token"
+#, python-format
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%d seconds"
 msgstr ""
 
 msgid "-"
@@ -304,6 +326,12 @@ msgstr ""
 msgid "> Activate Remote Player"
 msgstr ""
 
+msgid "> Always show the whole picture"
+msgstr ""
+
+msgid "> Audio track in the language of the receiver"
+msgstr ""
+
 msgid "> Boxname"
 msgstr ""
 
@@ -311,6 +339,9 @@ msgid "> Cache Folder Path"
 msgstr ""
 
 msgid "> Config Folder Path"
+msgstr ""
+
+msgid "> Countdown to the next title"
 msgstr ""
 
 msgid "> Debug Mode"
@@ -323,6 +354,9 @@ msgid "> Default View for Music"
 msgstr ""
 
 msgid "> Default View for Shows"
+msgstr ""
+
+msgid "> Default View for mixed content"
 msgstr ""
 
 msgid "> Detail type for additional data"
@@ -338,6 +372,12 @@ msgid "> Media Folder Path"
 msgstr ""
 
 msgid "> Player Temp Path"
+msgstr ""
+
+msgid "> Player for streams"
+msgstr ""
+
+msgid "> Remember the last use of a library"
 msgstr ""
 
 msgid "> Remote Player Port"
@@ -365,6 +405,12 @@ msgid "> Show additional data for plex.tv sections"
 msgstr ""
 
 msgid "> Show liveTv in Views instead of backdrops"
+msgstr ""
+
+msgid "> Skip the credits"
+msgstr ""
+
+msgid "> Skip the intro"
 msgstr ""
 
 msgid "> Start with Filtermode"
@@ -439,6 +485,9 @@ msgstr ""
 msgid "All episodes"
 msgstr ""
 
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr ""
+
 msgid "Are you sure?"
 msgstr ""
 
@@ -466,6 +515,9 @@ msgstr ""
 msgid "Audio:"
 msgstr ""
 
+msgid "Backdrop videos"
+msgstr ""
+
 msgid "Backdrops"
 msgstr ""
 
@@ -473,6 +525,15 @@ msgid "Background"
 msgstr ""
 
 msgid "Bitrate:"
+msgstr ""
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr ""
+
+msgid "By Actor"
+msgstr ""
+
+msgid "By Age Rating"
 msgstr ""
 
 msgid "By Collection"
@@ -508,6 +569,9 @@ msgstr ""
 msgid "By Starring Actor"
 msgstr ""
 
+msgid "By Studio"
+msgstr ""
+
 msgid "By Year"
 msgstr ""
 
@@ -523,10 +587,27 @@ msgstr ""
 msgid "Cast:"
 msgstr ""
 
+#, python-format
+msgid "Cast: %s"
+msgstr ""
+
 msgid "Change the port to your needs."
 msgstr ""
 
 msgid "Channels"
+msgstr ""
+
+#, python-format
+msgid "Chapter %d"
+msgstr ""
+
+msgid "Chapters"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Collections"
 msgstr ""
 
 msgid "Confirmed User from Plex was configured!"
@@ -555,6 +636,18 @@ msgstr ""
 msgid "DNS"
 msgstr ""
 
+msgid "Date added"
+msgstr ""
+
+msgid "Date of release, newest first"
+msgstr ""
+
+msgid "Date of release, oldest first"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
 msgid "Delete"
 msgstr ""
 
@@ -564,6 +657,9 @@ msgstr ""
 msgid "Delete User"
 msgstr ""
 
+msgid "Delete stored pictures"
+msgstr ""
+
 msgid "Deleting aborted!"
 msgstr ""
 
@@ -571,6 +667,10 @@ msgid "Direct Local"
 msgstr ""
 
 msgid "Director:"
+msgstr ""
+
+#, python-format
+msgid "Director: %s"
 msgstr ""
 
 msgid "Discover"
@@ -592,6 +692,9 @@ msgid "DreamPlex: Mediasync finished!\n"
 msgstr ""
 
 msgid "DreamPlex: Rendering finished!\n"
+msgstr ""
+
+msgid "Duration"
 msgstr ""
 
 msgid "Edit User"
@@ -618,6 +721,9 @@ msgstr ""
 msgid "Enter your remote path segment here:"
 msgstr ""
 
+msgid "Episodes"
+msgstr ""
+
 #, python-format
 msgid ""
 "Error!\n"
@@ -637,10 +743,16 @@ msgstr ""
 msgid "Error: "
 msgstr ""
 
+msgid "Extras"
+msgstr ""
+
 msgid "File:"
 msgstr ""
 
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr ""
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is."
 msgstr ""
 
 msgid "Framerate:"
@@ -682,9 +794,6 @@ msgstr ""
 msgid "If you are using plex.tv"
 msgstr ""
 
-msgid "If you change the skin you have to restart at least the GUI!"
-msgstr ""
-
 msgid "Info:"
 msgstr ""
 
@@ -695,6 +804,15 @@ msgid "Initiate Library refresh"
 msgstr ""
 
 msgid "Invalid Location"
+msgstr ""
+
+msgid "It is made for a higher resolution than the skin of the receiver."
+msgstr ""
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr ""
+
+msgid "Lists of the libraries"
 msgstr ""
 
 msgid "LiveTv"
@@ -710,6 +828,14 @@ msgid "Location:"
 msgstr ""
 
 msgid "Main Menu"
+msgstr ""
+
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
 msgstr ""
 
 msgid "Mappings"
@@ -736,6 +862,9 @@ msgstr ""
 msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
 msgstr ""
 
+msgid "More filters..."
+msgstr ""
+
 msgid "Movies"
 msgstr ""
 
@@ -751,7 +880,17 @@ msgstr ""
 msgid "Name                                         IP/plex.tv                                 Port/Email                                  Active"
 msgstr ""
 
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr ""
+
 msgid "New"
+msgstr ""
+
+msgid "New code"
+msgstr ""
+
+#, python-format
+msgid "Next title in %d s: OK now, EXIT no"
 msgstr ""
 
 msgid "No data in this section!"
@@ -769,6 +908,15 @@ msgstr ""
 msgid "No update for addiontal informations in media views to speed up."
 msgstr ""
 
+msgid "Not all files could be deleted."
+msgstr ""
+
+msgid "OK: skip the credits"
+msgstr ""
+
+msgid "OK: skip the intro"
+msgstr ""
+
 msgid "Ok"
 msgstr ""
 
@@ -778,7 +926,22 @@ msgstr ""
 msgid "Online"
 msgstr ""
 
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr ""
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr ""
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr ""
+
+msgid "Other view"
+msgstr ""
+
 msgid "Pages:"
+msgstr ""
+
+msgid "Partly watched"
 msgstr ""
 
 msgid "Path Settings"
@@ -796,7 +959,25 @@ msgstr ""
 msgid "Pincode for switching back from any home user."
 msgstr ""
 
+msgid "Play"
+msgstr ""
+
+msgid "Play from the beginning"
+msgstr ""
+
+msgid "Play this list in random order"
+msgstr ""
+
 msgid "Playback Settings"
+msgstr ""
+
+msgid "Player Settings"
+msgstr ""
+
+msgid "Playlists"
+msgstr ""
+
+msgid "Plays streams with the chosen player."
 msgstr ""
 
 msgid "Plays tv show themes automatically."
@@ -840,12 +1021,24 @@ msgstr ""
 msgid "Port/EMail"
 msgstr ""
 
+msgid "Poster wall"
+msgstr ""
+
+msgid "Posters"
+msgstr ""
+
 msgid "Press exit to return"
 msgstr ""
 
 msgid ""
 "Process aborted.\n"
 "Press Exit to close."
+msgstr ""
+
+msgid "Random"
+msgstr ""
+
+msgid "Rating"
 msgstr ""
 
 msgid "Really delete this Server Entry?"
@@ -869,6 +1062,9 @@ msgstr ""
 msgid "Recently Viewed Shows"
 msgstr ""
 
+msgid "Recently watched"
+msgstr ""
+
 msgid "Reconnecting to background task ...\n"
 msgstr ""
 
@@ -879,6 +1075,10 @@ msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to r
 msgstr ""
 
 msgid "Resultion:"
+msgstr ""
+
+#, python-format
+msgid "Resume at %s"
 msgstr ""
 
 msgid "Revoke cache files manually"
@@ -894,9 +1094,6 @@ msgid "Save"
 msgstr ""
 
 msgid "Save plex server answers in cache to speed up a bit."
-msgstr ""
-
-msgid "Search ..."
 msgstr ""
 
 msgid "Search Episodes..."
@@ -947,6 +1144,12 @@ msgstr ""
 msgid "Server Menu"
 msgstr ""
 
+msgid "Server Menu (internet)"
+msgstr ""
+
+msgid "Server Menu (local network)"
+msgstr ""
+
 msgid "Server Settings"
 msgstr ""
 
@@ -965,6 +1168,19 @@ msgstr ""
 msgid "Shows"
 msgstr ""
 
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr ""
+
+msgid "Sign in to plex.tv"
+msgstr ""
+
+#, python-format
+msgid "Signed in to plex.tv as %s."
+msgstr ""
+
+msgid "Similar"
+msgstr ""
+
 msgid "Simply a name for better overview"
 msgstr ""
 
@@ -975,6 +1191,9 @@ msgid "Something went wrong while opening users xml!"
 msgstr ""
 
 msgid "Sorry I didn't find the file on the provided locations"
+msgstr ""
+
+msgid "Sorted by..."
 msgstr ""
 
 msgid "Specifiy the type of additional data."
@@ -1028,6 +1247,9 @@ msgstr ""
 msgid "Switch User"
 msgstr ""
 
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr ""
+
 msgid "Sync Media"
 msgstr ""
 
@@ -1063,6 +1285,22 @@ msgstr ""
 msgid "Target: "
 msgstr ""
 
+#, python-format
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr ""
+
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr ""
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr ""
+
 msgid "The user was not found!"
 msgstr ""
 
@@ -1071,8 +1309,25 @@ msgid ""
 "Install it from the feed and restart the interface."
 msgstr ""
 
+msgid "There is no playlist on this server."
+msgstr ""
+
+msgid "There is nothing here."
+msgstr ""
+
+msgid "There is nothing to delete."
+msgstr ""
+
 #, python-format
 msgid "This Box can't decode %s streams!"
+msgstr ""
+
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
 msgstr ""
 
 msgid ""
@@ -1091,6 +1346,9 @@ msgid "Toggle state to on/off to show this server in the list or not."
 msgstr ""
 
 msgid "Total:"
+msgstr ""
+
+msgid "Trailer"
 msgstr ""
 
 msgid "Transcoded"
@@ -1135,13 +1393,25 @@ msgstr ""
 msgid "View '"
 msgstr ""
 
+msgid "View Settings"
+msgstr ""
+
+msgid "Waiting for plex.tv ..."
+msgstr ""
+
 msgid "Wake On Lan Settings"
 msgstr ""
 
 msgid "Warning:"
 msgstr ""
 
+msgid "Watched"
+msgstr ""
+
 msgid "We did it :-)"
+msgstr ""
+
+msgid "What do you want to delete? It is loaded again when it is needed."
 msgstr ""
 
 msgid "Without this option we just print to console."
@@ -1166,6 +1436,12 @@ msgstr ""
 msgid ""
 "Your Box can't decode this video stream!\n"
 "%s"
+msgstr ""
+
+msgid "ask"
+msgstr ""
+
+msgid "automatically"
 msgstr ""
 
 msgid "backdrop not found, trying to download ..."
@@ -1201,6 +1477,9 @@ msgid "get local auth Token"
 msgstr ""
 
 msgid "no Data"
+msgstr ""
+
+msgid "off"
 msgstr ""
 
 #, python-format

@@ -396,25 +396,6 @@
 		<!-- <eLabel text="DPS_ServerMenu" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
 	</screen>
 
-	<!-- DPS_InputBox -->
-	<screen name="DPS_InputBox" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
-		<!-- background -->
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/background2.png" position="0,0" zPosition="1" size="1920,1080" transparent="0"/>
-
-		<!-- title -->
-		<widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="30,12" size="290,50" font="OpenSans; 32" foregroundColor="grey" backgroundColor="background" halign="left"/>
-
-		<widget name="text" zPosition="10" position="40,660" transparent="1" size="710,40" font="OpenSans; 30" backgroundColor="background" halign="left"/>
-		<widget name="input" zPosition="10" position="475,660" transparent="1" size="1200,40" backgroundColor="background" font="OpenSans; 30"/>
-
-		<!-- mini-tv -->
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/frame-fs8.png" position="0,0" zPosition="11" size="1920,1080" alphatest="blend" transparent="1"/>
-		<widget name="miniTv" position="60,134" size="818,460" zPosition="10" backgroundColor="background-pig"/>
-		
-		<!-- clock -->
-		<panel name="clockpanel" />
-		<!-- <eLabel text="DPS_InputBox" position="500,12" size="600,50" font="OpenSans;32" halign="left" valign="center" foregroundColor="green" backgroundColor="background" transparent="1" zPosition="100" /> -->
-	</screen>
 	
 	<!-- DPS_ViewList -->
 	<screen name="DPS_ViewList" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background">
