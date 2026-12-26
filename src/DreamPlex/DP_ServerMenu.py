@@ -44,9 +44,10 @@ from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
+from .DP_Memory import libraryMemory
 from .DP_ViewFactory import getGuiElements
 
-from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat
+from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat, isAtHome
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
@@ -114,6 +115,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		DPH_Filter.__init__(self)
 		DPH_PlexScreen.__init__(self)
 
+		self.filterKeys = {}  # menuStep: the library whose menu is shown there, see LibraryMemory
 		self.selectionOverride = None
 		printl(f"selectionOverride:{self.selectionOverride}", self, "D")
 		self.session = session
@@ -507,6 +509,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				hasPromptTag = entryData.get('hasPromptTag', False)
 				printl(f"hasPromptTag: {hasPromptTag}", self, "D")
 				self.menuStep -= 1  # a list or the search box, and back from it to this menu
+				libraryMemory.set("filter", str(selection[0]), self.filterKeys.get(self.menuStep, ""))
 				if hasPromptTag:
 					self.session.openWithCallback(lambda text=None: self.addSearchString(entryData, text), VirtualKeyBoard, title=_("Please enter your search string: "), text="")
 				else:
@@ -699,6 +702,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				return self.plexInstance.getSectionTypes()
 			return self.plexInstance.getAllSections(myFilter=filterBy, serverFilterActive=serverFilterActive)
 
+		self.filterKeys.pop(self.menuStep, None)
 		load = self.pendingLoad = object()
 
 		def onDone(serverData, error):
@@ -726,7 +730,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			return
 
 		self.stopBusy()
-		self.setTitle(_("Server Menu"))
+		self.setTitle(self.getMenuTitle(serverData or []))
 
 		if self.g_serverConfig.myplexHomeUsers.value and self.g_serverConfig.myplexCurrentHomeUser.value == "":
 			# known since the first sign-in, which can have been this one
@@ -762,6 +766,20 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	#===========================================================================
 	#
 	#===========================================================================
+	def getMenuTitle(self, entries):
+		"""Says how the server is reached, if all entries are of the same kind."""
+		title = _("Server Menu")
+		addresses = {str(x[3]["contentUrl"]) for x in entries if len(x) > 3 and isinstance(x[3], dict) and x[3].get("contentUrl")}
+		places = {isAtHome(x) for x in addresses}
+		if places == {True}:
+			title = _("Server Menu (local network)")
+		elif places == {False}:
+			title = _("Server Menu (internet)")
+		return title
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def getFilterData(self, entryData):
 		printl("", self, "S")
 
@@ -776,6 +794,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.startBusy()
 		self.setTitle(_("Loading..."))  # no skin has the busy widget here
+		# "More filters..." has the address of its library
+		self.filterKeys[self.menuStep] = "" if entryData.get("localMenu") else libraryMemory.getKey(entryData.get("contentUrl"))
 		runInThread(lambda: self.plexInstance.getSectionFilter(entryData), onDone, screen=self)
 
 		printl("", self, "C")
@@ -787,7 +807,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl("", self, "S")
 
 		self.stopBusy()
-		self.setTitle(_("Server Menu"))
+		self.setTitle(self.getMenuTitle(menuData or []))
 
 		if error is not None:
 			printl(f"error while loading filter data: {error}", self, "E")
@@ -799,6 +819,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		else:
 			self["menu"].setList(menuData)
+			names = [str(x[0]) for x in menuData]
+			lastUsed = libraryMemory.get("filter", self.filterKeys.get(self.menuStep, ""))
+			self["menu"].setIndex(names.index(lastUsed) if lastUsed in names else 0)
 			self.g_serverDataMenu = menuData  # lets save the menu to call it when cancel is pressed
 			self.beforeFilterListViewList = self.g_serverDataMenu
 			self.refreshMenu()

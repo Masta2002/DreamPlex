@@ -34,6 +34,8 @@ from Components.config import config
 from .DP_ViewFactory import getAllViews
 from .DP_View import DP_View
 
+from .DP_Memory import libraryMemory
+
 from .DPH_Singleton import Singleton
 
 from .__common__ import printl2 as printl
@@ -71,6 +73,12 @@ class DP_LibMain(Screen):
 
 		if self.currentViewIndex >= len(self._views):
 			self.currentViewIndex = 0  # another skin with fewer views
+		self.defaultViewIndex = self.currentViewIndex
+
+		libraryMemory.openList(self.initalEntryData.get("contentUrl"))
+		names = [str(x[0]) for x in self._views]
+		if libraryMemory.get("view") in names:
+			self.currentViewIndex = names.index(libraryMemory.get("view"))
 
 		self.onFirstExecBegin.append(self.showView)
 
@@ -135,6 +143,8 @@ class DP_LibMain(Screen):
 							self.currentViewIndex = i
 							break
 
+				# only what differs from the settings, they can still be changed
+				libraryMemory.set("view", str(self._views[self.currentViewIndex][0]) if self.currentViewIndex != self.defaultViewIndex else None)
 				self.showView()
 
 			else:

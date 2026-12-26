@@ -62,7 +62,6 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 	InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarCueSheetSupport, InfoBarMoviePlayerSummary
 
 from .DPH_Singleton import Singleton
-#from .DP_Summary import DreamplexPlayerSummary
 from .DP_PlayerExtras import PlayerExtras
 from .DPH_ScreenHelper import DPH_ScreenHelper
 

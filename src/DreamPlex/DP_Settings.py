@@ -166,6 +166,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 		# VIEW SETTINGS
 		self.cfglist.append(getConfigListEntry(_("View Settings") + " " + separator, config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("> Remember the last use of a library"), config.plugins.dreamplex.rememberLibrary, _("Opens a library with the view, the filter and the title that were used last.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Movies"), config.plugins.dreamplex.defaultMovieView, _("Specify what view type should start automatically.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Shows"), config.plugins.dreamplex.defaultShowView, _("Specify what view type should start automatically.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Music"), config.plugins.dreamplex.defaultMusicView, _("Specify what view type should start automatically.")))
@@ -179,6 +180,7 @@ class DPS_Settings(Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
+		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 
 		# PATH SETTINGS

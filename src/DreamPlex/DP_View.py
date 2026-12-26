@@ -62,6 +62,7 @@ from .DPH_Singleton import Singleton
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Screen, DPH_Filter
 from .DP_ViewFactory import getNoneDirectoryElements, getDefaultDirectoryElementsList, getGuiElements
 
+from .DP_Memory import libraryMemory
 from .__common__ import printl2 as printl, loadPicture, durationToTime, getLiveTv, encodeThat, getXmlContent, getSkinResolution, runInThread, fireAndForget, getRatingValue, downloadToFile
 from .__plugin__ import Plugin
 from . import _  # _ is translation
@@ -1764,6 +1765,12 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		if self.loadedStillPictureLib:
 			self.stopBackdropVideo()
 
+		if self.viewStep <= 0:
+			libraryMemory.setTitle(self["listview"].getCurrent())
+		elif self.currentEntryDataDict.get(0):  # the other view is wanted from a season
+			libraryMemory.setTitle(self.currentEntryDataDict[0][self.currentIndexDict[0]])
+		libraryMemory.save()
+
 		# this seems to be uneeded
 		# if not config.plugins.dreamplex.stopLiveTvOnStartup.value and cause is None:
 		# 	self.restoreLiveTv()
@@ -1846,7 +1853,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.currentEntryDataDict[self.viewStep] = self.listViewList
 
 		# now just refresh list
-		self.updateList()
+		self.updateList(libraryMemory.getIndex(self.listViewList) if self.viewStep == 0 else None)
 
 		# now refresh
 		self.refresh()
@@ -3222,7 +3229,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.bname}{self.backdrop_postfix}"
 
 		# FIX Wrong backdrop
-		if self.currentViewType == "Backdrop" and self.currentViewMode == str("ShowEpisodesDirect") and self.bname != self.pname:
+		if self.currentViewType.endswith("Backdrop") and self.currentViewMode == "ShowEpisodesDirect" and self.bname != self.pname:
 			alterBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"
 			if not os.path.exists(self.whatBackdrop) and os.path.exists(alterBackdrop):
 				self.whatBackdrop = f"{self.mediaPath}{self.image_prefix}_{self.pname}{self.backdrop_postfix}"

@@ -30,6 +30,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
+from DreamPlex.DP_Memory import LibraryMemory
 import DreamPlex.__common__ as common
 
 SRC = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex")
@@ -138,7 +139,7 @@ class _Screen(dict):
 		self.did = self.session.done
 		self.plexInstance = plex
 		# the menu of a server
-		self.currentMenuDataDict, self.currentIndexDict = {}, {}
+		self.currentMenuDataDict, self.currentIndexDict, self.filterKeys = {}, {}, {}
 		self.g_serverConfig = type("Entry", (object,), {"myplexHomeUsers": _Value(False)})
 		# a list
 		self.serverConfig = type("Entry", (object,), {"loadExtraData": _Value("1")})
@@ -177,7 +178,8 @@ class TestAnAnswerForAClosedScreen(unittest.TestCase):
 		singleton = type("Singleton", (object,), {"getPlexInstance": lambda _self: self.plex})
 		self.namespace = {"printl": lambda *args, **kwargs: None, "_": lambda text: text,
 			"config": _Config, "Plugin": _Plugin, "MessageBox": _MessageBox, "Singleton": singleton,
-			"runInThread": common.runInThread, "buildMediaChoiceName": str}
+			"runInThread": common.runInThread, "buildMediaChoiceName": str,
+			"libraryMemory": LibraryMemory()}
 
 	def screenOf(self, fileName, className):
 		path = os.path.join(SRC, fileName)

@@ -21,6 +21,9 @@ V 3.0
 * remote control by the Plex app works again, also with live TV before and after
 * folder mappings: suggestions, umlauts, repair of broken files
 * stored pictures and lists can be deleted in the system menu
+* a library opens with the view, the filter and the title used last
+* option for the player: always show the whole picture (black bars)
+* the menu of a server says if it is reached in the local network or by internet
 
 V 2.2.0
 ==========

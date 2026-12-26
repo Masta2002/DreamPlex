@@ -179,7 +179,7 @@ class DPS_ViewShows(DP_View):
 			else:
 				self.pname = self.details["parentRatingKey"]
 
-			if self.currentViewType == "Backdrop":
+			if self.currentViewType.endswith("Backdrop"):  # skins have own ones
 				#we change this because the backdrops of episodes are low quality and will be very pixi
 				self.changeBackdrop = False
 			else:

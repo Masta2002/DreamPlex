@@ -37,6 +37,7 @@ import uuid
 import glob
 import threading
 from collections import deque
+from ipaddress import ip_address
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -1268,6 +1269,25 @@ def durationToTime(duration):
 #===========================================================================
 #
 #===========================================================================
+
+
+def isAtHome(address):
+	"""
+	@param address: of a server, with or without scheme and port. plex.tv names
+	them after their address: 192-168-1-2.<hash>.plex.direct
+	@return: True in the local network, False behind the internet, None for a name nobody has looked up
+	"""
+	host = urlparse(address if "://" in address else f"//{address}").hostname or ""
+	if host.endswith(".plex.direct"):
+		host = host.split(".")[0].replace("-", "." if host.count("-") == 3 else ":")
+	try:
+		return ip_address(host).is_private
+	except ValueError:
+		return None
+
+#===============================================================================
+#
+#===============================================================================
 
 
 def convertSize(size):

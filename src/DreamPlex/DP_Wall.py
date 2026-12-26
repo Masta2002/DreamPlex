@@ -35,6 +35,7 @@ from Screens.Screen import Screen
 from . import _, ngettext
 from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DPH_Singleton import Singleton
+from .DP_Memory import libraryMemory
 
 
 class TitleTexts:
@@ -238,10 +239,11 @@ class DPS_PosterWall(Screen, PlaysTitles):
 		<widget name="summary" position="30,542" size="1220,120" font="Regular;20" foregroundColor="#00b0b0b0" backgroundColor="#00101010" />{keys}
 	</screen>"""
 
-	def __init__(self, session, libraryName, loadLibrary, title=""):
+	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		"""@param loadLibrary: callable without arguments, gives the list and its header"""
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.isLibrary = isLibrary  # else what a title of it holds, a collection
 		self.libraryName = libraryName
 		self.loadLibrary = loadLibrary
 		self.setTitle(title or _("Poster wall"))
@@ -278,6 +280,12 @@ class DPS_PosterWall(Screen, PlaysTitles):
 		self.onLayoutFinish.append(self.reload)
 		self.onClose.append(self.pictures.close)
 
+	def remember(self):
+		if self.isLibrary:
+			if self.entries:
+				libraryMemory.setTitle(self.entries[self.index])
+			libraryMemory.save()
+
 	def reload(self):
 		if not self.entries:
 			self["frame"].hide()
@@ -290,6 +298,8 @@ class DPS_PosterWall(Screen, PlaysTitles):
 			self["status"].hide()
 			self["frame"].show()
 			self.page = -1
+			if self.isLibrary and not self.index:
+				self.index = libraryMemory.getIndex(self.entries)
 			self.select(min(self.index, len(self.entries) - 1))
 		else:
 			for index in range(self.places):
@@ -378,7 +388,7 @@ class DPS_PosterWall(Screen, PlaysTitles):
 				self.session.openWithCallback(self.onDetailsClosed, DPS_TitleDetails, entry, self.libraryName)
 			else:  # a collection or a folder
 				plexInstance = Singleton().getPlexInstance()
-				self.session.open(DPS_PosterWall, "mixed", lambda: plexInstance.getMixedContentFromSection(entry[4]), entry[0])
+				self.session.open(DPS_PosterWall, "mixed", lambda: plexInstance.getMixedContentFromSection(entry[4]), entry[0], False)
 
 	def afterPlayer(self):
 		index = self.index
@@ -405,9 +415,11 @@ class DPS_PosterWall(Screen, PlaysTitles):
 			self.replace(self.setWatched(entry, entry[3] != "seen"))
 
 	def keyView(self):
+		self.remember()
 		self.close((1, ))  # DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW
 
 	def keyCancel(self):
+		self.remember()
 		self.close(None)
 
 

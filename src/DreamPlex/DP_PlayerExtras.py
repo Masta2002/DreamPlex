@@ -22,6 +22,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from bisect import bisect_right
+from os.path import join
 
 from enigma import eTimer
 
@@ -32,6 +33,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.Screen import Screen
 
 from . import _
+from .__common__ import printl2 as printl
 
 
 class SkipPlan:
@@ -112,6 +114,47 @@ class DPS_PlayerHint(Screen):
 		self["text"].setText(text)
 
 
+class WholePicture:
+	"""
+	Black bars while the player is open, whatever is set for TV. The names are
+	those of the drivers: "panscan" is the one with the bars left and right.
+	"""
+
+	FOLDER = "/proc/stb/video"
+	WANTED = (("policy", ("panscan", "pillarbox")), ("policy2", ("letterbox", )))
+
+	def __init__(self):
+		self.before = {}
+
+	def read(self, name):
+		try:
+			with open(join(self.FOLDER, name)) as handle:
+				return handle.read().strip()
+		except OSError:
+			return ""
+
+	def write(self, name, value):
+		try:
+			with open(join(self.FOLDER, name), "w") as handle:
+				handle.write(value)
+		except OSError as e:
+			printl(f"{name}: {e}", self, "W")
+
+	def start(self):
+		for name, wanted in self.WANTED:
+			choices = (self.read(f"{name}_choices") or self.read("policy_choices")).split()
+			value = next((x for x in wanted if x in choices), None)
+			before = self.read(name)
+			if value and before and before != value:
+				self.before[name] = before
+				self.write(name, value)
+
+	def stop(self):
+		for name, value in self.before.items():
+			self.write(name, value)
+		self.before = {}
+
+
 class PlayerExtras:
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
@@ -127,9 +170,13 @@ class PlayerExtras:
 			"cancel": self.refuseSkip
 		}, -5)
 		self["skipActions"].setEnabled(False)
+		self.wholePicture = WholePicture()
+		if config.plugins.dreamplex.wholePicture.value:
+			self.wholePicture.start()
 		self.onClose.append(self.closeExtras)
 
 	def closeExtras(self):
+		self.wholePicture.stop()
 		self.skipTimer.stop()
 		self.session.deleteDialog(self.hint)
 

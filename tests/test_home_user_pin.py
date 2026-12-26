@@ -46,6 +46,7 @@ class _Menu(server_menu.DPS_ServerMenu):
 	"""The real server menu, without the __init__ of the image's screen."""
 
 	def __init__(self, **values):
+		self.filterKeys = {}
 		self.session, self.switched_to = _Session(), []
 		self.g_serverConfig = helpers.make_server_config(**values)
 
