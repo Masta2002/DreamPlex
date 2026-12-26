@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:29+0100\n"
+"POT-Creation-Date: 2026-12-26 21:45+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -494,6 +494,9 @@ msgstr ">> Ältere Log-Dateien behalten"
 
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Titelmusik bei Serien abspielen"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Ohne ausgeblendete Bibliotheken"
 
 msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
 msgstr "Hier wird bei jedem Start eine neue dreamplex.log angelegt. /tmp liegt im Arbeitsspeicher und ist nach einem Neustart leer."
@@ -1607,6 +1610,9 @@ msgid ""
 msgstr ""
 "Die Antwort von plex.tv ist nicht lesbar:\n"
 "%s"
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Das Banner lässt die Bibliotheken weg, die in den Einstellungen des Plex-Servers von der Startseite ausgeschlossen sind."
 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Die Uhr des Receivers geht falsch, deshalb scheitern sichere Verbindungen. Schalte auf einen Sender mit Zeitsignal oder richte einen Zeitserver ein."

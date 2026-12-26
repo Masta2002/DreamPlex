@@ -107,6 +107,8 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
+		if config.plugins.dreamplex.heroBanner.value:
+			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))
 		if min(displayLayout.getSize()) > 0:
 			self.cfglist.append(getConfigListEntry(_("> DreamPlex on the display of the receiver"), config.plugins.dreamplex.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))

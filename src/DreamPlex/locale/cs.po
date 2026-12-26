@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:29+0100\n"
+"POT-Creation-Date: 2026-12-26 21:45+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -466,6 +466,9 @@ msgstr ""
 
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Přehrát  témata u TV seriálů"
+
+msgid ">> Without hidden libraries"
+msgstr ""
 
 msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
 msgstr ""
@@ -1538,6 +1541,9 @@ msgstr ""
 msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
+msgstr ""
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
 msgstr ""
 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."

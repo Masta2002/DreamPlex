@@ -69,7 +69,9 @@ class TestTheBanner(unittest.TestCase):
 		for start in self.screen.onLayoutFinish:
 			start()
 
-	def load(self, deck=(), new=()):
+	def load(self, deck=(), new=(), libraries=('<Directory key="1" hidden="0"/>',)):
+		if libraries is not None:
+			self.server.add_xml("/library/sections", test_wall.container(*libraries))
 		self.server.add_xml("/library/onDeck", test_wall.container(*deck))
 		self.server.add_xml("/library/recentlyAdded", test_wall.container(*new))
 		self.banner.load(self.plex, [("On Deck", 1, "mixedEntry", {"contentUrl": "x"}), ("Films", 1, "movieEntry", {"isSectionRoot": True, "address": self.server.address})])
@@ -83,6 +85,25 @@ class TestTheBanner(unittest.TestCase):
 		self.assertEqual((self.screen["heroTitle"].text, self.screen["heroKind"].text), ("A (1979)" if "(" in self.screen["heroTitle"].text else "A", "Continue watching"))
 		self.assertTrue(self.screen["heroTitle"].visible)
 		self.assertFalse(self.screen["heroFrame"].visible)
+
+	def test_without_the_hidden_libraries(self):
+		def video(key, library):
+			return test_wall.video(key, "T").replace("<Video ", '<Video librarySectionID="%s" ' % library, 1)
+
+		libraries = ['<Directory key="1" hidden="0"/>', '<Directory key="2" hidden="1"/>', '<Directory key="3" hidden="2"/>', '<Directory key="4"/>']
+		titles = [video(str(x), 2) for x in range(10, 30)] + [video("1", 1), video("2", 2), video("3", 3), video("4", 4), test_wall.video("5", "T")]
+		self.load(titles, libraries=libraries)
+		self.assertEqual(self.titles(), ["1", "4"])
+		setting = hero.config.plugins.dreamplex.heroWithoutHidden
+		self.addCleanup(setattr, setting, "value", setting.value)
+		setting.value = False
+		self.banner.askedFor = None
+		self.load(titles[-5:], libraries=libraries)
+		self.assertEqual(self.titles(), ["1", "2", "3", "4", "5"])
+
+	def test_nothing_if_the_libraries_are_not_known(self):
+		self.load([test_wall.video("1", "A")], libraries=None)
+		self.assertEqual(self.titles(), [])
 
 	def test_only_a_few(self):
 		self.load(new=[test_wall.video(str(x), "T%d" % x) for x in range(30)])
