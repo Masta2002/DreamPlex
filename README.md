@@ -15,11 +15,11 @@
 Plex client for Enigma2: browse the libraries of a Plex Media Server and play movies, series and music on the receiver.
 
 **Key features**
-- **Servers:** by IP address, DNS name or plex.tv account, Plex Home users included
-- **Playback:** streamed, transcoded by the server or direct from a network share
-- **Views:** several list and cover views, filters, search, "On Deck" and resume
+- **Servers:** by IP address, DNS name or plex.tv account (sign in with a code), Plex Home users included
+- **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; skip intro and credits, chapters, countdown to the next title
+- **Views:** lists, covers, poster wall with title pages, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
 - **Remote control:** the Plex app can send media to the receiver
-- **Skins:** default and BlueMod in HD and FHD, more in DreamPlexSkins
+- **Skins:** default and BlueMod in HD, FHD and WQHD, more in DreamPlexSkins
 
 Package: `enigma2-plugin-extensions-dreamplex`
 
