@@ -113,7 +113,6 @@ class Shapes:
 		folder = join(SKINS, "YouPlex-Blue_FHD")
 		for name, strength in stars:
 			write(join(folder, "icons", f"five_stars_{name}.svg"), (315, 32), self.getStars(10, 15.7, 31.4, 17, 16.6, 0.43, f'fill="url(#a)" fill-opacity="{strength}"'), gradient("a", (0, 1, 0, 30), (0, "#47b2ea"), (1, "#1177ad")))
-		self.makeDots("YouPlex-Blue_FHD", 24, "#ffffff")
 		for name, light, color in (("red", "#ff5050", "#eb0000"), ("green", "#6ab83a", "#268200"), ("yellow", "#ffe83c", "#d7b90f"), ("blue", "#50aaff", "#0a69c8")):
 			body = f'<circle cx="17.5" cy="18.5" r="16.5" fill="{color}" fill-opacity="0.2"/><circle cx="17.5" cy="16.8" r="15" fill="#000000"/><circle cx="17.5" cy="16.8" r="12.3" fill="url(#a)"/>'
 			write(join(folder, "buttons", f"btn_{name}.svg"), (35, 35), body, gradient("a", (8, 6, 16, 16), (0, light), (1, color)))

@@ -28,7 +28,6 @@ SUPERSAMPLE = 4
 # skin folder -> spinner pixel size (matches the <widget name="busy"> size)
 TARGETS = {
     "default_FHD": 108,
-    "BlueMod_FHD": 108,
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))

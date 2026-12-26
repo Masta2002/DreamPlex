@@ -20,8 +20,8 @@
 	<guiElement name="key_green" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green.svg"/>
 	<guiElement name="key_blue" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_blue.svg"/>
 	<guiElement name="key_yellow" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_yellow.svg"/>
-	<guiElement name="musicCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/cover-music-fs8.png"/>
-	<guiElement name="videoCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/cover-movie-fs8.png"/>
+	<guiElement name="musicCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/cover-music-fs8.png"/>
+	<guiElement name="videoCase" path="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/cover-movie-fs8.png"/>
 		<movieView name="List" type="List" apiLevel="1" itemsPerPage="10" screen="DPS_ViewList" backdropVideos="False" backdropVideoHeight="1080" backdropVideoWidth="1920" miniTv="False" posterHeight="402" posterWidth="315" backdropHeight="1080" backdropWidth="1920">
 		<subView name="ShowMovies">
 		<element name="title" xCoord="950" yCoord="173" visible="False"/>
