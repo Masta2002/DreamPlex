@@ -40,8 +40,8 @@ class Environment:
 	"""Everything the screens need, set up when somebody opens the plugin and
 	not at the start of enigma2. A changed skin is loaded at the next opening."""
 
-	# the skins that exist once per resolution, they change with the skin of the box
-	RESOLUTION_SKINS = ("default", "BlueMod")
+	# a skin can have a folder for each, <name>_FHD: it changes with the skin of the box
+	RESOLUTIONS = ("HD", "FHD", "WQHD")
 
 	def __init__(self):
 		self.prepared = False
@@ -88,7 +88,7 @@ class Environment:
 		choices = []
 		folder = config.plugins.dreamplex.skinfolderpath.value
 		if isdir(folder):
-			choices = sorted(x for x in listdir(folder) if isdir(join(folder, x)) and x.rpartition("_")[0] not in self.RESOLUTION_SKINS)
+			choices = sorted({self.getSkinName(x) for x in listdir(folder) if isdir(join(folder, x))})
 		if "default" not in choices:
 			choices.append("default")
 		# skins of the box that bring screens for this plugin
@@ -100,6 +100,10 @@ class Environment:
 		else:
 			config.plugins.dreamplex.skin = ConfigSelection(default="default", choices=choices)
 
+	def getSkinName(self, folder):
+		name, x, resolution = folder.rpartition("_")
+		return name if resolution in self.RESOLUTIONS else folder
+
 	def getSkinFiles(self, name):
 		"""@return: skin file, params file"""
 		skins = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins")
@@ -108,13 +112,11 @@ class Environment:
 			params = join(folder, "skin_dreamplex_params.xml")
 			return join(folder, "skin_dreamplex.xml"), params if isfile(params) else self.getSkinFiles("default")[1]
 		resolution = getBoxResolution()
-		if name in self.RESOLUTION_SKINS and resolution != "HD":
-			# without an own version the FHD one, enigma2 scales it
-			name = next((f"{name}_{x}" for x in (resolution, "FHD") if isdir(join(skins, f"{name}_{x}"))), name)
-		folder = config.plugins.dreamplex.skinfolderpath.value
-		if not isdir(join(folder, name)):
-			folder = skins
-		return join(folder, name, "skin.xml"), join(folder, name, "params")
+		# without an own version the FHD one, enigma2 scales it; the HD one can be without a resolution
+		versions = [f"{name}_{resolution}", name] if resolution == "HD" else [f"{name}_{resolution}", f"{name}_FHD", name]
+		folders = [join(x, y) for y in versions for x in (config.plugins.dreamplex.skinfolderpath.value, skins)]
+		folder = next((x for x in folders if isdir(x)), join(skins, name))
+		return join(folder, "skin.xml"), join(folder, "params")
 
 	def checkSkin(self, name):
 		"""A skin with an error used to end in a crash of enigma2 while it opened

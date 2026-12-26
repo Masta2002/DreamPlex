@@ -106,6 +106,9 @@ class TestTheSkin(unittest.TestCase):
 		self.assertEqual(self.choose("BlueMod"), "BlueMod_FHD")
 		self.resolution = "HD"
 		self.assertEqual(self.choose("BlueMod"), "BlueMod")
+		self.addSkin(self.skins, "BlueMod_HD")
+		self.environment.loadedSkin = None
+		self.assertEqual(self.choose("BlueMod"), "BlueMod_HD")
 		self.assertIsNone(self.environment.skinProblem)
 
 	def testAnotherSkinWithoutARestart(self):

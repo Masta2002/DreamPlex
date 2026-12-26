@@ -8,6 +8,7 @@ V 3.0
 * Python 3 only
 * an installed plugin that is not used loads only its settings at the start of enigma2
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
+* the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin, in HD, FHD and WQHD
 * skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
 * player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)

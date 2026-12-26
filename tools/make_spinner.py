@@ -14,7 +14,6 @@ head to transparent at the tail, so there are no round end-caps that read as
 stray dots. One accent colour (the skin's amber #f0a30a); sizes match the
 skin.xml widgets (72 px HD, 108 px FHD). Drawn 4x and downsampled.
 """
-import math
 import os
 
 from PIL import Image, ImageDraw

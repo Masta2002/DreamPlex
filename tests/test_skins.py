@@ -17,6 +17,7 @@ helpers.setup_environment()
 from DreamPlex.DP_View import DP_View  # noqa: E402
 
 SKINS = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "skins")
+MADE = ("Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 LISTS = {"config", "content", "entryList", "filelist", "menu", "listview"}
 
 
@@ -45,7 +46,7 @@ class TestSkins(unittest.TestCase):
 							self.assertGreater(contrast, 4.5, f"{name} {screen.get('name')} {attribute}")
 
 	def testWqhd(self):
-		for name in ("default", "BlueMod"):
+		for name in ("default", "BlueMod") + MADE:
 			small, large = (parse(os.path.join(SKINS, f"{name}_{x}", "skin.xml")).getroot() for x in ("FHD", "WQHD"))
 			before, after = (list(x.iter()) for x in (small, large))
 			self.assertEqual(len(before), len(after))
@@ -59,9 +60,24 @@ class TestSkins(unittest.TestCase):
 				self.assertIn('resolution="WQHD"', handle.read())
 
 	def testNothingPointsToAnotherResolution(self):
-		for name in ("default_WQHD", "BlueMod_WQHD"):
-			with open(os.path.join(SKINS, name, "skin.xml"), encoding="utf-8") as handle:
-				self.assertEqual(re.findall(r"skins/\w+_FHD/", handle.read()), [])
+		for name in ["default_WQHD", "BlueMod_WQHD"] + [f"{x}_{y}" for x in MADE for y in ("HD", "WQHD")]:
+			for part in ("skin.xml", "params"):
+				with open(os.path.join(SKINS, name, part), encoding="utf-8") as handle:
+					self.assertEqual({x for x in re.findall(r"skins/[\w-]+_(\w+)/", handle.read())}, {name.rpartition("_")[2]}, name)
+
+	def testEveryPictureAndFontIsThere(self):
+		"""Also those in the folder of another skin."""
+		box = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/"
+		for name in sorted(os.listdir(SKINS)):
+			for part in ("skin.xml", "params"):
+				with open(os.path.join(SKINS, name, part), encoding="utf-8") as handle:
+					for path in set(re.findall(box + r"([^\",\s;]+\.\w+)", re.sub(r"<!--.*?-->", "", handle.read(), flags=re.S))):
+						self.assertTrue(os.path.isfile(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", path)), f"{name}/{part}: {path}")
+
+	def testEachSkinHasTheScreensOfTheDefaultOne(self):
+		screens = {name: {x.get("name") for x in root.iter("screen") if x.get("name").startswith("DPS_")} for name, root in self.eachSkin()}
+		for name, own in screens.items():
+			self.assertEqual(own, screens["default_FHD"], name)
 
 	def testThePicturesAreAllThere(self):
 		tables = {"codec": DP_View.CODEC_PIXMAPS, "sound": DP_View.SOUND_PIXMAPS, "resolution": DP_View.RESOLUTION_PIXMAPS, "rated": DP_View.RATED_PIXMAPS, "aspect": dict(DP_View.ASPECT_PIXMAPS)}

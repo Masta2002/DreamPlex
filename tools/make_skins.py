@@ -4,11 +4,13 @@
 
 - the icons that are only a word (TrueHD, DTS-HD, FLAC, PCM, 2.20), in the
   size of the ones next to them, and their entry at the end of "pixmaps"
-- default_WQHD and BlueMod_WQHD out of the FHD ones, at 4/3
+- the WQHD skins out of the FHD ones, at 4/3, and HD ones at 2/3 for those
+  that have none drawn by hand
 
-Run it after a change to an FHD skin. Do not edit the WQHD folders.
+Run it after a change to an FHD skin. Do not edit the folders it makes.
 """
 
+from concurrent.futures import ProcessPoolExecutor
 from os import listdir, makedirs
 from os.path import dirname, exists, isdir, join
 from re import compile as reCompile
@@ -29,12 +31,14 @@ ICONS = (
 	("audio-pcm", "audio-aac", "audio-flac", "PCM"),
 	("aspect-2.20", "aspect-2.35", "aspect-2.35", "2.20"),
 )
-WQHD = ("default", "BlueMod")
+MADE = ("Plex_Experience", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")  # HD and WQHD
+WQHD = ("default", "BlueMod") + MADE
+WIDTHS = {"HD": 1280, "WQHD": 2560}
 
 
 class SkinMaker:
 	def makeIcons(self):
-		for skin in sorted(listdir(SKINS)):
+		for skin in sorted(x for x in listdir(SKINS) if x.rpartition("_")[0] not in MADE):  # those have icons in other sizes
 			icons = join(SKINS, skin, "icons")
 			for name, like, x, text in ICONS:
 				source = join(icons, f"{like}-fs8.png")
@@ -61,15 +65,20 @@ class SkinMaker:
 		ImageDraw.Draw(image).text(((width - box[0] - box[2]) // 2, (height - box[1] - box[3]) // 2), text, font=font, fill="white", stroke_width=fontSize // 28)
 		return image.resize(size, Image.LANCZOS)
 
-	def makeWqhd(self, name):
-		source, target = join(SKINS, f"{name}_FHD"), join(SKINS, f"{name}_WQHD")
+	def __init__(self):
+		self.resolution, self.width = "WQHD", 2560
+
+	def make(self, name, resolution):
+		self.resolution, self.width = resolution, WIDTHS[resolution]
+		source, target = join(SKINS, f"{name}_FHD"), join(SKINS, f"{name}_{resolution}")
 		if isdir(target):
 			rmtree(target)
 		makedirs(target)
 		skin = self.read(join(source, "skin.xml"))
 		main, mark, summaries = skin.partition('<screen name="DreamPlexPlayerSummary"')  # the display keeps its size
 		main = self.scaleSkin(main)
-		main = reCompile(r'(<screen name="DPS_[^>]*?size="2560,1440")').sub(r'\1 resolution="2560,1440"', main)
+		size = f"{self.width},{self.width * 9 // 16}"
+		main = reCompile(rf'(<screen name="DPS_[^>]*?size="{size}")').sub(rf'\1 resolution="{size}"', main)
 		skin = self.useFolders(main + mark + summaries)
 		fromstring(skin)
 		self.write(join(target, "skin.xml"), skin)
@@ -79,7 +88,7 @@ class SkinMaker:
 		self.copyPictures(source, target)
 
 	def scale(self, value):
-		return str(round(int(value) * 4 / 3))
+		return str(round(int(value) * self.width / 1920))
 
 	def scalePair(self, match):
 		return f"{match[1]}{self.scale(match[2])}{match[3]}{self.scale(match[4])}"
@@ -96,10 +105,10 @@ class SkinMaker:
 
 	def scaleParams(self, content):
 		# without backdropVideoWidth/Height "FHD" the window of the backdrop would stay small
-		return reCompile(r'(\s(?:[a-zA-Z]*[hH]eight|[a-zA-Z]*[wW]idth|xCoord|yCoord)=")(-?\d+)').sub(self.scaleOne, content).replace('resolution="FHD"', 'resolution="WQHD"')
+		return reCompile(r'(\s(?:[a-zA-Z]*[hH]eight|[a-zA-Z]*[wW]idth|xCoord|yCoord)=")(-?\d+)').sub(self.scaleOne, content).replace('resolution="FHD"', f'resolution="{self.resolution}"')
 
 	def useFolders(self, content):
-		return reCompile(rf"/skins/({'|'.join(WQHD)})_FHD/").sub(r"/skins/\1_WQHD/", content)
+		return reCompile(rf"/skins/({'|'.join(WQHD)})_FHD/").sub(rf"/skins/\1_{self.resolution}/", content)
 
 	def copyPictures(self, source, target):
 		for name in sorted(listdir(source)):
@@ -107,14 +116,16 @@ class SkinMaker:
 			if isdir(path):
 				makedirs(join(target, name))
 				self.copyPictures(path, join(target, name))
-			elif name.endswith(".png"):
+			elif name.endswith((".png", ".jpg")):
 				self.scalePicture(path, join(target, name))
 
 	def scalePicture(self, source, target):
 		image = Image.open(source)
-		size = tuple(max(1, round(x * 4 / 3)) for x in image.size)
+		size = tuple(max(1, round(x * self.width / 1920)) for x in image.size)
 		if image.size == (1, 1):
 			copyfile(source, target)
+		elif target.endswith(".jpg"):
+			image.resize(size, Image.LANCZOS).save(target, quality=90, subsampling=0)
 		else:
 			# palette pictures with alpha: through RGBA, back to a palette of the same kind
 			scaled = image.convert("RGBA").resize(size, Image.LANCZOS)
@@ -134,5 +145,7 @@ class SkinMaker:
 if __name__ == "__main__":
 	maker = SkinMaker()
 	maker.makeIcons()
-	for x in WQHD:
-		maker.makeWqhd(x)
+	jobs = [(x, "WQHD") for x in WQHD] + [(x, "HD") for x in MADE]
+	with ProcessPoolExecutor(min(6, len(jobs))) as pool:
+		for x in [pool.submit(maker.make, *x) for x in jobs]:
+			x.result()
