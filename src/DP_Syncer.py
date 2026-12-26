@@ -43,25 +43,14 @@ from Components.ScrollLabel import ScrollLabel
 from Components.Pixmap import Pixmap
 
 
+# URLopener was removed in Python 3.14 (deprecated since 3.3) and both of the
+# old fallbacks pointed at the same removed symbol, so importing it took the
+# whole plugin - and, being an Autostart plugin, enigma2 itself - down on
+# OpenATV 8.0. Use the modern API, which exists on py2.7 as urllib2 too.
 try:
-	from urllib.request import URLopener
+	from urllib.request import urlopen, Request
 except ImportError:
-	try:
-		from urllib import URLopener
-	except ImportError:
-		from urllib.request import Request, urlopen
-
-		class URLopener:
-			def __init__(self):
-				self.addheaders = []
-
-			def addheader(self, name, value):
-				self.addheaders.append((name, value))
-
-			def retrieve(self, url, filename):
-				request = Request(url, headers=dict(self.addheaders))
-				with urlopen(request) as response, open(filename, "wb") as out_file:
-					out_file.write(response.read())
+	from urllib2 import urlopen, Request
 
 from Screens.Screen import Screen
 
@@ -610,7 +599,7 @@ g_mediaSyncerInfo = MediaSyncerInfo()
 
 class BackgroundMediaSyncer(Thread):
 
-	urllibInstance = None
+	downloadHeaders = None
 
 	def __init__(self):
 		Thread.__init__(self)
@@ -765,7 +754,7 @@ class BackgroundMediaSyncer(Thread):
 			from PIL import Image
 		except Exception as e:
 			printl("Error: " + str(e), self, "D")
-			self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s" % e)))
+			self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 			self.messagePump.send(0)
 			return
 
@@ -883,7 +872,7 @@ class BackgroundMediaSyncer(Thread):
 
 				except Exception as e:
 					printl("Error: " + str(e), self, "D")
-					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s" % e)))
+					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 					self.messagePump.send(0)
 		else:
 			msg_text = _("\n\nNo Files found. Nothing to do!")
@@ -996,6 +985,10 @@ class BackgroundMediaSyncer(Thread):
 		self.albumCount = 0
 
 		try:
+			if not self.sectionList:
+				# nothing was read, so nothing is done: say why, not "We did it"
+				raise Exception(self.plexInstance.getLastErrorMessage())
+
 			msg_text = _("\n\nFetching complete library data. This could take a while ...")
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
@@ -1020,7 +1013,7 @@ class BackgroundMediaSyncer(Thread):
 				self.messages.push((THREAD_FINISHED, _("We did it :-)")))
 
 		except Exception as e:
-			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close." % e)))
+			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close.") % e))
 		finally:
 			self.messagePump.send(0)
 
@@ -1143,7 +1136,7 @@ class BackgroundMediaSyncer(Thread):
 			msg_text = "\n" + str(myType) + " with ratingKey: " + str(media[1]["ratingKey"])
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
-			msg_text = _("title: " + encodeThat(media[1]["title"]))
+			msg_text = _("title: %s") % encodeThat(media[1]["title"])
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
 
@@ -1162,7 +1155,7 @@ class BackgroundMediaSyncer(Thread):
 
 				# check if backdrop exists
 				if fileExists(location):
-					msg_text = _("found backdrop - size(" + str(t_width) + "x" + str(t_height) + ")")
+					msg_text = _("found backdrop - size(%sx%s)") % (t_width, t_height)
 					self.messages.push((THREAD_WORKING, msg_text))
 					self.messagePump.send(0)
 					continue
@@ -1188,7 +1181,7 @@ class BackgroundMediaSyncer(Thread):
 
 				# check if poster exists
 				if fileExists(location):
-					msg_text = _("found poster - size(" + str(t_width) + "x" + str(t_height) + ")")
+					msg_text = _("found poster - size(%sx%s)") % (t_width, t_height)
 					self.messages.push((THREAD_WORKING, msg_text))
 					self.messagePump.send(0)
 					continue
@@ -1247,13 +1240,13 @@ class BackgroundMediaSyncer(Thread):
 		download_url = download_url.replace('&width=999&height=999', '&width=' + width + '&height=' + height)
 		printl("download url " + download_url, self, "D")
 
-		if self.urllibInstance is None:
+		if self.downloadHeaders is None:
 			server = self.plexInstance.getServerFromURL(download_url)
-			self.initUrllibInstance(server)
+			self.initDownloadHeaders(server)
 
 		printl("starting download", self, "D")
 		try:
-			self.urllibInstance.retrieve(download_url, location)
+			self.retrieveToFile(download_url, location)
 
 			msg_text = _("... success")
 			self.messages.push((THREAD_WORKING, msg_text))
@@ -1271,11 +1264,12 @@ class BackgroundMediaSyncer(Thread):
 	#===========================================================================
 	#
 	#===========================================================================
-	def initUrllibInstance(self, server):
+	def initDownloadHeaders(self, server):
 		printl("", self, "S")
 
-		# we establish the connection once here
-		self.urllibInstance = URLopener()
+		# we work out the headers once here (empty dict = none needed, but not
+		# None, so this only runs once)
+		self.downloadHeaders = {}
 
 		# we add headers only in special cases
 		connectionType = self.serverConfig.connectionType.value
@@ -1283,7 +1277,27 @@ class BackgroundMediaSyncer(Thread):
 
 		if connectionType == "2" or localAuth:
 			authHeader = self.plexInstance.get_hTokenForServer(server)
-			self.urllibInstance.addheader("X-Plex-Token", authHeader["X-Plex-Token"])
+			if authHeader:
+				self.downloadHeaders["X-Plex-Token"] = authHeader["X-Plex-Token"]
+
+		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def retrieveToFile(self, download_url, location):
+		"""Download a URL to a file, carrying the server token when needed.
+
+		Replaces URLopener.retrieve(), which no longer exists on Python 3.14.
+		"""
+		printl("", self, "S")
+
+		response = urlopen(Request(download_url, headers=self.downloadHeaders or {}))
+		try:
+			with open(location, "wb") as target:
+				target.write(response.read())
+		finally:
+			response.close()
 
 		printl("", self, "C")
 

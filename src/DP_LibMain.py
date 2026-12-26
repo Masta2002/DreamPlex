@@ -182,13 +182,14 @@ class DP_LibMain(Screen):
 			currentViewMode = None
 
 		# in this case we have to ask plex for sure too
-		if str(entryData.get('key')) != "all":
+		isWholeSection = str(entryData.get('key')) == "all"
+		if not isWholeSection:
 			source = "plex"
 
 		if forceUpdate:
 			source = "plex"
 
-		library, mediaContainer = self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate)
+		library, mediaContainer = self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate, isWholeSection)
 
 		printl("", self, "C")
 		return library, mediaContainer
@@ -196,14 +197,14 @@ class DP_LibMain(Screen):
 	#===========================================================================
 	#
 	#===========================================================================
-	def getLibraryData(self, source, url, nextViewMode, currentViewMode, uuid, forceUpdate=False):
+	def getLibraryData(self, source, url, nextViewMode, currentViewMode, uuid, forceUpdate=False, isWholeSection=False):
 		printl("", self, "S")
 
 		if config.plugins.dreamplex.useCache.value:
 			pickleFileExists = False
 			regeneratePickleFile = False
 			#noinspection PyAttributeOutsideInit
-			self.pickleName = "%s%s_%s.cache" % (config.plugins.dreamplex.cachefolderpath.value, uuid, nextViewMode)
+			self.pickleName = "%s%s_%s_all.cache" % (config.plugins.dreamplex.cachefolderpath.value, uuid, nextViewMode)
 			if os.path.exists(self.pickleName):
 				pickleFileExists = True
 
@@ -223,7 +224,8 @@ class DP_LibMain(Screen):
 				if forceUpdate:
 					regeneratePickleFile = True
 
-			if not pickleFileExists or regeneratePickleFile:
+			# "All" is read from this file: a search or the unwatched are not to be in it
+			if isWholeSection and (not pickleFileExists or regeneratePickleFile):
 				printl("pickleFileExists: " + str(pickleFileExists), self, "D")
 				printl("regeneratePickleFile: " + str(regeneratePickleFile), self, "D")
 				self.generateCacheForSection(library)
@@ -297,10 +299,18 @@ class DP_LibMain(Screen):
 		printl("", self, "S")
 
 		try:
-			pickleData = library
-			fd = open(self.pickleName, "wb")
-			pickle.dump(pickleData, fd, 2)  # pickle.HIGHEST_PROTOCOL
-			fd.close()
+			# up to 2.3.28 the file had no "_all" in its name, and what it held
+			# could be a search or the unwatched: it is not read any more
+			for name in (self.pickleName, self.pickleName[:-len("_all.cache")] + ".cache"):
+				if os.path.exists(name):
+					os.remove(name)
+
+			# a server that fails gives an empty list too, and the view closes on
+			# an empty list before it can be refreshed: ask again the next time
+			if library[0]:
+				fd = open(self.pickleName, "wb")
+				pickle.dump(library, fd, 2)  # pickle.HIGHEST_PROTOCOL
+				fd.close()
 		except Exception as e:
 			printl("Error while saving cache file: " + str(e), self, "D")
 
