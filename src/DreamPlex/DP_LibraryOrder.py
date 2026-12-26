@@ -53,7 +53,7 @@ class LibraryOrder:
 
 	def read(self, serverConfig):
 		"""@return: list of (name, whether it is hidden)"""
-		return [(x.removeprefix("-"), x.startswith("-")) for x in serverConfig.libraryOrder.value.split(",") if x]
+		return list({x.removeprefix("-"): x.startswith("-") for x in serverConfig.libraryOrder.value.split(",") if x}.items())
 
 	def sort(self, serverConfig, rows):
 		"""@return: list of (row, whether it is hidden), all of them"""

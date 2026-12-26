@@ -37,7 +37,7 @@ from skin import parseColor
 from .DPH_Singleton import Singleton
 from .DP_ViewFactory import translateValues
 
-from .__common__ import printl2 as printl, addNewScreen, closePlugin, getSkinResolution, getSkinHighlightedColor, getSkinNormalColor
+from .__common__ import printl2 as printl, addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor
 
 
 class DPH_ScreenHelper:
@@ -49,6 +49,8 @@ class DPH_ScreenHelper:
 	# MultiPixmap named "busy" with this many frames; keep the two in sync.
 	BUSY_FRAMES = 12
 	BUSY_INTERVAL_MS = 90
+	busyTimer = None
+	busyFrame = 0
 
 	def __init__(self, forceMiniTv=False):
 		self.stopLiveTvOnStartup = config.plugins.dreamplex.stopLiveTvOnStartup.value
@@ -64,7 +66,7 @@ class DPH_ScreenHelper:
 
 	def initMiniTv(self, width=None, height=None):
 		"""
-		the widht and height is in params files a param section on its own
+		the width and height is in params files a param section on its own
 		but for the views the settings located there for this reason
 		we have both ways.
 		"""
@@ -116,30 +118,10 @@ class DPH_ScreenHelper:
 	# no-op when the active skin does not ship the "busy" widget (external
 	# skins), so a text hint on the existing labels stays the universal
 	# fallback.
-	def getBusyWidget(self):
-		try:
-			if "busy" not in self:
-				return None
-			widget = self["busy"]
-			# widget declared in code but absent from this skin -> no instance
-			if getattr(widget, "instance", "n/a") is None:
-				return None
-			return widget
-		except Exception:
-			return None
-
-	def getBusyTextWidget(self):
-		# optional caption under the spinner; the screen sets its text, the
-		# helper only shows/hides it alongside the spinner
-		try:
-			if "busyText" not in self:
-				return None
-			widget = self["busyText"]
-			if getattr(widget, "instance", "n/a") is None:
-				return None
-			return widget
-		except Exception:
-			return None
+	def getBusyWidget(self, name="busy"):
+		"""@param name: "busyText" is the caption, the screen sets its text"""
+		widget = self[name] if name in self else None
+		return widget if getattr(widget, "instance", None) is not None else None
 
 	def startBusy(self):
 		widget = self.getBusyWidget()
@@ -147,66 +129,35 @@ class DPH_ScreenHelper:
 			printl("no busy widget in this skin", self, "D")
 			return
 
-		self._busyFrame = 0
+		if self.busyTimer is None:
+			self.busyTimer = eTimer()
+			self.busyTimer.callback.append(self.showNextBusyFrame)
 
-		if getattr(self, "_busyTimer", None) is None:
-			self._busyTimer = eTimer()
-			self._busyTimer.callback.append(self._busyTick)
-
-		try:
-			widget.setPixmapNum(0)
-			widget.show()
-		except Exception as e:
-			printl(f"could not show busy widget: {e}", self, "W")
-
-		caption = self.getBusyTextWidget()
+		self.busyFrame = 0
+		widget.setPixmapNum(0)
+		widget.show()
+		caption = self.getBusyWidget("busyText")
 		if caption is not None:
-			try:
-				caption.show()
-			except Exception:
-				pass
+			caption.show()
 
-		self._busyTimer.start(self.BUSY_INTERVAL_MS)
+		self.busyTimer.start(self.BUSY_INTERVAL_MS)
 
-	def _busyTick(self):
-		widget = self.getBusyWidget()
-		if widget is None:
-			return
-
-		self._busyFrame = (getattr(self, "_busyFrame", 0) + 1) % self.BUSY_FRAMES
-		try:
-			widget.setPixmapNum(self._busyFrame)
-		except Exception:
-			pass
-
-	def stopBusy(self):
-		timer = getattr(self, "_busyTimer", None)
-		if timer is not None:
-			try:
-				timer.stop()
-			except Exception:
-				pass
-
+	def showNextBusyFrame(self):
 		widget = self.getBusyWidget()
 		if widget is not None:
-			try:
-				widget.hide()
-			except Exception:
-				pass
+			self.busyFrame = (self.busyFrame + 1) % self.BUSY_FRAMES
+			widget.setPixmapNum(self.busyFrame)
 
-		caption = self.getBusyTextWidget()
-		if caption is not None:
-			try:
-				caption.hide()
-			except Exception:
-				pass
+	def stopBusy(self):
+		if self.busyTimer is not None:
+			self.busyTimer.stop()
+		for name in ("busy", "busyText"):
+			widget = self.getBusyWidget(name)
+			if widget is not None:
+				widget.hide()
 
 
 class DPH_PlexScreen:
-	def __init__(self):
-
-		self.skinResolution = getSkinResolution()
-
 	def setColorFunctionIcons(self):
 		for color in ("red", "green", "yellow", "blue"):
 			try:
@@ -279,6 +230,20 @@ class DPH_SettingsGroups:
 			names = [x[0][0] for x in self.getGroups()]
 			self.showGroup(names[(names.index(self.group) + step) % len(names)])
 
+	# in the list of the groups there is nothing to change. What follows a
+	# change is up to the on_change of the screen
+	def keyLeft(self):
+		if self.group is not None:
+			super().keyLeft()
+
+	def keyRight(self):
+		if self.group is not None:
+			super().keyRight()
+
+	def updateHelp(self):
+		current = self["config"].getCurrent()
+		self["help"].setText(current[2] if current else "")
+
 	def previousGroup(self):
 		self.moveGroup(-1)
 
@@ -298,10 +263,8 @@ class DPH_MultiColorFunctions:
 		return functionList[1] if functionList else False
 
 	def alterColorFunctionNames(self, level):
-		colorList = ["red", "green", "yellow", "blue"]
-
-		for color in colorList:
-			functionList = self.colorFunctionContainer[color][level]
+		for color, functions in self.colorFunctionContainer.items():
+			functionList = functions[level]
 
 			if functionList is not None:
 				# if it is not already visible we change this now
@@ -309,11 +272,10 @@ class DPH_MultiColorFunctions:
 					self[f"btn_{color}Text"].show()
 					self[f"btn_{color}"].show()
 
-				self[f"btn_{color}Text"].setText(self.colorFunctionContainer[color][level][0])
-			else:
-				if self[f"btn_{color}Text"].getVisible() == 1:
-					self[f"btn_{color}Text"].hide()
-					self[f"btn_{color}"].hide()
+				self[f"btn_{color}Text"].setText(functionList[0])
+			elif self[f"btn_{color}Text"].getVisible() == 1:
+				self[f"btn_{color}Text"].hide()
+				self[f"btn_{color}"].hide()
 
 	def setMultiLevelElements(self, levels):
 		self.levels = levels
@@ -446,16 +408,13 @@ class DPH_Filter(NumericalTextInput):
 
 			# we also have to reset the variable because this one is passed to player
 			self.listViewList = self.beforeFilterListViewList
-			# a new list starts at the top: the receiver's listbox keeps the old
-			# index, cut down to the new length, which landed on an arbitrary row -
-			# the last one, once RED had left the cursor deep in the whole list
+			# a new list starts at the top, the listbox would keep the old index
 			self["menu"].setIndex(0)
 		else:
 			# [:1], not [0]: an empty name would raise
 			matching = [x for x in self.beforeFilterListViewList if x[0][:1].upper() == self.onNumberKeyLastChar]
 
-			# a letter no entry starts with used to leave the menu empty; keep
-			# the list that was there instead
+			# with a letter no entry starts with the list stays
 			if matching:
 				self.listViewList = matching
 				self["menu"].setList(self.listViewList)

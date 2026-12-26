@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Busy-spinner helper (DPH_ScreenHelper.startBusy/stopBusy/_busyTick).
+"""Busy-spinner helper (DPH_ScreenHelper.startBusy/stopBusy/showNextBusyFrame).
 
 Now that network I/O runs off the enigma2 main loop the GUI stays alive, so
 the user needs a "working..." hint. The spinner is a MultiPixmap rotated by
@@ -59,9 +59,9 @@ class TestBusySpinner(unittest.TestCase):
 
 		self.assertTrue(w.shown)
 		self.assertEqual(w.nums[0], 0)
-		self.assertIsNotNone(host._busyTimer)
+		self.assertIsNotNone(host.busyTimer)
 		# the tick is wired as the timer callback
-		self.assertIn(host._busyTick, host._busyTimer.callback)
+		self.assertIn(host.showNextBusyFrame, host.busyTimer.callback)
 
 	def test_tick_advances_and_wraps_modulo_frames(self):
 		w = _FakePixmap()
@@ -70,7 +70,7 @@ class TestBusySpinner(unittest.TestCase):
 
 		seen = []
 		for _ in range(DPH_ScreenHelper.BUSY_FRAMES + 2):
-			host._busyTick()
+			host.showNextBusyFrame()
 			seen.append(w.nums[-1])
 
 		# advances 1,2,3,... then wraps back through 0
@@ -93,7 +93,7 @@ class TestBusySpinner(unittest.TestCase):
 
 		# must not raise, and must not invent a timer to fire later
 		host.startBusy()
-		host._busyTick()
+		host.showNextBusyFrame()
 		host.stopBusy()
 
 		self.assertIsNone(host.getBusyWidget())
@@ -131,7 +131,7 @@ class TestBusySpinner(unittest.TestCase):
 
 		host.startBusy()   # must not raise
 		host.stopBusy()
-		self.assertIsNone(host.getBusyTextWidget())
+		self.assertIsNone(host.getBusyWidget("busyText"))
 
 
 if __name__ == "__main__":

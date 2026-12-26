@@ -103,7 +103,6 @@ class _Menu(server_menu.DPS_ServerMenu):
 		self.g_horizontal_menu = horizontal
 		if horizontal:
 			self.setHorMenuElements(depth=2)
-			self.translateNames()
 		self.getInitialData()
 
 	def __contains__(self, name):

@@ -36,7 +36,6 @@ from . import _  # _ is translation
 class DPS_PathSelector(Screen, DPH_PlexScreen):
 	def __init__(self, session, initDir, myType):
 		Screen.__init__(self, session)
-		DPH_PlexScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
 

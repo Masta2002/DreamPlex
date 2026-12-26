@@ -166,7 +166,7 @@ def startPlayback(data, stopPlaybackFirst=False):
 		stopPlayback()
 	else:
 		globalvars.nextTitle = None
-		globalvars.liveTv = globalvars.global_session.nav.getCurrentlyPlayingServiceReference()
+		globalvars.liveTv = globalvars.global_session.nav.getCurrentlyPlayingServiceOrGroup()
 		openPlayer(data)
 
 

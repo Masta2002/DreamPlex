@@ -35,29 +35,17 @@ class DPH_HorizontalMenu:
 	def setHorMenuElements(self, depth):
 		self.depth = depth
 
-		self.setRangeList()
-
 		highlighted = parseColor(self.highlightedColor)
 		normal = parseColor(self.normalColor)
 
-		for i in self.rangeList:
-			self[str(i)] = MultiColorLabel()
-			self[str(i)].foreColors = [highlighted, normal]
-			self[str(i)].show()
+		for i in range(-depth, depth + 1):
+			name = self.getName(i)
+			self[name] = MultiColorLabel()
+			self[name].foreColors = [highlighted, normal]
+			self[name].show()
 
-	def setRangeList(self):
-		rangeList = []
-		for i in range(1, (self.depth + 1)):
-			rangeList.append(f"-{i}")
-			rangeList.append(f"+{i}")
-
-		rangeList.append("0")
-
-		self.rangeList = rangeList
-
-	def translateNames(self):
-		for i in self.rangeList:
-			self.translatePositionToName(int(i), str(i))
+	def getName(self, position):
+		return f"{position:+d}" if position else "0"
 
 	def refreshOrientationHorMenu(self, value=None):
 		printl(f"value: {value}", self, "D")
@@ -70,22 +58,12 @@ class DPH_HorizontalMenu:
 		content = self["menu"].list
 		count = len(content)
 		for i in range(-self.depth, self.depth + 1) if count else ():
-			self[self.translatePositionToName(i)].setText(content[(self["menu"].index + i) % count][0])
+			self[self.getName(i)].setText(content[(self["menu"].index + i) % count][0])
 		if not count:
-			self[self.translatePositionToName(0)].setText(_("no Data"))
-		self[self.translatePositionToName(0)].setForegroundColorNum(0)
+			self["0"].setText(_("no Data"))
+		self["0"].setForegroundColorNum(0)
 
 		self.hideUnusedElementsFromMenu(count)
-
-		return True
-
-	_translatePositionToName = {}
-
-	def translatePositionToName(self, name, value=None):
-		if value is None:
-			return self._translatePositionToName[name]
-		else:
-			self._translatePositionToName[name] = value
 
 	def initMenu(self):
 		tree = Singleton().getSkinParamsInstance()

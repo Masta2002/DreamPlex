@@ -29,16 +29,14 @@ class DPS_ViewMusic(DP_View):
 
 	fromDirectory = False  # the tracks of a folder, not of an album
 
-	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
-		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
+	def __init__(self, session, libraryName, loadLibraryFnc, viewParams):
+		DP_View.__init__(self, session, libraryName, loadLibraryFnc, viewParams)
 
 		self.setTitle(_("Music"))
 
 	def _refresh(self):
 		# we use this for filtermode at startup
 		self.filterableContent = True
-
-		self.setMediaFunctions()
 
 		kind = self.details["type"]
 		self.changePoster = self.changeBackdrop = kind in ("album", "artist")
@@ -77,8 +75,7 @@ class DPS_ViewMusic(DP_View):
 		self.getPictureInformationToLoad()
 
 	def onLeave(self):
-		# first we have to turn off filtermode or the keypress that is needed to refresh function names will be interpreted as filter action
-		self.toggleFilterMode(quit=True)
+		self.endFilterMode()  # before, the keys belong to the filter
 
 		super().onLeave()
 
@@ -90,8 +87,8 @@ class DPS_ViewMusic(DP_View):
 				self.onKey4()
 
 	def onEnter(self):
-		# first we have to turn off filtermode or the keypress that is needed to refresh function names will be interpreted as filter action
-		self.toggleFilterMode(quit=True)
+		self.endFilterMode()  # before, the keys belong to the filter
 
-		self.fromDirectory = self.isFolder
+		if self.tagType != "Track":  # else the player opens and the list stays
+			self.fromDirectory = self.isFolder
 		super().onEnter()

@@ -71,7 +71,7 @@ def _films(titles):
 def _library():
 	"""The methods of DP_LibMain: the module cannot be imported here, it pulls
 	in the player and InfoBarGenerics."""
-	namespace = {"os": os, "pickle": pickle, "Singleton": Singleton, "config": helpers.get_config(), "printl": lambda *args: None}
+	namespace = {"exists": os.path.exists, "remove": os.remove, "dump": pickle.dump, "load": pickle.load, "Singleton": Singleton, "config": helpers.get_config(), "printl": lambda *args: None}
 	methods = _compile_methods(LIB_MAIN, _class_node(LIB_MAIN, "DP_LibMain"), namespace)
 	del methods["__init__"]
 	return type("_Library", (object,), methods)()

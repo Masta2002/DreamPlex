@@ -158,7 +158,7 @@ class TestTheServers(_Case):
 		helpers.make_server_config(name="Home", host="192.0.2.7", port=32400)
 		entry = helpers.make_server_config(name="Cabin", port=32400)
 		entry.connectionType.value, entry.dns.value, entry.state.value = "1", "plex.example", False
-		rows = _bare(server.DPS_Server).builEntryList()
+		rows = _bare(server.DPS_Server).buildEntryList()
 		self.assertEqual([x[:4] for x in rows], [("Home", "192.0.2.7", "32400", _("yes")), ("Cabin", "plex.example", "32400", _("no"))])
 
 	def test_the_keys_on_an_empty_list(self):
@@ -227,7 +227,7 @@ class TestTheMainMenu(_Case):
 		screen.okbuttonClick()
 		main_menu._Config.plugins.dreamplex.Entries.append(main_menu._ServerConfig("Cabin", False))
 		screen.cancel()
-		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
+		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "System", "Live TV", "About"])
 		self.assertEqual(screen["menu"].getCurrent()[0], "System")
 
 	def test_back_from_the_system_menu_its_line_is_selected(self):
@@ -254,8 +254,6 @@ class TestTheHorizontalMenu(unittest.TestCase):
 			depth = 2
 
 		menu = Menu({x: _Widget() for x in ("0", "-1", "-2", "+1", "+2", "menu")})
-		menu.setRangeList()
-		menu.translateNames()
 		for count, shown in ((0, ""), (1, ""), (2, "+1"), (3, "-1 +1"), (4, "-1 +1 +2"), (5, "-2 -1 +1 +2"), (9, "-2 -1 +1 +2")):
 			menu["menu"].list = [(str(x),) for x in range(count)]
 			menu.refreshOrientationHorMenu(0)

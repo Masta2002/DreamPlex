@@ -27,53 +27,23 @@ gPlugins = []
 
 
 def registerPlugin(plugin):
-	ps = []
-	if type(plugin) is list:
-		ps = plugin
-	else:
-		ps.append(plugin)
-	for p in ps:
-		if p not in gPlugins:
-			printl(f"registered: name={p.name} where={p.where}", "__plugin__::registerPlugin", "D")
-			gPlugins.append(p)
-
-
-def getPlugins(where=None):
-	if where is None:
-		return gPlugins
-	else:
-		plist = []
-		for plugin in gPlugins:
-			if plugin.where == where:
-				plist.append(plugin)
-
-		plist.sort(key=lambda x: x.weight)
-		printl(str(plist), "__plugin__::getPlugins", "D")
-
-		return plist
+	printl(f"registered: name={plugin.name} where={plugin.where}", "__plugin__::registerPlugin", "D")
+	gPlugins.append(plugin)
 
 
 def getPlugin(pid, where):
-	for plugin in gPlugins:
-		if plugin.pid == pid and plugin.where == where:
-
-			printl(f"plugin found ... {plugin}", "__plugin__::getPlugin", "D")
-			return plugin
-
-	return None
+	return next((x for x in gPlugins if x.pid == pid and x.where == where), None)
 
 
 class Plugin:
 	# constants
 	MENU_SERVER = 1
-	MENU_MAIN = 2
 	MENU_PICTURES = 3
 	MENU_MUSIC = 4
 	MENU_MOVIES = 5
 	MENU_TVSHOWS = 6
 	MENU_SYSTEM = 7
 	MENU_FILTER = 8
-	MENU_CHANNELS = 9
 	MENU_MIXED = 10
 	MENU_SERVERFILTER = 11
 
@@ -87,10 +57,7 @@ class Plugin:
 	def __init__(self, pid, name=None, desc=None, start=None, where=None, fnc=None):
 		self.pid = pid
 		self.name = name
-		if desc is None:
-			self.desc = self.name
-		else:
-			self.desc = desc
+		self.desc = name if desc is None else desc
 		self.start = start
 		self.fnc = fnc
 		self.where = where

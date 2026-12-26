@@ -24,7 +24,7 @@ import unittest
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 MAIN_MENU = os.path.join(SRC, "DP_MainMenu.py")
 
-MENU_SERVER, MENU_MAIN, MENU_SYSTEM = 1, 2, 7
+MENU_SERVER, MENU_SYSTEM = 1, 7
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -64,7 +64,6 @@ class _Config(object):
 
 class _Plugin(object):
 	MENU_SERVER = MENU_SERVER
-	MENU_MAIN = MENU_MAIN
 	MENU_SYSTEM = MENU_SYSTEM
 
 
@@ -191,7 +190,6 @@ def _make_menu(servers, allowOverride=True):
 	# what finishLayout does with the list, and the onShown that follows it
 	screen.getServerList(screen.allowOverride)
 	screen["menu"].setList(screen.mainMenuList)
-	screen.menu_main_list = screen["menu"].list
 	screen.checkSelectionOverride()
 	return screen
 
@@ -222,7 +220,7 @@ class TestOpeningThePlugin(MainMenuTestCase):
 	def test_a_server_switched_off_is_not_entered(self):
 		screen = _make_menu([_ServerConfig("Cabin", True, state=False)])
 		self.assertEqual(screen.entered, [])
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["System", "LiveTv", "About"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["System", "Live TV", "About"])
 
 	def test_a_menu_opened_without_the_automatic_entry_enters_nothing(self):
 		screen = _make_menu([_ServerConfig("Cabin", True)], allowOverride=False)
@@ -236,7 +234,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "System check", "Backdrops", "Delete stored pictures"])
 		screen.cancel()
 		self.assertEqual(screen.left, [], "EXIT in the System menu closed the plugin")
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "System", "Live TV", "About"])
 
 	def _menu(self):
 		screen = _make_menu([_ServerConfig("Home", False), _ServerConfig("Cabin", True)])

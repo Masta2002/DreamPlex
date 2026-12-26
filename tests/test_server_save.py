@@ -268,7 +268,7 @@ class TestTheBlueKey(_Case):
 		self.plextv.answers[(SIGN_IN, None)] = '<user id="7" authenticationToken="new"/>'
 		self.press(myplexToken="old")
 		self.answer()
-		self.says("new \nfor the user:\nsomeone \nwith the id:\n7")
+		self.says("Signed in to plex.tv as someone.")
 		self.assertEqual((self.writes, self.entry.myplexToken.value), (["edited"], "new"))
 
 	def test_out_of_reach_with_a_token_and_without(self):
@@ -306,7 +306,7 @@ class TestTheYellowKey(_Case):
 		self.plextv.answers[(SIGN_IN, None)] = '<user id="7" authenticationToken="token"/>'
 		self.plextv.answers[(SERVERS, "token")] = '<MediaContainer><Server localAddresses="127.0.0.1" accessToken="here"/></MediaContainer>'
 		self.press()
-		self.ends("here \nfor the user:\nsomeone")
+		self.ends("The local token of someone is stored.")
 		self.assertEqual(self.entry.myplexLocalToken.value, "here")
 
 	def test_plex_tv_out_of_reach_with_a_token_and_without(self):
@@ -353,7 +353,7 @@ class TestANewServer(_Case):
 		self.plextv.answers[(SIGN_IN, None)] = '<user id="7" authenticationToken="token"/>'
 		self.open(newmode=1, myplexToken="old", myplexUsername="someone", myplexPassword="made up").keyBlue()
 		self.answer()
-		self.says("token")
+		self.says("Signed in to plex.tv as someone.")
 		self.assertEqual(self.count.value, 6)
 
 	def test_one_that_was_there_does_not(self):

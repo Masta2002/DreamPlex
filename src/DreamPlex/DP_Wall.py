@@ -301,7 +301,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
-		self["key_blue"] = StaticText(_("Other view"))
+		self["key_blue"] = StaticText(_("Other view") if isLibrary else "")
 		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions"], {
 			"ok": self.keyOk,
 			"cancel": self.keyCancel,
@@ -476,8 +476,9 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 			self["info"].setText(titleTexts.getInfo(entry[1]))
 
 	def keyView(self):
-		self.remember()
-		self.close((1, ))  # DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW
+		if self.isLibrary:
+			self.remember()
+			self.close((1, ))  # DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW
 
 	def keyCancel(self):
 		self.remember()

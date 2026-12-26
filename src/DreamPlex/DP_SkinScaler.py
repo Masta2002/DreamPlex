@@ -17,6 +17,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from importlib.util import find_spec
 from os import makedirs, stat
 from os.path import basename, dirname, isfile, join
 from re import compile as reCompile
@@ -34,7 +35,7 @@ class SkinScaler:
 	made again after a restart of the receiver.
 
 	positions, sizes, fonts: other numbers, also in the templates of the lists,
-	    where enigma2 does not scale itself
+	where enigma2 does not scale itself
 	SVG: another width and height, enigma2 draws it sharp in any size
 	small pictures: scaled here, as enigma2 does not scale those in lists and bars
 	large pictures: enigma2 scales them while it draws, that costs no time here"""
@@ -76,7 +77,7 @@ class SkinScaler:
 			svgFactor = self.getSvgFactor()
 			if made in self.WIDTHS and (made != resolution or svgFactor != 1):
 				result = self.getCopy(files, params, made, resolution, svgFactor)
-		except OSError as error:  # no such skin, or the memory is full
+		except (OSError, ValueError) as error:  # no such skin, not UTF-8, or the memory is full
 			printl(f"{files[0]} is not scaled: {error}", self, "E")
 		return result
 
@@ -85,14 +86,16 @@ class SkinScaler:
 		folder = join(self.FOLDER, f"{basename(dirname(files[0]))}_{resolution}")
 		copy = join(folder, "skin.xml") if isOwn else files[0], join(folder, "params")
 		done = join(folder, "done")
-		stamp = f"{__version__} {svgFactor} {[stat(x).st_mtime for x in files]}"
+		stamp = f"{__version__} {svgFactor} {find_spec('PIL') is not None} {[stat(x).st_mtime for x in files]}"
 		if not isfile(done) or self.read(done) != stamp:
 			self.factor = self.WIDTHS[resolution] / self.WIDTHS[made]
 			rmtree(self.FOLDER, ignore_errors=True)
 			makedirs(folder)
 			skin = self.scaleSkin(self.read(files[0]), resolution) if isOwn else ""
 			params = self.RESOLUTION.sub(rf"\g<1>{resolution}", self.PARAMS.sub(self.scaleNumber, params))
-			pictures = self.scalePictures(self.getPictures(skin) | self.getPictures(params), folder, svgFactor)
+			# scale="0" forbids enigma2 to do it
+			fixed = {y for x in self.ELEMENT.findall(skin) if ' scale="0"' in x for y in self.getPictures(x)}
+			pictures = self.scalePictures(self.getPictures(skin) | self.getPictures(params), folder, svgFactor, fixed)
 			if isOwn:
 				self.write(copy[0], self.ELEMENT.sub(lambda x: self.useScale(x[0], pictures), skin), pictures)
 			self.write(copy[1], params, pictures)
@@ -120,8 +123,9 @@ class SkinScaler:
 	def getPictures(self, content):
 		return {x.strip() for match in self.PICTURE.finditer(content) for x in match[1].split(",")}
 
-	def scalePictures(self, names, folder, svgFactor):
-		"""@return: the names of the copies, None for a picture enigma2 scales"""
+	def scalePictures(self, names, folder, svgFactor, fixed=()):
+		"""@param fixed: those that are scaled here, however large they are
+		@return: the names of the copies, None for a picture enigma2 scales"""
 		try:
 			from PIL import Image  # only needed here, and not on every box
 		except ImportError:
@@ -134,7 +138,7 @@ class SkinScaler:
 				self.scaleSvg(name, target, svgFactor)
 				pictures[name] = target
 			elif self.factor != 1:
-				pictures[name] = target if Image and self.scalePicture(Image, name, target) else None
+				pictures[name] = target if Image and self.scalePicture(Image, name, target, name in fixed) else None
 		return pictures
 
 	def scaleSvg(self, source, target, svgFactor):
@@ -144,17 +148,21 @@ class SkinScaler:
 
 		self.write(target, self.SVG_SIZE.sub(setSize, self.read(source), count=1))
 
-	def scalePicture(self, Image, source, target):
+	def scalePicture(self, Image, source, target, isFixed):
 		"""@return: False for a large one, enigma2 scales it"""
-		with Image.open(source) as image:
-			isSmall = image.width * image.height < self.LARGE
-			if isSmall:
-				size = tuple(max(1, round(x * self.factor)) for x in image.size)
-				if source.endswith(".jpg"):
-					image.convert("RGB").resize(size, Image.LANCZOS).save(target, quality=90, subsampling=0)
-				else:
-					image.convert("RGBA").resize(size, Image.LANCZOS).save(target, compress_level=1)
-		return isSmall
+		isScaled = False
+		try:
+			with Image.open(source) as image:
+				if isFixed or image.width * image.height < self.LARGE:
+					size = tuple(max(1, round(x * self.factor)) for x in image.size)
+					if source.endswith(".jpg"):
+						image.convert("RGB").resize(size, Image.LANCZOS).save(target, quality=90, subsampling=0)
+					else:
+						image.convert("RGBA").resize(size, Image.LANCZOS).save(target, compress_level=1)
+					isScaled = True
+		except (OSError, ValueError, SyntaxError) as error:  # that is what Pillow says to a damaged one
+			printl(f"{source}: {error}", self, "W")
+		return isScaled
 
 	def useScale(self, element, pictures):
 		names = self.getPictures(element)

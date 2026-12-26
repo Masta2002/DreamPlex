@@ -123,6 +123,9 @@ class _View(object):
 	def __getitem__(self, name):
 		return self.widgets[name]
 
+	def setColorFunction(self, color, level, functionList):
+		self.blueText = functionList[0]
+
 	def initPlaybackMode(self):
 		return VIEW_METHODS["initPlaybackMode"](self)
 

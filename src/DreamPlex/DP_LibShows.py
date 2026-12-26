@@ -22,19 +22,14 @@ You should have received a copy of the GNU General Public License
 """
 from .DP_LibMain import DP_LibMain
 
-from .__common__ import printl2 as printl
-
 
 class DP_LibShows(DP_LibMain):
-	def __init__(self, session, initalEntryData):
-		self.initalEntryData = initalEntryData
-		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
-
-		DP_LibMain.__init__(self, session, "shows")
+	libraryName = "shows"
+	defaultView = "defaultShowView"
 
 	def loadLibrary(self, entryData=None, forceUpdate=False):
 		if entryData is None:
-			entryData = self.initalEntryData
+			entryData = self.initialEntryData
 
 		if entryData.get("key") in ("onDeck", "recentlyViewed", "newest", "recentlyAdded"):
 			entryData["nextViewMode"] = "ShowEpisodesDirect"

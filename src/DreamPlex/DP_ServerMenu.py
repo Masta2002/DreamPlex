@@ -75,7 +75,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	# rows, also before the first answer and when none comes: the keys work on it
 	g_serverDataMenu = beforeFilterListViewList = []
 	plexInstance = None
-	selectionOverride = None
 	menuStep = 0  # how many steps we made, to restore the navigation data
 	isHomeUser = False
 	hero = None
@@ -92,14 +91,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		DPH_Screen.__init__(self, session)
 		DPH_ScreenHelper.__init__(self)
 		DPH_Filter.__init__(self)
-		DPH_PlexScreen.__init__(self)
 
 		self.filterKeys = {}  # menuStep: the library whose menu is shown there, see LibraryMemory
 		self.currentMenuDataDict = {}  # menuStep: the list of it
 		self.libraryRows = {}  # menuStep: the list as the server sent it, with what is hidden
 		self.currentIndexDict = {}  # menuStep: the row OK was pressed on
-		self.selectionOverride = None
-		self.session = session
 
 		self.g_serverConfig = g_serverConfig
 		self.plexInstance = Singleton().getPlexInstance()
@@ -111,7 +107,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
-			self.translateNames()
 
 		self["title"] = StaticText()
 
@@ -148,8 +143,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.onClose.append(self.stopBusy)
 
 		self.onLayoutFinish.append(self.finishLayout)
-		# getInitialData loads asynchronously now; the steps that need the
-		# data (menu_main_list, selection override) run in its callback
 		self.onLayoutFinish.append(self.getInitialData)
 
 	def finishLayout(self):
@@ -173,13 +166,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				self["text_HomeUser"].setText(self.g_serverConfig.myplexTokenUsername.value)
 
 	def getInitialData(self):
-		# the follow-up steps need the data, so they run in the callback
 		self.getServerData(initialLoad=True)
 
 	def finishInitialData(self):
-		# save the mainMenuList for later usage
-		self.menu_main_list = self["menu"].list
-
 		if self.g_horizontal_menu:
 			# init horizontal menu
 			self.refreshOrientationHorMenu(0)
@@ -188,14 +177,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.userWasAsked = True
 			self.userIsRequired = True  # nobody gets in as the last user by pressing EXIT
 			self.displayOptionsMenu()
-		else:
-			self.checkSelectionOverride()
-
-	def checkSelectionOverride(self):
-		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
-
-		if self.selectionOverride is not None:
-			self.okbuttonClick()
 
 	def onKeyRed(self):
 		from .DP_Syncer import DPS_Syncer  # only for those who sync
@@ -323,7 +304,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		user, message = result or (None, None)
 
 		if user is None:
-			# we get all the restriction data from plex and not from the local server this means that if we ar not connected no data is coming to check, means no restction
 			self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, message or _("No accessToken! Check plex.tv connection and plexPass status."), MessageBox.TYPE_INFO)
 		else:
 			myId, title, token, accessToken = user
@@ -373,21 +353,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self.currentMenuDataDict[self.menuStep] = self.g_serverDataMenu
 
-		# first of all we save the data from the current step
-		self.currentIndexDict[self.menuStep] = self["menu"].getIndex()
+		# EXIT brings the whole list back, also when only the entries of a letter are shown now
+		selection = self["menu"].getCurrent()
+		self.currentIndexDict[self.menuStep] = next((index for index, x in enumerate(self.g_serverDataMenu) if x is selection), 0)
 
-		# now we increase the step value because we go to the next step
 		self.menuStep += 1
 		printl(f"menuStep: {self.menuStep}", self, "D")
-
-		# this is used to step in directly into a server when there is only one entry in the serverlist
-		if self.selectionOverride is not None:
-			selection = self.selectionOverride
-
-			# because we change the screen we have to unset the information to be able to return to main menu
-			self.selectionOverride = None
-		else:
-			selection = self["menu"].getCurrent()
 
 		printl(f"selection = {selection}", self, "D")
 
@@ -412,9 +383,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 			else:
 				printl("selected entry is executable", self, "D")
-				self.mediaType = selection[2]
-				printl(f"mediaType: {self.mediaType}", self, "D")
-
 				entryData = selection[3]
 				printl(f"entryData: {entryData}", self, "D")
 
@@ -473,10 +441,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl("we are startable ...", self, "D")
 			self.session.openWithCallback(self.myCallback, self.selectedEntry.start, entryData)
 
-		elif self.selectedEntry.fnc is not None:
-			printl("we are a function ...", self, "D")
-			self.selectedEntry.fnc(self.session)
-
 		if config.plugins.dreamplex.showFilter.value:
 			self.selectedEntry = Plugin.MENU_FILTER  # we overwrite this now to handle correct menu jumps with exit/cancel button
 
@@ -511,8 +475,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				self.refreshOrientationHorMenu(+1)
 			else:
 				self["menu"].pageDown()
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "W")
+		except AttributeError:  # the list of an older image has no pages
 			self["menu"].selectNext()
 
 	def left(self):
@@ -523,8 +486,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				self.refreshOrientationHorMenu(-1)
 			else:
 				self["menu"].pageUp()
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "W")
+		except AttributeError:
 			self["menu"].selectPrevious()
 
 	def exit(self):
@@ -576,7 +538,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			if self.pendingLoad is not load:
 				printl("EXIT dropped this request, its answer is ignored", self, "D")
 				return
-			self.pendingLoad = None  # before: the first list may press OK by itself
+			self.pendingLoad = None
 			self.onServerDataReady(serverData, error, initialLoad)
 
 		self.startBusy()
@@ -659,5 +621,4 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.refreshMenu()
 
 	def showNoDataMessage(self):
-		text = self.plexInstance.getLastErrorMessage()
-		self.session.open(MessageBox, _("\n%s") % text, MessageBox.TYPE_INFO)
+		self.session.open(MessageBox, f"\n{self.plexInstance.getLastErrorMessage()}", MessageBox.TYPE_INFO)

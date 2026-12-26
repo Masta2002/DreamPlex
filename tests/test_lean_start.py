@@ -116,7 +116,7 @@ class TestTheSkin(unittest.TestCase):
 	def testTheChoices(self):
 		open(os.path.join(self.root, "SCOPE_SKIN", "Metrix", "skin_dreamplex.xml"), "w").close()
 		self.environment.initSkinChoices()
-		self.assertEqual(config.plugins.dreamplex.skin.choices, ["BlueMod", "HighRes", "Plex_Experience", "default", "~Metrix"])
+		self.assertEqual(config.plugins.dreamplex.skin.choices, ["default", "BlueMod", "HighRes", "Plex_Experience", "~Metrix"])
 
 	def testTheResolutionOfTheBox(self):
 		self.assertEqual(self.choose("BlueMod"), "BlueMod_FHD")

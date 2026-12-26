@@ -233,13 +233,6 @@ class TestOkBeforeTheAnswer(_Case):
 				menu.press("ok")
 				self.assertEqual(len(self.pending), 1)
 
-	def test_the_entry_picked_beforehand_is_still_opened(self):
-		for horizontal in (False, True):
-			menu = self.new_menu(horizontal)
-			menu.selectionOverride = (_("Movies"), server_menu.Plugin.MENU_MOVIES, "movieEntry", {})
-			self.run_oldest()
-			self.assertEqual((len(self.pending), menu.menuStep), (1, 1))
-
 
 class TestTheTitle(_Case):
 

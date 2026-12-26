@@ -146,7 +146,7 @@ class _Screen(dict):
 		self.serverConfig = type("Entry", (object,), {"loadExtraData": _Value("1")})
 		# the player
 		self.listViewList, self.currentIndex, self.playerData = [_Widget.current], 0, {}
-		self.playbackMode = "0"
+		self.playbackMode, self.execing = "0", True
 		# the Home users
 		self.username = "me"
 

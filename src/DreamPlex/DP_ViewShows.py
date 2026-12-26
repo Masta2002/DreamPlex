@@ -33,12 +33,10 @@ class DPS_ViewShows(DP_View):
 	parentSeasonId = None
 	grandparentTitle = None
 
-	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
-		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
+	def __init__(self, session, libraryName, loadLibraryFnc, viewParams):
+		DP_View.__init__(self, session, libraryName, loadLibraryFnc, viewParams)
 
 		self.setTitle(_("Shows"))
-
-		self.playTheme = config.plugins.dreamplex.playTheme.value
 
 	def _refresh(self):
 		# for all view steps
@@ -47,7 +45,6 @@ class DPS_ViewShows(DP_View):
 		self["shortDescription"].setText(self.details.get("summary", " "))
 
 		self.setDuration()
-		self.setMediaFunctions()
 
 		if self.details["currentViewMode"] == "ShowShows":
 			printl("is ShowShows", self, "D")
@@ -70,7 +67,7 @@ class DPS_ViewShows(DP_View):
 			self.resetBackdrop = True
 
 			# if we are a show an if playtheme is enabled we start playback here
-			if self.playTheme and "theme" in self.details:
+			if config.plugins.dreamplex.playTheme.value and "theme" in self.details:
 				self.startThemePlayback()
 
 			if self.tagType != self.lastTagType:
@@ -149,14 +146,7 @@ class DPS_ViewShows(DP_View):
 			self.resetPoster = False
 			self.resetBackdrop = False
 
-			if not self.fastScroll or self.showMedia:
-				# handle all pixmaps
-				self.handlePopularityPixmaps()
-				self.handleCodecPixmaps()
-				self.handleAspectPixmaps()
-				self.handleResolutionPixmaps()
-				self.handleSoundPixmaps()
-				self.handleSoundChannelsPixmaps()
+			self.showMediaPixmaps()
 
 			if self.tagType != self.lastTagType:
 				self.showMediaFunctions()

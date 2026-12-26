@@ -27,7 +27,6 @@ import re
 import ssl
 import datetime
 import shutil
-import math
 import time
 import uuid
 import glob
@@ -54,7 +53,6 @@ from xml.etree import ElementTree as etree
 # CONSTANTS
 skinAuthors = ""
 skinResolution = "HD"
-skinDebugMode = False
 skinHighlightedColor = "#e69405"
 skinSelectedColor = "#e69405"
 skinNormalColor = "#ffffff"
@@ -65,8 +63,9 @@ STARTING_MESSAGE = ">>>>>>>>>>"
 CLOSING_MESSAGE = "<<<<<<<<<<"
 
 SECRET_PATTERNS = (
-	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc
-	re.compile(r"((?:token|password)[\"']?\s*[=:]\s*b?[\"']?)(?!None\b)([^\s\"'&<>,}]+)", re.IGNORECASE),
+	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
+	re.compile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", re.IGNORECASE),
+	re.compile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", re.IGNORECASE),  # of the Home users
 	re.compile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
 	re.compile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
 )
@@ -97,23 +96,14 @@ def getSslContext(host):
 	return sslContexts[verified]
 
 
-def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
+def printl2(string, parent=None, dmode="D", obfuscate=False):
 	"""
 	@param string: hand big objects over as they are, their text is made only if the log is on
-	@param parent:
-	@param dmode: default = "U" undefined
-							"E" shows error
-							"W" shows warning
-							"I" shows important information to have better overview if something really happening or not
-							"D" shows additional debug information for better debugging
-							"S" shows started functions/classes etc.
-							"C" shows closing functions/classes etc.
-	@return: none
+	@param parent: the object it is about, or a text
+	@param dmode: E error, W warning, I important information, D for debugging, S start and C end of something
 	"""
 
-	debugMode = config.plugins.dreamplex.debugMode.value
-
-	if debugMode:
+	if config.plugins.dreamplex.debugMode.value:
 
 		string = maskSecrets(string)
 
@@ -123,51 +113,15 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 			string = f"{head}{sep}********" if sep else "********"
 
 		if parent is None:
-			out = str(string)
+			out = string
+		elif isinstance(parent, str):
+			out = f"{parent} -> {string}"
 		else:
-			classname = str(parent.__class__).rsplit(".", 1)
-			if len(classname) == 2:
-				classname = classname[1]
-				classname = classname.rstrip("\'>")
-				classname += "::"
-				out = f"{classname}{sys._getframe(1).f_code.co_name} -> {string}"
-			else:
-				out = f"{parent} -> {string}"
+			out = f"{type(parent).__name__}::{sys._getframe(1).f_code.co_name} -> {string}"
+		out += {"S": STARTING_MESSAGE, "C": CLOSING_MESSAGE}.get(dmode, "")
 
-		if dmode == "E":
-			print(f"[DreamPlex] E  {out}")
-			logFile.write(dmode, out)
-
-		elif dmode == "W":
-			print(f"[DreamPlex] W  {out}")
-			logFile.write(dmode, out)
-
-		elif dmode == "I":
-			print(f"[DreamPlex] I  {out}")
-			logFile.write(dmode, out)
-
-		elif dmode == "D":
-			print(f"[DreamPlex] D  {out}")
-			logFile.write(dmode, out)
-
-		elif dmode == "S":
-			print(f"[DreamPlex] S  {out}{STARTING_MESSAGE}")
-			logFile.write(dmode, out + STARTING_MESSAGE)
-
-		elif dmode == "C":
-			print(f"[DreamPlex] C  {out}{CLOSING_MESSAGE}")
-			logFile.write(dmode, out + CLOSING_MESSAGE)
-
-		elif dmode == "U":
-			print(f"[DreamPlex] U  specify me!!!!!  {out}")
-			logFile.write(dmode, out)
-
-		elif dmode == "X":
-			print(f"[DreamPlex] D  {out}")
-			logFile.write(dmode, out)
-
-		else:
-			print(f"[DreamPlex] OLD CHARACTER CHANGE ME !!!!!  {out}")
+		print(f"[DreamPlex] {dmode}  {out}")
+		logFile.write(dmode, out)
 
 
 def isScreenClosed(screen):
@@ -424,10 +378,6 @@ def getSkinNormalColor():
 	return skinNormalColor
 
 
-def getSkinDebugMode():
-	return skinDebugMode
-
-
 def getSkinResolution():
 	return skinResolution
 
@@ -490,7 +440,7 @@ class LogFile:
 
 	def write(self, dmode, out):
 		"""
-		@param dmode: E, W, S, H, A, C, I
+		@param dmode: see printl2()
 		@param out: message string
 		"""
 		if config.plugins.dreamplex.writeDebugFile.value:
@@ -730,7 +680,6 @@ def isMissingVideoSinkError(message, root=""):
 def loadSkinParams():
 	global skinAuthors
 	global skinResolution
-	global skinDebugMode
 	global skinHighlightedColor
 	global skinSelectedColor
 	global skinNormalColor
@@ -740,7 +689,6 @@ def loadSkinParams():
 	for skinParams in tree.findall('skinParams'):
 		skinAuthors = str(skinParams.get('skinner'))
 		skinResolution = str(skinParams.get('resolution'))
-		skinDebugMode = str(skinParams.get('debugMode'))
 		skinHighlightedColor = str(skinParams.get('highlighted'))
 		skinSelectedColor = skinParams.get('selected', skinHighlightedColor)
 		skinNormalColor = str(skinParams.get('normal'))
@@ -792,9 +740,8 @@ def getUUID():
 def newPlaybackId():
 	"""Fresh id for ONE playback, used as X-Plex-Session-Identifier.
 
-	getUUID() identifies the box for as long as the plugin runs; this one
-	has to change with every media started, because the server keys the
-	session it shows in its dashboard on it.
+	getUUID() identifies the box; this one has to change with every media
+	started, because the server keys the session in its dashboard on it.
 	"""
 	return str(uuid.uuid4())
 
@@ -871,7 +818,7 @@ def checkXmlFile(location):
 
 		try:
 			printl2("xml file not found, generating ...", "__common__::checkXmlFile", "D")
-			with open(location, "a") as writefile:
+			with open(location, "a", encoding="utf-8") as writefile:
 				writefile.write("<xml></xml>")
 				printl2("writing xml file done", "__common__::checkXmlFile", "D")
 
@@ -938,7 +885,11 @@ def durationToTime(duration):
 	m, s = divmod(int(duration) // 1000, 60)
 	h, m = divmod(m, 60)
 
-	return "%d:%02d:%02d" % (h, m, s)
+	return f"{h}:{m:02d}:{s:02d}"
+
+
+def getIpText(blocks):
+	return ".".join(str(x) for x in blocks)
 
 
 def isAtHome(address):
@@ -965,15 +916,9 @@ def convertSize(size):
 	if size <= 0:
 		return '0 B'
 
-	# the exponent is computed on bytes, so the table must start at bytes -
-	# otherwise every unit is shifted one step up (GB shown as TB)
-	size_name = ("B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB")
-	i = int(math.floor(math.log(size, 1024)))
-	i = min(i, len(size_name) - 1)
-	p = math.pow(1024, i)
-	s = round(size / p, 2)
-
-	return f"{s} {size_name[i]}"
+	units = ("B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB")
+	exponent = min((size.bit_length() - 1) // 10, len(units) - 1)
+	return f"{round(size / 1024 ** exponent, 2)} {units[exponent]}"
 
 
 def buildMediaChoiceName(items):
@@ -1002,11 +947,8 @@ def buildMediaChoiceName(items):
 	if len(items) > 8 and items[8]:
 		versionBits.append(f"{items[8]}")
 	if versionBits:
-		try:
-			if items[3]:
-				versionBits.append(convertSize(int(items[3])))
-		except Exception:
-			pass
+		if items[3]:
+			versionBits.append(convertSize(items[3]))
 		name = f"[{' / '.join(versionBits)}]  {name}"
 
 	return name
@@ -1035,14 +977,14 @@ def loadPicture(filename):
 	if filename is None:
 		return ptr
 
-	if filename[-4:] == ".png":
+	if filename.endswith(".png"):
 		ptr = loadPNG(filename)
-	elif filename[-4:] == ".jpg":
+	elif filename.endswith(".jpg"):
 		ptr = loadJPG(filename)
 		if not ptr:
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
-	elif filename[-4:] == ".svg":
+	elif filename.endswith(".svg"):
 		ptr = loadSVG(filename)
 	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
 	return ptr
@@ -1064,7 +1006,7 @@ def saveLiveTv(currentService):
 
 
 def getLiveTv():
-	printl2(f"liveTv: {liveTv}", "__common__::restoreLiveTv", "D")
+	printl2(f"liveTv: {liveTv}", "__common__::getLiveTv", "D")
 
 	return liveTv
 
@@ -1081,7 +1023,6 @@ def closePlugin(session):
 			try:
 				screen.close()
 			except Exception:
-				# only the screen on top can be closed, the others stay in the list
 				continue
 		screens.remove(screen)  # else every opening of the plugin kept its screens in memory
 	session.nav.playService(getLiveTv())

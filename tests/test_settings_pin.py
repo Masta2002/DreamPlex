@@ -26,6 +26,10 @@ try:
 except ImportError:  # direct invocation from the tests directory
 	import helpers
 
+helpers.setup_environment()
+
+from DreamPlex.DPH_ScreenHelper import DPH_SettingsGroups  # noqa: E402
+
 SERVER = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Server.py")
 
 
@@ -64,7 +68,7 @@ def _open_settings(protected=True, pin=1234):
 	with open(SERVER, "rb") as handle:
 		tree = ast.parse(handle.read(), filename=SERVER)
 	cls = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "DPS_ServerConfig"][0]
-	names = ("checkForPinUsage", "askForPin", "keyLeft", "keyRight")
+	names = ("checkForPinUsage", "askForPin")
 	module = ast.parse("")
 	module.body = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in names]
 	assert len(module.body) == len(names), "a method was renamed or is gone"
@@ -72,7 +76,7 @@ def _open_settings(protected=True, pin=1234):
 		"InputBox": "InputBox", "MessageBox": _MessageBox, "Input": _Input}
 	exec(compile(module, SERVER, "exec"), scope)
 
-	class _Screen(_ConfigListScreen):
+	class _Screen(DPH_SettingsGroups, _ConfigListScreen):
 		authenticated = False
 		is_open = True
 		settings_shown = False

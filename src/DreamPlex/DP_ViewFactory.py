@@ -20,214 +20,90 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import copy
-from Screens.MessageBox import MessageBox
-
-from Tools import Notifications
-from Components.config import config, configfile
-
 from .DPH_Singleton import Singleton
 
-from .__common__ import printl2 as printl, getSkinDebugMode
+from .__common__ import printl2 as printl
 from . import _  # _ is translation
 
 # only shown with "show 'Details'"
 MEDIA_DETAILS = ("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")
 
+DIRECTORY_ELEMENTS = ("pagination", "total", "title", "tag", "shortDescription")
 
-def getDefaultCineElementsList():
-	elementsList = ["pagination", "total", "backdrop", "poster", "writer", "resolution", "cast", "audio", "info",
-			"aspect", "codec", "rated", "title", "grandparentTitle", "tag", "shortDescription", "subtitles", "director",
-			"genre", "year", "duration", "rating_stars", "sound", "soundchannels", "leafCount", "unviewedLeafCount", "viewedLeafCount",
-			"videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio",
-			"videoResolution", "audioCodec", "file", "childCount", "studio"]
+# what a folder does not have
+TITLE_ELEMENTS = (
+	"backdrop", "poster", "writer", "resolution", "cast", "audio", "info", "aspect", "codec", "rated", "grandparentTitle", "subtitles", "director",
+	"genre", "year", "duration", "rating_stars", "sound", "soundchannels", "leafCount", "unviewedLeafCount", "viewedLeafCount", "childCount", "studio"
+) + MEDIA_DETAILS
 
-	return elementsList
+# each view in the params of a skin needs them
+SETTINGS = (
+	"itemsPerPage", "screen", "backdropVideos", "name", "backdropVideoHeight", "backdropVideoWidth",
+	"posterHeight", "posterWidth", "backdropHeight", "backdropWidth", "miniTv", "type"
+)
 
+MOVIE_HIDDEN = ("grandparentTitle", "childCount", "leafCount", "unviewedLeafCount", "viewedLeafCount") + MEDIA_DETAILS
+SHOW_HIDDEN = ("subtitles", "audio", "director", "writer", "cast", "codec", "aspect", "resolution", "rated", "sound", "soundchannels") + MEDIA_DETAILS
+MUSIC_HIDDEN = (
+	"subtitles", "audio", "year", "duration", "childCount", "writer", "director", "cast", "leafCount", "unviewedLeafCount", "viewedLeafCount",
+	"genre", "studio"
+) + MEDIA_DETAILS
 
-def getDefaultDirectoryElementsList():
-	elementsList = ["pagination", "total", "title", "tag", "shortDescription"]
-
-	return elementsList
-
-
-def getNoneDirectoryElements():
-	directoryElementsList = getDefaultDirectoryElementsList()
-	return [x for x in getDefaultCineElementsList() if x not in directoryElementsList]
-
-
-def getDefaultSettingsList():
-	settingsList = ["itemsPerPage", "apiLevel", "screen", "backdropVideos", "name", "backdropVideoHeight", "backdropVideoWidth", "posterHeight", "posterWidth", "backdropHeight", "backdropWidth", "miniTv", "type"]
-
-	return settingsList
+# library: name in the params of the skin, module, what is hidden at first
+VIEWS = {
+	"movies": ("movieView", "DP_ViewMovies", MOVIE_HIDDEN),
+	"mixed": ("movieView", "DP_ViewMixed", MOVIE_HIDDEN),
+	"shows": ("showView", "DP_ViewShows", SHOW_HIDDEN),
+	"music": ("musicView", "DP_ViewMusic", MUSIC_HIDDEN)
+}
 
 
 def getViews(libraryName):
-	"""
-	@return: availableViewList
-	"""
+	"""@return: list of (name, module, params) of the views in the skin"""
+	viewName, module, hidden = VIEWS[libraryName]
+	views = []
+	for view in Singleton().getSkinParamsInstance().findall(viewName):
+		params = {
+			"settings": {x: translateValues(view.get(x)) for x in SETTINGS},
+			"elements": {x: {"visible": x not in hidden} for x in DIRECTORY_ELEMENTS + TITLE_ELEMENTS},
+			"subViews": {x.get("name"): getSubViewElements(x) for x in view.findall("subView")}
+		}
+		views.append((str(view.get("name")), module, params))
+	return views
 
-	if libraryName == "movies":
-		availableViewList = getViewsFromSkinParams("movieView")
 
-	elif libraryName == "mixed":
-		availableViewList = getViewsFromSkinParams("mixedView")
-
-	elif libraryName == "shows":
-		availableViewList = getViewsFromSkinParams("showView")
-
-	elif libraryName == "music":
-		availableViewList = getViewsFromSkinParams("musicView")
-
-	else:
-		availableViewList = ()
-
-	return availableViewList
+def getSubViewElements(subView):
+	return {x.get("name"): {key: translateValues(value) for key, value in x.items() if key != "name"} for x in subView.findall("element")}
 
 
 def getAllViews(libraryName):
 	"""Those of the skin, and the walls that need nothing of it. Without music, covers are square."""
-	views = list(getViews(libraryName))
-	if libraryName in ("movies", "shows", "mixed"):
+	views = getViews(libraryName)
+	if libraryName != "music":
 		views.append((_("Poster wall"), "DP_Wall", None))
 	if libraryName == "shows":
 		views.append((_("Banners"), "DP_BannerWall", None))
-	if libraryName in ("movies", "shows", "mixed"):  # at the end, the settings hold the number of a view
+	if libraryName != "music":  # at the end, the settings hold the number of a view
 		views.append((_("Details with covers"), "DP_CoverWall", None))
 	return views
 
 
-def getViewsFromSkinParams(myType):
-	tree = Singleton().getSkinParamsInstance()
-
-	availableViewList = []
-
-	if myType == "movieView":
-		myFile = "DP_ViewMovies"
-		defaultParams = getMovieViewDefaults()
-
-	elif myType == "mixedView":
-		myFile = "DP_ViewMixed"
-		defaultParams = getMovieViewDefaults()
-		# todo maybe we extend for our own definition
-		# we rewrite to movieView because we use it for now as reference
-		myType = "movieView"
-
-	elif myType == "showView":
-		myFile = "DP_ViewShows"
-		defaultParams = getShowViewDefaults()
-
-	elif myType == "musicView":
-		myFile = "DP_ViewMusic"
-		defaultParams = getMusicViewDefaults()
-
-	else:
-		raise ValueError(f"unknown kind of view: {myType}")
-
-	for view in tree.findall(myType):
-		# lets copy params to new alterable variable
-		currentParams = copy.deepcopy(defaultParams)
-
-		useMe, subViewDict = getSubViewParams(view)
-		if useMe:
-			currentParams["subViews"] = subViewDict
-
-		name = str(view.get("name"))
-		printl(f"viewMe:{view}", "DP_ViewFactory::getViewsFromSkinParams", "D")
-
-		# settings
-		settings = defaultParams["settings"]
-		for setting in settings:
-			# check if there are params that we have to override
-			value = view.get(setting, None)
-
-			# check if this value is mandatory
-			# if we are mandatory we stop here
-			if defaultParams["settings"][setting] == "mandatory" and value is None:
-				skinDebugMode = translateValues(getSkinDebugMode())
-				if config.plugins.dreamplex.skin.value != "default" and not skinDebugMode:
-					config.plugins.dreamplex.skin.value = "default"
-					config.plugins.dreamplex.skin.save()
-					configfile.save()
-					Notifications.AddNotification(MessageBox, _("DreamPlex crashed due to a skin error!\nSwitching back to default in settings.\n"), type=MessageBox.TYPE_INFO, timeout=10)
-				else:
-					raise ValueError(f"{setting} is missing in {myType} {name} of the skin")
-			else:
-				currentParams["settings"][setting] = translateValues(value)
-
-		view = (name, myFile, currentParams)
-
-		availableViewList.append(view)
-
-	return availableViewList
-
-
-def getSubViewParams(tree):
-	useMe = False
-	myDict = {}
-
-	for view in tree.findall("subView"):
-		useMe = True
-		subViewName = view.get("name", None)
-		myDictParams = {}
-
-		if subViewName is not None:  # we do this for compatibility with oe16 with python 2.7
-			for element in view.findall("element"):
-				name = element.get("name")
-				myDictParams[name] = {}
-
-				params = element.attrib
-
-				for key, value in params.items():
-					translatedValue = translateValues(value)
-
-					if key != "name":
-						myDictParams[name][key] = translatedValue
-
-		myDict[subViewName] = myDictParams
-
-	return useMe, myDict
-
-
-def getViewDefaults(hiddenElements):
-	# mandatory settings have to be in the params of the skin
-	return {
-		"settings": dict.fromkeys(getDefaultSettingsList(), "mandatory"),
-		"elements": {x: {"visible": x not in hiddenElements} for x in getDefaultCineElementsList()}
-	}
-
-
-def getMovieViewDefaults():
-	return getViewDefaults(("grandparentTitle", "childCount", "leafCount", "unviewedLeafCount", "viewedLeafCount") + MEDIA_DETAILS)
-
-
-def getShowViewDefaults():
-	return getViewDefaults(("subtitles", "audio", "director", "writer", "cast", "codec", "aspect", "resolution", "rated", "sound", "soundchannels") + MEDIA_DETAILS)
-
-
-def getMusicViewDefaults():
-	return getViewDefaults(("subtitles", "audio", "year", "duration", "childCount", "writer", "director", "cast", "leafCount", "unviewedLeafCount", "viewedLeafCount", "genre", "studio") + MEDIA_DETAILS)
+def getMissingSetting(params):
+	"""@return: what a view in the params of a skin lacks, or None"""
+	for viewName in dict.fromkeys(x[0] for x in VIEWS.values()):
+		for view in params.findall(viewName):
+			missing = [x for x in SETTINGS if view.get(x) is None]
+			if missing:
+				return f"{viewName} {view.get('name')}: {', '.join(missing)}"
+	return None
 
 
 def translateValues(value):
-	# translate xml value to real true or false
-	if value == "true" or value == "True":
-		value = True
-
-	if value == "false" or value == "False":
-		value = False
-
-	return value
+	"""The values of the xml are texts."""
+	return {"true": True, "True": True, "false": False, "False": False}.get(value, value)
 
 
 def getGuiElements():
-	tree = Singleton().getSkinParamsInstance()
-
-	guiElements = {}
-	for guiElement in tree.findall('guiElement'):
-		name = str(guiElement.get('name'))
-		path = str(guiElement.get('path'))
-		guiElements[name] = path
-
+	guiElements = {str(x.get("name")): str(x.get("path")) for x in Singleton().getSkinParamsInstance().findall("guiElement")}
 	printl(f"guiElements: {guiElements}", "DP_ViewFactory::getGuiElements", "D")
 	return guiElements

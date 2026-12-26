@@ -38,12 +38,14 @@ from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_WOL import wake_on_lan
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen
 
-from .__common__ import printl2 as printl, runInThread, testPlexConnectivity, getLiveTv, saveLiveTv
+from .__common__ import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
 
 class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
+
+	WAKE_PACKETS = 3  # one can get lost
 
 	g_horizontal_menu = False
 
@@ -62,11 +64,8 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self.allowOverride = allowOverride
 
-		self.selectionOverride = None
-		self.session = session
-
-		# save liveTvData
-		saveLiveTv(self.session.nav.getCurrentlyPlayingServiceReference())
+		# the channel, not the one of its alternatives that is tuned: else it would be zapped again at the end
+		saveLiveTv(self.session.nav.getCurrentlyPlayingServiceOrGroup())
 
 		self.initScreen("main_menu")
 		self.initMenu()
@@ -74,7 +73,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
-			self.translateNames()
 
 		self["title"] = StaticText()
 
@@ -108,9 +106,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		# now that our mainMenuList is populated we set the list element
 		self["menu"].setList(self.mainMenuList)
 
-		# save the mainMenuList for later usage
-		self.menu_main_list = self["menu"].list
-
 		self.refreshMenu()
 
 	def okbuttonClick(self):
@@ -139,16 +134,10 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			if type(self.selectedEntry) is int:
 				printl("selected entry is int", self, "D")
 
-				if self.selectedEntry == Plugin.MENU_MAIN:
-					printl("found Plugin.MENU_MAIN", self, "D")
-					self["menu"].setList(self.menu_main_list)
-					self["menu"].setIndex(0)
-
-				elif self.selectedEntry == Plugin.MENU_SERVER:
+				if self.selectedEntry == Plugin.MENU_SERVER:
 					printl("found Plugin.MENU_SERVER", self, "D")
 
 					self.g_serverConfig = selection[3]
-					# now that we know the server we establish global plexInstance
 					self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.g_serverConfig))
 
 					# check if server is reachable
@@ -210,8 +199,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				self.refreshOrientationHorMenu(+1)
 			else:
 				self["menu"].pageDown()
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "W")
+		except AttributeError:  # the list of an older image has no pages
 			self["menu"].selectNext()
 
 	def left(self):
@@ -220,12 +208,10 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 				self.refreshOrientationHorMenu(-1)
 			else:
 				self["menu"].pageUp()
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "W")
+		except AttributeError:
 			self["menu"].selectPrevious()
 
 	def exit(self):
-		# we call here explict to avoid memory blocking if there are still something
 		self.closePlugin()
 
 	def restart(self):
@@ -246,10 +232,9 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			# the next OK opened that server whatever the cursor was on
 			self.getServerList(False)
 
-			self.menu_main_list = self.mainMenuList
-			self["menu"].setList(self.menu_main_list)
+			self["menu"].setList(self.mainMenuList)
 			# else the list stays at the line of the System menu
-			self["menu"].setIndex(next((x for x, entry in enumerate(self.menu_main_list) if entry[1] == Plugin.MENU_SYSTEM), 0))
+			self["menu"].setIndex(next((x for x, entry in enumerate(self.mainMenuList) if entry[1] == Plugin.MENU_SYSTEM), 0))
 			self.nextExitIsQuit = True
 			self.refreshMenu()
 
@@ -257,21 +242,15 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
 
-	def Error(self, error):
-		self.session.open(MessageBox, _("UNEXPECTED ERROR:") + f"\n{error}", MessageBox.TYPE_INFO)
-
 	def getSettingsMenu(self):
-		mainMenuList = []
-
-		mainMenuList.append((_("Settings"), "DPS_Settings", "settingsEntry"))
-		mainMenuList.append((_("Server"), "DPS_Server", "settingsEntry"))
-		mainMenuList.append((_("System check"), "DPS_SystemCheck", "settingsEntry"))
-		mainMenuList.append((_("Backdrops"), "DPS_Syncer", "settingsEntry"))
-		mainMenuList.append((_("Delete stored pictures"), "CleanUp", "settingsEntry"))
-
 		self.nextExitIsQuit = False
-
-		return mainMenuList
+		return [
+			(_("Settings"), "DPS_Settings", "settingsEntry"),
+			(_("Server"), "DPS_Server", "settingsEntry"),
+			(_("System check"), "DPS_SystemCheck", "settingsEntry"),
+			(_("Backdrops"), "DPS_Syncer", "settingsEntry"),
+			(_("Delete stored pictures"), "CleanUp", "settingsEntry")
+		]
 
 	def checkSelectionOverride(self):
 		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
@@ -280,24 +259,17 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.okbuttonClick()
 
 	def getServerList(self, allowOverride=True):
-			self.mainMenuList = []
+		self.mainMenuList = []
+		for serverConfig in config.plugins.dreamplex.Entries:
+			if serverConfig.state.value:
+				entry = (serverConfig.name.value, Plugin.MENU_SERVER, "serverEntry", serverConfig)
+				self.mainMenuList.append(entry)
+				if serverConfig.autostart.value and allowOverride:
+					self.selectionOverride = entry
 
-			# add servers to list
-			for serverConfig in config.plugins.dreamplex.Entries:
-
-				# only add the server if state is active
-				if serverConfig.state.value:
-					serverName = serverConfig.name.value
-
-					self.mainMenuList.append((serverName, Plugin.MENU_SERVER, "serverEntry", serverConfig))
-
-					# automatically enter the server if wanted
-					if serverConfig.autostart.value and allowOverride:
-						self.selectionOverride = [serverName, Plugin.MENU_SERVER, "serverEntry", serverConfig]
-
-			self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
-			self.mainMenuList.append((_("LiveTv"), "LiveTv", "LiveTv"))
-			self.mainMenuList.append((_("About"), "DPS_About", "aboutEntry"))
+		self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
+		self.mainMenuList.append((_("Live TV"), "LiveTv", "LiveTv"))
+		self.mainMenuList.append((_("About"), "DPS_About", "aboutEntry"))
 
 	def checkServerState(self):
 		self.g_wolon = self.g_serverConfig.wol.value
@@ -308,10 +280,8 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.onServerChecked(connectionType, True)
 		else:
 			if connectionType == "0":
-				address = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value), int(self.g_serverConfig.port.value)
+				address = getIpText(self.g_serverConfig.ip.value), int(self.g_serverConfig.port.value)
 			else:
-				# the address the library found for the name and will talk to. A third
-				# party's site (google.com, until now) says nothing about a server at home
 				address = self.plexInstance.g_host, int(self.plexInstance.serverConfig_port)
 
 			# a server that is off takes seconds to say nothing
@@ -321,20 +291,13 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	def onServerChecked(self, connectionType, isOnline):
 		self.serverCheck = None
 
+		printl(f"the server answers: {isOnline}", self, "I")
 		if isOnline:
-			stateText = "Online"
-		else:
-			stateText = "Offline"
-
-		printl(f"Plexserver State: {stateText}", self, "I")
-		if not isOnline:
-			if self.g_wolon and connectionType == "0":
-				self.showWakeMessage()
-
-			else:
-				self.showOfflineMessage()
-		else:
 			self.session.open(DPS_ServerMenu, self.g_serverConfig)
+		elif self.g_wolon and connectionType == "0":
+			self.showWakeMessage()
+		else:
+			self.showOfflineMessage()
 
 	def startServerMenu(self, answer):
 		printl(f"answer: {answer}", self, "D")
@@ -343,10 +306,6 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 			self.checkServerState()
 
 	def showWakeMessage(self):
-		# the delay has to stay OUT of _(): building the msgid by concatenation
-		# put the number inside it, so it never matched the catalogue and this
-		# message always came out in English. And it no longer promises a
-		# spinner - there is none on this path.
 		message = _("Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings.") % self.g_woldelay
 
 		self.session.openWithCallback(self.executeWakeOnLan, MessageBox, message, MessageBox.TYPE_YESNO)
@@ -356,36 +315,21 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 	def executeWakeOnLan(self, confirm):
 		if confirm:
-			# User said 'yes'
-			printl(f"Wake On LAN: {self.g_wolon}", self, "D")
-
-			for i in range(1, 12):
-				if self.g_wakeserver != "":
-					try:
-						printl(f"Waking server {i} with MAC: {self.g_wakeserver}", self, "D")
-						broadcastIp = "%d.%d.%d.255" % (self.g_serverConfig.ip.value[0], self.g_serverConfig.ip.value[1], self.g_serverConfig.ip.value[2])
-						printl(f"broadcast ip: {broadcastIp}", self, "D")
-						wake_on_lan(self.g_wakeserver, broadcastIp)
-					except ValueError:
-						printl(f"Incorrect MAC address format for server {i}", self, "D")
-					except Exception as e:
-						printl(f"WOL Error: {e}", self, "D")
-			self.sleepNow()
+			broadcastIp = getIpText([*self.g_serverConfig.ip.value[:3], 255])
+			printl(f"waking {self.g_wakeserver} over {broadcastIp}", self, "D")
+			try:
+				for x in range(self.WAKE_PACKETS):
+					wake_on_lan(self.g_wakeserver, broadcastIp)
+				self.sleepNow()
+			except ValueError:
+				self.session.open(MessageBox, _("Wake on LAN needs the MAC address of the server, this is none: %s") % (self.g_wakeserver or "-"), MessageBox.TYPE_ERROR)
+			except OSError as error:
+				self.session.open(MessageBox, str(error), MessageBox.TYPE_ERROR)
 		else:
-			# User said 'no'
 			self.refreshMenu()
 
 	def sleepNow(self):
-		"""Wait for the server to come up, WITHOUT freezing the GUI.
-
-		This runs on the enigma2 main loop (it is the callback chain of a
-		MessageBox), so the time.sleep() that used to be here blocked
-		everything for `wol_delay` seconds - 60 by default and up to 180.
-		That is long enough for the image's hang detector to kill enigma2,
-		which is exactly what synchronous waits were doing before they were
-		moved off the main loop. A timer waits just as well and the GUI
-		stays alive meanwhile.
-		"""
+		"""Waits for the server to come up."""
 
 		delay = int(self.g_woldelay)
 		printl(f"waiting {delay} s for the server, without blocking", self, "I")

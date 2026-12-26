@@ -1127,9 +1127,9 @@ class PlexLibrary(Screen):
 		self.needsSignIn = self.serverConfig_myplexToken == ""
 
 		printl(f"plex.tvUrl: {self.g_myplex_url}", self, "D")
-		printl(f"plex.tv_username: {self.g_myplex_username}", self, "D", True, 10)
-		printl(f"plex.tv_password: {self.g_myplex_password}", self, "D", True, 6)
-		printl(f"plex.tv_token: {self.serverConfig_myplexToken}", self, "D", True, 6)
+		printl(f"plex.tv_username: {self.g_myplex_username}", self, "D", True)
+		printl(f"plex.tv_password: {self.g_myplex_password}", self, "D", True)
+		printl(f"plex.tv_token: {self.serverConfig_myplexToken}", self, "D", True)
 
 	def signIn(self, again=False):
 		"""
@@ -1432,7 +1432,7 @@ class PlexLibrary(Screen):
 		"""
 
 		token = details.get('token', None)
-		printl(f"token: {token}", self, "D", True, 8)
+		printl(f"token: {token}", self, "D", True)
 		if url_format:
 			if token is not None:
 				return f"{prefix}X-Plex-Token={token}"
@@ -1508,7 +1508,7 @@ class PlexLibrary(Screen):
 			self.serverConfig_myplexToken = token
 			callOnMainLoop(self.storeMyPlexToken, token, myId)
 
-		printl(f"token: {token}", self, "D", True, 8)
+		printl(f"token: {token}", self, "D", True)
 		printl(f"id: {myId}", self, "D")
 		return token
 

@@ -22,12 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from .DP_LibMain import DP_LibMain
 
-from .__common__ import printl2 as printl
-
 
 class DP_LibMixed(DP_LibMain):
-	def __init__(self, session, initalEntryData):
-		self.initalEntryData = initalEntryData
-		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
-
-		DP_LibMain.__init__(self, session, "mixed")
+	libraryName = "mixed"
+	defaultView = "defaultMixedView"

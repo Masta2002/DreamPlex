@@ -20,50 +20,38 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import os
-
-import pickle
-from Screens.Screen import Screen
+from os import remove
+from os.path import exists
+from pickle import dump, load
 
 from Components.config import config
-
-from .DP_ViewFactory import getAllViews
-from .DP_View import DP_View
+from Screens.Screen import Screen
 
 from .DP_Memory import libraryMemory
-
+from .DP_View import DP_View
+from .DP_ViewFactory import getAllViews
 from .DPH_Singleton import Singleton
-
 from .__common__ import printl2 as printl
 
 
 class DP_LibMain(Screen):
-	def __init__(self, session, libraryName):
-		printl(f"libraryName: {libraryName}", self, "D")
+	libraryName = ""
+	defaultView = None  # the setting for the view it begins with
+
+	def __init__(self, session, initialEntryData):
+		self.initialEntryData = initialEntryData
+		printl(f"initialEntryData: {self.initialEntryData}", self, "D")
 
 		Screen.__init__(self, session)
-		self._libraryName = libraryName
 
-		self._views = getAllViews(libraryName)
-
-		if self._libraryName == "movies":
-			self.currentViewIndex = int(config.plugins.dreamplex.defaultMovieView.value)
-
-		elif self._libraryName == "shows":
-			self.currentViewIndex = int(config.plugins.dreamplex.defaultShowView.value)
-
-		elif self._libraryName == "music":
-			self.currentViewIndex = int(config.plugins.dreamplex.defaultMusicView.value)
-
-		else:
-			self.currentViewIndex = int(config.plugins.dreamplex.defaultMixedView.value)
-
-		if self.currentViewIndex >= len(self._views):
+		self.views = getAllViews(self.libraryName)
+		self.currentViewIndex = int(getattr(config.plugins.dreamplex, self.defaultView).value)
+		if self.currentViewIndex >= len(self.views):
 			self.currentViewIndex = 0  # another skin with fewer views
 		self.defaultViewIndex = self.currentViewIndex
 
-		libraryMemory.openList(self.initalEntryData.get("contentUrl"))
-		names = [str(x[0]) for x in self._views]
+		libraryMemory.openList(self.initialEntryData.get("contentUrl"))
+		names = [str(x[0]) for x in self.views]
 		if libraryMemory.get("view") in names:
 			self.currentViewIndex = names.index(libraryMemory.get("view"))
 
@@ -71,57 +59,36 @@ class DP_LibMain(Screen):
 		self.onFirstExecBegin.append(self.showView)
 
 	def showView(self):
-		viewParams = self._views[self.currentViewIndex][2]
-		modulename = self._views[self.currentViewIndex][1]
-		if modulename == 'DP_ViewMovies':
-			from .DP_ViewMovies import DPS_ViewMovies
-			self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
-		elif modulename in ('DP_Wall', 'DP_BannerWall', 'DP_CoverWall'):
+		x, module, viewParams = self.views[self.currentViewIndex]
+		more = viewParams
+		if module == "DP_ViewMovies":
+			from .DP_ViewMovies import DPS_ViewMovies as view
+		elif module == "DP_ViewShows":
+			from .DP_ViewShows import DPS_ViewShows as view
+		elif module == "DP_ViewMusic":
+			from .DP_ViewMusic import DPS_ViewMusic as view
+		elif module == "DP_ViewMixed":
+			from .DP_ViewMixed import DPS_ViewMixed as view
+		else:
 			from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall
-			screen = {'DP_BannerWall': DPS_BannerWall, 'DP_CoverWall': DPS_CoverWall}.get(modulename, DPS_PosterWall)
-			self.session.openWithCallback(self.onViewClosed, screen, self._libraryName, self.loadLibrary, self.initalEntryData.get("title"))
-		elif modulename == 'DP_ViewShows':
-			from .DP_ViewShows import DPS_ViewShows
-			self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)
-		elif modulename == 'DP_ViewMusic':
-			from .DP_ViewMusic import DPS_ViewMusic
-			self.session.openWithCallback(self.onViewClosed, DPS_ViewMusic, self._libraryName, self.loadLibrary, viewParams)
-		elif modulename == 'DP_ViewMixed':
-			from .DP_ViewMixed import DPS_ViewMixed
-			self.session.openWithCallback(self.onViewClosed, DPS_ViewMixed, self._libraryName, self.loadLibrary, viewParams)
+			view = {"DP_BannerWall": DPS_BannerWall, "DP_CoverWall": DPS_CoverWall}.get(module, DPS_PosterWall)
+			more = self.initialEntryData.get("title")
+		self.session.openWithCallback(self.onViewClosed, view, self.libraryName, self.loadLibrary, more)
 
 	def loadLibrary(self, entryData=None, forceUpdate=False):
-		return self.loadLibraryData(self.initalEntryData if entryData is None else entryData, forceUpdate)
+		return self.loadLibraryData(self.initialEntryData if entryData is None else entryData, forceUpdate)
 
 	def onViewClosed(self, cause=None):
-		"""
-		Called if View has closed, react on cause for example change to different view
-		"""
+		"""@param cause: a tuple if another view is wanted"""
 		printl(f"cause: {cause}", self, "D")
 
-		if cause is not None:
-			if cause[0] == DP_View.ON_CLOSED_CAUSE_SAVE_DEFAULT:
-				self.close()
+		if cause is not None and cause[0] == DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW:
+			self.currentViewIndex = (self.currentViewIndex + 1) % len(self.views)
 
-			elif cause[0] == DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW or cause[0] == DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW_FORCE_UPDATE:
-				self.currentViewIndex += 1
-				if len(self._views) <= self.currentViewIndex:
-					self.currentViewIndex = 0
-
-				if len(cause) >= 5 and cause[4] is not None:
-					for i in range(len(self._views)):
-						if cause[4] == self._views[i][1]:
-							self.currentViewIndex = i
-							break
-
-				# only what differs from the settings, they can still be changed
-				libraryMemory.set("view", str(self._views[self.currentViewIndex][0]) if self.currentViewIndex != self.defaultViewIndex else None)
-				DP_View.firstFunctionLevel = "2"  # so the red key goes on to the next view
-				self.showView()
-
-			else:
-				self.close()
-
+			# only what differs from the settings, they can still be changed
+			libraryMemory.set("view", str(self.views[self.currentViewIndex][0]) if self.currentViewIndex != self.defaultViewIndex else None)
+			DP_View.firstFunctionLevel = "2"  # so the red key goes on to the next view
+			self.showView()
 		else:
 			self.close()
 
@@ -154,7 +121,7 @@ class DP_LibMain(Screen):
 		if config.plugins.dreamplex.useCache.value:
 			regeneratePickleFile = False
 			self.pickleName = f"{config.plugins.dreamplex.cachefolderpath.value}{uuid}_{nextViewMode}_all.cache"
-			pickleFileExists = os.path.exists(self.pickleName)
+			pickleFileExists = exists(self.pickleName)
 
 			if source == "cache" and pickleFileExists:
 				try:
@@ -182,43 +149,44 @@ class DP_LibMain(Screen):
 
 	def getLibraryDataFromPickle(self):
 		with open(self.pickleName, "rb") as fd:
-			return pickle.load(fd)
+			return load(fd)
 
 	def getLibraryDataFromPlex(self, url, nextViewMode, currentViewMode):
 		printl(f"nextViewMode: {nextViewMode}", self, "D")
 		printl(f"currentViewMode: {currentViewMode}", self, "D")
+		plexInstance = Singleton().getPlexInstance()
 		library = None
 		mediaContainer = None
 
 		# MUSIC
 		if nextViewMode == "artist":
-			library, mediaContainer = Singleton().getPlexInstance().getMusicByArtist(url)
+			library, mediaContainer = plexInstance.getMusicByArtist(url)
 
 		elif nextViewMode == "ShowAlbums" or (currentViewMode == "ShowAlbums" and nextViewMode == "ShowDirectory"):
-			library, mediaContainer = Singleton().getPlexInstance().getMusicByAlbum(url)
+			library, mediaContainer = plexInstance.getMusicByAlbum(url)
 
 		elif nextViewMode == "ShowTracks":
-			library, mediaContainer = Singleton().getPlexInstance().getMusicTracks(url)
+			library, mediaContainer = plexInstance.getMusicTracks(url)
 
 		# MOVIES
 		elif nextViewMode == "movie" or (currentViewMode == "ShowMovies" and nextViewMode == "ShowDirectory"):
-			library, mediaContainer = Singleton().getPlexInstance().getMoviesFromSection(url)
+			library, mediaContainer = plexInstance.getMoviesFromSection(url)
 
 		elif nextViewMode == "mixed":
-			library, mediaContainer = Singleton().getPlexInstance().getMixedContentFromSection(url)
+			library, mediaContainer = plexInstance.getMixedContentFromSection(url)
 
 		# SHOWS
 		elif nextViewMode == "show":
-			library, mediaContainer = Singleton().getPlexInstance().getShowsFromSection(url)
+			library, mediaContainer = plexInstance.getShowsFromSection(url)
 
 		elif nextViewMode == "ShowEpisodesDirect":
-			library, mediaContainer = Singleton().getPlexInstance().getEpisodesOfSeason(url, directMode=True)
+			library, mediaContainer = plexInstance.getEpisodesOfSeason(url, directMode=True)
 
 		elif nextViewMode == "ShowSeasons":
-			library, mediaContainer = Singleton().getPlexInstance().getSeasonsOfShow(url)
+			library, mediaContainer = plexInstance.getSeasonsOfShow(url)
 
 		elif nextViewMode == "ShowEpisodes":
-			library, mediaContainer = Singleton().getPlexInstance().getEpisodesOfSeason(url)
+			library, mediaContainer = plexInstance.getEpisodesOfSeason(url)
 
 		return library, mediaContainer
 
@@ -227,13 +195,13 @@ class DP_LibMain(Screen):
 			# up to 2.3.28 the file had no "_all" in its name, and what it held
 			# could be a search or the unwatched: it is not read any more
 			for name in (self.pickleName, f"{self.pickleName[:-len('_all.cache')]}.cache"):
-				if os.path.exists(name):
-					os.remove(name)
+				if exists(name):
+					remove(name)
 
 			# a server that fails gives an empty list too, and the view closes on
 			# an empty list before it can be refreshed: ask again the next time
 			if library[0]:
 				with open(self.pickleName, "wb") as fd:
-					pickle.dump(library, fd, 2)
+					dump(library, fd, 2)
 		except Exception as e:
 			printl(f"Error while saving cache file: {e}", self, "D")

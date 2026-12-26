@@ -222,7 +222,7 @@ class _Session(object):
 			self.current_dialog = object()
 			self.callback(False)
 
-	def getCurrentlyPlayingServiceReference(self):
+	def getCurrentlyPlayingServiceOrGroup(self):
 		return "live tv"
 
 	def playService(self, service):

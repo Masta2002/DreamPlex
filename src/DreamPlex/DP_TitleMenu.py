@@ -35,6 +35,9 @@ class TitleFunctions:
 	STAR, NO_STAR = "\u2605", "\u2606"
 	SUBTITLE_LANGUAGES = ("en", "de", "fr", "es", "it", "nl", "pl", "pt", "ru", "tr", "cs", "da", "sv")
 
+	titleBefore = None
+	openQuestions = 0
+
 	def getTitleFunctions(self, entry):
 		"""@return: list of (text, callable)"""
 		data = entry[1]
@@ -62,10 +65,14 @@ class TitleFunctions:
 		@param onDone: callable(result), not called after an error or with something else on the screen
 		"""
 		plexInstance = Singleton().getPlexInstance()
-		title = self.getTitle()
+		if not self.openQuestions:  # else the title says "Loading..." already
+			self.titleBefore = self.getTitle()
+		self.openQuestions += 1
 
 		def onAnswer(result, error):
-			self.setTitle(title)
+			self.openQuestions -= 1
+			if not self.openQuestions:
+				self.setTitle(self.titleBefore)
 			if getattr(self, "execing", True):
 				if error is not None:
 					self.showResult(str(error), True)

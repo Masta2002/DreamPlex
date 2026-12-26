@@ -113,7 +113,7 @@ class TestEnteringAServer(unittest.TestCase):
 		self.assertEqual(len(module.body), 2)
 
 		# a check of any other kind has no name here, and ends in a NameError
-		scope = {"printl": lambda *args, **kwargs: None, "runInThread": lambda work, onDone, screen: onDone(work(), None), "testPlexConnectivity": check, "DPS_ServerMenu": "DPS_ServerMenu"}
+		scope = {"printl": lambda *args, **kwargs: None, "runInThread": lambda work, onDone, screen: onDone(work(), None), "testPlexConnectivity": check, "DPS_ServerMenu": "DPS_ServerMenu", "getIpText": common.getIpText}
 		exec(compile(module, MAIN_MENU, "exec"), scope)
 
 		serverConfig = helpers.make_server_config(host="192.0.2.7", port=port)

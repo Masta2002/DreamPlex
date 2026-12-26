@@ -20,6 +20,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from os.path import join
+from xml.etree.ElementTree import SubElement
+
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Pixmap import Pixmap
@@ -30,17 +33,15 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
-from .__common__ import printl2 as printl, checkXmlFile, getXmlContent, writeXmlContent
+from .__common__ import printl2 as printl, getXmlContent, writeXmlContent
 from . import _  # _ is translation
 
 from .DP_PathSelector import DPS_PathSelector
-from .DPH_ScreenHelper import DPH_RowList
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_RowList
 from .DP_ViewFactory import getGuiElements
 
-from xml.etree import ElementTree as etree
 
-
-class DPS_Mappings(Screen):
+class DPS_Mappings(Screen, DPH_PlexScreen):
 
 	remotePath = None
 	localPath = None
@@ -58,11 +59,7 @@ class DPS_Mappings(Screen):
 		self.serverpaths = serverpaths
 		self.choice = None
 
-		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
-
-		checkXmlFile(self.location)
-
-		tree = getXmlContent(self.location)
+		tree = getXmlContent(join(config.plugins.dreamplex.configfolderpath.value, "mountMappings"))
 
 		if tree is not None:
 			self["content"] = DPS_MappingsEntryList([], serverID, tree)
@@ -79,18 +76,20 @@ class DPS_Mappings(Screen):
 		self["btn_green"] = Pixmap()
 		self["btn_greenText"] = Label()
 
-		self.onShown.append(self.finishLayout)
+		self.onLayoutFinish.append(self.finishLayout)
+		self.onFirstExecBegin.append(self.leaveAfterError)
 
 	def finishLayout(self):
-		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
+		self.setColorFunctionIcons()
 		self["btn_redText"].setText(_("Delete Entry"))
-
-		self["btn_green"].instance.setPixmapFromFile(self.guiElements["key_green"])
 		self["btn_greenText"].setText(_("Add Entry"))
 
+	def leaveAfterError(self):
 		if self.error:
-			self.session.open(MessageBox, _("Something went wrong while opening mappings xml!"), MessageBox.TYPE_INFO)
-			self.close()
+			self.showProblem(_("Something went wrong while opening mappings xml!"))
+
+	def showProblem(self, text):
+		self.session.openWithCallback(lambda *x: self.close(), MessageBox, text, MessageBox.TYPE_INFO)
 
 	def updateList(self):
 		self["content"].buildList()
@@ -120,21 +119,25 @@ class DPS_Mappings(Screen):
 			if self.choice:
 				self.setRemotePathCallback(self.choice)
 			else:
-				self.session.openWithCallback(self.setRemotePathCallback, VirtualKeyBoard, title=(_("Enter your remote path segment here:")), text="C:\\Videos or /volume1/videos or \\\\SERVER\\Videos\\")
+				self.session.openWithCallback(self.setRemotePathCallback, VirtualKeyBoard, title=_("Folder on the server, e.g. %s") % "C:\\Videos\\ | /volume1/videos/ | \\\\SERVER\\Videos\\", text="")
 		else:
-			self.session.open(MessageBox, _("Adding new mapping was not completed"), MessageBox.TYPE_INFO)
-			self.close()
+			self.showProblem(_("Adding new mapping was not completed"))
 
 	def setRemotePathCallback(self, callback=None):
 		if callback is not None and len(callback):
 			printl(f"remotePath: {callback}", self, "D")
 			self.remotePath = str(callback)
 
-			self["content"].addNewMapping(self.remotePath, self.localPath)
+			self.save(lambda: self["content"].addNewMapping(self.remotePath, self.localPath))
 		else:
-			self.session.open(MessageBox, _("Adding new mapping was not completed"), MessageBox.TYPE_INFO)
+			self.showProblem(_("Adding new mapping was not completed"))
 
-		self.close()
+	def save(self, change):
+		try:
+			change()
+			self.close()
+		except OSError as error:  # the disk is full, or missing
+			self.showProblem(str(error))
 
 	def redKey(self):
 		content = self["content"].getCurrent()
@@ -142,8 +145,9 @@ class DPS_Mappings(Screen):
 			currentId = content[0].get("id")
 			printl(f"currentId: {currentId}", self, "D")
 
-			self["content"].deleteSelectedMapping(currentId)
-		self.close()
+			self.save(lambda: self["content"].deleteSelectedMapping(currentId))
+		else:
+			self.close()
 
 
 class DPS_MappingsEntryList(DPH_RowList):
@@ -156,7 +160,7 @@ class DPS_MappingsEntryList(DPH_RowList):
 		self.tree = tree
 		DPH_RowList.__init__(self, menuList, enableWrapAround)
 
-		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
+		self.location = join(config.plugins.dreamplex.configfolderpath.value, "mountMappings")
 
 	def buildList(self):
 		self.list = []
@@ -201,20 +205,8 @@ class DPS_MappingsEntryList(DPH_RowList):
 		printl(f"remotePath: {remotePath}", self, "D")
 		printl(f"localPath: {localPath}", self, "D")
 
-		existingServer = False
-
-		for server in tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-				existingServer = True
-
-				etree.SubElement(server, "mapping", {"id": str(newId), "remotePathPart": remotePath, "localPathPart": localPath})
-				writeXmlContent(tree, self.location)
-
-		if not existingServer:  # this server has no node in the xml
-			printl("expanding server list", self, "D")
-			etree.SubElement(tree, "server", {"id": str(self.serverID)})
-			writeXmlContent(tree, self.location)
-
-			# now lets go through the xml again to add the mapping to the server
-			self.addNewMapping(remotePath, localPath)
+		server = next((x for x in tree.findall("server") if str(x.get("id")) == str(self.serverID)), None)
+		if server is None:
+			server = SubElement(tree, "server", {"id": str(self.serverID)})
+		SubElement(server, "mapping", {"id": str(newId), "remotePathPart": remotePath, "localPathPart": localPath})
+		writeXmlContent(tree, self.location)

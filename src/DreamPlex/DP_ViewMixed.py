@@ -26,8 +26,8 @@ from . import _  # _ is translation
 
 
 class DPS_ViewMixed(DP_View):
-	def __init__(self, viewClass, libraryName, loadLibraryFnc, viewParams):
-		DP_View.__init__(self, viewClass, libraryName, loadLibraryFnc, viewParams)
+	def __init__(self, session, libraryName, loadLibraryFnc, viewParams):
+		DP_View.__init__(self, session, libraryName, loadLibraryFnc, viewParams)
 
 		self.setTitle(_("Mixed"))
 
@@ -35,53 +35,32 @@ class DPS_ViewMixed(DP_View):
 		# we use this for filtermode at startup
 		self.filterableContent = True
 
-		self.setMediaFunctions()
-
 		# "New" and the search hold shows, seasons and collections next to the titles
 		self.changeBackdrop = True
 		self.changePoster = True
 		self.pname = self.bname = self.details.get("ratingKey", "temp")
 
-		self["title"].setText(self.details.get("title", " "))
-		self["tag"].setText(self.details.get("tagline", " "))
-		self["shortDescription"].setText(self.details.get("summary") or self.details.get("parentSummary", " "))
-		self["cast"].setText(self.details.get("cast", " "))
-		self["writer"].setText(self.details.get("writer", " "))
-		self["director"].setText(self.details.get("director", " "))
-		self["studio"].setText(self.details.get("studio", " "))
-		self["genre"].setText(self.details.get("genre", " - "))
-		self["year"].setText(str(self.details.get("year", " - ")))
+		self.showTexts()
+		if not self.details.get("summary"):
+			self["shortDescription"].setText(self.details.get("parentSummary", " "))
 
 		isTitle = bool(self.details.get("mediaDataArr"))
 		if isTitle:
 			self.setTechnicalDetails()
-
-			if not self.fastScroll or self.showMedia:
-				# handle all pixmaps
-				self.handlePopularityPixmaps()
-				self.handleCodecPixmaps()
-				self.handleAspectPixmaps()
-				self.handleResolutionPixmaps()
-				self.handleRatedPixmaps()
-				self.handleSoundPixmaps()
-				self.handleSoundChannelsPixmaps()
-
-			# final sets
+			self.showMediaPixmaps()
 			self.setDuration()
 		else:
 			self.hideMediaPixmaps()  # those of the title before
 			if self.tagType != self.lastTagType:
 				self.hideMediaFunctions()
 
-		self.toggleVisibitlyForType(isTitle)
+		self.toggleVisibilityForType(isTitle)
 
 		# now gather information for pictures
 		self.getPictureInformationToLoad()
 
-	def toggleVisibitlyForType(self, isTitle):
-		content = "writer", "cast", "studio", "genre", "year", "director", "subtitles", "audio", "duration"
-
-		for tag in content:
+	def toggleVisibilityForType(self, isTitle):
+		for tag in ("writer", "cast", "studio", "genre", "year", "director", "subtitles", "audio", "duration"):
 			self.toggleElementVisibilityWithLabel(tag, "show" if isTitle else "hide")
 
 	def onLeave(self):

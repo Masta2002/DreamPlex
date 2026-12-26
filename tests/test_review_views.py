@@ -97,8 +97,8 @@ class _Widgets(defaultdict):
 def stand_in(base):
 	"""The real methods on widgets that need no enigma2."""
 	class View(base):
-		skinResulution, mediaPath, startWithFilterMode, liveTvInViews, usePicCache = "HD", "/media/dreamplex/", False, False, True
-		itemsPerPage, configuredPlaybackMode, execing, levels = 10, "0", True, 4
+		skinResolution, mediaPath, startWithFilterMode, liveTvInViews, usePicCache = "HD", "/media/dreamplex/", False, False, True
+		itemsPerPage, playbackMode, execing, levels = 10, 0, True, 4
 		seenPic, startedPic, unseenPic = "seen", "started", "unseen"
 
 		def __init__(self, viewParams=None):
@@ -109,13 +109,15 @@ def stand_in(base):
 			self.currentViewName, self.currentViewType, self.libraryName = "List", "List", "shows"
 			self.currentEntryDataDict, self.currentIndexDict, self.mediaContainers, self.viewChangeStorage = {}, {}, {}, {}
 			self.listViewList = self.beforeFilterListViewList = []
-			self.noneDirectoryElementsList = []
 			self.plexInstance = mock.Mock()
 			self.serverConfig = mock.Mock()
 			self.serverConfig.useForcedSubtitles.value = False
 			self.EXpicloadPoster = self.EXpicloadBackdrop = mock.Mock()
 			self.asked, self.closed = [], []
 			self.loadLibrary = lambda entryData, forceUpdate: None
+
+		def nextKey(self):
+			pass
 
 		def __getitem__(self, name):
 			return self.widgets[name]
@@ -176,7 +178,7 @@ class _View(unittest.TestCase):
 
 	def open(self, rows, container=None, base=view.DP_View, params=None):
 		screen = stand_in(base)(params)
-		screen.playbackModes = {"0": ("default", "Default")}
+		screen.playbackModes = [("0", "Streamed"), ("1", "Transcoded"), ("2", "Direct Local")]
 		screen.initColorFunctions()
 		screen.getViewListData()
 		self.answer(rows, container)
@@ -326,7 +328,7 @@ class TestTheLevelOfTheColourKeys(_View):
 
 	def test_the_next_view(self):
 		library = lib_main.DP_LibMain.__new__(lib_main.DP_LibMain)
-		library._views, library.currentViewIndex, library.defaultViewIndex = [("A", "a", {}), ("B", "b", {})], 0, 0
+		library.views, library.currentViewIndex, library.defaultViewIndex = [("A", "a", {}), ("B", "b", {})], 0, 0
 		self.addCleanup(setattr, view.DP_View, "firstFunctionLevel", "1")
 		with mock.patch.object(library, "showView"):
 			library.onViewClosed((view.DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, ))
@@ -357,7 +359,7 @@ class TestTheKeys(_View):
 
 	def test_every_key_while_the_first_list_loads(self):
 		screen = stand_in(view.DP_View)()
-		screen.playbackModes = {"0": ("default", "Default")}
+		screen.playbackModes = [("0", "Streamed"), ("1", "Transcoded"), ("2", "Direct Local")]
 		screen.initColorFunctions()
 		screen.getViewListData()
 		screen.onNumberKeyLastChar = "A"
@@ -411,10 +413,11 @@ class TestTheKeys(_View):
 		screen = self.open([row("1", "Alien", theme="/theme/1"), row("2", "Bones")], base=DPS_ViewShows)
 		self.plex.http = "http"
 		self.plex.get_aTokenForServer.return_value = None
-		screen.playTheme = True
 		screen.refresh()
+		screen.playTheme()  # the timer
 		screen["listview"].setIndex(1)
 		screen.refresh()
+		screen.playTheme()
 		screen.session.nav.stopService.reset_mock()
 		screen.onKeyCancel()
 		screen.session.nav.stopService.assert_called_once_with()
@@ -464,7 +467,7 @@ class TestTheMusicLibrary(unittest.TestCase):
 	def test_it_opens(self):
 		with mock.patch("DreamPlex.DP_LibMain.getAllViews", return_value=[("List", "DP_ViewMusic", {})]), mock.patch.object(config.plugins.dreamplex, "defaultMusicView", mock.Mock(value="0"), create=True):
 			library = lib_music.DP_LibMusic(mock.Mock(), {"contentUrl": "http://10.0.0.2:32400/library/sections/3/all"})
-		self.assertEqual(library.initalEntryData["contentUrl"][-4:], "/all")
+		self.assertEqual(library.initialEntryData["contentUrl"][-4:], "/all")
 
 
 class TestTheWall(test_wall._Case):

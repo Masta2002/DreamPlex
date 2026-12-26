@@ -33,7 +33,7 @@ from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
 from .DP_SkinLoader import skinLoader
 from .DP_SkinScaler import skinScaler
-from .DP_ViewFactory import getAllViews
+from .DP_ViewFactory import getAllViews, getMissingSetting
 from .DPH_Singleton import Singleton
 
 
@@ -76,22 +76,29 @@ class Environment:
 			(plexConfig.cachefolderpath, defaultCacheFolderPath, "/tmp/dreamplex/cache/"),
 			(plexConfig.configfolderpath, defaultConfigFolderPath, "/etc/enigma2/dreamplex/"),
 		):
-			checkDirectory(item.value)
+			if self.isDiskMissing(item.value):
+				printl(f"the disk of {item.value} is missing", self, "W")
+			else:
+				checkDirectory(item.value)
 			if item.value == default and not (isdir(default) and access(default, W_OK)):
-				item.value = default.replace("/hdd/", f"{storage}/") if storage else fallback
+				# also as default, so it is never saved: at the next start the disk may be there again
+				item.default = item.value = default.replace("/hdd/", f"{storage}/") if storage else fallback
 				printl(f"{default} cannot be used, taking {item.value}", self, "W")
 				checkDirectory(item.value)
 		checkDirectory(logFile.getFolder())
 
+	def isDiskMissing(self, path):
+		"""A folder made now would be in the flash. One that is there already can be used, whatever it is on."""
+		place = realpath(path).split("/")[1:3]
+		return len(place) == 2 and place[0] == "media" and place[1] not in ("net", "autofs") and not isdir(path) and not ismount(f"/media/{place[1]}")
+
 	# skin
 
 	def initSkinChoices(self):
-		choices = []
+		choices = ["default"]  # the first one is taken when the chosen skin is not there any more
 		folder = config.plugins.dreamplex.skinfolderpath.value
 		if isdir(folder):
-			choices = sorted({self.getSkinName(x) for x in listdir(folder) if isdir(join(folder, x))})
-		if "default" not in choices:
-			choices.append("default")
+			choices += sorted({self.getSkinName(x) for x in listdir(folder) if isdir(join(folder, x))} - {"default"})
 		# skins of the box that bring screens for this plugin
 		boxSkins = resolveFilename(SCOPE_SKIN)
 		if isdir(boxSkins):
@@ -122,11 +129,15 @@ class Environment:
 		"""A skin with an error used to end in a crash of enigma2 while it opened
 		a screen, or at every start. @return: what is wrong with it, or None"""
 		problem = None
-		for path in self.getSkinFiles(name):
+		files = self.getSkinFiles(name)
+		for path in files:
 			try:
 				tree = ElementTree.parse(path).getroot()
 			except (OSError, ElementTree.ParseError) as error:
 				problem = str(error)
+				break
+			problem = getMissingSetting(tree) if path == files[1] else None if tree.tag == "skin" else f"{path}: <{tree.tag}>"
+			if problem:
 				break
 			pictures = {z.strip() for x in tree.iter() for y in ("pixmap", "pixmaps", "path") if x.get(y) for z in x.get(y).split(",")}
 			missing = sorted(x for x in pictures if x.startswith("/") and x.endswith((".png", ".jpg", ".svg", ".ttf")) and not exists(x))
@@ -137,17 +148,18 @@ class Environment:
 
 	def loadSkin(self):
 		name = str(config.plugins.dreamplex.skin.value)
-		files = skinScaler.getFiles(self.getSkinFiles(name), getBoxResolution())
-		if files != self.loadedSkin or not skinLoader.isLoaded():
+		source = self.getSkinFiles(name)
+		wanted = source, getBoxResolution()
+		if wanted != self.loadedSkin or not skinLoader.isLoaded():
 			problem = None if name == "default" else self.checkSkin(name)
 			if problem is not None:
 				printl(f"skin {name} cannot be used: {problem}", self, "W")
 				self.skinProblem = _("The DreamPlex skin '%s' cannot be used, the default skin is shown instead.") % name + f"\n\n{problem}"
-				files = skinScaler.getFiles(self.getSkinFiles("default"), getBoxResolution())
+			files = skinScaler.getFiles(source if problem is None else self.getSkinFiles("default"), getBoxResolution())
 			self.useSkin(files)
 			skinLoader.load(files[0], getSkinResolution(), getBoxResolution())
 			registerPlexFonts()
-			self.loadedSkin = files if problem is None else None
+			self.loadedSkin = wanted if problem is None else None
 
 	def useSkin(self, files):
 		Singleton().getSkinParamsInstance(ElementTree.parse(files[1]))
@@ -155,7 +167,7 @@ class Environment:
 
 	def initViewChoices(self):
 		for name, viewType in (("defaultMovieView", "movies"), ("defaultShowView", "shows"), ("defaultMusicView", "music"), ("defaultMixedView", "mixed")):
-			choices = [(str(index), str(view[0])) for index, view in enumerate(getAllViews(viewType))]
+			choices = [(str(index), _(view[0])) for index, view in enumerate(getAllViews(viewType))]
 			item = getattr(config.plugins.dreamplex, name, None)
 			if item is None:
 				setattr(config.plugins.dreamplex, name, ConfigSelection(default="0", choices=choices))

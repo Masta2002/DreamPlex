@@ -58,7 +58,6 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 	def __init__(self, session, mode, serverConfig=None):
 		Screen.__init__(self, session)
 		DPH_ScreenHelper.__init__(self)
-		DPH_PlexScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
 

@@ -50,7 +50,6 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
-		DPH_PlexScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
 
@@ -95,7 +94,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist = []
 
 		# GENERAL SETTINGS
-		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Boxname"), config.plugins.dreamplex.boxName, _("Enter the name of your box, e.g. Livingroom.")))
 		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Plugin Browser"), config.plugins.dreamplex.showInPlugins, _("One of plugin browser, extensions and main menu always stays on.")))
@@ -105,7 +104,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
 
 		# USERINTERFACE SETTINGS
-		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
 		if config.plugins.dreamplex.heroBanner.value:
@@ -123,7 +122,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. Enables 'play themes', 'use backdrop videos'")))
 
 		# playing themes stops live tv for this reason we enable this only if live stops on startup is set
-		# also backdrops as video needs to turn of live tv
+		# also backdrops as video needs to turn off live tv
 		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
 			# if backdrop videos are active we have to turn off theme playback
 			if config.plugins.dreamplex.useBackdropVideos.value:
@@ -131,7 +130,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 			else:
 				self.cfglist.append(getConfigListEntry(_(">> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
 		else:
-			# if the live startup stops is not set we have to turn of playtheme automatically
+			# if the live startup stops is not set we have to turn off playtheme automatically
 			config.plugins.dreamplex.playTheme.value = False
 
 		if config.plugins.dreamplex.useBackdropVideos.value:
@@ -140,7 +139,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		else:
 			self.cfglist.append(getConfigListEntry(_("> Use fastScroll as default"), config.plugins.dreamplex.fastScroll, _("No update for additional information in media views to speed up.")))
 			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
-				self.cfglist.append(getConfigListEntry(_("> Show liveTv in Views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Show live tv while you are navigating through your libs.")))
+				self.cfglist.append(getConfigListEntry(_("> Show live TV in views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Shows live TV while you go through your libraries.")))
 
 		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
 		if config.plugins.dreamplex.showDetailsInList.value:
@@ -150,7 +149,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.addDisplaySettings()
 
 		# VIEW SETTINGS
-		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Remember the last use of a library"), config.plugins.dreamplex.rememberLibrary, _("Opens a library with the view, the filter and the title that were used last.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Movies"), config.plugins.dreamplex.defaultMovieView, _("Specify what view type should start automatically.")))
 		self.cfglist.append(getConfigListEntry(_("> Default View for Shows"), config.plugins.dreamplex.defaultShowView, _("Specify what view type should start automatically.")))
@@ -162,7 +161,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Size of the covers in the poster wall"), config.plugins.dreamplex.coverSize, _("Small shows 39 titles, normal 18, large 12.")))
 
 		# PLAYER SETTINGS
-		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, ""))
 		if isServiceAppInstalled():
 			self.cfglist.append(getConfigListEntry(_("> Player for streams"), config.plugins.dreamplex.playerService, _("Plays streams with the chosen player. For a single title there is a choice in the menu.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
@@ -174,21 +173,21 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 
 		# PATH SETTINGS
-		self.cfglist.append(getConfigListEntry(_("Path Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Path Settings"), config.plugins.dreamplex.about, ""))
 
-		self.cfglist.append(getConfigListEntry(_("> Media Folder Path"), config.plugins.dreamplex.mediafolderpath, "/hdd/dreamplex/medias"))
-		self.cfglist.append(getConfigListEntry(_("> Config Folder Path"), config.plugins.dreamplex.configfolderpath, "/hdd/dreamplex/config"))
-		self.cfglist.append(getConfigListEntry(_("> Cache Folder Path"), config.plugins.dreamplex.cachefolderpath, "/hdd/dreamplex/cache"))
-		self.cfglist.append(getConfigListEntry(_("> Player Temp Path"), config.plugins.dreamplex.playerTempPath, "/tmp"))
+		self.cfglist.append(getConfigListEntry(_("> Media Folder Path"), config.plugins.dreamplex.mediafolderpath, _("Press OK to choose the folder.")))
+		self.cfglist.append(getConfigListEntry(_("> Config Folder Path"), config.plugins.dreamplex.configfolderpath, _("Press OK to choose the folder.")))
+		self.cfglist.append(getConfigListEntry(_("> Cache Folder Path"), config.plugins.dreamplex.cachefolderpath, _("Press OK to choose the folder.")))
+		self.cfglist.append(getConfigListEntry(_("> Player Temp Path"), config.plugins.dreamplex.playerTempPath, _("Press OK to choose the folder.")))
 
 		# REMOTE
-		self.cfglist.append(getConfigListEntry(_("Remote Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Remote Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Activate Remote Player"), config.plugins.dreamplex.remoteAgent, _("Activate to be able to use with any app with remote function for Plex.")))
 		if config.plugins.dreamplex.remoteAgent.value:
 			self.cfglist.append(getConfigListEntry(_("> Remote Player Port"), config.plugins.dreamplex.remotePort, _("Change the port to your needs.")))
 
 		# DEBUG
-		self.cfglist.append(getConfigListEntry(_("Debug Settings"), config.plugins.dreamplex.about, _(" ")))
+		self.cfglist.append(getConfigListEntry(_("Debug Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Debug Mode"), config.plugins.dreamplex.debugMode, _("Enable only if needed. Slows down rapidly.")))
 
 		if config.plugins.dreamplex.debugMode.value:
@@ -205,7 +204,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 	def addDisplaySettings(self):
 		plexConfig = config.plugins.dreamplex
 		width, height = displayLayout.getSize()
-		rows = [(_("Display Settings"), plexConfig.about, _(" "))]
+		rows = [(_("Display Settings"), plexConfig.about, "")]
 		if min(width, height) > 0:
 			rows.append((_("> DreamPlex on the display of the receiver"), plexConfig.displaySkin, _("Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display.")))
 			if plexConfig.displaySkin.value:
@@ -257,11 +256,6 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		if any(x is changed for x in places) and not any(x.value for x in places):
 			changed.value = True
 			self.session.open(MessageBox, _("One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."), MessageBox.TYPE_INFO, timeout=8)
-
-	def updateHelp(self):
-		cur = self["config"].getCurrent()
-		printl(f"cur: {cur}", self, "D")
-		self["help"].text = cur[2] if cur else ""
 
 	def getPaths(self):
 		plexConfig = config.plugins.dreamplex
@@ -339,16 +333,6 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 			for item, value in self.valuesBefore:
 				if item.value != value:
 					item.value = value
-
-	def keyLeft(self):
-		if self.group is not None:
-			ConfigListScreen.keyLeft(self)
-			self.createSetup()
-
-	def keyRight(self):
-		if self.group is not None:
-			ConfigListScreen.keyRight(self)
-			self.createSetup()
 
 	def keyBouquetUp(self):
 		self["config"].instance.moveSelection(self["config"].instance.pageUp)

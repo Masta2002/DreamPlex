@@ -225,6 +225,9 @@ class FakeView(object):
 	def initResumeMode(self):
 		pass
 
+	def nextKey(self):
+		pass
+
 	def leaveNow(self):
 		pass
 
@@ -437,7 +440,7 @@ class TestLeavingTheFilterMode(LetterFilterTest):
 				"the yellow button was painted from a value left over from another entry")
 
 	def test_ok_under_a_filter_does_not_swap_the_list_under_the_cursor(self):
-		# onEnter() calls toggleFilterMode(quit=True) on every OK and reads the
+		# onEnter() calls endFilterMode() on every OK and reads the
 		# cursor AFTER it, to pick what to play from self.listViewList. If that
 		# call restored the whole list, the cursor would point into another
 		# list and the player would get another entry.
@@ -445,7 +448,7 @@ class TestLeavingTheFilterMode(LetterFilterTest):
 		chosen = self.select(view, "Umma")
 		before = view.listViewList
 
-		view.toggleFilterMode(quit=True)
+		view.endFilterMode()
 
 		self.assertIs(view.listViewList, before)
 		self.assertIs(view["listview"].list, before)

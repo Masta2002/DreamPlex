@@ -111,6 +111,7 @@ class HeroBanner:
 		return entries[:self.LIMIT]
 
 	def onEntries(self, entries, error):
+		self.timer.stop()  # it counts on the titles before
 		self.entries = entries or []
 		if self.entries:
 			for name in self.TEXTS:
@@ -118,10 +119,11 @@ class HeroBanner:
 			self.screen["heroKey"].setText(_("Open"))
 			if len(self.entries) > 1:
 				self.screen["heroProgress"].show()
+			else:
+				self.screen["heroProgress"].hide()
 			self.showEntry(0)
 			self.resume()
 		else:  # nothing, or nothing for the user that was switched to
-			self.timer.stop()
 			self.pictures.clear()
 			self.selected = False
 			self.hide()
