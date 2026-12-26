@@ -135,6 +135,7 @@
     <panel name="mini_tv" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="20,65" size="840,480" transparent="1" itemHeight="30" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" />
+    <widget name="HelpWindow" position="20,475" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/hintbox-fs8.png" position="20,560" zPosition="1" size="1227,93" transparent="0" />
     <widget source="help" render="Label" position="40,565" size="1190,80" font="OpenSans; 18" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -205,6 +206,7 @@
     <panel name="mini_tv" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="20,65" size="840,450" transparent="1" itemHeight="33" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="white" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/focus_settings-fs8.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default/images/sel_bg-fs8.png" />
+    <widget name="HelpWindow" position="20,445" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod/images/hintbox-fs8.png" position="20,560" zPosition="1" size="1227,93" transparent="0" />
     <widget source="help" render="Label" position="40,565" size="1190,80" font="OpenSans; 18" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />

@@ -107,7 +107,7 @@ class TestSkins(unittest.TestCase):
 						keys = [x.slice for x in ast.walk(node) if isinstance(x, ast.Subscript) and isinstance(x.ctx, ast.Store) and ast.unparse(x.value) == "self"]
 						classes[node.name] = {x.value for x in keys if isinstance(x, ast.Constant)}, [ast.unparse(x) for x in node.bases]
 		classes.update(DPS_VideoPlayer=(set(), ["DP_Player"]), DPS_MusicPlayer=(set(), ["DP_Player"]), DPS_ViewList=(set(), ["DP_View"]), DPS_ViewBackdrop=(set(), ["DP_View"]))
-		made = re.compile(r"[+-]?\d|L\d|Title|config|hero[A-Z]\w+|(session|global)\..*")  # made in a loop or by enigma2
+		made = re.compile(r"[+-]?\d|L\d|Title|config|HelpWindow|hero[A-Z]\w+|(session|global)\..*")  # made in a loop or by enigma2
 
 		def getNames(name):
 			own, bases = classes.get(name, (set(), []))

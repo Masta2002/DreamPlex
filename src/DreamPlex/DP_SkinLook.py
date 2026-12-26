@@ -25,7 +25,7 @@ from xml.etree.ElementTree import tostring
 
 from skin import domScreens
 
-from .__common__ import getSkinHighlightedColor
+from .__common__ import getSkinHighlightedColor, getSkinSelectedColor
 from .DP_SkinLoader import skinLoader
 from .DP_ViewFactory import getGuiElements
 
@@ -34,7 +34,7 @@ class SkinLook:
 	"""
 	The look of the chosen DreamPlex skin for the screens that no skin has:
 	background, title and clock of its DPS_SystemCheck, the plainest one of
-	each skin, its font, its colour for what is selected and its key pictures.
+	each skin, its font, its colours for what is selected and its key pictures.
 
 	The screens are written for 1280x720, with the area from y=58 to y=684 for
 	them, and scaled to the size the skin was made for.
@@ -45,7 +45,7 @@ class SkinLook:
 	KEY_COLORS = {"red": "#009f1313", "green": "#001f771f", "yellow": "#00a08500", "blue": "#0018188b"}
 
 	def __init__(self):
-		self.font, self.highlight, self.grey, self.background = "Regular", "#00e69405", "#00b0b0b0", "#00101010"
+		self.font, self.highlight, self.selected, self.grey, self.background = "Regular", "#00e69405", "#00af6f01", "#00b0b0b0", "#00101010"
 
 	def getTemplate(self):
 		return domScreens["DPS_SystemCheck"][0] if skinLoader.isLoaded() and "DPS_SystemCheck" in domScreens else None
@@ -64,6 +64,7 @@ class SkinLook:
 				color = next((x.get("foregroundColor", color) for x in template.iter("widget") if x.get("source") == "Title"), color)
 			if color.startswith("#") and len(color) in (7, 9):
 				self.highlight = f"#00{color[-6:]}"
+			self.selected = f"#00{getSkinSelectedColor()[-6:]}"
 
 	def getBox(self, element):
 		try:

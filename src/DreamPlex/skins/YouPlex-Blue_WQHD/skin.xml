@@ -83,6 +83,7 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="config" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+                <widget name="HelpWindow" position="907,1080" size="1,1" conditional="HelpWindow" />
                 <widget source="help" render="Label" position="107,1020" size="787,200" font="youvix-r;29" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
         <widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_WQHD/buttons/btn_green-fs8.png" position="107,1375" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_greenText" position="160,1377" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
@@ -183,6 +184,7 @@
 			<convert type="ClockToText">Format:%H:%M</convert>
 		</widget>
                 <widget name="config" foregroundColorSelected="#00ffffff" position="907,220" size="1547,1000" font="youvix-r;37" itemHeight="67" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_WQHD/selectionbars/SelectionBar_H50x1160.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+                <widget name="HelpWindow" position="907,1080" size="1,1" conditional="HelpWindow" />
                 <widget source="help" render="Label" position="107,1020" size="787,200" font="youvix-r;29" foregroundColor="#00ffffff" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
                 <widget name="btn_red" position="107,1315" size="47,47" alphatest="blend" transparent="1" zPosition="1"/>
         <widget name="btn_redText" position="160,1316" size="357,47" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>

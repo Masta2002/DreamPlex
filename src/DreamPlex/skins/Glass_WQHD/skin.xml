@@ -89,6 +89,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 43" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -156,6 +157,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 40" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />

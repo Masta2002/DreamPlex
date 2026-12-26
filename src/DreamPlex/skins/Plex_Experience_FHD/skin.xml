@@ -24,6 +24,7 @@
 				<ePixmap position="144,55" size="199,53" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
 		<widget source="Title" render="Label" position="362,60" size="200,40" font="youvix-l;36" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="config" foregroundColorSelected="#00ffffff" position="815,188" size="940,670" font="DefaultCaps;26" itemHeight="60" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/SelectionBar-940.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+				<widget name="HelpWindow" position="815,753" size="1,1" conditional="HelpWindow" />
 				<widget source="help" render="Label" position="174,188" size="534,684" font="youvix-r;28" foregroundColor="#999900" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
 		<widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green-fs8.png" position="80,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
@@ -67,6 +68,7 @@
 				<ePixmap position="144,55" size="199,53" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/myplex-logo.png" alphatest="blend" zPosition="1"/>
 		<widget source="Title" render="Label" position="362,60" size="200,40" font="youvix-l;36" foregroundColor="#999900" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="1" />
 				<widget name="config" foregroundColorSelected="#00ffffff" position="815,188" size="940,670" font="DefaultCaps;26" itemHeight="60" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/SelectionBar-940.png" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+				<widget name="HelpWindow" position="815,753" size="1,1" conditional="HelpWindow" />
 				<widget source="help" render="Label" position="174,188" size="534,684" font="youvix-r;28" foregroundColor="#999900" backgroundColor="#17000000" transparent="1" halign="center" valign="center" zPosition="1"/>
 				<widget name="btn_red" position="1841,850" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
 		<widget name="btn_redText" position="1500,850" size="315,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="right" valign="center" noWrap="1" zPosition="1"/>

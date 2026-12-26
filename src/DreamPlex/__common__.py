@@ -56,6 +56,7 @@ skinAuthors = ""
 skinResolution = "HD"
 skinDebugMode = False
 skinHighlightedColor = "#e69405"
+skinSelectedColor = "#e69405"
 skinNormalColor = "#ffffff"
 g_boxData = None
 screens = []
@@ -414,6 +415,11 @@ def getSkinHighlightedColor():
 	return skinHighlightedColor
 
 
+def getSkinSelectedColor():
+	"""Behind the selected line of a list, for skins that show it other than what is highlighted."""
+	return skinSelectedColor
+
+
 def getSkinNormalColor():
 	return skinNormalColor
 
@@ -714,6 +720,7 @@ def loadSkinParams():
 	global skinResolution
 	global skinDebugMode
 	global skinHighlightedColor
+	global skinSelectedColor
 	global skinNormalColor
 
 	tree = Singleton().getSkinParamsInstance()
@@ -723,6 +730,7 @@ def loadSkinParams():
 		skinResolution = str(skinParams.get('resolution'))
 		skinDebugMode = str(skinParams.get('debugMode'))
 		skinHighlightedColor = str(skinParams.get('highlighted'))
+		skinSelectedColor = skinParams.get('selected', skinHighlightedColor)
 		skinNormalColor = str(skinParams.get('normal'))
 
 

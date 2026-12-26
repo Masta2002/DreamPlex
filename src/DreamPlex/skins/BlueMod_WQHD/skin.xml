@@ -141,6 +141,7 @@
 		<panel name="clockpanel" />
 	<!-- settings -->
 		<widget name="config" zPosition="3" position="67,107" size="1627,1067" font="OpenSans;43" itemHeight="69" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="2" scrollbarWidth="13" scrollbarSliderForegroundColor="blue" scrollbarSliderBorderColor="scrollbarcolor" enableWrapAround="1" transparent="1" foregroundColor="grey1" backgroundColor="background"  foregroundColorSelected="white" backgroundColorSelected="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png"/>
+		<widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
 	<!-- hintbox -->
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
 		<widget source="help" render="Label" position="80,1196" size="2440,160" font="OpenSans; 43" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -222,6 +223,7 @@
 
 		<!-- settings -->
 		<widget name="config" zPosition="3" position="67,107" size="2453,1067" font="OpenSans;43" itemHeight="69" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="2" scrollbarWidth="13" scrollbarSliderForegroundColor="blue" scrollbarSliderBorderColor="scrollbarcolor" enableWrapAround="1" transparent="1" foregroundColor="grey1" backgroundColor="background"  foregroundColorSelected="white" backgroundColorSelected="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png"/>
+		<widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
 
 		<!-- hintbox -->
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0"/>

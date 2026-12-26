@@ -102,6 +102,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 43" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -169,6 +170,7 @@
     <panel name="clockpanel" />
     <!-- settings -->
     <widget name="config" zPosition="3" position="67,107" size="2453,1067" transparent="1" font="OpenSans; 40" itemHeight="53" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/focus_settings.png" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="67,1033" size="1,1" conditional="HelpWindow" />
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/hintbox.png" position="53,1187" zPosition="1" size="2480,173" transparent="0" />
     <widget source="help" render="Label" position="73,1200" size="2453,160" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
@@ -532,7 +534,7 @@
     <widget name="poster" transparent="1" zPosition="49" position="5,1077" size="260,357" alphatest="blend" />
     <widget source="mediaTitle" render="Label" zPosition="4" position="280,1067" size="2000,64" font="OpenSans; 45" halign="left" valign="top" noWrap="1" foregroundColor="bernstein" backgroundColor="background40" transparent="1" />
     <widget name="endingTime" zPosition="10" position="1893,1071" transparent="1" size="667,56" valign="top" halign="right" font="OpenSans; 45" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
-    <widget name="shortDescription" zPosition="99" halign="left" position="287,1187" size="2280,222" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
+    <widget name="shortDescription" zPosition="99" halign="left" position="287,1187" size="2280,227" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/back_progress.png" position="280,1133" size="2267,1" zPosition="3" transparent="1" />
     <widget source="session.CurrentService" render="PositionGauge" position="280,1133" size="2267,1" zPosition="3" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
@@ -560,7 +562,7 @@
     <widget name="poster" transparent="1" zPosition="49" position="5,1077" size="260,357" alphatest="blend" />
     <widget source="mediaTitle" render="Label" zPosition="4" position="279,1067" size="2000,64" font="OpenSans; 45" halign="left" valign="top" noWrap="1" foregroundColor="bernstein" backgroundColor="background40" transparent="1" />
     <widget name="endingTime" zPosition="10" position="1893,1071" transparent="1" size="667,56" valign="top" halign="right" font="OpenSans; 45" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
-    <widget name="shortDescription" zPosition="99" halign="left" position="287,1187" size="2280,222" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
+    <widget name="shortDescription" zPosition="99" halign="left" position="287,1187" size="2280,227" font="OpenSans; 40" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_WQHD/images/back_progress.png" position="280,1133" size="2267,1" zPosition="3" transparent="1" />
     <widget source="session.CurrentService" render="PositionGauge" position="280,1133" size="2267,1" zPosition="3" transparent="1">
       <convert type="ServicePosition">Gauge</convert>

@@ -26,12 +26,13 @@ def useSkin(case, name):
 	template = next(x for x in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen") if x.get("name") == "DPS_SystemCheck")
 	params = ElementTree.parse(os.path.join(SKINS, name, "params")).getroot()
 	pictures = {x.get("name"): x.get("path") for x in params.findall("guiElement")}
-	color = params.find("skinParams").get("highlighted")
+	color, selected = [params.find("skinParams").get(x) for x in ("highlighted", "selected")]
 	for patch in (
 		mock.patch.dict(look.domScreens, {"DPS_SystemCheck": (template, "")}),
 		mock.patch.object(look.skinLoader, "isLoaded", lambda: True),
 		mock.patch.object(look, "getGuiElements", lambda: pictures),
-		mock.patch.object(look, "getSkinHighlightedColor", lambda: color)
+		mock.patch.object(look, "getSkinHighlightedColor", lambda: color),
+		mock.patch.object(look, "getSkinSelectedColor", lambda: selected)
 	):
 		patch.start()
 		case.addCleanup(patch.stop)

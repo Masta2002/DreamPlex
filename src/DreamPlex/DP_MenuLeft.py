@@ -39,14 +39,14 @@ class MenuLeft:
 
 	def getSkin(self, name, hasUser):
 		skinLook.read()
-		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
+		font, selected, grey, background = skinLook.font, skinLook.selected, skinLook.grey, skinLook.background
 		width, height = self.TV
 		user = f"""
 		<widget name="text_HomeUserLabel" position="500,560" size="180,35" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" valign="center" />
 		<widget name="text_HomeUser" position="690,560" size="530,35" font="{font};22" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" />
 		<widget name="btn_green" position="500,610" size="20,27" alphatest="blend" scale="1" />
 		<widget name="btn_greenText" position="530,605" size="400,35" font="{font};22" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" />""" if hasUser else ""
-		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,100" size="410,550" font="{font};26" itemHeight="50" valign="center" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{highlight}" scrollbarMode="showOnDemand" enableWrapAround="1">
+		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,100" size="410,550" font="{font};26" itemHeight="50" valign="center" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{selected}" scrollbarMode="showOnDemand" enableWrapAround="1">
 			<convert type="StringList" />
 		</widget>
 		<widget name="miniTv" position="500,110" size="{width},{height}" backgroundColor="#ff000000" />{user}""")

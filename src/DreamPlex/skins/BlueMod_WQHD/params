@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <xml>
 	<!-- debugMode True prevents switching back default skin when raise condition in skin occurs -->
-	<skinParams resolution="WQHD" compatibility="v2" skinner="stein17; based on default_FHD" debugMode="False" highlighted="#e69405" normal="#ffffff"/> <!-- typea => HD, FHD -->
+	<skinParams resolution="WQHD" compatibility="v2" skinner="stein17; based on default_FHD" debugMode="False" highlighted="#e69405" selected="#0a3a8c" normal="#ffffff"/> <!-- typea => HD, FHD -->
 
 	<!-- MAIN MENU ORIENTATION -->
 	<menuScreen name="main_menu" type="horizontal" highlighted="#e69405" normal="#ffffff" />

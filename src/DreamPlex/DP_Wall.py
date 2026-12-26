@@ -496,8 +496,8 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles):
 		<widget name="tagline" position="248,134" size="1002,28" font="{font};20" foregroundColor="{grey}" backgroundColor="{half}" valign="center" noWrap="1" zPosition="2" />
 		<widget name="summary" position="248,162" size="1002,141" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{half}" zPosition="2" />
 		<widget name="people" position="248,303" size="1002,55" font="{font};18" foregroundColor="{grey}" backgroundColor="{half}" zPosition="2" />{tabs}
-		<widget name="tabSelected" position="30,370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{highlight}" halign="center" valign="center" zPosition="3" />
-		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{highlight}" scrollbarMode="showOnDemand" zPosition="1" />
+		<widget name="tabSelected" position="30,370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{skinLook.selected}" halign="center" valign="center" zPosition="3" />
+		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" zPosition="1" />
 		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
 
 	def __init__(self, session, entry, libraryName):

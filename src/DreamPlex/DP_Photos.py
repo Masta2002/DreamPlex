@@ -80,7 +80,7 @@ class DPS_Photos(Screen):
 	def buildSkin(self):
 		skinLook.read()
 		look = f'font="{skinLook.font};24" foregroundColor="{skinLook.grey}" backgroundColor="{skinLook.background}" transparent="1"'
-		return skinLook.build("DPS_Photos", f"""<widget name="menu" position="30,70" size="1220,595" {look} itemHeight="35" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.highlight}" scrollbarMode="showOnDemand" />
+		return skinLook.build("DPS_Photos", f"""<widget name="menu" position="30,70" size="1220,595" {look} itemHeight="35" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" />
 		<widget name="status" position="30,70" size="1220,595" {look} halign="center" valign="center" zPosition="1" />""", ("red", ))
 
 	def __init__(self, session, entryData):

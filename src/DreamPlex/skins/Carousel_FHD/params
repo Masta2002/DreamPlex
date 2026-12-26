@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <xml>
 	<!-- debugMode True prevents switching back default skin when raise condition in skin occurs -->
-	<skinParams resolution="FHD" compatibility="v2" skinner="IamWar; based on default" debugMode="False" highlighted="#e69405" normal="#ffffff"/> <!-- typea => HD, FHD -->
+	<skinParams resolution="FHD" compatibility="v2" skinner="IamWar; based on default" debugMode="False" highlighted="#e69405" selected="#af6f01" normal="#ffffff"/> <!-- typea => HD, FHD -->
 
 	<!-- MAIN MENU ORIENTATION -->
 	<menuScreen name="main_menu" type="vertical" highlighted="#e69405" normal="#ffffff" />

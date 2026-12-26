@@ -228,6 +228,15 @@ class TestTheMainMenu(_Case):
 		main_menu._Config.plugins.dreamplex.Entries.append(main_menu._ServerConfig("Cabin", False))
 		screen.cancel()
 		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "System", "LiveTv", "About"])
+		self.assertEqual(screen["menu"].getCurrent()[0], "System")
+
+	def test_back_from_the_system_menu_its_line_is_selected(self):
+		screen = main_menu._make_menu([main_menu._ServerConfig("Home", False)])
+		screen["menu"].moveTo("System")
+		screen.okbuttonClick()
+		screen["menu"].setIndex(2)
+		screen.cancel()
+		self.assertEqual(screen["menu"].getCurrent()[0], "System")
 
 	def test_what_is_chosen_next_ends_the_wait_for_a_server(self):
 		screen = main_menu._make_menu([main_menu._ServerConfig("Home", False)])

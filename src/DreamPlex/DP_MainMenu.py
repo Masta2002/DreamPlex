@@ -248,6 +248,8 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 			self.menu_main_list = self.mainMenuList
 			self["menu"].setList(self.menu_main_list)
+			# else the list stays at the line of the System menu
+			self["menu"].setIndex(next((x for x, entry in enumerate(self.menu_main_list) if entry[1] == Plugin.MENU_SYSTEM), 0))
 			self.nextExitIsQuit = True
 			self.refreshMenu()
 
