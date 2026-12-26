@@ -29,7 +29,11 @@ class _Session(object):
 	def __init__(self):
 		self.pin_callback, self.messages = None, []
 
-	def openWithCallback(self, callback, screen, **kwargs):
+	def openWithCallback(self, callback, screen, *args, **kwargs):
+		if screen is server_menu.MessageBox:
+			self.messages.append(args[0])
+			callback(True)
+			return
 		assert screen is server_menu.InputBox, screen
 		self.pin_callback = callback
 
@@ -95,7 +99,7 @@ class TestPinOfAHomeUser(unittest.TestCase):
 			menu = _pick_home_user(pin)
 			menu.session.pin_callback(answer)
 			self.assertEqual(menu.switched_to, ["42"])
-			self.assertEqual(["correct" in text for text in menu.session.messages], [True])
+			self.assertEqual(menu.session.messages, [])
 
 		# the pin of the account is kept as a number, so one that begins with 0 loses it
 		for pin, answer in ((1234, "1234"), (12, "0012"), (0, "0000")):

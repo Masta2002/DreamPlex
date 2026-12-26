@@ -210,6 +210,7 @@ class PlexLibrary(Screen):
 		# server settings
 		self.serverConfig_Name = str(self.g_serverConfig.name.value)
 		self.serverConfig_connectionType = str(self.g_serverConfig.connectionType.value)
+		self.http = "https" if self.g_serverConfig.secureConnection.value else "http"
 		self.serverConfig_port = str(self.g_serverConfig.port.value)
 		self.serverConfig_quality = str(self.g_serverConfig.quality.value)
 		self.serverConfig_myplexToken = str(self.g_serverConfig.myplexToken.value)
@@ -2138,6 +2139,8 @@ class PlexLibrary(Screen):
 
 		if loadExtraData:
 			suburl += "?checkFiles=1&includeExtras=1&includeRelated=1&includeRelatedCount=0"
+		else:
+			suburl += "?includeMarkers=1&includeChapters=1"
 
 		self.g_currentServer = server
 		printl(f"g_currentServer: {self.g_currentServer}", self, "D")
@@ -2525,6 +2528,27 @@ class PlexLibrary(Screen):
 		#===========================================================================
 	#
 	#===========================================================================
+	def getTimes(self, fromVideo):
+		"""
+		@return: the intro and the credits of a title, and its chapters, all in
+			seconds. The server knows the first two only with a Plex Pass
+		"""
+		markers, chapters = [], []
+		for tag, times, key in (("Marker", markers, "type"), ("Chapter", chapters, "title")):
+			previous = 0
+			for entry in fromVideo.iter(tag):
+				try:
+					start, end = int(entry.get("startTimeOffset", 0)) // 1000, int(entry.get("endTimeOffset", 0)) // 1000
+				except ValueError:
+					continue
+				if start >= previous:
+					times.append({key: entry.get(key) or entry.get("tag") or "", "start": start, "end": end})
+					previous = start
+		return markers, chapters
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def getAudioSubtitlesMedia(self, server, myId, myType, loadExtraData):
 		"""
 		Cycle through the Parts sections to find all "selected" audio and subtitle streams
@@ -2579,6 +2603,7 @@ class PlexLibrary(Screen):
 			videoData['viewOffset'] = fromVideo.get('viewOffset', 0)
 			videoData['duration'] = fromVideo.get('duration', 0)
 			videoData['contentRating'] = fromVideo.get('contentRating', "")
+			videoData['markers'], videoData['chapters'] = self.getTimes(fromVideo)
 
 			mediaData['audioCodec'] = fromVideo.get('audioCodec', "")
 			mediaData['videoCodec'] = fromVideo.get('videoCodec', "")
@@ -2858,7 +2883,7 @@ class PlexLibrary(Screen):
 					else:
 						printl(f"unable to find the following subtitle file ... {subtitleFileOrig}", self, "D")
 
-		elif protocol == "http":
+		elif protocol in ("http", "https"):
 			printl("We are playing a stream", self, "I")
 			if self.g_transcode == "true":
 				printl("We will be transcoding the stream", self, "I")

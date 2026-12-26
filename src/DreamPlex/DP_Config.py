@@ -56,7 +56,14 @@ config.plugins.dreamplex.showDetailsInList = ConfigYesNo()
 config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="1", choices=[("1", "user"), ("2", "server")])
 config.plugins.dreamplex.boxName = ConfigText(default="DreamPlex", visible_width=50, fixed_size=False)
 config.plugins.dreamplex.lcd4linux = ConfigYesNo()
+config.plugins.dreamplex.clientIdentifier = ConfigText()  # how plex.tv and the servers know this receiver, made at the first use
 config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", "Nothing"), ("1", "stop playback, return to library"), ("2", "search library while playing")])
+
+skipChoices = [("0", _("off")), ("1", _("ask")), ("2", _("automatically"))]
+config.plugins.dreamplex.skipIntro = ConfigSelection(default="1", choices=skipChoices)
+config.plugins.dreamplex.skipCredits = ConfigSelection(default="1", choices=skipChoices)
+config.plugins.dreamplex.nextTitleCountdown = ConfigSelection(default="0", choices=[("0", _("off"))] + [(str(x), _("%d seconds") % x) for x in (5, 10, 15, 20, 30)])
+config.plugins.dreamplex.playerService = ConfigSelection(default="4097", choices=[("4097", _("Default")), ("5001", "ServiceApp gstplayer"), ("5002", "ServiceApp exteplayer3")])
 
 config.plugins.dreamplex.pluginfolderpath = ConfigDirectory(default=defaultPluginFolderPath)
 config.plugins.dreamplex.skinfolderpath = ConfigDirectory(default=defaultSkinsFolderPath)
@@ -116,11 +123,15 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].myplexTokenUsername = ConfigText(visible_width=50, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].myplexHomeUsers = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].protectSettings = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].askForUser = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].settingsPin = ConfigPIN(default=0000)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUser = ConfigText(visible_width=50, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserPin = ConfigText(visible_width=4)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserAccessToken = ConfigText(visible_width=4)
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserId = ConfigInteger(default=0, limits=(1, 999999999999))
+
+	# the server only accepts https ("secure connections: required")
+	config.plugins.dreamplex.Entries[i].secureConnection = ConfigYesNo()
 
 	# STREAMED
 	# no options at the moment

@@ -46,13 +46,16 @@ class _Help(object):
 class _Session(object):
 
 	def __init__(self):
-		self.messages, self.mappings = [], []
+		self.messages, self.mappings, self.signIns = [], [], []
 
-	def openWithCallback(self, callback, screen, text, *args):
+	def openWithCallback(self, callback, screen, text=None, *args, **kwargs):
+		if screen is server.DPS_SignIn:
+			self.signIns.append(callback)
+			return
 		assert screen is server.MessageBox, screen
 		self.messages.append((text, callback))
 
-	def open(self, screen, *args):
+	def open(self, screen, *args, **kwargs):
 		if screen is server.DPS_Mappings:
 			self.mappings.append(args)
 		else:
@@ -160,12 +163,27 @@ class TestAServerOfPlexTv(_Case):
 		self.saved("stored")
 
 	def test_nothing_to_sign_in_with(self):
+		# then the code is shown. EXIT there saves the rest
 		self.open(myplexUsername="someone").keySave()
 		self.answer()
-		self.answer()
-		self.says("password missing")
+		self.screen.session.signIns[0](None)
 		self.saved("stored")
 		self.assertNotIn(SIGNED_IN, self.plextv.asked)
+
+	def test_signed_in_with_the_code(self):
+		self.plextv.answers[(SERVERS, "token")] = ACCOUNT
+		self.open().keySave()
+		self.answer()
+		self.screen.session.signIns[0]({"token": "token", "username": "someone", "id": 7})
+		self.answer()
+		self.saved("me, one, two")
+		self.assertEqual((self.entry.myplexToken.value, self.entry.myplexTokenUsername.value, self.entry.myplexId.value), ("token", "someone", 7))
+
+	def test_the_blue_key_without_a_password(self):
+		self.open().keyBlue()
+		self.screen.createSetup = lambda: None
+		self.screen.session.signIns[0]({"token": "token", "username": "someone", "id": 7})
+		self.assertEqual((self.entry.myplexToken.value, self.writes, self.screen.closed), ("token", [], 0))
 
 
 class TestAServerAtHome(_Case):

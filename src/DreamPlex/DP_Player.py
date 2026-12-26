@@ -63,9 +63,10 @@ from Screens.InfoBarGenerics import InfoBarShowHide, \
 
 from .DPH_Singleton import Singleton
 #from .DP_Summary import DreamplexPlayerSummary
+from .DP_PlayerExtras import PlayerExtras
 from .DPH_ScreenHelper import DPH_ScreenHelper
 
-from .__common__ import printl2 as printl, buildMediaChoiceName, encodeThat, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile
+from .__common__ import printl2 as printl, buildMediaChoiceName, encodeThat, runInThread, fireAndForget, sessionReports, PlaybackClock, isMissingVideoSinkError, downloadToFile, isServiceAppInstalled
 from . import _  # _ is translation
 
 
@@ -137,7 +138,7 @@ class myAudioSelection(AudioSelection):
 class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		InfoBarSeek, InfobarAudioSelectionExtended, HelpableScreen,
 		InfoBarServiceNotifications, InfoBarSimpleEventView,
-		InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarExtensions, InfoBarNotifications, DPH_ScreenHelper):
+		InfoBarSubtitleSupport, InfoBarServiceErrorPopupSupport, InfoBarExtensions, InfoBarNotifications, DPH_ScreenHelper, PlayerExtras):
 
 	ENIGMA_SERVICE_ID = None
 	ENIGMA_SERVICETS_ID = 0x1		#1
@@ -263,6 +264,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		"seekManual": self.seekManual,
 		"playNext": self.playNextEntry,
 		"playPrevious": self.playPreviousEntry,
+		"chapters": self.showChapters,
+		"chapterNext": self.nextChapter,
+		"chapterPrevious": self.previousChapter,
 		}, -2)
 
 		self["poster"] = Pixmap()
@@ -299,6 +303,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		config.misc.standbyCounter.addNotifier(self.onStandby, initial_call=False)
 		self.onExecBegin.append(self.leaveAfterStandby)
 		self.onClose.append(self.onPlayerClosed)
+		self.initExtras()
 
 		if not sessionData:
 			if self.isExtraData:
@@ -351,6 +356,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.setPlayerData()
 
 		self.startTimelineWatcher(clock)
+		self.startExtras()
 
 		if self.timelineWatcher is not None:
 			self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
@@ -688,6 +694,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	#===========================================================================
 	#
 	#===========================================================================
+	def getStreamServiceId(self):
+		"""4097, or the player of ServiceApp that was chosen as long as that is installed"""
+		serviceId = int(config.plugins.dreamplex.playerService.value)
+		return serviceId if serviceId == self.ENIGMA_SERVICEGS_ID or isServiceAppInstalled() else self.ENIGMA_SERVICEGS_ID
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def getServiceTitle(self):
 		"""what the display of the receiver shows: an episode says little without its show"""
 		data = self.selection[1] if self.selection else {}
@@ -713,7 +727,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		# lets built the sref for the movieplayer out of the gathered information
 		if self.url[:4] == "http":  # this means we are in streaming mode so we will use sref 4097
-			self.ENIGMA_SERVICE_ID = self.ENIGMA_SERVICEGS_ID
+			self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 
 		elif self.url[-3:] == ".ts" or self.url[-4:] == ".iso":  # seems like we have a real ts file ot a iso file so we will use sref 1
 			self.ENIGMA_SERVICE_ID = self.ENIGMA_SERVICETS_ID
@@ -723,8 +737,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		else:  # if we have a real file but no ts but for eg mkv we will use sref 4097
 			if self.isValidServiceId(self.ENIGMA_SERVICEGS_ID):
-				printl("we are able to stream over 4097", self, "I")
-				self.ENIGMA_SERVICE_ID = self.ENIGMA_SERVICEGS_ID
+				self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 			else:
 				raise Exception
 
@@ -809,6 +822,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.startTimelineWatcher()
 		self.startAudioWatcher()
+		self.startExtras()
 
 		#mh
 		sesd = self.plexInstance.getSelectedEmbeddedSubtitleData()
@@ -1549,7 +1563,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	#
 	#===========================================================================
 	def stopWatchers(self):
-		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat):
+		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer):
 			if watcher is not None:
 				watcher.stop()
 
@@ -1906,7 +1920,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		out: without them the server still moves the resume point, but it
 		never shows the box as playing anything.
 		"""
-		urlPath = f"{self.server}/:/timeline?containerKey=/library/sections/onDeck"
+		urlPath = f"{self.plexInstance.http}://{self.server}/:/timeline?containerKey=/library/sections/onDeck"
 		urlPath += "&identifier=com.plexapp.plugins.library"
 		urlPath += f"&key=/library/metadata/{self.id}&ratingKey={self.id}"
 		urlPath += f"&state={state}"

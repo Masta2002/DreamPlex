@@ -37,10 +37,10 @@ from Components.Label import Label
 from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from .DPH_Singleton import Singleton
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DP_HelperScreens import DPS_InputBox
 from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
 from .DP_ViewFactory import getGuiElements
@@ -77,6 +77,8 @@ class DPS_List(List):
 
 
 class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filter, DPH_PlexScreen):
+	userWasAsked = False
+	userIsRequired = False  # the server closes without a choice
 
 	g_horizontal_menu = False
 
@@ -216,7 +218,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			# init horizontal menu
 			self.refreshOrientationHorMenu(0)
 
-		self.checkSelectionOverride()
+		if self.g_serverConfig.myplexHomeUsers.value and self.g_serverConfig.askForUser.value and not self.userWasAsked:
+			self.userWasAsked = True
+			self.userIsRequired = True  # nobody gets in as the last user by pressing EXIT
+			self.displayOptionsMenu()
+		else:
+			self.checkSelectionOverride()
 
 		printl("", self, "C")
 
@@ -287,11 +294,19 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	#===========================================================================
 	#
 	#===========================================================================
+	def leaveWithoutUser(self):
+		if self.userIsRequired:
+			self.exit()
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def displayOptionsMenuCallback(self, choice):
 		printl("", self, "S")
 
 		if choice is None or choice[1] is None:
 			printl("choice: None - we pressed exit", self, "D")
+			self.leaveWithoutUser()
 			return
 
 		printl(f"choice: {choice}", self, "D")
@@ -377,7 +392,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if user is None:
 			# we get all the restriction data from plex and not from the local server this means that if we ar not connected no data is coming to check, means no restction
-			self.session.open(MessageBox, message or "No accessToken! Check plex.tv connection and plexPass status.", MessageBox.TYPE_INFO)
+			self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, message or "No accessToken! Check plex.tv connection and plexPass status.", MessageBox.TYPE_INFO)
 		else:
 			myId, title, token, accessToken = user
 
@@ -390,6 +405,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.plexInstance.setAccessTokenHeader(self.plexInstance.g_currentServer, accessToken)
 
 			self["text_HomeUser"].setText(title)
+			self.userIsRequired = False
+
+			# another user, other libraries
+			if self.menuStep == 0:
+				self.getServerData(initialLoad=True)
 
 		printl("", self, "C")
 
@@ -400,7 +420,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl("", self, "S")
 
 		if enteredPin is None:
-			pass
+			self.leaveWithoutUser()
 		else:
 			try:
 				isCorrect = int(enteredPin) == int(self.currentPin)
@@ -408,13 +428,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				isCorrect = False
 
 			if isCorrect:
-				self.session.open(MessageBox, "The pin was correct! Switching user.", MessageBox.TYPE_INFO)
-#				if self.isHomeUser:
-#					self.switchUser()
-#				else:
 				self.switchUser()
 			else:
-				self.session.open(MessageBox, "The pin was wrong! Aborting user switch.", MessageBox.TYPE_INFO)
+				self.session.openWithCallback(lambda *x: self.leaveWithoutUser(), MessageBox, _("The pin was wrong! Aborting user switch."), MessageBox.TYPE_INFO)
 
 		printl("", self, "C")
 
@@ -491,8 +507,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 				printl(f"hasPromptTag: {hasPromptTag}", self, "D")
 				self.menuStep -= 1  # a list or the search box, and back from it to this menu
 				if hasPromptTag:
-					# the field is as long as its first text, so the blanks are the room to type in
-					self.session.openWithCallback(self.addSearchString, DPS_InputBox, entryData, title=_("Please enter your search string: "), text=" " * 55, maxSize=55, type=Input.TEXT)
+					self.session.openWithCallback(lambda text=None: self.addSearchString(entryData, text), VirtualKeyBoard, title=_("Please enter your search string: "), text="")
 				else:
 					self.executeSelectedEntry(entryData)
 
@@ -510,7 +525,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		printl("", self, "S")
 		printl(f"entryData: {entryData}", self, "D")
 
-		# the box gives back the blanks nobody typed over, and nothing on EXIT
+		# nothing on EXIT
 		searchString = encodeThat(searchString or "").strip()
 
 		if not searchString:
@@ -519,7 +534,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			return
 
 		# a copy: the row of the menu is there for the next search
-		searchEntry = dict(entryData[0])
+		searchEntry = dict(entryData)
 		# an address with a blank or an accent in it is not even sent
 		searchEntry["contentUrl"] += f"&query={quote(searchString, safe='')}"
 		printl(f"searchUrl: {searchEntry['contentUrl']}", self, "D")

@@ -27,7 +27,6 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import DreamPlex.DP_HelperScreens as helper_screens
 import DreamPlex.DP_ServerMenu as server_menu
 import DreamPlex.__plugin__ as plugins
 from DreamPlex import _
@@ -51,33 +50,20 @@ TEXTS = (
 )
 
 
-class _Input(object):
-	"""The input field of the images: what is typed goes over the text it was
-	opened with, which is how long it can get. On Python 2 it gives bytes."""
+class _Box(object):
+	"""The virtual keyboard: it answers with the text, and with None on EXIT."""
 
-	def __init__(self, text="", maxSize=False, **kwargs):
-		assert maxSize and len(text) > 20, "there is no room to type in it"
-		self.text = u"%s" % text
+	def __init__(self, callback, title, text):
+		self.callback, self.text, self.input = callback, text, self
 
 	def type(self, text):
-		assert len(text) <= len(self.text)
-		self.text = text + self.text[len(text):]
+		self.text = text
 
-	def getText(self):
-		return self.text.encode("utf-8") if sys.version_info[0] < 3 else self.text
+	def go(self):
+		self.callback(self.text)
 
-
-class _Box(helper_screens.DPS_InputBox):
-	"""The real box, without the __init__ of the image's screen."""
-
-	def __init__(self, callback, *args, **kwargs):
-		self.callback, self.entryData, self.input = callback, args, _Input(**kwargs)
-
-	def __getitem__(self, name):
-		return {"input": self.input}[name]
-
-	def close(self, *answer):
-		self.callback(*answer)
+	def cancel(self):
+		self.callback(None)
 
 
 class _Session(section_list._Session):
@@ -88,7 +74,7 @@ class _Session(section_list._Session):
 		self.box, self.lists = None, []
 
 	def openWithCallback(self, callback, screen, *args, **kwargs):
-		if screen is server_menu.DPS_InputBox:
+		if screen is server_menu.VirtualKeyBoard:
 			self.box = _Box(callback, *args, **kwargs)
 		else:
 			self.lists.append((screen, args[0]))

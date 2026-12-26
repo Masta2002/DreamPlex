@@ -105,6 +105,9 @@ class _Session(object):
 	def open(self, screen, text, *args, **kwargs):
 		self.done.append(text)
 
+	def openWithCallback(self, callback, screen, text, *args, **kwargs):
+		self.done.append(text)
+
 
 class _Widget(object):
 	"""A label or a list: it keeps what it is given."""

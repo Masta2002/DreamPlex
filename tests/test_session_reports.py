@@ -422,6 +422,7 @@ class PlayerCase(unittest.TestCase):
 		player.multiUserServer = True
 		player.calculateEndingTime = False
 		player.resumeStamp = None
+		player.skipTimer = _Timer()
 		player.videoData = {"duration": str(LENGTH * 1000)}
 		player.timelineWatcher = _Timer()
 		player.playbackClock = PlaybackClock(timeSource=self.wall)

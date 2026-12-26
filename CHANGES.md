@@ -10,6 +10,9 @@ V 3.0
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
 * skins for WQHD, readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
+* player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)
+* sign in to plex.tv with a code instead of the password, https connections to the own server
+* search with the virtual keyboard, Home users can be asked for at the start
 * plex.tv is only used with a valid certificate, no tokens in the log
 
 V 2.2.0

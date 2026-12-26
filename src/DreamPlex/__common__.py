@@ -44,6 +44,7 @@ from enigma import addFont, loadPNG, loadJPG, getDesktop
 from skin import loadSkin
 from Components.config import config
 from Components.AVSwitch import AVSwitch
+from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
 try:
 	from twisted.internet import reactor
@@ -69,7 +70,6 @@ skinFolder = None
 g_boxData = None
 screens = []
 liveTv = None
-g_uuid = None
 STARTING_MESSAGE = ">>>>>>>>>>"
 CLOSING_MESSAGE = "<<<<<<<<<<"
 #===============================================================================
@@ -803,6 +803,10 @@ def gstVideoSinkMissing(root=""):
 	return looked
 
 
+def isServiceAppInstalled():
+	return os.path.isdir(resolveFilename(SCOPE_PLUGINS, "SystemPlugins/ServiceApp"))
+
+
 def isMissingVideoSinkError(message, root=""):
 	"""True when a plugin error of the 4097 service is GStreamer's "missing
 	plugin" report - servicemp3 words it "GStreamer plugin <what> not
@@ -960,14 +964,15 @@ def getBoxInformation():
 
 
 def getUUID():
-	printl2("", "__common__::getUUID", "S")
-	global g_uuid
-
-	if g_uuid is None:
-		g_uuid = str(uuid.uuid4())
-
-	printl2("", "__common__::getUUID", "C")
-	return str(g_uuid)
+	"""
+	What plex.tv and the servers know this receiver by. It stays the same, a
+	new one at each start left a new device in the account every time.
+	"""
+	identifier = config.plugins.dreamplex.clientIdentifier
+	if not identifier.value:
+		identifier.value = str(uuid.uuid4())
+		identifier.save()
+	return identifier.value
 
 #===============================================================================
 #

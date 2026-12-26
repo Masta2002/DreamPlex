@@ -134,6 +134,10 @@
 		</device>
 		<key id="KEY_BLUE" mapto="seekManual" flags="m" />
 		<key id="KEY_RED" mapto="seekManual" flags="m" />
+		<key id="KEY_0" mapto="seekManual" flags="m" />
+		<key id="KEY_2" mapto="chapterNext" flags="m" />
+		<key id="KEY_5" mapto="chapters" flags="m" />
+		<key id="KEY_8" mapto="chapterPrevious" flags="m" />
         <key id="KEY_PREVIOUS" mapto="playPrevious" flags="m" />
         <key id="KEY_NEXT" mapto="playNext" flags="m" />
         <key id="KEY_TV" mapto="keyTv" flags="m" />

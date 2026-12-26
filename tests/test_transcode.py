@@ -131,7 +131,7 @@ class TestUniversalTranscoder(PlaybackTestCase):
 		self.assertEqual(query.get("X-Plex-Token"), ["LOCAL-TOKEN"])
 		# the universal transcoder needs the library path of the item
 		self.assertEqual(query.get("path"),
-						["http://127.0.0.1:32400/library/metadata/1001"])
+						["http://127.0.0.1:32400/library/metadata/1001?includeMarkers=1&includeChapters=1"])
 
 	def test_h264_is_the_default_and_asks_for_no_profile(self):
 		# leaving the server's own profile alone is what keeps h264 working

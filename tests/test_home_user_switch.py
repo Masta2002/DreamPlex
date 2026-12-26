@@ -49,6 +49,13 @@ class _Session(object):
 		assert screen is server_menu.MessageBox, screen
 		self.messages.append(text)
 
+	def openWithCallback(self, callback, screen, text=None, *args, **kwargs):
+		if screen is server_menu.MessageBox:
+			self.messages.append(text)
+			callback(True)
+		else:
+			self.asked = callback
+
 
 class _Menu(server_menu.DPS_ServerMenu):
 	"""The real server menu, without the __init__ of the image's screen."""
@@ -56,6 +63,13 @@ class _Menu(server_menu.DPS_ServerMenu):
 	def __init__(self, plex):
 		self.session, self.label, self.busy = _Session(), _Label(), 0
 		self.plexInstance, self.g_serverConfig = plex, plex.g_serverConfig
+		self.reloads, self.closed = 0, False
+
+	def getServerData(self, *args, **kwargs):
+		self.reloads += 1
+
+	def exit(self):
+		self.closed = True
 
 	def __getitem__(self, name):
 		assert name == "text_HomeUser", name
@@ -183,6 +197,32 @@ class TestTheLocalToken(unittest.TestCase):
 		library.HTTPSConnection = PlexTv()
 		plex = helpers.make_plex_instance(myplexToken="owner")
 		self.assertIs(plex.getPlexUserTokenForLocalServerAuthentication("127.0.0.1"), False)
+
+
+class TestTheUserAtTheStart(TestTheSwitch):
+	"""The server asks who is there before anybody gets in."""
+
+	def setUp(self):
+		TestTheSwitch.setUp(self)
+		self.menu.userIsRequired = True
+
+	def test_exit_leaves_the_server(self):
+		self.menu.displayOptionsMenuCallback(None)
+		self.assertTrue(self.menu.closed)
+
+	def test_a_wrong_pin_leaves_the_server(self):
+		for pin in ("1234", "", None):
+			self.menu.closed = False
+			self.menu.displayOptionsMenuCallback(("user42", "4321", "saved token", True, "42"))
+			self.menu.session.asked(pin)
+			self.assertEqual((self.menu.closed, self.threads), (True, []))
+
+	def test_the_libraries_are_those_of_the_new_user(self):
+		self.knows("42")
+		self.may_use("42")
+		self.menu.pick("42")
+		self.answer()
+		self.assertEqual((self.menu.reloads, self.menu.closed, self.menu.userIsRequired), (1, False, False))
 
 
 if __name__ == "__main__":

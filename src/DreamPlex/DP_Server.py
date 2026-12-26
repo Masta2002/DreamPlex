@@ -47,6 +47,7 @@ from .DP_Config import initServerEntryConfig
 
 from .DP_PlexLibrary import PlexLibrary
 from .DP_Mappings import DPS_Mappings
+from .DP_SignIn import DPS_SignIn
 from .DP_Users import DPS_Users
 from .DP_Syncer import DPS_Syncer
 from .DPH_PlexGdm import PlexGdm
@@ -506,6 +507,8 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		##
 		self.cfglist.append(getConfigListEntry(_(" > Connection Type"), self.current.connectionType, _("Select your type how the box is reachable.")))
 
+		self.cfglist.append(getConfigListEntry(_(" > Secure connection (https)"), self.current.secureConnection, _("Needed if secure connections are set to required in the settings of the server.")))
+
 		if self.current.connectionType.value == "0" or self.current.connectionType.value == "1":  # IP or DNS
 			self.cfglist.append(getConfigListEntry(_(" > Local Authentication"), self.current.localAuth, _("Use this if you secured your plex server in the settings.")))
 			if self.current.connectionType.value == "0":
@@ -608,12 +611,13 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		printl("", self, "S")
 
 		self.cfglist.append(getConfigListEntry(_(" >> plex.tv URL"), self.current.myplexUrl, ''))
-		self.cfglist.append(getConfigListEntry(_(" >> plex.tv Username"), self.current.myplexUsername, ''))
+		self.cfglist.append(getConfigListEntry(_(" >> plex.tv Username"), self.current.myplexUsername, _("Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link.")))
 		self.cfglist.append(getConfigListEntry(_(" >> plex.tv Password"), self.current.myplexPassword, ''))
 		self.cfglist.append(getConfigListEntry(_(" >> plex.tv Token"), self.current.myplexToken, _("Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above.")))
 
 		self.cfglist.append(getConfigListEntry(_(" >> plex.tv Home Users"), self.current.myplexHomeUsers, _("Use Home Users?")))
 		if self.current.myplexHomeUsers.value:
+			self.cfglist.append(getConfigListEntry(_(" >> Ask for the user at the start"), self.current.askForUser, _("Shows the list of users when this server is opened. Without a choice it is not opened.")))
 			self.cfglist.append(getConfigListEntry(_(" >> Use Settings Protection"), self.current.protectSettings, _("Ask for pin?")))
 			if self.current.protectSettings.value:
 				self.cfglist.append(getConfigListEntry(_(" >> Settings Pincode"), self.current.settingsPin, _("Pincode for changing settings")))
@@ -656,8 +660,8 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			self["btn_yellowText"].hide()
 			self["btn_yellow"].hide()
 
-		if (self.current.localAuth.value or self.current.connectionType.value == "2") and self.newmode == 0:
-			if self.useHomeUsers:
+		if (self.current.localAuth.value or self.current.connectionType.value == "2"):
+			if self.useHomeUsers and self.newmode == 0:
 				self["btn_redText"].setText(_("Home Users"))
 				self["btn_redText"].show()
 				self["btn_red"].show()
@@ -665,7 +669,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 				self["btn_redText"].hide()
 				self["btn_red"].hide()
 
-			self["btn_blueText"].setText(_("(re)create plex.tv Token"))
+			self["btn_blueText"].setText(_("Sign in to plex.tv"))
 
 			self["btn_blueText"].show()
 			self["btn_blue"].show()
@@ -811,7 +815,10 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		signInUnanswered = plexInstance.g_error and plexInstance.getLastResponse() is None
 
 		if needsToken and not signInUnanswered:
-			self.keyBlue()
+			if self.current.myplexUsername.value and self.current.myplexPassword.value:
+				self.keyBlue()
+			else:
+				self.session.openWithCallback(self.onSignedInAndSave, DPS_SignIn)
 		elif signInUnanswered or not answered:
 			message = (_("Error:") + "\n%s") % (plexInstance.lastError or error)
 			self.session.openWithCallback(self.saveNow, MessageBox, message, MessageBox.TYPE_INFO)
@@ -925,11 +932,47 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			printl("", self, "C")
 			return
 
-		# now that we know the server we establish global plexInstance
-		self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
-		self.ask(self.plexInstance.getNewMyPlexToken, self.onTokenAsked)
+		if self.current.myplexUsername.value and self.current.myplexPassword.value:
+			# now that we know the server we establish global plexInstance
+			self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
+			self.ask(self.plexInstance.getNewMyPlexToken, self.onTokenAsked)
+		else:
+			self.session.openWithCallback(self.onSignedIn, DPS_SignIn)
 
 		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onSignedInAndSave(self, account=None):
+		if self.storeAccount(account):
+			self.keySave()  # once more, plex.tv names its servers now
+		else:
+			self.saveNow()  # the rest of the settings shall not be lost
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onSignedIn(self, account=None):
+		"""back from the screen with the code, without an account after EXIT"""
+		if self.storeAccount(account):
+			self.createSetup()
+			self.session.open(MessageBox, _("Signed in to plex.tv as %s.") % account["username"], MessageBox.TYPE_INFO, timeout=5)
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def storeAccount(self, account):
+		if account:
+			for item, value in (
+				(self.current.myplexToken, account["token"]),
+				(self.current.myplexTokenUsername, account["username"]),
+				(self.current.myplexUsername, account["username"]),
+				(self.current.myplexId, account["id"])
+			):
+				item.value = value
+				item.save()
+		return account is not None
 
 	#===========================================================================
 	#
