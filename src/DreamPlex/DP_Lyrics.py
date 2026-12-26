@@ -44,12 +44,15 @@ class LyricsText:
 			tree = fromstring(text)
 		except ParseError:
 			return []
-		lines = []
+		lines, before = [], None
 		for line in tree.iter("Line"):
 			spans = list(line.iter("Span"))
 			start = next((x.get("startOffset") for x in [line] + spans if (x.get("startOffset") or "").isdigit()), None)
-			lines.append((int(start) / 1000 if start else None, "".join(x.get("text") or "" for x in spans) or line.get("text") or ""))
-		return lines
+			if start is not None:
+				before = int(start) / 1000
+			lines.append((before, "".join(x.get("text") or "" for x in spans) or line.get("text") or ""))
+		# an empty line often has no time: it is sung with the one before
+		return [(0 if x is None and before is not None else x, y) for x, y in lines]
 
 	def readLines(self, text):
 		timed, plain = [], []

@@ -197,7 +197,10 @@ class TestAnAnswerForAClosedScreen(unittest.TestCase):
 			# what _Screen stands in for stays stood in for
 			if name != "__init__" and name not in _Screen.__dict__:
 				body[name] = method
-		return type(className, (_Screen,), body)(self.plex)
+		screen = type(className, (_Screen,), body)(self.plex)
+		if className == "DP_Player":
+			screen.wantedPlayer = screen.loading = None
+		return screen
 
 	def late(self, screen, ask, answer, closed):
 		"""Ask, close the screen or not, and only then let the answer in."""
@@ -230,7 +233,7 @@ class TestAnAnswerForAClosedScreen(unittest.TestCase):
 		self.check("DP_Player.py", "DP_Player", lambda screen: screen.playMedia())
 
 	def test_the_version_to_play_is_not_left_for_the_next_title(self):
-		for closed, versions, asked in ((True, [], []), (False, ["v1"], ["http://test/key"])):
+		for closed, versions, asked in ((True, [], []), (False, ["v1"], [{"key": "key", "file": "file"}])):
 			del self.plex.versions[:]
 			screen = self.screenOf("DP_Player.py", "DP_Player")
 			screen.buildPlayerData = screen.did.append  # the next request: not this test's

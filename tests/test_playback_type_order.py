@@ -52,14 +52,8 @@ def _own_calls(func, name):
 
 
 def _is_players_own_type(call):
-	"""True for setPlaybackType(str(self.playbackMode))."""
-	if len(call.args) != 1:
-		return False
-	arg = call.args[0]
-	return (isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name)
-		and arg.func.id == "str" and len(arg.args) == 1
-		and isinstance(arg.args[0], ast.Attribute) and arg.args[0].attr == "playbackMode"
-		and isinstance(arg.args[0].value, ast.Name) and arg.args[0].value.id == "self")
+	"""True for setPlaybackType(playbackMode), read from the player before the thread starts."""
+	return len(call.args) == 1 and isinstance(call.args[0], ast.Name) and call.args[0].id == "playbackMode"
 
 
 class TestPlaybackTypeComesFirst(unittest.TestCase):
@@ -89,7 +83,7 @@ class TestPlaybackTypeComesFirst(unittest.TestCase):
 						"playback type first" % (func.name, ask.lineno))
 				elif not _is_players_own_type(earlier[-1]):
 					problems.append("%s (line %d) sets a playback type that is not the player's own "
-						"(str(self.playbackMode))" % (func.name, earlier[-1].lineno))
+						"(playbackMode)" % (func.name, earlier[-1].lineno))
 
 		self.assertGreaterEqual(
 			examined, KNOWN_CALL_SITES,

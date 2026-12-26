@@ -814,22 +814,13 @@ def setBoxInformation():
 
 
 def checkXmlFile(location):
+	"""An empty list, so that there is something to add to."""
 	if not os.path.isfile(location):
-
 		try:
-			printl2("xml file not found, generating ...", "__common__::checkXmlFile", "D")
-			with open(location, "a", encoding="utf-8") as writefile:
+			with open(location, "w", encoding="utf-8") as writefile:
 				writefile.write("<xml></xml>")
-				printl2("writing xml file done", "__common__::checkXmlFile", "D")
-
-		except OSError:
-			printl2("io error writing xml", "__common__::checkXmlFile", "D")
-
-		except Exception as e:
-			printl2(f"unknown error writing xml: {e}", "__common__::checkXmlFile", "D")
-
-	else:
-		printl2("found xml file, nothing to do", "__common__::checkXmlFile", "D")
+		except OSError as e:
+			printl2(f"{location} can not be written: {e}", "__common__::checkXmlFile", "E")
 
 
 def getXmlContent(location):
@@ -988,15 +979,6 @@ def loadPicture(filename):
 		ptr = loadSVG(filename)
 	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
 	return ptr
-
-
-def isValidSize(size):
-	valid = False
-	result = size / 16
-	if size % 16 == 0:
-		valid = True
-
-	return valid, result
 
 
 def saveLiveTv(currentService):

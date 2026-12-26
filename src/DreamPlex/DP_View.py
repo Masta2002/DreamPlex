@@ -473,7 +473,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 			# looking up the extras is a server round trip: off the main loop
 			def work():
-				return Singleton().getPlexInstance().getMediaOptionsToPlay(media_id, server, False, myType=selection[1]['tagType'], loadExtraData=True)
+				return Singleton().getPlexInstance().getMediaOptionsToPlay(media_id, server, myType=selection[1]['tagType'], loadExtraData=True)
 
 			def onDone(mediaOptions, error):
 				if not self.execing:  # something else was opened meanwhile
@@ -759,16 +759,14 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if localPath is not None:
 			remotePath, localPath = self.reduceMappings(remotePath, localPath)
 			serverID = self.serverConfig.id.value
-			self.location = join(config.plugins.dreamplex.configfolderpath.value, "mountMappings")
-			tree = getXmlContent(self.location)
+			location = DPS_MappingsEntryList.getLocation()
+			tree = getXmlContent(location)
 
 			if tree is None:
-				text = _("The list of the mappings cannot be read:\n%s") % self.location
+				text = _("This file cannot be read:\n%s") % location
 			elif self.isNewMapping(serverID, tree, remotePath, localPath):
-				mappingsObject = DPS_MappingsEntryList([], serverID, tree)
-				mappingsObject.buildList()  # knows the last number afterwards
 				try:
-					mappingsObject.addNewMapping(remotePath, localPath)
+					DPS_MappingsEntryList([], serverID, tree).addNewMapping(remotePath, localPath)
 					text = _("Mapping added successfully.\n\nRemote path: %s\nLocal path: %s") % (remotePath, localPath)
 				except OSError as error:
 					text = str(error)
@@ -1169,16 +1167,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		# tell the user we are working. With a spinner (skins that ship it)
 		# the caption goes under the spinner; without one, fall back to a hint
 		# on the item counter so external skins still say something
-		if self.getBusyWidget() is None:
-			try:
-				self["total"].setText(_("Loading..."))
-			except Exception:
-				pass
-		else:
-			try:
-				self["busyText"].setText(_("Loading..."))
-			except Exception:
-				pass
+		name = "total" if self.getBusyWidget() is None else "busyText"
+		if name in self:
+			self[name].setText(_("Loading..."))
 		self.startBusy()
 
 		load = self.pendingLoad = object()
@@ -1685,21 +1676,21 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
 			self.getViewListData()
 
-	# choice = name, media_id, languageCode, stream_id, server, part_id, selected
 	def displayAudioMenuCallback(self, choice):
+		"""@param choice: name, id of the title, language, id of the track, server, id of the file, whether it is chosen"""
 		if choice is None or choice[1] is None:
 			return
 
-		printl(f"choice{choice}", self, "D")
+		printl(f"choice: {choice}", self, "D")
 
 		fireAndForget(lambda: Singleton().getPlexInstance().setAudioById(choice[4], choice[3], choice[5]))
 
-	# choice = name, media_id, languageCode, stream_id, server, part_id, selected
 	def displaySubtitleMenuCallback(self, choice):
+		"""@param choice: name, id of the title, language, id of the track, server, id of the file, whether it is chosen"""
 		if choice is None or choice[1] is None:
 			return
 
-		printl(f"choice{choice}", self, "D")
+		printl(f"choice: {choice}", self, "D")
 
 		fireAndForget(lambda: Singleton().getPlexInstance().setSubtitleById(choice[4], choice[3], choice[5]))
 
@@ -1754,13 +1745,11 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	def resetCurrentImages(self):
 		ptr = f"{defaultSkinsFolderPath}/default_FHD/images/picreset.png"
 
-		if self.viewParams["elements"]["poster"]["visible"]:
-			if self.resetPoster:
-				self["poster"].instance.setPixmapFromFile(ptr)
+		if self.viewParams["elements"]["poster"]["visible"] and self.resetPoster:
+			self["poster"].instance.setPixmapFromFile(ptr)
 
-		if self.viewParams["elements"]["backdrop"]["visible"] and not self.usedStillPicture:
-			if self.resetBackdrop:
-				self.resetBackdropImage()
+		if self.viewParams["elements"]["backdrop"]["visible"] and not self.usedStillPicture and self.resetBackdrop:
+			self.resetBackdropImage()
 
 	def onPosterLoaded(self, target, error):
 		# the selection may have moved on meanwhile

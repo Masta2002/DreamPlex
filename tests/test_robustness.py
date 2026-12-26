@@ -150,15 +150,14 @@ class TestManualAccessToken(RobustnessTestCase):
 		self.assertEqual(self.lastTokenHeader(), "LOCAL-TOKEN")
 
 	def test_old_saved_config_without_token_field(self):
-		# configs saved by older plugin versions have no accessToken element
-		helpers.get_config()  # ensure the package is imported
+		# configs saved by older plugin versions have none: enigma2 gives them the default
 		serverConfig = helpers.make_server_config(
 			host=self.mock.host, port=self.mock.port,
 			localAuth=True, myplexToken="PLEXTV-TOKEN", myplexLocalToken="LOCAL-TOKEN")
-		delattr(serverConfig, "accessToken")
+		self.assertEqual(serverConfig.accessToken.value, "")
 
 		from DreamPlex.DP_PlexLibrary import PlexLibrary
-		plex = PlexLibrary(session=None, serverConfig=serverConfig)
+		plex = PlexLibrary(serverConfig)
 		plex.doRequest(self.url("/library/sections"))
 
 		self.assertEqual(self.lastTokenHeader(), "LOCAL-TOKEN")
@@ -175,7 +174,7 @@ class TestMultiVersionMedia(RobustnessTestCase):
 	def test_all_versions_are_offered(self):
 		plex = self.newPlex()
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1002", self.url("/library/sections/1/all"), False, myType="Video")
+			"1002", self.url("/library/sections/1/all"), myType="Video")
 
 		self.assertEqual(count, 2)
 		self.assertTrue(options[0][0].endswith("file-1080.mkv"))
@@ -187,7 +186,7 @@ class TestMultiVersionMedia(RobustnessTestCase):
 	def test_options_carry_the_media_index(self):
 		plex = self.newPlex()
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1002", self.url("/library/sections/1/all"), False, myType="Video")
+			"1002", self.url("/library/sections/1/all"), myType="Video")
 
 		self.assertEqual(options[0][7], 0)
 		self.assertEqual(options[1][7], 1)
@@ -199,7 +198,7 @@ class TestMultiVersionMedia(RobustnessTestCase):
 		plex = self.newPlex(playbackType="1", localAuth=True,
 						myplexToken="PT", myplexLocalToken="LT")
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1002", self.url("/library/sections/1/all"), False, myType="Video")
+			"1002", self.url("/library/sections/1/all"), myType="Video")
 
 		plex.setSelectedVersion(options[1][7])  # what DP_Player does on choice
 		url = plex.mediaType({"key": options[1][0], "file": options[1][1]}, server)
@@ -217,7 +216,7 @@ class TestMultiVersionMedia(RobustnessTestCase):
 		plex = self.newPlex(playbackType="1", localAuth=True,
 						myplexToken="PT", myplexLocalToken="LT")
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1001", self.url("/library/sections/1/all"), False, myType="Video")
+			"1001", self.url("/library/sections/1/all"), myType="Video")
 		url = plex.mediaType({"key": options[0][0], "file": options[0][1]}, server)
 		plex.playLibraryMedia("1001", url)
 
@@ -226,11 +225,10 @@ class TestMultiVersionMedia(RobustnessTestCase):
 
 	def test_stream_preselection_still_uses_first_version(self):
 		plex = self.newPlex()
-		plex.getMediaOptionsToPlay("1002", self.url("/library/sections/1/all"), False, myType="Video")
+		plex.getMediaOptionsToPlay("1002", self.url("/library/sections/1/all"), myType="Video")
 
 		# audio preselection parsed only from the first <Media>, as before
-		self.assertEqual(plex.streams["audioCount"], 1)
-		self.assertEqual(plex.streams["audio"].get("codec"), "ac3")
+		self.assertEqual(plex.getAudioCodec(), "ac3")
 
 
 class TestTrailerExtras(RobustnessTestCase):
@@ -241,11 +239,11 @@ class TestTrailerExtras(RobustnessTestCase):
 		self.mock.add_xml("/library/metadata/1003", helpers.fixture("metadata_trailer_extras.xml"))
 		plex = self.newPlex()
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1003", self.url("/library/sections/1/all"), False, myType="Video", loadExtraData=True)
+			"1003", self.url("/library/sections/1/all"), myType="Video", loadExtraData=True)
 
 		self.assertEqual(count, 1)
 		self.assertTrue(options[0][0].endswith("delta-trailer.mp4"))
-		self.assertTrue(options[0][1].startswith("clip: Delta Movie Trailer"))
+		self.assertTrue(options[0][1].startswith("Trailer: Delta Movie Trailer"))
 		self.assertEqual(options[0][5], "9001")
 
 	def test_primary_extra_key_fallback(self):
@@ -253,7 +251,7 @@ class TestTrailerExtras(RobustnessTestCase):
 		self.mock.add_xml("/library/metadata/9002", helpers.fixture("metadata_trailer_clip.xml"))
 		plex = self.newPlex()
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1004", self.url("/library/sections/1/all"), False, myType="Video", loadExtraData=True)
+			"1004", self.url("/library/sections/1/all"), myType="Video", loadExtraData=True)
 
 		self.assertEqual(count, 1)
 		self.assertTrue(options[0][0].endswith("epsilon-trailer.mp4"))
@@ -265,7 +263,7 @@ class TestTrailerExtras(RobustnessTestCase):
 		self.mock.add_xml("/library/metadata/1001", helpers.fixture("metadata_video.xml"))
 		plex = self.newPlex()
 		count, options, server = plex.getMediaOptionsToPlay(
-			"1001", self.url("/library/sections/1/all"), False, myType="Video", loadExtraData=True)
+			"1001", self.url("/library/sections/1/all"), myType="Video", loadExtraData=True)
 
 		self.assertEqual(count, 0)
 		self.assertEqual(options, [])

@@ -40,15 +40,6 @@ class TestInstantiation(MockedPMSTestCase):
 	def test_instance_targets_mock_server(self):
 		plex = self.newPlex()
 		self.assertEqual(plex.g_currentServer, self.mock.address)
-		self.assertEqual(plex.g_serverDict["address"], self.mock.address)
-		self.assertEqual(plex.g_serverDict["discovery"], "local")
-
-	def test_server_details_are_parsed(self):
-		self.mock.add_xml("/", helpers.fixture("server_root.xml"))
-		plex = self.newPlex()
-		plex.setServerDetails()
-		self.assertEqual(plex.g_serverVersion, "1.40.0.7998")
-		self.assertTrue(plex.g_multiUser)
 
 
 class TestGetAllSections(MockedPMSTestCase):

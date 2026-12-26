@@ -20,45 +20,40 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import os
-import socket
-import sys
-import traceback
-import pickle
-
+from base64 import b64encode
 from collections import Counter
 from filecmp import cmp
 from glob import escape, glob
 from http.client import HTTPConnection, HTTPSConnection
 from ntpath import split as splitWindowsPath
+from os import listdir, remove
 from os.path import isfile, join, splitext
+from pickle import dump, load
 from posixpath import split as splitPosixPath
-from unicodedata import normalize
-from urllib.parse import quote_plus, unquote, urljoin
-from urllib.request import urlopen, Request
-
-from base64 import b64encode
+from shutil import copyfile
+from socket import gaierror, gethostbyname
+import sys
 from threading import Lock
-from Components.config import config
-from Tools.Directories import fileExists, copyfile
-
-from Screens.Screen import Screen
-
-from .__plugin__ import getPlugin, Plugin
-from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, getUUID, newPlaybackId, boxSupportsHdr, callOnMainLoop, getSslContext
-from .DPH_Relay import relays
-from .DP_Players import players
-from .DP_PlexExtras import PlexExtras
-from . import _  # _ is translation
-
+from traceback import print_exc
+from unicodedata import normalize
+from urllib.parse import quote, quote_plus, unquote, urljoin
+from urllib.request import Request, urlopen
 from xml.etree import ElementTree as etree
 
-DEFAULT_PORT = "32400"
+from Components.config import config
+
+from .__common__ import boxSupportsHdr, callOnMainLoop, getIpText, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printl2 as printl
+from .__plugin__ import getPlugin, Plugin
+from .DP_Players import players
+from .DP_PlexExtras import PlexExtras
+from .DPH_Relay import relays
+from . import _  # _ is translation
+
 PLEXTV_SERVER = "plex.tv"
 SOUND_ONLY_PROFILE = "add-transcode-target(type=videoProfile&context=streaming&protocol=hls&container=mpegts&videoCodec=h264,hevc,mpeg2video&audioCodec=ac3,eac3,aac&replace=true)"
 CONNECT_TIMEOUT = 15
 ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
-
+ERROR_LENGTH = 200  # of an answer that is shown in a message, it can be a whole web page
 
 def videoRangeOfPart(part):
 	"""HDR kind of one version, read from its video stream: "DV", "HDR10",
@@ -81,59 +76,49 @@ def videoRangeOfPart(part):
 		return ""
 	return ""
 
-# PlexLibrary
 
+class PlexLibrary:
+	"""The requests to a server and to plex.tv, and what their answers mean."""
 
-class PlexLibrary(Screen):
+	# type of a library: name of the filter, plugin and row of the menu that it opens with
+	SECTION_KINDS = {
+		"movie": ("movies", "movies", Plugin.MENU_MOVIES, "movieEntry"),
+		"show": ("tvshow", "tvshows", Plugin.MENU_TVSHOWS, "showEntry"),
+		"episode": ("tvshow", "tvshows", Plugin.MENU_TVSHOWS, "showEntry"),
+		"artist": ("music", "music", Plugin.MENU_MUSIC, "musicEntry"),
+	}
 
-	g_sessionID = None
 	# one X-Plex-Session-Identifier per playback: this is what lets the
 	# server tie the stream and the timeline reports together and show the
 	# box in its "now playing" dashboard. Without it the reports still move
 	# the resume point, but no session ever appears.
 	g_playSessionID = None
-	serverConfig_Name = "Plexserver"
-	g_host = "192.168.45.190"
-	serverConfig_port = "32400"
+	g_host = ""
 	g_currentServer = None
-	serverConfig_connectionType = None
-	serverConfig_playbackType = None
 	wantedPlayer = None
 	g_tracks = {}  # number of the version: its tracks
+	g_forcedSubtitles = {}  # number of the version: the forced subtitles inside it
 	g_stream = "0"  # 0 = linux local mount override, 1 = Selecting stream
-	g_useFilterSections = "true"  # show filter for media
 	g_myplex_username = ""
 	g_myplex_password = ""
-	serverConfig_myplexToken = ""
-	serverConfig_accessToken = ""
-	g_myplex_accessToken = ""
 	g_transcode = "true"
-	serverConfig_quality = None
 	g_capability = ""
-	g_serverConfig = None
 	g_error = False
-
-	g_serverDict = []
-	g_serverVersion = None
-	g_myplex_accessTokenDict = {}
+	g_myplex_accessTokenDict = {}  # address of a server: see setAccessTokenHeader()
 	currentUuid = None
-	g_multiUser = False  # this is only true if we use plex.tv Connection and we have a plexPlass Account active on the server
 	lastResponse = None
 	lastError = None
 	# there is a plex.tv account and no token yet, see signIn()
 	needsSignIn = False
 	# the requests to the server go with the token of the account
 	headerIsOfAccount = False
-	fallback = ""
-	http = "http"
+	g_setSubtitleById_None = False
 
-	g_setSubtitleById_None = False  # mh
-	g_SelectedEmbeddedSubtitleData = None  # mh
-
-	def __init__(self, session, serverConfig=None, resolvedMyPlexAddress=None, machineIdentifier=None):
-		Screen.__init__(self, session)
-
-		self.g_error = False
+	def __init__(self, serverConfig=None, resolvedMyPlexAddress=None, machineIdentifier=None):
+		"""
+		@param resolvedMyPlexAddress: where an app says that the server is, with the
+		@param machineIdentifier: of that server
+		"""
 		self.signInLock = Lock()
 		printl(f"running on {sys.version_info}", self, "I")
 
@@ -150,8 +135,8 @@ class PlexLibrary(Screen):
 		# transcode() so the universal transcoder serves the right file
 		self.g_selectedMediaIndex = None
 
-		# global serverConfig
 		self.g_serverConfig = serverConfig
+		self.machineIdentifier = machineIdentifier
 
 		# global settings
 		self.g_useFilterSections = config.plugins.dreamplex.showFilter.value
@@ -167,45 +152,23 @@ class PlexLibrary(Screen):
 		self.serverConfig_myplexLocalToken = str(self.g_serverConfig.myplexLocalToken.value)
 		self.serverConfig_playbackType = self.g_serverConfig.playbackType.value
 		self.serverConfig_localAuth = self.g_serverConfig.localAuth.value
-
-		# manual token; getattr keeps configs saved by older versions working
-		accessTokenConfig = getattr(self.g_serverConfig, "accessToken", None)
-		if accessTokenConfig is not None:
-			self.serverConfig_accessToken = str(accessTokenConfig.value).strip()
-		else:
-			self.serverConfig_accessToken = ""
-
-		# PLAYBACK TYPES
-		self.g_segments = self.g_serverConfig.segments.value  # is needed here because of fallback
+		self.serverConfig_accessToken = str(self.g_serverConfig.accessToken.value).strip()
 
 		self.setPlaybackType(self.serverConfig_playbackType)
 
-		printl(f"using this debugMode: {config.plugins.dreamplex.debugMode.value}", self, "D")
 		printl(f"using this serverName: {self.serverConfig_Name}", self, "I")
 		printl(f"using this connectionType: {self.serverConfig_connectionType}", self, "I")
 
-		# CONNECTIONS TYPES
-		if self.serverConfig_connectionType == "2":  # plex.tv
+		if self.serverConfig_connectionType == "0":  # IP
+			self.g_host = getIpText(self.g_serverConfig.ip.value)
+		elif self.serverConfig_connectionType == "1":  # DNS
+			# as it is: looking it up can take seconds, and this is the main loop
+			self.g_host = str(self.g_serverConfig.dns.value).strip()
+
+		if self.serverConfig_connectionType == "2" or self.serverConfig_localAuth:
 			self.setMyPlexData()
 
-		elif self.serverConfig_connectionType == "0":  # IP
-			self.setIpData()
-
-			if self.serverConfig_localAuth:
-				self.setMyPlexData()
-
-		else:  # DNS
-			try:
-				self.g_host = str(socket.gethostbyname(self.g_serverConfig.dns.value))
-				printl(f"using this FQDN: {self.g_serverConfig.dns.value}", self, "I")
-				printl(f"found this ip for fqdn: {self.g_host}", self, "I")
-				printl(f"using this serverPort: {self.serverConfig_port}", self, "I")
-			except Exception as e:
-				printl(f"socket error: {e}", self, "W")
-				printl("trying fallback to ip", self, "I")
-				self.g_host = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value)
-
-		self.prepareServerDict(resolvedMyPlexAddress, machineIdentifier)
+		self.setServer(resolvedMyPlexAddress)
 
 	def setWantedPlayer(self, number):
 		"""@param number: the player chosen for this title, None for the one of the settings"""
@@ -219,11 +182,6 @@ class PlexLibrary(Screen):
 		elif myType == "1":  # TRANSCODED
 			self.g_stream = "1"
 			self.g_transcode = "true"
-			self.g_segments = self.g_serverConfig.segments.value
-
-			printl(f"using transcode: {self.g_transcode}", self, "I")
-			printl(f"using this transcoding quality: {self.serverConfig_quality}", self, "I")
-			printl(f"using this segments size: {self.g_segments}", self, "I")
 
 		elif myType == "2":  # DIRECT LOCAL
 			self.g_stream = "0"
@@ -240,12 +198,12 @@ class PlexLibrary(Screen):
 
 # LIBRARY ACCESS
 	def getSectionTypes(self):
-		fullList = []
-		entryData = {}
-		fullList.append((_("Movies"), Plugin.MENU_MOVIES, "movieEntry", entryData))
-		fullList.append((_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry", entryData))
-		fullList.append((_("Music"), Plugin.MENU_MUSIC, "musicEntry", entryData))
-		fullList.append((_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry", entryData))
+		fullList = [(name, menu, entryType, {}) for name, menu, entryType in (
+			(_("Movies"), Plugin.MENU_MOVIES, "movieEntry"),
+			(_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry"),
+			(_("Music"), Plugin.MENU_MUSIC, "musicEntry"),
+			(_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry")
+		)]
 		if self.isAddressKnown():
 			fullList += self.getMenuOfServer(self.g_currentServer)
 
@@ -295,18 +253,17 @@ class PlexLibrary(Screen):
 		return "\\" if "\\" in path else "/"
 
 	def getAllSections(self, myFilter=None, serverFilterActive=False):
-		printl("getAllSections", self, "S")
-		printl(f"myFilter: {myFilter}", self, "D")
-
-		fullList = []
-		serverList = []
-		sharedServersCount = []
-		entryData = None
+		"""
+		@param myFilter: "movies", "tvshow", "music" or "pictures" for the libraries of one kind
+		@param serverFilterActive: name of the server whose libraries are wanted
+		"""
+		usesPlexTv = self.serverConfig_connectionType == "2"
+		useCache = config.plugins.dreamplex.useCache.value
+		summerizeServers = config.plugins.dreamplex.summerizeServers.value
 
 		self.sectionCacheLoaded = False
 		self.changedSections = []
-		if config.plugins.dreamplex.useCache.value:
-			# load section cache
+		if useCache:
 			self.loadSectionCache()
 
 			# with plex.tv the stamps of a section are those of its server, and
@@ -319,176 +276,125 @@ class PlexLibrary(Screen):
 		self.lastError = None
 		relays.forget()
 
-		# sections tree
 		tree = self.getAllSectionsXmlTree()
-
-		if tree is False or not len(tree):  # plex.tv, or the server, did not answer
+		entries = tree.findall("Directory") if tree is not False else []
+		if not entries:
 			# an empty list, not the ([], {}) of the view loaders: the server menu
 			# took that pair for a list of two rows, the first one an empty list,
 			# and the listbox took enigma2 down with it (seen on OpenATV 7.6.0)
+			self.lastError = self.lastError or _("No data in this section!")
 			return []
-		else:
-			entries = tree.findall('Directory')
-			counter = 0
 
-			printl(f"entries: {entries}", self, "D")
+		if summerizeServers and usesPlexTv and not serverFilterActive:
+			return self.getServersOfSections(entries, myFilter)
 
-			summerizeServers = config.plugins.dreamplex.summerizeServers.value
+		fullList = []
+		address = None
+		for entry in entries:
+			if summerizeServers and serverFilterActive and entry.get("serverName") != serverFilterActive:
+				continue
 
-			if summerizeServers and not serverFilterActive and self.serverConfig_connectionType == "2":
+			entryData = dict(entry.items())
+			address = self.addAddressOfSection(entryData)
 
-				for entry in entries:
-					counter += 1
-					entryData = (dict(entry.items()))
+			# below the line above: with plex.tv the stamps are asked of the
+			# server of the section, and that takes its address and its token
+			entryData["source"] = self.updateSectionCache(entryData) if useCache else "plex"
 
-					# first we check if there are more servers over sharing involed
-					if self.serverConfig_connectionType == "2":
-						if "serverName" in entryData:
-							if str(entryData['serverName']) not in sharedServersCount:
-								sharedServersCount.append(str(entryData['serverName']))
+			if not self.g_useFilterSections and entryData.get("type") != "artist":
+				entryData["path"] += "/all"
 
-								if "sourceTitle" in entryData:
-									serverName = str(entryData['sourceTitle'])
-								else:
-									serverName = str(entryData['serverName'])
-								entryData["myCurrentFilterData"] = myFilter
-								serverList.append((serverName, Plugin.MENU_SERVERFILTER, "serverFilter", entryData))
+			entryData["contentUrl"] = self.getContentUrl(address, entryData["path"])
 
-				return serverList
+			# marker for getSectionFilter: modern PMS answer /library/sections/<id>
+			# without Directory children, so the filter menu must be synthesized
+			entryData["isSectionRoot"] = True
 
-			else:
-				for entry in entries:
-					counter += 1
-					entryData = (dict(entry.items()))
+			row = self.getSectionRow(entryData, myFilter)
+			if row is not None:
+				fullList.append(row)
 
-					# first we check if there are more servers over sharing involed
-					if self.serverConfig_connectionType == "2":
-						if "serverName" in entryData:
-							if str(entryData['serverName']) not in sharedServersCount:
-								sharedServersCount.append(str(entryData['serverName']))
+		printl(f"g_myplex_accessTokenDict: {self.g_myplex_accessTokenDict}", self, "D")
 
-					if summerizeServers and serverFilterActive:
-						if str(entryData['serverName']) != serverFilterActive:
-							continue
+		# these lists are of one server
+		isOneServer = not usesPlexTv or len({x.get("serverName") for x in entries if x.get("serverName")}) <= 1
+		if isOneServer and address is not None and myFilter != "pictures":
+			mixed = getPlugin("mixed", Plugin.MENU_MIXED)
+			fullList[:0] = [(name, mixed, "mixedEntry", {
+				"contentUrl": self.getContentUrl(address, path),
+				"type": "movie",
+				"currentViewMode": "movie",
+				"nextViewMode": "mixed"
+			}) for name, path in ((_("On Deck"), "/library/onDeck"), (_("New"), "/library/recentlyAdded"))]
+			fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", {"type": "playlist", "contentUrl": self.getContentUrl(address, "/playlists")}))
+			if myFilter is None or not self.isAddressKnown():
+				fullList += self.getMenuOfServer(address)
 
-					# add specific data to entryData if needed
-					if self.serverConfig_connectionType == "2":  # plex.tv
-						entryData["address"] = relays.getAddress(self, f"{entryData['address']}:{entryData['port']}", entryData.get("machineIdentifier"))
-
-						# we have to do this because via plex.tv there could be diffrent servers with other tokens
-						self.setAccessTokenHeader(address=str(entryData.get('address')), accessToken=str(entryData.get('accessToken')), serverVersion=str(entryData.get('serverVersion')))
-
-						# modern plex.tv announces 'path'/'key' as a bare
-						# per-share hash the PMS itself does not accept;
-						# resolve it to the server's numeric section id
-						entryData["path"] = self.resolveSectionPath(entryData)
-					else:
-						entryData["path"] = f"/library/sections/{entryData.get('key')}"
-						entryData["address"] = str(f"{self.g_host}:{self.serverConfig_port}")
-
-					# set the source for the section data: below the lines above,
-					# with plex.tv the stamps are asked of the server of the
-					# section, and that takes its address and its token
-					source = "plex"
-					if config.plugins.dreamplex.useCache.value:
-						source = self.updateSectionCache(entryData)
-
-					entryData["source"] = source
-
-					if not self.g_useFilterSections and entryData.get('type') != 'artist':
-						entryData["path"] += '/all'
-
-					entryData["contentUrl"] = self.getContentUrl(entryData['address'], entryData['path'])  # former t_url
-
-					# marker for getSectionFilter: modern PMS answer /library/sections/<id>
-					# without Directory children, so the filter menu must be synthesized
-					entryData["isSectionRoot"] = True
-
-					# if this is a plex.tv connection we look if we should provide more information for better overview since plex.tv combines all servers and shares
-					detail = ""
-					if config.plugins.dreamplex.showDetailsInList.value and self.serverConfig_connectionType == "2":
-						if config.plugins.dreamplex.showDetailsInListDetailType.value == "1":
-							if "sourceTitle" in entryData:
-								detail = f" \n({entryData['sourceTitle']})"
-							else:
-								detail = f" \n({entryData['serverName']})"
-						elif config.plugins.dreamplex.showDetailsInListDetailType.value == "2":
-							if "serverName" in entryData:
-								detail = f" \n({entryData['serverName']})"
-
-					title = entryData.get('title', "")
-					entryName = _(title) + detail
-
-					if entryData.get('type') == 'show':
-						printl("_MODE_TVSHOWS detected", self, "D")
-						if myFilter is not None and myFilter != "tvshow":
-							continue
-
-						if self.g_useFilterSections:
-							fullList.append((entryName, Plugin.MENU_FILTER, "showEntry", entryData))
-						else:
-							fullList.append((_(title), getPlugin("tvshows", Plugin.MENU_TVSHOWS), "showEntry", entryData))
-
-					elif entryData.get('type') == 'movie':
-						printl("_MODE_MOVIES detected", self, "D")
-						if (myFilter is not None) and (myFilter != "movies"):
-							continue
-
-						if self.g_useFilterSections:
-							fullList.append((entryName, Plugin.MENU_FILTER, "movieEntry", entryData))
-						else:
-							fullList.append((_(title), getPlugin("movies", Plugin.MENU_MOVIES), "movieEntry", entryData))
-
-					elif entryData.get('type') == 'artist':
-						printl("_MODE_ARTISTS detected", self, "D")
-						if (myFilter is not None) and (myFilter != "music"):
-							continue
-
-						# in case of music we use always filters
-						fullList.append((entryName, Plugin.MENU_FILTER, "musicEntry", entryData))
-
-					elif entryData.get('type') == 'photo':
-						if myFilter in (None, "pictures"):
-							entryData["contentUrl"] = self.getContentUrl(entryData["address"], f"{entryData['path'].removesuffix('/all')}/all")
-							fullList.append((entryName, getPlugin("pictures", Plugin.MENU_PICTURES), "pictureEntry", entryData))
-
-					else:
-						# a kind the plugin does not know shall not hide the others
-						printl(f"unknown type of section: {entryData.get('type')}", self, "W")
-
-			# now the tokenDict should be filled
-			printl(f"g_myplex_accessTokenDict: {self.g_myplex_accessTokenDict}", self, "D")
-
-			if len(sharedServersCount) <= 1:
-				if entryData is not None and myFilter != "pictures":
-					onDeck = {}
-					onDeck["contentUrl"] = self.getContentUrl(entryData['address'], "/library/onDeck")
-					onDeck["type"] = "movie"
-					onDeck["currentViewMode"] = "movie"
-					onDeck["nextViewMode"] = "mixed"
-					fullList.insert(0, (_("On Deck"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", onDeck))
-
-					recentlyAdded = {}
-					recentlyAdded["contentUrl"] = self.getContentUrl(entryData['address'], "/library/recentlyAdded")
-					recentlyAdded["type"] = "movie"
-					recentlyAdded["currentViewMode"] = "movie"
-					recentlyAdded["nextViewMode"] = "mixed"
-					fullList.insert(1, (_("New"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", recentlyAdded))
-
-					playlists = {"type": "playlist", "contentUrl": self.getContentUrl(entryData["address"], "/playlists")}
-					fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", playlists))
-					if myFilter is None or not self.isAddressKnown():
-						fullList += self.getMenuOfServer(entryData["address"])
-
-			# with the sections of several servers too, or none of their lists is ever read from its file
-			if entryData is not None and config.plugins.dreamplex.useCache.value:
-				self.saveSectionCache()
-
-			# as a last step we check if there where any content
-			if counter == 0:
-				self.lastError = self.lastError or _("No data in this section!")
+		# with the sections of several servers too, or none of their lists is ever read from its file
+		if useCache:
+			self.saveSectionCache()
 
 		return fullList
+
+	def getServersOfSections(self, entries, myFilter):
+		"""One row for each server of an account."""
+		servers = {}
+		for entry in entries:
+			name = entry.get("serverName")
+			if name and name not in servers:
+				servers[name] = (entry.get("sourceTitle") or name, Plugin.MENU_SERVERFILTER, "serverFilter", {**dict(entry.items()), "myCurrentFilterData": myFilter})
+		return list(servers.values())
+
+	def addAddressOfSection(self, entryData):
+		"""Where the library is: "address" and "path". @return: address"""
+		if self.serverConfig_connectionType == "2":  # plex.tv
+			entryData["address"] = relays.getAddress(self, f"{entryData['address']}:{entryData['port']}", entryData.get("machineIdentifier"))
+
+			# each server of an account has a token of its own
+			self.setAccessTokenHeader(entryData["address"], entryData.get("accessToken"))
+
+			# modern plex.tv announces 'path'/'key' as a bare per-share hash
+			# the PMS itself does not accept: resolve it to the numeric id
+			entryData["path"] = self.resolveSectionPath(entryData)
+		else:
+			entryData["address"] = f"{self.g_host}:{self.serverConfig_port}"
+			entryData["path"] = f"/library/sections/{entryData.get('key')}"
+		return entryData["address"]
+
+	def getSectionRow(self, entryData, myFilter):
+		"""@return: the row of a library, None if it is of another kind than myFilter"""
+		kind = entryData.get("type")
+		name = entryData.get("title", "")
+		title = _(name) + self.getSectionDetail(entryData)
+		row = None
+
+		if kind == "photo":
+			if myFilter in (None, "pictures"):
+				entryData["contentUrl"] = self.getContentUrl(entryData["address"], f"{entryData['path'].removesuffix('/all')}/all")
+				row = title, getPlugin("pictures", Plugin.MENU_PICTURES), "pictureEntry", entryData
+
+		elif kind in self.SECTION_KINDS:
+			name, pluginId, menu, entryType = self.SECTION_KINDS[kind]
+			if myFilter in (None, name):
+				# music is always shown with its filters
+				hasFilter = self.g_useFilterSections or kind == "artist"
+				row = title, Plugin.MENU_FILTER if hasFilter else getPlugin(pluginId, menu), entryType, entryData
+
+		else:
+			# a kind the plugin does not know shall not hide the others
+			printl(f"unknown type of section: {kind}", self, "W")
+
+		return row
+
+	def getSectionDetail(self, entryData):
+		"""plex.tv puts the libraries of all servers into one list. @return: whose one it is"""
+		settings = config.plugins.dreamplex
+		detail = None
+		if settings.showDetailsInList.value and self.serverConfig_connectionType == "2":
+			detail = entryData.get("serverName")
+			if settings.showDetailsInListDetailType.value == "1":
+				detail = entryData.get("sourceTitle") or detail
+		return f" \n({detail})" if detail else ""
 
 	def loadSectionsOfServer(self, address):
 		"""
@@ -498,20 +404,10 @@ class PlexLibrary(Screen):
 		"""
 
 		if address not in self.g_sectionKeyMaps:
-			mapping = {}
-			stamps = {}
-			tree = self.getXmlTreeFromUrl(f"{self.http}://{address}/library/sections")
-			if tree is not None:
-				for directory in tree.findall("Directory"):
-					uuid = directory.get("uuid")
-					key = directory.get("key")
-					if uuid and key:
-						mapping[uuid] = key
-					if uuid:
-						stamps[uuid] = self.getStampsOfSection(directory)
-			self.g_sectionKeyMaps[address] = mapping
-			self.g_sectionStamps[address] = stamps
-			printl(f"section key map for {address}: {mapping}", self, "D")
+			directories = [x for x in self.getXmlTreeFromUrl(self.getContentUrl(address, "/library/sections")).findall("Directory") if x.get("uuid")]
+			self.g_sectionKeyMaps[address] = {x.get("uuid"): x.get("key") for x in directories if x.get("key")}
+			self.g_sectionStamps[address] = {x.get("uuid"): self.getStampsOfSection(x) for x in directories}
+			printl(f"section key map for {address}: {self.g_sectionKeyMaps[address]}", self, "D")
 
 	def resolveSectionPath(self, entryData):
 		"""
@@ -547,39 +443,26 @@ class PlexLibrary(Screen):
 
 		# we need this for cache mechanism
 		if "uuid" in incomingEntryData:
-			printl("we have a uuid ...", self, "D")
 			self.currentUuid = incomingEntryData["uuid"]
-
-		if "type" in incomingEntryData:
-			printl("we have a type ...", self, "D")
-			self.type = incomingEntryData["type"]
 
 		if incomingEntryData.get("localMenu"):
 			return self.getSynthesizedSectionFilter(incomingEntryData)
 
-		if incomingEntryData.get("type") == "playlist":
-			return self.getPlaylists(incomingEntryData["contentUrl"])
+		contentUrl, sectionType = incomingEntryData["contentUrl"], incomingEntryData.get("type")
+		if sectionType == "playlist":
+			return self.getPlaylists(contentUrl)
 
 		fullList = []
-		# get xml from url
-		tree = self.getXmlTreeFromUrl(incomingEntryData["contentUrl"])
-
-		# no Element truthiness here: a childless container must reach the
-		# synthesizer below, and Element.__bool__ is deprecated anyway
-		if tree is not None:
-			entries = tree.findall('Directory')
-		else:
-			entries = []
-		counter = 0
+		tree = self.getXmlTreeFromUrl(contentUrl)
+		entries = tree.findall("Directory")
+		server = self.getServerFromURL(contentUrl)
 
 		for entry in entries:
-			counter += 1
-			entryData = (dict(entry.items()))
+			entryData = dict(entry.items())
 
 			entryData["hasSecondaryTag"] = entryData.get("secondary", False)
 			entryData["hasPromptTag"] = entryData.get("prompt", False)
-			entryData["type"] = incomingEntryData["type"]
-
+			entryData["type"] = sectionType
 
 			# the server names the "all" filter after the section on movie
 			# libraries (e.g. "All Pel·lis"), so it never matches a catalogue
@@ -587,62 +470,29 @@ class PlexLibrary(Screen):
 			# generic "All Shows"/"All Artists" which the catalogue does cover.
 			# Use the same translatable label the synthesized menu uses, so
 			# "Todos" is consistent regardless of section name or server.
-			if entryData.get("key") == "all":
-				sectionType = incomingEntryData.get("type")
-				if sectionType in ("show", "episode"):
-					label = _("All Shows")
-				elif sectionType == "artist":
-					label = _("All Artists")
-				else:
-					label = _("All Movies")
-			else:
-				title = entryData.get("title", "")
-				label = _(title)
+			key, name = entryData.get("key", ""), entryData.get("title", "")
+			label = self.getNameOfAll(sectionType) if key == "all" else _(name)
 			entryData["title"] = label  # the wall shows it above the posters
 
 			# modern PMS ships the ready-to-use content path of a filter value
 			# (e.g. /library/sections/1/all?genre=123) in the fastKey attribute;
 			# the legacy contentUrl + "/" + key drill-in no longer exists there
-			fastKey = entryData.get("fastKey")
-			if fastKey:
-				server = self.getServerFromURL(incomingEntryData["contentUrl"])
-				entryData["contentUrl"] = f"{self.http}://{server}{fastKey}"
-			elif str(entryData.get("key", "")).startswith("/"):  # a collection
-				entryData["contentUrl"] = f"{self.http}://{self.getServerFromURL(incomingEntryData['contentUrl'])}{entryData['key']}"
-			else:
-				entryData["contentUrl"] = f"{incomingEntryData['contentUrl']}/{entryData['key']}"
+			path = entryData.get("fastKey") or (key if key.startswith("/") else None)  # a collection has a whole path as its key
+			entryData["contentUrl"] = self.getContentUrl(server, path) if path else f"{contentUrl}/{key}"
 
 			if entryData["hasSecondaryTag"]:  # means that the next answer is a filter
 				fullList.append((label, Plugin.MENU_FILTER, "showFilter", entryData))
-
-			else:
-				if config.plugins.dreamplex.useCache.value:
-					# we set this here now to have this information later
-					if self.currentUuid in self.g_sectionCache:
-						entryData["source"] = self.g_sectionCache[self.currentUuid]["source"]
-					else:
-						entryData["source"] = "plex"
-
-					entryData["uuid"] = self.currentUuid
-					entryData["type"] = self.type
-
-				if incomingEntryData["type"] == 'show' or incomingEntryData["type"] == 'episode':
-					fullList.append((label, getPlugin("tvshows", Plugin.MENU_TVSHOWS), "showEntry", entryData))
-
-				elif incomingEntryData["type"] == 'movie':
-					fullList.append((label, getPlugin("movies", Plugin.MENU_MOVIES), "movieEntry", entryData))
-
-				elif incomingEntryData["type"] == 'artist':
-					fullList.append((label, getPlugin("music", Plugin.MENU_MUSIC), "musicEntry", entryData))
-				else:
-					raise Exception("we should not be here")
+			elif sectionType in self.SECTION_KINDS:
+				self.addCacheData(entryData)
+				x, pluginId, menu, entryType = self.SECTION_KINDS[sectionType]
+				fullList.append((label, getPlugin(pluginId, menu), entryType, entryData))
 
 			printl(entryData, self, "D")
 
 		# modern PMS answers the section root without Directory children:
 		# build the menu locally instead of failing with "No data"
-		if counter == 0:
-			if incomingEntryData.get("isSectionRoot", False) and tree is not None and tree.tag == "MediaContainer":
+		if not entries:
+			if incomingEntryData.get("isSectionRoot", False) and tree.tag == "MediaContainer":
 				printl("no filter children from PMS, synthesizing section menu", self, "I")
 				fullList = self.getSynthesizedSectionFilter(incomingEntryData)
 
@@ -650,6 +500,15 @@ class PlexLibrary(Screen):
 				self.lastError = _("No data in this section!")
 
 		return fullList
+
+	def getNameOfAll(self, sectionType):
+		return {"show": _("All Shows"), "episode": _("All Shows"), "artist": _("All Artists")}.get(sectionType, _("All Movies"))
+
+	def addCacheData(self, entryData):
+		"""DP_LibMain reads by this whether the saved list of the library is still right."""
+		if config.plugins.dreamplex.useCache.value:
+			entryData["source"] = self.g_sectionCache.get(self.currentUuid, {}).get("source", "plex")
+			entryData["uuid"] = self.currentUuid
 
 	def getSynthesizedSectionFilter(self, incomingEntryData):
 		"""
@@ -660,16 +519,24 @@ class PlexLibrary(Screen):
 		"""
 
 		sectionType = incomingEntryData.get("type")
+		if sectionType not in self.SECTION_KINDS:
+			printl(f"unsupported section type: {sectionType}", self, "W")
+			return []
+
 		rootUrl = incomingEntryData["contentUrl"]
+		x, pluginId, pluginMenu, entryType = self.SECTION_KINDS[sectionType]
+		plugin = getPlugin(pluginId, pluginMenu)
+		nameOfAll = self.getNameOfAll(sectionType)
 
 		# (title, key, kind, extraData)
 		# kind: None = content entry, "secondary" = next level is a filter
 		# list, "prompt" = ask for a search string first
-		if sectionType == 'movie':
-			plugin = getPlugin("movies", Plugin.MENU_MOVIES)
-			entryType = "movieEntry"
+		if incomingEntryData.get("localMenu"):
+			menu = self.getLocalMenu(incomingEntryData["localMenu"], sectionType)
+
+		elif sectionType == "movie":
 			menu = [
-				(_("All Movies"), "all", None, None),
+				(nameOfAll, "all", None, None),
 				(_("Unwatched"), "all?unwatched=1", None, None),
 				(_("Recently Added"), "recentlyAdded", None, None),
 				(_("Recently Released"), "newest", None, None),
@@ -683,14 +550,21 @@ class PlexLibrary(Screen):
 				(_("Search..."), "search?type=1", "prompt", None),
 			]
 
-		elif sectionType == 'show' or sectionType == 'episode':
-			plugin = getPlugin("tvshows", Plugin.MENU_TVSHOWS)
-			entryType = "showEntry"
+		elif sectionType == "artist":
+			# recently added music answers albums, route it to the album parser
+			menu = [
+				(nameOfAll, "all", None, None),
+				(_("Recently Added"), "recentlyAdded", None, {"nextViewMode": "ShowAlbums", "currentViewMode": "ShowAlbums"}),
+				(_("By Genre"), "genre", "secondary", None),
+				(_("Search..."), "search?type=8", "prompt", None),
+			]
+
+		else:
 			# recentlyAdded/onDeck answer episodes and seasons mixed together;
 			# DP_LibShows switches to the direct Video+Directory parser for
 			# exactly these key values
 			menu = [
-				(_("All Shows"), "all", None, None),
+				(nameOfAll, "all", None, None),
 				(_("Unwatched"), "all?unwatched=1", None, None),
 				(_("Recently Added"), "recentlyAdded", None, None),
 				(_("On Deck"), "onDeck", None, None),
@@ -702,25 +576,6 @@ class PlexLibrary(Screen):
 				(_("Search..."), "search?type=2", "prompt", None),
 			]
 
-		elif sectionType == 'artist':
-			plugin = getPlugin("music", Plugin.MENU_MUSIC)
-			entryType = "musicEntry"
-			# recently added music answers albums, route it to the album parser
-			menu = [
-				(_("All Artists"), "all", None, None),
-				(_("Recently Added"), "recentlyAdded", None,
-					{"nextViewMode": "ShowAlbums", "currentViewMode": "ShowAlbums"}),
-				(_("By Genre"), "genre", "secondary", None),
-				(_("Search..."), "search?type=8", "prompt", None),
-			]
-
-		else:
-			printl(f"unsupported section type: {sectionType}", self, "W")
-			return []
-
-		if incomingEntryData.get("localMenu"):
-			menu = self.getLocalMenu(incomingEntryData["localMenu"], sectionType)
-
 		fullList = []
 		for title, key, kind, extraData in menu:
 			entryData = {
@@ -731,25 +586,16 @@ class PlexLibrary(Screen):
 				"hasSecondaryTag": kind in ("secondary", "menu"),
 				"hasPromptTag": kind == "prompt",
 				"synthesized": True,
+				**(extraData or {}),
 			}
-
-			if extraData:
-				entryData.update(extraData)
 
 			if kind == "menu":  # built here, the server is not asked
 				entryData.update({"contentUrl": rootUrl, "localMenu": key})
 
-			if kind in ("secondary", "menu"):
+			if entryData["hasSecondaryTag"]:
 				fullList.append((title, Plugin.MENU_FILTER, "showFilter", entryData))
 			else:
-				if config.plugins.dreamplex.useCache.value:
-					if self.currentUuid in self.g_sectionCache:
-						entryData["source"] = self.g_sectionCache[self.currentUuid]["source"]
-					else:
-						entryData["source"] = "plex"
-
-					entryData["uuid"] = self.currentUuid
-
+				self.addCacheData(entryData)
 				fullList.append((title, plugin, entryType, entryData))
 
 			printl(entryData, self, "D")
@@ -802,9 +648,7 @@ class PlexLibrary(Screen):
 		return fullList
 
 	def getMoviesFromSection(self, url):
-		printl(f"url: {url}", self, "D")
-
-		return self.getMediaData(url, tagType="Video", nextViewMode="play", currentViewMode="ShowMovies")
+		return self.getMixedContentFromSection(url)
 
 	def getMixedContentFromSection(self, url, fromRemotePlayer=False, limit=None):
 		printl(f"url: {url}", self, "D")
@@ -814,7 +658,7 @@ class PlexLibrary(Screen):
 	def getMusicByArtist(self, url):
 		printl(f"url: {url}", self, "D")
 
-		return self.getDirectoryData(url, nextViewMode="ShowAlbums", currentViewMode="ShowArtists")
+		return self.readDirectories(url, nextViewMode="ShowAlbums", currentViewMode="ShowArtists")
 
 	def getMusicByAlbum(self, url):
 		printl(f"url: {url}", self, "D")
@@ -829,135 +673,72 @@ class PlexLibrary(Screen):
 	def getShowsFromSection(self, url):
 		printl(f"url: {url}", self, "D")
 
-		fullList = []
-
-		# get xml from url
-		tree = self.getXmlTreeFromUrlPaged(url)
-		server = str(self.getServerFromURL(url))
-		# find coressponding tags in xml
-
-		if not len(tree):
-			return [], {}
-		else:
-			entries = tree.findall('Directory')
-
-			# write global xml data to entryData
-			mediaContainer = (dict(tree.items()))
-			printl(mediaContainer, self, "D")
-
-			for entry in entries:
-				entryData = (dict(entry.items()))
-				printl(entryData, self, "D")
-
-				entryData["currentViewMode"] = "ShowShows"
-				entryData["nextViewMode"] = "ShowSeasons"
-				entryData['server'] = server
-				entryData['tagType'] = "Show"
-
-				if "type" not in entryData:
-					entryData["type"] = "show"
-
-				entryData['genre'] = " / ".join(self.getListFromTag(entry, "Genre"))
-
-				# now we populate entryData with the transcode data for images
-				entryData = self.getImageData(entryData, entry, server)
-
-				entryData['token'] = self.g_myplex_accessToken
-
-				if mediaContainer.get("title2", "") != "By Folder":
-					viewState = self.getViewStateForShowEntry(entryData)
-				else:
-					entryData['tagType'] = "Directory"
-					entryData["type"] = "Folder"
-					viewState = None
-
-				# add to fullList
-				fullList.append(self.getFullListEntry(entryData, url, viewState))
-
-			return fullList, mediaContainer
+		return self.readDirectories(url, nextViewMode="ShowSeasons", currentViewMode="ShowShows", tagType="Show", defaultType="show")
 
 	def getSeasonsOfShow(self, url):
 		printl(f"url: {url}", self, "D")
 
-		fullList = []
+		return self.readDirectories(url, nextViewMode="ShowEpisodes", currentViewMode="ShowSeasons", tagType="Episodes", defaultType="season")
 
-		# get xml from url
+	def readDirectories(self, url, nextViewMode, currentViewMode, tagType=None, defaultType="Folder"):
+		"""
+		@param tagType: only for what can be watched
+		@param defaultType: "All episodes" of a show comes without a type
+		"""
 		tree = self.getXmlTreeFromUrlPaged(url)
-		server = str(self.getServerFromURL(url))
-
 		if not len(tree):
 			return [], {}
-		else:
-			# find coressponding tags in xml
-			entries = tree.findall('Directory')
-			printl(f"entries: {entries}", self, "D")
 
-			# write global xml data to entryData
-			mediaContainer = (dict(tree.items()))
-			printl(mediaContainer, self, "D")
+		server = self.getServerFromURL(url)
+		mediaContainer = dict(tree.items())
+		printl(mediaContainer, self, "D")
 
-			for entry in entries:
-				entryData = (dict(entry.items()))
-				printl(entryData, self, "D")
+		isByFolder = mediaContainer.get("title2") == "By Folder"
+		canBeWatched = tagType is not None and not isByFolder
+		fullList = []
 
-				entryData["currentViewMode"] = "ShowSeasons"
-				entryData["nextViewMode"] = "ShowEpisodes"
-				entryData['server'] = server
-				entryData['tagType'] = "Episodes"
+		for entry in tree.iterfind("Directory"):
+			entryData = dict(entry.items())
+			printl(entryData, self, "D")
 
-				# this is the case for show all epsiodes of show without season number
-				if "type" not in entryData:
-					entryData["type"] = "season"
+			entryData["currentViewMode"] = currentViewMode
+			entryData["nextViewMode"] = nextViewMode
+			entryData["server"] = server
+			entryData["tagType"] = tagType if canBeWatched else "Directory"
+			entryData["genre"] = self.getTextFromTag(entry, "Genre")
+			if tagType is not None and isByFolder:
+				entryData["type"] = "Folder"
+			else:
+				entryData.setdefault("type", defaultType)
 
-				# now we populate entryData with the transcode data for images
-				entryData = self.getImageData(entryData, entry, server)
+			self.addImageData(entryData, entry, server)
 
-				entryData['token'] = self.g_myplex_accessToken
-
-				# if we are "all episodes" we do not have ratingKey - for this reason we set "key" as "ratingKey" form parent Mediacontainer but only if we are not in ByFolder mode
-				if "ratingKey" not in entryData and mediaContainer.get("title2", "") != "By Folder" and "key" in mediaContainer:
+			viewState = None
+			if canBeWatched:
+				# "All episodes" has no number of its own: it stands for the show
+				if "ratingKey" not in entryData and "key" in mediaContainer:
 					entryData["ratingKey"] = mediaContainer["key"]
+				viewState = self.getViewStateForShowEntry(entryData)
 
-				if mediaContainer.get("title2", "") != "By Folder":
-					viewState = self.getViewStateForShowEntry(entryData)
-				else:
-					entryData['tagType'] = "Directory"
-					entryData["type"] = "Folder"
-					viewState = None
+			fullList.append(self.getFullListEntry(entryData, url, viewState))
 
-				# add to fullList
-				fullList.append(self.getFullListEntry(entryData, url, viewState))
+		return fullList, mediaContainer
 
-			return fullList, mediaContainer
-
-	def getImageData(self, entryData, entry, server, switchMedias=False):
-		if switchMedias:
-			# we need this for example for episodes
-			entryData['thumb'] = self.getImage(entry, server, myType="art")
-			entryData['art'] = self.getImage(entry, server, myType="thumb")
-		else:
-			entryData['thumb'] = self.getImage(entry, server, myType="thumb")
-			entryData['art'] = self.getImage(entry, server, myType="art")
+	def addImageData(self, entryData, entry, server, switchMedias=False):
+		"""@param switchMedias: an episode has its picture as "thumb" """
+		thumb, art = ("art", "thumb") if switchMedias else ("thumb", "art")
+		entryData["thumb"] = self.getImage(entry, server, myType=thumb)
+		entryData["art"] = self.getImage(entry, server, myType=art)
 
 		# in some cases there are other images
-		if "parentThumb" in entryData:
-			entryData['parentThumb'] = self.getImage(entry, server, myType="parentThumb")
-
-		if "banner" in entryData:
-			entryData['banner'] = self.getImage(entry, server, myType="banner")
-
-		return entryData
+		for name in ("parentThumb", "banner"):
+			if name in entryData:
+				entryData[name] = self.getImage(entry, server, myType=name)
 
 	def getEpisodesOfSeason(self, url, directMode=False):
 		printl(f"url: {url}", self, "D")
-		nextViewMode = "play"
 
-		if not directMode:
-			currentViewMode = "ShowEpisodes"
-		else:
-			currentViewMode = "ShowEpisodesDirect"
-
-		return self.getMediaData(url, tagType="Video", nextViewMode=nextViewMode, currentViewMode=currentViewMode, switchMedias=True)
+		return self.getMediaData(url, tagType="Video", nextViewMode="play", currentViewMode="ShowEpisodesDirect" if directMode else "ShowEpisodes", switchMedias=True)
 
 	def getMediaData(self, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False, limit=None):
 		# get xml from url
@@ -966,170 +747,71 @@ class PlexLibrary(Screen):
 		return self.readMediaTree(tree, url, tagType, nextViewMode, currentViewMode, switchMedias, fromRemotePlayer)
 
 	def readMediaTree(self, tree, url, tagType, nextViewMode, currentViewMode, switchMedias=False, fromRemotePlayer=False):
-		fullList = []
-		server = str(self.getServerFromURL(url))
-
 		if not len(tree):
 			return [], {}
-		else:
-			# find coressponding tags in xml
+
+		fullList = []
+		server = self.getServerFromURL(url)
+		entries = tree.findall(tagType)
+
+		if fromRemotePlayer and not entries:  # it might be music
+			tagType = "Track"
 			entries = tree.findall(tagType)
 
-			if fromRemotePlayer:
-				# if there are no entries it might be that we are music for this reason we search for Track as well
-				if not entries:
-					tagType = "Track"
-					entries = tree.findall(tagType)
+		mediaContainer = dict(tree.items())
+		printl(mediaContainer, self, "D")
 
-			# write global xml data to entryData
-			mediaContainer = (dict(tree.items()))
-			printl(mediaContainer, self, "D")
+		for entry in entries:
+			entryData = dict(entry.items())
+			printl(entryData, self, "D")
 
-			for entry in entries:
-				entryData = (dict(entry.items()))
-				printl(entryData, self, "D")
+			entryData["currentViewMode"] = currentViewMode
+			entryData["nextViewMode"] = nextViewMode
+			entryData["server"] = server
+			entryData["tagType"] = tagType
+			if "index" in entryData:
+				entryData["title"] = f"{entryData['index']}. {entryData.get('title', '')}"
+			for name, tagName in (("genre", "Genre"), ("director", "Director"), ("cast", "Role"), ("writer", "Writer"), ("country", "Country")):
+				entryData[name] = self.getTextFromTag(entry, tagName)
 
-				entryData["currentViewMode"] = currentViewMode
-				entryData["nextViewMode"] = nextViewMode
-				entryData['server'] = server
-				entryData['tagType'] = tagType
-				if "index" in entryData:
-					entryData['title'] = f"{entryData['index']}. {entryData['title']}"
-				entryData['genre'] = " / ".join(self.getListFromTag(entry, "Genre"))
-				entryData['director'] = " / ".join(self.getListFromTag(entry, "Director"))
-				entryData['cast'] = " / ".join(self.getListFromTag(entry, "Role"))
-				entryData['writer'] = " / ".join(self.getListFromTag(entry, "Writer"))
-				entryData['country'] = " / ".join(self.getListFromTag(entry, "Country"))
+			self.addImageData(entryData, entry, server, switchMedias)
+			entryData["mediaDataArr"] = self.getPartAndMediaDataFromEntry(entry)
 
-				# now we populate entryData with the transcode data for images
-				entryData = self.getImageData(entryData, entry, server, switchMedias)
+			fullList.append(self.getFullListEntry(entryData, url, self.getViewStatefromViewCount(entryData)))
 
-				entryData['token'] = self.g_myplex_accessToken
+		for entry in tree.iterfind("Directory"):
+			entryData = dict(entry.items())
+			printl(entryData, self, "D")
 
-				# add part and media data to main data element
-				mediaDataArr = self.getPartAndMediaDataFromEntry(entry)
+			entryData["server"] = server
+			entryData["tagType"] = "Directory"
+			entryData["currentViewMode"] = currentViewMode
+			entryData.setdefault("type", "Folder")
+			entryData["nextViewMode"] = {"album": "ShowTracks", "season": "ShowEpisodes"}.get(entryData["type"], "ShowDirectory")
 
-				entryData["mediaDataArr"] = mediaDataArr
+			if entryData["type"] == "season" and entryData.get("parentTitle") and entryData.get("index"):
+				# TRANSLATORS: name of the show and number of its season
+				entryData["title"] = _("%s - Season %s") % (entryData["parentTitle"], entryData["index"])
 
-				# set seen state for picture handling in view
-				seenVisu = self.getViewStatefromViewCount(entryData)
+			self.addImageData(entryData, entry, server)
 
-				# add to fullList
-				fullList.append(self.getFullListEntry(entryData, url, seenVisu))
+			fullList.append(self.getFullListEntry(entryData, url))
 
-			# find coressponding tags in xml
-			entries = tree.findall('Directory')
-
-			for entry in entries:
-				entryData = (dict(entry.items()))
-				printl(entryData, self, "D")
-
-				entryData['server'] = str(server)
-				entryData['tagType'] = "Directory"
-				entryData["currentViewMode"] = currentViewMode
-				entryData["nextViewMode"] = "ShowDirectory"
-				if "type" not in entryData:
-					entryData["type"] = "Folder"
-
-				# dirty workaround for music
-				if entryData["type"] == "album":
-					entryData["nextViewMode"] = "ShowTracks"
-
-				if entryData["type"] == "season":
-					entryData["nextViewMode"] = "ShowEpisodes"
-					if entryData.get("parentTitle") and entryData.get("index"):
-						entryData["title"] = f"{entryData['parentTitle']} - " + _("Season") + " " + entryData["index"]
-
-				# now we populate entryData with the transcode data for images
-				entryData = self.getImageData(entryData, entry, server)
-
-				# add to fullList
-				fullList.append(self.getFullListEntry(entryData, url))
-
-			return fullList, mediaContainer
-
-	def getDirectoryData(self, url, nextViewMode, currentViewMode):
-		fullList = []
-
-		# get xml from url
-		tree = self.getXmlTreeFromUrlPaged(url)
-		server = str(self.getServerFromURL(url))
-
-		if not len(tree):
-			return [], {}
-		else:
-			# find coressponding tags in xml
-			entries = tree.findall("Directory")
-
-			# write global xml data to entryData
-			mediaContainer = (dict(tree.items()))
-			printl(mediaContainer, self, "D")
-
-			for entry in entries:
-				entryData = (dict(entry.items()))
-				printl(entryData, self, "D")
-
-				entryData['server'] = server
-				entryData['tagType'] = "Directory"
-				entryData["currentViewMode"] = currentViewMode
-				entryData["nextViewMode"] = nextViewMode
-
-				# now we populate entryData with the transcode data for images
-				entryData = self.getImageData(entryData, entry, server)
-
-				if "type" in entryData:
-					if entryData["type"] == "album" or entryData["type"] == "artist":
-						entryData['genre'] = " / ".join(self.getListFromTag(entry, "Genre"))
-				else:
-					entryData["type"] = "Folder"
-
-				# add to fullList
-				fullList.append(self.getFullListEntry(entryData, url))
-
-			return fullList, mediaContainer
+		return fullList, mediaContainer
 
 	#===========================================================================s
 	def getPartAndMediaDataFromEntry(self, entry):
-		mediaDataArr = []
-
-		for child in entry:
-			isMedia = False
-			if child.tag == "Media":
-				isMedia = True
-				mediaData = (dict(child.items()))
-				printl(mediaData, self, "D")
-				mediaData["Parts"] = []
-
-			for babies in child:
-				if babies.tag == "Part":
-					partData = (dict(babies.items()))
-					printl(partData, self, "D")
-					mediaData["Parts"].append(partData)
-
-			if isMedia:
-				mediaDataArr.append(mediaData)
-
-		return mediaDataArr
-
-	def setIpData(self):
-		self.g_host = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value)
-
-		printl(f"using this serverIp: {self.g_host}", self, "I")
-		printl(f"using this serverPort: {self.serverConfig_port}", self, "I")
+		return [{**dict(x.items()), "Parts": [dict(y.items()) for y in x.iterfind("Part")]} for x in entry.iterfind("Media")]
 
 	def setMyPlexData(self):
 		self.g_myplex_username = self.g_serverConfig.myplexUsername.value
 		self.g_myplex_password = self.g_serverConfig.myplexPassword.value
-		self.g_myplex_url = self.g_serverConfig.myplexUrl.value
 
 		# signing in takes as long as plex.tv takes, and this is the main loop:
 		# the first request does it, see signIn()
 		self.needsSignIn = self.serverConfig_myplexToken == ""
 
-		printl(f"plex.tvUrl: {self.g_myplex_url}", self, "D")
 		printl(f"plex.tv_username: {self.g_myplex_username}", self, "D", True)
-		printl(f"plex.tv_password: {self.g_myplex_password}", self, "D", True)
-		printl(f"plex.tv_token: {self.serverConfig_myplexToken}", self, "D", True)
 
 	def signIn(self, again=False):
 		"""
@@ -1152,113 +834,78 @@ class PlexLibrary(Screen):
 					self.setAccessTokenHeader(str(self.g_currentServer), self.serverConfig_myplexToken)
 					self.headerIsOfAccount = True
 
-	def prepareServerDict(self, resolvedMyPlexAddress, machineIdentifier):
-		self.g_serverDict = {}
-
+	def setServer(self, resolvedMyPlexAddress):
+		"""The address of the server and the token that goes with the requests to it."""
 		accessToken = None
 		headerIsOfAccount = False
 
 		if self.serverConfig_connectionType == "2":  # plex.tv
-			printl("Adding plex.tv as server location", self, "D")
-
-			if resolvedMyPlexAddress is not None:  # this is the case if we come from remote player
+			if resolvedMyPlexAddress is not None:  # an app sent a title
+				self.g_currentServer = str(resolvedMyPlexAddress)
 				response = self.getSharedServerForPlexUser()
 				if response is False:
 					# out of reach. The token that a screen got for this
 					# address will do: the table is shared, and what is stored
 					# below would erase it. With none we go on without, as the
 					# server may not ask for one at home
-					accessToken = self.get_rawTokenForServer(str(resolvedMyPlexAddress))
-					servers = []
+					accessToken = self.get_rawTokenForServer(self.g_currentServer)
 				else:
-					servers = response.findall("Server")
-				for server in servers:
-					serverMachineIdentifier = server.get("machineIdentifier")
-					if machineIdentifier == serverMachineIdentifier:
-						accessToken = server.get("accessToken")
-
-				self.g_serverDict = {'serverName': 'MYPLEX', 'address': resolvedMyPlexAddress, 'discovery': 'myplex', 'token': None, 'uuid': None, 'role': 'master'}
-				self.g_currentServer = resolvedMyPlexAddress
-			else:
-				self.g_serverDict = {'serverName': 'MYPLEX', 'address': "my.plex.app", 'discovery': 'myplex', 'token': None, 'uuid': None, 'role': 'master'}
+					accessToken = next((x.get("accessToken") for x in response.iterfind("Server") if x.get("machineIdentifier") == self.machineIdentifier), None)
 
 		else:
-			if not self.g_host or self.g_host == "<none>":
-				self.g_host = None
+			self.g_currentServer = f"{self.g_host}:{self.serverConfig_port}"
 
-			elif not self.serverConfig_port:
-				printl(f"No port defined. Using default of {DEFAULT_PORT}", self, "D")
-				self.g_currentServer = f"{self.g_host}:{DEFAULT_PORT}"
-
-			else:
-				self.g_currentServer = f"{self.g_host}:{self.serverConfig_port}"
-				printl(f"Settings hostname and port: {self.g_currentServer}", self, "D")
-
-			if self.g_currentServer is not None:
-				printl(f"g_currentServer: {self.g_currentServer}", self, "D")
-				self.g_serverDict = {'serverName': self.serverConfig_Name, 'address': self.g_currentServer, 'discovery': 'local', 'token': None, 'uuid': None, 'role': 'master'}
-			else:
-				raise Exception
-
-			# we have to set self.g_myplex_accessTokenDict here
-			# because none will trigger empty tokens that are needed when we do not use plex.tv
+			# not the shared table of the class, that is for the many servers of plex.tv
 			self.g_myplex_accessTokenDict = {}
-
-			# just in case we use plex.tv also in local Lan we have to set the token data
-			accessToken = None
 
 			# precedence: manual token > local auth (plex.tv) tokens > nothing
 			if self.serverConfig_accessToken:
 				accessToken = self.serverConfig_accessToken
 
 			elif self.serverConfig_localAuth:
-				if self.serverConfig_myplexLocalToken:
-					# this is the token we get from plex.tv if we are connected with a user that is not thw owner and should be limited to its sections as well
-					accessToken = self.serverConfig_myplexLocalToken
-				else:
-					# this is the normal owner token
-					accessToken = self.serverConfig_myplexToken
-					headerIsOfAccount = True
+				# the local one is of a user who is not the owner and is limited to some libraries
+				accessToken = self.serverConfig_myplexLocalToken or self.serverConfig_myplexToken
+				headerIsOfAccount = not self.serverConfig_myplexLocalToken
 
-		# now we genereate and store all headers that are needed
-		self.setAccessTokenHeader(address=str(self.g_currentServer), accessToken=accessToken)
+		self.setAccessTokenHeader(str(self.g_currentServer), accessToken)
 		self.headerIsOfAccount = headerIsOfAccount
 
-		printl(f"DreamPlex -> serverList is {self.g_serverDict}", self, "D")
+		printl(f"address of the server: {self.g_currentServer}", self, "D")
 
-	def getCurrentServer(self):
-		return self.g_currentServer
+	def getHostIp(self):
+		"""plex.tv knows the servers at home by this. Not on the main loop, a name is looked up."""
+		try:
+			return gethostbyname(self.g_host)
+		except (OSError, UnicodeError) as e:
+			printl(f"{self.g_host} is not known: {e}", self, "W")
+			return self.g_host
 
-	def setAccessTokenHeader(self, address, accessToken, serverVersion=None):
+	def setAccessTokenHeader(self, address, accessToken):
 		self.headerIsOfAccount = False
 
 		# no token at all is better than a wrong one: a server may not ask for one at home
 		if accessToken in (None, False, "", "None"):
 			accessToken = None
 
-		tokens = {
-			"hToken": self.getAuthDetails({'token': accessToken}, False),
-			"aToken": self.getAuthDetails({'token': accessToken}, prefix="?"),
+		# the table is shared: another thread shall not find it half filled
+		self.g_myplex_accessTokenDict[address] = {
+			"hToken": {"X-Plex-Token": accessToken} if accessToken is not None else {},
+			"aToken": f"?X-Plex-Token={accessToken}" if accessToken is not None else "",
 			# keep the bare token around for URL building (playback URLs are
 			# fetched by the media player which cannot send headers)
 			"rawToken": accessToken,
 		}
-		if serverVersion is not None:
-			tokens["serverVersion"] = serverVersion
-
-		# the table is shared: another thread shall not find it half filled
-		self.g_myplex_accessTokenDict[address] = tokens
 
 		# we print the content of g_myplex_accesTokeDict later to not have it to often in logs
 
 	def loadSectionCache(self):
-		self.sectionCache = f"{config.plugins.dreamplex.cachefolderpath.value}sections.cache"
+		self.sectionCache = join(config.plugins.dreamplex.cachefolderpath.value, "sections.cache")
 		try:
 			with open(self.sectionCache, "rb") as fd:
-				self.g_sectionCache = pickle.load(fd)
+				self.g_sectionCache = {x: y for x, y in load(fd).items() if isinstance(y, dict)}
 			printl("section cache data loaded", self, "D")
 			self.sectionCacheLoaded = True
-		except Exception:
+		except Exception:  # there is none yet, or it is broken
 			printl("section cache data not loaded", self, "D")
 			self.g_sectionCache = {}
 
@@ -1271,7 +918,7 @@ class PlexLibrary(Screen):
 
 		try:
 			with open(self.sectionCache, "wb") as fd:
-				pickle.dump(self.g_sectionCache, fd, 2)
+				dump(self.g_sectionCache, fd, 2)
 		except OSError as e:
 			# a full or missing disk is no reason to show no sections
 			printl(f"section cache can not be saved: {e}", self, "W")
@@ -1279,60 +926,36 @@ class PlexLibrary(Screen):
 	def forgetSectionLists(self, myUuid):
 		folder = config.plugins.dreamplex.cachefolderpath.value
 		try:
-			for name in os.listdir(folder):
+			for name in listdir(folder):
 				if name.startswith(f"{myUuid}_") and name.endswith(".cache"):
-					os.remove(join(folder, name))
-		except Exception as e:
+					remove(join(folder, name))
+		except OSError as e:
 			printl(f"could not remove the saved lists of {myUuid}: {e}", self, "D")
 
 	def updateSectionCache(self, entryData):
-		myUuid = entryData.get('uuid', 'Unknown')
-		updatedAt = entryData.get('updatedAt', 'Unknown')
+		"""@return: "cache" if the saved lists of the library are still right, "plex" if the server has to be asked"""
+		myUuid = entryData.get("uuid", "Unknown")
 		stamp = self.getSectionStamp(entryData)
-		printl(f"uuid: {myUuid}", self, "D")
-		printl(f"updatedAt: {updatedAt}", self, "D")
-		printl(f"stamp: {stamp}", self, "D")
-		source = "plex"
+		known = self.g_sectionCache.get(myUuid)
+		printl(f"uuid: {myUuid}, stamp: {stamp}, known: {known}", self, "D")
 
-		# 'updatedAt' is saved as it always was: it is all that a version up to
-		# 2.3.28 reads, with int(). Such a version saved no 'stamp', so its
-		# sections count as changed the first time: their lists can be old
-		try:
-			if not self.sectionCacheLoaded:
-				printl("adding data to section cache  ...", self, "D")
-				self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
-				self.g_sectionCache[myUuid]["source"] = "plex"
-				self.changedSections.append(myUuid)
+		if self.sectionCacheLoaded and (myUuid == "Unknown" or stamp is None):
+			# whether the section changed cannot be told: its lists are
+			# asked for this time. What is saved of it stays as it is
+			if known is not None:
+				known["source"] = "plex"
 
-			elif self.sectionCacheLoaded and myUuid != "Unknown" and stamp is not None:
-				printl("searching in cache ...", self, "D")
+		elif self.sectionCacheLoaded and known is not None and known.get("stamp") == stamp:
+			known["source"] = "cache"
 
-				# check if uuid is in dict
-				if myUuid in self.g_sectionCache:
-					if self.g_sectionCache[myUuid].get("stamp") == stamp:
-						printl("unchanged data, using cache data ...", self, "D")
-						self.g_sectionCache[myUuid]["source"] = "cache"
-					else:
-						printl("updating existing uuid in cache ...", self, "D")
-						self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
-						self.g_sectionCache[myUuid]["source"] = "plex"
-						self.changedSections.append(myUuid)
-				else:
-					printl("new uuid found, updating cache ...", self, "D")
-					self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
-					self.g_sectionCache[myUuid]["source"] = "plex"
-					self.changedSections.append(myUuid)
-			else:
-				printl("uuid or stamp are unknown", self, "D")
-				# whether the section changed cannot be told: its lists are
-				# asked for this time. What is saved of it stays as it is
-				if myUuid in self.g_sectionCache:
-					self.g_sectionCache[myUuid]["source"] = "plex"
-		except Exception as e:
-			printl("something went wrong with section cache", self, "D")
-			printl(f"error: {e}", self, "D")
+		else:
+			# 'updatedAt' is saved as it always was: it is all that a version up to
+			# 2.3.28 reads, with int(). Such a version saved no 'stamp', so its
+			# sections count as changed the first time: their lists can be old
+			self.g_sectionCache[myUuid] = {"updatedAt": entryData.get("updatedAt", "Unknown"), "stamp": stamp, "source": "plex"}
+			self.changedSections.append(myUuid)
 
-		return source
+		return self.g_sectionCache.get(myUuid, {}).get("source", "plex")
 
 	def getStampsOfSection(self, section):
 		"""
@@ -1343,11 +966,8 @@ class PlexLibrary(Screen):
 		"contentChangedAt". Whichever of the three moves, the section is taken
 		as changed: a scan that finds nothing new is one more request.
 		"""
-		stamps = [section.get(name) for name in ("updatedAt", "scannedAt", "contentChangedAt")]
-		if stamps == [None, None, None]:
-			return None
-
-		return "/".join([str(stamp) for stamp in stamps])
+		stamps = [section.get(x) for x in ("updatedAt", "scannedAt", "contentChangedAt")]
+		return "/".join(str(x) for x in stamps) if any(x is not None for x in stamps) else None
 
 	def getSectionStamp(self, entryData):
 		"""
@@ -1371,50 +991,35 @@ class PlexLibrary(Screen):
 		return stamp
 
 	def getAllSectionsXmlTree(self):
-		# get xml as tree
-		if self.serverConfig_connectionType == "2":  # plex.tv
+		"""@return: False if plex.tv does not answer"""
+		if self.serverConfig_connectionType == "2":
+			return self.getXmlTreeFromPlex("/pms/system/library/sections")
 
-			if self.serverConfig_myplexToken == "ERROR":
-				self.lastError = _("plex.tv Token error:\nCheck Username and Password.\n%s") % self.serverConfig_myplexToken
-				return False
-			else:
-				tree = self.getXmlTreeFromPlex('/pms/system/library/sections')
-
-		else:
-			tree = self.getXmlTreeFromUrl(f"{self.http}://{self.g_serverDict['address']}/library/sections")
-
-		return tree
+		return self.getXmlTreeFromUrl(self.getContentUrl(f"{self.g_host}:{self.serverConfig_port}", "/library/sections"))
 
 	def getSharedServerForPlexUser(self, token=None):
-		xmlResponse = self.getXmlTreeFromPlex('/pms/servers', token=token)
-
-		return xmlResponse
+		return self.getXmlTreeFromPlex("/pms/servers", token=token)
 
 	def getHomeUsersFromPlex(self):
-		xmlResponse = self.getXmlTreeFromPlex('/api/home/users')
-
-		return xmlResponse
+		return self.getXmlTreeFromPlex("/api/home/users")
 
 	def switchHomeUser(self, userId, pin):
-		xmlResponse = self.getXmlTreeFromPlex(f"/api/home/users/{userId}/switch?pin={pin}", requestType="POST")
+		return self.getXmlTreeFromPlex(f"/api/home/users/{userId}/switch?pin={quote(str(pin or ''), safe='')}", requestType="POST")
 
-		return xmlResponse
-
-	def getPlexUserTokenForLocalServerAuthentication(self, ipInConfig, token=None):
-		printl(f"ipInConfig = {ipInConfig}", self, "D")
+	def getPlexUserTokenForLocalServerAuthentication(self, token=None):
+		"""@return: the token of a user for the server at home, or False"""
 		xmlResponse = self.getSharedServerForPlexUser(token)
 
 		if xmlResponse is False:  # plex.tv out of reach, see getXmlTreeFromPlex()
 			return False
 
-		servers = xmlResponse.findall('Server')
-
-		for server in servers:
+		ip = self.getHostIp()
+		for server in xmlResponse.iterfind("Server"):
 			# whole addresses: 192.168.1.1 is not the server at 192.168.1.10
-			if ipInConfig in [x.strip() for x in server.get("localAddresses", "").split(",")]:
+			if ip in [x.strip() for x in server.get("localAddresses", "").split(",")]:
 				return server.get("accessToken", False)
 
-		printl("No ip match!!!!!!", self, "D")
+		printl(f"none of the servers of the account is at {ip}", self, "W")
 		return False
 
 	def getContentUrl(self, address, path):
@@ -1423,32 +1028,10 @@ class PlexLibrary(Screen):
 		printl(f"contentUrl = {contentUrl}", self, "D")
 		return contentUrl
 
-	def getAuthDetails(self, details, url_format=True, prefix="&"):
-		"""
-		Takes the token and creates the required arguments to allow
-		authentication.  This is really just a formatting tools
-		@input: token as dict, style of output [opt] and prefix style [opt]
-		@return: header string or header dict
-		"""
-
-		token = details.get('token', None)
-		printl(f"token: {token}", self, "D", True)
-		if url_format:
-			if token is not None:
-				return f"{prefix}X-Plex-Token={token}"
-			else:
-				return ""
-		else:
-			if token is not None:
-				return {'X-Plex-Token': token}
-			else:
-				return {}
-
 	def getNewMyPlexToken(self):
 		"""
 		Get a new plex.tv Token from plex.tv API. Never on the main loop, see
 		signIn()
-		@input: nothing
 		@return: plex.tv token, or False. Then lastResponse is what plex.tv said,
 			and None if nobody answered: lastError tells why
 		"""
@@ -1456,23 +1039,15 @@ class PlexLibrary(Screen):
 		printl("Getting new token", self, "I")
 		self.lastResponse = None
 
-		# `(user or password) == ""` only caught an empty USERNAME: with a user
-		# set and no password it evaluated the username, so we went on to send
-		# Basic base64("user:") and plex.tv answered a confusing 401 "Invalid
-		# email, username, or password". Check both, and say what is missing.
 		if not self.g_myplex_username or not self.g_myplex_password:
 			printl("Missing plex.tv credentials in config...", self, "D")
 			self.lastResponse = _("plex.tv username or password missing in the server settings")
 
 			return False
 
-		up = f"{self.g_myplex_username}:{self.g_myplex_password}"
-		base64string = b64encode(up.encode())
-		base64string = base64string.decode()
-
 		myplex_header = getPlexHeader(self.g_sessionID)
-		myplex_header['Authorization'] = f"Basic {base64string}"
-		myplex_header['X-Plex-Username'] = self.g_myplex_username
+		myplex_header["Authorization"] = f"Basic {b64encode(f'{self.g_myplex_username}:{self.g_myplex_password}'.encode()).decode()}"
+		myplex_header["X-Plex-Username"] = self.g_myplex_username
 
 		# same as getXmlTreeFromPlex: a plex.tv HTTPS failure (network or an
 		# old box's OpenSSL) must not crash the login, just report no token
@@ -1484,32 +1059,25 @@ class PlexLibrary(Screen):
 			finally:
 				conn.close()
 		except Exception as e:
-			self.lastError = _("Could not reach plex.tv:\n%s") % str(e)
+			self.lastError = _("Could not reach plex.tv:\n%s") % e
 			printl(f"plex.tv sign_in failed: {e}", self, "W")
 			return False
 
-		response = response.decode("UTF-8")
+		response = response.decode("utf-8", "replace")
 
 		try:
 			xmlResult = etree.fromstring(response)
-			entryData = (dict(xmlResult.items()))
-			myId = entryData['id']
-			token = entryData['authenticationToken']
+		except etree.ParseError:
+			xmlResult = etree.Element("xml")
 
-		except Exception:
-			token = None
-			myId = None
-
+		token, myId = xmlResult.get("authenticationToken"), xmlResult.get("id")
 		if token is None or myId is None:
-			self.lastResponse = response
+			self.lastResponse = response[:ERROR_LENGTH]
 
 			return False
-		else:
-			self.serverConfig_myplexToken = token
-			callOnMainLoop(self.storeMyPlexToken, token, myId)
 
-		printl(f"token: {token}", self, "D", True)
-		printl(f"id: {myId}", self, "D")
+		self.serverConfig_myplexToken = token
+		callOnMainLoop(self.storeMyPlexToken, token, myId)
 		return token
 
 	def storeMyPlexToken(self, token, myId):
@@ -1535,13 +1103,12 @@ class PlexLibrary(Screen):
 		self.signIn()
 
 		currentUrl = relays.getUrl(url if "://" in url else f"{self.http}://{url}")
+		extraHeaders = extraHeaders or {}
 		redirectsLeft = 3
-		server = currentUrl
+		server = self.getServerFromURL(currentUrl)
 
 		try:
 			while True:
-				server = self.getServerFromURL(currentUrl)
-
 				if currentUrl.startswith("https"):
 					conn = HTTPSConnection(server, timeout=CONNECT_TIMEOUT, context=getSslContext(server))
 				else:
@@ -1552,14 +1119,14 @@ class PlexLibrary(Screen):
 					conn.sock.settimeout(ANSWER_TIMEOUT)
 
 					# of this request only: several threads ask at the same time
-					headers = {**(self.get_hTokenForServer(server) or {}), **getPlexHeader(self.g_sessionID), **(extraHeaders or {})}
+					headers = {**(self.get_hTokenForServer(server) or {}), **getPlexHeader(self.g_sessionID), **extraHeaders}
 					conn.request(myType, self.getUrlPathFormURL(currentUrl), headers=headers)
 
 					data = conn.getresponse()
 					status = int(data.status)
 
 					if status in (301, 302, 303, 307, 308):
-						location = data.getheader('Location')
+						location = data.getheader("Location")
 						printl(f"status {status}, following Location: {location}", self, "I")
 
 						if not location or redirectsLeft <= 0:
@@ -1571,6 +1138,10 @@ class PlexLibrary(Screen):
 						redirectsLeft -= 1
 						# Location may be absolute or relative
 						currentUrl = urljoin(currentUrl, location)
+						if self.getServerFromURL(currentUrl) != server:
+							# the token of the account is for the one that was asked
+							server = self.getServerFromURL(currentUrl)
+							extraHeaders = {x: y for x, y in extraHeaders.items() if x != "X-Plex-Token"}
 
 						if status == 303:
 							myType = "GET"
@@ -1587,20 +1158,25 @@ class PlexLibrary(Screen):
 				finally:
 					conn.close()
 
-		except socket.gaierror:
+		except gaierror:
 			self.lastError = _("Unable to look up host: %s\nCheck host name is correct") % server
 
 		except Exception as ex:
 			self.lastError = _("Unable to connect to %s\nReason: %s") % (server, ex)
 			if not isinstance(ex, OSError):
-				traceback.print_exc()
+				print_exc()
 
 		printl(self.lastError, self, "D")
 		return False
 
 	def mediaType(self, partData, server):
-		stream = partData['key']
-		myFile = partData['file'] or ""
+		"""
+		Not on the main loop: files are looked for on the mounts of the network.
+
+		@param partData: "key" and "file" of the version to play
+		@return: its address, a file if the receiver has it mounted
+		"""
+		myFile = partData["file"] or ""
 		self.fallback = False
 		self.locations = ""
 
@@ -1609,7 +1185,6 @@ class PlexLibrary(Screen):
 		self.g_playSessionID = newPlaybackId()
 		printl(f"playback session: {self.g_playSessionID}", self, "D")
 
-		#First determine what sort of 'file' file is
 		printl(f"physical file location: {myFile}", self, "I")
 		if myFile.startswith("\\\\"):
 			myType = "UNC"
@@ -1624,43 +1199,32 @@ class PlexLibrary(Screen):
 		self.currentFile = myFile
 		self.currentType = myType
 
-		# 0 is linux local mount override
-		if self.g_stream == "0":
-			#check if the file can be found locally
-			if myType == "unixfile" or myType == "winfile" or myType == "UNC":
-
-				tree = getXmlContent(f"{config.plugins.dreamplex.configfolderpath.value}mountMappings")
-
-				self.serverID = str(self.g_serverConfig.id.value)
-				printl(f"serverID: {self.serverID}", self, "D")
-
-				if tree is not None:
-					for entry in tree.findall("server"):
-						printl(f"servername: {entry.get('id')}", self, "D")
-						if str(entry.get('id')) == str(self.serverID):
-
-							for mapping in entry.findall('mapping'):
-								self.lastMappingId = mapping.attrib.get("id")
-								remotePathPart = mapping.attrib.get("remotePathPart")
-								localPathPart = mapping.attrib.get("localPathPart")
-								printl(f"self.lastMappingId: {self.lastMappingId}", self, "D")
-								printl(f"remotePathPart: {remotePathPart}", self, "D")
-								printl(f"localPathPart: {localPathPart}", self, "D")
-
-								locationCheck = self.checkFileLocation(remotePathPart, localPathPart)
-
-								# if we find the media within the provided location we leave
-								if locationCheck:
-									return locationCheck
-
-				printl("Sorry I didn't find the file on the provided locations", self, "I")
+		if self.g_stream == "0":  # the file itself, where the receiver has it mounted
+			localFile = self.findLocalFile() if myType != "notsure" else None
+			if localFile is not None:
+				return localFile
 
 			self.fallback = True
-			printl("No local mount override possible ... switching to streamed mode", self, "I")
+			printl("the file is not at the provided locations, switching to streamed mode", self, "I")
 
 			self.g_stream = "1"
 
-		return f"{self.http}://{server}{stream}"
+		return self.getContentUrl(server, partData["key"])
+
+	def findLocalFile(self):
+		"""@return: None if no mapping of this server leads to the file"""
+		tree = getXmlContent(join(config.plugins.dreamplex.configfolderpath.value, "mountMappings"))
+		serverId = str(self.g_serverConfig.id.value)
+
+		for server in tree.findall("server") if tree is not None else ():
+			for mapping in server.findall("mapping") if server.get("id") == serverId else ():
+				remotePathPart, localPathPart = mapping.get("remotePathPart"), mapping.get("localPathPart")
+				printl(f"mapping {mapping.get('id')}: {remotePathPart} -> {localPathPart}", self, "D")
+
+				localFile = self.checkFileLocation(remotePathPart, localPathPart)
+				if localFile:
+					return localFile
+		return None
 
 	def checkFileLocation(self, remotePathPart, localPathPart):
 		"""The file of the server at the place where the receiver has it mounted."""
@@ -1690,61 +1254,49 @@ class PlexLibrary(Screen):
 	def getStreamDataById(self, server, myId, loadExtraData=False):
 		printl("Gather media stream info", self, "I")
 
-		#get metadata for audio and subtitle
-		suburl = f"{self.http}://{server}/library/metadata/{myId}"
-
-		if loadExtraData:
-			suburl += "?checkFiles=1&includeExtras=1&includeRelated=1&includeRelatedCount=0"
-		else:
-			suburl += "?includeMarkers=1&includeChapters=1"
+		options = "checkFiles=1&includeExtras=1&includeRelated=1&includeRelatedCount=0" if loadExtraData else "includeMarkers=1&includeChapters=1"
 
 		self.g_currentServer = server
-		printl(f"g_currentServer: {self.g_currentServer}", self, "D")
 
-		html = self.doRequest(suburl)
+		html = self.doRequest(self.getContentUrl(server, f"/library/metadata/{myId}?{options}"))
 		printl(html, self, "D")
 
 		tree = None
 
-		try:
-			tree = etree.fromstring(html)
-		except Exception as e:
-			printl(f"Exception: {e}", self, "D")
-			# without an answer the reason says more than "False"
-			self.lastResponse = str(html) if html else self.lastError
+		if html:
+			try:
+				tree = etree.fromstring(html)
+			except etree.ParseError as e:
+				printl(f"Exception: {e}", self, "D")
+				self.lastResponse = html[:ERROR_LENGTH].decode("utf-8", "replace")
+		else:
+			self.lastResponse = self.lastError
 
 		return tree
 
-	def getSelectedSubtitleDataById(self, server, myId, forcedOnly=False):  # mh : added forcedOnly param
+	def getSelectedSubtitleDataById(self, server, myId, forcedOnly=False):
+		"""
+		The subtitles chosen for the title, else the ones its file starts with.
+		@param forcedOnly: only those for what is in a foreign language
+		"""
 		printl(f"server +  myId: {server} / {myId}", self, "D")
 
+		streams = [x for x in self.getStreamsOfParts(server, myId, "3") if not forcedOnly or x[1].get("forced") == "1"]
+		for name in ("selected", "default"):
+			for partId, stream in streams:
+				if stream.get(name) == "1":
+					printl(f"selected subtitle: {stream}", self, "D")
+					return {
+						"id": stream.get("id", -1),
+						"index": stream.get("index", "-1"),
+						"language": stream.get("language", "Unknown"),
+						"languageCode": stream.get("languageCode", "Unknown"),
+						"format": stream.get("format") or stream.get("codec"),
+						"partid": partId
+					}
+
 		# also the answer when the server gives none: the player reads the id
-		selectedSubtitle = {'id': -1,
-							'index': -1,
-							'language': "Disabled",
-							'languageCode': "NA",
-							'format': "Disabled",
-							'partid': None
-							}
-
-		for partId, stream in self.getStreamsOfParts(server, myId, "3"):
-			printl(f"mh: stream={stream}", self, "D")
-
-			#mh: treat default same as selected
-			if stream.get('selected') == '1' or stream.get('default') == '1':
-				if forcedOnly and stream.get('forced') != '1':
-					printl("mh: subtitle rejected as not forced", self, "D")
-				else:
-					selectedSubtitle = {'id': stream.get('id', -1),
-								'index': stream.get('index', "-1"),
-								'language': stream.get('language', "Unknown"),
-								'languageCode': stream.get('languageCode', "Unknown"),
-								'format': stream.get('format') or stream.get('codec'),
-								'partid': partId
-						}
-					printl(f"selectedSubtitle = {selectedSubtitle}", self, "D")
-
-		return selectedSubtitle
+		return {"id": -1, "index": -1, "language": "Disabled", "languageCode": "NA", "format": "Disabled", "partid": None}
 
 	def getStreamsOfParts(self, server, myId, streamType):
 		"""
@@ -1808,19 +1360,13 @@ class PlexLibrary(Screen):
 		return audioList
 
 	def setSubtitleById(self, server, sub_id, part_id):
-		url = f"{self.http}://{server}/library/parts/{part_id}?subtitleStreamID={sub_id}"
+		self.g_setSubtitleById_None = (sub_id == 0)  # "None" was chosen
+		printl(f"subtitle: {sub_id}", self, "D")
 
-		#mh : detect if subtitle none has been selectd
-		self.g_setSubtitleById_None = (sub_id == 0)
-		printl(f"mh: sub_id={sub_id}", self, "D")
-		printl(f"mh: g_setSubtitleById_None={self.g_setSubtitleById_None}", self, "D")
-
-		self.doRequest(url, myType="PUT")
+		self.doRequest(self.getContentUrl(server, f"/library/parts/{part_id}?subtitleStreamID={sub_id}"), myType="PUT")
 
 	def setAudioById(self, server, audio_id, part_id):
-		url = f"{self.http}://{server}/library/parts/{part_id}?audioStreamID={audio_id}"
-
-		self.doRequest(url, myType="PUT")
+		self.doRequest(self.getContentUrl(server, f"/library/parts/{part_id}?audioStreamID={audio_id}"), myType="PUT")
 
 	def getTimes(self, fromVideo):
 		"""
@@ -1842,226 +1388,142 @@ class PlexLibrary(Screen):
 
 	def getAudioSubtitlesMedia(self, server, myId, myType, loadExtraData):
 		"""
-		Cycle through the Parts sections to find all "selected" audio and subtitle streams
-		If a stream is marked as selected=1 then we will record it in the dict
-		Any that are not, are ignored as we do not need to set them
-		We also record the media locations for playback decision later on
+		What there is to play of a title.
+		@param myType: tag of the title, "Video" or "Track"
+		@param loadExtraData: the trailers and other extras instead of the versions
+		@return: dict with
+			parts: the versions or the extras, see addVersions() and getExtras()
+			external: number of the version: subtitles that are a file of their own
+			videoData: what the player shows
+			audioCodecs: of each version
 		"""
 
-		tree = self.getStreamDataById(server, myId, loadExtraData)
-
-		parts = []
-		partsCount = 0
-		contents = ""
-		subtitle = {}
-		subCount = 0
-		audio = {}
-		audioCount = 0
-		external = {}
-		videoData = {}
-		mediaData = {}
-		subOffset = -1
-		audioOffset = -1
-		selectedSubOffset = -1
-		selectedAudioOffset = -1
-
-		streamData = {'contents': contents,
-					'audio': audio,
-					'audioCount': audioCount,
-					'subtitle': subtitle,
-					'subCount': subCount,
-					'external': external,
-					'parts': parts,
-					'partsCount': partsCount,
-					'videoData': videoData,
-					'mediaData': mediaData,
-					'subOffset': selectedSubOffset,
-					'audioOffset': selectedAudioOffset}
-
-		self.g_SelectedEmbeddedSubtitleData = None  # mh
+		streamData = {"parts": [], "external": {}, "videoData": {}, "audioCodecs": []}
+		self.g_forcedSubtitles = {}
 		self.g_tracks = {}
 
-		if tree is None or not len(tree):
+		tree = self.getStreamDataById(server, myId, loadExtraData)
+		title = next((x for x in tree if x.tag in (myType, "Directory")), None) if tree is not None else None  # a show or a season is a Directory
+		if title is None:
 			return streamData
+
+		streamData["videoData"] = {
+			"title": title.get("title", ""),
+			"summary": title.get("summary", ""),
+			"viewOffset": title.get("viewOffset", 0),
+			"duration": title.get("duration", 0),
+		}
+		streamData["videoData"]["markers"], streamData["videoData"]["chapters"] = self.getTimes(title)
+
+		# the server has these at each version, not at the title
+		streamData["audioCodecs"] = [x.get("audioCodec", "") for x in title.iterfind("Media")]
+
+		if loadExtraData:
+			streamData["parts"] = self.getExtras(server, title)
 		else:
-			fromVideo = tree.find(myType)  # Track or Video
+			self.addVersions(server, title, streamData)
 
-			videoData['title'] = fromVideo.get('title', "")
-			videoData['tagline'] = fromVideo.get('tagline', "")
-			videoData['summary'] = fromVideo.get('summary', "")
-			videoData['year'] = fromVideo.get('year', "")
-			videoData['studio'] = fromVideo.get('studio', "")
-			videoData['viewOffset'] = fromVideo.get('viewOffset', 0)
-			videoData['duration'] = fromVideo.get('duration', 0)
-			videoData['contentRating'] = fromVideo.get('contentRating', "")
-			videoData['markers'], videoData['chapters'] = self.getTimes(fromVideo)
+		printl(streamData, self, "D")
+		return streamData
 
-			# the server has these at each version, not at the title
-			versions = fromVideo.findall("Media")
-			for name in ("audioCodec", "videoCodec", "videoResolution", "videoFrameRate"):
-				mediaData[name] = fromVideo.get(name) or (versions[0].get(name, "") if versions else "")
-			mediaData["audioCodecs"] = [x.get("audioCodec", "") for x in versions]
+	def getExtras(self, server, title):
+		"""@return: list of (key, name for the choice, container, type, duration, ratingKey)"""
+		videos = title.findall("Extras/Video")
 
-			contents = "type"
+		if not videos:
+			# modern PMS references the main trailer via primaryExtraKey
+			extraId = (title.get("primaryExtraKey") or "").rstrip("/").split("/")[-1]
+			tree = self.getStreamDataById(server, extraId) if extraId else None
+			if tree is not None:
+				videos = tree.findall("Video")
 
-			if loadExtraData:
-				extraContent = tree.find(f"{myType}/Extras")  # extra content
-				if extraContent is not None:
-					for video in extraContent.findall("Video"):
-						for media in video.findall("Media"):
-							for part in media.findall("Part"):
-								try:
-									# cloud extras have no width/height, keep them anyway
-									label = f"{video.get('type', 'extra')}: {video.get('title', '')}"
-									if media.get("width") and media.get("height"):
-										label += f" ({media.get('width')}x{media.get('height')})"
-									bits = (part.get('key'), label, part.get('container'),
-										video.get("type"), video.get("duration"), video.get("ratingKey"))
-									parts.append(bits)
-									partsCount += 1
-								except Exception as e:
-									printl(f"skipping unparseable extra: {e}", self, "D")
+		parts = []
+		for video in videos:
+			kind = self.getNameOfExtra(video.get("subtype") or video.get("type"))
+			label = f"{kind}: {video.get('title', '')}" if kind else video.get("title", "")
+			for media in video.iterfind("Media"):
+				# those in the cloud have no width and height
+				size = f" ({media.get('width')}x{media.get('height')})" if media.get("width") and media.get("height") else ""
+				parts += [(x.get("key"), f"{label}{size}", x.get("container"), video.get("type"), video.get("duration"), video.get("ratingKey")) for x in media.iterfind("Part") if x.get("key")]
+		return parts
 
-				# modern PMS references the main trailer via primaryExtraKey;
-				# resolve it when the Extras subtree gave nothing playable
-				if partsCount == 0:
-					primaryExtraKey = fromVideo.get('primaryExtraKey')
-					if primaryExtraKey:
-						extraId = str(primaryExtraKey).rstrip('/').split('/')[-1]
-						extraTree = self.getStreamDataById(server, extraId)
-						try:
-							extraVideo = extraTree.find('Video')
-							extraPart = extraTree.find('Video/Media/Part')
-							bits = (extraPart.get('key'),
-								f"{extraVideo.get('type', 'trailer')}: {extraVideo.get('title', '')}",
-								extraPart.get('container'), extraVideo.get('type', 'clip'),
-								extraVideo.get('duration'), extraVideo.get('ratingKey', extraId))
-							parts.append(bits)
-							partsCount += 1
-						except Exception as e:
-							printl(f"primaryExtraKey not playable: {e}", self, "W")
-			else:
-				# every <Media> child is a playable VERSION of the item (e.g.
-				# 1080p and 4K); collect the parts of all of them so the
-				# player can offer a choice - upstream only read the first one
-				versionedParts = []
-				for mediaIndex, media in enumerate(tree.findall(f"{myType}/Media")):
-					for part in media.findall("Part"):
-						versionedParts.append((mediaIndex, media, part))
+	def getNameOfExtra(self, kind):
+		return {
+			"trailer": _("Trailer"),
+			"behindTheScenes": _("Behind the scenes"),
+			"deletedScene": _("Deleted scene"),
+			"featurette": _("Featurette"),
+			"interview": _("Interview"),
+			"sceneOrSample": _("Scene"),
+			"short": _("Short film")
+		}.get(kind)
 
-				#Get the Parts info for media type and source selection
-				for mediaIndex, media, part in versionedParts:
-					printl(f"part.attrib: {part.attrib}", self, "D")
+	def addVersions(self, server, title, streamData):
+		"""Every <Media> is a playable VERSION of the title (e.g. 1080p and 4K): the player lets choose."""
+		for mediaIndex, media in enumerate(title.iterfind("Media")):
+			for part in media.iterfind("Part"):
+				printl(f"part.attrib: {part.attrib}", self, "D")
 
-					try:
-						# indexes 0-4 are consumed by DP_Player/mediaType;
-						# 5-6 label the version in the selection dialog,
-						# 7 is the mediaIndex for the universal transcoder and
-						# 8 the HDR kind ("" for SDR), which labels it too
-						bits = (part.get('key'), part.get('file'), part.get('container'),
-							part.get('size'), part.get('duration'),
-							media.get('videoResolution'), media.get('videoCodec'),
-							mediaIndex, videoRangeOfPart(part))
-						parts.append(bits)
-						partsCount += 1
-					except Exception as e:
-						printl(f"Error: {e}", self, "D")
+				# indexes 0-4 are consumed by DP_Player/mediaType;
+				# 5-6 label the version in the selection dialog,
+				# 7 is the mediaIndex for the universal transcoder and
+				# 8 the HDR kind ("" for SDR), which labels it too
+				streamData["parts"].append((part.get("key"), part.get("file"), part.get("container"), part.get("size"), part.get("duration"), media.get("videoResolution"), media.get("videoCodec"), mediaIndex, videoRangeOfPart(part)))
 
-					# the players count the tracks inside the file, a file next to it is none
-					if mediaIndex not in self.g_tracks:
-						self.g_tracks[mediaIndex] = {x: [dict(y.items()) for y in part.iter("Stream") if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")}
+				streams = [dict(x.items()) for x in part.iter("Stream")]
 
-					# audio/subtitle stream preselection keeps reading only the
-					# first version, exactly like before
-					if myType == "Video" and mediaIndex == 0:
-						contents = "all"
+				# the players count the tracks inside the file, a file next to it is none
+				self.g_tracks.setdefault(mediaIndex, {x: [y for y in streams if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")})
 
-						for bits in part.iter('Stream'):
-							stream = dict(bits.items())
-							printl(stream, self, "D")
+				subtitles = [x for x in streams if x.get("streamType") == "3"]
+				files = [x for x in subtitles if x.get("key")]
+				if files:
+					chosen = next((x for x in files if x.get("selected") == "1"), files[0])
+					streamData["external"].setdefault(mediaIndex, {**chosen, "key": self.getContentUrl(server, chosen["key"])})
 
-							if stream.get('streamType') == '2':  # audio
-								audioCount += 1
-								audioOffset += 1
-								if stream.get('selected') == "1":
-									printl(f"Found preferred audio id: {stream.get('id')}", self, "I")
-									audio = stream
-									selectedAudioOffset = audioOffset
-
-							elif stream.get('streamType') == '3':  # subtitle
-								subOffset += 1
-								if stream.get('key'):
-									printl(f"Found external subtitles id : {stream.get('id')}", self, "I")
-									if stream.get("selected") == "1" or not external:
-										external = stream
-										external['key'] = f"{self.http}://{server}{external['key']}"
-
-								elif stream.get('selected') == "1" or stream.get('default') == "1":  # mh: try 'default' instead
-									printl(f"Found preferred subtitles id : {stream.get('id')}", self, "I")
-									subCount += 1
-									subtitle = stream
-									selectedSubOffset = subOffset
-
-									if self.g_serverConfig.useForcedSubtitles.value and stream.get('forced') == '1':
-										self.g_SelectedEmbeddedSubtitleData = {'id': stream.get('id'),
-															'index': stream.get('index'),
-															'language': stream.get('language', "Unknown"),
-															'languageCode': stream.get('languageCode', "Unknown"),
-															'format': stream.get('codec'),
-															'partid': part.get('id')
-															}
-										printl(f"mh: forced subtitle={self.g_SelectedEmbeddedSubtitleData}", self, "D")
-
-			streamData = {'contents': contents,
-						'audio': audio,
-						'audioCount': audioCount,
-						'subtitle': subtitle,
-						'subCount': subCount,
-						'external': external,
-						'parts': parts,
-						'partsCount': partsCount,
-						'videoData': videoData,
-						'mediaData': mediaData,
-						'subOffset': selectedSubOffset,
-						'audioOffset': selectedAudioOffset}
-
-			printl(streamData, self, "D")
-			return streamData
-
-	# mh
+				forced = next((x for x in subtitles if not x.get("key") and x.get("forced") == "1" and "1" in (x.get("selected"), x.get("default"))), None)
+				if forced is not None and self.g_serverConfig.useForcedSubtitles.value:
+					self.g_forcedSubtitles.setdefault(mediaIndex, {
+						"id": forced.get("id"),
+						"index": forced.get("index"),
+						"language": forced.get("language", "Unknown"),
+						"languageCode": forced.get("languageCode", "Unknown"),
+						"format": forced.get("codec"),
+						"partid": part.get("id")
+					})
 
 	def getSelectedEmbeddedSubtitleData(self):
-		return self.g_SelectedEmbeddedSubtitleData
+		"""@return: the forced subtitles inside the chosen version, or None"""
+		return self.g_forcedSubtitles.get(self.g_selectedMediaIndex or 0)
 
 	def setSelectedVersion(self, mediaIndex):
 		printl(f"selected version mediaIndex: {mediaIndex}", self, "D")
 		self.g_selectedMediaIndex = mediaIndex
 
-	def getMediaOptionsToPlay(self, myId, vids, override=False, myType="Video", loadExtraData=False):
+	def getMediaOptionsToPlay(self, myId, vids, myType="Video", loadExtraData=False):
+		"""@return: number of versions, the versions, address of the server"""
 		self.g_selectedMediaIndex = None  # a new item starts unselected
 
-		self.getTranscodeSettings(override)
+		self.setCapability()
 		self.server = self.getServerFromURL(vids)
 		self.streams = self.getAudioSubtitlesMedia(self.server, myId, myType, loadExtraData)
 
-		parts = self.streams['parts']
+		parts = self.streams["parts"]
 		if not loadExtraData and len(parts) > 1:
-			ranges = [part[8] if len(part) > 8 else "" for part in parts]
+			ranges = [x[8] for x in parts]
 			if any(ranges) and not all(ranges) and not boxSupportsHdr():
 				# a box without HDR cannot show an HDR version right (black,
 				# when the server does not tone-map), and the dialog opens on
 				# the first entry: SDR first. The choice still travels by each
 				# version's own mediaIndex ([7]), not by its place in this list
-				parts.sort(key=lambda part: 1 if (len(part) > 8 and part[8]) else 0)
+				parts.sort(key=lambda x: bool(x[8]))
 
-		printl(f"partsCount: {self.streams['partsCount']}", self, "D")
+		printl(f"versions: {len(parts)}", self, "D")
 
-		return self.streams['partsCount'], self.streams['parts'], self.server
+		return len(parts), parts, self.server
 
 	def playLibraryMedia(self, myId, url, isExtraData=False):
-		printl(f"playLibraryMediaUrl: {url}", self, "D")
-
-		printl(f"server: {self.server}", self, "D")
+		printl(f"playLibraryMediaUrl: {url}, server: {self.server}", self, "D")
 
 		if url is None:
 			return None
@@ -2070,129 +1532,96 @@ class PlexLibrary(Screen):
 		if not self.g_playSessionID:
 			self.g_playSessionID = newPlaybackId()
 
-		protocol = url.split(':', 1)[0]
-
-		# set standard playurl
-		playurl = url
-		soundOnly = subtitleFile = False
+		soundOnly = subtitleFile = foundForcedSubs = False
 		serviceId, audioPosition = self.choosePlayer(isExtraData)
 		options = ""
 
-		foundForcedSubs = False
-		subtitleFileTemp = None
-
-		#alter playurl if needed
-		if protocol == "file":
+		if url.startswith("file:"):
 			printl("We are playing a local file", self, "D")
-			playurl = url.split(':', 1)[1]
-
+			playurl = url.split(":", 1)[1]
 			if self.g_serverConfig.srtRenamingForDirectLocal.value:
-				myFile = url.split('/')[-1]
-				myFileWoExtension, extension = splitext(myFile)  # not all of them have three letters
-				path = playurl[:-len(myFile)]
-				language = self.g_serverConfig.subtitlesLanguage.value
+				foundForcedSubs = self.copySubtitleFile(playurl)
 
-				printl(f"path {path}", self, "D")
-				printl(f"myFileWoExtension {myFileWoExtension}", self, "D")
-				printl(f"extension {extension}", self, "D")
-				printl(f"myFile {myFile}", self, "D")
-
-				if self.g_setSubtitleById_None is True:
-					printl(f"mh: skipping external forced subs check becase g_setSubtitleById_None={self.g_setSubtitleById_None}", self, "D")
-				else:
-					#mh: look for forced subs
-					subtitleFileOrig = f"{path}{myFileWoExtension}.{language}.forced.srt"
-					foundForcedSubs = fileExists(subtitleFileOrig)
-					printl(f"mh: external foundForcedSubs={foundForcedSubs}", self, "D")
-					if not foundForcedSubs:
-						subtitleFileOrig = f"{path}{myFileWoExtension}.{language}.srt"
-
-					#check if there is a srt file with specific language
-					if fileExists(subtitleFileOrig):
-
-						subtitleFileTemp = f"{path}{myFileWoExtension}.srt"
-						printl(f"copying srt to subtitleFileTemp {subtitleFileTemp}", self, "D")
-						# one that is there but no copy of a language belongs to the user
-						if not fileExists(subtitleFileTemp) or any(cmp(subtitleFileTemp, x, shallow=False) for x in glob(f"{escape(path + myFileWoExtension)}.*.srt")):
-							copyfile(subtitleFileOrig, subtitleFileTemp)
-					else:
-						printl(f"unable to find the following subtitle file ... {subtitleFileOrig}", self, "D")
-
-		elif protocol in ("http", "https"):
-			printl("We are playing a stream", self, "I")
+		else:
 			if self.g_transcode == "true":
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
 			else:
-				options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
 				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
 				if soundOnly:
 					printl("The server converts the sound", self, "I")
 					playurl = self.transcode(myId, url, soundOnly=True)
 				else:
 					printl("We will be playing raw stream", self, "I")
-					# token as URL parameter, and never crash on a missing one
+					options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
 					playurl = self.appendTokenToUrl(url, self.server)
 				if not isExtraData:
 					subtitleFile = self.getSelectedSubtitleFile()
 
-		resume = int(self.streams["videoData"].get("viewOffset") or 0)
-
-		# multiuser works only if the server is compatible
-		self.setServerDetails()
-
-		printl(f"multiUserServer (version): {self.g_multiUser}({self.g_serverVersion})", self, "D")
-
-		printl(f"PLAYURL => {playurl}", self, "I")
-		printl(f"RESUME => {resume}", self, "I")
-
-		printl(f"mh: isExtraData={isExtraData}", self, "D")
-
-		# local files never touch the server, so they get no session
-		if protocol != "file":
 			playurl = self.appendSessionToUrl(playurl)
 			if subtitleFile:  # the last part, the players take all that follows for the file
 				playurl = f"{playurl}&suburi={subtitleFile}"
 
-		playerData = {}
-		playerData["playUrl"] = playurl
-		playerData["serviceId"] = serviceId
-		playerData["options"] = "" if soundOnly else options
-		playerData["subtitlePosition"] = None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None)
-		playerData["resumeStamp"] = resume
-		playerData["server"] = self.server
-		playerData["id"] = myId
-		playerData["playSessionID"] = self.g_playSessionID
-		playerData["multiUserServer"] = self.g_multiUser
-		playerData["playbackType"] = "1" if soundOnly else self.serverConfig_playbackType
-		playerData["connectionType"] = self.serverConfig_connectionType
-		playerData["localAuth"] = self.serverConfig_localAuth
-		playerData["transcodingSession"] = self.g_playSessionID or self.g_sessionID
-		playerData["videoData"] = self.streams['videoData']
-		playerData["mediaData"] = self.streams['mediaData']
+		if url.startswith("file:"):
+			playbackType = "2"
+		else:
+			playbackType = "1" if soundOnly or self.g_transcode == "true" else "0"
 
-		playerData["usingExtForcedSubs"] = not isExtraData and foundForcedSubs
+		playerData = {
+			"playUrl": playurl,
+			"serviceId": serviceId,
+			"options": options,
+			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
+			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
+			"server": self.server,
+			"id": myId,
+			"playSessionID": self.g_playSessionID,
+			"playbackType": playbackType,
+			"transcodingSession": self.g_playSessionID,
+			"videoData": self.streams["videoData"],
+			"usingExtForcedSubs": foundForcedSubs,
+			"universalTranscoder": soundOnly or self.g_serverConfig.universalTranscoder.value,
+		}
 
 		if not isExtraData:
 			playerData["fallback"] = self.fallback
 			playerData["locations"] = self.locations
-			playerData["currentFile"] = self.currentFile
-			playerData["subtitleFileTemp"] = subtitleFileTemp
 
-		playerData["universalTranscoder"] = soundOnly or self.g_serverConfig.universalTranscoder.value
-
-		printl(f"mh: playerData={playerData}", self, "D")
+		printl(f"playerData: {playerData}", self, "D")
 
 		return playerData
 
+	def copySubtitleFile(self, path):
+		"""
+		The players take the subtitles "film.srt" next to "film.mkv": the ones of
+		the language in the settings get this name.
+		@return: whether these are forced ones
+		"""
+		if self.g_setSubtitleById_None:
+			printl("no subtitles wanted", self, "D")
+			return False
+
+		name = splitext(path)[0]
+		language = self.g_serverConfig.subtitlesLanguage.value
+		source = f"{name}.{language}.forced.srt"
+		isForced = isfile(source)
+		if not isForced:
+			source = f"{name}.{language}.srt"
+
+		target = f"{name}.srt"
+		try:
+			# one that is there but no copy of a language belongs to the user
+			if isfile(source) and (not isfile(target) or any(cmp(target, x, shallow=False) for x in glob(f"{escape(name)}.*.srt"))):
+				copyfile(source, target)
+		except OSError as e:  # a mount that is read only
+			printl(f"the subtitles cannot be copied: {e}", self, "W")
+		return isForced
+
 	def getXmlTreeFromPlex(self, url, requestType="GET", token=None):
 		"""
-		Connect to the my.plexapp.com service and get an XML pages
-		A seperate function is required as interfacing into plex.tv
-		is slightly different than getting a standard URL
-		@input: url to get, whether we need a new token, whether to display on screen err
+		Asks plex.tv, which is not quite the same as asking a server.
 		@param token: ask as the user of this token and not as the current one
-		@return: an xml page as string or false
+		@return: the tree, False without one. Then lastError tells why
 		"""
 		printl(f"url = {PLEXTV_SERVER}{url}", self, "D")
 
@@ -2204,7 +1633,7 @@ class PlexLibrary(Screen):
 				return False
 
 		myplex_header = getPlexHeader(self.g_sessionID)
-		myplex_header['X-Plex-Token'] = str(self.serverConfig_myplexToken if token is None else token)
+		myplex_header["X-Plex-Token"] = str(self.serverConfig_myplexToken if token is None else token)
 
 		# talking to plex.tv over HTTPS can fail or be flaky: plex.tv is a
 		# round-robin of AWS IPs and some may be unreachable from a given
@@ -2232,16 +1661,16 @@ class PlexLibrary(Screen):
 				break
 
 		if response is None:
-			self.lastError = _("Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead.") % str(lastException)
+			self.lastError = _("Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead.") % lastException
 			return False
 
-		response = response.decode("UTF-8")
+		response = response.decode("utf-8", "replace")
 		printl(response, self, "D")
 
 		try:
 			tree = etree.fromstring(response)
-		except Exception:
-			self.lastError = _("The answer of plex.tv can not be read:\n%s") % response
+		except etree.ParseError:
+			self.lastError = _("The answer of plex.tv can not be read:\n%s") % response[:ERROR_LENGTH]
 
 			return False
 
@@ -2321,7 +1750,7 @@ class PlexLibrary(Screen):
 
 		mergedTree.set("size", str(len(mergedTree)))
 
-		printl("merged %d children" % len(mergedTree), self, "D")
+		printl(f"merged {len(mergedTree)} children", self, "D")
 		return mergedTree
 
 	def getFakeXml(self):
@@ -2331,118 +1760,58 @@ class PlexLibrary(Screen):
 		# asked when nothing came: an answer without an error was an empty one
 		return self.lastError or _("No data in this section!")
 
-	def getListFromTag(self, entry, tagName):
-		return [x.get("tag") for x in entry.iterfind(tagName) if x.get("tag")]
+	def getTextFromTag(self, entry, tagName):
+		return " / ".join(x.get("tag") for x in entry.iterfind(tagName) if x.get("tag"))
 
-	def getImage(self, data, server, myType, transcode=True):
-		"""
-		Simply take a URL or path and determine how to format for images
-		@ input: elementTree element, server name
-		@ return formatted URL
-		"""
-		image = data.get(myType, '').split('?t')[0]
-
-		if image == '':
-			return ""
-
-		elif image[0:4] == "http":
-			return image
-
-		elif image[0] == '/':
-			if transcode:
-				return self.photoTranscode(server, f"http://localhost:32400{image}")
-			else:
-				return f"{self.http}://{server}{image}"
-
-		else:
-			return ""
+	def getImage(self, data, server, myType):
+		"""@return: address of a picture of the title, "" if there is none"""
+		image = data.get(myType, "").split("?t")[0]
+		if image.startswith("/"):
+			image = self.photoTranscode(server, f"http://localhost:32400{image}")
+		return image if image.startswith("http") else ""
 
 	def photoTranscode(self, server, url, width=999, height=999):
-		transcode_url = None
-
-		if width is not None and height is not None:
-			transcode_url = relays.getUrl(f"{self.http}://{server}/photo/:/transcode?url={quote_plus(url)}&width={width}&height={height}")
-		else:
-			printl("unspecified width and height", self, "D")
-
-		return transcode_url
+		return relays.getUrl(self.getContentUrl(server, f"/photo/:/transcode?url={quote_plus(url)}&width={width}&height={height}"))
 
 	def buildContextMenu(self, url, ratingKey, server):
-		context = {}
-
-		#Initiate Library refresh
 		# whichever list of the section it is, a genre or the last added too
 		base, found, rest = url.partition("/library/sections/")
 		if found:
 			url = f"{base}{found}{rest.split('/')[0].split('?')[0]}/refresh"
-		context['libraryRefreshURL'] = url.split('?')[0]
 
-		#Mark media unwatched
-		unwatchedURL = f"{self.http}://{server}/:/unscrobble?key={ratingKey}&identifier=com.plexapp.plugins.library"
-		context['unwatchURL'] = unwatchedURL
-
-		#Mark media watched
-		watchedURL = f"{self.http}://{server}/:/scrobble?key={ratingKey}&identifier=com.plexapp.plugins.library"
-		context['watchedURL'] = watchedURL
-
-
-		return context
+		title = f"key={ratingKey}&identifier=com.plexapp.plugins.library"
+		return {
+			"libraryRefreshURL": url.split("?")[0],
+			"unwatchURL": f"{self.http}://{server}/:/unscrobble?{title}",
+			"watchedURL": f"{self.http}://{server}/:/scrobble?{title}"
+		}
 
 	def getUrlPathFormURL(self, url):
-		if url[0:4] == "http" or url[0:4] == "plex":
-			return f"/{'/'.join(url.split('/')[3:])}"
-		else:
-			return f"/{'/'.join(url.split('/')[1:])}"
+		return f"/{url.split('://', 1)[-1].partition('/')[2]}"
 
 	def getServerFromURL(self, url):
-		"""
-		Simply split the URL up and get the server portion, sans port
-		@ input: url, with or without protocol
-		@ return: the URL server
-		"""
-		if url[0:4] == "http" or url[0:4] == "plex":
-			return url.split('/')[2]
-		else:
-			return url.split('/')[0]
+		"""@return: name or ip of the server and its port"""
+		return str(url).split("://", 1)[-1].split("/", 1)[0]
 
 # GETTER FUNCTIONS
 
-	def getTranscodeSettings(self, override=False):
-		if override is True:
-			printl("Transcode override. Will play media with addon transcoding settings", self, "I")
-			self.g_transcode = "true"
-
+	def setCapability(self):
+		"""What a server is told that has to transcode."""
 		if self.g_transcode == "true":
-
-			printl("We are set to Transcode, overriding stream selection", self, "I")
-
-			printl(f"Transcode quality is {self.serverConfig_quality}", self, "I")
-			protocols = "protocols=http-video;"
-			videoDecoders = "videoDecoders=mpeg2video{profile:high&resolution:1080&level:51},mpeg4{profile:high&resolution:1080&level:51},mpeg1video{profile:high&resolution:1080&level:51},mp4{profile:high&resolution:1080&level:51},h264{profile:high&resolution:1080&level:51}"
-			#dts is not running for some reason
-			audioDecoders = "audioDecoders=mp3,aac"
-
-			self.g_capability = quote_plus(f"{protocols};{videoDecoders};{audioDecoders}")
+			videoDecoders = ",".join(f"{x}{{profile:high&resolution:1080&level:51}}" for x in ("mpeg2video", "mpeg4", "mpeg1video", "mp4", "h264"))
+			# dts is not running for some reason
+			self.g_capability = quote_plus(f"protocols=http-video;videoDecoders={videoDecoders};audioDecoders=mp3,aac")
 
 			printl(f"Plex Client Capability = {self.g_capability}", self, "I")
 
 	def get_hTokenForServer(self, server):
-		try:
-			return self.g_myplex_accessTokenDict[server]["hToken"]
-		except Exception:
-			return None
+		return self.g_myplex_accessTokenDict.get(server, {}).get("hToken")
 
 	def get_aTokenForServer(self, server):
-		try:
-			return self.g_myplex_accessTokenDict[server]["aToken"]
-		except Exception:
-			return None
+		return self.g_myplex_accessTokenDict.get(server, {}).get("aToken")
 
 	def get_rawTokenForServer(self, server):
-		try:
-			return self.g_myplex_accessTokenDict[server].get("rawToken")
-		except Exception:
-			return None
+		return self.g_myplex_accessTokenDict.get(server, {}).get("rawToken")
 
 	def appendTokenToUrl(self, url, server=None):
 		"""
@@ -2454,18 +1823,12 @@ class PlexLibrary(Screen):
 			return url
 
 		url = relays.getUrl(url)
-		if "X-Plex-Token=" in url:
-			return url
+		return self.appendToUrl(url, "X-Plex-Token", self.get_rawTokenForServer(self.getServerFromURL(url) if server is None else server))
 
-		if server is None:
-			server = self.getServerFromURL(url)
-
-		token = self.get_rawTokenForServer(server)
-		if not token:
-			return url
-
-		separator = "&" if "?" in url else "?"
-		return f"{url}{separator}X-Plex-Token={token}"
+	def appendToUrl(self, url, name, value):
+		if value and f"{name}=" not in url:
+			url = f"{url}{'&' if '?' in url else '?'}{name}={value}"
+		return url
 
 	def appendSessionToUrl(self, url):
 		"""Append X-Plex-Session-Identifier to a playback URL (idempotent).
@@ -2474,100 +1837,29 @@ class PlexLibrary(Screen):
 		so this has to travel in the URL for the server to recognise the
 		stream as part of the session the timeline reports talk about.
 		"""
-		if not url or not self.g_playSessionID:
-			return url
-
-		if "X-Plex-Session-Identifier=" in url:
-			return url
-
-		separator = "&" if "?" in url else "?"
-		return f"{url}{separator}X-Plex-Session-Identifier={self.g_playSessionID}"
+		return self.appendToUrl(url, "X-Plex-Session-Identifier", self.g_playSessionID) if url else url
 
 	def getServerName(self):
 		return self.serverConfig_Name
 
-	def setServerDetails(self):
-		url = self.getServerFromURL(self.g_currentServer)
-		xml = self.doRequest(url)
-
-		printl(xml, self, "D")
-
-		try:
-			tree = etree.fromstring(xml)
-			self.g_serverVersion = str(tree.get("version").split('-')[0])
-			self.g_multiUser = str(tree.get("multiuser")) == "1"
-		except Exception as e:
-			# an unreachable server root must not crash playback
-			printl(f"could not read server details: {e}", self, "W")
-			self.g_multiUser = False
-			if not self.g_serverVersion:
-				self.g_serverVersion = "unknown"
-
-		printl(f"self.g_serverVersion: {self.g_serverVersion}", self, "D")
-		printl(f"self.g_multiUser: {self.g_multiUser}", self, "D")
-
 	def getUniversalTranscoderSettings(self):
+		"""@return: videoQuality, resolution, kbps"""
 		if self.getTranscodeVideoCodec() == "hevc":
 			return self.getHevcTranscoderSettings()
 
-		quality = int(self.g_serverConfig.uniQuality.value)
-
-		if quality == 0:
-			#420x240, 320kbps
-			videoResolution = "420x240"
-			maxVideoBitrate = "320"
-			videoQuality = "30"
-		elif quality == 1:
-			#576x320, 720 kbps
-			videoResolution = "576x320"
-			maxVideoBitrate = "720"
-			videoQuality = "40"
-		elif quality == 2:
-			#720x480, 1,5mbps
-			videoResolution = "720x480"
-			maxVideoBitrate = "1500"
-			videoQuality = "60"
-		elif quality == 3:
-			#1024x768, 2mbps
-			videoResolution = "1024x768"
-			maxVideoBitrate = "2000"
-			videoQuality = "60"
-		elif quality == 4:
-			#1280x720, 3mbps
-			videoResolution = "1280x720"
-			maxVideoBitrate = "3000"
-			videoQuality = "75"
-		elif quality == 5:
-			#1280x720, 4mbps
-			videoResolution = "1280x720"
-			maxVideoBitrate = "4000"
-			videoQuality = "100"
-		elif quality == 6:
-			#1920x1080, 8mbps
-			videoResolution = "1920x1080"
-			maxVideoBitrate = "8000"
-			videoQuality = "60"
-		elif quality == 7:
-			#1920x1080, 10mbps
-			videoResolution = "1920x1080"
-			maxVideoBitrate = "10000"
-			videoQuality = "75"
-		elif quality == 8:
-			#1920x1080, 12mbps
-			videoResolution = "1920x1080"
-			maxVideoBitrate = "12000"
-			videoQuality = "90"
-		elif quality == 9:
-			#1920x1080, 20mbps
-			videoResolution = "1920x1080"
-			maxVideoBitrate = "20000"
-			videoQuality = "100"
-		else:
-			videoResolution = "no settings"
-			maxVideoBitrate = "no settings"
-			videoQuality = "no settings"
-
-		return videoQuality, videoResolution, maxVideoBitrate
+		ladder = (
+			("30", "420x240", "320"),
+			("40", "576x320", "720"),
+			("60", "720x480", "1500"),
+			("60", "1024x768", "2000"),
+			("75", "1280x720", "3000"),
+			("100", "1280x720", "4000"),
+			("60", "1920x1080", "8000"),
+			("75", "1920x1080", "10000"),
+			("90", "1920x1080", "12000"),
+			("100", "1920x1080", "20000"),
+		)
+		return ladder[int(self.g_serverConfig.uniQuality.value)]
 
 	def getHevcTranscoderSettings(self):
 		"""Quality ladder for hevc output: (resolution, kbps, videoQuality).
@@ -2632,13 +1924,13 @@ class PlexLibrary(Screen):
 
 	def isSoundToConvert(self):
 		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
-		convertSound = getattr(self.g_serverConfig, "convertSound", None)
-		if convertSound is None or not convertSound.value:
-			return False
-		codecs = self.streams["mediaData"].get("audioCodecs", [])
+		return self.g_serverConfig.convertSound.value and players.isConvertible(self.getAudioCodec())
+
+	def getAudioCodec(self):
+		"""Of the chosen version."""
+		codecs = self.streams["audioCodecs"]
 		version = self.g_selectedMediaIndex or 0
-		codec = codecs[version] if version < len(codecs) else ""
-		return players.isConvertible(codec)
+		return codecs[version] if version < len(codecs) else ""
 
 	def getTracks(self, streamType):
 		"""The tracks inside the chosen version of the file, "2" the sound, "3" the subtitles."""
@@ -2647,9 +1939,7 @@ class PlexLibrary(Screen):
 	def choosePlayer(self, isExtraData):
 		"""@return: number of the service, position of the sound track to start with"""
 		position = None if isExtraData else players.getAudioPosition(self.getTracks("2"))
-		codecs = self.streams["mediaData"].get("audioCodecs", [])
-		version = self.g_selectedMediaIndex or 0
-		codec = codecs[version] if version < len(codecs) else ""
+		codec = self.getAudioCodec()
 		if position is not None:
 			codec = self.getTracks("2")[position].get("codec") or codec
 		return players.getServiceId("" if isExtraData else codec, self.wantedPlayer), position
@@ -2661,7 +1951,7 @@ class PlexLibrary(Screen):
 
 		@return: the address of the local copy for the player, or None
 		"""
-		stream = self.streams["external"]
+		stream = self.streams["external"].get(self.g_selectedMediaIndex or 0, {})
 		extension = (stream.get("codec") or stream.get("format") or "").lower()
 		result = None
 		if stream.get("selected") == "1" and extension in ("srt", "ass", "ssa", "vtt"):
@@ -2680,10 +1970,6 @@ class PlexLibrary(Screen):
 	def transcode(self, myID, url, soundOnly=False):
 		server = self.getServerFromURL(url)
 
-		#Check for plex.tv user, which we need to alter to a master server
-		if 'plexapp.com' in url:
-			server = self.g_currentServer
-
 		printl(f"Using preferred transcoding server: {server}", self, "I")
 
 		filename = '/'.join(url.split('/')[3:])
@@ -2691,8 +1977,6 @@ class PlexLibrary(Screen):
 		# the transcode has to run under the same id the timeline reports
 		# talk about, otherwise the server sees a stream under one identity
 		# and progress under another, and shows neither in its dashboard.
-		# Upstream used the client uuid here, which never changes, so every
-		# playback of the whole session shared one transcode id
 		session = self.g_playSessionID or self.g_sessionID
 
 		transcode = []
@@ -2702,7 +1986,6 @@ class PlexLibrary(Screen):
 				videoQuality, videoResolution, maxVideoBitrate = "100", "3840x2160", "200000"
 			printl("Setting up HTTP Stream with universal transcoder", self, "I")
 			streamPath = "video/:/transcode/universal"
-			streamFile = 'start.m3u8'
 			transcode.append(f"path={quote_plus(f'http://127.0.0.1:32400/library/metadata/{myID}')}")
 			transcode.append(f"session={session}")
 			transcode.append("protocol=hls")
@@ -2725,21 +2008,19 @@ class PlexLibrary(Screen):
 		else:
 			printl("Setting up HTTP Stream", self, "I")
 			streamPath = "video/:/transcode/segmented"
-			streamFile = 'start.m3u8'
 			transcode.append("identifier=com.plexapp.plugins.library")
 			transcode.append(f"ratingKey={myID}")
 			transcode.append("offset=0")
-			transcode.append("quality=%d" % int(self.serverConfig_quality))
+			transcode.append(f"quality={self.serverConfig_quality}")
 			transcode.append(f"session={session}")
-			transcode.append("secondsPerSegment=%d" % int(self.g_segments))
+			transcode.append(f"secondsPerSegment={self.g_serverConfig.segments.value}")
 			transcode.append(f"url={quote_plus('http://127.0.0.1:32400/')}{quote_plus(filename)}")
 			transcode.append(f"key={quote_plus('http://127.0.0.1:32400/library/metadata/')}{myID}")
 			transcode.append("3g=0")
 			transcode.append("httpCookies=")
 			transcode.append("userAgent=")
 
-		streamParams = f"{streamPath}/{streamFile}?{'&'.join(transcode)}"
-		streamURL = relays.getUrl(f"{self.http}://{server}/{streamParams}")
+		streamURL = relays.getUrl(self.getContentUrl(server, f"/{streamPath}/start.m3u8?{'&'.join(transcode)}"))
 		printl(f"Encoded HTTP Stream URL: {streamURL}", self, "I")
 
 		# prefetch the master playlist: the PMS spins up the transcode
@@ -2771,9 +2052,6 @@ class PlexLibrary(Screen):
 			with urlopen(req, timeout=30, context=getSslContext(server)) as resp:
 				payload = resp.read()
 
-			# the response is bytes on Python 3: decode before iterating,
-			# otherwise the '#' comparison and the string formatting below
-			# silently corrupt the URL (b'...' fragments)
 			for line in payload.decode("utf-8", "replace").splitlines():
 				line = line.strip()
 				if not line or line.startswith('#'):
@@ -2807,9 +2085,9 @@ class PlexLibrary(Screen):
 			contextMenu = None
 
 		# build url for content
-		nextUrl = f"{self.http}://{entryData['server']}{entryData['key']}"
+		nextUrl = f"{self.http}://{entryData['server']}{entryData.get('key', '')}"
 
-		title = entryData.get('title', 'no Title')
+		title = entryData.get("title") or _("<unknown>")
 		if "viewedLeafCount" in entryData and "leafCount" in entryData and config.plugins.dreamplex.showUnSeenCounts.value:
 			title = f"{title} ({entryData['viewedLeafCount']}/{entryData['leafCount']})"
 
@@ -2833,14 +2111,10 @@ class PlexLibrary(Screen):
 		return viewState
 
 	def getViewStatefromViewCount(self, entryData):
-		# because it could be that this tags are not existing we write them via get to set them to zero if they dont
-		viewCount = int(entryData.get('viewCount', 0))
-		viewOffset = int(entryData.get('viewOffset', 0))
-
-		if viewCount > 0:
+		if int(entryData.get("viewCount") or 0) > 0:
 			viewState = "seen"
 
-		elif viewCount >= 0 and viewOffset > 0:
+		elif int(entryData.get("viewOffset") or 0) > 0:
 			viewState = "started"
 
 		else:

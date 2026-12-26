@@ -8,9 +8,8 @@ was switched off called online. The DreamFin fork, which shares this menu, saw
 the fault on a receiver (OpenATV 7.6.0, 2026-12-17); it was not seen on one
 with this plugin.
 
-The library looks the name up once, when the server is entered, and keeps the
-address it found - or, if the name is not known, the one in the IP setting.
-That address is the one its requests go to, so it is the one to ask.
+The requests go to the name, so it is the name that is asked, in the thread of
+the check: looking it up can take a while.
 """
 from __future__ import absolute_import
 
@@ -103,7 +102,7 @@ class TestEnteringAServer(unittest.TestCase):
 		socket.gethostbyname = gethostbyname
 		self.addCleanup(setattr, socket, "gethostbyname", real)
 
-	def enter(self, connectionType, port, check, library=True):
+	def enter(self, connectionType, port, check, library=True, name="plex.example"):
 		"""Returns what the user gets: the server's menu, or a dialog."""
 		with open(MAIN_MENU, "rb") as handle:
 			tree = ast.parse(handle.read(), filename=MAIN_MENU)
@@ -118,7 +117,7 @@ class TestEnteringAServer(unittest.TestCase):
 
 		serverConfig = helpers.make_server_config(host="192.0.2.7", port=port)
 		serverConfig.connectionType.value = connectionType
-		serverConfig.dns.value = "plex.example"
+		serverConfig.dns.value = name
 		shown = []
 
 		class Screen(object):
@@ -140,7 +139,7 @@ class TestEnteringAServer(unittest.TestCase):
 		screen = Screen()
 		if library:
 			from DreamPlex.DP_PlexLibrary import PlexLibrary
-			screen.plexInstance = PlexLibrary(None, serverConfig)
+			screen.plexInstance = PlexLibrary(serverConfig)
 		screen.checkServerState()
 		self.library = screen.plexInstance
 		return shown
@@ -156,25 +155,19 @@ class TestEnteringAServer(unittest.TestCase):
 	def test_one_set_up_by_name_is_asked_itself(self):
 		self.known["plex.example"] = "192.0.2.9"
 		self.assertEqual(self.enter("1", 32400, self.stand_in(True)), ["DPS_ServerMenu"])
-		self.assertEqual(self.asked, [("192.0.2.9", 32400)])
-		self.assertEqual(self.looked_up, ["plex.example"])
-
-	def test_at_the_address_the_requests_will_go_to(self):
-		for known in ({"plex.example": "192.0.2.9"}, {}):  # with {} the library falls back to the IP setting
-			self.known = known
-			self.enter("1", 32400, self.stand_in(True))
-			self.assertEqual(["%s:%d" % address for address in self.asked], [self.library.getCurrentServer()])
+		self.assertEqual(self.asked, [("plex.example", 32400)])
+		self.assertEqual(self.looked_up, [], "on the main loop")
+		self.assertEqual(self.library.g_currentServer, "plex.example:32400")
 
 	def test_and_when_it_is_off_the_dialog_says_so(self):
 		self.known["plex.example"] = "192.0.2.9"
 		self.assertEqual(self.enter("1", 32400, self.stand_in(False)), ["offline"])
 
 	def test_with_the_real_check_against_a_server_and_against_none(self):
-		self.known["plex.example"] = "127.0.0.1"
 		mock = MockPMS().start()
 		self.addCleanup(mock.stop)
-		self.assertEqual(self.enter("1", mock.port, common.testPlexConnectivity), ["DPS_ServerMenu"])
-		self.assertEqual(self.enter("1", _closed_port(), common.testPlexConnectivity), ["offline"])
+		self.assertEqual(self.enter("1", mock.port, common.testPlexConnectivity, name="localhost"), ["DPS_ServerMenu"])
+		self.assertEqual(self.enter("1", _closed_port(), common.testPlexConnectivity, name="localhost"), ["offline"])
 
 	def test_a_port_saved_under_the_old_limit_gets_the_dialog(self):
 		self.assertEqual(self.enter("0", 65555, common.testPlexConnectivity), ["offline"])

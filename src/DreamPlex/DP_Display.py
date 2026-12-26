@@ -35,7 +35,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import ScreenSummary
 
 from . import _
-from .__common__ import printl2 as printl
+from .__common__ import isScreenClosed, printl2 as printl
 
 
 class DisplayBar:
@@ -152,7 +152,7 @@ class DisplayLayout:
 
 	def getTitle(self, box, size, more):
 		width, height = box[2:]
-		size = min(size, int(height / self.LINE))
+		size = max(1, min(size, int(height / self.LINE)))
 		self.titleBox = (width, height, size)
 		if config.plugins.dreamplex.displayLongTitles.value == "scroll":
 			runs = int(config.plugins.dreamplex.displayRuns.value)
@@ -225,7 +225,7 @@ class DisplayLayout:
 
 	def getWide(self, width, height, isPlayer, hasColumn):
 		"""A picture as large as it goes, the title below it, times below that or in a column on the right."""
-		scale, lineScale = self.getScale()
+		lineScale = self.getScale()[1]
 		margin = height // 40
 		full = width - 2 * margin
 		line = int(height / 10 * lineScale)
@@ -420,7 +420,7 @@ class DPS_DisplayPlayer(DPS_DisplayTitle):
 		return text
 
 	def showTimes(self):
-		if hasattr(self.source, "getPlaybackPosition"):  # a closed screen has nothing any more
+		if not isScreenClosed(self.source):
 			percent, texts = self.getTimes(self.source.getPlaybackPosition(), self.source.getMediaDuration(), datetime.now())
 			if percent != self["progress"].value:
 				self["progress"].value = percent

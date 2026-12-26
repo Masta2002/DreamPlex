@@ -266,7 +266,7 @@ class TestPlexVersions(unittest.TestCase):
 			plexlibrary.boxSupportsHdr = lambda: hdr
 		plex = helpers.make_plex_instance(mock=self.mock)
 		count, options, server = plex.getMediaOptionsToPlay(
-			ratingKey, "http://%s/library/sections/1/all" % self.mock.address, False,
+			ratingKey, "http://%s/library/sections/1/all" % self.mock.address,
 			myType="Video", loadExtraData=loadExtraData)
 		return options
 

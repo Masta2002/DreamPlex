@@ -21,39 +21,48 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from collections import deque
-from shlex import quote
-from threading import Lock, Thread
-from time import sleep
-from urllib.parse import urlparse
+from glob import glob
+from os import remove, replace
+from os.path import exists, getsize, join
+from shutil import which
+from subprocess import PIPE, Popen, run
+from threading import Thread
+from time import monotonic, sleep
 
 from enigma import ePythonMessagePump
 
-from Screens.MessageBox import MessageBox
-from Tools import Notifications
-
-from Components.Label import Label
 from Components.ActionMap import ActionMap
 from Components.config import config
-from Components.ScrollLabel import ScrollLabel
+from Components.Label import Label
 from Components.Pixmap import Pixmap
-
+from Components.ScrollLabel import ScrollLabel
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+from Tools import Notifications
 
-from Tools.Directories import fileExists
-
+from . import _
+from .__common__ import downloadToFile, getSkinResolution, printl2 as printl
+from .DP_NewTitles import newTitles
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo
-from .DP_ViewFactory import getViews, getGuiElements
+from .DP_ViewFactory import getGuiElements
+from .DP_Wall import pictureFiles
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
-from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_PlexScreen
 
-from .__common__ import printl2 as printl, downloadToFile, isValidSize, getSkinResolution
-from . import _  # _ is translation
+# what a message of the thread is
+THREAD_WORKING = 1
+THREAD_PROGRESS = 2
+THREAD_FINISHED = 3
 
 
 class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
+	"""
+	Loads the pictures of a whole server (mode "sync"), or makes videos of the
+	backdrops that are there (mode "render"). It can go on without this screen.
+	"""
 
-	_mode = None
+	MAX_LINES = 100  # a text that gets longer and longer makes the receiver slow
 
 	def __init__(self, session, mode, serverConfig=None):
 		Screen.__init__(self, session)
@@ -62,117 +71,69 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		self.guiElements = getGuiElements()
 
 		self.initScreen("syncer")
+		self.mode = mode
 		self.serverConfig = serverConfig
-
-		self.resolution = getSkinResolution()
-
-		if serverConfig is not None:
-			# now that we know the server we establish global plexInstance
-			self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.serverConfig))
-
-		# we are "sync" or "render"
-		self._mode = mode
-
-		# we use the global g_mediaSyncerInfo.instance to take care only having one instance
-		self.mediaSyncerInfo = g_mediaSyncerInfo.instance
+		self.lineCount = 0
 
 		self["output"] = ScrollLabel()
 		self["progress"] = Label()
-
-		# we use this counter to reset scorll label every x entries to stay responsive
-		self.counter = 0
-
-		self.setTitle(_("Server Syncer"))
-
-		self["btn_greenText"] = Label()
-		if self._mode == "sync":
-			self["btn_greenText"].setText(_("Start Sync"))
-		else:
-			self["btn_greenText"].setText(_("Start Rendering"))
+		self["btn_redText"] = Label(_("Abort"))
+		self["btn_red"] = Pixmap()
+		self["btn_greenText"] = Label(_("Start Sync") if mode == "sync" else _("Start Rendering"))
 		self["btn_green"] = Pixmap()
-
-		self["btn_blueText"] = Label()
-		self["btn_blueText"].setText(_("Background"))
+		self["btn_blueText"] = Label(_("Background"))
 		self["btn_blue"] = Pixmap()
 
-		self["btn_redText"] = Label()
-		self["btn_redText"].setText(_("Abort"))
-		self["btn_red"] = Pixmap()
-
-		self["setupActions"] = ActionMap(["DPS_Syncer"],
-		{
+		self["setupActions"] = ActionMap(["DPS_Syncer"], {
 			"red": self.keyRed,
 			"blue": self.keyBlue,
-			"yellow": self.keyYellow,
 			"green": self.keyGreen,
-			"bouquet_up": self.keyBouquetUp,
-			"bouquet_down": self.keyBouquetDown,
+			"bouquet_up": self["output"].pageUp,
+			"bouquet_down": self["output"].pageDown,
 			"cancel": self.exit,
 		}, -2)
 
-		# not onShown: that comes again after each message, and wiped the output
-		self.onFirstExecBegin.append(self.finishLayout)
-		self.onClose.append(self.__onClose)
-
-	def finishLayout(self):
 		self.setTitle(_("Server Syncer"))
 
-		# first we set the pics for buttons
+		# not onShown: that comes again after each message, and wiped the output
+		self.onFirstExecBegin.append(self.finishLayout)
+		self.onClose.append(self.removeCallbacks)
+
+	def finishLayout(self):
 		self.setColorFunctionIcons()
 
 		if self.miniTv:
 			self.initMiniTv()
 
-		if self._mode == "sync":
-			self.mediaSyncerInfo.setPlexInstance(self.plexInstance)
-			self.mediaSyncerInfo.setServerConfig(self.serverConfig)
+		isRunning = mediaSyncerInfo.isRunning()
+		if isRunning and mediaSyncerInfo.mode != self.mode:
+			printl(f"busy with another mode: {mediaSyncerInfo.mode}", self, "D")
+			if self.mode == "render":
+				text = _("Can not start renderer because there is still a syncer running.")
+			else:
+				text = _("Can not start syncer because there is still a renderer running.")
+			self.session.open(MessageBox, text, MessageBox.TYPE_INFO)
+			self.close()
+			return
 
-		# first we have to check if we are running in another mode
-		isRunning = self.mediaSyncerInfo.isRunning()
-		if isRunning:
-			currentMode = self.mediaSyncerInfo.getMode()
-			printl(f"currentMode: {currentMode}", self, "D")
-			printl(f"_mode: {self._mode}", self, "D")
-
-			if currentMode != self._mode:
-				if self._mode == "render":
-					text = _("Can not start renderer because there is still a syncer running.")
-				else:
-					text = _("Can not start syncer because there is still a renderer running.")
-				self.session.open(MessageBox, text, MessageBox.TYPE_INFO)
-				printl("detected another run of syncer", self, "D")
-				self.close()
-				return
-
-		printl(f"self.mediaSyncer: {self.mediaSyncerInfo}", self, "D")
-		self.mediaSyncerInfo.setCallbacks(self.callback_infos, self.callback_finished, self.callback_progress)
-		self.mediaSyncerInfo.setMode(self._mode)
-
+		mediaSyncerInfo.setCallbacks(self.showLine, self.showEnd, self["progress"].setText)
 		self.updateButtons()
 
-		if self._mode == "render" and not isRunning:
-			if self.resolution != "HD":
-				msg_text = _("Please note to run at least once the sync media function within the server menu.\nThis will download the needed files in the right size of 1920x1080.")
-			else:
-				msg_text = _("Please note to run at least once the sync media function within the server menu.\nThis will download the needed files in the right size of 1280x720.")
-
-		elif self._mode == "sync" and not isRunning:
-			if self.resolution != "HD":
-				msg_text = _("This will download all media from the selected server.\n\nAdditional to this we download the pictures in 1920x1080 for better fullscreen backdrops.")
-			else:
-				msg_text = _("This will download all media from the selected server.\n\nAdditional to this we download the pictures in 1280x720 for better fullscreen backdrops.")
+		if isRunning:
+			text = _("Reconnecting to background task ...")
+		elif self.mode == "render":
+			text = _("Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d.") % getVideoSize()
 		else:
-			msg_text = _("Reconnecting to background task ...\n")
+			text = _("This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too.") % getVideoSize()
+		self["output"].setText(f"{text}\n\n")
 
-		self["output"].setText(msg_text)
-
-	def __onClose(self):
-		self.mediaSyncerInfo.setCallbacks(None, None, None)
+	def removeCallbacks(self):
+		mediaSyncerInfo.setCallbacks(None, None, None)
 
 	def updateButtons(self):
 		"""Between the red key and the end of the thread there is nothing to press."""
-		isRunning = self.mediaSyncerInfo.isRunning()
-		isActive = isRunning and not self.mediaSyncerInfo.isCancelled()
+		isRunning = mediaSyncerInfo.isRunning()
+		isActive = isRunning and not mediaSyncerInfo.isCancelled()
 		for name, isWanted in (("btn_green", not isRunning), ("btn_red", isActive), ("btn_blue", isActive)):
 			for widget in (self[name], self[f"{name}Text"]):
 				if isWanted:
@@ -181,502 +142,234 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 					widget.hide()
 
 	def keyRed(self):
-		if self.mediaSyncerInfo.isRunning() and not self.mediaSyncerInfo.isCancelled():
-			self.cancel()
+		if mediaSyncerInfo.isRunning() and not mediaSyncerInfo.isCancelled():
+			mediaSyncerInfo.cancel()
+			self.showLine(_("Cancelled!"))
 			self.updateButtons()
-
-	def keyYellow(self):
-		pass
 
 	def keyBlue(self):
-		if self.mediaSyncerInfo.isRunning():
-			self.close(1)
-		else:
-			self.close(0)
+		self.close()
 
 	def keyGreen(self):
-		if not self.mediaSyncerInfo.isRunning():
-			self.doMediaSync()
+		if not mediaSyncerInfo.isRunning():
+			mediaSyncerInfo.startSyncing(self.mode, self.serverConfig, self.getLibrary() if self.mode == "sync" else None)
 			self.updateButtons()
 
-	def keyBouquetUp(self):
-		self["output"].pageUp()
+	def getLibrary(self):
+		"""The one of the menu this screen was opened from, the settings have none."""
+		plexInstance = Singleton().getPlexInstance()
+		if not plexInstance or plexInstance.g_serverConfig is not self.serverConfig:
+			plexInstance = PlexLibrary(self.serverConfig)
+		return plexInstance
 
-	def keyBouquetDown(self):
-		self["output"].pageDown()
-
-	def doMediaSync(self):
-		self.mediaSyncerInfo.startSyncing()
-
-	def callback_infos(self, info):
-		self.counter += 1
-
-		if self.counter > 100:
-			self["output"].setText(f"{info}\n")
-			self.counter = 0
+	def showLine(self, text):
+		self.lineCount += 1
+		if self.lineCount > self.MAX_LINES:
+			self.lineCount = 0
+			self["output"].setText(f"{text}\n")
 		else:
-			self["output"].appendText(f"{info}\n")
+			self["output"].appendText(f"{text}\n")
 
-		self["output"].lastPage()
-
-	def callback_progress(self, info):
-		self["progress"].setText(info)
-
-	def callback_finished(self):
-		if not self.mediaSyncerInfo.isCancelled():
-			self["output"].appendText(_("\n\nFinished"))
+	def showEnd(self):
 		self.updateButtons()
 
-	def cancel(self):
-		self.mediaSyncerInfo.cancel()
-		self["output"].appendText(_("\n\nCancelled!") + "\n")  # lines of the thread can still follow
-
 	def exit(self):
-		if not self.mediaSyncerInfo.isRunning() or self.mediaSyncerInfo.isCancelled():
-			self.close(0)
+		if not mediaSyncerInfo.isRunning() or mediaSyncerInfo.isCancelled():
+			self.close()
 		else:
 			self.session.openWithCallback(self.askForBackground, MessageBox, _("Sync or Renderer is still running!\nContinue in background?"), MessageBox.TYPE_YESNO)
 
 	def askForBackground(self, answer):
 		if answer:
-			self.close(1)
+			self.close()
+
+
+def getVideoSize():
+	"""@return: size of the backdrops videos are made of"""
+	return (1280, 720) if getSkinResolution() == "HD" else (1920, 1080)
 
 
 class MediaSyncerInfo:
-	instance = None
+	"""Holds what runs in the background, and hands its messages to the screen if there is one."""
 
 	def __init__(self):
-		assert not MediaSyncerInfo.instance, "only one MediaSyncerInfo instance is allowed!"
-		MediaSyncerInfo.instance = self  # set instance
-		self.syncer = None
-		self.running = False
-		self.backgroundMediaSyncer = None
-
-		self.callback_infos = None
-		self.callback_finished = None
-		self.callback_progress = None
+		self.thread = None
+		self.cancelled = False
 		self.mode = None
-		self.serverConfig = None
-		self.plexInstance = None
+		self.setCallbacks(None, None, None)
 
-	def startSyncing(self):
-		if not self.running:
-			self.backgroundMediaSyncer = BackgroundMediaSyncer()
+	def setCallbacks(self, onText, onEnd, onProgress):
+		self.onText = onText
+		self.onEnd = onEnd
+		self.onProgress = onProgress
 
-			self.backgroundMediaSyncer.MessagePump.recv_msg.get().append(self.gotThreadMsg)
-			self.backgroundMediaSyncer.ProgressPump.recv_msg.get().append(self.gotThreadProgressMsg)
-
-			self.backgroundMediaSyncer.setMode(self.mode)
-
-			if self.mode == "sync":
-				self.backgroundMediaSyncer.setServerConfig(self.serverConfig)
-				self.backgroundMediaSyncer.setPlexInstance(self.plexInstance)
-
-			self.backgroundMediaSyncer.startSyncing()
-			self.running = True
-
-	# the pump hands over msg, it is not used
-	def gotThreadMsg(self, msg):
-		_msg = self.backgroundMediaSyncer.Message.pop()
-		self.infoCallBack(_msg[1])
-
-		if _msg[0] == THREAD_FINISHED:
-			# clean up
-			self.backgroundMediaSyncer.MessagePump.recv_msg.get().remove(self.gotThreadMsg)
-			self.backgroundMediaSyncer.ProgressPump.recv_msg.get().remove(self.gotThreadProgressMsg)
-
-			self.running = False
-			self.done()
-
-	# the pump hands over msg, it is not used
-	def gotThreadProgressMsg(self, msg):
-		_msg = self.backgroundMediaSyncer.Progress.pop()
-		self.progressCallBack(_msg[1])
-
-	def setCallbacks(self, callback_infos, callback_finished, callback_progress):
-		self.callback_infos = callback_infos
-		self.callback_finished = callback_finished
-		self.callback_progress = callback_progress
-
-	def setMode(self, mode):
-		self.mode = mode
-
-	def getMode(self):
-		return self.mode
-
-	def setServerConfig(self, serverConfig):
-		self.serverConfig = serverConfig
-
-	def setPlexInstance(self, plexInstance):
-		self.plexInstance = plexInstance
+	def startSyncing(self, mode, serverConfig=None, plexInstance=None):
+		if not self.isRunning():
+			self.mode = mode
+			self.cancelled = False
+			self.thread = BackgroundMediaSyncer(mode, serverConfig, plexInstance)
+			self.thread.messagePump.recv_msg.get().append(self.gotThreadMsg)
+			self.thread.start()
 
 	def isRunning(self):
-		printl(f"running: {self.running}", self, "D")
-
-		return self.running
+		return self.thread is not None
 
 	def isCancelled(self):
-		return self.backgroundMediaSyncer is not None and self.backgroundMediaSyncer.cancel
-
-	def infoCallBack(self, text):
-		printl(f"Message: {text}", self, "D")
-		if text and self.callback_infos:
-			self.callback_infos(text)
-
-	def progressCallBack(self, text):
-		printl(f"Message: {text}", self, "D")
-		if text and self.callback_progress:
-			self.callback_progress(text)
-
-	def done(self):
-		if self.callback_finished is not None:
-			printl(f"callback_finished: {self.callback_finished}", self, "D")
-			self.callback_finished()
-
-		if self.isCancelled():
-			printl("aborted, nothing to announce", self, "D")
-		elif self.mode == "render":
-			Notifications.AddNotification(MessageBox, _("DreamPlex: Rendering finished!\n"), type=MessageBox.TYPE_INFO, timeout=0)
-		else:
-			Notifications.AddNotification(MessageBox, _("DreamPlex: Mediasync finished!\n"), type=MessageBox.TYPE_INFO, timeout=0)
+		return self.cancelled
 
 	def cancel(self):
 		# it runs until the thread says so: a second one started meanwhile got the messages of the first
-		if self.backgroundMediaSyncer and self.running:
-			self.backgroundMediaSyncer.Cancel()
+		if self.thread is not None:
+			self.cancelled = self.thread.cancel = True
+
+	def gotThreadMsg(self, msg):
+		"""The pump hands a message over, it is not used: the text waits in the queue."""
+		kind, text = self.thread.messages.popleft()
+		callback = self.onProgress if kind == THREAD_PROGRESS else self.onText
+		if callback is not None:
+			callback(text)
+
+		if kind == THREAD_FINISHED:
+			self.thread.messagePump.recv_msg.get().remove(self.gotThreadMsg)
+			self.thread = None  # with the list of all titles
+			self.tellEnd()
+
+	def tellEnd(self):
+		if self.onEnd is not None:
+			self.onEnd()
+
+		if self.isCancelled():
+			printl("aborted, nothing to announce", self, "D")
+		else:
+			text = _("DreamPlex: Rendering finished!\n") if self.mode == "render" else _("DreamPlex: Mediasync finished!\n")
+			Notifications.AddNotification(MessageBox, text, type=MessageBox.TYPE_INFO, timeout=0)
 
 
-# !!! important !!!!
-# this is a singleton implementation so that there is only one instance of this class
-# it can be also imported from other classes with from file import g_mediaSyncerInfo
-g_mediaSyncerInfo = MediaSyncerInfo()
+mediaSyncerInfo = MediaSyncerInfo()
 
 
 class BackgroundMediaSyncer(Thread):
 
-	downloadHeaders = None
-	cancel = False
+	PICTURE_KEYS = "ratingKey", "type", "title", "server", "thumb", "art", "parentThumb", "banner"
+	PROGRESS_PAUSE = 0.3  # seconds, titles with nothing to load go by faster than anybody can read
+	MAX_FAILURES = 5  # in a row: the disk is full, or the programs do not work
 
-	def __init__(self):
-		Thread.__init__(self)
-		self.messages = ThreadQueue()
-		self.messagePump = ePythonMessagePump()
-
-		self.progress = ThreadQueue()
-		self.progressPump = ePythonMessagePump()
-
-		self.resolution = getSkinResolution()
-
-		self.running = False
-
-	def getMessagePump(self):
-		return self.messagePump
-
-	def getMessageQueue(self):
-		return self.messages
-
-	def getProgressPump(self):
-		return self.progressPump
-
-	def getProgressQueue(self):
-		return self.progress
-
-	def setMode(self, mode):
+	def __init__(self, mode, serverConfig=None, plexInstance=None):
+		Thread.__init__(self, daemon=True)  # enigma2 would wait for it at its end
 		self.mode = mode
-
-	def setServerConfig(self, serverConfig):
 		self.serverConfig = serverConfig
-
-	def setPlexInstance(self, plexInstance):
 		self.plexInstance = plexInstance
+		self.cancel = False
+		self.messages = deque()
+		self.messagePump = ePythonMessagePump()  # tells of each message, in this order
+		self.downloadHeaders = {}
+		self.lastProgress = 0
 
-	def Cancel(self):
-		self.cancel = True
+	def tell(self, text, kind=THREAD_WORKING):
+		self.messages.append((kind, text))
+		self.messagePump.send(0)
 
-	#PROPERTIES
-	MessagePump = property(getMessagePump)
-	Message = property(getMessageQueue)
-
-	ProgressPump = property(getProgressPump)
-	Progress = property(getProgressQueue)
-
-	def startSyncing(self):
-		# Once a thread object is created, its activity must be started by calling the thread’s start() method.
-		# This invokes the run() method in a separate thread of control.
-		self.start()
-		printl(f"mode: {self.mode}", self, "D")
+	def tellProgress(self, text, isLast=False):
+		if isLast or monotonic() - self.lastProgress >= self.PROGRESS_PAUSE:
+			self.lastProgress = monotonic()
+			self.tell(text, THREAD_PROGRESS)
 
 	def run(self):
-		if self.mode == "render":
-			self.renderBackdrops()
-
-		elif self.mode == "sync":
-			self.syncMedia()
+		try:
+			text = self.renderBackdrops() if self.mode == "render" else self.syncMedia()
+		except Exception as e:
+			printl(f"the run ended: {e!r}", self, "E")
+			text = _("Error!\nError-message:%s\nPress Exit to close.") % e
+		self.tell(_("Process aborted.\nPress Exit to close.") if self.cancel else text, THREAD_FINISHED)
 
 	def renderBackdrops(self):
-		self.running = True
-
+		"""@return: how it went"""
 		missing = systemInfo.getMissingVideoTools()
 		if missing:
-			self.running = False
-			self.messages.push((THREAD_FINISHED, "\n\n" + _("The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")))
-			self.messagePump.send(0)
-			return
+			return _("The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")
 
-		if self.resolution != "HD":
-			msg_text = _("\n\nStarting to search for picture files with 1920x1080 in its name ...")
-		else:
-			msg_text = _("\n\nStarting to search for picture files with 1280x720 in its name ...")
-		self.messages.push((THREAD_WORKING, msg_text))
-		self.messagePump.send(0)
+		width, height = getVideoSize()
+		folder = config.plugins.dreamplex.mediafolderpath.value
+		names = sorted(glob(f"*_backdrop_{width}x{height}_v2.jpg", root_dir=folder))
+		self.tell(_("Backdrops with %dx%d: %d") % (width, height, len(names)))
 
-		import math
-		import glob
-		import subprocess
-
-		try:
-			from PIL import Image
-		except Exception as e:
-			printl(f"Error: {e}", self, "D")
-			self.running = False
-			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close.") % e))
-			self.messagePump.send(0)
-			return
-
-		if self.resolution != "HD":
-			resolutionString = "*1920x1080_v2.jpg"
-			searchString = "1920x1080_v2.jpg"
-		else:
-			resolutionString = "*1280x720_v2.jpg"
-			searchString = "1280x720_v2.jpg"
-
-		self.count = len(glob.glob(resolutionString, root_dir=config.plugins.dreamplex.mediafolderpath.value))
-
-		msg_text = _("\n\nFiles found: ") + str(self.count)
-		self.messages.push((THREAD_WORKING, msg_text))
-		self.messagePump.send(0)
-		sleep(0.5)
-
-		if int(self.count) > 0:
-			self.currentIndex = 0
-			for myFile in glob.glob(resolutionString, root_dir=config.plugins.dreamplex.mediafolderpath.value):
-				sleep(0.2)
-				self.currentIndex += 1
-				if self.cancel:
-					break
+		made = failed = failures = 0
+		for index, name in enumerate(names, 1):
+			if self.cancel or failures == self.MAX_FAILURES:
+				break
+			self.tellProgress(_("Backdrop %d of %d") % (index, len(names)), isLast=index == len(names))
+			source = join(folder, name)
+			target = f"{source.removesuffix('.jpg')}.m1v"
+			if not exists(target):
 				try:
-					# first we check for images in the right size
-					if searchString in myFile:
-						# if we got one we remove the .jpg at the end to check if there was a backdropmovie generated already
-						myFileWoExtension = myFile[:-4]
-						extension = str.upper(myFile[-3:])
-						if extension == "JPG":
-							extension = "JPEG"
-						imageLocationWoExtension = config.plugins.dreamplex.mediafolderpath.value + myFileWoExtension
+					self.renderVideo(source, target, width, height)
+					made += 1
+					failures = 0
+				except Exception as e:  # one damaged picture is no reason to leave the others out
+					printl(f"no video of {source}: {e!r}", self, "W")
+					self.tell(f"{name}: {e}")
+					failed += 1
+					failures += 1
+		return _("Finished: %d new videos, %d failed.") % (made, failed)
 
-						# location string
-						videoLocation = f"{imageLocationWoExtension}.m1v"
-						# check if backdrop video exists
-						if fileExists(videoLocation):
-							msg_text = _("backdrop video exists under the location ") + self.getCounter()
-							self.messages.push((THREAD_WORKING, msg_text))
-							self.messagePump.send(0)
-							continue
-						else:
-							msg_text = _("trying to render backdrop now ...: ") + self.getCounter()
-							self.messages.push((THREAD_WORKING, msg_text))
-							self.messagePump.send(0)
+	def renderVideo(self, source, target, width, height):
+		"""Raises an error with the reason if there is no video at the end."""
+		from PIL import Image  # most users never make videos
 
-							# now we check if we are jpeg or png
-							imageLocation = config.plugins.dreamplex.mediafolderpath.value + myFile
+		picture, video = f"{target}.part.jpg", f"{target}.part"
+		try:
+			# the programs know neither each kind of jpeg nor each size
+			with Image.open(source) as image:
+				image.convert("RGB").resize([(x + 15) // 16 * 16 for x in image.size]).save(picture, "JPEG", quality=95, subsampling=2)
 
-							i = Image.open(imageLocation)
+			reader = which("jpeg2yuv"), "-v", "0", "-f", "25", "-n1", "-I", "p", "-j", picture
+			writer = which("mpeg2enc"), "-v", "0", "-f", "12", "-x", str(width), "-y", str(height), "-a", "3", "-4", "1", "-2", "1", "-q", "1", "-H", "--level", "high", "-o", video
+			with Popen(reader, stdout=PIPE, stderr=PIPE) as frames:
+				result = run(writer, stdin=frames.stdout, capture_output=True)
+				frames.stdout.close()  # or it waits for a reader that has given up
+				problem = frames.stderr.read() + result.stderr
+			if frames.returncode or result.returncode or not exists(video) or not getsize(video):
+				raise RuntimeError(problem.decode("utf-8", "replace").strip() or _("There is no video at the end."))
+			replace(video, target)
+		finally:
+			for name in (picture, video):
+				if exists(name):
+					remove(name)
 
-							data = i.size
-							printl(f"data: {data}", self, "D")
-
-							myType = i.format
-							printl(f"myType: {myType}", self, "D")
-
-							if myType == "JPEG":
-								renderCommand = "jpeg2yuv"
-
-							elif myType == "PNG":
-								renderCommand = "png2yuv"
-
-							else:
-								msg_text = _("skipping because unsupported image type. ") + self.getCounter()
-								self.messages.push((THREAD_WORKING, msg_text))
-								self.messagePump.send(0)
-								continue
-
-							xValid, xResult = isValidSize(i.size[0])
-							yValid, yResult = isValidSize(i.size[1])
-
-							printl(f"xValid: {xValid}", self, "D")
-							printl(f"yValid: {yValid}", self, "D")
-
-							if not xValid or not yValid:
-								xResult = math.ceil(xResult) * 16
-								yResult = math.ceil(yResult) * 16
-								newSize = (int(xResult), int(yResult))
-								resizedImage = i.resize(newSize)
-								resizedImage.save(imageLocation, format=extension)
-
-							printl(f"started rendering : {videoLocation}", self, "D")
-
-							if self.resolution != "HD":
-								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {quote(imageLocation)} | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o {quote(videoLocation)}"
-							else:
-								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {quote(imageLocation)} | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o {quote(videoLocation)}"
-
-							printl(f"cmd: {cmd}", self, "D")
-
-							(status, response) = subprocess.getstatusoutput(cmd)
-
-							if fileExists(videoLocation) and status == 0:
-								printl(f"finished rendering myFile: {myFile}", self, "D")
-							else:
-								printl("File does not exist after rendering!", self, "D")
-								printl(f"Error: {response}", self, "D")
-
-								self.messages.push((THREAD_WORKING, _("Error: ") + f"{response}\n{imageLocation}"))
-								self.messagePump.send(0)
-
-								sleep(1)
-
-								self.running = False
-								self.cancel = True
-								break
-
-				except Exception as e:
-					printl(f"Error: {e}", self, "D")
-					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
-					self.messagePump.send(0)
-		else:
-			msg_text = _("\n\nNo Files found. Nothing to do!")
-			self.messages.push((THREAD_WORKING, msg_text))
-			self.messagePump.send(0)
-
-			sleep(1)
-
-		self.running = False
-		if self.cancel:
-			self.messages.push((THREAD_FINISHED, _("Process aborted.\nPress Exit to close.")))
-		else:
-			self.messages.push((THREAD_FINISHED, _("\n\nWe are done!")))
-
-		self.messagePump.send(0)
-
-	def getCounter(self):
-		return f"({self.currentIndex}/{self.count}) "
-
-	def prepareMediaVariants(self):
-		# get params
-		viewTypes = ["movies", "mixed", "shows", "music"]
-		self.backdropVariants = []
-		self.posterVariants = []
-
-		for viewType in viewTypes:
-			views = getViews(viewType)
-			for viewParams in views:
-				p_height = viewParams[2]["settings"]["posterHeight"]
-				p_width = viewParams[2]["settings"]["posterWidth"]
-				p_postfix = f"_poster_{p_width}x{p_height}_v2.jpg"
-				variant = [p_height, p_width, p_postfix]
-
-				if variant in self.posterVariants:
-					printl("variant already exists", self, "D")
-				else:
-					self.posterVariants.append(variant)
-
-				b_height = viewParams[2]["settings"]["backdropHeight"]
-				b_width = viewParams[2]["settings"]["backdropWidth"]
-				b_postfix = f"_backdrop_{b_width}x{b_height}_v2.jpg"
-				variant = [b_height, b_width, b_postfix]
-
-				if variant in self.backdropVariants:
-					printl("variant already exists", self, "D")
-				else:
-					self.backdropVariants.append(variant)
-
-		if self.resolution != "HD":
-			l_height = "1080"
-			l_width = "1920"
-			l_postfix = "_backdrop_1920x1080_v2.jpg"
-		else:
-			# we use this for fullsize m1v backdrops that can be loaded to miniTv
-			l_height = "720"
-			l_width = "1280"
-			l_postfix = "_backdrop_1280x720_v2.jpg"
-
-		variant = [l_height, l_width, l_postfix]
-
-		if variant in self.backdropVariants:
-			printl("variant already exists", self, "D")
-		else:
-			self.backdropVariants.append(variant)
-
-		printl(f"posterVariants: {self.posterVariants}", self, "D")
-		printl(f"backdropVariants: {self.backdropVariants}", self, "D")
+	def getSizes(self):
+		"""@return: set of (kind, width, height), all that the lists and the walls want"""
+		sizes = {("backdrop", *getVideoSize())}  # for the miniTv, and to make videos of them
+		return sizes.union(*(newTitles.getSizes(x) for x in ("movies", "mixed", "shows", "music")))
 
 	def syncMedia(self):
-		self.running = True
-		msg_text = _("\n\nstarting ...")
-		self.messages.push((THREAD_WORKING, msg_text))
-		self.messagePump.send(0)
+		"""@return: how it went"""
+		sections = self.getSections()
+		if not sections and not self.cancel:
+			# nothing was read, so nothing is done: say why
+			raise RuntimeError(self.plexInstance.getLastErrorMessage())
 
-		self.movieCount = 0
-		self.showCount = 0
-		self.seasonCount = 0
-		self.episodeCount = 0
-		self.artistCount = 0
-		self.albumCount = 0
+		self.tell(_("Fetching complete library data. This could take a while ..."))
+		titles = []
+		counts = {}  # kind of titles: how many are left
+		for name, entries in self.readLibraries(sections):
+			counts[name] = counts.get(name, 0) + len(entries)
+			titles += [(name, {x: entry[1][x] for x in self.PICTURE_KEYS if x in entry[1]}) for entry in entries]
+			self.tellProgress(self.getCountText(counts))
 
-		try:
-			self.sectionList = self.getSections()
-			self.sectionCount = len(self.sectionList)
-			printl(f"sectionList: {self.sectionList}", self, "D")
-
-			# get servername
-			self.prefix = self.plexInstance.getServerName().lower()
-
-			# prepare variants
-			self.prepareMediaVariants()
-
-			if not self.sectionList:
-				# nothing was read, so nothing is done: say why, not "We did it"
-				raise Exception(self.plexInstance.getLastErrorMessage())
-
-			msg_text = _("\n\nFetching complete library data. This could take a while ...")
-			self.messages.push((THREAD_WORKING, msg_text))
-			self.messagePump.send(0)
-
-			# in this run we gather only the information
-			self.cylceThroughLibrary()
-
-			printl(f"sectionCount {self.sectionCount}", self, "D")
-			printl(f"movieCount {self.movieCount}", self, "D")
-			printl(f"showCount  {self.showCount}", self, "D")
-			printl(f"seasonCount {self.seasonCount}", self, "D")
-			printl(f"episodeCount {self.episodeCount}", self, "D")
-			printl(f"artistCount {self.artistCount}", self, "D")
-			printl(f"albumCount {self.albumCount}", self, "D")
-
-			# this run really fetches the data
-			self.cylceThroughLibrary(dryRun=False)
-
+		sizes = sorted(self.getSizes())
+		loaded = failed = 0
+		for name, data in titles:
 			if self.cancel:
-				self.messages.push((THREAD_FINISHED, _("Process aborted.\nPress Exit to close.")))
-			else:
-				self.messages.push((THREAD_FINISHED, _("We did it :-)")))
+				break
+			new, bad = self.syncTitle(data, sizes)
+			loaded += new
+			failed += bad
+			counts[name] -= 1
+			self.tellProgress(self.getCountText(counts), isLast=data is titles[-1][1])
+		return _("Finished: %d new pictures, %d failed.") % (loaded, failed)
 
-		except Exception as e:
-			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close.") % e))
-		finally:
-			self.messagePump.send(0)
-
-		self.running = False
+	def getCountText(self, counts):
+		return "\n".join(f"{name}: {count}" for name, count in counts.items())
 
 	def getSections(self):
 		"""With 'Summarize Servers' plex.tv gives a list of the servers first."""
@@ -688,239 +381,67 @@ class BackgroundMediaSyncer(Thread):
 				sections.append(section)
 		return sections
 
-	def cylceThroughLibrary(self, dryRun=True):
-		printl("cylceThroughLibrary", self, "S")
-
-		for section in self.sectionList:
-			# interupt if needed
+	def readLibraries(self, sections):
+		"""@return: generator of (kind of the titles, list of them)"""
+		plex, wanted = self.plexInstance, self.serverConfig
+		for section in sections:
+			kind = section[2]
 			if self.cancel:
 				break
 
-			if self.serverConfig.syncMovies.value:
-				if section[2] == "movieEntry":
-					printl("movie", self, "D")
-					movieUrl = section[3]["contentUrl"]
+			if kind == "movieEntry" and wanted.syncMovies.value:
+				yield _("Movies"), plex.getMoviesFromSection(self.getAddress(section, "all"))[0]
 
-					if "/all" not in movieUrl:
-						movieUrl += "/all"
-
-					printl(f"movieUrl: {movieUrl}", self, "D")
-					library, mediaContainer = self.plexInstance.getMoviesFromSection(movieUrl)
-
-					if not dryRun:
-						self.syncThrougMediaLibrary(library, myType="Movie")
-					else:
-						self.movieCount += len(library)
-
-			if self.serverConfig.syncShows.value:
-				if section[2] == "showEntry":
-					printl(f"show: {section}")
-					showUrl = section[3]["contentUrl"]
-
-					if "/all" not in showUrl:
-						showUrl += "/all"
-
-					printl(f"showUrl: {showUrl}", self, "D")
-					library, mediaContainer = self.plexInstance.getShowsFromSection(showUrl)
-
-					if not dryRun:
-						self.syncThrougMediaLibrary(library, myType="Show")
-					else:
-						self.showCount += len(library)
-
-					for seasons in library:
+			elif kind == "showEntry" and wanted.syncShows.value:
+				shows = plex.getShowsFromSection(self.getAddress(section, "all"))[0]
+				yield _("Shows"), shows
+				for show in shows:
+					if self.cancel:
+						break
+					seasons = plex.getSeasonsOfShow(plex.getContentUrl(show[1]["server"], show[1]["key"]))[0]
+					yield _("Seasons"), seasons
+					for season in seasons:
 						if self.cancel:
 							break
-						printl(f"seasons: {seasons}")
+						yield _("Episodes"), plex.getEpisodesOfSeason(plex.getContentUrl(season[1]["server"], season[1]["key"]))[0]
 
-						seasonsUrl = seasons[1]["server"] + seasons[1]["key"]
-						printl(f"seasonsUrl: {seasonsUrl}", self, "D")
-						library, mediaContainer = self.plexInstance.getSeasonsOfShow(seasonsUrl)
+			elif kind == "musicEntry" and wanted.syncMusic.value:
+				yield _("Artists"), plex.getMusicByArtist(self.getAddress(section, "all"))[0]
+				yield _("Albums"), plex.getMusicByAlbum(self.getAddress(section, "albums"))[0]
 
-						if not dryRun:
-							self.syncThrougMediaLibrary(library, myType="Season")
-						else:
-							self.seasonCount += len(library)
+	def getAddress(self, section, name):
+		return f"{section[3]['contentUrl'].removesuffix('/all')}/{name}"
 
-						for episodes in library:
-							if self.cancel:
-								break
-							printl(f"episode: {episodes}")
-
-							episodesUrl = episodes[1]["server"] + episodes[1]["key"]
-							printl(f"episodesUrl: {episodesUrl}", self, "D")
-							library, mediaContainer = self.plexInstance.getEpisodesOfSeason(episodesUrl)
-
-							if not dryRun:
-								self.syncThrougMediaLibrary(library, myType="Episode")
-							else:
-								self.episodeCount += len(library)
-
-			if self.serverConfig.syncMusic.value:
-				if section[2] == "musicEntry":
-					printl("music", self, "D")
-
-					# first we go through the artists
-					url = section[3]["contentUrl"]
-
-					if "/all" not in url:
-						url += "/all"
-
-					printl(f"url: {url}", self, "D")
-					library, mediaContainer = self.plexInstance.getMusicByArtist(url)
-
-					if not dryRun:
-						self.syncThrougMediaLibrary(library, myType="Music")
-					else:
-						self.artistCount += len(library)
-
-					# now we go through the albums
-					url = f"{section[3]['contentUrl']}/albums"
-
-					printl(f"url: {url}", self, "D")
-					library, mediaContainer = self.plexInstance.getMusicByAlbum(url)
-
-					if not dryRun:
-						self.syncThrougMediaLibrary(library, myType="Albums")
-					else:
-						self.albumCount += len(library)
-
-	def syncThrougMediaLibrary(self, library, myType):
-		for media in library:
-			if self.cancel:
-				break
-			printl(f"media: {media}", self, "D")
-			self.messages.push((THREAD_WORKING, "\n" + media[1]["title"]))
-			self.messagePump.send(0)
-
-			for variant in self.backdropVariants:
-				# interupt if needed
-				if self.cancel:
-					break
-
-				t_height = variant[0]
-				t_width = variant[1]
-				t_postfix = variant[2]
-
-				# location string
-				location = f"{config.plugins.dreamplex.mediafolderpath.value}{self.prefix}_{media[1]['ratingKey']}{t_postfix}"
-
-				# check if backdrop exists
-				if fileExists(location):
-					msg_text = _("found backdrop - size(%sx%s)") % (t_width, t_height)
-					self.messages.push((THREAD_WORKING, msg_text))
-					self.messagePump.send(0)
-					continue
+	def syncTitle(self, data, sizes):
+		"""@return: number of new pictures, number of those that did not come"""
+		new = bad = 0
+		for kind, width, height in sizes:
+			url = pictureFiles.getUrl(data, kind, width, height)
+			target = pictureFiles.getFile(self.plexInstance, data, kind, width, height)
+			if url and not self.cancel and not exists(target):
+				if self.downloadMedia(url, target):
+					new += 1
 				else:
-					if "art" in media[1] and media[1]["art"] != "":
-						msg_text = _("backdrop not found, trying to download ...")
-						self.messages.push((THREAD_WORKING, msg_text))
-						self.messagePump.send(0)
-						#download backdrop
-						self.downloadMedia(media[1]["art"], location, t_width, t_height)
+					bad += 1
+		if bad:
+			self.tell(_("%s: %d new pictures, %d failed") % (data.get("title", ""), new, bad))
+		elif new:
+			self.tell(_("%s: %d new pictures") % (data.get("title", ""), new))
+		return new, bad
 
-			for variant in self.posterVariants:
-				# interupt if needed
-				if self.cancel:
-					break
-
-				t_height = variant[0]
-				t_width = variant[1]
-				t_postfix = variant[2]
-
-				# location string
-				location = f"{config.plugins.dreamplex.mediafolderpath.value}{self.prefix}_{media[1]['ratingKey']}{t_postfix}"
-
-				# check if poster exists
-				if fileExists(location):
-					msg_text = _("found poster - size(%sx%s)") % (t_width, t_height)
-					self.messages.push((THREAD_WORKING, msg_text))
-					self.messagePump.send(0)
-					continue
-				else:
-					if "thumb" in media[1] and media[1]["thumb"] != "":
-						msg_text = _("poster not found, trying to download ...")
-						self.messages.push((THREAD_WORKING, msg_text))
-						self.messagePump.send(0)
-						self.downloadMedia(media[1]["thumb"], location, t_width, t_height)
-
-			self.decreaseQueueCount(myType=myType)
-
-			msg_text = "\n".join(f"{name}: {count}" for name, count in (
-				(_("Movies"), self.movieCount), (_("Shows"), self.showCount), (_("Seasons"), self.seasonCount),
-				(_("Episodes"), self.episodeCount), (_("Artists"), self.artistCount), (_("Albums"), self.albumCount)))
-			self.progress.push((THREAD_WORKING, msg_text))
-			self.progressPump.send(0)
-
-	def decreaseQueueCount(self, myType):
-		if myType == "Movie":
-			self.movieCount -= 1
-
-		elif myType == "Show":
-			self.showCount -= 1
-
-		elif myType == "Season":
-			self.seasonCount -= 1
-
-		elif myType == "Episode":
-			self.episodeCount -= 1
-
-		elif myType == "Music":
-			self.artistCount -= 1
-
-		elif myType == "Albums":
-			self.albumCount -= 1
-
-		else:
-			raise Exception
-
-	def downloadMedia(self, download_url, location, width, height):
-		download_url = download_url.replace('&width=999&height=999', f"&width={width}&height={height}")
-		printl(f"download url {download_url}", self, "D")
-
+	def downloadMedia(self, url, target):
+		"""@return: whether it is there now"""
 		errors = []
-		downloadToFile(download_url, location, self.getDownloadHeaders(download_url), lambda target, error: errors.append(error), inThread=False)
-		if errors[0] is None:
+		downloadToFile(url, target, self.getDownloadHeaders(url), lambda name, error: errors.append(error), inThread=False)
+		isLoaded = errors == [None]
+		if isLoaded:
 			sleep(0.1)  # leaves the server and the receiver some air
-			msg_text = _("... success")
-		else:
-			msg_text = _("... failed")
-		self.messages.push((THREAD_WORKING, msg_text))
-		self.messagePump.send(0)
+		return isLoaded
 
-		return True
-
-	def getDownloadHeaders(self, download_url):
+	def getDownloadHeaders(self, url):
 		"""Worked out once for each server: with plex.tv each has a token of its own."""
-		if self.downloadHeaders is None:
-			self.downloadHeaders = {}
-
-		address = urlparse(download_url).netloc
+		address = self.plexInstance.getServerFromURL(url)
 		if address not in self.downloadHeaders:
-			headers = {}
-			if self.serverConfig.connectionType.value == "2" or self.serverConfig.localAuth.value:
-				authHeader = self.plexInstance.get_hTokenForServer(self.plexInstance.getServerFromURL(download_url))
-				if authHeader:
-					headers["X-Plex-Token"] = authHeader["X-Plex-Token"]
-			self.downloadHeaders[address] = headers
+			isNeeded = self.serverConfig.connectionType.value == "2" or self.serverConfig.localAuth.value
+			self.downloadHeaders[address] = (self.plexInstance.get_hTokenForServer(address) if isNeeded else None) or {}
 		return self.downloadHeaders[address]
-
-
-THREAD_WORKING = 1
-THREAD_FINISHED = 2
-
-
-class ThreadQueue:
-	"""First in, first out: a pump tells of each push, in this order."""
-
-	def __init__(self):
-		self.__list = deque()
-		self.__lock = Lock()
-
-	def push(self, val):
-		with self.__lock:
-			self.__list.append(val)
-
-	def pop(self):
-		with self.__lock:
-			return self.__list.popleft()

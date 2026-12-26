@@ -124,7 +124,7 @@ class TestRequests(_WithServer):
 
 	def test_an_answer_that_is_not_http_has_a_reason(self):
 		plex = self.plex()
-		with mock.patch.object(library.HTTPConnection, "getresponse", side_effect=library_error()), mock.patch.object(library.traceback, "print_exc"):
+		with mock.patch.object(library.HTTPConnection, "getresponse", side_effect=library_error()):
 			self.assertEqual(plex.getMoviesFromSection(self.url("/x")), ([], {}))
 		self.assertIn("cut short", plex.getLastErrorMessage())
 
@@ -164,8 +164,9 @@ class TestRequests(_WithServer):
 		plexTv.answers[("/pms/servers", "t")] = ('<MediaContainer><Server name="no address" accessToken="x"/><Server localAddresses="192.168.1.10" accessToken="wrong"/>'
 			'<Server localAddresses="10.0.0.1,192.168.1.1" accessToken="right"/></MediaContainer>')
 		with mock.patch.object(library, "HTTPSConnection", plexTv):
-			self.assertEqual(plex.getPlexUserTokenForLocalServerAuthentication("192.168.1.1", "t"), "right")
-			self.assertIs(plex.getPlexUserTokenForLocalServerAuthentication("192.168.1.2", "t"), False)
+			for ip, token in (("192.168.1.1", "right"), ("192.168.1.2", False)):
+				plex.getHostIp = lambda: ip
+				self.assertEqual(plex.getPlexUserTokenForLocalServerAuthentication("t"), token)
 
 	def test_plex_tv_says_what_is_wrong(self):
 		plexTv = PlexTv()
@@ -252,9 +253,8 @@ class TestStreams(_WithServer):
 		plex = self.plex(playbackType="2", srtRenamingForDirectLocal=True, subtitlesLanguage="de")
 		plex.getMediaOptionsToPlay("7", self.url("/x"))
 		plex.mediaType({"key": "/k", "file": None}, self.server.address)
-		with mock.patch.object(library, "copyfile", shutil.copyfile), mock.patch.object(library, "fileExists", os.path.exists):
-			data = plex.playLibraryMedia("7", f"file:{folder}/a.m2ts")
-		self.assertEqual(data["subtitleFileTemp"], f"{folder}/a.srt")
+		with mock.patch.object(library, "copyfile", shutil.copyfile):
+			plex.playLibraryMedia("7", f"file:{folder}/a.m2ts")
 		self.assertTrue(os.path.exists(f"{folder}/a.srt"))
 
 	def test_the_subtitles_of_the_user_stay(self):
@@ -269,7 +269,7 @@ class TestStreams(_WithServer):
 			plex = self.plex(playbackType="2", srtRenamingForDirectLocal=True, subtitlesLanguage="de")
 			plex.getMediaOptionsToPlay("7", self.url("/x"))
 			plex.mediaType({"key": "/k", "file": None}, self.server.address)
-			with mock.patch.object(library, "copyfile", shutil.copyfile), mock.patch.object(library, "fileExists", os.path.exists):
+			with mock.patch.object(library, "copyfile", shutil.copyfile):
 				plex.playLibraryMedia("7", f"file:{folder}/a.mkv")
 			with open(f"{folder}/a.srt") as subtitles:
 				self.assertEqual(subtitles.read(), after)

@@ -34,7 +34,6 @@ from Screens.Screen import Screen
 
 from . import _
 from .__common__ import printl2 as printl, runInThread
-from .DPH_Singleton import Singleton
 from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
 from .DP_NewTitles import newTitles
@@ -55,7 +54,6 @@ class SkipPlan:
 		@param markers: list of dict with type ("intro", "credits"), start, end (seconds)
 		@param countdown: seconds the next title is announced before it starts, 0 without a next title or if not wanted
 		"""
-		self.duration = duration
 		modes = {"intro": introMode, "credits": creditsMode}
 		self.markers = [dict(x, mode=modes[x["type"]]) for x in markers if modes.get(x["type"], self.OFF) != self.OFF]
 		self.done = set()  # start of what is over: skipped, refused or left behind
@@ -134,14 +132,14 @@ class WholePicture:
 
 	def read(self, name):
 		try:
-			with open(join(self.FOLDER, name)) as handle:
+			with open(join(self.FOLDER, name), encoding="utf-8") as handle:
 				return handle.read().strip()
 		except OSError:
 			return ""
 
 	def write(self, name, value):
 		try:
-			with open(join(self.FOLDER, name), "w") as handle:
+			with open(join(self.FOLDER, name), "w", encoding="utf-8") as handle:
 				handle.write(value)
 		except OSError as e:
 			printl(f"{name}: {e}", self, "W")
@@ -211,12 +209,12 @@ class PlayerExtras(ShowsOnDisplay):
 		self.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Player"), list=choices)
 
 	def getTitleData(self):
-		return self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData
+		return self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData or {}
 
 	def isSpeedPossible(self):
 		"""Not with what the server converts: nobody would know the position."""
 		position = self.getPlayPosition()
-		return position[0] == 0 and position[1] > 0
+		return position is not None and position[0] == 0 and position[1] > 0
 
 	def setSpeed(self, state):
 		self.setSeekState(state)
@@ -226,11 +224,11 @@ class PlayerExtras(ShowsOnDisplay):
 
 	def showLyrics(self):
 		if self.lyrics is None:
-			self.lyrics = self.session.instantiateDialog(DPS_Lyrics, self.getPlaybackPosition, self.getMediaDuration)
+			self.lyrics = self.session.instantiateDialog(DPS_Lyrics, self.getExactPosition, self.getMediaDuration)
 		self.lyrics.showText(_("Loading..."))
 		self.lyrics.show()
 		data = self.getTitleData()
-		screen = self.lyrics
+		screen, plex = self.lyrics, self.plexInstance
 
 		def onLyrics(answer, error):
 			if self.lyrics is screen and data is self.getTitleData():  # else there is another song by now
@@ -239,7 +237,12 @@ class PlayerExtras(ShowsOnDisplay):
 				else:
 					screen.showText(str(error))
 
-		runInThread(lambda: PlexExtras(Singleton().getPlexInstance()).getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
+		runInThread(lambda: PlexExtras(plex).getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
+
+	def getExactPosition(self):
+		"""Not only whole seconds, or a line comes too late."""
+		position = self.getPlayPosition()
+		return position[1] / 90000 if position is not None and position[0] == 0 and position[1] > 0 else self.getPlaybackPosition()
 
 	def hideLyrics(self):
 		if self.lyrics is not None:

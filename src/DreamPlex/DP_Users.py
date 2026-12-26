@@ -21,24 +21,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from Components.ActionMap import ActionMap
-from Components.config import config
-from Components.Pixmap import Pixmap
 from Components.Label import Label
-
+from Components.Pixmap import Pixmap
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
-from .__common__ import printl2 as printl, runInThread, checkXmlFile, getXmlContent, writeXmlContent
-from . import _  # _ is translation
-
-from .DPH_ScreenHelper import DPH_RowList
+from . import _
+from .__common__ import getXmlContent, printl2 as printl, runInThread
 from .DP_ViewFactory import getGuiElements
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 
-from xml.etree import ElementTree as etree
 
-
-class DPS_Users(Screen):
+class DPS_Users(Screen, DPH_PlexScreen):
 
 	editMode = False
 
@@ -48,56 +43,37 @@ class DPS_Users(Screen):
 
 	def __init__(self, session, serverID, plexInstance):
 		Screen.__init__(self, session)
-		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
-		{
-		"cancel": self.cancel,
-		"red": self.redKey,
-		"green": self.greenKey,
-		"yellow": self.yellowKey,
+		self["actions"] = ActionMap(["ColorActions", "SetupActions"], {
+			"cancel": self.cancel,
+			"red": self.redKey,
+			"green": self.greenKey,
+			"yellow": self.yellowKey,
 		}, -1)
 
 		self.guiElements = getGuiElements()
 		self.plexInstance = plexInstance
 
-		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
-
-		checkXmlFile(self.location)
-
-		tree = getXmlContent(self.location)
-
+		tree = getXmlContent(DPS_UsersEntryList.getLocation())
+		self.error = tree is None
 		if tree is not None:
 			self["content"] = DPS_UsersEntryList([], serverID, tree)
 			self.updateList()
-			self.error = False
-		else:
-			self.error = True
 
 		self.setTitle(_("Home Users"))
 
 		self["btn_red"] = Pixmap()
-		self["btn_redText"] = Label()
-
+		self["btn_redText"] = Label(_("Delete User"))
 		self["btn_green"] = Pixmap()
-		self["btn_greenText"] = Label()
-
+		self["btn_greenText"] = Label(_("Add User"))
 		self["btn_yellow"] = Pixmap()
-		self["btn_yellowText"] = Label()
+		self["btn_yellowText"] = Label(_("Edit User"))
 
-		self.onShown.append(self.finishLayout)
+		self.onLayoutFinish.append(self.setColorFunctionIcons)
+		self.onFirstExecBegin.append(self.leaveAfterError)
 
-	def finishLayout(self):
-		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
-		self["btn_redText"].setText(_("Delete User"))
-
-		self["btn_green"].instance.setPixmapFromFile(self.guiElements["key_green"])
-		self["btn_greenText"].setText(_("Add User"))
-
-		self["btn_yellow"].instance.setPixmapFromFile(self.guiElements["key_yellow"])
-		self["btn_yellowText"].setText(_("Edit User"))
-
+	def leaveAfterError(self):
 		if self.error:
-			self.session.open(MessageBox, _("Something went wrong while opening users xml!"), MessageBox.TYPE_INFO)
-			self.close()
+			self.session.openWithCallback(lambda *x: self.close(), MessageBox, _("Something went wrong while opening users xml!"), MessageBox.TYPE_INFO)
 
 	def updateList(self):
 		self["content"].buildList()
@@ -114,7 +90,7 @@ class DPS_Users(Screen):
 		# selected would go when the new one comes
 		self.editMode = False
 
-		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=(_("Enter the username here:")), text="")
+		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=_("Enter the username here:"), text="")
 
 	def yellowKey(self):
 		if self.userRequest is not None:
@@ -130,7 +106,7 @@ class DPS_Users(Screen):
 		currentName = content[0].get("username")
 		self.editMode = True
 
-		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=(_("Enter the username here:")), text=currentName)
+		self.session.openWithCallback(self.setUsernameCallback, VirtualKeyBoard, title=_("Enter the username here:"), text=currentName)
 
 	def setUsernameCallback(self, callback=None, myType=None):
 		printl(f"myType: {myType}", self, "S")
@@ -144,7 +120,7 @@ class DPS_Users(Screen):
 				currentPin = content[0].get("pin") or ""
 			else:
 				currentPin = ""
-			self.session.openWithCallback(self.setPinCallback, VirtualKeyBoard, title=(_("Enter the pin here:")), text=currentPin)
+			self.session.openWithCallback(self.setPinCallback, VirtualKeyBoard, title=_("Enter the pin here:"), text=currentPin)
 		else:
 			self.abortUserConfiguration()
 
@@ -171,8 +147,7 @@ class DPS_Users(Screen):
 						if xmlResponse is False:
 							return None, plexInstance.getLastErrorMessage()
 
-						entryData = (dict(xmlResponse.items()))
-						return (entryData["authenticationToken"], entryData["id"]), None
+						return (xmlResponse.attrib["authenticationToken"], xmlResponse.attrib["id"]), None
 
 				return None, _("The user was not found!")
 
@@ -195,7 +170,7 @@ class DPS_Users(Screen):
 
 		if error is not None:
 			# one of these: an answer of plex.tv without a user in it
-			printl(f"error while asking for the user: {repr(error)}", self, "E")
+			printl(f"error while asking for the user: {error!r}", self, "E")
 			self.abortUserConfiguration()
 		else:
 			user, message = result
@@ -210,12 +185,14 @@ class DPS_Users(Screen):
 		self.session.open(MessageBox, _("Adding new user was not completed"), MessageBox.TYPE_INFO)
 
 	def finishUserEntry(self, replacedId):
-		self.session.open(MessageBox, _("Confirmed User from Plex was configured!"), MessageBox.TYPE_INFO)
-
-		if replacedId is not None:
-			self["content"].deleteSelectedUser(replacedId)
-
-		self["content"].addNewUser(self.username, self.pin, self.authenticationToken, self.myId)
+		text = _("Confirmed User from Plex was configured!")
+		try:
+			if replacedId is not None:
+				self["content"].deleteSelectedUser(replacedId)
+			self["content"].addNewUser(self.username, self.pin, self.authenticationToken, self.myId)
+		except OSError as e:  # the disk is full, or missing
+			text = str(e)
+		self.session.open(MessageBox, text, MessageBox.TYPE_INFO)
 		self["content"].reload()
 
 		self.editMode = False
@@ -226,87 +203,23 @@ class DPS_Users(Screen):
 			currentId = content[0].get("id")
 			printl(f"currentId: {currentId}", self, "D")
 
-			self["content"].deleteSelectedUser(currentId)
+			try:
+				self["content"].deleteSelectedUser(currentId)
+			except OSError as e:
+				self.session.openWithCallback(lambda *x: self.close(), MessageBox, str(e), MessageBox.TYPE_INFO)
+				return
 		self.close()
 
 
-class DPS_UsersEntryList(DPH_RowList):
+class DPS_UsersEntryList(DPH_StoredRows):
 
-	location = None
+	FILE, ROW = "homeUsers", "user"
 
-	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
-		self.serverID = serverID
-		self.tree = tree
-
-		DPH_RowList.__init__(self, menuList, enableWrapAround)
-
-		self.location = f"{config.plugins.dreamplex.configfolderpath.value}homeUsers"
-
-	def buildList(self):
-		self.list = []
-
-		homeUsersFromServer = self.getHomeUsersFromServer()
-		if homeUsersFromServer is not None:
-			for user in homeUsersFromServer.findall('user'):
-				self.lastUserId = user.attrib.get("id")
-				username = user.attrib.get("username")
-				pin = user.attrib.get("pin")
-				printl(f"self.lastUserId: {self.lastUserId}", self, "D")
-				printl(f"username: {username}", self, "D")
-
-				self.list.append(self.getRow(user, (5, 80, str(self.lastUserId)), (90, 520, str(username)), (620, 560, "*" * len(pin or ""))))
-
-			self.l.setList(self.list)
-			self.moveToIndex(0)
-
-	def reload(self):
-		tree = getXmlContent(self.location)
-		if tree is not None:  # else the list stays as it is
-			self.tree = tree
-			self.buildList()
-
-	def getHomeUsersFromServer(self):
-		printl(f"serverID: {self.serverID}", self, "D")
-		for server in self.tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-				return server
-
-		return None
+	def getColumns(self, element):
+		return (5, 80, element.get("id")), (90, 520, element.get("username")), (620, 560, "*" * len(element.get("pin") or ""))
 
 	def deleteSelectedUser(self, userId):
-		tree = getXmlContent(self.location)
-		printl(f"serverID: {self.serverID}", self, "D")
-		for server in tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-
-				for user in server.findall('user'):
-					printl(f"user: {user.get('id')}", self, "D")
-					if str(user.get('id')) == str(userId):
-						server.remove(user)
-						writeXmlContent(tree, self.location)
+		self.change(userId)
 
 	def addNewUser(self, username, pin, authenticationToken, myId):
-		tree = getXmlContent(self.location)
-
-		printl(f"myId: {myId}", self, "D")
-		printl(f"username: {username}", self, "D")
-
-		existingServer = False
-
-		for server in tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-				existingServer = True
-
-				etree.SubElement(server, "user", {"id": str(myId), "username": username, "pin": pin, "token": authenticationToken})
-				writeXmlContent(tree, self.location)
-
-		if not existingServer:  # this server has no node in the xml
-			printl("expanding server list", self, "D")
-			etree.SubElement(tree, "server", {"id": str(self.serverID)})
-			writeXmlContent(tree, self.location)
-
-			# now lets go through the xml again to add the mapping to the server
-			self.addNewUser(username, pin, authenticationToken, myId)
+		self.change(myId, {"username": username, "pin": pin, "token": authenticationToken})

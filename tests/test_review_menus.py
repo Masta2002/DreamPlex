@@ -3,6 +3,8 @@
 found by reading the code on 2026-12-26. Nothing here was seen on a receiver."""
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import types
 import unittest
@@ -514,53 +516,48 @@ class TestTheSync(_Case):
 		patcher = mock.patch.object(syncer.Notifications, "AddNotification", create=True)
 		self.announced = patcher.start()
 		self.addCleanup(patcher.stop)
-		self.addCleanup(setattr, syncer.MediaSyncerInfo, "instance", syncer.MediaSyncerInfo.instance)
-		syncer.MediaSyncerInfo.instance = None
 		self.info = syncer.MediaSyncerInfo()
+		patcher = mock.patch.object(syncer, "mediaSyncerInfo", self.info)
+		patcher.start()
+		self.addCleanup(patcher.stop)
 		self.said = []
 
-	def start(self, run):
-		self.info.setMode("sync")
+	def start(self, run=lambda thread: None, mode="sync"):
 		self.info.setCallbacks(self.said.append, lambda: self.said.append("callback"), self.said.append)
 		with mock.patch.object(syncer.BackgroundMediaSyncer, "start", lambda thread: None):
-			self.info.startSyncing()
-		run(self.info.backgroundMediaSyncer)
+			self.info.startSyncing(mode)
+		thread = self.info.thread
+		run(thread)
+		return thread
 
 	def test_the_messages_come_in_their_order(self):
 		"""The last one came first, and what was left at the end never."""
 		def run(thread):
 			for number, text in enumerate(("one", "two", "end")):
-				thread.messages.push((syncer.THREAD_FINISHED if number == 2 else syncer.THREAD_WORKING, text))
-				thread.messagePump.send(0)
+				thread.tell(text, syncer.THREAD_FINISHED if number == 2 else syncer.THREAD_WORKING)
 
-		self.start(run)
-		self.info.backgroundMediaSyncer.messagePump.deliver()
+		self.start(run).messagePump.deliver()
 		self.assertEqual(self.said, ["one", "two", "end", "callback"])
 		self.assertEqual((self.info.isRunning(), self.announced.call_count), (False, 1))
 
 	def test_a_second_one_waits_for_the_end_of_an_aborted_one(self):
-		self.start(lambda thread: None)
-		first = self.info.backgroundMediaSyncer
+		first = self.start()
 		self.info.cancel()
 		self.assertEqual((first.cancel, self.info.isRunning(), self.info.isCancelled()), (True, True, True))
-		self.start(lambda thread: None)
-		self.assertIs(self.info.backgroundMediaSyncer, first)
-		first.messages.push((syncer.THREAD_FINISHED, "aborted"))
-		first.messagePump.send(0)
+		self.assertIs(self.start(), first)
+		first.tell("aborted", syncer.THREAD_FINISHED)
 		first.messagePump.deliver()
 		self.assertFalse(self.info.isRunning())
 		self.announced.assert_not_called()  # "Mediasync finished!"
-		self.start(lambda thread: None)
+		self.start()
 		self.assertEqual((self.info.isRunning(), self.info.isCancelled()), (True, False))
 
 	def test_an_abort_before_the_thread_runs_counts(self):
-		self.start(lambda thread: None)
-		thread = self.info.backgroundMediaSyncer
+		thread = self.start()
 		thread.plexInstance = mock.Mock(getAllSections=lambda **kwargs: [("Films", 1, "movieEntry", {})], getServerName=lambda: "Home")
-		thread.prepareMediaVariants = lambda: None
 		self.info.cancel()
-		thread.syncMedia()
-		self.assertEqual([thread.messages.pop()[0] for x in range(3)][-1], syncer.THREAD_FINISHED)
+		thread.run()
+		self.assertEqual(thread.messages[-1][0], syncer.THREAD_FINISHED)
 		thread.plexInstance.getMoviesFromSection.assert_not_called()
 
 	def test_a_run_that_cannot_begin_ends(self):
@@ -568,18 +565,13 @@ class TestTheSync(_Case):
 		def noAnswer(**kwargs):
 			raise OSError("no answer")
 
-		self.start(lambda thread: None)
-		thread = self.info.backgroundMediaSyncer
+		thread = self.start()
 		thread.plexInstance = mock.Mock(getAllSections=noAnswer)
-		thread.syncMedia()
+		thread.run()
 		thread.messagePump.deliver()
 		self.assertFalse(self.info.isRunning())
 		self.assertIn("no answer", self.said[-2])
 
-		with mock.patch.dict("sys.modules", {"PIL": None}):
-			self.start(lambda thread: thread.renderBackdrops())
-		self.info.backgroundMediaSyncer.messagePump.deliver()
-		self.assertFalse(self.info.isRunning())
 
 	def test_the_servers_of_plex_tv(self):
 		"""With one row for each server nothing was synced, and it said "We did it"."""
@@ -590,12 +582,12 @@ class TestTheSync(_Case):
 				return {"one": [films], "two": [shows, music]}[serverFilterActive]
 			return [(x, 11, "serverFilter", {"serverName": x}) for x in ("one", "two")]
 
-		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread = syncer.BackgroundMediaSyncer("sync")
 		thread.plexInstance = types.SimpleNamespace(getAllSections=getAllSections)
 		self.assertEqual(thread.getSections(), [films, shows, music])
 
 	def test_each_server_gets_its_own_token(self):
-		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread = syncer.BackgroundMediaSyncer("sync")
 		thread.serverConfig = helpers.make_server_config()
 		thread.serverConfig.connectionType.value = "2"
 		thread.plexInstance = types.SimpleNamespace(getServerFromURL=lambda url: url.split("/")[2], get_hTokenForServer=lambda address: {"X-Plex-Token": "of " + address})
@@ -607,27 +599,72 @@ class TestTheSync(_Case):
 		self.addCleanup(shutil.rmtree, folder)
 		answer = mock.MagicMock()
 		answer.__enter__.return_value.read.side_effect = [b"half", OSError("timed out")]
-		thread = syncer.BackgroundMediaSyncer.__new__(syncer.BackgroundMediaSyncer)
+		thread = syncer.BackgroundMediaSyncer("sync")
 		thread.serverConfig = helpers.make_server_config()
-		thread.messages, thread.messagePump = syncer.ThreadQueue(), _Pump()
+		thread.plexInstance = types.SimpleNamespace(getServerFromURL=lambda url: url)
 		with mock.patch.object(common, "urlopen", lambda *args, **kwargs: answer):
-			thread.downloadMedia("http://192.0.2.7:32400/a.jpg", os.path.join(folder, "a.jpg"), "1", "2")
-		self.assertEqual((thread.messages.pop()[1], os.listdir(folder)), (_("... failed"), []))
+			self.assertFalse(thread.downloadMedia("http://192.0.2.7:32400/a.jpg", os.path.join(folder, "a.jpg")))
+		self.assertEqual(os.listdir(folder), [])
+
+	def test_one_that_can_not_be_made_does_not_end_the_run(self):
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		names = [f"home_{x}_backdrop_1920x1080_v2" for x in range(4)]
+		for name in names:
+			open(os.path.join(folder, f"{name}.jpg"), "w").close()
+		open(os.path.join(folder, f"{names[3]}.m1v"), "w").close()  # is there already
+		asked = []
+
+		def render(source, target, width, height):
+			asked.append(os.path.basename(target))
+			if len(asked) == 1:
+				raise OSError("damaged")
+
+		setting = helpers.get_config().plugins.dreamplex.mediafolderpath
+		self.addCleanup(setattr, setting, "value", setting.value)
+		setting.value = folder
+		thread = syncer.BackgroundMediaSyncer("render")
+		thread.renderVideo = render
+		with mock.patch.object(syncer.systemInfo, "getMissingVideoTools", lambda: []), mock.patch.object(syncer, "getSkinResolution", lambda: "WQHD"):
+			thread.run()
+			self.assertEqual(asked, [f"{x}.m1v" for x in names[:3]])
+			self.assertEqual(thread.messages[-1], (syncer.THREAD_FINISHED, _("Finished: %d new videos, %d failed.") % (2, 1)))
+			thread.MAX_FAILURES = 1  # nothing works at all: not one after the other for hours
+			del asked[:]
+			thread.run()
+			self.assertEqual(len(asked), 1)
+
+	def test_nothing_is_left_of_a_video_that_failed(self):
+		try:
+			from PIL import Image
+		except ImportError:
+			self.skipTest("Pillow is not installed")
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		source, target = os.path.join(folder, "a.jpg"), os.path.join(folder, "a.m1v")
+		Image.new("RGB", (192, 108)).save(source)
+		before = os.path.getsize(source)
+		program = (sys.executable, "-c", "import sys; sys.exit('no disk space')")
+		with mock.patch.object(syncer, "which", lambda name: None), mock.patch.object(syncer, "Popen", lambda command, **options: subprocess.Popen(program, **options)), \
+				mock.patch.object(syncer, "run", lambda command, **options: subprocess.run(program, **options)):
+			with self.assertRaisesRegex(RuntimeError, "no disk space"):
+				syncer.BackgroundMediaSyncer("render").renderVideo(source, target, 1920, 1080)
+		self.assertEqual((os.listdir(folder), os.path.getsize(source)), (["a.jpg"], before))
 
 	def test_the_buttons(self):
-		screen = _bare(syncer.DPS_Syncer, mediaSyncerInfo=self.info)
+		screen = _bare(syncer.DPS_Syncer, lineCount=0)
 
 		def shown():
 			screen.updateButtons()
 			return [x for x in ("btn_red", "btn_green", "btn_blue") if screen[x].visible and screen[x + "Text"].visible]
 
 		self.assertEqual(shown(), ["btn_green"])
-		self.start(lambda thread: None)
+		self.start()
 		self.assertEqual(shown(), ["btn_red", "btn_blue"])
 		screen.keyRed()
 		self.assertEqual(shown(), [])
 		screen.exit()  # no question whether the aborted one is to go on
-		self.assertEqual((screen.closed, screen.session.opened), ([(0,)], []))
+		self.assertEqual((screen.closed, screen.session.opened), ([()], []))
 
 
 if __name__ == "__main__":

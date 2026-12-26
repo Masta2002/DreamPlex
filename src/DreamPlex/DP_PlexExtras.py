@@ -108,8 +108,8 @@ class PlexExtras:
 		known = {x["id"] for x in self.plex.getSubtitlesById(server, ratingKey)}
 		if self.plex.doRequest(self.getUrl(server, f"/library/metadata/{ratingKey}/subtitles?key={quote(key, safe='')}"), myType="PUT") is False:
 			return False
-		for attempt in range(self.SUBTITLE_TRIES):
-			new = [x for x in self.plex.getSubtitlesById(server, ratingKey) if x["id"] not in known]
+		for x in range(self.SUBTITLE_TRIES):
+			new = [y for y in self.plex.getSubtitlesById(server, ratingKey) if y["id"] not in known]
 			if known and new:
 				self.plex.setSubtitleById(server, new[0]["id"], new[0]["partid"])
 				return True
@@ -157,6 +157,7 @@ class PlexExtras:
 
 	def getWatchlist(self, server):
 		"""Titles of the account. What this server has can be played, the others are only shown."""
+		self.plex.lastError = None  # of a request before
 		tree = self.readAccount(f"/library/sections/watchlist/all?sort=watchlistedAt:desc&X-Plex-Container-Start=0&X-Plex-Container-Size={self.WATCHLIST_LIMIT}")
 		entries = [x for x in tree if x.tag in ("Video", "Directory") and x.get("ratingKey")]
 		with ThreadPoolExecutor(max_workers=6) as pool:
@@ -166,7 +167,7 @@ class PlexExtras:
 		return [x for x in rows if x[1]["tagType"] != "Online"] + [x for x in rows if x[1]["tagType"] == "Online"], {}
 
 	def findOnServer(self, server, entry):
-		path = f"/library/all?guid={quote(entry.get('guid') or '', safe='')}"
+		path = f"/library/all?guid={quote(entry.get('guid') or '', safe='')}&X-Plex-Container-Start=0&X-Plex-Container-Size=5"
 		found = []
 		if entry.get("guid"):
 			tree = self.ask(server, path)

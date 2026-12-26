@@ -108,7 +108,7 @@ class DP_LibMain(Screen):
 			currentViewMode = None
 
 		# in this case we have to ask plex for sure too
-		isWholeSection = str(entryData.get('key')) == "all"
+		isWholeSection = str(entryData.get("key")) == "all" or (entryData.get("isSectionRoot", False) and url.endswith("/all"))
 		if not isWholeSection:
 			source = "plex"
 

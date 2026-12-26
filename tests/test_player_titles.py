@@ -20,7 +20,7 @@ import test_session_reports as reports  # noqa: E402
 HANDLERS = (
 	"nextPlaylistEntryAvailable", "leaveTitle", "endWinding", "playNextEntry", "playPreviousEntry", "doEofInternal", "onStandby", "stopWatchers", "leaveAfterStandby",
 	"startAudioWatcher", "audioTrackWatcher", "setAudioTrack", "getLanguageName", "startSubtitleWatcher", "startTimelineWatcher",
-	"setPoster", "showPoster", "onPosterLoaded", "renderPoster", "buildPosterData", "getServiceTitle",
+	"setPoster", "showPoster", "onPosterLoaded", "renderPoster", "buildPosterData", "removeTempPoster", "getServiceTitle",
 )
 LANGUAGES = {"de": ("German", ""), "deu": ("German", ""), "ger": ("German", ""), "en": ("English", ""), "eng": ("English", "")}
 
@@ -71,6 +71,7 @@ class TitlesCase(reports.PlayerCase):
 		self.player.playMedia = lambda: self.played.append(self.player.currentIndex)
 		self.player.hideHint = lambda: None
 		self.player.seekAction = 0
+		self.player.tempPoster = None
 		self.player.listViewList = [None, None]
 		self.player.listCount = 1  # two titles
 		self.player.currentIndex = 0
@@ -189,10 +190,8 @@ class TestTheCover(TitlesCase):
 		TitlesCase.setUp(self)
 		self.loads, self.shown = [], []
 		self.scope.update({
-			"fileExists": lambda path: False,
+			"fileExists": lambda path: False, "join": os.path.join,
 			"downloadToFile": lambda url, target, header, onDone, screen: self.loads.append((url, target)),
-			"Singleton": lambda: type("s", (), {"getPlexInstance": staticmethod(lambda: type("p", (), {"getServerName": staticmethod(lambda: "Server")}))}),
-			"AVSwitch": lambda: type("a", (), {"getFramebufferScale": staticmethod(lambda: (1, 1))}),
 			"config": type("config", (), {"plugins": type("p", (), {"dreamplex": type("d", (), {"mediafolderpath": Switch("/m/"), "lcd4linux": Switch(False)})})}),
 		})
 		self.player.width, self.player.height, self.player.EXpicloadPoster = 10, 15, type("pic", (), {"setPara": lambda *x: None})()
@@ -209,7 +208,7 @@ class TestTheCover(TitlesCase):
 	def testEachTitleHasItsOwn(self):
 		self.title(False, "1", thumb="u1&width=999&height=999")
 		self.title(False, "2", thumb="u2")
-		self.assertEqual(self.loads, [("u1&width=10&height=15", "/m/server_1_poster_10x15_v2.jpg"), ("u2", "/m/server_2_poster_10x15_v2.jpg")])
+		self.assertEqual(self.loads, [("u1&width=10&height=15", "/m/testserver_1_poster_10x15_v2.jpg"), ("u2", "/m/testserver_2_poster_10x15_v2.jpg")])
 		self.player.onPosterLoaded(self.loads[0][1], None)  # too late
 		self.assertEqual(self.shown, [])
 		self.player.onPosterLoaded(self.loads[1][1], None)
@@ -218,7 +217,7 @@ class TestTheCover(TitlesCase):
 	def testAnEpisode(self):
 		self.title(True, "1", art="episode", parentThumb="season")
 		self.title(True, "1", art="episode")  # never as the cover of the season
-		self.assertEqual(self.loads, [("season", "/m/server_77_poster_10x15_v2.jpg"), ("episode", "/m/server_1_poster_10x15_v2.jpg")])
+		self.assertEqual(self.loads, [("season", "/m/testserver_77_poster_10x15_v2.jpg"), ("episode", "/m/testserver_1_poster_10x15_v2.jpg")])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <xml>
-		<skinParams resolution="FHD" compatibility="v2" skinner="rossi2000" debugMode="False" highlighted="#003499cc" selected="#298fc4" normal="#ffffff"/>
+		<skinParams resolution="FHD" compatibility="v2" skinner="rossi2000" highlighted="#003499cc" selected="#298fc4" normal="#ffffff"/>
 		<menuScreen name="main_menu" type="horizontal" highlighted="#003499cc" normal="#ffffff" />
 	<menuScreen name="server_menu" type="horizontal" highlighted="#003499cc" normal="#ffffff"/>
 			<screen name="main_menu" miniTv="False" />

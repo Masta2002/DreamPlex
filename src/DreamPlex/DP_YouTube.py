@@ -19,7 +19,7 @@ You should have received a copy of the GNU General Public License
 """
 from json import loads
 from os.path import exists
-from subprocess import PIPE, TimeoutExpired, run
+from subprocess import TimeoutExpired, run
 
 from enigma import eServiceReference
 
@@ -50,7 +50,7 @@ class YouTube:
 	def ask(self, *arguments):
 		"""@return: what the program writes, raises RuntimeError with its last line if it fails"""
 		try:
-			answer = run((self.PROGRAM, "--no-warnings", "--no-playlist", "--socket-timeout", "15", "--js-runtimes", "quickjs", *arguments), stdout=PIPE, stderr=PIPE, timeout=self.TIMEOUT, check=False)
+			answer = run((self.PROGRAM, "--no-warnings", "--no-playlist", "--socket-timeout", "15", "--js-runtimes", "quickjs", *arguments), capture_output=True, timeout=self.TIMEOUT, check=False)
 		except TimeoutExpired:
 			raise RuntimeError(_("YouTube does not answer.")) from None
 		if answer.returncode:
@@ -104,8 +104,7 @@ class YouTubeTrailer:
 		"""The answer comes as the answer of the message; leaving the message calls it off."""
 
 		def onAnswer(result, error):
-			if screen.execing:
-				screen.close((result, error))
+			screen.close((result, error))  # something may lie over it, then it closes when it is on top again
 
 		def onClosed(answer=None):
 			if isinstance(answer, tuple):

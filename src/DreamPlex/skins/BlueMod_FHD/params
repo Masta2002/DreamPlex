@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
 <xml>
-	<!-- debugMode True prevents switching back default skin when raise condition in skin occurs -->
-	<skinParams resolution="FHD" compatibility="v2" skinner="stein17; based on default_FHD" debugMode="False" highlighted="#e69405" selected="#0a3a8c" normal="#ffffff"/> <!-- typea => HD, FHD -->
+	<skinParams resolution="FHD" compatibility="v2" skinner="stein17; based on default_FHD" highlighted="#e69405" selected="#0a3a8c" normal="#ffffff"/>
 
 	<!-- MAIN MENU ORIENTATION -->
 	<menuScreen name="main_menu" type="horizontal" highlighted="#e69405" normal="#ffffff" />
@@ -12,7 +11,6 @@
 	<screen name="main_menu" miniTv="True" height="460" width="816" />
 	<screen name="server_menu" miniTv="True" height="460" width="816" />
 	<screen name="syncer" miniTv="True" height="460" width="816" />
-    <screen name="input_box" miniTv="True" height="460" width="816" />
     <!-- we use height and width for the poster size here -->
     <screen name="DPS_MusicPlayer" miniTv="False" usePoster="True" height="268" width="195" />
     <screen name="DPS_VideoPlayer" miniTv="False" usePoster="True" height="268" width="195" />

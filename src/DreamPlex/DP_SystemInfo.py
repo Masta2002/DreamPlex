@@ -36,7 +36,7 @@ from Components.config import config
 from Components.SystemInfo import BoxInfo
 
 from . import _
-from .__common__ import convertSize, getSslContext, gstVideoSinkMissing, isAtHome, logFile
+from .__common__ import convertSize, getIpText, getSslContext, gstVideoSinkMissing, isAtHome, logFile
 from .DP_CleanUp import StoredFiles
 from .DP_Players import players
 from .DP_YouTube import youTube
@@ -71,7 +71,7 @@ class SystemInfo:
 		for entry in config.plugins.dreamplex.Entries:
 			if entry.state.value:
 				kind = entry.connectionType.value
-				host = {"0": "%d.%d.%d.%d" % tuple(entry.ip.value), "1": entry.dns.value}.get(kind)
+				host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
 				servers.append({
 					"name": entry.name.value,
 					"host": host,  # None: plex.tv knows where it is

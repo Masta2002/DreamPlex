@@ -138,7 +138,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 					printl("found Plugin.MENU_SERVER", self, "D")
 
 					self.g_serverConfig = selection[3]
-					self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.g_serverConfig))
+					self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.g_serverConfig))
 
 					# check if server is reachable
 					self.checkServerState()
@@ -279,10 +279,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		if connectionType == "2":
 			self.onServerChecked(connectionType, True)
 		else:
-			if connectionType == "0":
-				address = getIpText(self.g_serverConfig.ip.value), int(self.g_serverConfig.port.value)
-			else:
-				address = self.plexInstance.g_host, int(self.plexInstance.serverConfig_port)
+			address = self.plexInstance.g_host, int(self.plexInstance.serverConfig_port)
 
 			# a server that is off takes seconds to say nothing
 			self.serverCheck = check = object()

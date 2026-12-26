@@ -20,20 +20,16 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import re
-import traceback
 from http.server import BaseHTTPRequestHandler
 from queue import SimpleQueue
 from time import sleep
-from urllib.parse import urlparse, parse_qs
+from traceback import print_exc
+from urllib.parse import parse_qs, urlparse
 from xml.sax.saxutils import escape
 
 from Components.config import config
 
-from .DPH_Singleton import Singleton
-from .DP_PlexLibrary import PlexLibrary
-
-from .__common__ import printl2 as printl, callOnMainLoop, getUUID, getVersion, getPlexHeaders, getOKMsg, getXMLHeader
+from .__common__ import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
 
 
 class RemoteHandler(BaseHTTPRequestHandler):
@@ -87,129 +83,100 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 	def answer_request(self):
 		try:
-			request_path = self.path[1:]
-			request_path = re.sub(r"\?.*", "", request_path)
-
-			printl(f"request path is: [{request_path}]", self, "D")
+			path = self.path[1:].partition("?")[0]
+			printl(f"request path is: [{path}]", self, "D")
 
 			params = self.getParams()
 			if not self.areNumbers(params):
 				self.response("", code=400)
 				return
 
-			data = {"command": "updateCommandId", "uuid": self.headers.get('X-Plex-Client-Identifier', self.client_address[0]), "commandID": params.get('commandID', False)}
-			self.playerCallback(data)
+			uuid = self.headers.get("X-Plex-Client-Identifier") or self.client_address[0]
+			commandID = params.get("commandID", 0)
+			self.playerCallback({"command": "updateCommandId", "uuid": uuid, "commandID": commandID})
 
-			if request_path == "player/timeline/subscribe":
-				self.response(getOKMsg(), getPlexHeaders())
+			if path == "resources":
+				self.response(f"{getXMLHeader()}{self.getResourceXml()}", getPlexHeaders())
 
-				protocol = params.get('protocol', False)
-				host = self.client_address[0]
-				port = params.get('port', False)
-				uuid = self.headers.get('X-Plex-Client-Identifier', "")
-				commandID = params.get('commandID', 0)
-
-				printl(f"host: {host}", self, "D")
-				printl(f"protocol: {protocol}", self, "D")
-				printl(f"port: {port}", self, "D")
-				printl(f"uuid: {uuid}", self, "D")
-				printl(f"commandID: {commandID}", self, "D")
-
-				data = {"command": "addSubscriber", "protocol": protocol, "host": host, "port": port, "uuid": uuid, "commandID": commandID}
-				self.playerCallback(data)
-
-			elif "player/timeline/unsubscribe" in request_path:
-				self.response(getOKMsg(), getPlexHeaders())
-				uuid = self.headers.get('X-Plex-Client-Identifier', False) or self.client_address[0]
-				data = {"command": "removeSubscriber", "uuid": uuid}
-				self.playerCallback(data)
-
-			elif request_path == "resources":
-				responseContent = getXMLHeader()
-				responseContent += str(self.getResourceXml())
-				self.response(responseContent, getPlexHeaders())
-
-			elif request_path == "player/timeline/poll":
-				commandID = params.get('commandID', 0)
+			elif path == "player/timeline/poll":
 				if params.get("wait", "0") == "1":
 					sleep(1)
 				self.answerPoll(commandID)
 
-			elif request_path == "player/playback/setParameters":
-				self.response(getOKMsg(), getPlexHeaders())
-				if "volume" in params:
-					self.playerCallback({"command": "setVolume", "volume": params["volume"]})
-
-			elif request_path in self.COMMANDS:
-				self.response(getOKMsg(), getPlexHeaders())
-				self.playerCallback({"command": self.COMMANDS[request_path]})
-
-			elif request_path == "player/playback/seekTo":
-				self.response(getOKMsg(), getPlexHeaders())
-				self.playerCallback({"command": "seekTo", "offset": params["offset"]})
-
-			elif request_path == "player/playback/playMedia":
-				self.response(getOKMsg(), getPlexHeaders())
-
-				self.currentAddress = params.get('address', self.client_address[0])
-				self.currentKey = params['key']
-				self.currentPort = params['port']
-				self.currentProtocol = params.get('protocol', "http")
-				self.currentCompleteAddress = f"{self.currentAddress}:{self.currentPort}"
-
-				machineIdentifier = params["machineIdentifier"]
-				printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
-
-				played = False
-				reason = None
-
-				for serverConfig in config.plugins.dreamplex.Entries:
-					printl(f"current machineIdentifier: {serverConfig.machineIdentifier.value}", self, "D")
-
-					if machineIdentifier in serverConfig.machineIdentifier.value:
-
-						printl("we have a match ...", self, "D")
-						self.g_serverConfig = serverConfig
-
-						self.plexInstance = PlexLibrary(self.session, self.g_serverConfig, self.currentCompleteAddress, machineIdentifier)
-						self.plexInstance.signIn()
-						plexTvError = self.plexInstance.lastError
-
-						listViewList, mediaContainer = self.plexInstance.getMixedContentFromSection(f"{self.currentProtocol}://{self.currentAddress}:{self.currentPort}{self.currentKey}", fromRemotePlayer=True)
-
-						if not listViewList:
-							# the player can not be opened with nothing to play
-							printl("nothing to play ...", self, "W")
-							reason = plexTvError or self.plexInstance.getLastErrorMessage()
-							continue
-
-						# the player takes its library from here
-						Singleton().getPlexInstance(self.plexInstance)
-
-						autoPlayMode = False
-
-						forceResume = float(params.get("offset", 0)) > 0
-						resumeMode = False  # this is always false because the ios and android app ask itself if we want to resume :-) no need to ask second time
-
-						playbackMode = self.g_serverConfig.playbackType.value
-						currentIndex = 0
-						libraryName = "Mixed"
-						splittedData = self.currentKey.split("/")
-						subtitleData = self.plexInstance.getSelectedSubtitleDataById(self.currentCompleteAddress, splittedData[-1])
-
-						data = {"command": "playMedia", "currentKey": self.currentKey, "listViewList": listViewList, "mediaContainer": mediaContainer, "autoPlayMode": autoPlayMode, "forceResume": forceResume, "resumeMode": resumeMode, "playbackMode": playbackMode, "currentIndex": currentIndex, "libraryName": libraryName, "subtitleData": subtitleData}
-
-						self.playerCallback(data)
-						played = True
-						break  # the same server may be there twice, by address and by plex.tv
-
-				if reason is not None and not played:
-					self.playerCallback({"command": "showError", "message": reason})
-
 			else:
 				self.response(getOKMsg(), getPlexHeaders())
+
+				if path == "player/timeline/subscribe":
+					self.playerCallback({"command": "addSubscriber", "protocol": params.get("protocol"), "host": self.client_address[0], "port": params.get("port"), "uuid": uuid, "commandID": commandID})
+
+				elif path == "player/timeline/unsubscribe":
+					self.playerCallback({"command": "removeSubscriber", "uuid": uuid})
+
+				elif path == "player/playback/setParameters":
+					if "volume" in params:
+						self.playerCallback({"command": "setVolume", "volume": params["volume"]})
+
+				elif path in self.COMMANDS:
+					self.playerCallback({"command": self.COMMANDS[path]})
+
+				elif path == "player/playback/seekTo":
+					self.playerCallback({"command": "seekTo", "offset": params["offset"]})
+
+				elif path == "player/playback/playMedia":
+					self.playMedia(params)
 		except Exception:
-			traceback.print_exc()
+			print_exc()
+
+	def playMedia(self, params):
+		"""The servers of the settings are asked for the title, the same one may be there twice, by address and by plex.tv."""
+		machineIdentifier = params["machineIdentifier"]
+		printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
+
+		reason = data = None
+		for serverConfig in config.plugins.dreamplex.Entries:
+			if data is None and machineIdentifier in serverConfig.machineIdentifier.value:
+				data, reason = self.readTitle(serverConfig, params)
+
+		if data is not None:
+			self.playerCallback(data)
+		elif reason is not None:
+			self.playerCallback({"command": "showError", "message": reason})
+
+	def readTitle(self, serverConfig, params):
+		"""@return: command for the player or None, reason"""
+		from .DP_PlexLibrary import PlexLibrary  # most of the time nobody sends a title
+
+		key = params["key"]
+		address = f"{params.get('address', self.client_address[0])}:{params['port']}"
+		plexInstance = PlexLibrary(serverConfig, address, params["machineIdentifier"])
+		plexInstance.signIn()
+		plexTvError = plexInstance.lastError
+
+		if serverConfig.connectionType.value == "2":
+			url = f"{params.get('protocol', 'http')}://{address}{key}"
+		else:
+			# the app may know the server by another address: the one of the settings has the token
+			address = plexInstance.g_currentServer
+			url = plexInstance.getContentUrl(address, key)
+
+		listViewList = plexInstance.getMixedContentFromSection(url, fromRemotePlayer=True)[0]
+		if not listViewList:  # the player can not be opened with nothing to play
+			printl("nothing to play ...", self, "W")
+			return None, plexTvError or plexInstance.getLastErrorMessage()
+
+		return {
+			"command": "playMedia",
+			"plexInstance": plexInstance,
+			"currentKey": key,
+			"listViewList": listViewList,
+			"currentIndex": 0,
+			"libraryName": "Mixed",
+			"autoPlayMode": False,
+			"resumeMode": False,  # the app has asked whether to resume
+			"startOffset": int(float(params.get("offset", 0))),
+			"playbackMode": serverConfig.playbackType.value,
+			"subtitleData": plexInstance.getSelectedSubtitleDataById(address, key.split("/")[-1])
+		}, None
 
 	def areNumbers(self, params):
 		"""These are used on the main loop, where nonsense would take enigma2 down."""
@@ -251,9 +218,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 	def getResourceXml(self):
 		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
-		xml = f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
-
-		return xml
+		return f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
 	def setAccessControlHeaders(self):
 		self.send_header('X-Plex-Client-Identifier', getUUID())

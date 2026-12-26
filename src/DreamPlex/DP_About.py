@@ -82,8 +82,8 @@ class DPS_About(Screen):
 			(_("Contributors"), "wezhunter, andyblac, rossi2000")
 		]
 		if config.plugins.dreamplex.remoteAgent.value:
-			from .DP_Remote import getHttpDeamonInformation  # only for those who use it
-			plugin.append((_("Remote control"), _("on") if getHttpDeamonInformation()[1] else _("off")))
+			from .DP_Remote import isRemoteRunning  # only for those who use it
+			plugin.append((_("Remote control"), _("on") if isRemoteRunning() else _("off")))
 		return self.getBlock("DreamPlex", plugin) + "\n\n" + self.getBlock(_("Receiver"), systemInfo.getReceiver())
 
 	def getRightText(self, servers, folders):

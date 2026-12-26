@@ -96,4 +96,4 @@ def make_plex_instance(mock=None, showFilter=True, useCache=False, **serverKwarg
 	serverConfig = make_server_config(**serverKwargs)
 
 	from DreamPlex.DP_PlexLibrary import PlexLibrary
-	return PlexLibrary(session=None, serverConfig=serverConfig)
+	return PlexLibrary(serverConfig)

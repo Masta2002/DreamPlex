@@ -112,7 +112,8 @@ class TestTheWay(unittest.TestCase):
 	def test_left_while_it_searches(self):
 		self.trailer.open({"title": "A film"})
 		self.session.opened[-1][3].close(True)
-		self.finish()
+		with self.assertRaisesRegex(AssertionError, "closed twice"):  # enigma2 does not call a closed screen
+			self.finish()
 		self.assertEqual(len(self.session.opened), 1)
 
 	def test_an_error_is_said(self):

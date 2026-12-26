@@ -28,115 +28,73 @@ from enigma import ePythonMessagePump
 
 from Components.config import config
 
+from .__common__ import getMyIp, printl2 as printl
 from .DPH_PlexGdm import PlexGdm
 from .DPH_RemoteHandler import RemoteHandler
 from .DPH_SubscriptionManager import SubscriptionManager
 
-from .__common__ import printl2 as printl, getMyIp
 
+class HttpDaemon:
+	"""Answers the apps that use the receiver as a player."""
 
-class HttpDeamon(Thread):
-
-	session = None
 	httpd = None
-	deamonState = None
-	registered = False
+	client = None
+	isRunning = False
 
-	def __init__(self):
-		self.playerData = deque()  # filled on the left and read on the right: the oldest first
-		self.playerDataPump = ePythonMessagePump()
-		self.subMgr = SubscriptionManager()
-
-	def getPlayerDataPump(self):
-		return self.playerDataPump
-
-	def getPlayerDataQueue(self):
-		return self.playerData
-
-	def setSession(self, session):
+	def __init__(self, session):
 		self.session = session
-		self.subMgr.session = session
-		self.start()
+		self.commands = deque()  # filled on the left and read on the right: the oldest first
+		self.pump = ePythonMessagePump()  # wakes the main loop, the command waits in the queue
+		self.subMgr = SubscriptionManager(session)
 
-	#PROPERTIES
-	PlayerDataPump = property(getPlayerDataPump)
-	PlayerData = property(getPlayerDataQueue)
-
-	def notifySubscribers(self, players):
-		self.subMgr.notify(players)
-
-	def addSubscriber(self, protocol, host, port, uuid, commandID):
-		self.subMgr.addSubscriber(protocol, host, port, uuid, commandID)
-
-	def getSubscribersList(self):
-		return self.subMgr.getSubscribersList()
-
-	def removeSubscriber(self, uuid):
-		self.subMgr.removeSubscriber(uuid)
-
-	def updateCommandID(self, uuid, commandID):
-		self.subMgr.updateCommandID(uuid, commandID)
-
-	def prepareDeamon(self):
-		# daemon: nobody stops it when the setting was turned off meanwhile, and
-		# enigma2 waited for it at its own end
-		Thread.__init__(self, daemon=True)
-
-		self.HandlerClass = RemoteHandler
-		self.ServerClass = ThreadingHTTPServer  # an app that waits does not hold up the others
-		self.protocol = "HTTP/1.0"
-		self.myIp = getMyIp()
-
-		if not self.myIp:
-			self.deamonState = False
-			return
+	def start(self):
+		"""@return: False if there is no network yet, then it can be tried again"""
+		if not getMyIp():
+			return False
 
 		try:
-			# this starts updatemechanism to show up as player in devices like ios
 			self.client = PlexGdm()
 			self.client.setClientDetails()
 			self.client.start_registration(daemon=True)
+			self.isRunning = True
 		except Exception as e:
 			printl(f"the search of the apps can not be answered: {e}", self, "W")
-			self.deamonState = False
-			return
+			return True
 
-		if self.client.check_client_registration():
-			self.registered = True
-			printl("Successfully registered", self, "D")
-		else:
-			self.registered = False
-			printl("Unsuccessfully registered", self, "D")
+		# daemon: nobody stops it when the setting was turned off meanwhile, and
+		# enigma2 waited for it at its own end
+		Thread(target=self.run, daemon=True).start()
+		return True
 
-		self.deamonState = True
-
-	def getDeamonState(self):
-		return self.registered, self.deamonState
-
-	def stopRemoteDeamon(self):
-		self.client.stop_all()
+	def stop(self):
+		if self.client is not None:
+			self.client.stop_all()
 
 		if self.httpd is not None:
 			self.httpd.shutdown()
 
 	def run(self):
-		server_address = ("", config.plugins.dreamplex.remotePort.value)
+		class Handler(RemoteHandler):
+			protocol_version = "HTTP/1.0"
+			session = self.session
+			subMgr = self.subMgr
+			playerCallback = self.addCommand
 
-		self.HandlerClass.protocol_version = self.protocol
-		self.HandlerClass.session = self.session
-		self.HandlerClass.subMgr = self.subMgr
-		self.HandlerClass.playerCallback = self.nowDoIt
+		address = "", config.plugins.dreamplex.remotePort.value
 		try:
-			self.httpd = self.ServerClass(server_address, self.HandlerClass)
+			self.httpd = self.openPort(address, Handler)
 		except OSError as e:  # another program has the port
-			printl(f"no remote control by apps, port {server_address[1]}: {e}", self, "W")
-			self.deamonState = False
+			printl(f"no remote control by apps, port {address[1]}: {e}", self, "W")
+			self.isRunning = False
 			return
 
-		printl(f"Serving HTTP on port {server_address[1]}", self, "D")
+		printl(f"Serving HTTP on port {address[1]}", self, "D")
 		with self.httpd:
 			self.httpd.serve_forever()
 
-	def nowDoIt(self, data):
-		self.playerData.appendleft((data,))
-		self.playerDataPump.send(0)
+	def openPort(self, address, handler):
+		return ThreadingHTTPServer(address, handler)  # an app that waits does not hold up the others
+
+	def addCommand(self, data):
+		self.commands.appendleft(data)
+		self.pump.send(0)

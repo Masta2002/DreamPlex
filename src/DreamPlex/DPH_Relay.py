@@ -62,10 +62,11 @@ class Relays:
 		"""@return: address, or the way round if nobody answers there"""
 		if not machineIdentifier or not config.plugins.dreamplex.useRelay.value:
 			return address
-		if address not in self.addresses:
+		addresses = self.addresses  # another thread may call forget() meanwhile
+		if address not in addresses:
 			relay = None if self.isReachable(address) else self.find(plexInstance, machineIdentifier)
-			self.addresses[address] = relay or address
-		return self.addresses[address]
+			addresses[address] = relay or address
+		return addresses[address]
 
 	def getUrl(self, url):
 		"""The names at plex.direct are made for the certificates, there is no http."""

@@ -144,8 +144,8 @@ class TestAutostartIsGuarded(unittest.TestCase):
 
 		session_start = self._function(tree, "sessionStart")
 		self.assertTrue(
-			self._calls_inside_try(session_start, "startRemoteDeamon"),
-			"sessionStart() must call startRemoteDeamon() inside a try/except")
+			self._calls_inside_try(session_start, "startRemoteDaemon"),
+			"sessionStart() must call startRemoteDaemon() inside a try/except")
 
 
 class TestStdlibImports(unittest.TestCase):

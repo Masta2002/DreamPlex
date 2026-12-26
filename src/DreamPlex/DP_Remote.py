@@ -26,93 +26,103 @@ from Screens.MessageBox import MessageBox
 from Tools import Notifications
 
 from .__common__ import printl2 as printl
-from .DP_Player import DP_Player
-from .DPH_RemoteListener import HttpDeamon
+from .DPH_RemoteListener import HttpDaemon
+from .DPH_Singleton import Singleton
 
 PTS = 90000
 STEP_FORWARD, STEP_BACK = 30, 15  # seconds, as in the app
+NETWORK_PAUSE, NETWORK_TRIES = 10000, 30  # ms, the receiver may be faster than its network
+SCREEN_PAUSE, SCREEN_TRIES = 200, 50  # ms, a screen needs some time to close
 
 
 class GlobalVars:
 	def __init__(self):
 		self.lastKey = None
 		self.liveTv = None  # what was on before the app sent a title
+		self.library = None  # what the screens used before
 		self.nextTitle = None  # waits for the player to close
-		self.global_session = None
-		self.HttpDeamonThread = None
-		self.HttpDeamonStarted = False
+		self.session = None
+		self.daemon = None
 		self.notifyWatcher = None
-		self.localTimer = None
+		self.networkTimer = None
+		self.networkTries = 0
+		self.screenTimer = None
+		self.screenTries = 0
 
 
 globalvars = GlobalVars()
 
 
-def startRemoteDeamon(session):
-	globalvars.global_session = session
-
-	globalvars.HttpDeamonThread = HttpDeamon()
-
-	globalvars.HttpDeamonThread.PlayerDataPump.recv_msg.get().append(gotThreadMsg)
-
-	globalvars.HttpDeamonThread.prepareDeamon()  # we just prepare. we are starting only on networkStart with HttpDeamonThread.setSession
-	globalvars.HttpDeamonStarted = globalvars.HttpDeamonThread.getDeamonState()[1]
-
-	if globalvars.HttpDeamonStarted:
-		globalvars.HttpDeamonThread.setSession(globalvars.global_session)
+def startRemoteDaemon(session):
+	globalvars.session = session
+	globalvars.daemon = HttpDaemon(session)
+	globalvars.daemon.pump.recv_msg.get().append(gotThreadMsg)
+	globalvars.networkTries = NETWORK_TRIES
+	tryToStart()
 
 
-def stopRemoteDeamon():
-	if globalvars.HttpDeamonStarted:
-		globalvars.HttpDeamonThread.stopRemoteDeamon()
+def tryToStart():
+	if not globalvars.daemon.start() and globalvars.networkTries > 0:
+		globalvars.networkTries -= 1
+		if globalvars.networkTimer is None:
+			globalvars.networkTimer = eTimer()
+			globalvars.networkTimer.callback.append(tryToStart)
+		globalvars.networkTimer.start(NETWORK_PAUSE, True)
 
 
-def getHttpDeamonInformation():
+def stopRemoteDaemon():
+	if globalvars.daemon is not None:
+		globalvars.daemon.stop()
+
+
+def isRemoteRunning():
 	# it starts with enigma2: turned on in the settings a moment ago there is none
-	return globalvars.HttpDeamonThread.getDeamonState() if globalvars.HttpDeamonThread is not None else (False, False)
+	return globalvars.daemon is not None and globalvars.daemon.isRunning
+
+
+def getPlayerScreen():
+	"""@return: the player if it is on top. Not asked with its class: that would load the player when enigma2 starts"""
+	dialog = globalvars.session.current_dialog if globalvars.session is not None else None
+	return dialog if hasattr(dialog, "startedByRemotePlayer") else None
 
 
 def gotThreadMsg(msg):
 	"""The pump hands a message over, it is not used: the command waits in the queue."""
-	data = globalvars.HttpDeamonThread.PlayerData.pop()[0]
+	data = globalvars.daemon.commands.pop()
 	printl(f"remote command: {data}", "DP_Remote::gotThreadMsg", "D")
 
 	command = data.get("command")
-	player = globalvars.global_session.current_dialog if globalvars.global_session is not None else None
-	if not isinstance(player, DP_Player):
-		player = None
+	player = getPlayerScreen()
 
 	if command in ("playMedia", "showError") and Standby.inStandby is not None:
 		# only what somebody wants to see. The app asks for the state every second
 		Standby.inStandby.Power()
 
-	if command == "startNotifier":
-		startNotifier()
-
-	elif command == "playMedia":
+	if command == "playMedia":
 		if player is not None and data["currentKey"] == globalvars.lastKey:
 			printl("this title is playing already", "DP_Remote::gotThreadMsg", "D")
 		else:
-			startPlayback(data, stopPlaybackFirst=player is not None)
+			startPlayback(data, player)
 		globalvars.lastKey = data["currentKey"]
 
 	elif command == "showError":
 		Notifications.AddNotification(MessageBox, data["message"], type=MessageBox.TYPE_INFO, timeout=10)
 
 	elif command == "addSubscriber":
-		globalvars.HttpDeamonThread.addSubscriber(data["protocol"], data["host"], data["port"], data["uuid"], data["commandID"])
+		globalvars.daemon.subMgr.addSubscriber(data["protocol"], data["host"], data["port"], data["uuid"], data["commandID"])
 		startNotifier()
 
 	elif command == "removeSubscriber":
-		globalvars.HttpDeamonThread.removeSubscriber(data["uuid"])
+		globalvars.daemon.subMgr.removeSubscriber(data["uuid"])
 		updateNotifier()
 
 	elif command == "updateCommandId":
-		globalvars.HttpDeamonThread.updateCommandID(data["uuid"], data["commandID"])
+		globalvars.daemon.subMgr.updateCommandID(data["uuid"], data["commandID"])
 
 	elif command == "stop":
 		globalvars.lastKey = None
-		stopPlayback()
+		if player is not None:
+			player.leavePlayerConfirmed(True)
 
 	elif player is None:
 		pass
@@ -147,38 +157,44 @@ def gotThreadMsg(msg):
 		printl(f"unknown command: {command}", "DP_Remote::gotThreadMsg", "W")
 
 
-def startPlayback(data, stopPlaybackFirst=False):
+def startPlayback(data, player=None):
+	"""@param player: the one that plays another title now"""
 	from .DP_Environment import environment
 	environment.open()  # the player needs the skin
 
-	if stopPlaybackFirst and not globalvars.global_session.current_dialog.startedByRemotePlayer:
-		# opened in the library, so nobody calls onPlayerClosed(): the title
-		# would wait there and start after the next one that was sent
-		globalvars.nextTitle = data
-		stopPlayback()
-		if globalvars.localTimer is None:
-			globalvars.localTimer = eTimer()
-			globalvars.localTimer.callback.append(openAfterLocalPlayer)
-		globalvars.localTimer.start(200, True)
-	elif stopPlaybackFirst:
-		# the player closes on the next turn of the main loop
-		globalvars.nextTitle = data
-		stopPlayback()
-	else:
-		globalvars.nextTitle = None
-		globalvars.liveTv = globalvars.global_session.nav.getCurrentlyPlayingServiceOrGroup()
-		openPlayer(data)
+	globalvars.nextTitle = data
+	if player is not None:
+		player.leavePlayerConfirmed(True)
+
+	if player is None or not player.startedByRemotePlayer:
+		# one that was opened in the library does not call onPlayerClosed()
+		globalvars.screenTries = SCREEN_TRIES
+		openNextTitle()
 
 
-def openAfterLocalPlayer():
-	"""The library is on top again and has brought back what it shows."""
-	data, globalvars.nextTitle = globalvars.nextTitle, None
-	if data is not None:
-		startPlayback(data)
+def openNextTitle():
+	"""Enigma2 crashes if something is opened while the screen on top still closes, the one of the standby too."""
+	if globalvars.nextTitle is not None:
+		if Standby.inStandby is None and globalvars.session.in_exec and getPlayerScreen() is None:
+			data, globalvars.nextTitle = globalvars.nextTitle, None
+			globalvars.liveTv = globalvars.session.nav.getCurrentlyPlayingServiceOrGroup()
+			globalvars.library = Singleton().getPlexInstance()
+			openPlayer(data)
+		elif globalvars.screenTries > 0:
+			globalvars.screenTries -= 1
+			if globalvars.screenTimer is None:
+				globalvars.screenTimer = eTimer()
+				globalvars.screenTimer.callback.append(openNextTitle)
+			globalvars.screenTimer.start(SCREEN_PAUSE, True)
+		else:
+			globalvars.nextTitle = globalvars.lastKey = None
 
 
 def openPlayer(data):
-	globalvars.global_session.openWithCallback(onPlayerClosed, DP_Player, data["listViewList"], data["currentIndex"], data["libraryName"], data["autoPlayMode"], data["resumeMode"], data["playbackMode"], forceResume=data["forceResume"], subtitleData=data["subtitleData"], startedByRemotePlayer=True)
+	from .DP_Player import DP_Player
+
+	Singleton().getPlexInstance(data["plexInstance"])  # the player takes its library from here
+	globalvars.session.openWithCallback(onPlayerClosed, DP_Player, data["listViewList"], data["currentIndex"], data["libraryName"], data["autoPlayMode"], data["resumeMode"], data["playbackMode"], startOffset=data["startOffset"], subtitleData=data["subtitleData"], startedByRemotePlayer=True)
 
 
 def onPlayerClosed(*answer):
@@ -187,14 +203,11 @@ def onPlayerClosed(*answer):
 		openPlayer(data)
 	else:
 		globalvars.lastKey = None  # or the same title could not be sent again
+		Singleton().getPlexInstance(globalvars.library)
+		globalvars.library = None
 		if globalvars.liveTv is not None:
-			globalvars.global_session.nav.playService(globalvars.liveTv)
+			globalvars.session.nav.playService(globalvars.liveTv)
 			globalvars.liveTv = None
-
-
-def stopPlayback():
-	if isinstance(globalvars.global_session.current_dialog, DP_Player):
-		globalvars.global_session.current_dialog.leavePlayerConfirmed(True)
 
 
 def startNotifier():
@@ -205,16 +218,12 @@ def startNotifier():
 
 
 def updateNotifier():
-	if globalvars.notifyWatcher is not None and not globalvars.HttpDeamonThread.getSubscribersList():
+	if globalvars.notifyWatcher is not None and not globalvars.daemon.subMgr.subscribers:
 		globalvars.notifyWatcher.stop()
 
 
 def notifySubscribers():
 	"""Also without a player, or the app never learns that the title is over."""
-	globalvars.HttpDeamonThread.notifySubscribers(getPlayer())
+	player = getPlayerScreen()
+	globalvars.daemon.subMgr.notify((player.getPlayer() or {}) if player is not None else {})
 	updateNotifier()
-
-
-def getPlayer():
-	dialog = globalvars.global_session.current_dialog
-	return (dialog.getPlayer() or {}) if isinstance(dialog, DP_Player) else {}

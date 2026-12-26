@@ -36,9 +36,8 @@ class ThreeD:
 
 	def __init__(self):
 		self.before = None
-		self.sideBySide = reCompile(f"{self.WORD_START}(?:3d[\\s._-]?)?(?:h|half|full|f)?[\\s._-]?(?:sbs|side[\\s._-]by[\\s._-]side){self.WORD_END}", IGNORECASE)
 		self.topAndBottom = reCompile(f"{self.WORD_START}(?:3d[\\s._-]?)?(?:(?:h|half|full|f)?[\\s._-]?(?:tab|top[\\s._-](?:and[\\s._-])?bottom|over[\\s._-]under)|(?:3d|h|half|full)[\\s._-]?ou){self.WORD_END}", IGNORECASE)
-		self.any = reCompile(f"{self.WORD_START}(?:3d|(?:3d|h|half|full|f)[\\s._-]?(?:sbs|tab)|3d[\\s._-]?h?ou){self.WORD_END}", IGNORECASE)
+		self.any = reCompile(f"{self.WORD_START}(?:3d|(?:3d|h|half|full|f)[\\s._-]?(?:sbs|tab|side[\\s._-]by[\\s._-]side)|side[\\s._-]by[\\s._-]side|(?:3d[\\s._-]?h?|half[\\s._-]?)ou){self.WORD_END}", IGNORECASE)
 
 	def getNames(self, data):
 		"""Only the file counts: a folder "3D" says nothing about the kind and may hold other films too."""
@@ -60,7 +59,7 @@ class ThreeD:
 
 	def read(self, path):
 		try:
-			with open(path) as handle:
+			with open(path, encoding="utf-8") as handle:
 				return handle.read().strip()
 		except OSError:
 			return ""
@@ -83,7 +82,7 @@ class ThreeD:
 
 	def write(self, path, mode):
 		try:
-			with open(path, "w") as handle:
+			with open(path, "w", encoding="utf-8") as handle:
 				handle.write(mode)
 		except OSError as e:
 			printl(f"{path}: {e}", self, "W")

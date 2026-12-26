@@ -104,7 +104,7 @@ class _Session(object):
 
 
 class _Backend(object):
-	def __init__(self, session, serverConfig):
+	def __init__(self, serverConfig):
 		self.serverConfig = serverConfig
 
 

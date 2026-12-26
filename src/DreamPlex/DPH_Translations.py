@@ -22,13 +22,10 @@ You should have received a copy of the GNU General Public License
 """
 from . import _  # _ is translation
 
-# fictive setting for translation of returned strings from PlexServer
-
-
-def _StringsForTransalation():
+def stringsForTranslation():
+	"""Never called: the names that a server sends, for the catalogues."""
 	_("All")
 	_("All Movies")
-	_("All Filmy")
 	_("All Shows")
 	_("All episodes")
 	_("By Genre")

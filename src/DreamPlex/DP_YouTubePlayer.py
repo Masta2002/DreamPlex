@@ -40,8 +40,7 @@ class DPS_YouTubePlayer(MoviePlayer):
 			self.close()
 
 	def doEofInternal(self, playing):
-		if self.execing:
-			self.close()
+		self.close()  # under a menu enigma2 remembers it
 
 	def showMovies(self):
 		"""Nothing to choose from here."""

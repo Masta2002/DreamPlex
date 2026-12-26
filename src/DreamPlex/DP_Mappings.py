@@ -20,11 +20,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from os.path import join
-from xml.etree.ElementTree import SubElement
-
 from Components.ActionMap import ActionMap
-from Components.config import config
 from Components.Pixmap import Pixmap
 from Components.Label import Label
 
@@ -33,11 +29,11 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
-from .__common__ import printl2 as printl, getXmlContent, writeXmlContent
+from .__common__ import printl2 as printl, getXmlContent
 from . import _  # _ is translation
 
 from .DP_PathSelector import DPS_PathSelector
-from .DPH_ScreenHelper import DPH_PlexScreen, DPH_RowList
+from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 from .DP_ViewFactory import getGuiElements
 
 
@@ -59,7 +55,7 @@ class DPS_Mappings(Screen, DPH_PlexScreen):
 		self.serverpaths = serverpaths
 		self.choice = None
 
-		tree = getXmlContent(join(config.plugins.dreamplex.configfolderpath.value, "mountMappings"))
+		tree = getXmlContent(DPS_MappingsEntryList.getLocation())
 
 		if tree is not None:
 			self["content"] = DPS_MappingsEntryList([], serverID, tree)
@@ -150,63 +146,15 @@ class DPS_Mappings(Screen, DPH_PlexScreen):
 			self.close()
 
 
-class DPS_MappingsEntryList(DPH_RowList):
+class DPS_MappingsEntryList(DPH_StoredRows):
 
-	lastMappingId = 0  # we use this to find the next id if we add a new element
-	location = None
+	FILE, ROW = "mountMappings", "mapping"
 
-	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
-		self.serverID = serverID
-		self.tree = tree
-		DPH_RowList.__init__(self, menuList, enableWrapAround)
-
-		self.location = join(config.plugins.dreamplex.configfolderpath.value, "mountMappings")
-
-	def buildList(self):
-		self.list = []
-
-		printl(f"serverID: {self.serverID}", self, "D")
-		for server in self.tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-
-				for mapping in server.findall('mapping'):
-					self.lastMappingId = mapping.attrib.get("id")
-					remotePathPart = mapping.attrib.get("remotePathPart")
-					localPathPart = mapping.attrib.get("localPathPart")
-					printl(f"self.lastMappingId: {self.lastMappingId}", self, "D")
-					printl(f"remotePathPart: {remotePathPart}", self, "D")
-					printl(f"localPathPart: {localPathPart}", self, "D")
-
-					self.list.append(self.getRow(mapping, (5, 80, str(self.lastMappingId)), (90, 520, str(localPathPart)), (620, 560, str(remotePathPart))))
-
-		self.l.setList(self.list)
-		self.moveToIndex(0)
+	def getColumns(self, element):
+		return (5, 80, element.get("id")), (90, 520, element.get("localPathPart")), (620, 560, element.get("remotePathPart"))
 
 	def deleteSelectedMapping(self, mappingId):
-		tree = getXmlContent(self.location)
-		printl(f"serverID: {self.serverID}", self, "D")
-		for server in tree.findall("server"):
-			printl(f"servername: {server.get('id')}", self, "D")
-			if str(server.get('id')) == str(self.serverID):
-
-				for mapping in server.findall('mapping'):
-					printl(f"mapping: {mapping.get('id')}", self, "D")
-					if str(mapping.get('id')) == str(mappingId):
-						server.remove(mapping)
-						writeXmlContent(tree, self.location)
+		self.change(mappingId)
 
 	def addNewMapping(self, remotePath, localPath):
-		tree = getXmlContent(self.location)
-
-		newId = int(self.lastMappingId) + 1
-
-		printl(f"newId: {newId}", self, "D")
-		printl(f"remotePath: {remotePath}", self, "D")
-		printl(f"localPath: {localPath}", self, "D")
-
-		server = next((x for x in tree.findall("server") if str(x.get("id")) == str(self.serverID)), None)
-		if server is None:
-			server = SubElement(tree, "server", {"id": str(self.serverID)})
-		SubElement(server, "mapping", {"id": str(newId), "remotePathPart": remotePath, "localPathPart": localPath})
-		writeXmlContent(tree, self.location)
+		self.change(None, {"remotePathPart": remotePath, "localPathPart": localPath})

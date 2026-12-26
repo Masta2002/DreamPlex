@@ -51,7 +51,6 @@ ALLOWED = set([
 	"Season",      # media type from the API
 	"Music",       # media type from the API
 	"LiveTv",      # menu key stored beside its own translated label
-	"Albums",      # kind of the media the syncer counts, never shown
 	"no",          # value of /proc files of the video driver
 	" ",           # a character typed on the remote, not the help text that is a space
 ])

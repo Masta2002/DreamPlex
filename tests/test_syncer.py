@@ -36,9 +36,8 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex import _
 import DreamPlex.DP_Syncer as DP_Syncer
-from DreamPlex.DP_Syncer import BackgroundMediaSyncer, THREAD_WORKING
+from DreamPlex.DP_Syncer import BackgroundMediaSyncer, THREAD_FINISHED
 
 
 class Value(object):
@@ -57,31 +56,18 @@ class PlexInstance(object):
 
 	def __init__(self, token):
 		self.token = token
-		self.serverLookups = 0
+		self.tokenLookups = 0
 
 	def getServerFromURL(self, url):
-		self.serverLookups += 1
 		return "server-under-test"
 
 	def get_hTokenForServer(self, server):
+		self.tokenLookups += 1
 		# the real one returns None whenever the token is not cached
 		if self.token is None:
 			return None
 
 		return {"X-Plex-Token": self.token}
-
-
-class Messages(object):
-	def __init__(self):
-		self.pushed = []
-
-	def push(self, message):
-		self.pushed.append(message)
-
-
-class MessagePump(object):
-	def send(self, value):
-		pass
 
 
 class TestSyncerDownload(unittest.TestCase):
@@ -92,19 +78,7 @@ class TestSyncerDownload(unittest.TestCase):
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
 	def newSyncer(self, connectionType="0", localAuth=False, token="tok-123"):
-		# BackgroundMediaSyncer is a Thread whose __init__ wires the whole
-		# plugin up; build it bare and hand it only what downloadMedia() uses
-		syncer = BackgroundMediaSyncer.__new__(BackgroundMediaSyncer)
-		syncer.serverConfig = ServerConfig(connectionType, localAuth)
-		syncer.plexInstance = PlexInstance(token)
-		syncer.messages = Messages()
-		syncer.messagePump = MessagePump()
-
-		# one implementation initialises each of these lazily; setting both
-		# keeps the test independent of which one it runs against
-		syncer.urllibInstance = None
-		syncer.downloadHeaders = None
-		return syncer
+		return BackgroundMediaSyncer("sync", ServerConfig(connectionType, localAuth), PlexInstance(token))
 
 	def url(self, path):
 		return "http://%s%s" % (self.mock.address, path)
@@ -113,34 +87,28 @@ class TestSyncerDownload(unittest.TestCase):
 		return self.mock.requests[-1]["headers"].get("x-plex-token")
 
 	def test_says_which_programs_for_the_videos_are_missing(self):
-		syncer = DP_Syncer.BackgroundMediaSyncer.__new__(DP_Syncer.BackgroundMediaSyncer)
-		said = []
-		syncer.messages = mock.Mock(push=said.append)
-		syncer.messagePump = mock.Mock()
+		syncer = BackgroundMediaSyncer("render")
 		with mock.patch.object(DP_Syncer.systemInfo, "getMissingVideoTools", return_value=["mpeg2enc"]):
-			syncer.renderBackdrops()
-		self.assertFalse(syncer.running)
-		self.assertEqual(len(said), 1)
-		self.assertIn("mpeg2enc", said[0][1])
-		self.assertIn("mjpegtools", said[0][1])
+			syncer.run()
+		self.assertEqual([x[0] for x in syncer.messages], [THREAD_FINISHED])
+		self.assertIn("mpeg2enc", syncer.messages[0][1])
+		self.assertIn("mjpegtools", syncer.messages[0][1])
 
 	def test_downloads_the_bytes_to_the_file(self):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"BINARY-POSTER-DATA")
 		syncer = self.newSyncer()
 		target = os.path.join(self.tmp, "poster.jpg")
 
-		syncer.downloadMedia(self.url("/photo/poster.jpg"), target, "100", "150")
+		self.assertTrue(syncer.downloadMedia(self.url("/photo/poster.jpg"), target))
 
 		with open(target, "rb") as handle:
 			self.assertEqual(handle.read(), b"BINARY-POSTER-DATA")
-
-		self.assertEqual(syncer.messages.pushed[-1], (THREAD_WORKING, _("... success")))
 
 	def test_sends_the_token_to_a_plex_tv_server(self):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"x")
 		syncer = self.newSyncer(connectionType="2")
 
-		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"), "100", "150")
+		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"))
 
 		self.assertEqual(self.lastRequestToken(), "tok-123")
 
@@ -148,7 +116,7 @@ class TestSyncerDownload(unittest.TestCase):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"x")
 		syncer = self.newSyncer(connectionType="0", localAuth=True)
 
-		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"), "100", "150")
+		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"))
 
 		self.assertEqual(self.lastRequestToken(), "tok-123")
 
@@ -156,7 +124,7 @@ class TestSyncerDownload(unittest.TestCase):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"x")
 		syncer = self.newSyncer(connectionType="0", localAuth=False)
 
-		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"), "100", "150")
+		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"))
 
 		self.assertIsNone(self.lastRequestToken())
 
@@ -164,21 +132,20 @@ class TestSyncerDownload(unittest.TestCase):
 		syncer = self.newSyncer()
 		target = os.path.join(self.tmp, "missing.jpg")
 
-		syncer.downloadMedia(self.url("/photo/not-there.jpg"), target, "100", "150")
+		self.assertFalse(syncer.downloadMedia(self.url("/photo/not-there.jpg"), target))
 
 		self.assertEqual(self.mock.requests[-1]["path"].split("?")[0], "/photo/not-there.jpg",
 				"the request never reached the server, so this proves nothing")
-		self.assertEqual(syncer.messages.pushed[-1], (THREAD_WORKING, _("... failed")))
 
 	def test_prepares_the_connection_only_once(self):
 		self.mock.add_raw("/photo/a.jpg", "image/jpeg", b"a")
 		self.mock.add_raw("/photo/b.jpg", "image/jpeg", b"b")
 		syncer = self.newSyncer(connectionType="2")
 
-		syncer.downloadMedia(self.url("/photo/a.jpg"), os.path.join(self.tmp, "a.jpg"), "100", "150")
-		syncer.downloadMedia(self.url("/photo/b.jpg"), os.path.join(self.tmp, "b.jpg"), "100", "150")
+		syncer.downloadMedia(self.url("/photo/a.jpg"), os.path.join(self.tmp, "a.jpg"))
+		syncer.downloadMedia(self.url("/photo/b.jpg"), os.path.join(self.tmp, "b.jpg"))
 
-		self.assertEqual(syncer.plexInstance.serverLookups, 1)
+		self.assertEqual(syncer.plexInstance.tokenLookups, 1)
 		self.assertEqual(self.lastRequestToken(), "tok-123",
 				"the second download has to reuse the prepared token")
 
@@ -191,7 +158,7 @@ class TestSyncerDownload(unittest.TestCase):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"x")
 		syncer = self.newSyncer(connectionType="2", token=None)
 
-		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"), "100", "150")
+		syncer.downloadMedia(self.url("/photo/poster.jpg"), os.path.join(self.tmp, "p.jpg"))
 
 		self.assertEqual(len(self.mock.requests), 1, "the download never reached the server")
 		self.assertIsNone(self.lastRequestToken())

@@ -20,139 +20,78 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-import re
-import threading
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
+from re import search
 
-from .__common__ import printl2 as printl, fireAndForget, getUUID, getPlexHeaders, getXMLHeader
+from .__common__ import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
 
 
 class SubscriptionManager:
-	def __init__(self):
-		self.lock = threading.RLock()
-		self.subscribers = {}
-		self.lastkey = ""
-		self.volume = 0
-		self.machineIdentifier = ""  # of the server the title comes from
-		self.server = ""
-		self.protocol = "http"
-		self.port = ""
-		self.progressFromEnigma2 = 0
-		self.playerStateFromEnigma2 = "stopped"
-		self.durationFromEnigma2 = 0
-		self.session = None
+	"""Tells the apps what the player does. Everything here runs on the main loop."""
 
-	def getVolume(self):
-		self.volume = self.session.current_dialog.getVolume()
+	CONTROLLABLE = "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
+	SILENCE = 30  # seconds without a sign of an app until it is forgotten
+
+	def __init__(self, session=None):
+		self.session = session
+		self.subscribers = {}
 
 	def msg(self, players):
-		msg = getXMLHeader()
-		self.updatePlayerState()
-		msg += '<MediaContainer commandID="INSERTCOMMANDID"'
+		"""@param players: what DP_Player.getPlayer() says, {} without a player"""
+		dialog = self.session.current_dialog
+		getState = getattr(dialog, "getPlayerState", None)
+		state = (getState() or {}) if players and getState is not None else {}
+		kind = next((x.get("type") for x in players.values()), None)
+		location = f"fullScreen{kind.capitalize()}" if kind else "navigation"
 
-		if players:
-			self.getVolume()
-			maintype = "music"
-			for p in players.values():
-				maintype = p.get('type')
-			self.mainlocation = f"fullScreen{maintype[0:1].upper()}{maintype[1:].lower()}"
-		else:
-			self.mainlocation = "navigation"
-		msg += f' location="{self.mainlocation}">'
+		text = f'{getXMLHeader()}<MediaContainer commandID="INSERTCOMMANDID" location="{location}">'
+		for name in ("music", "photo"):
+			text += f"<Timeline seekRange='0-0' state='stopped' time='0' type='{name}'></Timeline>"
+		text += "\r\n" + self.getTimelineXML(location, state, dialog.getVolume() if state else 0)
+		return f"{text}\r\n</MediaContainer>"
 
-		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='music'></Timeline>"
-		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='photo'></Timeline>"
-		msg += self.getTimelineXML(self.getVideoPlayerId(players), "video")
-		msg += "\r\n</MediaContainer>"
-		return msg
-
-	def updatePlayerState(self):
-		try:
-			e2params = self.session.current_dialog.getPlayerState()
-			if e2params:
-				self.progressFromEnigma2 = e2params['progress']
-				self.playerStateFromEnigma2 = e2params["state"]
-				self.durationFromEnigma2 = e2params["duration"]
-				self.lastkey = e2params["lastKey"]
-				self.protocol, self.server, self.port, self.machineIdentifier = e2params["server"]
-		except Exception:
-			pass
-
-	def getTimelineXML(self, playerid, ptype):
-		if playerid > 0:
-			state = self.playerStateFromEnigma2
-			time = self.progressFromEnigma2
-		else:
-			state = "stopped"
-			time = 0
-
-		ret = "\r\n" + f'<Timeline location="{self.mainlocation}" state="{state}" time="{time}" type="{ptype}"'
-
-		if playerid > 0:
-			ret += f' duration="{self.durationFromEnigma2}"'
-			ret += f' seekRange="0-{self.durationFromEnigma2}"'
-			ret += f' controllable="{self.controllable()}"'
-			ret += f' machineIdentifier="{self.machineIdentifier or getUUID()}"'
-			ret += f' protocol="{self.protocol}"'
-			ret += f' address="{self.server}"'
-			ret += f' port="{self.port}"'
-			ret += ' guid="11111"'
-			ret += ' containerKey="%s"' % (self.lastkey or "/library/metadata/900000")
-			ret += ' key="%s"' % (self.lastkey or "/library/metadata/900000")
-			m = re.search(r'(\d+)$', self.lastkey)
-			if m:
-				ret += f' ratingKey="{m.group()}"'
-			ret += f' volume="{self.volume}"'
-			ret += ' shuffle="0"'
-
-		ret += '/>'
-		return ret
+	def getTimelineXML(self, location, state, volume):
+		values = {"location": location, "state": state.get("state", "stopped"), "time": state.get("progress", 0), "type": "video"}
+		if state:
+			protocol, address, port, machineIdentifier = state["server"]
+			key = state["lastKey"]
+			number = search(r"(\d+)$", key)
+			values.update({
+				"duration": state["duration"],
+				"seekRange": f"0-{state['duration']}",
+				"controllable": self.CONTROLLABLE,
+				"machineIdentifier": machineIdentifier or getUUID(),
+				"protocol": protocol,
+				"address": address,
+				"port": port,
+				"guid": "11111",
+				"containerKey": key,
+				"key": key,
+				"volume": volume,
+				"shuffle": 0
+			})
+			if number:
+				values["ratingKey"] = number.group()
+		return f"<Timeline {' '.join(f'{x}="{y}"' for x, y in values.items())}/>"
 
 	def updateCommandID(self, uuid, commandID):
-		if commandID and self.subscribers.get(uuid, False):
+		if commandID and uuid in self.subscribers:
 			self.subscribers[uuid].commandID = int(commandID)
 			self.subscribers[uuid].age = 0  # it is still there
 
-	def notify(self, players, event=False):
-		self.cleanup()
-
-		# fetch the message, subscribers or not, since the server
-		# will need the info anyway
-		msg = self.msg(players)
-
+	def notify(self, players):
+		self.subscribers = {x: y for x, y in self.subscribers.items() if y.age <= self.SILENCE}
 		if self.subscribers:
-			with self.lock:
-				for sub in self.subscribers.values():
-					sub.send_update(msg, len(players) == 0)
-
-		return True
-
-	def controllable(self):
-		return "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
+			text = self.msg(players)
+			for subscriber in self.subscribers.values():
+				subscriber.tell(text, not players)
 
 	def addSubscriber(self, protocol, host, port, uuid, commandID):
-		sub = Subscriber(protocol, host, port, uuid, commandID)
-		with self.lock:
-			self.subscribers[sub.uuid] = sub
-		return sub
+		self.subscribers[uuid or host] = Subscriber(protocol, host, port, uuid, commandID)
 
-	def getSubscribersList(self):
-		return self.subscribers
-
-	def removeSubscriber(self, uuid):
-		with self.lock:
-			for sub in list(self.subscribers.values()):
-				if uuid in (sub.uuid, sub.host):
-					del self.subscribers[sub.uuid]
-
-	def cleanup(self):
-		with self.lock:
-			for sub in list(self.subscribers.values()):
-				if sub.age > 30:
-					del self.subscribers[sub.uuid]
-
-	def getVideoPlayerId(self, players):
-		return players.get("video", {}).get('playerid', 0)
+	def removeSubscriber(self, name):
+		"""@param name: what the app calls itself, or its address"""
+		self.subscribers = {x: y for x, y in self.subscribers.items() if name not in (x, y.host)}
 
 
 class Subscriber:
@@ -161,28 +100,19 @@ class Subscriber:
 		self.host = host
 		self.port = port or 32400
 		self.uuid = uuid or host
-		self.commandID = int(commandID) or 0
-		self.navlocationsent = False
+		self.commandID = int(commandID)
+		self.knowsTheEnd = False
 		self.age = 0
 
-	def __eq__(self, other):
-		return self.uuid == other.uuid
-
-	def tostr(self):
-		return "uuid=%s,commandID=%i" % (self.uuid, self.commandID)
-
-	def send_update(self, msg, is_nav):
+	def tell(self, text, isOver):
 		self.age += 1
-		if not is_nav:
-			self.navlocationsent = False
-		elif self.navlocationsent:
-			return True
-		else:
-			self.navlocationsent = True
-		msg = re.sub(r"INSERTCOMMANDID", str(self.commandID), msg)
-		printl(f"sending xml to subscriber {self.tostr()}: {msg}", self, "D")
-		# a phone that is asleep does not answer, and this is the main loop
-		fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", msg.encode("utf-8"), getPlexHeaders(), self.protocol))
+		isNews = not (isOver and self.knowsTheEnd)
+		self.knowsTheEnd = isOver
+		if isNews:
+			text = text.replace("INSERTCOMMANDID", str(self.commandID))
+			printl(f"sending xml to subscriber {self.uuid}: {text}", self, "D")
+			# a phone that is asleep does not answer, and this is the main loop
+			fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", text.encode("utf-8"), getPlexHeaders(), self.protocol))
 
 
 class RequestMgr:

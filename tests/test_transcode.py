@@ -40,7 +40,7 @@ class PlaybackTestCase(unittest.TestCase):
 	def playFirstPart(self, plex):
 		"""Mimic DP_Player: options -> mediaType -> playLibraryMedia."""
 		vids = "http://%s/library/sections/1/all" % self.mock.address
-		count, options, server = plex.getMediaOptionsToPlay("1001", vids, False, myType="Video")
+		count, options, server = plex.getMediaOptionsToPlay("1001", vids, myType="Video")
 		self.assertEqual(count, 1)
 		mediaFileUrl = plex.mediaType({"key": options[0][0], "file": options[0][1]}, server)
 		return plex.playLibraryMedia("1001", mediaFileUrl)

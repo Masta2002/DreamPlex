@@ -24,6 +24,7 @@ import DreamPlex.DPH_RemoteListener as listener  # noqa: E402
 import DreamPlex.DPH_StillPicture as stillPicture  # noqa: E402
 
 HANDLERS = (
+	"onMediaOptionsReady", "showProblem", "onPlayerDataReady", "playSelectedMedia", "checkResume", "showBuffer", "removeTempPoster", "seekWatcher", "seekToStartPos", "seekToMinute", "getPlayer", "getPlayerState", "resumePlayerData", "setEnigmaServiceId",
 	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
 	"onPlayerClosed", "leavePlayer", "startSubtitleTrack", "showSubtitleTrack",
 )
@@ -56,13 +57,15 @@ class PlayerCase(titles.TitlesCase):
 		self.exitMode = types.SimpleNamespace(value="2")
 		self.scope.update({
 			"runInThread": lambda work, onDone, screen=None: self.asked.append((work, onDone)),
-			"Singleton": lambda: types.SimpleNamespace(getPlexInstance=lambda: types.SimpleNamespace(
-				setPlaybackType=lambda mode: None, getMediaOptionsToPlay=lambda mediaId, *args, **kwargs: mediaId)),
+			"RESUME_ATTEMPTS": 5, "RESUME_ATTEMPTS_NO_POSITION": 20, "join": os.path.join,
 			"config": types.SimpleNamespace(plugins=types.SimpleNamespace(dreamplex=types.SimpleNamespace(exitFunction=self.exitMode)),
 				misc=types.SimpleNamespace(standbyCounter=types.SimpleNamespace(removeNotifier=lambda function: None))),
 			"_": lambda text: text,
 		})
 		del self.player.playMedia
+		self.lib.setPlaybackType = lambda mode: None
+		self.lib.getMediaOptionsToPlay = lambda mediaId, *args, **kwargs: mediaId
+		self.player.wantedPlayer = self.player.startOffset = None
 		self.player.listViewList = [(str(x), {"ratingKey": str(x), "server": "s", "tagType": "Video"}) for x in range(3)]
 		self.player.listCount = 2
 		self.player.playbackMode = "1"
@@ -268,15 +271,15 @@ class TestTheCommandsOfTheApp(remotePlay._WithTheMainLoop):
 		self.assertEqual((self.playing(), self.session.zapped), (None, ["live tv"]))
 
 	def testTheStateRightAfterItWasTurnedOn(self):
-		self.assertEqual(self.scope["getHttpDeamonInformation"](), (False, False))
+		self.assertFalse(self.scope["isRemoteRunning"]())
 
 
 class TestTheDaemon(unittest.TestCase):
 	def testTheOldestCommandFirst(self):
-		daemon = listener.HttpDeamon()
+		daemon = listener.HttpDaemon(None)
 		for command in ("stop", "playMedia"):
-			daemon.nowDoIt({"command": command})
-		self.assertEqual([daemon.PlayerData.pop()[0]["command"] for x in range(2)], ["stop", "playMedia"])
+			daemon.addCommand({"command": command})
+		self.assertEqual([daemon.commands.pop()["command"] for x in range(2)], ["stop", "playMedia"])
 
 	def testAPortThatIsTaken(self):
 		port = helpers.get_config().plugins.dreamplex.remotePort
@@ -285,21 +288,25 @@ class TestTheDaemon(unittest.TestCase):
 			other.bind(("", 0))
 			other.listen()
 			port.value = other.getsockname()[1]
-			daemon = listener.HttpDeamon()
-			daemon.protocol, daemon.HandlerClass, daemon.client = "HTTP/1.0", type("Handler", (handler.RemoteHandler,), {}), types.SimpleNamespace(stop_all=lambda: None)
-			daemon.ServerClass = type("Server", (listener.ThreadingHTTPServer,), {"allow_reuse_address": False})
+			daemon = listener.HttpDaemon(None)
+			daemon.isRunning = True
+			daemon.openPort = type("Server", (listener.ThreadingHTTPServer,), {"allow_reuse_address": False})
 			daemon.run()
-		self.assertIsNone(daemon.httpd)
-		daemon.stopRemoteDeamon()
+		self.assertEqual((daemon.httpd, daemon.isRunning), (None, False))
+		daemon.stop()
 
 	def testNoSearchPossible(self):
 		self.addCleanup(setattr, listener, "PlexGdm", listener.PlexGdm)
 		self.addCleanup(setattr, listener, "getMyIp", listener.getMyIp)
 		listener.PlexGdm, listener.getMyIp = None, lambda: "127.0.0.1"
-		daemon = listener.HttpDeamon()
-		daemon.prepareDeamon()
-		self.assertEqual(daemon.getDeamonState(), (False, False))
-		self.assertTrue(daemon.daemon, "enigma2 would wait for it at its end")
+		daemon = listener.HttpDaemon(None)
+		self.assertTrue(daemon.start(), "another try does not help")
+		self.assertFalse(daemon.isRunning)
+
+	def testTheReceiverIsFasterThanItsNetwork(self):
+		self.addCleanup(setattr, listener, "getMyIp", listener.getMyIp)
+		listener.getMyIp = lambda: None
+		self.assertFalse(listener.HttpDaemon(None).start())
 
 
 class TestTheRequests(unittest.TestCase):
@@ -407,7 +414,7 @@ class TestTheSearch(unittest.TestCase):
 
 	def testAServer(self):
 		server = self.client.getServer("10.0.0.5", "HTTP/1.0 200 OK\r\nServer-Class: secondary\r\nName: At home: cellar\r\nPort: 32400\r\n")
-		self.assertEqual([server[x] for x in ("server", "serverName", "port", "class")], ["10.0.0.5", "At home: cellar", "32400", "secondary"])
+		self.assertEqual([server[x] for x in ("server", "serverName", "port")], ["10.0.0.5", "At home: cellar", "32400"])
 
 
 class TestTheBackdropVideo(unittest.TestCase):

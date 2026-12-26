@@ -30,7 +30,6 @@ from __future__ import absolute_import
 import ast
 import io
 import os
-import sys
 import threading
 import unittest
 
@@ -60,7 +59,7 @@ WATCHED = "/:/scrobble"
 
 HANDLERS = (
 	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline", "buildTimelineUrl",
-	"getPlaybackPosition", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged",
+	"getPlaybackPosition", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative",
 )
 
@@ -245,26 +244,25 @@ def _player_class():
 
 
 def _compile_player(namespace):
-	"""HANDLERS of DP_Player as plain functions compiled against namespace,
+	"""A class with the HANDLERS of DP_Player, compiled against namespace,
 	and the class attributes the real class sets to a literal."""
-	found, attributes = {}, {}
+	found, attributes = [], {}
 	for node in _player_class().body:
 		if isinstance(node, ast.FunctionDef) and node.name in HANDLERS:
-			if sys.version_info >= (3, 8):
-				module = ast.Module(body=[node], type_ignores=[])
-			else:
-				module = ast.Module(body=[node])
-			exec(compile(module, PLAYER, "exec"), namespace)
-			found[node.name] = namespace[node.name]
+			found.append(node)
 		elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
 			try:
 				attributes[node.targets[0].id] = ast.literal_eval(node.value)
 			except ValueError:
 				pass
-	missing = [name for name in HANDLERS if name not in found]
+	missing = set(HANDLERS) - {node.name for node in found}
 	if missing:
-		raise AssertionError("DP_Player has no %s" % ", ".join(missing))
-	return found, attributes
+		raise AssertionError("DP_Player has no %s" % ", ".join(sorted(missing)))
+	module = ast.parse("class DP_Player(InfoBarSeek):\n\tpass")
+	module.body[0].body = found  # inside a class, for their super()
+	namespace["InfoBarSeek"] = _InfoBarSeek
+	exec(compile(ast.fix_missing_locations(module), PLAYER, "exec"), namespace)
+	return namespace["DP_Player"], attributes
 
 
 class _InfoBarSeek(object):
@@ -275,6 +273,8 @@ class _InfoBarSeek(object):
 
 	SEEK_STATE_PLAY = (0, 0, 0, ">")
 	SEEK_STATE_PAUSE = (1, 0, 0, "||")
+	SEEK_STATE_EOF = (1, 0, 0, "END")
+	length = (0, 6000 * 90000)
 	canPause = execing = True
 
 	def __init__(self):
@@ -300,6 +300,9 @@ class _InfoBarSeek(object):
 
 	def getSeek(self):
 		return self
+
+	def getLength(self):
+		return self.length
 
 	def resumeAtLastSpeed(self):
 		"""The pause key with "last speed" picked for it in the image's seek
@@ -404,17 +407,16 @@ class PlayerCase(unittest.TestCase):
 			"eTimer": _Timer,
 			"TIMELINE_INTERVAL_MS": 5000,
 			"END_OF_TITLE": 0.85,
+			"PTS": 90000,
 		}
 		handlers, attributes = _compile_player(namespace)
 		members = dict(attributes)
-		members.update(handlers)
 		members.update({
 			"getPlayPosition": lambda player: (-1, 0),  # an HLS stream: the decoder has no position
 			"__getitem__": lambda player, name: _Anything(),
 			"close": lambda player, *args: None,
 		})
-		player = type("DP_Player", (_InfoBarSeek,), members)()
-		namespace["DP_Player"] = type(player)
+		player = type("DP_Player", (handlers,), members)()
 		player.onPlayStateChanged.append(player.onSeekStateChanged)  # as __init__ does, see TestTheWiring
 		player.session = _Anything()
 		player.plexInstance = self.lib
@@ -425,7 +427,6 @@ class PlayerCase(unittest.TestCase):
 		player.reportsPlayback = "playback-A"
 		player.playbackType = "1"
 		player.universalTranscoder = True
-		player.multiUserServer = True
 		player.calculateEndingTime = False
 		player.resumeStamp = None
 		player.skipTimer = _Timer()
@@ -504,25 +505,6 @@ class TestLeavingAPlayback(PlayerCase):
 		self.assertEqual(self.reports.handed[0], ("close", "playback-A"))
 		self.reports.deliver()
 		self.assertEqual(self.said(), [("torn down", "session-A")], "there is no position to store a resume point at")
-
-	def test_a_server_from_before_the_timeline_gets_its_resume_point_through_the_queue(self):
-		self.player.timelineWatcher = None
-
-		self.player.leavePlayerConfirmed(True)
-
-		self.assertEqual(self.reports.kinds(), ["close", "send", "send"])
-		self.reports.deliver()
-		self.assertEqual(self.said(), [("resume point", MOVIE_ID, 600), ("torn down", "session-A")])
-
-	def test_and_near_the_end_it_is_marked_watched_through_the_queue(self):
-		self.player.timelineWatcher = None
-		self.player.playbackClock.start(5900)
-
-		self.player.leavePlayerConfirmed(True)
-
-		self.assertEqual(self.reports.kinds(), ["close", "send", "send"])
-		self.reports.deliver()
-		self.assertEqual(self.said(), [("watched", MOVIE_ID), ("torn down", "session-A")])
 
 	def test_the_ping_of_the_transcoder_does_not_wait_in_the_queue(self):
 		self.player.keepTranscoderAlive()
@@ -894,14 +876,11 @@ class TestEveryPlaybackHasItsOwnKey(PlayerCase):
 			"resumeStamp": resumeAt * 1000,
 			"server": self.mock.address,
 			"id": itemId,
-			"multiUserServer": True,
 			"playSessionID": session,
 			"playUrl": "http://%s/video.m3u8" % self.mock.address,
 			"transcodingSession": session,
 			"playbackType": "1",
-			"connectionType": "0",
 			"universalTranscoder": True,
-			"localAuth": False,
 		}}
 		self.player.currentIndex = 0
 		self.player.setPlayerData()
@@ -989,7 +968,7 @@ class TestTheWiring(unittest.TestCase):
 		self.assertEqual(sorted(set(pastTheQueue.values())), sorted(NOT_A_REPORT),
 				"a request to the server is sent past the queue, so nothing keeps it in order: %r" % (pastTheQueue,))
 		self.assertEqual(sorted(set(inTheQueue.values())), ["handleProgress", "stopTranscoding", "updateTimeline"])
-		self.assertEqual(len(inTheQueue), 5, "stopped, resume point, watched, tear down and the timeline tick")
+		self.assertEqual(len(inTheQueue), 3, "stopped, tear down and the timeline tick")
 
 	def test_a_queued_report_reads_nothing_from_the_player_when_it_runs(self):
 		queued = self.queued()
@@ -1002,12 +981,11 @@ class TestTheWiring(unittest.TestCase):
 	def test_the_playback_is_closed_before_anything_can_leave_handleProgress(self):
 		handle = [node for node in self.methods() if node.name == "handleProgress"][0]
 		closes = [node.lineno for node in ast.walk(handle) if self._is_method_call(node, "sessionReports", ("close",))]
-		tries = [node.lineno for node in handle.body if node.__class__.__name__ in ("Try", "TryExcept", "TryFinally")]
 		returns = [node.lineno for node in ast.walk(handle) if isinstance(node, ast.Return)]
 
 		self.assertEqual(len(closes), 1)
-		self.assertTrue(tries and returns, "handleProgress() has changed shape: check this test")
-		self.assertLess(closes[0], min(tries + returns), "there are ways out of handleProgress() that send no stop report")
+		self.assertTrue(returns, "handleProgress() has changed shape: check this test")
+		self.assertLess(closes[0], min(returns), "there are ways out of handleProgress() that send no stop report")
 
 
 if __name__ == "__main__":

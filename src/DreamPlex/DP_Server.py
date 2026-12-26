@@ -46,7 +46,6 @@ from .DP_PlexLibrary import PlexLibrary
 from .DP_Mappings import DPS_Mappings
 from .DP_SignIn import DPS_SignIn
 from .DP_Users import DPS_Users
-from .DP_Syncer import DPS_Syncer
 from .DPH_PlexGdm import PlexGdm
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 from .DP_ViewFactory import getGuiElements
@@ -162,6 +161,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 	def keyYellow(self):
 		serverConfig = self.getSelectedServer()
 		if serverConfig is not None:
+			from .DP_Syncer import DPS_Syncer  # only for those who sync
 			self.session.open(DPS_Syncer, "sync", serverConfig)
 
 	def keyBlue(self):
@@ -510,12 +510,17 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 		self["help"].setText(_("Loading..."))
 		runInThread(work, onDone, screen=self)
 
+	def openLibrary(self):
+		"""With the settings as they are on the screen."""
+		self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.current))
+		return self.plexInstance
+
 	def keySave(self):
 		if self.request is not None:
 			printl("still asking, leaving ...", self, "D")
 			return
 
-		plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
+		plexInstance = self.openLibrary()
 
 		usesPlexTv = self.current.connectionType.value == "2"
 
@@ -606,14 +611,10 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 
 		# as in setKeyNames(): a new server has no id yet
 		if self.useMappings and self.newmode == 0:
-			self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
-			self.ask(self.plexInstance.getServerSectionPaths, self.onSectionPathsAsked)
+			self.ask(self.openLibrary().getServerSectionPaths, self.onSectionPathsAsked)
 
 		elif self.current.localAuth.value:
-			self.plexInstance = plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
-
-			address = getIpText(self.current.ip.value)
-			self.ask(lambda: plexInstance.getPlexUserTokenForLocalServerAuthentication(address), self.onLocalTokenAsked)
+			self.ask(self.openLibrary().getPlexUserTokenForLocalServerAuthentication, self.onLocalTokenAsked)
 
 	def onSectionPathsAsked(self, serverpaths, error):
 		self.updateHelp()
@@ -641,8 +642,7 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 			return
 
 		if self.current.myplexUsername.value and self.current.myplexPassword.value:
-			self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
-			self.ask(self.plexInstance.getNewMyPlexToken, self.onTokenAsked)
+			self.ask(self.openLibrary().getNewMyPlexToken, self.onTokenAsked)
 		else:
 			self.session.openWithCallback(self.onSignedIn, DPS_SignIn)
 
@@ -682,6 +682,4 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 			return
 
 		if self.useHomeUsers and self.newmode == 0 and self.usesPlexTv():
-			serverID = self.currentId
-			plexInstance = Singleton().getPlexInstance(PlexLibrary(self.session, self.current))
-			self.session.open(DPS_Users, serverID, plexInstance)
+			self.session.open(DPS_Users, self.currentId, self.openLibrary())

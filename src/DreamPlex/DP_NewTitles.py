@@ -44,7 +44,7 @@ class NewTitles:
 
 	def __init__(self):
 		self.lastLook = {}  # address of a library: when
-		self.stopped = Event()
+		self.stopped = Event()  # each run has its own: one that was stopped may still be busy
 
 	def getSizes(self, libraryName):
 		"""@return: set of (kind, width, height) that the lists and the walls want"""
@@ -73,8 +73,8 @@ class NewTitles:
 					self.lastLook[url] = now
 					jobs.append((url, self.getSizes(libraryName)))
 		if jobs:
-			self.stopped.clear()
-			runInThread(lambda: self.work(plexInstance, jobs), self.onDone, screen=None)  # goes on when the menu is closed
+			self.stopped = stopped = Event()
+			runInThread(lambda: self.work(plexInstance, jobs, stopped), self.onDone, screen=None)  # goes on when the menu is closed
 
 	def stop(self):
 		"""A film wants the network and the disk for itself."""
@@ -85,14 +85,14 @@ class NewTitles:
 	def onDone(self, count, error):
 		printl(f"pictures of new titles: {count}, error: {error}", self, "I")
 
-	def work(self, plexInstance, jobs):
+	def work(self, plexInstance, jobs, stopped):
 		count = 0
 		for url, sizes in jobs:
 			for data in self.getTitles(plexInstance, url):
 				for kind, width, height in sorted(sizes):
 					address = pictureFiles.getUrl(data, kind, width, height)
 					target = pictureFiles.getFile(plexInstance, data, kind, width, height)
-					if self.stopped.is_set():
+					if stopped.is_set():
 						return count
 					if address and not exists(target):
 						headers = plexInstance.get_hTokenForServer(data["server"]) or {}
@@ -114,7 +114,10 @@ class NewTitles:
 		except Exception as error:  # not reachable, or no list: the next time
 			printl(f"{url}: {error}", self, "W")
 			tree = []
-		return [dict(plexInstance.getImageData(dict(x.items()), x, server), server=server) for x in list(tree)[:self.COUNT]]
+		titles = [dict(x.items(), server=server) for x in list(tree)[:self.COUNT]]
+		for data, entry in zip(titles, tree):
+			plexInstance.addImageData(data, entry, server)
+		return titles
 
 
 newTitles = NewTitles()

@@ -36,6 +36,8 @@ helpers.setup_environment()
 
 import DreamPlex.DP_PlexLibrary as library
 import DreamPlex.DP_Users as users
+import DreamPlex.DPH_ScreenHelper as screenHelper
+import DreamPlex.__common__ as common
 
 HOME, SWITCH = ("/api/home/users", "owner"), "/api/home/users/%s/switch?pin=%s"
 EVERYBODY = '<home><User id="1" title="Ann"/><User id="2" title="Ben"/><User id="3" title="Cat"/></home>'
@@ -107,9 +109,9 @@ class TestReadingTheListAgain(unittest.TestCase):
 		entries = users.DPS_UsersEntryList.__new__(users.DPS_UsersEntryList)
 		entries.location, entries.tree, built = "homeUsers", "old", []
 		entries.buildList = lambda: built.append(entries.tree)
-		self.addCleanup(setattr, users, "getXmlContent", users.getXmlContent)
+		self.addCleanup(setattr, screenHelper, "getXmlContent", screenHelper.getXmlContent)
 		for answer, expected in ((None, []), ("new", ["new"])):
-			users.getXmlContent = lambda location, tree=answer: tree
+			screenHelper.getXmlContent = lambda location, tree=answer: tree
 			entries.reload()
 			self.assertEqual(built, expected)
 		self.assertEqual(entries.tree, "new")
@@ -234,7 +236,7 @@ class TestAddingAUser(unittest.TestCase):
 
 	def test_yellow_in_a_list_that_never_had_anybody(self):
 		os.remove(self.location)
-		users.checkXmlFile(self.location)
+		common.checkXmlFile(self.location)
 		self.yellow_edits_nobody()
 
 	def test_yellow_after_the_last_one_was_deleted(self):

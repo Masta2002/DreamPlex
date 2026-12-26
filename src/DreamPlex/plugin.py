@@ -59,8 +59,8 @@ def autostart(reason, **kwargs):
 		if reason == 0:
 			initPlexServerConfig()
 		elif config.plugins.dreamplex.remoteAgent.value:
-			from .DP_Remote import stopRemoteDeamon
-			stopRemoteDeamon()
+			from .DP_Remote import stopRemoteDaemon
+			stopRemoteDaemon()
 	except Exception as error:
 		print(f"[DreamPlex] autostart failed, plugin disabled for this boot: {error}")
 		print_exc()
@@ -70,8 +70,8 @@ def sessionStart(reason, session=None, **kwargs):
 	# same reasoning as in autostart()
 	try:
 		if reason == 0 and session is not None and config.plugins.dreamplex.remoteAgent.value:
-			from .DP_Remote import startRemoteDeamon
-			startRemoteDeamon(session)
+			from .DP_Remote import startRemoteDaemon
+			startRemoteDaemon(session)
 	except Exception as error:
 		print(f"[DreamPlex] session start failed, plugin disabled for this boot: {error}")
 		print_exc()

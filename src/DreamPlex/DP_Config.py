@@ -25,7 +25,6 @@ from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
 from . import _
 
-defaultPluginFolderPath = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/")
 defaultSkinsFolderPath = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins")
 defaultLogFolderPath = "/tmp/"
 defaultCacheFolderPath = "/hdd/dreamplex/cache/"
@@ -178,11 +177,11 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].universalTranscoder = ConfigYesNo(default=True)
 
 	# old transcoder settings
-	config.plugins.dreamplex.Entries[i].quality = ConfigSelection(default="7", choices=[("0", _("64kbps, 128p, 3fps")), ("1", _("96kbps, 128p, 12fps")), ("2", _("208kbps, 160p, 15fps")), ("3", _("320kbps, 240p")), ("4", _("720kbps, 320p")), ("5", _("1.5Mbps, 480p")), ("6", _("2Mbps, 720p")), ("7", _("3Mbps, 720p")), ("8", _("4Mbps, 720p")), ("9", _("8Mbps, 1080p")), ("10", _("10Mbps, 1080p")), ("11", _("12Mbps, 1080p")), ("12", _("20Mbps, 1080p"))])
+	config.plugins.dreamplex.Entries[i].quality = ConfigSelection(default="7", choices=[("0", "64 kbps, 128p, 3fps"), ("1", "96 kbps, 128p, 12fps"), ("2", "208 kbps, 160p, 15fps"), ("3", "320 kbps, 240p"), ("4", "720 kbps, 320p"), ("5", "1.5 Mbps, 480p"), ("6", "2 Mbps, 720p"), ("7", "3 Mbps, 720p"), ("8", "4 Mbps, 720p"), ("9", "8 Mbps, 1080p"), ("10", "10 Mbps, 1080p"), ("11", "12 Mbps, 1080p"), ("12", "20 Mbps, 1080p")])
 	config.plugins.dreamplex.Entries[i].segments = ConfigInteger(default=5, limits=(1, 10))
 
 	# universal transcoder settings
-	config.plugins.dreamplex.Entries[i].uniQuality = ConfigSelection(default="3", choices=[("0", _("420x240, 320kbps")), ("1", _("576x320, 720 kbps")), ("2", _("720x480, 1,5mbps")), ("3", _("1024x768, 2mbps")), ("4", _("1280x720, 3mbps")), ("5", _("1280x720, 4mbps")), ("6", _("1920x1080, 8mbps")), ("7", _("1920x1080, 10mbps")), ("8", _("1920x1080, 12mbps")), ("9", _("1920x1080, 20mbps"))])
+	config.plugins.dreamplex.Entries[i].uniQuality = ConfigSelection(default="3", choices=[("0", "420x240, 320 kbps"), ("1", "576x320, 720 kbps"), ("2", "720x480, 1.5 Mbps"), ("3", "1024x768, 2 Mbps"), ("4", "1280x720, 3 Mbps"), ("5", "1280x720, 4 Mbps"), ("6", "1920x1080, 8 Mbps"), ("7", "1920x1080, 10 Mbps"), ("8", "1920x1080, 12 Mbps"), ("9", "1920x1080, 20 Mbps")])
 	# codec the universal transcoder should encode to. h264 is what every
 	# server and decoder handles; hevc needs a Plex Pass server with hardware
 	# encoding enabled and is silently ignored (falling back to h264) when the
@@ -191,7 +190,7 @@ def initServerEntryConfig():
 	# hevc carries the same picture in clearly less bitrate, so its ladder
 	# spends that on resolution instead: every step shows what h264 shows one
 	# or two steps higher, and the top ones go beyond 1080p
-	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", _("568x320, 320kbps")), ("1", _("720x480, 720 kbps")), ("2", _("1280x720, 1,5mbps")), ("3", _("1280x720, 2mbps")), ("4", _("1920x1080, 3mbps")), ("5", _("1920x1080, 4mbps")), ("6", _("2560x1440, 8mbps"))])
+	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", "568x320, 320 kbps"), ("1", "720x480, 720 kbps"), ("2", "1280x720, 1.5 Mbps"), ("3", "1280x720, 2 Mbps"), ("4", "1920x1080, 3 Mbps"), ("5", "1920x1080, 4 Mbps"), ("6", "2560x1440, 8 Mbps")])
 
 	# DIRECT REMOTE
 	config.plugins.dreamplex.Entries[i].smbUser = ConfigText(visible_width=50, fixed_size=False)

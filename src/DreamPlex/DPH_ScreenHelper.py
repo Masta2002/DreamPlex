@@ -20,24 +20,23 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from os.path import join
+from xml.etree.ElementTree import SubElement
+
 from enigma import RT_HALIGN_LEFT, RT_VALIGN_CENTER, eListboxPythonMultiContent, eSize, eTimer, gFont, getDesktop
 
-from Components.config import config
+from skin import parseColor
 from Components.ActionMap import HelpableActionMap
+from Components.config import NumericalTextInput, config
+from Components.Label import Label, MultiColorLabel
 from Components.MenuList import MenuList
 from Components.VideoWindow import VideoWindow
-from Components.Label import Label
-from Components.Label import MultiColorLabel
-from Components.config import NumericalTextInput
-
 from Screens.Screen import Screen
 
-from skin import parseColor
-
-from .DPH_Singleton import Singleton
+from . import _
+from .__common__ import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
 from .DP_ViewFactory import translateValues
-
-from .__common__ import printl2 as printl, addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor
+from .DPH_Singleton import Singleton
 
 
 class DPH_ScreenHelper:
@@ -440,3 +439,62 @@ class DPH_RowList(MenuList):
 		for left, width, text in columns:
 			row.append((eListboxPythonMultiContent.TYPE_TEXT, int(left * self.scale), 0, int(width * self.scale), int(self.ROW_HEIGHT * self.scale), 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(text)))
 		return row
+
+
+class DPH_StoredRows(DPH_RowList):
+	"""Rows that belong to one server, from a file in the folder of the settings: <server id="0"><user .../></server>"""
+
+	FILE = ROW = ""  # name of the file, name of the elements
+
+	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
+		self.serverID = serverID
+		self.tree = tree
+		DPH_RowList.__init__(self, menuList, enableWrapAround)
+		self.location = self.getLocation()
+
+	@classmethod
+	def getLocation(cls):
+		return join(config.plugins.dreamplex.configfolderpath.value, cls.FILE)
+
+	def getColumns(self, element):
+		"""@return: see getRow()"""
+		raise NotImplementedError
+
+	def buildList(self):
+		server = self.getServer(self.tree)
+		self.list = [self.getRow(x, *self.getColumns(x)) for x in (server.findall(self.ROW) if server is not None else ())]
+		self.l.setList(self.list)
+		self.moveToIndex(0)
+
+	def reload(self):
+		tree = getXmlContent(self.location)
+		if tree is not None:  # else the list stays as it is
+			self.tree = tree
+			self.buildList()
+
+	def getServer(self, tree):
+		return next((x for x in tree.findall("server") if str(x.get("id")) == str(self.serverID)), None)
+
+	def change(self, rowId, values=None):
+		"""
+		Raises OSError if the file cannot be read or written.
+
+		@param rowId: the row to delete or to replace. None: a new one with the next number
+		@param values: dict of a new row
+		"""
+		tree = getXmlContent(self.location)
+		if tree is None:
+			raise OSError(_("This file cannot be read:\n%s") % self.location)
+
+		server = self.getServer(tree)
+		if server is None:
+			server = SubElement(tree, "server", {"id": str(self.serverID)})
+		rows = server.findall(self.ROW)
+		for row in rows:
+			if row.get("id") == str(rowId):
+				server.remove(row)
+		if values is not None:
+			if rowId is None:
+				rowId = max((int(x.get("id")) for x in rows), default=0) + 1
+			SubElement(server, self.ROW, {"id": str(rowId), **values})
+		writeXmlContent(tree, self.location)

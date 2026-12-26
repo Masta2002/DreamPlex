@@ -124,7 +124,7 @@ class DPS_Photos(Screen):
 	def keyOk(self):
 		index = self["menu"].getSelectedIndex()
 		if index < len(self.entries):
-			url, photo = self.entries[index][1:]
+			url = self.entries[index][1]
 			if url:
 				self.path.append((self.album.url, index))
 				self.openAlbum(url)
@@ -231,16 +231,16 @@ class DPS_Photo(Screen):
 			size = self["picture"].instance.size()
 			self.picload.setPara((size.width(), size.height(), 1, 1, False, 1, "#00000000"))
 			self.decoding = self.loaded
-			if self.picload.startDecode(self.loaded) != 0:  # no picture
-				self.decoding = None
-				self.startTimer()
+			if self.picload.startDecode(self.loaded) != 0:  # refused
+				self.onDecoded()
 
 	def onDecoded(self, info=None):
 		decoded, self.decoding = self.decoding, None
 		picture = self.picload.getData()
 		if decoded == self.wanted:
-			if picture is not None:
-				self["picture"].instance.setPixmap(picture)
+			self["picture"].instance.setPixmap(picture)  # none: not the one before under this name
+			if picture is None:
+				self["text"].setText(_("Error:") + " " + _("This picture cannot be shown."))
 			self.startTimer()
 		else:  # another one was chosen meanwhile
 			self.decode()

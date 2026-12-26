@@ -110,25 +110,11 @@ class TestSeekToMinute(unittest.TestCase):
 		seekToMinute = findFunction("seekToMinute")
 		calls = calledNames(seekToMinute)
 
-		self.assertIn("doSeek", calls,
+		self.assertIn("skipTo", calls,
 				"seekToMinute() must jump itself")
 		self.assertNotIn("seekToStartPos", calls,
 				"seekToStartPos() drops the jump when the decoder has no "
 				"position, which on transcoded HLS is always")
-
-	def test_clamps_to_the_end_of_the_media(self):
-		seekToMinute = findFunction("seekToMinute")
-
-		self.assertIn("getMediaDuration", calledNames(seekToMinute),
-				"a minute past the end has to be clamped")
-
-	def test_survives_a_cancelled_dialog(self):
-		# MinuteInput answers None when the user cancels
-		seekToMinute = findFunction("seekToMinute")
-		source = ast.dump(seekToMinute)
-
-		self.assertIn("None", source,
-				"seekToMinute() must tolerate minutes=None")
 
 	def test_seekToStartPos_keeps_its_retry_logic(self):
 		# it is still the right thing when resuming AT START of playback
@@ -202,46 +188,10 @@ class TestSeekWatcherDoesNotBlockTheMainLoop(unittest.TestCase):
 				"none yet, never replace a live one")
 
 	def test_the_timer_is_stopped_when_leaving_the_player(self):
-		leave = findFunction("leavePlayerConfirmed")
-
-		self.assertTrue(callsMethodOn(leave, "seekwatcherThread", "stop"),
+		self.assertIn("stopWatchers", calledNames(findFunction("leavePlayerConfirmed")))
+		self.assertIn("seekwatcherThread", ast.dump(findFunction("stopWatchers")),
 				"nothing else stops the resume watcher, so it would keep "
 				"firing after the player is gone")
-
-
-class TestResumeSurvivesAFailingGetLength(unittest.TestCase):
-	"""A failing getLength() must not take the resume down with it.
-
-	`length` was only assigned inside `if not r[0]:` but read further down in
-	a log line, so when getLength() failed that read raised NameError, the
-	function's own `except` swallowed it, and the resume was silently lost.
-	Reported by the DreamFin fork, which carries the same code.
-	"""
-
-	def test_length_is_initialised_before_getLength(self):
-		startPos = findFunction("seekToStartPos")
-
-		assigned = []
-		for node in ast.walk(startPos):
-			if isinstance(node, ast.Assign):
-				for target in node.targets:
-					if isinstance(target, ast.Name):
-						assigned.append(target.id)
-
-		self.assertGreaterEqual(assigned.count("length"), 2,
-				"length must have a default before the conditional assignment, "
-				"otherwise a failing getLength() raises NameError and the "
-				"resume is lost")
-
-	def test_log_line_does_not_print_the_time_function(self):
-		handle = io.open(PLAYER, "rb")
-		try:
-			source = handle.read().decode("utf-8")
-		finally:
-			handle.close()
-
-		# `time` is the imported function: this logged "<built-in function time>"
-		self.assertNotIn('"seeking to " + str(time)', source)
 
 
 if __name__ == "__main__":

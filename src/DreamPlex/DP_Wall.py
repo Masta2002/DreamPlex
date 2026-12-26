@@ -763,7 +763,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		plexInstance = Singleton().getPlexInstance()
 		data = self.entry[1]
 		url = f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}"
-		options = plexInstance.getMediaOptionsToPlay(data["ratingKey"], url, False, myType="Video", loadExtraData=True)[1]
+		options = plexInstance.getMediaOptionsToPlay(data["ratingKey"], url, myType="Video", loadExtraData=True)[1]
 		rows = [(x[1] or _("Trailer"), lambda extra=x: self.playExtra(extra), None) for x in options]
 		if youTube.isInstalled():
 			rows.append((_("Search a trailer on YouTube"), lambda: YouTubeTrailer(self.session).open(data), None))

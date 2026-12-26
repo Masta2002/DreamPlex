@@ -72,7 +72,7 @@ class StoredFiles:
 	def delete(self, files):
 		"""@return: how many could not be deleted"""
 		failed = 0
-		for path, size in files:
+		for path, x in files:
 			try:
 				remove(path)
 			except FileNotFoundError:

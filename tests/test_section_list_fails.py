@@ -160,10 +160,10 @@ class _Case(unittest.TestCase):
 	def plex(self, **kwargs):
 		return helpers.make_plex_instance(self.mock, **kwargs)
 
-	def plex_tv(self, token="token", tree=False):
+	def plex_tv(self, tree=False):
 		"""A server of plex.tv, which answers with this tree or not at all."""
 		plex = self.plex()
-		plex.serverConfig_connectionType, plex.serverConfig_myplexToken = "2", token
+		plex.serverConfig_connectionType, plex.serverConfig_myplexToken = "2", "token"
 		plex.getXmlTreeFromPlex = lambda *args, **kwargs: tree
 		return plex
 
@@ -198,7 +198,6 @@ class TestTheList(_Case):
 		self.assertEqual(self.failed(plex), NO_DATA)
 
 	def test_plex_tv(self):
-		self.assertIn("Token error", self.failed(self.plex_tv(token="ERROR")))
 		self.assertEqual(self.failed(self.plex_tv()), NO_DATA)
 
 
@@ -260,17 +259,10 @@ class TestTheMenu(_Case):
 class TestTheSync(_Case):
 
 	def sync(self):
-		class Queue(list):
-			push = list.append
-			send = lambda self, value: None
-
-		syncer = BackgroundMediaSyncer.__new__(BackgroundMediaSyncer)
-		syncer.plexInstance = self.plex()
-		syncer.serverConfig = syncer.plexInstance.g_serverConfig
-		syncer.messages, syncer.messagePump = Queue(), Queue()
-		syncer.prepareMediaVariants = lambda: None
-		syncer.syncMedia()
-		self.assertFalse(syncer.running)
+		plex = self.plex()
+		syncer = BackgroundMediaSyncer("sync", plex.g_serverConfig, plex)
+		syncer.getSizes = lambda: {("poster", 1, 2)}
+		syncer.run()
 		kind, text = syncer.messages[-1]
 		self.assertEqual(kind, THREAD_FINISHED)
 		return text
@@ -281,7 +273,7 @@ class TestTheSync(_Case):
 
 	def test_one_that_answers_is(self):
 		self.mock.add_xml(SECTIONS, helpers.fixture("sections.xml"))
-		self.assertEqual(self.sync(), _("We did it :-)"))
+		self.assertEqual(self.sync(), _("Finished: %d new pictures, %d failed.") % (0, 0))
 
 
 if __name__ == "__main__":

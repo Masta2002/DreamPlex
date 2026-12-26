@@ -20,6 +20,7 @@ import sys
 import threading
 import types
 import unittest
+from unittest import mock
 
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
@@ -97,7 +98,7 @@ class TestRemotePlayback(unittest.TestCase):
 	def plays(self, commands):
 		self.assertEqual(list(commands), ["playMedia"])
 		self.assertEqual([entry[1]["ratingKey"] for entry in commands["playMedia"]["listViewList"]], ["7"])
-		self.assertIsNot(Singleton().getPlexInstance(), self.inUse)
+		self.assertIs(Singleton().getPlexInstance(), self.inUse, "it changes when the player opens")
 
 	def says(self, commands, expected):
 		self.assertEqual(list(commands), ["showError"])
@@ -132,7 +133,7 @@ class TestRemotePlayback(unittest.TestCase):
 				self.mock.add_xml(KEY, VIDEO)
 			del self.entries[:]
 			self.add("2", myplexToken="token")
-			self.inUse = library.PlexLibrary(None, self.entries[0])
+			self.inUse = library.PlexLibrary(self.entries[0])
 			Singleton().getPlexInstance(self.inUse)
 			address = "%s:%s" % (self.mock.host, self.mock.port)
 			self.inUse.setAccessTokenHeader(address, "browsing")
@@ -160,17 +161,18 @@ class TestRemotePlayback(unittest.TestCase):
 		# by plex.tv and by its address, in either order
 		self.mock.add_xml(KEY, VIDEO)
 		self.plextv.answers[("/pms/servers", "token")] = "<MediaContainer/>"
-		real = remote.PlexLibrary.getMixedContentFromSection
-		self.addCleanup(setattr, remote.PlexLibrary, "getMixedContentFromSection", real)
-		remote.PlexLibrary.getMixedContentFromSection = lambda plex, *args, **kwargs: (
+		real = library.PlexLibrary.getMixedContentFromSection
+		self.addCleanup(setattr, library.PlexLibrary, "getMixedContentFromSection", real)
+		library.PlexLibrary.getMixedContentFromSection = lambda plex, *args, **kwargs: (
 			([], {}) if plex.serverConfig_connectionType == "2" else real(plex, *args, **kwargs))
 		for order in ("20", "02"):
 			del self.entries[:]
 			for connectionType in order:
 				self.add(connectionType, myplexToken="token")
 			Singleton().getPlexInstance(self.inUse)
-			self.plays(self.play())
-			self.assertEqual(Singleton().getPlexInstance().serverConfig_connectionType, "0")
+			commands = self.play()
+			self.plays(commands)
+			self.assertEqual(commands["playMedia"]["plexInstance"].serverConfig_connectionType, "0")
 
 	def test_no_server_of_ours(self):
 		self.add("0").machineIdentifier.value = "another"
@@ -210,6 +212,8 @@ class _Player(object):
 class _Session(object):
 	"""A screen closes on the next turn of the main loop, as in the images."""
 
+	in_exec = True
+
 	def __init__(self):
 		self.current_dialog, self.closed, self.zapped, self.nav = object(), [], [], self
 
@@ -235,11 +239,20 @@ class _Standby(object):
 	@classmethod
 	def Power(cls):
 		cls.woken += 1
+		cls.inStandby = None
 
 
 class _WithTheMainLoop(unittest.TestCase):
 	"""DP_Remote.py needs the player, which can not be imported offline: its
 	code runs here with the player of above in its place."""
+
+	def stub(self, name, **values):
+		"""A module that is imported when it is needed."""
+		module = types.ModuleType(f"DreamPlex.{name}")
+		module.__dict__.update(values)
+		patch = mock.patch.dict(sys.modules, {module.__name__: module})
+		patch.start()
+		self.addCleanup(patch.stop)
 
 	def setUp(self):
 		path = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Remote.py")
@@ -255,24 +268,24 @@ class _WithTheMainLoop(unittest.TestCase):
 		class Notifications(object):
 			AddNotification = staticmethod(lambda screen, text, **kwargs: self.shown.append(text))
 
-		self.scope = {"DP_Player": _Player, "Standby": _Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None, "eTimer": None, "HttpDeamon": None}
+		self.library = object()
+		self.addCleanup(Singleton().getPlexInstance, Singleton().getPlexInstance())
+		Singleton().getPlexInstance(self.library)
+		self.scope = {"Singleton": Singleton, "Standby": _Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None, "eTimer": None, "HttpDaemon": None}
 		exec(compile(tree, path, "exec"), self.scope)
-		self.scope["startPlayback"].__globals__["globalvars"].global_session = self.session
+		self.scope["startPlayback"].__globals__["globalvars"].session = self.session
 
-		environment = types.ModuleType("DreamPlex.DP_Environment")
-		environment.environment = types.SimpleNamespace(open=lambda: None)
 		self.scope["__name__"], self.scope["__package__"] = "DreamPlex.DP_Remote", "DreamPlex"
-		before = sys.modules.get("DreamPlex.DP_Environment")
-		sys.modules["DreamPlex.DP_Environment"] = environment
-		self.addCleanup(lambda: sys.modules.pop("DreamPlex.DP_Environment") if before is None else sys.modules.__setitem__("DreamPlex.DP_Environment", before))
+		self.stub("DP_Environment", environment=types.SimpleNamespace(open=lambda: None))
+		self.stub("DP_Player", DP_Player=_Player)
 
 	def tell(self, command, **data):
 		data["command"] = command
-		self.scope["globalvars"].HttpDeamonThread = types.SimpleNamespace(PlayerData=types.SimpleNamespace(pop=lambda: (data,)))
+		self.scope["globalvars"].daemon = types.SimpleNamespace(commands=[data])
 		self.scope["gotThreadMsg"](None)
 
 	def send(self, key):
-		self.tell("playMedia", currentKey=key, listViewList=[key], currentIndex=0, libraryName="Mixed", autoPlayMode=False, resumeMode=False, playbackMode="0", forceResume=False, subtitleData=None)
+		self.tell("playMedia", currentKey=key, listViewList=[key], currentIndex=0, libraryName="Mixed", autoPlayMode=False, resumeMode=False, playbackMode="0", startOffset=0, subtitleData=None, plexInstance=f"library of {key}")
 		self.session.turn()
 
 	def playing(self):
@@ -331,9 +344,33 @@ class TestTheCommands(_WithTheMainLoop):
 
 	def test_stop_brings_live_tv_back(self):
 		self.send("a")
+		self.assertEqual(Singleton().getPlexInstance(), "library of a")
 		self.tell("stop")
 		self.session.turn()
 		self.assertEqual((self.playing(), self.session.zapped), (None, ["live tv"]))
+		self.assertIs(Singleton().getPlexInstance(), self.library, "the screens below go on with their own")
+
+	def test_a_title_waits_until_the_standby_screen_is_gone(self):
+		"""enigma2 crashes if a screen is opened while the one on top still closes."""
+		timers = []
+
+		class Timer(object):
+			def __init__(self):
+				self.callback = []
+				timers.append(self)
+
+			def start(self, ms, singleShot):
+				pass
+
+		self.scope["eTimer"] = Timer
+		self.session.in_exec = False
+		self.send("a")
+		self.assertIsNone(self.playing())
+		timers[0].callback[0]()
+		self.assertIsNone(self.playing())
+		self.session.in_exec = True
+		timers[0].callback[0]()
+		self.assertEqual((self.playing(), len(timers)), ("a", 1))
 
 
 class TestTheAnswers(unittest.TestCase):
@@ -408,7 +445,7 @@ class TestTheSubscribers(unittest.TestCase):
 		for second in range(40):
 			self.manager.updateCommandID("a", str(second))
 			self.manager.notify(self.manager.session.current_dialog.getPlayer())
-		self.assertEqual(list(self.manager.getSubscribersList()), ["a"])
+		self.assertEqual(list(self.manager.subscribers), ["a"])
 
 	def test_the_end_of_a_title_is_told_once(self):
 		self.manager.removeSubscriber("b")

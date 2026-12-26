@@ -161,7 +161,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			currentHomeUser = self.g_serverConfig.myplexCurrentHomeUser.value
 			if currentHomeUser != "":
 				self["text_HomeUser"].setText(self.g_serverConfig.myplexCurrentHomeUser.value)
-				self.plexInstance.setAccessTokenHeader(self.plexInstance.g_currentServer, self.g_serverConfig.myplexCurrentHomeUserAccessToken.value)
+				accessToken = self.g_serverConfig.myplexCurrentHomeUserAccessToken.value
+				if self.plexInstance.serverConfig_connectionType == "2":  # plex.tv tells which libraries are for this user
+					self.plexInstance.serverConfig_myplexToken = accessToken
+				self.plexInstance.setAccessTokenHeader(str(self.plexInstance.g_currentServer), accessToken)
 			else:
 				self["text_HomeUser"].setText(self.g_serverConfig.myplexTokenUsername.value)
 
@@ -270,14 +273,18 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			if xmlResponse is False:
 				return None, plexInstance.getLastErrorMessage()
 
-			entryData = (dict(xmlResponse.items()))
-			myId = entryData['id']
-			token = entryData['authenticationToken']
-			title = entryData['title']
+			entryData = dict(xmlResponse.items())
+			myId = entryData["id"]
+			token = entryData["authenticationToken"]
+			title = entryData["title"]
 
 			# asked as the new user. The library itself goes on as the old one
-			# until everything is here
-			accessToken = plexInstance.getPlexUserTokenForLocalServerAuthentication(plexInstance.g_host, token)
+			# until everything is here. With plex.tv each of its servers has
+			# a token of its own, they come with the libraries
+			if plexInstance.serverConfig_connectionType == "2":
+				accessToken = token
+			else:
+				accessToken = plexInstance.getPlexUserTokenForLocalServerAuthentication(token)
 			if not accessToken:
 				return None, None
 
@@ -314,7 +321,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.g_serverConfig.myplexCurrentHomeUserId.value = myId
 			self.g_serverConfig.save()
 
-			self.plexInstance.setAccessTokenHeader(self.plexInstance.g_currentServer, accessToken)
+			self.plexInstance.setAccessTokenHeader(str(self.plexInstance.g_currentServer), accessToken)
 
 			self["text_HomeUser"].setText(title)
 			self.userIsRequired = False

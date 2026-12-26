@@ -26,25 +26,22 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
 MA 02110-1301, USA.
 """
 import socket
-import struct
-import threading
+from threading import Event, Thread
 from time import sleep
-from urllib.request import urlopen
 
 from Components.config import config
 
-from .__common__ import printl2 as printl, getUUID, getBoxInformation, getVersion, getMyIp
+from .__common__ import getBoxInformation, getMyIp, getUUID, getVersion, printl2 as printl
 
 
 class PlexGdm:
 	# line of the answer of a server: what it is called here
-	FIELDS = {"Content-Type": "content-type", "Resource-Identifier": "uuid", "Name": "serverName", "Port": "port", "Updated-At": "updated", "Version": "version", "Server-Class": "class"}
+	FIELDS = {"Name": "serverName", "Port": "port"}
 
 	def __init__(self):
 		self.discover_message = 'M-SEARCH * HTTP/1.0'
 		self.client_header = '* HTTP/1.0'
 		self.client_data = None
-		self.client_id = None
 
 		self._multicast_address = '239.0.0.250'
 		self.discover_group = (self._multicast_address, 32414)
@@ -58,23 +55,21 @@ class PlexGdm:
 		self._registration_is_running = False
 
 		self.discovery_complete = False
-		self.client_registered = False
-		self.discoveryStopped = threading.Event()
+		self.discoveryStopped = Event()
 
 	def setClientDetails(self):
-		gBoxType = getBoxInformation()
-		self.client_id = str(getUUID())
-
-		self.client_data = "Content-Type: plex/media-player\n"
-		self.client_data += f"Resource-Identifier: {self.client_id}\n"
-		self.client_data += f"Name: {config.plugins.dreamplex.boxName.value}\n"
-		self.client_data += f"Port: {config.plugins.dreamplex.remotePort.value}\n"
-		self.client_data += f"Product: {gBoxType[1]} ({getMyIp()})\n"
-		self.client_data += f"Version: {getVersion()}\n"
-		self.client_data += "Protocol: plex\n"
-		self.client_data += "Protocol-Version: 1\n"
-		self.client_data += "Protocol-Capabilities: playback, navigation\n"
-		self.client_data += "Device-Class: stb\n"
+		self.client_data = "".join(f"{x}: {y}\n" for x, y in (
+			("Content-Type", "plex/media-player"),
+			("Resource-Identifier", getUUID()),
+			("Name", config.plugins.dreamplex.boxName.value),
+			("Port", config.plugins.dreamplex.remotePort.value),
+			("Product", f"{getBoxInformation()[1]} ({getMyIp()})"),
+			("Version", getVersion()),
+			("Protocol", "plex"),
+			("Protocol-Version", "1"),
+			("Protocol-Capabilities", "playback, navigation"),
+			("Device-Class", "stb")
+		))
 
 	def client_update(self):
 		with socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP) as update_sock:
@@ -103,13 +98,11 @@ class PlexGdm:
 
 				if b"M-SEARCH * HTTP/1." in data:
 					self.sendTo(update_sock, f"HTTP/1.0 200 OK\n{self.client_data}", addr)
-					self.client_registered = True
 
 			printl("Client Update loop stopped", self, "D")
 
 			# when we are finished, then send a final goodbye message to deregister cleanly
 			self.sendTo(update_sock, f"BYE {self.client_header}\n{self.client_data}", self.client_register_group)
-			self.client_registered = False
 
 	def sendTo(self, sock, text, address):
 		printl(f"Sending registration data to {address}: {text}", self, "D")
@@ -117,35 +110,6 @@ class PlexGdm:
 			sock.sendto(text.encode(), address)
 		except OSError as e:
 			printl(f"Error: Unable to send registration data: {e}", self, "W")
-
-	def check_client_registration(self):
-		if self.client_registered and self.discovery_complete:
-
-			if not self.server_list:
-				printl("Server list is empty. Unable to check", self, "D")
-
-				return False
-
-			try:
-				media_server = self.server_list[0]['server']
-				media_port = self.server_list[0]['port']
-
-				printl(f"Checking server [{media_server}] on port [{media_port}]", self, "D")
-				with urlopen(f"http://{media_server}:{media_port}/clients", timeout=5) as answer:
-					client_result = answer.read().decode("utf-8", "replace")
-				if self.client_id in client_result:
-					printl("Client registration successful", self, "D")
-					printl(f"Client data is: {client_result}", self, "D")
-
-					return True
-				else:
-					printl("Client registration not found", self, "D")
-					printl(f"Client data is: {client_result}", self, "D")
-
-			except Exception as e:
-				printl(f"Unable to check status: {e}", self, "D")
-
-		return False
 
 	def getServerList(self):
 		return self.server_list
@@ -158,7 +122,7 @@ class PlexGdm:
 				sock.settimeout(0.6)
 
 				# Set the time-to-live for messages to 1 for local network
-				sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, struct.pack('b', 1))
+				sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
 
 				printl(f"Sending discovery messages: {self.discover_message}", self, "D")
 				sock.sendto(self.discover_message.encode(), self.discover_group)
@@ -180,7 +144,7 @@ class PlexGdm:
 		printl(f"Servers discovered: {[x.get('serverName') for x in self.server_list]}", self, "D")
 
 	def getServer(self, address, text):
-		server = {'server': address, 'discovery': "auto", 'owned': '1', 'master': 1, 'role': 'master', 'class': None}
+		server = {"server": address}
 		for line in text.split('\n'):
 			name, separator, value = line.partition(':')
 			if name.strip() in self.FIELDS:
@@ -220,7 +184,7 @@ class PlexGdm:
 			printl("Discovery starting up", self, "D")
 			self._discovery_is_running = True
 			self.discoveryStopped.clear()
-			self.discover_t = threading.Thread(target=self.run_discovery_loop, daemon=daemon)
+			self.discover_t = Thread(target=self.run_discovery_loop, daemon=daemon)
 			self.discover_t.start()
 		else:
 			printl("Discovery already running", self, "D")
@@ -229,7 +193,7 @@ class PlexGdm:
 		if not self._registration_is_running:
 			printl("Registration starting up", self, "D")
 			self._registration_is_running = True
-			self.register_t = threading.Thread(target=self.client_update, daemon=daemon)
+			self.register_t = Thread(target=self.client_update, daemon=daemon)
 			self.register_t.start()
 		else:
 			printl("Registration already running", self, "D")
