@@ -27,6 +27,7 @@ You should have received a copy of the GNU General Public License
 #noinspection PyUnresolvedReferences
 from enigma import ePythonMessagePump
 
+from shlex import quote
 from threading import Thread
 from threading import Lock
 from time import sleep
@@ -762,7 +763,7 @@ class BackgroundMediaSyncer(Thread):
 			resolutionString = "*1280x720_v2.jpg"
 			searchString = "1280x720_v2.jpg"
 
-		self.count = len(glob.glob1(config.plugins.dreamplex.mediafolderpath.value, resolutionString))
+		self.count = len(glob.glob(resolutionString, root_dir=config.plugins.dreamplex.mediafolderpath.value))
 
 		msg_text = _("\n\nFiles found: ") + str(self.count)
 		self.messages.push((THREAD_WORKING, msg_text))
@@ -772,7 +773,7 @@ class BackgroundMediaSyncer(Thread):
 
 		if int(self.count) > 0:
 			self.currentIndex = 0
-			for myFile in glob.glob1(config.plugins.dreamplex.mediafolderpath.value, resolutionString):
+			for myFile in glob.glob(resolutionString, root_dir=config.plugins.dreamplex.mediafolderpath.value):
 				sleep(0.2)
 				self.currentIndex += 1
 				if self.cancel:
@@ -839,9 +840,9 @@ class BackgroundMediaSyncer(Thread):
 							printl(f"started rendering : {videoLocation}", self, "D")
 
 							if self.resolution != "HD":
-								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
+								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {quote(imageLocation)} | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o {quote(videoLocation)}"
 							else:
-								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
+								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {quote(imageLocation)} | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o {quote(videoLocation)}"
 
 							printl(f"cmd: {cmd}", self, "D")
 
@@ -1133,7 +1134,6 @@ class BackgroundMediaSyncer(Thread):
 			self.messagePump.send(0)
 
 			for variant in self.backdropVariants:
-				sleep(0.2)
 				# interupt if needed
 				if self.cancel:
 					break
@@ -1239,6 +1239,7 @@ class BackgroundMediaSyncer(Thread):
 		printl("starting download", self, "D")
 		try:
 			self.retrieveToFile(download_url, location)
+			sleep(0.1)  # leaves the server and the receiver some air
 
 			msg_text = _("... success")
 			self.messages.push((THREAD_WORKING, msg_text))

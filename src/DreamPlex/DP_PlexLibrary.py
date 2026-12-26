@@ -33,7 +33,7 @@ import traceback
 import pickle
 
 from http.client import HTTPConnection, HTTPSConnection
-from os.path import isfile
+from os.path import isfile, join
 from unicodedata import normalize
 from urllib.parse import quote_plus, unquote, urljoin
 from urllib.request import urlopen, Request
@@ -64,6 +64,8 @@ seed()
 #===============================================================================
 DEFAULT_PORT = "32400"
 PLEXTV_SERVER = "plex.tv"
+SOUND_TO_CONVERT = ("dca", "dca-ma", "dts", "truehd", "mlp")
+SOUND_ONLY_PROFILE = "add-transcode-target(type=videoProfile&context=streaming&protocol=hls&container=mpegts&videoCodec=h264,hevc,mpeg2video&audioCodec=ac3,eac3,aac&replace=true)"
 CONNECT_TIMEOUT = 15
 ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
 
@@ -558,13 +560,9 @@ class PlexLibrary(Screen):
 						fullList.append((entryName, Plugin.MENU_FILTER, "musicEntry", entryData))
 
 					elif entryData.get('type') == 'photo':
-						printl("_MODE_PHOTOS detected but excluded", self, "D")
-						# if (myFilter is not None) and (myFilter != "photos"):
-						# 	continue
-						# if self.g_useFilterSections:
-						# 	fullList.append((entryName, Plugin.MENU_FILTER, "pictureEntry", entryData))
-						# else:
-						# 	fullList.append((_(entryData.get('title').encode('utf-8')), getPlugin("pictures", Plugin.MENU_PICTURES), "movieEntry", entryData))
+						if myFilter is None:
+							entryData["contentUrl"] = self.getContentUrl(entryData["address"], f"{entryData['path'].removesuffix('/all')}/all")
+							fullList.append((entryName, getPlugin("pictures", Plugin.MENU_PICTURES), "pictureEntry", entryData))
 
 					else:
 						raise Exception("we should not be here")
@@ -589,6 +587,10 @@ class PlexLibrary(Screen):
 					recentlyAdded["nextViewMode"] = "mixed"
 					#mh //fullList.append((_("New"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", recentlyAdded))
 					fullList.insert(1, (_("New"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", recentlyAdded))
+
+					if myFilter is None:
+						playlists = {"type": "playlist", "contentUrl": self.getContentUrl(entryData["address"], "/playlists")}
+						fullList.append((_("Playlists"), Plugin.MENU_FILTER, "showFilter", playlists))
 
 					if config.plugins.dreamplex.useCache.value:
 						self.saveSectionCache()
@@ -681,6 +683,12 @@ class PlexLibrary(Screen):
 			printl("we have a type ...", self, "D")
 			self.type = incomingEntryData["type"]
 
+		if incomingEntryData.get("localMenu"):
+			return self.getSynthesizedSectionFilter(incomingEntryData)
+
+		if incomingEntryData.get("type") == "playlist":
+			return self.getPlaylists(incomingEntryData["contentUrl"])
+
 		fullList = []
 		# get xml from url
 		tree = self.getXmlTreeFromUrl(incomingEntryData["contentUrl"])
@@ -728,6 +736,8 @@ class PlexLibrary(Screen):
 			if fastKey:
 				server = self.getServerFromURL(incomingEntryData["contentUrl"])
 				entryData["contentUrl"] = f"{self.http}://{server}{fastKey}"
+			elif str(entryData.get("key", "")).startswith("/"):  # a collection
+				entryData["contentUrl"] = f"{self.http}://{self.getServerFromURL(incomingEntryData['contentUrl'])}{entryData['key']}"
 			else:
 				entryData["contentUrl"] = f"{incomingEntryData['contentUrl']}/{entryData['key']}"
 
@@ -802,9 +812,12 @@ class PlexLibrary(Screen):
 				(_("Recently Added"), "recentlyAdded", None, None),
 				(_("Recently Released"), "newest", None, None),
 				(_("On Deck"), "onDeck", None, None),
+				(_("Collections"), "collections", "secondary", None),
 				(_("By Genre"), "genre", "secondary", None),
 				(_("By Year"), "year", "secondary", None),
 				(_("By Decade"), "decade", "secondary", None),
+				(_("More filters..."), "moreFilters", "menu", None),
+				(_("Sorted by..."), "sortedBy", "menu", None),
 				(_("Search..."), "search?type=1", "prompt", None),
 			]
 
@@ -819,8 +832,11 @@ class PlexLibrary(Screen):
 				(_("Unwatched"), "all?unwatched=1", None, None),
 				(_("Recently Added"), "recentlyAdded", None, None),
 				(_("On Deck"), "onDeck", None, None),
+				(_("Collections"), "collections", "secondary", None),
 				(_("By Genre"), "genre", "secondary", None),
 				(_("By Year"), "year", "secondary", None),
+				(_("More filters..."), "moreFilters", "menu", None),
+				(_("Sorted by..."), "sortedBy", "menu", None),
 				(_("Search..."), "search?type=2", "prompt", None),
 			]
 
@@ -841,6 +857,9 @@ class PlexLibrary(Screen):
 			printl("", self, "C")
 			return []
 
+		if incomingEntryData.get("localMenu"):
+			menu = self.getLocalMenu(incomingEntryData["localMenu"], sectionType)
+
 		fullList = []
 		for title, key, kind, extraData in menu:
 			entryData = {
@@ -848,7 +867,7 @@ class PlexLibrary(Screen):
 				"key": key,
 				"type": sectionType,
 				"contentUrl": f"{rootUrl}/{key}",
-				"hasSecondaryTag": kind == "secondary",
+				"hasSecondaryTag": kind in ("secondary", "menu"),
 				"hasPromptTag": kind == "prompt",
 				"synthesized": True,
 			}
@@ -856,7 +875,10 @@ class PlexLibrary(Screen):
 			if extraData:
 				entryData.update(extraData)
 
-			if kind == "secondary":
+			if kind == "menu":  # built here, the server is not asked
+				entryData.update({"contentUrl": rootUrl, "localMenu": key})
+
+			if kind in ("secondary", "menu"):
 				fullList.append((title, Plugin.MENU_FILTER, "showFilter", entryData))
 			else:
 				if config.plugins.dreamplex.useCache.value:
@@ -873,6 +895,57 @@ class PlexLibrary(Screen):
 			printl(f"synthesized entryData: {entryData}", self, "D")
 
 		printl("", self, "C")
+		return fullList
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def getLocalMenu(self, name, sectionType):
+		"""The second page of the menu of a section, in the form of the first one."""
+		if name == "sortedBy":
+			menu = [
+				(_("Recently watched"), "all?sort=lastViewedAt:desc", None, None),
+				(_("Rating"), "all?sort=rating:desc", None, None),
+				(_("Date of release, newest first"), "all?sort=originallyAvailableAt:desc", None, None),
+				(_("Date of release, oldest first"), "all?sort=originallyAvailableAt:asc", None, None),
+				(_("Date added"), "all?sort=addedAt:desc", None, None),
+				(_("Random"), "all?sort=random", None, None),
+			]
+			if sectionType == "movie":
+				menu.insert(4, (_("Duration"), "all?sort=duration:asc", None, None))
+		else:
+			menu = [
+				(_("By Actor"), "actor", "secondary", None),
+				(_("By Age Rating"), "contentRating", "secondary", None),
+				(_("By Studio"), "studio", "secondary", None),
+			]
+			if sectionType == "movie":
+				menu[1:1] = [(_("By Director"), "director", "secondary", None), (_("By Country"), "country", "secondary", None)]
+				menu.append((_("By Resolution"), "resolution", "secondary", None))
+				menu.append((_("Partly watched"), "all?inProgress=1", None, None))
+		return menu
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def getPlaylists(self, contentUrl):
+		"""Playlists of all libraries, each opens as a mixed list or as tracks."""
+		server = self.getServerFromURL(contentUrl)
+		fullList = []
+		for entry in self.getXmlTreeFromUrl(contentUrl).findall("Playlist"):
+			entryData = dict(entry.items())
+			isMusic = entryData.get("playlistType") == "audio"
+			entryData.update({
+				"contentUrl": f"{self.http}://{server}{entryData['key']}",
+				"type": "artist" if isMusic else "movie",
+				"key": "playlist",
+				"nextViewMode": "ShowTracks" if isMusic else "mixed",
+				"currentViewMode": "ShowTracks" if isMusic else "movie",
+			})
+			plugin = getPlugin("music", Plugin.MENU_MUSIC) if isMusic else getPlugin("mixed", Plugin.MENU_MIXED)
+			fullList.append((entryData["title"], plugin, "musicEntry" if isMusic else "mixedEntry", entryData))
+		if not fullList:
+			self.lastError = self.lastError or _("There is no playlist on this server.")
 		return fullList
 
 	#===========================================================================
@@ -1849,7 +1922,7 @@ class PlexLibrary(Screen):
 		# whatever comes of it: the server may not ask for a token at home
 		self.signIn()
 
-		currentUrl = url
+		currentUrl = url if "://" in url else f"{self.http}://{url}"
 		redirectsLeft = 3
 		server = self.getServerFromURL(currentUrl)
 
@@ -2379,142 +2452,6 @@ class PlexLibrary(Screen):
 	#===========================================================================
 	#
 	#===========================================================================
-	def getExtraData(self, server, myId, myType, loadExtraData):
-		"""
-		Cycle through the Parts sections to find all "selected" audio and subtitle streams
-		If a stream is marked as selected=1 then we will record it in the dict
-		Any that are not, are ignored as we do not need to set them
-		We also record the media locations for playback decision later on
-		"""
-		printl("", self, "S")
-
-		tree = self.getStreamDataById(server, myId, loadExtraData)
-
-		parts = []
-		partsCount = 0
-		subtitle = {}
-		subCount = 0
-		audio = {}
-		audioCount = 0
-		external = {}
-		videoData = {}
-		mediaData = {}
-		subOffset = -1
-		audioOffset = -1
-		selectedSubOffset = -1
-		selectedAudioOffset = -1
-
-		if not tree:
-			return {}
-		else:
-			fromVideo = tree.find(myType)  # Track or Video
-
-			videoData['title'] = fromVideo.get('title', "")
-			videoData['tagline'] = fromVideo.get('tagline', "")
-			videoData['summary'] = fromVideo.get('summary', "")
-			videoData['year'] = fromVideo.get('year', "")
-			videoData['studio'] = fromVideo.get('studio', "")
-			videoData['viewOffset'] = fromVideo.get('viewOffset', 0)
-			videoData['duration'] = fromVideo.get('duration', 0)
-			videoData['contentRating'] = fromVideo.get('contentRating', "")
-
-			mediaData['audioCodec'] = fromVideo.get('audioCodec', "")
-			mediaData['videoCodec'] = fromVideo.get('videoCodec', "")
-			mediaData['videoResolution'] = fromVideo.get('videoResolution', "")
-			mediaData['videoFrameRate'] = fromVideo.get('videoFrameRate', "")
-
-			contents = "type"
-
-			if loadExtraData:
-				try:
-					extraContent = tree.find('Video/Extras')  # extra content
-					for video in extraContent.findall("Video"):
-						for media in video.findall("Media"):
-							for part in media.findall("Part"):
-								try:
-									bits = part.get('key'), f"{video.get('type')}: {video.get('title')} ({media.get('width')}x{media.get('height')})", part.get('container'), video.get("type"), video.get("duration")
-									parts.append(bits)
-									partsCount += 1
-								except Exception:
-									pass
-				except Exception:
-					pass
-			else:
-				mainContent = tree.find('Video/Media')  # main content
-				#Get the Parts info for media type and source selection
-				for part in mainContent.findall("Part"):
-					printl(f"part.attrib: {part.attrib}", self, "D")
-
-					try:
-						bits = part.get('key'), part.get('file'), part.get('container'), part.get('size'), part.get('duration')
-						parts.append(bits)
-						partsCount += 1
-					except Exception:
-						pass
-
-					if myType == "Video":
-						if self.g_streamControl == "1" or self.g_streamControl == "2":
-
-							contents = "all"
-							fromStream = part.iter('Stream')
-							printl(f"fromStream: {fromStream}", self, "D")
-							#streamType: The type of media stream/track it is (1 = video, 2 = audio, 3 = subtitle)
-
-							for bits in fromStream:
-								printl(f"bits.attrib: {bits.attrib}", self, "D")
-								stream = dict(bits.items())
-								printl(f"stream: {stream}", self, "D")
-								if stream['streamType'] == '2':  # audio
-									audioCount += 1
-									audioOffset += 1
-									try:
-										if stream['selected'] == "1":
-											printl(f"Found preferred audio id: {stream['id']}", self, "I")
-											audio = stream
-											selectedAudioOffset = audioOffset
-									except Exception:
-										pass
-
-								elif stream['streamType'] == '3':  # subtitle
-									subOffset += 1
-									try:
-										if stream['key']:
-											printl(f"Found external subtitles id : {stream['id']}", self, "I")
-											external = stream
-											external['key'] = f"{self.http}://{server}{external['key']}"
-									except Exception:
-										#Otherwise it's probably embedded
-										try:
-											if stream['selected'] == "1":
-												printl(f"Found preferred subtitles id : {stream['id']}", self, "I")
-												subCount += 1
-												subtitle = stream
-												selectedSubOffset = subOffset
-										except Exception:
-											pass
-						else:
-								printl("Stream selection is set OFF", self, "I")
-
-			streamData = {'contents': contents,
-						'audio': audio,
-						'audioCount': audioCount,
-						'subtitle': subtitle,
-						'subCount': subCount,
-						'external': external,
-						'parts': parts,
-						'partsCount': partsCount,
-						'videoData': videoData,
-						'mediaData': mediaData,
-						'subOffset': selectedSubOffset,
-						'audioOffset': selectedAudioOffset}
-
-			printl(f"streamData = {streamData}", self, "D")
-			printl("", self, "C")
-			return streamData
-
-		#===========================================================================
-	#
-	#===========================================================================
 	def getTimes(self, fromVideo):
 		"""
 		@return: the intro and the credits of a title, and its chapters, all in
@@ -2592,10 +2529,11 @@ class PlexLibrary(Screen):
 			videoData['contentRating'] = fromVideo.get('contentRating', "")
 			videoData['markers'], videoData['chapters'] = self.getTimes(fromVideo)
 
-			mediaData['audioCodec'] = fromVideo.get('audioCodec', "")
-			mediaData['videoCodec'] = fromVideo.get('videoCodec', "")
-			mediaData['videoResolution'] = fromVideo.get('videoResolution', "")
-			mediaData['videoFrameRate'] = fromVideo.get('videoFrameRate', "")
+			# the server has these at each version, not at the title
+			versions = fromVideo.findall("Media")
+			for name in ("audioCodec", "videoCodec", "videoResolution", "videoFrameRate"):
+				mediaData[name] = fromVideo.get(name) or (versions[0].get(name, "") if versions else "")
+			mediaData["audioCodecs"] = [x.get("audioCodec", "") for x in versions]
 
 			contents = "type"
 
@@ -2696,8 +2634,9 @@ class PlexLibrary(Screen):
 									try:
 										if stream['key']:
 											printl(f"Found external subtitles id : {stream['id']}", self, "I")
-											external = stream
-											external['key'] = f"{self.http}://{server}{external['key']}"
+											if stream.get("selected") == "1" or not external:
+												external = stream
+												external['key'] = f"{self.http}://{server}{external['key']}"
 									except Exception as e:
 										printl(f"Error: {e} maybe we are embedded?", self, "D")
 										try:
@@ -2825,6 +2764,7 @@ class PlexLibrary(Screen):
 
 		# set standard playurl
 		playurl = url
+		soundOnly = subtitleFile = False
 
 		foundForcedSubs = False
 		subtitleFileTemp = None
@@ -2876,9 +2816,17 @@ class PlexLibrary(Screen):
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
 			else:
-				printl("We will be playing raw stream", self, "I")
-				# token as URL parameter, and never crash on a missing one
-				playurl = self.appendTokenToUrl(url, self.server)
+				# the address of the title, before the subtitles are asked for
+				soundOnly = not isExtraData and self.isSoundToConvert()
+				if soundOnly:
+					printl("The server converts the sound", self, "I")
+					playurl = self.transcode(myId, url, soundOnly=True)
+				else:
+					printl("We will be playing raw stream", self, "I")
+					# token as URL parameter, and never crash on a missing one
+					playurl = self.appendTokenToUrl(url, self.server)
+				if not isExtraData:
+					subtitleFile = self.getSelectedSubtitleFile()
 
 		try:
 			resume = int(int(self.streams['videoData']['viewOffset']))
@@ -2912,6 +2860,8 @@ class PlexLibrary(Screen):
 		# local files never touch the server, so they get no session
 		if protocol != "file":
 			playurl = self.appendSessionToUrl(playurl)
+			if subtitleFile:  # the last part, the players take all that follows for the file
+				playurl = f"{playurl}&suburi={subtitleFile}"
 
 		playerData = {}
 		playerData["playUrl"] = playurl
@@ -2920,7 +2870,7 @@ class PlexLibrary(Screen):
 		playerData["id"] = myId
 		playerData["playSessionID"] = self.g_playSessionID
 		playerData["multiUserServer"] = self.g_multiUser
-		playerData["playbackType"] = self.serverConfig_playbackType
+		playerData["playbackType"] = "1" if soundOnly else self.serverConfig_playbackType
 		playerData["connectionType"] = self.serverConfig_connectionType
 		playerData["localAuth"] = self.serverConfig_localAuth
 		playerData["transcodingSession"] = self.g_playSessionID or self.g_sessionID
@@ -2945,7 +2895,7 @@ class PlexLibrary(Screen):
 				playerData["subtitleFileTemp"] = subtitleFileTemp
 			printl(f"mh: subtitleFileTemp={subtitleFileTemp}", self, "D")
 
-		playerData["universalTranscoder"] = self.g_serverConfig.universalTranscoder.value
+		playerData["universalTranscoder"] = soundOnly or self.g_serverConfig.universalTranscoder.value
 
 		printl(f"mh: playerData={playerData}", self, "D")
 
@@ -3729,7 +3679,46 @@ class PlexLibrary(Screen):
 	#=============================================================================
 	#
 	#=============================================================================
-	def transcode(self, myID, url):
+	def isSoundToConvert(self):
+		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
+		convertSound = getattr(self.g_serverConfig, "convertSound", None)
+		if convertSound is None or not convertSound.value:
+			return False
+		codecs = self.streams["mediaData"].get("audioCodecs", [])
+		version = self.g_selectedMediaIndex or 0
+		codec = codecs[version] if version < len(codecs) else ""
+		return codec.lower() in SOUND_TO_CONVERT
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def getSelectedSubtitleFile(self):
+		"""
+		Subtitles that are a file of their own on the server are not in the
+		stream: the player gets them next to it.
+
+		@return: the address of the local copy for the player, or None
+		"""
+		stream = self.streams["external"]
+		extension = (stream.get("codec") or stream.get("format") or "").lower()
+		result = None
+		if stream.get("selected") == "1" and extension in ("srt", "ass", "ssa", "vtt"):
+			language = "".join(x for x in stream.get("languageCode", "") if x.isalpha()) or "und"
+			target = join(config.plugins.dreamplex.playerTempPath.value, f"dreamplex_subtitle.{language}.{extension}")
+			data = self.doRequest(f"{stream['key']}?encoding=utf-8")
+			if data:
+				try:
+					with open(target, "wb") as subtitleFile:
+						subtitleFile.write(data)
+					result = f"file://{target}"
+				except OSError as e:
+					printl(f"subtitles can not be saved: {e}", self, "W")
+		return result
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def transcode(self, myID, url, soundOnly=False):
 		printl("", self, "S")
 		server = self.getServerFromURL(url)
 
@@ -3749,18 +3738,20 @@ class PlexLibrary(Screen):
 		session = self.g_playSessionID or self.g_sessionID
 
 		transcode = []
-		if self.g_serverConfig.universalTranscoder.value:
+		if soundOnly or self.g_serverConfig.universalTranscoder.value:
 			videoQuality, videoResolution, maxVideoBitrate = self.getUniversalTranscoderSettings()
+			if soundOnly:
+				videoQuality, videoResolution, maxVideoBitrate = "100", "3840x2160", "200000"
 			printl("Setting up HTTP Stream with universal transcoder", self, "I")
 			streamPath = "video/:/transcode/universal"
 			streamFile = 'start.m3u8'
-			transcode.append(f"path={quote_plus('http://127.0.0.1:32400')}{quote_plus(self.urlPath)}")
+			transcode.append(f"path={quote_plus('http://127.0.0.1:32400')}{quote_plus(self.urlPath.split('?')[0])}")
 			transcode.append(f"session={session}")
 			transcode.append("protocol=hls")
 			transcode.append("offset=0")
 			transcode.append("3g=0")
 			transcode.append("directPlay=0")
-			transcode.append("directStream=0")
+			transcode.append(f"directStream={int(soundOnly)}")  # 1 leaves the picture as it is
 			transcode.append(f"videoQuality={videoQuality}")
 			transcode.append(f"videoResolution={videoResolution}")
 			transcode.append(f"maxVideoBitrate={maxVideoBitrate}")
@@ -3790,13 +3781,14 @@ class PlexLibrary(Screen):
 			transcode.append("userAgent=")
 
 		streamParams = f"{streamPath}/{streamFile}?{'&'.join(transcode)}"
-		streamURL = f"http://{server}/{streamParams}"
+		streamURL = f"{self.http}://{server}/{streamParams}"
 		printl(f"Encoded HTTP Stream URL: {streamURL}", self, "I")
 
 		# prefetch the master playlist: the PMS spins up the transcode
 		# session and answers with the media playlist location(s)
 		req = Request(self.appendTokenToUrl(streamURL, server), headers=getPlexHeader(self.g_sessionID))
-		req.add_header('X-Plex-Client-Capabilities', self.g_capability)
+		if self.g_capability:
+			req.add_header('X-Plex-Client-Capabilities', self.g_capability)
 
 		# this request is what opens the transcode: carrying the session id
 		# is what lets the server file it under the playback the timeline
@@ -3806,9 +3798,9 @@ class PlexLibrary(Screen):
 
 		# ask for HEVC when the user enabled it: this request is the one that
 		# spins the session up, so the profile has to travel with it
-		profileExtra = self.getTranscodeProfileExtra()
+		profileExtra = SOUND_ONLY_PROFILE if soundOnly else self.getTranscodeProfileExtra()
 		if profileExtra:
-			printl("requesting HEVC output from the transcoder", self, "I")
+			printl(f"profile for the transcoder: {profileExtra}", self, "I")
 			req.add_header("X-Plex-Client-Profile-Name", "generic")
 			req.add_header("X-Plex-Client-Profile-Extra", profileExtra)
 
@@ -3835,7 +3827,7 @@ class PlexLibrary(Screen):
 				if line.startswith("http"):
 					absoluteUrl = line
 				else:
-					absoluteUrl = f"http://{server}/{streamPath}/{line}"
+					absoluteUrl = f"{self.http}://{server}/{streamPath}/{line}"
 
 				urls.append(absoluteUrl)
 				printl(f"Got: {absoluteUrl}", self, "I")

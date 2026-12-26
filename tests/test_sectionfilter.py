@@ -54,8 +54,8 @@ class TestSynthesizedMovieMenu(SectionFilterTestCase):
 
 		self.assertEqual([e[0] for e in menu],
 						["All Movies", "Unwatched", "Recently Added",
-						"Recently Released", "On Deck", "By Genre",
-						"By Year", "By Decade", "Search..."])
+						"Recently Released", "On Deck", "Collections", "By Genre",
+						"By Year", "By Decade", "More filters...", "Sorted by...", "Search..."])
 		self.assertIsNone(plex.lastError)
 
 		allMovies = self.findEntry(menu, "All Movies")
@@ -99,6 +99,43 @@ class TestSynthesizedMovieMenu(SectionFilterTestCase):
 						"http://%s/library/sections/1/all?genre=101" % self.mock.address)
 
 
+	def test_the_second_page_is_built_here(self):
+		plex = self.newPlex()
+		menu = plex.getSectionFilter(self.sectionEntryData(plex, "Movies"))
+		self.mock.reset_requests()
+		values = plex.getSectionFilter(self.findEntry(menu, "Sorted by...")[3])
+		filters = plex.getSectionFilter(self.findEntry(menu, "More filters...")[3])
+		self.assertEqual(self.mock.requests, [])
+
+		rating = self.findEntry(values, "Rating")
+		self.assertEqual((rating[2], rating[3]["contentUrl"]), ("movieEntry", "http://%s/library/sections/1/all?sort=rating:desc" % self.mock.address))
+		actor = self.findEntry(filters, "By Actor")
+		self.assertEqual((actor[1], actor[3]["contentUrl"]), (Plugin.MENU_FILTER, "http://%s/library/sections/1/actor" % self.mock.address))
+		self.assertNotIn("localMenu", actor[3])
+
+	def test_a_collection_opens_by_its_own_address(self):
+		self.mock.add_xml("/library/sections/1/collections", '<MediaContainer size="1"><Directory key="/library/collections/9/children" type="collection" title="Bond"/></MediaContainer>')
+		plex = self.newPlex()
+		menu = plex.getSectionFilter(self.sectionEntryData(plex, "Movies"))
+		bond = self.findEntry(plex.getSectionFilter(self.findEntry(menu, "Collections")[3]), "Bond")
+		self.assertEqual((bond[2], bond[3]["type"], bond[3]["contentUrl"]), ("movieEntry", "movie", "http://%s/library/collections/9/children" % self.mock.address))
+
+	def test_playlists(self):
+		self.mock.add_xml("/playlists", '<MediaContainer size="2"><Playlist key="/playlists/5/items" playlistType="video" title="Sunday"/><Playlist key="/playlists/6/items" playlistType="audio" title="Party"/></MediaContainer>')
+		plex = self.newPlex()
+		menu = plex.getAllSections()
+		values = plex.getSectionFilter(self.findEntry(menu, "Playlists")[3])
+		self.assertEqual([(x[0], x[2], x[3]["nextViewMode"], x[3]["contentUrl"]) for x in values], [
+			("Sunday", "mixedEntry", "mixed", "http://%s/playlists/5/items" % self.mock.address),
+			("Party", "musicEntry", "ShowTracks", "http://%s/playlists/6/items" % self.mock.address)])
+
+	def test_no_playlist_says_so(self):
+		self.mock.add_xml("/playlists", '<MediaContainer size="0"/>')
+		plex = self.newPlex()
+		self.assertEqual(plex.getSectionFilter({"type": "playlist", "contentUrl": "http://%s/playlists" % self.mock.address}), [])
+		self.assertEqual(plex.getLastErrorMessage(), "There is no playlist on this server.")
+
+
 class TestSynthesizedShowMenu(SectionFilterTestCase):
 	def setUp(self):
 		SectionFilterTestCase.setUp(self)
@@ -113,7 +150,8 @@ class TestSynthesizedShowMenu(SectionFilterTestCase):
 
 		self.assertEqual([e[0] for e in menu],
 						["All Shows", "Unwatched", "Recently Added",
-						"On Deck", "By Genre", "By Year", "Search..."])
+						"On Deck", "Collections", "By Genre", "By Year",
+						"More filters...", "Sorted by...", "Search..."])
 
 		allShows = self.findEntry(menu, "All Shows")
 		self.assertEqual(allShows[2], "showEntry")

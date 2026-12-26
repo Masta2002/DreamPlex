@@ -28,6 +28,7 @@ import os
 
 from os import walk
 from os.path import join
+from random import shuffle
 
 #noinspection PyUnresolvedReferences
 from enigma import eTimer
@@ -2349,6 +2350,8 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		functionList = []
 
+		if self.details is not None and self.details.get("tagType") in ("Video", "Track"):
+			functionList.append((_("Play this list in random order"), Plugin("View", fnc=self.playShuffled), ))
 		functionList.append((_("Mark media unwatched"), Plugin("View", fnc=self.markUnwatched), ))
 		functionList.append((_("Mark media watched"), Plugin("View", fnc=self.markWatched), ))
 		functionList.append((_("Initiate Library refresh"), Plugin("View", fnc=self.initiateRefresh), ))
@@ -2357,6 +2360,23 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		self.session.openWithCallback(self.displayOptionsMenuCallback, ChoiceBox, title=_("Media Functions"), list=functionList)
 
 		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def playShuffled(self):
+		from .DP_Player import DP_Player  # see onEnter()
+		titles = [x for x in self.listViewList if x[1].get("tagType") in ("Video", "Track")]
+		shuffle(titles)
+		self.session.openWithCallback(self.onShuffledClosed, DP_Player, titles, 0, self.libraryName, True, False, self.playbackMode)
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onShuffledClosed(self, stillPlaying):
+		if stillPlaying[0]:  # its position belongs to the other order, there is no way back into it
+			self.session.nav.stopService()
+		self.myCallback((False, ))
 
 	#===========================================================================
 	#

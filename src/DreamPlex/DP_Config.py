@@ -134,7 +134,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].secureConnection = ConfigYesNo()
 
 	# STREAMED
-	# no options at the moment
+	config.plugins.dreamplex.Entries[i].convertSound = ConfigYesNo()
 
 	# TRANSCODED
 	config.plugins.dreamplex.Entries[i].universalTranscoder = ConfigYesNo(default=True)

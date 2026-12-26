@@ -531,6 +531,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		self.cfglist.append(getConfigListEntry(_(" > Playback Type"), self.current.playbackType, _(" ")))
 		if self.current.playbackType.value == "0":
 			self.useMappings = False
+			self.cfglist.append(getConfigListEntry(_(" >> Convert DTS and TrueHD sound to AC3"), self.current.convertSound, _("For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is.")))
 
 		elif self.current.playbackType.value == "1":
 			self.useMappings = False

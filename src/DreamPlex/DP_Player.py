@@ -453,7 +453,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		if error is not None or not mediaOptions:
 			printl(f"could not get media options: {error}", self, "E")
-			self.session.open(MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
+			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
 
 			printl("", self, "C")
 			return
@@ -467,6 +467,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	#===========================================================
 	#
 	#===========================================================
+	def leaveAfterError(self, *answer):
+		"""Nothing plays, so an empty player is of no use."""
+		self.session.nav.stopService()
+		self.close((False, ))
+
+	#===========================================================================
+	#
+	#===========================================================================
 	def selectMedia(self, count, options, server):
 		printl("", self, "S")
 
@@ -477,7 +485,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		if not self.options:
 			response = Singleton().getPlexInstance().getLastResponse()
-			self.session.open(MessageBox, (_("Error:") + "\n%s") % response, MessageBox.TYPE_INFO)
+			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % response, MessageBox.TYPE_INFO)
 		else:
 			if count > 1:
 				printl("we have more than one playable part ...", self, "I")
@@ -556,7 +564,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		if error is not None or not playerData:
 			printl(f"could not build player data: {error}", self, "E")
-			self.session.open(MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
+			self.session.openWithCallback(self.leaveAfterError, MessageBox, (_("Error:") + "\n%s") % str(error), MessageBox.TYPE_INFO)
 
 			printl("", self, "C")
 			return
@@ -588,7 +596,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				suggestion = _("Please verify you direct local settings")
 				fallback = _("I will now try to play the file via transcode.")
 
-				self.session.openWithCallback(self.checkResume, MessageBox, _("Warning:") + f"\n{message}\n\n{locations}\n\n{suggestion}\n\n{fallback}", MessageBox.TYPE_ERROR)
+				self.session.openWithCallback(lambda *x: self.checkResume(resumeStamp), MessageBox, _("Warning:") + f"\n{message}\n\n{locations}\n\n{suggestion}\n\n{fallback}", MessageBox.TYPE_ERROR)
 			else:
 				self.checkResume(resumeStamp)
 

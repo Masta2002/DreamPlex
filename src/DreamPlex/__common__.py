@@ -496,21 +496,11 @@ def getSkinResolution():
 
 
 def revokeCacheFiles():
-	printl2("", "__common__::revokeCacheFiles", "S")
-	cachePath = config.plugins.dreamplex.cachefolderpath.value
-
-	try:
-		os.chdir(cachePath)
-		files = glob.glob('*.cache')
-		for filename in files:
+	for filename in glob.glob(os.path.join(glob.escape(config.plugins.dreamplex.cachefolderpath.value), "*.cache")):
+		try:
 			os.unlink(filename)
-
-		printl2("", "__common__::revokeCacheFiles", "C")
-
-	except Exception as ex:
-		printl2(f"Exception({type(ex)}): {ex}", "__common__::revokeCacheFiles", "E")
-
-		printl2("", "__common__::revokeCacheFiles", "C")
+		except OSError as e:
+			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
 
 #===============================================================================
 #

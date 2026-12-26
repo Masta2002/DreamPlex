@@ -171,10 +171,12 @@ class Environment:
 		from .DP_LibMovies import DP_LibMovies
 		from .DP_LibMusic import DP_LibMusic
 		from .DP_LibShows import DP_LibShows
+		from .DP_Photos import DPS_Photos
 
 		registerPlugin(Plugin(pid="movies", name=_("Movies"), start=DP_LibMovies, where=Plugin.MENU_MOVIES))
 		registerPlugin(Plugin(pid="tvshows", name=_("TV Shows"), start=DP_LibShows, where=Plugin.MENU_TVSHOWS))
 		registerPlugin(Plugin(pid="music", name=_("Music"), start=DP_LibMusic, where=Plugin.MENU_MUSIC))
+		registerPlugin(Plugin(pid="pictures", name=_("Pictures"), start=DPS_Photos, where=Plugin.MENU_PICTURES))
 		registerPlugin(Plugin(pid="mixed", name=_("Mixed"), start=DP_LibMixed, where=Plugin.MENU_MIXED))
 
 	# log

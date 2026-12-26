@@ -214,7 +214,7 @@ class DPS_Users(Screen):
 			plexInstance, username, pin = self.plexInstance, self.username, self.pin
 
 			# the one to replace. The selection can move while we wait
-			replacedId = self["content"].getCurrent()[1][7] if self.editMode else None
+			replacedId = self["content"].getCurrent()[0].get("id") if self.editMode else None
 			self.userRequest = request = object()
 
 			# two requests to plex.tv, which may be out of reach: off the main

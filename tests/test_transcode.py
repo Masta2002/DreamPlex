@@ -5,6 +5,9 @@ signature, carry the X-Plex-Token in playback URLs and never crash on
 a missing token."""
 
 import re
+import os
+import shutil
+import tempfile
 import unittest
 
 try:
@@ -131,7 +134,7 @@ class TestUniversalTranscoder(PlaybackTestCase):
 		self.assertEqual(query.get("X-Plex-Token"), ["LOCAL-TOKEN"])
 		# the universal transcoder needs the library path of the item
 		self.assertEqual(query.get("path"),
-						["http://127.0.0.1:32400/library/metadata/1001?includeMarkers=1&includeChapters=1"])
+						["http://127.0.0.1:32400/library/metadata/1001"])
 
 	def test_h264_is_the_default_and_asks_for_no_profile(self):
 		# leaving the server's own profile alone is what keeps h264 working
@@ -218,6 +221,54 @@ class TestUniversalTranscoder(PlaybackTestCase):
 		self.assertTrue(playUrl.startswith(
 			"http://%s/video/:/transcode/universal/start.m3u8?" % self.mock.address))
 		self.assertIn("&X-Plex-Token=LOCAL-TOKEN", playUrl)
+
+
+class TestTheSoundOnly(PlaybackTestCase):
+	"""A receiver plays the picture of nearly every file, but not every sound."""
+
+	M3U8_PATH = "/video/:/transcode/universal/start.m3u8"
+
+	def title(self, codec, subtitle=""):
+		self.mock.add_xml("/library/metadata/1001", '<MediaContainer size="1"><Video ratingKey="1001" key="/library/metadata/1001" type="movie" title="A film"><Media id="1" audioCodec="%s"><Part id="2" key="/library/parts/2/file.mkv" file="/film.mkv"><Stream id="1" streamType="1" codec="hevc"/>%s</Part></Media></Video></MediaContainer>' % (codec, subtitle))
+		self.mock.add_raw(self.M3U8_PATH, "application/vnd.apple.mpegurl", helpers.fixture("start.m3u8"))
+
+	def test_dts_is_converted_and_the_picture_stays(self):
+		for codec in ("dca", "DCA-MA", "truehd"):
+			self.title(codec)
+			plex = self.newPlex(playbackType="0", convertSound=True)
+			data = self.playFirstPart(plex)
+			request = self.mock.requests_for(self.M3U8_PATH)[-1]
+			self.assertEqual((request["query"]["directStream"], request["query"]["directPlay"]), (["1"], ["0"]))
+			self.assertIn("audioCodec=ac3", request["headers"]["x-plex-client-profile-extra"])
+			# the player has to end the session of the transcoder
+			self.assertEqual((data["playbackType"], data["universalTranscoder"]), ("1", True))
+			self.assertEqual(plex.serverConfig_playbackType, "0")
+
+	def test_the_others_come_as_they_are(self):
+		for codec, wanted in (("ac3", True), ("aac", True), ("", True), ("dca", False)):
+			self.title(codec)
+			data = self.playFirstPart(self.newPlex(playbackType="0", convertSound=wanted))
+			self.assertIn("/library/parts/2/file.mkv", data["playUrl"])
+			self.assertEqual(data["playbackType"], "0")
+
+	def test_subtitles_that_are_a_file_on_the_server(self):
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		path = helpers.get_config().plugins.dreamplex.playerTempPath
+		self.addCleanup(setattr, path, "value", path.value)
+		path.value = folder
+		self.mock.add_raw("/library/streams/9", "text/plain", "1\n00:00:01,000 --> 00:00:02,000\nHello\n")
+		stream = '<Stream id="9" streamType="3" key="/library/streams/9" codec="srt" languageCode="eng" language="English" %s/>'
+
+		self.title("ac3", stream % 'selected="1" ')
+		playUrl = self.playFirstPart(self.newPlex(playbackType="0"))["playUrl"]
+		target = os.path.join(folder, "dreamplex_subtitle.eng.srt")
+		self.assertTrue(playUrl.endswith("&suburi=file://" + target), playUrl)
+		with open(target) as handle:
+			self.assertIn("Hello", handle.read())
+
+		self.title("ac3", stream % "")
+		self.assertNotIn("suburi", self.playFirstPart(self.newPlex(playbackType="0"))["playUrl"])
 
 
 class TestPlaybackSession(PlaybackTestCase):

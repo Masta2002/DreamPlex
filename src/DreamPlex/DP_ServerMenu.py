@@ -24,6 +24,7 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
+from os.path import join
 from urllib.parse import quote
 
 from Components.ActionMap import HelpableActionMap
@@ -44,9 +45,8 @@ from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DP_Syncer import DPS_Syncer
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen, DPH_Filter, DPH_PlexScreen
 from .DP_ViewFactory import getGuiElements
-from .DP_Users import DPS_Users
 
-from .__common__ import printl2 as printl, getLiveTv, runInThread, encodeThat
+from .__common__ import printl2 as printl, getLiveTv, getXmlContent, revokeCacheFiles, runInThread, encodeThat
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
@@ -275,11 +275,10 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		functionList.append((self.g_serverConfig.myplexTokenUsername.value, self.g_serverConfig.myplexPin.value, self.g_serverConfig.myplexToken.value, False, self.g_serverConfig.myplexId.value))
 
 		# now add all home users
-		self.homeUsersObject = DPS_Users(self.session, self.g_serverConfig.id.value, self.plexInstance)
-		homeUsersFromServer = self.homeUsersObject["content"].getHomeUsersFromServer()
+		homeUsers = getXmlContent(join(config.plugins.dreamplex.configfolderpath.value, "homeUsers"))
 
-		if homeUsersFromServer is not None:
-			for user in homeUsersFromServer.findall('user'):
+		for server in homeUsers.findall("server") if homeUsers is not None else ():
+			for user in server.findall("user") if server.get("id") == str(self.g_serverConfig.id.value) else ():
 				self.lastUserId = user.attrib.get("id")
 				self.currentHomeUsername = user.attrib.get("username")
 				self.currentPin = user.attrib.get("pin")
@@ -407,7 +406,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self["text_HomeUser"].setText(title)
 			self.userIsRequired = False
 
-			# another user, other libraries
+			# another user, other libraries, and the saved lists hold what the last one has seen
+			revokeCacheFiles()
+			self.plexInstance.g_sectionCache = {}
 			if self.menuStep == 0:
 				self.getServerData(initialLoad=True)
 

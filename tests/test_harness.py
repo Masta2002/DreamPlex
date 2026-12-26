@@ -60,8 +60,8 @@ class TestGetAllSections(MockedPMSTestCase):
 		plex = self.newPlex(showFilter=True)
 		fullList = plex.getAllSections()
 
-		# 3 sections + On Deck + New inserted at the top
-		self.assertEqual(len(fullList), 5)
+		# 3 sections, On Deck + New at the top and the playlists at the end
+		self.assertEqual(len(fullList), 6)
 		self.assertEqual(fullList[0][0], "On Deck")
 		self.assertEqual(fullList[1][0], "New")
 

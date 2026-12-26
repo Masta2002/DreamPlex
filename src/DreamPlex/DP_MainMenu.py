@@ -46,7 +46,7 @@ from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_WOL import wake_on_lan
 from .DPH_ScreenHelper import DPH_ScreenHelper, DPH_Screen
 
-from .__common__ import printl2 as printl, testPlexConnectivity, saveLiveTv
+from .__common__ import printl2 as printl, runInThread, testPlexConnectivity, saveLiveTv
 from .__plugin__ import Plugin
 from . import _  # _ is translation
 
@@ -62,6 +62,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	selectedEntry = None
 	g_serverConfig = None
 	wolTimer = None
+	serverCheck = None
 
 	nextExitIsQuit = True
 	currentService = None
@@ -428,17 +429,28 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 		self.g_wakeserver = str(self.g_serverConfig.wol_mac.value)
 		self.g_woldelay = int(self.g_serverConfig.wol_delay.value)
 		connectionType = str(self.g_serverConfig.connectionType.value)
-		if connectionType == "0":
-			ip = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value)
-			port = int(self.g_serverConfig.port.value)
-			isOnline = testPlexConnectivity(ip, port)
-
-		elif connectionType == "2":
-			isOnline = True
+		if connectionType == "2":
+			self.onServerChecked(connectionType, True)
 		else:
-			# the address the library found for the name and will talk to. A third
-			# party's site (google.com, until now) says nothing about a server at home
-			isOnline = testPlexConnectivity(self.plexInstance.g_host, int(self.plexInstance.serverConfig_port))
+			if connectionType == "0":
+				address = "%d.%d.%d.%d" % tuple(self.g_serverConfig.ip.value), int(self.g_serverConfig.port.value)
+			else:
+				# the address the library found for the name and will talk to. A third
+				# party's site (google.com, until now) says nothing about a server at home
+				address = self.plexInstance.g_host, int(self.plexInstance.serverConfig_port)
+
+			# a server that is off takes seconds to say nothing
+			self.serverCheck = check = object()
+			runInThread(lambda: testPlexConnectivity(*address), lambda isOnline, error: check is self.serverCheck and self.onServerChecked(connectionType, isOnline), screen=self)
+
+		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def onServerChecked(self, connectionType, isOnline):
+		printl("", self, "S")
+		self.serverCheck = None
 
 		if isOnline:
 			stateText = "Online"
