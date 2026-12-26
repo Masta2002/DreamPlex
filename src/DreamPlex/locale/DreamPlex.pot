@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:45+0100\n"
+"POT-Creation-Date: 2026-12-26 21:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -406,6 +406,12 @@ msgid "> Show Player Poster on external LCD"
 msgstr ""
 
 msgid "> Show Plugin in Main Menu"
+msgstr ""
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr ""
+
+msgid "> Show Plugin in the Plugin Browser"
 msgstr ""
 
 msgid "> Show Seen/Unseen count in TvShows"
@@ -1083,6 +1089,12 @@ msgid "Ok"
 msgstr ""
 
 msgid "On Deck"
+msgstr ""
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr ""
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr ""
 
 #, python-format

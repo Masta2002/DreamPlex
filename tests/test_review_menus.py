@@ -446,6 +446,24 @@ class TestTheGroups(unittest.TestCase):
 				screen.restart(answer, "remoteAgent" in changes)
 			self.assertEqual((len(screen.session.opened), screen.closed), (opened, closed), changes)
 
+	def test_one_place_to_open_the_plugin_stays(self):
+		places = (PLEX.showInPlugins, PLEX.showInExtensions, PLEX.showInMainMenu)
+		for place in places + (PLEX.menuLeft,):
+			self.addCleanup(setattr, place, "value", place.value)
+		screen, widget = self.screen()
+		for last in places:
+			for place in places:
+				place.value = False
+			screen.keepOneEntry(PLEX.menuLeft)  # has nothing to do with it
+			self.assertFalse(last.value)
+			screen.keepOneEntry(last)
+			self.assertEqual([x.value for x in places], [x is last for x in places])
+		self.assertEqual(len(screen.session.opened), 3)
+		places[0].value = places[1].value = True
+		places[1].value = False
+		screen.keepOneEntry(places[1])
+		self.assertEqual((places[1].value, len(screen.session.opened)), (False, 3))
+
 	def test_a_group_that_is_gone(self):
 		screen, widget = self.screen()
 		screen.showGroup("Third")

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:45+0100\n"
+"POT-Creation-Date: 2026-12-26 21:48+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -437,6 +437,12 @@ msgstr "> Poster des Players auf externem LCD zeigen"
 
 msgid "> Show Plugin in Main Menu"
 msgstr "> Plugin im Hauptmenü zeigen"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Plugin in den Erweiterungen zeigen (blaue Taste)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Plugin in der Plugin-Liste zeigen"
 
 msgid "> Show Seen/Unseen count in TvShows"
 msgstr "> Gesehen/Ungesehen bei Serien zählen"
@@ -1142,6 +1148,12 @@ msgstr "OK"
 
 msgid "On Deck"
 msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Plugin-Liste, Erweiterungen oder Hauptmenü: Mindestens eins davon bleibt immer an."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Plugin-Liste, Erweiterungen oder Hauptmenü: Mindestens eins davon muss an bleiben, sonst ließe sich DreamPlex nicht mehr öffnen."
 
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."

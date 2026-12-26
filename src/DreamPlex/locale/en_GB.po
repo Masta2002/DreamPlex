@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2-plugin-extentions-dreamplex 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:45+0100\n"
+"POT-Creation-Date: 2026-12-26 21:48+0100\n"
 "PO-Revision-Date: 2014-01-06 15:26+0100\n"
 "Last-Translator: Andy Blackburn <andyblac@icloud.com>\n"
 "Language-Team: none\n"
@@ -409,6 +409,12 @@ msgstr ""
 
 msgid "> Show Plugin in Main Menu"
 msgstr "> Show Plugin in Main Menu"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr ""
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr ""
 
 msgid "> Show Seen/Unseen count in TvShows"
 msgstr "> Show Seen/Unseen count in TvShows"
@@ -1086,6 +1092,12 @@ msgstr ""
 
 msgid "On Deck"
 msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr ""
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr ""
 
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."

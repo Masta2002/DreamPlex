@@ -98,6 +98,8 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, _(" ")))
 		self.cfglist.append(getConfigListEntry(_("> Boxname"), config.plugins.dreamplex.boxName, _("Enter the name of your box, e.g. Livingroom.")))
 		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
+		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Plugin Browser"), config.plugins.dreamplex.showInPlugins, _("One of plugin browser, extensions and main menu always stays on.")))
+		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Extensions (blue key)"), config.plugins.dreamplex.showInExtensions, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Save plex server answers in cache to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
@@ -204,7 +206,16 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		# which rows there are depends on some of these. A text changes at every key, and none depends on it
 		current = self["config"].getCurrent()
 		if current and isinstance(current[1], (ConfigBoolean, ConfigSelection)):
+			self.keepOneEntry(current[1])
 			self.createSetup()
+
+	def keepOneEntry(self, changed):
+		"""The plugin has to be found somewhere: the last place that is switched off goes on again."""
+		plexConfig = config.plugins.dreamplex
+		places = (plexConfig.showInPlugins, plexConfig.showInExtensions, plexConfig.showInMainMenu)
+		if any(x is changed for x in places) and not any(x.value for x in places):
+			changed.value = True
+			self.session.open(MessageBox, _("One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."), MessageBox.TYPE_INFO, timeout=8)
 
 	def updateHelp(self):
 		cur = self["config"].getCurrent()
@@ -247,7 +258,7 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 	def getRestartSettings(self):
 		"""@return: the changed settings that are only read at the start of enigma2, and at the start of the plugin"""
 		plexConfig = config.plugins.dreamplex
-		needGui = [plexConfig.showInMainMenu, plexConfig.remoteAgent]
+		needGui = [plexConfig.showInPlugins, plexConfig.showInExtensions, plexConfig.showInMainMenu, plexConfig.remoteAgent]
 		if plexConfig.remoteAgent.value:
 			needGui += [plexConfig.remotePort, plexConfig.boxName]  # the apps find the receiver by them
 		needPlugin = [plexConfig.skin, plexConfig.menuLeft, plexConfig.displaySkin, plexConfig.stopLiveTvOnStartup]

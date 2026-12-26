@@ -41,6 +41,25 @@ class TestTheStart(unittest.TestCase):
 		self.assertEqual(out.stdout.strip().splitlines()[-1], "DreamPlex,DreamPlex.DP_Config,DreamPlex.plugin")
 
 
+class TestWhereItIsFound(unittest.TestCase):
+	def testAtLeastInThePluginBrowser(self):
+		from DreamPlex import plugin
+		settings = config.plugins.dreamplex
+		places = (settings.showInPlugins, settings.showInExtensions, settings.showInMainMenu)
+		for place in places:
+			self.addCleanup(setattr, place, "value", place.value)
+		where = ("WHERE_PLUGINMENU", "WHERE_EXTENSIONSMENU", "WHERE_MENU")
+		for values, expected in (((True, True, True), where), ((True, False, False), where[:1]), ((False, True, False), where[1:2]), ((False, False, True), where[2:]), ((False, False, False), where[:1])):
+			for place, value in zip(places, values):
+				place.value = value
+			with mock.patch.object(plugin, "PluginDescriptor") as descriptor:
+				for name in where:
+					setattr(descriptor, name, name)
+				plugin.Plugins()
+			found = [x.kwargs["where"][0] for x in descriptor.call_args_list if isinstance(x.kwargs["where"], list)]
+			self.assertEqual(tuple(found), expected)
+
+
 class TestTheServers(unittest.TestCase):
 	def testEveryStoredServerExists(self):
 		from DreamPlex.DP_Config import initPlexServerConfig

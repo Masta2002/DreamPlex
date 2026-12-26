@@ -79,11 +79,16 @@ def sessionStart(reason, session=None, **kwargs):
 
 def Plugins(**kwargs):
 	icon = "pluginLogoHD.png" if getDesktop(0).size().width() >= 1920 else "plugin.png"
+	settings = config.plugins.dreamplex
 	descriptors = [
-		PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon=icon, fnc=main),
 		PluginDescriptor(where=PluginDescriptor.WHERE_AUTOSTART, fnc=autostart),
 		PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionStart),
 	]
-	if config.plugins.dreamplex.showInMainMenu.value:
+	# with all of them off, also by hand in the file, nobody could open it any more
+	if settings.showInPlugins.value or not (settings.showInExtensions.value or settings.showInMainMenu.value):
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon=icon, fnc=main))
+	if settings.showInExtensions.value:
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main))
+	if settings.showInMainMenu.value:
 		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_MENU], fnc=menu))
 	return descriptors
