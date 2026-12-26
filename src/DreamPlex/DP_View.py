@@ -1675,7 +1675,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		selection = next((index for index, x in enumerate(functionList) if x[6] == "1"), 0)
 
-		self.session.openWithCallback(self.displaySubtitleMenuCallback, ChoiceBox, title=_("Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"), list=functionList, selection=selection, **self.choiceBoxHeading(_("Subtitles")))
+		# the players of ServiceApp start with what is chosen here
+		title = _("Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!") if players.getServiceId() == players.DEFAULT else _("Subtitles")
+		self.session.openWithCallback(self.displaySubtitleMenuCallback, ChoiceBox, title=title, list=functionList, selection=selection, **self.choiceBoxHeading(_("Subtitles")))
 
 	def displayAudioMenu(self, server, media_id, audioList):
 		functionList = []
@@ -1689,7 +1691,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		selection = next((index for index, x in enumerate(functionList) if x[6] == "1"), 0)
 
-		self.session.openWithCallback(self.displayAudioMenuCallback, ChoiceBox, title=_("Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"), list=functionList, selection=selection, **self.choiceBoxHeading(_("Audio tracks")))
+		# the players of ServiceApp start with what is chosen here
+		title = _("Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!") if players.getServiceId() == players.DEFAULT else _("Audio tracks")
+		self.session.openWithCallback(self.displayAudioMenuCallback, ChoiceBox, title=title, list=functionList, selection=selection, **self.choiceBoxHeading(_("Audio tracks")))
 
 	def markUnwatched(self):
 		entry = self.sendWatchState(False)

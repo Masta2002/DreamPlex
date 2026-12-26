@@ -532,7 +532,7 @@
     <widget name="poster" transparent="1" zPosition="49" position="3,539" size="130,179" alphatest="blend" />
     <widget source="mediaTitle" render="Label" zPosition="4" position="140,533" size="1000,32" font="OpenSans; 23" halign="left" valign="top" noWrap="1" foregroundColor="bernstein" backgroundColor="background40" transparent="1" />
     <widget name="endingTime" zPosition="10" position="947,535" transparent="1" size="333,28" valign="top" halign="right" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
-    <widget name="shortDescription" zPosition="99" halign="left" position="143,593" size="1140,127" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
+    <widget name="shortDescription" zPosition="99" halign="left" position="143,593" size="1140,114" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/back_progress.png" position="140,567" size="1133,1" zPosition="3" transparent="1" />
     <widget source="session.CurrentService" render="PositionGauge" position="140,567" size="1133,1" zPosition="3" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
@@ -560,7 +560,7 @@
     <widget name="poster" transparent="1" zPosition="49" position="3,539" size="130,179" alphatest="blend" />
     <widget source="mediaTitle" render="Label" zPosition="4" position="139,533" size="1000,32" font="OpenSans; 23" halign="left" valign="top" noWrap="1" foregroundColor="bernstein" backgroundColor="background40" transparent="1" />
     <widget name="endingTime" zPosition="10" position="947,535" transparent="1" size="333,28" valign="top" halign="right" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
-    <widget name="shortDescription" zPosition="99" halign="left" position="143,593" size="1140,127" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
+    <widget name="shortDescription" zPosition="99" halign="left" position="143,593" size="1140,114" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_HD/images/back_progress.png" position="140,567" size="1133,1" zPosition="3" transparent="1" />
     <widget source="session.CurrentService" render="PositionGauge" position="140,567" size="1133,1" zPosition="3" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
