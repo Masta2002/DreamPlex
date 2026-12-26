@@ -618,7 +618,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		printl(f"mh: playbackType={self.playbackType}", self, "D")
 
-		self["bufferslider"].setValue(100 if self.playbackType == "2" else 1)
+		self["bufferslider"].setValue(100 if self.playbackType == "2" or self.ENIGMA_SERVICE_ID in players.PROGRAMS else 1)
 
 	def startSubtitleTrack(self):
 		"""The track chosen at the server, its place in the file is that in the list of ServiceApp."""
@@ -890,6 +890,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		super(DP_Player, self).toggleShow()
 
 	def bufferInfo(self):
+		if self.ENIGMA_SERVICE_ID in players.PROGRAMS:
+			return  # they often do not know it, and enigma2 then crashes: a tuple with nothing in it, which no "except" catches
 		try:
 			bufferInfo = self.session.nav.getCurrentService().streamed().getBufferCharge()
 

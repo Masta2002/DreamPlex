@@ -204,6 +204,15 @@ class TestAPauseAndTheBuffer(PlayerCase):
 		self.player.bufferFull()
 		self.assertEqual(self.player.seekstate, self.player.SEEK_STATE_PAUSE)
 
+	def testThePlayersOfServiceAppAreNotAsked(self):
+		"""enigma2 hands out a tuple with nothing in it, reading it ends the whole GUI."""
+		asked = []
+		self.player.session = types.SimpleNamespace(nav=types.SimpleNamespace(getCurrentService=lambda: asked.append(1)))
+		for number, expected in ((5001, 0), (5002, 0), (4097, 1)):
+			self.player.ENIGMA_SERVICE_ID = number
+			self.player.bufferInfo()
+			self.assertEqual(len(asked), expected)
+
 	def testItDoesNotKeepTheReportsFromLeaving(self):
 		self.player.timelineWatcher.start(5000)
 		self.player.bufferFull()
