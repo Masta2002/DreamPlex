@@ -68,6 +68,7 @@ class HeroBanner:
 
 	def close(self):
 		self.timer.stop()
+		self.timer.callback.clear()  # else the two keep each other for the garbage collector, see PictureLoader.close()
 		self.pictures.close()
 
 	def showWholeSummary(self):

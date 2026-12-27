@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """The wall of posters and the page of a title, on a server that answers."""
+import gc
 import re
 import unittest
 from xml.etree.ElementTree import fromstring
 
 from unittest import mock
+from weakref import ref
 from xml.etree import ElementTree
 
 try:
@@ -496,6 +498,35 @@ class TestTheSkins(unittest.TestCase):
 			for a in boxes:
 				for b in boxes:
 					self.assertTrue(a is b or a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], (a, b))
+
+
+class TestNothingIsLeftForTheGarbageCollector(unittest.TestCase):
+	"""It runs in any thread, and enigma2 can crash when a decoder goes in another one than that of the GUI."""
+
+	def test_the_loader_of_pictures(self):
+		class Decoder:
+			def __init__(self):
+				self.calls = []
+				self.PictureData = mock.Mock(get=lambda: self.calls)
+
+		class Owner:
+			def __init__(self):
+				self.pictures = wall.PictureLoader(mock.Mock(), self.show)
+
+			def show(self, place, picture):
+				pass
+
+		with mock.patch.object(wall, "ePicLoad", Decoder):
+			owner = Owner()
+		loader, last = owner.pictures, ref(owner)
+		loader.close()
+		loader.close()
+		loader.add("poster", {"thumb": "/1", "server": "10.0.0.2:32400"}, "poster", 100, 150)  # too late
+		self.assertIsNone(loader.picload)
+		gc.disable()
+		self.addCleanup(gc.enable)
+		del owner
+		self.assertIsNone(last())
 
 
 if __name__ == "__main__":

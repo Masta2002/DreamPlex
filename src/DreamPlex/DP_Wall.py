@@ -145,12 +145,19 @@ class PictureLoader:
 		self.decoding = []
 
 	def close(self):
+		"""
+		The decoder has to go here, in the thread of the GUI. Left to the
+		garbage collector it goes in the thread that happens to run then, and
+		enigma2 can crash of that.
+		"""
 		self.clear()
-		self.picload.PictureData.get().remove(self.onDecoded)
+		if self.picload is not None:
+			self.picload.PictureData.get().remove(self.onDecoded)
+		self.picload = self.onPicture = None
 
 	def add(self, place, data, kind, width, height):
 		url = pictureFiles.getUrl(data, kind, width, height)
-		if url:
+		if url and self.picload is not None:
 			self.waiting.append((self.page, place, url, pictureFiles.getFile(Singleton().getPlexInstance(), data, kind, width, height), width, height))
 			self.next()
 
