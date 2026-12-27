@@ -115,6 +115,16 @@ class TestTheChapters(unittest.TestCase):
 	def testBack(self):
 		self.assertEqual([self.go(x, "previousChapter") for x in (2, 603, 700, 1201)], [[0], [0], [600], [600]])
 
+	def testBackTwice(self):
+		player = Player(1210)  # this is what the player goes on saying at first
+		player.previousChapter()
+		player.previousChapter()
+		self.assertEqual(player.sought, [1200, 600])
+		player.sought, player.lastChapterEnd = [], 0  # some seconds later
+		player.position = 1210
+		player.previousChapter()
+		self.assertEqual(player.sought, [1200])
+
 	def testNeverPastTheEnd(self):
 		player = Player(10)
 		player.skipTo(3000)

@@ -22,6 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from bisect import bisect_right
 from os.path import join
+from time import monotonic
 
 from enigma import eTimer, iPlayableService
 
@@ -201,6 +202,9 @@ class PlaybackTime(Source):
 
 class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
+
+	lastChapter = -1  # the one the key for the chapter before went to
+	lastChapterEnd = 0  # a second press counts until then
 
 	def initExtras(self):
 		self.initDisplay()
@@ -412,12 +416,16 @@ class PlayerExtras(ShowsOnDisplay):
 			self.skipTo(self.chapters[number]["start"])
 
 	def previousChapter(self):
-		"""the start of this chapter, shortly after it the one before"""
+		"""the start of this chapter, shortly after it or with a second press the one before"""
 		if self.chapters:
 			position = self.getPlaybackPosition() or 0
 			number = self.getChapterAt(position)
-			if number > 0 and position - self.chapters[number]["start"] < 5:
+			# after a short jump the player still says the old position for a moment
+			isAgain = number == self.lastChapter and monotonic() < self.lastChapterEnd
+			if number > 0 and (isAgain or position - self.chapters[number]["start"] < 5):
 				number -= 1
+			self.lastChapter = number
+			self.lastChapterEnd = monotonic() + 5
 			self.skipTo(self.chapters[max(0, number)]["start"])
 
 	def showChapters(self):
