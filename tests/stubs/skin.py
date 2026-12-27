@@ -10,6 +10,10 @@ def loadSkin(*args, **kwargs):
 	pass
 
 
+def parseFont(value, scale=None):
+	return value
+
+
 def parseColor(value):
 	return value
 

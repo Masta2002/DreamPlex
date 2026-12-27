@@ -25,8 +25,9 @@ from os.path import exists, join
 from random import shuffle
 from urllib.parse import quote_plus
 
-from enigma import ePicLoad, eServiceReference, eTimer
+from enigma import ePicLoad, eServiceReference, eSize, eTimer, gFont
 
+from skin import parseFont
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
 from Components.Label import Label
@@ -38,6 +39,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
 from Tools.LoadPixmap import LoadPixmap
+from Tools.TextBoundary import getTextBoundarySize
 
 from . import _
 from .DP_CleanUp import StoredFiles
@@ -423,6 +425,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		self.onClose.append(self.forgetSavedLists)
 
 		# on layout finish we have to do some stuff
+		self.onLayoutFinish.append(self.fitLabels)
 		self.onLayoutFinish.append(self.processGuiElements)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onFirstExecBegin.append(self.getViewListData)
@@ -1835,6 +1838,23 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 		self.unseenPic = loadPicture(str(self.guiElements["unseenPic"]))
 		printl(f"self.unseenPic: {self.unseenPic}", self, "D")
+
+	def fitLabels(self):
+		"""Smaller letters where a translation is wider than its place in front of the value."""
+		for name in [x for x in self if f"{x}Label" in self]:
+			label, value = self[f"{name}Label"], self[name]
+			attributes = dict(label.skinAttributes or ())
+			if label.instance and value.instance and "font" in attributes:
+				width, height = label.instance.size().width(), label.instance.size().height()
+				(left, top), (valueLeft, valueTop) = label.getPosition(), value.getPosition()
+				if left < valueLeft < left + width and abs(top - valueTop) < height // 2:
+					width = valueLeft - left
+				font = parseFont(attributes["font"], self.scale)
+				wanted = size = font.pointSize
+				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText(), True).width() > width:
+					size -= 1
+				if size < wanted:
+					label.instance.setFont(gFont(font.family, size))
 
 	def processGuiElements(self):
 		# this is always the case when the view starts the first time
