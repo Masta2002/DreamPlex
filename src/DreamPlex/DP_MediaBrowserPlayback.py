@@ -18,6 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from . import _
+from .DP_Players import players
 from .DPH_Common import printl2 as printl
 
 
@@ -263,6 +264,11 @@ class MediaBrowserPlayback:
 			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}, it comes as it is", self, "W")
 		printl(f"address of the stream: {url}", self, "I")
 		return self.appendTokenToUrl(url)
+
+	def getPlayerForConverted(self, serviceId):
+		"""The times in these streams start at ten seconds. enigma2 is some seconds ahead of the picture with them and shows
+		the first subtitles not at all, exteplayer3 is right."""
+		return players.getServiceId(wanted=players.EXTEPLAYER3) if serviceId == players.DEFAULT and not self.wantedPlayer else serviceId
 
 	def readSubtitles(self, stream):
 		error = self.lastError

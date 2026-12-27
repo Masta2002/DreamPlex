@@ -18,6 +18,7 @@ from Components.config import config
 from DreamPlex import DP_SignIn
 from DreamPlex.DP_Config import initServerEntryConfig
 from DreamPlex.DP_Libraries import libraries
+from DreamPlex.DP_Players import players
 from DreamPlex.DPH_Common import getSizedUrl, maskSecrets
 from DreamPlex.DPH_MediaBrowserFinder import mediaBrowserFinder
 
@@ -283,6 +284,14 @@ class TestPlayback(_Case):
 		self.play("1")
 		self.assertEqual(self.asked["SubtitleStreamIndex"], 4)
 		self.assertEqual({x["Property"] for x in self.asked["DeviceProfile"]["CodecProfiles"][0]["Conditions"]}, {"Width", "Height", "VideoBitDepth"})
+
+	def test_the_player_for_a_converted_film(self):
+		"""The one of enigma2 is some seconds ahead of the picture with these streams."""
+		self.server.post(self.path("/Items/f1/PlaybackInfo"), self.convert)
+		for isThere, mode, wanted, expected in ((True, "1", None, players.EXTEPLAYER3), (False, "1", None, players.DEFAULT), (True, "0", None, players.DEFAULT), (True, "1", players.DEFAULT, players.DEFAULT)):
+			with mock.patch("DreamPlex.DP_Players.isServiceAppInstalled", return_value=isThere), mock.patch.object(players, "getProgram", return_value="exteplayer3"):
+				self.library.setWantedPlayer(wanted)
+				self.assertEqual(self.play(mode)["serviceId"], expected, (isThere, mode, wanted))
 
 	def test_text_subtitles_go_to_the_player_as_a_file(self):
 		self.server.post(self.path("/Items/f1/PlaybackInfo"), self.convert)

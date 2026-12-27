@@ -412,11 +412,13 @@ class MediaLibrary:
 			if self.g_transcode == "true":
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
+				serviceId = self.getPlayerForConverted(serviceId)
 			else:
 				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
 				if soundOnly:
 					printl("The server converts the sound", self, "I")
 					playurl = self.transcode(myId, url, soundOnly=True)
+					serviceId = self.getPlayerForConverted(serviceId)
 				else:
 					printl("We will be playing raw stream", self, "I")
 					options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
@@ -530,6 +532,10 @@ class MediaLibrary:
 		if position is not None:
 			codec = self.getTracks("2")[position].get("codec") or codec
 		return players.getServiceId("" if isExtraData else codec, self.wantedPlayer), position
+
+	def getPlayerForConverted(self, serviceId):
+		"""@return: number of the service for a film that the server converts"""
+		return serviceId
 
 	def readSubtitles(self, stream):
 		return self.doRequest(f"{stream['key']}?encoding=utf-8")
