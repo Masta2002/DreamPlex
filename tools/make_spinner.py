@@ -35,7 +35,7 @@ TARGETS = {
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKINS = os.path.join(HERE, "..", "src", "skins")
+SKINS = os.path.join(HERE, "..", "src", "DreamPlex", "skins")
 
 
 def make_frame(size, angle_deg):

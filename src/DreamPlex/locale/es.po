@@ -1,0 +1,1350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 10:41+0100\n"
+"PO-Revision-Date: 2015-04-06 20:16+0100\n"
+"Last-Translator: DonDavici <dondavici@gmail.com>\n"
+"Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: .\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 1.5.4\n"
+"X-Poedit-SearchPath-0: /hdd/workspaces/DreamPlex/src\n"
+
+msgid ""
+"\n"
+"\n"
+"Cancelled!"
+msgstr ""
+"\n"
+"\n"
+"Cancelado!"
+
+msgid ""
+"\n"
+"\n"
+"Fetching complete library data. This could take a while ..."
+msgstr ""
+"\n"
+"\n"
+"Obtención de datos completa de la biblioteca. Tomará unos momentos ..."
+
+msgid ""
+"\n"
+"\n"
+"Files found: "
+msgstr ""
+"\n"
+"\n"
+"Ficheros encontrados: "
+
+msgid ""
+"\n"
+"\n"
+"Finished"
+msgstr ""
+"\n"
+"\n"
+"Terminado"
+
+msgid ""
+"\n"
+"\n"
+"No Files found. Nothing to do!"
+msgstr ""
+"\n"
+"\n"
+"No se encontraron ficheros. ¡Nada que hacer!"
+
+msgid ""
+"\n"
+"\n"
+"Starting to search for picture files with 1280x720 in its name ..."
+msgstr ""
+"\n"
+"\n"
+"Buscando fotos con 1280x720 en el nombre..."
+
+msgid ""
+"\n"
+"\n"
+"Starting to search for picture files with 1920x1080 in its name ..."
+msgstr ""
+"\n"
+"\n"
+"Buscando fotos con 1920x1080 en el nombre..."
+
+msgid ""
+"\n"
+"\n"
+"We are done!"
+msgstr ""
+"\n"
+"\n"
+"¡Terminado!"
+
+msgid ""
+"\n"
+"\n"
+"starting ..."
+msgstr ""
+"\n"
+"\n"
+"Comenzando ..."
+
+#, python-format
+msgid ""
+"\n"
+"%s"
+msgstr ""
+"\n"
+"%s"
+
+msgid " "
+msgstr " "
+
+msgid " > Access Token (optional)"
+msgstr " > Token de acceso (opcional)"
+
+msgid " > Autostart"
+msgstr " > Autoinicio"
+
+msgid " > Connection Type"
+msgstr " > Tipo de conexión"
+
+msgid " > Local Authentication"
+msgstr " > Autenticación local"
+
+msgid " > Name"
+msgstr " > Nombre"
+
+msgid " > Playback Type"
+msgstr " > Tipo de Reproducción"
+
+msgid " > State"
+msgstr " > Estado"
+
+msgid " > Sync Movies Medias"
+msgstr " > Sincronizar Películas"
+
+msgid " > Sync Music Medias"
+msgstr " > Sincronizar Música"
+
+msgid " > Sync Shows Medias"
+msgstr " > Sincronizar Series"
+
+msgid " > Trailer"
+msgstr " > Tráiler"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Usar Wake on Lan (WoL)"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Renombrar subtítulos en modo local directo"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no seperator) only for WoL"
+msgstr " >> Dirección MAC (12 caracteres alfanuméricos, sin separador) solo para WoL"
+
+msgid " >> Port"
+msgstr " >> Puerto"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Tamaño de Segmento (en segundos)"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN de los Ajustes"
+
+msgid " >> Target subtitle language"
+msgstr " >> Idioma de los subtítulos"
+
+msgid " >> Transcoding quality"
+msgstr " >> Calidad de Transcodificación"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Códec de vídeo al transcodificar"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Proteger los Ajustes"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Usar Transcodificación Universal"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Espera del servidor (máx. 180 s) solo para WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> Usuarios Home de plex.tv"
+
+msgid " >> plex.tv Password"
+msgstr " >> Contraseña plex.tv"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> Protección con PIN de plex.tv"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> PIN de plex.tv"
+
+msgid " >> plex.tv Token"
+msgstr " >> Token de plex.tv"
+
+msgid " >> plex.tv URL"
+msgstr " >> plex.tv URL"
+
+msgid " >> plex.tv Username"
+msgstr " >> Usuario plex.tv"
+
+msgid ""
+" This file was partially played.\n"
+"\n"
+" Do you want to resume?"
+msgstr ""
+"Este fichero se reprodujo parcialmente.\n"
+"\n"
+"¿Quiere reanudarlo?"
+
+msgid "(re)create plex.tv Token"
+msgstr "(re)crear un Token plex.tv"
+
+msgid "-"
+msgstr "-"
+
+msgid "... failed"
+msgstr "... falló"
+
+msgid "... success"
+msgstr "... éxito"
+
+msgid "/hdd/dreamplex/cache"
+msgstr ""
+
+msgid "/hdd/dreamplex/config"
+msgstr ""
+
+msgid "/hdd/dreamplex/medias"
+msgstr ""
+
+msgid "/tmp"
+msgstr ""
+
+msgid "1.5Mbps, 480p"
+msgstr "1.5Mbps, 480p"
+
+msgid "1024x768, 2mbps"
+msgstr "1024x768, 2mbps"
+
+msgid "10Mbps, 1080p"
+msgstr "10Mbps, 1080p"
+
+msgid "1280x720, 1,5mbps"
+msgstr ""
+
+msgid "1280x720, 2mbps"
+msgstr ""
+
+msgid "1280x720, 3mbps"
+msgstr "1280x720, 3mbps"
+
+msgid "1280x720, 4mbps"
+msgstr "1280x720, 4mbps"
+
+msgid "12Mbps, 1080p"
+msgstr "12Mbps, 1080p"
+
+msgid "1920x1080, 10mbps"
+msgstr "1920x1080, 10mbps"
+
+msgid "1920x1080, 12mbps"
+msgstr "1920x1080, 12mbps"
+
+msgid "1920x1080, 20mbps"
+msgstr "1920x1080, 20mbps"
+
+msgid "1920x1080, 3mbps"
+msgstr ""
+
+msgid "1920x1080, 4mbps"
+msgstr ""
+
+msgid "1920x1080, 8mbps"
+msgstr "1920x1080, 8mbps"
+
+msgid "208kbps, 160p, 15fps"
+msgstr "208kbps, 160p, 15fps"
+
+msgid "20Mbps, 1080p"
+msgstr "20Mbps, 1080p"
+
+msgid "2560x1440, 8mbps"
+msgstr ""
+
+msgid "2Mbps, 720p"
+msgstr "2Mbps, 720p"
+
+msgid "320kbps, 240p"
+msgstr "320kbps, 240p"
+
+msgid "3Mbps, 720p"
+msgstr "3Mbps, 720p"
+
+msgid "420x240, 320kbps"
+msgstr "420x240, 320kbps"
+
+msgid "4Mbps, 720p"
+msgstr "4Mbps, 720p"
+
+msgid "568x320, 320kbps"
+msgstr ""
+
+msgid "576x320, 720 kbps"
+msgstr "576x320, 720 kbps"
+
+msgid "64kbps, 128p, 3fps"
+msgstr "64kbps, 128p, 3fps"
+
+msgid "720kbps, 320p"
+msgstr "720kbps, 320p"
+
+msgid "720x480, 1,5mbps"
+msgstr "720x480, 1,5mbps"
+
+msgid "720x480, 720 kbps"
+msgstr ""
+
+msgid "8Mbps, 1080p"
+msgstr "8Mbps, 1080p"
+
+msgid "96kbps, 128p, 12fps"
+msgstr "96kbps, 128p, 12fps"
+
+msgid "<unknown>"
+msgstr "<desconocido>"
+
+msgid "> Activate Remote Player"
+msgstr "> Activar Reproductor Remoto"
+
+msgid "> Boxname"
+msgstr "> Nombre del Receptor"
+
+msgid "> Cache Folder Path"
+msgstr "> Ruta de la carpeta de Cache"
+
+msgid "> Config Folder Path"
+msgstr "> Ruta de la carpeta de configuración"
+
+msgid "> Debug Mode"
+msgstr "> Modo Depuración"
+
+msgid "> Default View for Movies"
+msgstr "> Vista por defecto para las Películas"
+
+msgid "> Default View for Music"
+msgstr "> Vista por defecto para la Música"
+
+msgid "> Default View for Shows"
+msgstr "> Vista por defecto para las Series"
+
+msgid "> Detail type for additional data"
+msgstr "> Tipo de detalles para datos adicionales"
+
+msgid "> Exit function in Player"
+msgstr "> Función de Exit en el Reproductor"
+
+msgid "> Log Folder Path"
+msgstr "> Ruta de la carpeta de logs"
+
+msgid "> Media Folder Path"
+msgstr "> Ubicación de carpeta de medios"
+
+msgid "> Player Temp Path"
+msgstr "> Ubicación temporal del Reproductor"
+
+msgid "> Remote Player Port"
+msgstr "> Puerto del Reproductor Remoto"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Buscar y usar subtítulos forzados"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Mostrar Fondos como Videos"
+
+msgid "> Show Filter for Section"
+msgstr "> Mostrar Filtro para Secciones"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Mostrar Poster en el LCD externo"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Mostrar Plugin en el Menú Principal"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Mostrar Contador de Visto/No Visto en Series"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Mostrar datos adicionales para las secciones plex.tv"
+
+msgid "> Show liveTv in Views instead of backdrops"
+msgstr "> Mostrar TV en Directo en las vistas en lugar de fondos"
+
+msgid "> Start with Filtermode"
+msgstr "> Iniciar con Filtrado"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Parar Tv en Directo en el inicio"
+
+msgid "> Summerize Sections"
+msgstr "> Resumen de Secciones"
+
+msgid "> Summerize Servers"
+msgstr "> Resumen de Servidores"
+
+msgid "> Use Cache for Sections"
+msgstr "> Utilizar la caché para las Secciones"
+
+msgid "> Use Picture Cache"
+msgstr "> Usar caché de imágenes"
+
+msgid "> Use fastScroll as default"
+msgstr "> Utilizar FastScroll por defecto"
+
+msgid "> Used Skin"
+msgstr "> Skin usado"
+
+msgid "> Write debugfile"
+msgstr "> Escritura fichero de depuración"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Reproducir Temas en Series"
+
+msgid "Abort"
+msgstr "Anular"
+
+msgid "About"
+msgstr "Sobre"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Actívelo para usar cualquier app con función de mando remoto para Plex."
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Add Entry"
+msgstr "Añadir entrada"
+
+msgid "Add User"
+msgstr "Añadir Usuario"
+
+msgid "Adding new mapping was not completed"
+msgstr "No se completó al añadir el mapeo"
+
+msgid "Adding new user was not completed"
+msgstr "No se completó al añadir el usuario"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "All Artists"
+msgstr "Todos los Artistas"
+
+msgid "All Filmy"
+msgstr "Toda la Filmografía"
+
+msgid "All Movies"
+msgstr "Todas las Películas"
+
+msgid "All Shows"
+msgstr "Todas las Series"
+
+msgid "All episodes"
+msgstr "Todos los Episodios"
+
+msgid "Are you sure?"
+msgstr "¿Está seguro?"
+
+msgid "Ask for pin?"
+msgstr "¿Pedir PIN?"
+
+msgid "Aspect Ratio:"
+msgstr "Relación de Aspecto:"
+
+msgid "Audio Channels:"
+msgstr "Canales de Audio:"
+
+msgid "Audio Codec:"
+msgstr "Codec de Audio:"
+
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Funciones de Audio\n"
+"\n"
+"¡Recuerde que cambiar el idioma aquí solo tiene efecto si habilita la transcodificación!"
+
+msgid "Audio tracks"
+msgstr "Pistas de audio"
+
+msgid "Audio:"
+msgstr "Audio:"
+
+msgid "Backdrops"
+msgstr "Fondos de pantalla"
+
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Bitrate:"
+msgstr "Bitrate:"
+
+msgid "By Collection"
+msgstr "Por Colección"
+
+msgid "By Content Rating"
+msgstr "Por Clasificación de contenido"
+
+msgid "By Country"
+msgstr "Por País"
+
+msgid "By Decade"
+msgstr "Por Década"
+
+msgid "By Director"
+msgstr "Por Director"
+
+msgid "By First Letter"
+msgstr "Por Primera Letra"
+
+msgid "By Folder"
+msgstr "Por Carpeta"
+
+msgid "By Genre"
+msgstr "Por Género"
+
+msgid "By Rating"
+msgstr "Por Clasificación"
+
+msgid "By Resolution"
+msgstr "Por Resolución"
+
+msgid "By Starring Actor"
+msgstr "Por Actor Principal"
+
+msgid "By Year"
+msgstr "Por Año"
+
+msgid "Cache files successfully deleted."
+msgstr "Ficheros de caché eliminados correctamente."
+
+msgid "Calculate and show them for tv shows."
+msgstr "Calcular y mostrarlos para las series."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cast:"
+msgstr "Casting:"
+
+msgid "Change the port to your needs."
+msgstr "Cambie el puerto según sus necesidades."
+
+msgid "Channels"
+msgstr "Canales"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "¡Usuario confirmado de Plex configurado!"
+
+msgid "Connection Settings"
+msgstr "Parámetros de conexión"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"No se pudo conectar con plex.tv:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"No se pudo conectar con plex.tv:\n"
+"%s\n"
+"\n"
+"Consejo: use una conexión por IP con Token de acceso."
+
+msgid "Current User:"
+msgstr "Usuario actual:"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete Entry"
+msgstr "Eliminar entrada"
+
+msgid "Delete User"
+msgstr "Eliminar Usuario"
+
+msgid "Deleting aborted!"
+msgstr "¡Eliminación anulada!"
+
+msgid "Direct Local"
+msgstr "Local directo"
+
+msgid "Director:"
+msgstr "Director:"
+
+msgid "Discover"
+msgstr "Descubrir"
+
+msgid "Donnerstag, 28. Januar 2022"
+msgstr ""
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr ""
+
+msgid "DreamPlex HD-Blue-Mod. by stein17"
+msgstr ""
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Mediasync terminado!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Renderizado terminado!\n"
+
+msgid "Edit User"
+msgstr "Editar Usuario"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Actívelo solo si es necesario. Ralentiza bastante."
+
+msgid "Enable trailer function. Only works with PlexPass or YYTrailer plugin."
+msgstr "Activa los tráilers. Solo con PlexPass o el plugin YYTrailer."
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Introduzca el nombre del receptor, p. ej.: salón."
+
+msgid "Enter the pin here:"
+msgstr "Introduzca el PIN aquí:"
+
+msgid "Enter the username here:"
+msgstr "Introduzca el usuario aquí:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Entrar en este servidor automáticamente en el inicio."
+
+msgid "Enter your remote path segment here:"
+msgstr "Entre su destino remoto aquí:"
+
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s"
+msgstr ""
+"Error!\n"
+"Mensaje de Error:%s"
+
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"¡Error!\n"
+"Mensaje de error: %s\n"
+"Pulse Exit para cerrar."
+
+msgid "Error:"
+msgstr "Error:"
+
+msgid "Error: "
+msgstr "Error:"
+
+msgid "File:"
+msgstr "Fichero:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Se rellena solo tras un inicio de sesión correcto. También puedes pegar aquí un token emitido en otro sitio; déjalo vacío para forzar un nuevo inicio de sesión con el usuario y la contraseña de arriba."
+
+msgid "Framerate:"
+msgstr "Framerate:"
+
+msgid "Functions List:"
+msgstr "Lista de Funciones:"
+
+msgid "General Settings"
+msgstr "Configuración General"
+
+msgid "Genre:"
+msgstr "Género:"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (compatible)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 funciona en cualquier equipo. HEVC/H.265 reduce el bitrate a la mitad, pero el servidor debe tener Plex Pass con codificación por hardware activada ('Enable HEVC video encoding' en los ajustes del transcodificador; no disponible en AMD). Si no puede, el servidor vuelve a H.264 sin avisar."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (experimental)"
+
+msgid "Home Users"
+msgstr "Usuarios Home"
+
+msgid "I will now try to play the file via transcode."
+msgstr "Intentaré reproducir el fichero transcodificado."
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr ""
+
+msgid "If server summerize is off you can here add additional information for better overview."
+msgstr "Si el resumen de servidores está desactivado, añada aquí más información."
+
+msgid "If you are using plex.tv"
+msgstr "Si usted está usando plex.tv"
+
+msgid "If you change the skin you have to restart at least the GUI!"
+msgstr "¡Si cambia el skin debe reiniciar al menos la interfaz!"
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr ""
+
+msgid "Initiate Library refresh"
+msgstr "Iniciar actualización de la Biblioteca"
+
+msgid "Invalid Location"
+msgstr "Ubicación no válida"
+
+msgid "LiveTv"
+msgstr "TV en directo"
+
+msgid "Loading..."
+msgstr "Cargando..."
+
+msgid "Local Token:"
+msgstr "Token Local:"
+
+msgid "Location:"
+msgstr "Ubicación:"
+
+msgid "Main Menu"
+msgstr "Menú Principal"
+
+msgid "Mappings"
+msgstr "Mapeos"
+
+msgid "Mark media unwatched"
+msgstr "Marcar el medio como no visualizado"
+
+msgid "Mark media watched"
+msgstr "Marcar el medio como visualizado"
+
+msgid "Media Functions"
+msgstr "Funciones de Medios"
+
+msgid "Medias:"
+msgstr "Medios:"
+
+msgid "Misc Settings"
+msgstr "Configuración Variada"
+
+msgid "Mixed"
+msgstr "Diverso"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Vigila la reproducción para activar subtítulos automáticamente. Actívelos antes con el botón 'Text'."
+
+msgid "Movies"
+msgstr "Películas"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Name"
+msgstr ""
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Nombre                                       IP/plex.tv                                            Puerto/Email                                      Activo"
+
+msgid "Name                                         IP/plex.tv                                 Port/Email                                  Active"
+msgstr "Nombre                                      IP/plex.tv                                 Puerto/Email                                Activo"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "No data in this section!"
+msgstr "¡Sin datos en la sección!"
+
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Sin Extras encontrados ... \n"
+"\n"
+"Pulse sobre Exit para retornar."
+
+msgid "No server answered the search."
+msgstr ""
+
+msgid "No update for addiontal informations in media views to speed up."
+msgstr "No actualizar los datos adicionales en las vistas para ir más rápido."
+
+msgid "Ok"
+msgstr "Ok"
+
+msgid "On Deck"
+msgstr "En Curso"
+
+msgid "Online"
+msgstr ""
+
+msgid "Pages:"
+msgstr "Páginas:"
+
+msgid "Path Settings"
+msgstr "Parametros de Ubicaciones"
+
+msgid "Pathselector"
+msgstr "Selección de destino"
+
+msgid "Pictures"
+msgstr "Fotos"
+
+msgid "Pincode for changing settings"
+msgstr "PIN para cambiar los ajustes"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN para volver desde cualquier usuario Home."
+
+msgid "Playback Settings"
+msgstr "Parámetros de Reproducción"
+
+msgid "Plays tv show themes automatically."
+msgstr "Reproduce las sintonías de las series automáticamente."
+
+msgid "Please enter the pincode!"
+msgstr "¡Introduzca el PIN!"
+
+msgid "Please enter your search string: "
+msgstr "Introduzca el texto de búsqueda: "
+
+msgid ""
+"Please note to run at least once the sync media function within the server menu.\n"
+"This will download the needed files in the right size of 1280x720."
+msgstr ""
+"Tenga en cuenta para ejecutar al menos una vez la función de sincronización de medios en el menú servidor.\n"
+"Esto descargará los fichero necesarios en el tamaño correcto de 1280x720."
+
+msgid ""
+"Please note to run at least once the sync media function within the server menu.\n"
+"This will download the needed files in the right size of 1920x1080."
+msgstr ""
+
+msgid "Please verify you direct local settings"
+msgstr "Verifique la configuración de Direct Local"
+
+msgid "Plex Settings"
+msgstr "Ajustes de Plex"
+
+msgid ""
+"Plexserver seems to be offline. Please check your your settings or connection!\n"
+" Retry?"
+msgstr ""
+"El servidor Plex parece estar fuera de línea. ¡Verifique la configuración o la conexión!\n"
+"¿Reintentar?"
+
+#, python-format
+msgid ""
+"Plexserver seems to be offline. Start with Wake on Lan settings?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"El servidor Plex parece estar fuera de línea. ¿Iniciar con los ajustes de Wake on Lan?\n"
+"\n"
+"Nota:\n"
+"Si pulsa Sí, se esperarán %s segundos a que el servidor arranque, según su configuración."
+
+msgid "Port/EMail"
+msgstr ""
+
+msgid "Press exit to return"
+msgstr "Pulse exit para salir"
+
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Proceso anulado.\n"
+"Pulsar Exit para cerrar."
+
+msgid "Really delete this Server Entry?"
+msgstr "¿Eliminar realmente esta entrada de servidor?"
+
+msgid "Recently Added"
+msgstr "Recientemente Añadido"
+
+msgid "Recently Aired"
+msgstr "Recientemente Difundido"
+
+msgid "Recently Released"
+msgstr "Recientemente Estrenado"
+
+msgid "Recently Viewed"
+msgstr "Recientemente Visualizado"
+
+msgid "Recently Viewed Episodes"
+msgstr "Episodios Recientemente Visualizados"
+
+msgid "Recently Viewed Shows"
+msgstr "Series Recientemente Visualizadas"
+
+msgid "Reconnecting to background task ...\n"
+msgstr "Reconectando a la tarea en segundo plano ...\n"
+
+msgid "Remote Settings"
+msgstr "Parametros del mando"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Renombra fichero.eng.srt a fichero.srt para que e2 pueda leerlos."
+
+msgid "Resultion:"
+msgstr "Resolución:"
+
+msgid "Revoke cache files manually"
+msgstr "Borrar ficheros de caché manualmente"
+
+msgid "Runtime:"
+msgstr "Duración:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Los mismos bitrates que en H.264 pero con más resolución en cada escalón, porque HEVC necesita bastante menos bitrate para la misma calidad. 1440p y 2160p exigen mucho al servidor y solo compensan si el original tiene esa resolución."
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Guarda en caché las respuestas del servidor Plex para ir más rápido."
+
+msgid "Search ..."
+msgstr "Buscar ..."
+
+msgid "Search Episodes..."
+msgstr "Buscar Episodios..."
+
+msgid "Search Shows..."
+msgstr "Buscar Series..."
+
+msgid "Search string that should be removed from srt file."
+msgstr "Texto que se eliminará del fichero srt."
+
+msgid "Search..."
+msgstr "Buscar"
+
+msgid "Season"
+msgstr "Temporada"
+
+msgid "Seasons:"
+msgstr "Temporada:"
+
+msgid "Seen:"
+msgstr "Visualizado:"
+
+msgid "Select media to play"
+msgstr "Seleccione el medio a reproducir"
+
+msgid "Select plex folder"
+msgstr "Seleccione carpeta de Plex"
+
+msgid "Select server"
+msgstr "Seleccionar Servidor"
+
+msgid "Select your type how the box is reachable."
+msgstr "Seleccione cómo se conecta al receptor."
+
+msgid "Series"
+msgstr "Series"
+
+msgid "Server"
+msgstr "Servidor"
+
+msgid "Server Config"
+msgstr "Configuración del Servidor"
+
+msgid "Server List:"
+msgstr "Lista de Servidores:"
+
+msgid "Server Menu"
+msgstr "Menú Servidor"
+
+msgid "Server Settings"
+msgstr "Ajustes del Servidor"
+
+msgid "Server Syncer"
+msgstr "Sincronizador del Servidor"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Muestra un filtro adicional en un paso extra (p. ej. En Curso)."
+
+msgid "Show live tv while you are navigating through your libs."
+msgstr "Muestra la TV en directo mientras navega por sus bibliotecas."
+
+msgid "Shows"
+msgstr "Series"
+
+msgid "Simply a name for better overview"
+msgstr "Simplemente un nombre para identificarlo."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Algo falló en la apertura de mappings.xml"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "¡Error al abrir users.xml!"
+
+msgid "Sorry I didn't find the file on the provided locations"
+msgstr "No se encontró el fichero en las ubicaciones indicadas"
+
+msgid "Specifiy the type of additional data."
+msgstr "Especifica el tipo de datos adicionales."
+
+msgid "Specifiy what the exit button in the player should do."
+msgstr "Especifica qué hace el botón Exit en el reproductor."
+
+msgid "Specify what view type should start automatically."
+msgstr "Especifica qué tipo de vista se inicia automáticamente."
+
+msgid "Start Rendering"
+msgstr "Iniciar Renderizado"
+
+msgid "Start Sync"
+msgstr "Arrancar Sync"
+
+msgid "Start with filtermode in any media view."
+msgstr "Iniciar en modo filtro en cualquier vista."
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Detiene la TV en directo. Habilita 'sintonías' y 'vídeos de fondo'."
+
+msgid "Streamed"
+msgstr "Emitido"
+
+msgid "Studio:"
+msgstr "Estudio:"
+
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Funciones de Subtítulos\n"
+"\n"
+"¡Recuerde que cambiar los subtítulos aquí solo tiene efecto con local directo o transcodificación!"
+
+msgid "Subtitle Settings"
+msgstr "Ajustes de Subtítulos"
+
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgid "Subtitles:"
+msgstr "Subtítulos:"
+
+msgid "Summerize sections in an additional menu step."
+msgstr "Agrupa las secciones en un paso de menú adicional."
+
+msgid "Summerize servers in an additional menu step. (plex.tv only)"
+msgstr "Agrupa los servidores en un paso adicional. (solo plex.tv)"
+
+msgid "Switch User"
+msgstr "Cambiar Usuario"
+
+msgid "Sync Media"
+msgstr "Sync Medios"
+
+msgid "Sync Settings"
+msgstr "Parámetros de sincronización"
+
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"¡La sincronización o el renderizado siguen en marcha!\n"
+"¿Continuar en segundo plano?"
+
+msgid "Sync this content."
+msgstr "Sincronizar este contenido."
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "System - Systemcheck"
+msgstr "Sistema - Verificación del sistema"
+
+msgid "System Server"
+msgstr "Servidor del Sistema"
+
+msgid "System Settings"
+msgstr "Ajustes del Sistema"
+
+msgid "Systemcheck"
+msgstr "Verificación del sistema"
+
+msgid "TV Shows"
+msgstr "Series TV"
+
+msgid "Target: "
+msgstr "Destino:"
+
+msgid "The user was not found!"
+msgstr "¡No se encontró el usuario!"
+
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"No se puede mostrar el vídeo: falta el paquete gstreamer1.0-plugin-dvbmediasink en este receptor.\n"
+"Hay que instalarlo desde el feed y reiniciar la interfaz."
+
+#, python-format
+msgid "This Box can't decode %s streams!"
+msgstr "Este receptor no puede decodificar %s streams !"
+
+msgid ""
+"This will download all medias from the selected server.\n"
+"\n"
+"Additional to this we download the pictures in 1280x720 for better fullscreen backdrops."
+msgstr ""
+"Esto descargará todos los medios del servidor seleccionado.\n"
+"\n"
+"Adicionalmente a esto descargaremos las fotos en 1280x720 para mejorar los fondos a pantalla completa."
+
+msgid ""
+"This will download all medias from the selected server.\n"
+"\n"
+"Additional to this we download the pictures in 1920x1080 for better fullscreen backdrops."
+msgstr ""
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Active/desactive para mostrar o no este servidor en la lista."
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Transcoded"
+msgstr "Transcodificado"
+
+msgid "Tv Shows"
+msgstr "Series TV"
+
+msgid "UNEXPECTED ERROR:"
+msgstr "ERROR INESPERADO:"
+
+msgid "Unseen:"
+msgstr "Sin visualizar:"
+
+msgid "Unwatched"
+msgstr "Sin visualizar"
+
+msgid "Use Home Users?"
+msgstr "¿Usar Usuarios Home?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "¿Proteger con PIN la vuelta al usuario de plex.tv?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Use esto si tiene videos m1v como fondos"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Úselo si protegió su servidor Plex en los ajustes."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Úselo solo si tiene espacio suficiente en el disco o la flash."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Úselo para abrir el plugin directamente en el menú principal."
+
+msgid "Userinterface Settings"
+msgstr "Parámetros del Interfaz"
+
+msgid "Video Codec:"
+msgstr "Codec de video:"
+
+msgid "View '"
+msgstr "Vistas '"
+
+msgid "Wake On Lan Settings"
+msgstr "Parámetros de Wake On Lan"
+
+msgid "Warning:"
+msgstr "Atención:"
+
+msgid "We did it :-)"
+msgstr "¡Lo conseguimos! :-)"
+
+msgid "Without this option we just print to console."
+msgstr "Sin esta opción solo se mostrará en la consola."
+
+msgid "Writer:"
+msgstr "Escritor:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "Token X-Plex para autenticarse en este servidor. Prevalece sobre la autenticación local y los tokens de plex.tv."
+
+msgid "Year:"
+msgstr "Año:"
+
+msgid "You can use Systemcheck in the menu."
+msgstr "Puede usar Systemcheck en el menu"
+
+msgid "You need gstreamer_fragmented installed for this feature! Please check in System ... "
+msgstr "Necesita gstreamer_fragmented instalado para usar esta función. Verifiquelo en Sistema ..."
+
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"¡Su receptor no puede decodificar este vídeo!\n"
+"%s"
+
+msgid "backdrop not found, trying to download ..."
+msgstr "No encontrado Fondo de pantalla, intentando descargar ..."
+
+msgid "backdrop video exists under the location "
+msgstr "El video en segundo plano existe en la ubicación"
+
+msgid "delete Medias"
+msgstr "Borrar los medios"
+
+msgid "e.g. lcd4linux"
+msgstr "p. ej. lcd4linux"
+
+msgid "fastScroll 'Off'"
+msgstr "FastScroll 'No'"
+
+msgid "fastScroll 'On'"
+msgstr "FastScroll 'Sí'"
+
+msgid "for the user:"
+msgstr "para el usuario:"
+
+#, python-format
+msgid "found backdrop - size(%sx%s)"
+msgstr "Fondo de pantalla encontrado - tamaño (%sx%s)"
+
+#, python-format
+msgid "found poster - size(%sx%s)"
+msgstr "Póster encontrado - tamaño (%sx%s)"
+
+msgid "get local auth Token"
+msgstr "Obtener un Token local"
+
+msgid "no Data"
+msgstr "Sin dato"
+
+#, python-format
+msgid "playback mode '%s'"
+msgstr "Modo de reproducción '%s'"
+
+msgid "playmode 'multi'"
+msgstr "Modo de reproducción 'multi'"
+
+msgid "playmode 'single'"
+msgstr "Modo de reproducción 'single'"
+
+msgid "plex client for enigma2"
+msgstr "Un cliente Plex para Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+#, python-format
+msgid ""
+"plex.tv Token error:\n"
+"Check Username and Password.\n"
+"%s"
+msgstr ""
+"Error de Token plex.tv:\n"
+"Verifique usuario y contraseña.\n"
+"%s"
+
+msgid "plex.tv Token:"
+msgstr "plex.tv Token:"
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "Falta el usuario o la contraseña de plex.tv en los ajustes del servidor"
+
+msgid "poster not found, trying to download ..."
+msgstr "Poster no encontrado, intentando descargar ..."
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "Pulse 'Audio' o 'Radio'"
+
+msgid "press 'Info'"
+msgstr "Pulse 'Info'"
+
+msgid "press 'Text'"
+msgstr "Pulse 'Text'"
+
+msgid "refresh Library"
+msgstr "Actualizar Biblioteca"
+
+msgid "resume 'Off'"
+msgstr "Resumir 'Off'"
+
+msgid "resume 'On'"
+msgstr "Resumir 'On'"
+
+msgid "show 'Description'"
+msgstr "Mostrar 'Descripción'"
+
+msgid "show 'Details'"
+msgstr "Mostrar 'Detalles'"
+
+msgid "skipping because unsupported image type. "
+msgstr "omitido: tipo de imagen no soportado. "
+
+#, python-format
+msgid "title: %s"
+msgstr "Título: %s"
+
+msgid "trying to render backdrop now ...: "
+msgstr "Intentando renderizar en segundo plano ahora ...:"
+
+msgid "turn filter mode off"
+msgstr "Desactivar filtrado"
+
+msgid "use for Mapping"
+msgstr "usar para el Mapeo"
+
+msgid "with the id:"
+msgstr "con el id:"
