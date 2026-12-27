@@ -753,7 +753,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def endWinding(self):
 		"""Winding by jumps turns the sound off until it ends."""
-		if self.seekAction:
+		if getattr(self, "seekAction", 0):  # only openATV winds like this
 			self.seekAction = 0
 			self.LastseekAction = False
 			self.doPause(False)

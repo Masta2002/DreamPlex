@@ -208,6 +208,9 @@ class TestLeaving(PlayerCase):
 			leave()
 			self.assertEqual((self.player.seekAction, self.sound), (0, [False]))
 			del self.sound[:]
+		del self.player.seekAction  # OpenViX does not wind like this
+		self.player.onPlayerClosed()
+		self.assertEqual(self.sound, [])
 
 
 class TestAPauseAndTheBuffer(PlayerCase):
