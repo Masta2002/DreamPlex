@@ -577,6 +577,10 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			if kind == "show":
 				data["theme"] = number
 
+		for name in ("duration", "year", "rating", "contentRating", "genre", "childCount"):
+			if not data.get(name, True):
+				del data[name]  # Plex leaves out what it does not know, the views have a text for that
+
 		self.addPictures(data, item, switchMedias)
 		return data
 

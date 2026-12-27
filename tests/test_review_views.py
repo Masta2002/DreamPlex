@@ -22,7 +22,11 @@ import DreamPlex.DP_LibMusic as lib_music
 import DreamPlex.DP_Photos as photos
 import DreamPlex.DP_View as view
 import DreamPlex.DP_Wall as wall
+from DreamPlex.DP_MediaBrowserLibrary import MediaBrowserLibrary
 from DreamPlex.DP_Memory import LibraryMemory
+from DreamPlex.DP_ViewMixed import DPS_ViewMixed
+from DreamPlex.DP_ViewMovies import DPS_ViewMovies
+from DreamPlex.DP_ViewMusic import DPS_ViewMusic
 from DreamPlex.DP_ViewShows import DPS_ViewShows
 
 config = view.config
@@ -285,6 +289,22 @@ class TestTheLevels(_View):
 		screen["listview"].setIndex(1)
 		screen.refresh()  # no file: this one crashed too
 		self.assertEqual((screen["title"].text, screen["file"].text), ("Lost", " - "))
+
+
+class TestTitlesTheServerKnowsLittleAbout(_View):
+	"""Jellyfin and Emby: a show has no length, a file without data from the internet has nothing but its name."""
+
+	def test_every_view_shows_them(self):
+		library = MediaBrowserLibrary.__new__(MediaBrowserLibrary)
+		library.g_currentServer, library.userId, library.addPictures = "10.0.0.2:8096", "me", mock.Mock()
+		library.getUrl = library.getItemsUrl = lambda *args, **kwargs: "http://10.0.0.2:8096/list"
+		for base, mode, kind, tagType in ((DPS_ViewShows, "ShowShows", "Series", "Directory"), (DPS_ViewShows, "ShowSeasons", "Season", "Directory"), (DPS_ViewShows, "ShowEpisodes", "Episode", "Video"), (DPS_ViewMovies, "ShowMovies", "Movie", "Video"), (DPS_ViewMixed, "ShowMixed", "Folder", "Directory"), (DPS_ViewMusic, "ShowArtists", "MusicArtist", "Directory"), (DPS_ViewMusic, "ShowTracks", "Audio", "Track")):
+			data = library.getEntryData({"Id": "1", "Name": "Test", "Type": kind})
+			data.update(currentViewMode=mode, tagType=tagType, mediaDataArr=[])
+			with self.subTest(kind=kind):
+				screen = self.open([("Test", data, None, "unseen", "/list")], base=base)
+				self.assertIn("Test" if kind != "Audio" else "", [x.text for x in screen.widgets.values() if isinstance(x, _Widget)])
+				self.assertIn(screen["duration"].text, (" - ", ""))  # music and folders do not have it
 
 
 class TestTheLevelOfTheColourKeys(_View):

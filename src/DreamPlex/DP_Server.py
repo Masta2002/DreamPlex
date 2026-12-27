@@ -176,7 +176,7 @@ class DPS_Server(ShowsKeys, ShowsServerStatus, Screen, DPH_PlexScreen):
 
 	def keyRed(self):
 		if self.getSelectedServer() is not None:
-			self.session.openWithCallback(self.deleteConfirm, MessageBox, _("Really delete this Server Entry?"))
+			self.session.openWithCallback(self.deleteConfirm, MessageBox, _("Really delete this Server Entry?"), default=False)
 
 	def useSelectedServerData(self, choice):
 		if choice is not None:

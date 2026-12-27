@@ -1340,12 +1340,8 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 		pass
 
 	def setDuration(self):
-		duration = str(self.details.get("duration", " - "))
-
-		if duration == " - ":
-			self["duration"].setText(duration)
-		else:
-			self["duration"].setText(durationToTime(duration))
+		duration = self.details.get("duration")
+		self["duration"].setText(durationToTime(duration) if duration else " - ")
 
 	def showTexts(self):
 		for name in ("title", "tagline", "summary", "cast", "writer", "director", "studio"):
