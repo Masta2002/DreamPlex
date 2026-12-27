@@ -54,8 +54,9 @@ class Shade:
 		for name, ground in zip(self.CORNERS, self.GROUND):
 			try:
 				color = bytes.fromhex(str(data.get("colors", {}).get(name, ground)).lstrip("#"))
-				assert len(color) == 3
-			except (AssertionError, ValueError):
+			except ValueError:
+				color = b""
+			if len(color) != 3:
 				color = bytes.fromhex(ground)
 			factor = min(1, self.BRIGHTEST / max(1, *color))
 			colors.append("#" + "".join(f"{int(x * factor):02x}" for x in color))

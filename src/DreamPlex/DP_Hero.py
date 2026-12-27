@@ -50,7 +50,7 @@ class HeroBanner:
 		self.screen = screen
 		self.entries = []
 		self.index = 0
-		self.seconds = 0
+		self.waited = 0
 		self.selected = False
 		self.askedFor = None  # the Home user and what is hidden
 		for name in self.TEXTS + ("heroFrame",):
@@ -135,13 +135,13 @@ class HeroBanner:
 
 	def tick(self):
 		if not self.selected:  # it stays while OK belongs to it
-			self.seconds += 1
-			if self.seconds >= self.SECONDS:
+			self.waited += 1
+			if self.waited >= self.SECONDS:
 				self.showEntry((self.index + 1) % len(self.entries))
-			self.screen["heroProgress"].setValue(100 - self.seconds * 100 // self.SECONDS)
+			self.screen["heroProgress"].setValue(100 - self.waited * 100 // self.SECONDS)
 
 	def showEntry(self, index):
-		self.index, self.seconds = index, 0
+		self.index, self.waited = index, 0
 		kind, entry = self.entries[index]
 		data = entry[1]
 		self.screen["heroKind"].setText(kind)

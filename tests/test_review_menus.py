@@ -456,7 +456,7 @@ class TestTheGroups(unittest.TestCase):
 			if named:
 				question = str(screen.session.opened[0])
 				self.assertEqual([x for x in ("Name", "Remote", "Port", "List") if x in question.split("settings:")[1]], sorted(named))
-				screen.restart(answer, "remoteAgent" in changes)
+				screen.onRestartAnswer(answer, "remoteAgent" in changes)
 			self.assertEqual((len(screen.session.opened), screen.closed), (opened, closed), changes)
 
 	def test_one_place_to_open_the_plugin_stays(self):

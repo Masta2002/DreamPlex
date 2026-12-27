@@ -273,7 +273,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 	SIZES = {"Small": (13, 3, 80, 120, 400), "Normal": (9, 2, 122, 183, 400), "Large": (6, 2, 164, 246, 520)}
 	GAP = 15
 	FRAME = 4
-	PAGE = shade.POSTERS
+	GROUND_OF = shade.POSTERS
 	DELAY = 300  # ms, not for each title that is passed on the way
 
 	@classmethod
@@ -463,10 +463,10 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 
 	def getGround(self):
 		return """<widget name="ground" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
-		""" if shade.isOn(self.PAGE) else ""
+		""" if shade.isOn(self.GROUND_OF) else ""
 
 	def showGround(self):
-		shade.show(self["ground"], self.entries[self.index][1] if self.entries else None, self.PAGE)
+		shade.show(self["ground"], self.entries[self.index][1] if self.entries else None, self.GROUND_OF)
 
 	def remember(self):
 		if self.isLibrary:
@@ -538,7 +538,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 
 	def startGround(self):
 		"""Not for each title that is passed on the way."""
-		if shade.isOn(self.PAGE):
+		if shade.isOn(self.GROUND_OF):
 			self.groundTimer.start(self.DELAY, True)
 
 	def showPage(self):
@@ -649,7 +649,7 @@ class DPS_CoverWall(DPS_PosterWall):
 	and "people" (Label).
 	"""
 
-	PAGE = shade.COVERS
+	GROUND_OF = shade.COVERS
 
 	@classmethod
 	def getLayout(cls):
@@ -713,7 +713,7 @@ class DPS_StageWall(DPS_CoverWall):
 	"""
 
 	FRAME = 3
-	PAGE = shade.STAGE
+	GROUND_OF = shade.STAGE
 
 	@classmethod
 	def getLayout(cls):
@@ -745,7 +745,7 @@ class DPS_StageWall(DPS_CoverWall):
 		self.onLayoutFinish.append(self.showPlainGround)
 
 	def showPlainGround(self):
-		shade.show(self["ground"], None, self.PAGE)
+		shade.show(self["ground"], None, self.GROUND_OF)
 
 	def startGround(self):
 		"""It changes together with the picture."""
@@ -782,14 +782,14 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 	"""
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
-	TABS = 7
+	TABS_AT_ONCE = 7
 
 	def buildSkin(self):
 		skinLook.read()
 		font, highlight, grey, background = skinLook.font, skinLook.highlight, skinLook.grey, skinLook.background
 		dark = f'backgroundColor="{background}" transparent="1"'  # a text with a half transparent background shows the TV instead of the picture
 		tabs = "".join(f"""
-		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
+		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS_AT_ONCE))
 		isColored = shade.isOn(shade.TITLE)
 		width = 700 if isColored else 1002  # beside the picture, which is brighter then
 		pictures = """<widget name="backdrop" position="640,0" size="640,360" scale="1" zPosition="-2" />
@@ -829,7 +829,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 		self.request = None
 		for name in ("title", "info", "tagline", "summary", "people", "status", "tabSelected"):
 			self[name] = Label("")
-		for index in range(self.TABS):
+		for index in range(self.TABS_AT_ONCE):
 			self[f"tab{index}"] = Label("")
 		self["backdrop"] = Pixmap()
 		self["shade"] = Pixmap()  # makes the backdrop darker, the texts are in front of it
@@ -926,9 +926,9 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 	def showTabs(self):
 		if self.tab < self.firstTab:
 			self.firstTab = self.tab
-		elif self.tab >= self.firstTab + self.TABS:
-			self.firstTab = self.tab - self.TABS + 1
-		for index in range(self.TABS):
+		elif self.tab >= self.firstTab + self.TABS_AT_ONCE:
+			self.firstTab = self.tab - self.TABS_AT_ONCE + 1
+		for index in range(self.TABS_AT_ONCE):
 			position = self.firstTab + index
 			if position < len(self.tabs):
 				self[f"tab{index}"].setText(self.tabs[position][0])

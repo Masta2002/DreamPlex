@@ -62,7 +62,7 @@ class SubscriptionManager:
 		if state:
 			protocol, address, port, machineIdentifier = state["server"]
 			key = state["lastKey"]
-			number = search(r"(\d+)$", key)
+			number = search(r"[0-9]+$", key)
 			values.update({
 				"duration": state["duration"],
 				"seekRange": f"0-{state['duration']}",

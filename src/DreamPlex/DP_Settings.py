@@ -321,11 +321,11 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		if needGui or needPlugin:
 			names = "\n".join(x[0].lstrip("> ") for x in self.cfglist if x[1] in needGui + needPlugin)
 			question = _("The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?") if needGui else _("DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?")
-			self.session.openWithCallback(lambda isWanted: self.restart(isWanted, bool(needGui)), MessageBox, question % names, MessageBox.TYPE_YESNO)
+			self.session.openWithCallback(lambda isWanted: self.onRestartAnswer(isWanted, bool(needGui)), MessageBox, question % names, MessageBox.TYPE_YESNO)
 		else:
 			self.close(None)
 
-	def restart(self, isWanted, isGui):
+	def onRestartAnswer(self, isWanted, isGui):
 		if isWanted and isGui:
 			# it asks itself when a recording is running, and comes back here after a no
 			self.session.openWithCallback(lambda *args: self.close(None), TryQuitMainloop, QUIT_RESTART)
