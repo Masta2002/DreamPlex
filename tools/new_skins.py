@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the FHD versions of the skins Carousel, Glass, Plexi, Blockbuster, BlackDon, BlueLine and Elegance from the default one.
+"""Makes the FHD versions of the skins Carousel, Glass, Plexi, Blockbuster, BlackDon, BlueLine, Elegance and Modern from the default one.
 
 Carousel: the two menus of the skin in the pull request of discovery81 (GPL),
 	a list on the left and a banner with suggestions; the rest is the default.
@@ -16,6 +16,8 @@ BlueLine: the layout of Slyk Q by KiddaC (2019) with its faint backdrop, and the
 	blue ground with the yellow bar of skyNEW by Chabs. All pictures are drawn here.
 Elegance: after the skin of Typhoon (2018, HD): black with light blue, thin
 	lines, thin bars for the keys. All pictures are drawn here.
+Modern: the look of the player skins "modern" and "modern_small" of E2iPlayer:
+	dark panels with round corners, blue, symbols of lines.
 
 Run it after a change of default_FHD, and make_skins.py after it.
 """
@@ -888,14 +890,14 @@ class BlueLine(Glass):
 	def getLines(self, box, step):
 		"""A thin line below each row of the list."""
 		x, y, width, height = box
-		return [area((x, y + z - 1, width, 1), self.LINE, 1) for z in range(step, height + 1, step)]
+		return [area((x, y + z - 1, width, 1), self.LINE, 7) for z in range(step, height + 1, step)]
 
 	def getBlock(self, old, rows, poster, title, text, facts, symbols, counts):
 		"""
 		What both views have.
 		@param rows: the box of the list and the height of a row
 		@param title: left, top, width, below it the tag and the stars
-		@param facts: the left edges of the columns, the top, the width of each, the height of a line, how many are in one
+		@param facts: the left edges and the widths of the columns, the top, the height of a line, how many are in one
 		@param symbols: left, top and the gap between them, for resolution, sound, codec, aspect, rated
 		@param counts: left, top, width of the line with total and page
 		"""
@@ -916,17 +918,18 @@ class BlueLine(Glass):
 			body.append(element(name, (place, line + (64 - tall) // 2, broad, tall), f'zPosition="49" transparent="1" alphatest="blend" pixmaps="{pixmaps}"'))
 			place += broad + gap
 		# those of a film and those of a show share the lines, one of them is hidden
-		columns, first, broad, tall, count = facts
+		columns, first, tall, count = facts
 		size = tall * 2 // 3
+		begin = size * 6
 		lines = (("year",), ("genre",), ("writer",), ("director", "grandparentTitle"), ("cast", "childCount"), ("duration",), ("studio",), ("subtitles", "viewedLeafCount"), ("audio", "unviewedLeafCount"), ("leafCount",), ("info",))
 		for index, names in enumerate(lines):
-			place, line = columns[index // count], first + index % count * tall
+			(place, broad), line = columns[index // count], first + index % count * tall
 			for name in names:
 				if name == "grandparentTitle":
 					body.append(label(name, (place, line, broad, tall), size, "bernstein", 'halign="left" noWrap="1"'))
 				else:
-					body.append(label(f"{name}Label", (place, line, 140, tall), size, self.LABEL, 'halign="left" noWrap="1"'))
-					body.append(label(name, (place + 146, line, broad - 146, tall), size, "foreground", 'halign="left" noWrap="1"'))
+					body.append(label(f"{name}Label", (place, line, begin - 6, tall), size, self.LABEL, 'halign="left" noWrap="1"'))
+					body.append(label(name, (place + begin, line, broad - begin, tall), size, "foreground", 'halign="left" noWrap="1"'))
 		body.append(label("shortDescription", text, 24, "foreground", 'halign="left"', 10))
 		half = text[2] // 2
 		for index, name in enumerate(("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")):
@@ -952,12 +955,12 @@ class BlueLine(Glass):
 		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -5), picture(f"{self.images}/veil.svg", (0, 0, 1920, 1080), layer=-2)] + self.getHead(0)
 		large += [picture(f"{self.images}/window.svg", window, "", 1), channel] + frame((29, 109, 362, 206), self.LINE) + frame((29, 365, 362, 541), self.LINE)
 		rows = (430, 250, 790, 728)
-		large += self.getLines(rows, 52) + self.getBlock(old, (rows, 52), (31, 367, 358, 537), (430, 96, 790), (1270, 700, 620, 290), ((1270,), 190, 620, 44, 11), (1270, 100, 40), (430, 204, 790)) + self.getPictures(window)
+		large += self.getLines(rows, 52) + self.getBlock(old, (rows, 52), (31, 367, 358, 537), (430, 96, 790), (1270, 700, 620, 290), (((1270, 620),), 190, 44, 11), (1270, 100, 40), (430, 204, 790)) + self.getPictures(window)
 		small = [picture(f"{self.images}/column.svg", (0, 86, 700, 930), "", -1)] + self.getHead(0)
 		rows = (24, 144, 652, 850)
 		small += self.getLines(rows, 50) + [picture(f"{self.images}/panel.svg", (724, 560, 1172, 440), layer=-1), picture(f"{self.images}/strip.svg", (1256, 94, 640, 84), layer=-1)]
 		small += frame((740, 575, 278, 415), self.ACCENT)
-		small += self.getBlock(old, (rows, 50), (742, 577, 274, 411), (1040, 568, 836), (1040, 850, 836, 146), ((1040, 1466), 658, 410, 32, 6), (1316, 104, 28), (36, 100, 628)) + self.getPictures()
+		small += self.getBlock(old, (rows, 50), (742, 577, 274, 411), (1040, 568, 836), (1040, 850, 836, 146), (((1040, 500), (1560, 316)), 658, 32, 6), (1316, 104, 28), (36, 100, 628)) + self.getPictures()
 		return "\n".join(large), "\n".join(small)
 
 	def setSizes(self, view, poster, rows, backdrop):
@@ -967,8 +970,8 @@ class BlueLine(Glass):
 		return view
 
 	def finish(self, content):
-		"""Dark letters on the yellow bar."""
-		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="#00081c3c"') if "selectionPixmap" in x else x for x in content.split("\n"))
+		"""Dark letters on the yellow bar, in a field for text both are the other way round."""
+		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="#00081c3c" backgroundColorSelected="bernstein"') if "selectionPixmap" in x else x for x in content.split("\n"))
 		return content.replace("IamWar; based on default", "after Chabs and KiddaC; based on default")
 
 	def drawGround(self):
@@ -1019,11 +1022,11 @@ class Elegance(BlueLine):
 	def getViews(self, old):
 		rows, picture169 = (48, 142, 700, 600), (780, 90) + self.LIST[2]
 		large = [area((0, 0, 1920, 1080), "#00000000", -40)] + self.getHead(0) + self.getLines(rows, 50)
-		large += self.getBlock(old, (rows, 50), (810, 590, 274, 411), (1110, 722, 780), (48, 770, 700, 240), ((1110, 1510), 822, 380, 32, 6), (1400, 640, 20), (48, 98, 700)) + self.getPictures(None, picture169)
+		large += self.getBlock(old, (rows, 50), (810, 590, 274, 411), (1110, 722, 780), (48, 770, 700, 240), (((1110, 470), (1600, 290)), 822, 32, 6), (1400, 640, 20), (48, 98, 700)) + self.getPictures(None, picture169)
 		small = [picture(f"{self.images}/{name}.svg", box, layer=-1) for name, box in (("column", (0, 0, 728, 1080)), ("panel", (728, 495, 1192, 585)), ("strip", (728, 0, 1192, 168)))]
 		small.append('    <widget source="Title" render="Label" position="48,14" size="640,54" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />')
 		small.append(area((48, 74, 640, 1), self.ACCENT, 1))
-		small += self.getClock() + self.getBlock(old, ((16, 142, 690, 864), 54), (740, 470, 358, 537), (1120, 510, 770), (1120, 830, 770, 180), ((1120, 1512), 610, 378, 34, 6), (1290, 90, 24), (48, 98, 640)) + self.getPictures()
+		small += self.getClock() + self.getBlock(old, ((16, 142, 690, 864), 54), (740, 470, 358, 537), (1120, 510, 770), (1120, 830, 770, 180), (((1120, 460), (1600, 290)), 610, 34, 6), (1290, 90, 24), (48, 98, 640)) + self.getPictures()
 		return "\n".join(large), "\n".join(small).replace("focus_view", "focus_drop")
 
 	def setSizes(self, view, poster, rows, backdrop):
@@ -1051,6 +1054,126 @@ class Elegance(BlueLine):
 			self.drawSymbol(name, self.SYMBOL).save(join(folder, f"{name}.png"), optimize=True)
 
 
+class Modern(BlueLine):
+	NAME = "Modern_FHD"
+	PANEL, LINE, ACCENT, SELECTED = "#0c111317", "#002c323c", "#003b82f6", "#2b62bd"
+	TITLE, LABEL, TAG = "foreground", "#009aa1ac", "#009aa1ac"
+	BAR = (17, 19, 23)
+	GROUND, SURFACE = "#0a0c0f", "#111317"
+	LIST = (360, 540), 16, (810, 456)
+	BACKDROP = (226, 340), 7, (1920, 1080)
+	SYMBOL = (59, 130, 246)
+	# the box a panel fills: name, size, how clear it is
+	PANELS = (
+		("list", (640, 922), 1), ("menu", (640, 960), 1), ("stage", (1190, 560), 1), ("strip", (1860, 62), 0.93), ("keys", (1860, 50), 0.93),
+		("info", (1190, 356), 1), ("signs", (810, 76), 1), ("bar", (1860, 372), 0.93), ("player", (1860, 312), 0.93))
+
+	def getPanel(self, name, x, y):
+		return picture(f"{self.images}/panel_{name}.svg", (x, y, *next(size for z, size, clear in self.PANELS if z == name)), layer=-1)
+
+	def getClock(self):
+		return [clock("Default", (1760, 16, 110, 58), 36, "foreground", "right"), clock("Format:%A, %d. %B", (1330, 16, 420, 58), 23, self.LABEL, "right")]
+
+	def getHead(self, height):
+		title = '    <widget source="Title" render="Label" position="56,16" size="1100,58" zPosition="4" font="OpenSans; 30" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'
+		return [self.getPanel("strip", 30, 14), title] + self.getClock()
+
+	def getKeys(self):
+		keys = [self.getPanel("keys", 30, 1023)]
+		for x, width, color in ((56, 420, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 440, "blue")):
+			keys += [element(f"btn_{color}", (x, 1028, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 36, 1028, width - 36, 40), 23, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
+		return keys + [label(f"L{x}", (1776 + x * 20, 1035, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3, 4)]
+
+	def getMenu(self, entries, rows):
+		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1055, 132, 480, 480)) for name, kind in entries]
+		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)] + self.getHead(0) + [self.getPanel("menu", 30, 92), self.getPanel("stage", 700, 92)] + rows + symbols
+
+	def getMenus(self):
+		main, server = BlueLine.getMenus(self)
+		return main, [x.replace("focus_list", "focus_server") for x in server]
+
+	def getCorners(self, name, box, layer):
+		"""What is behind a picture covers its corners, so they look round."""
+		return picture(f"{self.images}/round_{name}.svg", box, layer=layer)
+
+	def getViews(self, old):
+		rows, poster, backdrop = (44, 150, 612, 800), (700, 92) + self.LIST[0], (1080, 92) + self.LIST[2]
+		large = [area((0, 0, 1920, 1080), "#000a0c0f", -40)] + self.getHead(0) + [self.getPanel("list", 30, 92), self.getPanel("info", 700, 650), self.getPanel("signs", 1080, 556)]
+		large += self.getBlock(old, (rows, 50), poster, (726, 662, 1140), (1440, 752, 426, 246), (((726, 400), (1140, 280)), 758, 38, 6), (1130, 562, 60), (64, 106, 580))
+		large += self.getPictures(None, backdrop) + [self.getCorners("poster", poster, 51), self.getCorners("backdrop", backdrop, 1)]
+		rows, poster = (44, 688, 570, 308), (644, 656) + self.BACKDROP[0]
+		small = self.getHead(0) + [self.getPanel("bar", 30, 640), area((628, 660, 1, 332), self.LINE, 1)]
+		small += self.getBlock(old, (rows, 44), poster, (894, 650, 970), (1510, 816, 356, 186), (((894, 360), (1264, 230)), 816, 31, 6), (894, 744, 30), (62, 648, 540)) + self.getPictures()
+		small.append(self.getCorners("small", poster, 51))
+		return "\n".join(large), "\n".join(small).replace("focus_view", "focus_drop")
+
+	def getPlayer(self):
+		"""The bar of E2iPlayer: poster, title and text, below them the way of the title with a knob on it."""
+		poster, bar = (56, 762, 195, 268), (284, 964, 1570, 8)
+		body = [self.getPanel("player", 30, 740), element("poster", poster, 'zPosition="49" alphatest="blend" transparent="1"'), self.getCorners("player", poster, 50)] + self.getClock() + [self.getPanel("strip", 30, 14)]
+		body.append('    <widget source="mediaTitle" render="Label" position="284,756" size="1180,54" zPosition="4" font="OpenSans; 38" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />')
+		body += [label("endingTime", (1474, 756, 380, 54), 27, self.LABEL, 'halign="right" valign="center" noWrap="1"'), label("shortDescription", (284, 818, 1570, 112), 25, "#00c8ced8")]
+		body.append(picture(f"{self.images}/way.svg", bar, layer=2))
+		x, y, width, height = bar
+		body.append(f"""    <widget source="playbackTime" render="Progress" position="{x},{y}" size="{width},{height}" zPosition="3" pixmap="{self.images}/progress_way.svg" borderWidth="0" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="playbackTime" render="PositionGauge" position="{x},{y - 8}" size="{width},24" zPosition="5" pointer="{self.images}/knob.png:12,0" transparent="1">
+      <convert type="ServicePosition">Gauge</convert>
+    </widget>""")
+		body += [f"""    <widget source="playbackTime" render="Label" position="{left},984" size="240,44" zPosition="4" font="OpenSans; 28" halign="{align}" valign="center" foregroundColor="{color}" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">{kind}</convert>
+    </widget>""" for left, align, kind, color in ((284, "left", "Position", "foreground"), (949, "center", "Length", self.LABEL), (1614, "right", "Remaining", "foreground"))]
+		body.append(element("bufferslider", (284, 1034, 500, 6), f'zPosition="10" transparent="1" pixmap="{self.images}/progress.svg"'))
+		return "\n".join(body)
+
+	def setSizes(self, view, poster, rows, backdrop):
+		return Glass.setSizes(self, view, poster, rows, backdrop)
+
+	def finish(self, content):
+		return content.replace("IamWar; based on default", "the look of E2iPlayer; based on default")
+
+	def drawGround(self):
+		ground = Image.new("RGB", (1920, 1080), tuple(int(self.GROUND[x:x + 2], 16) for x in (1, 3, 5)))
+		ImageDraw.Draw(ground).rectangle((0, 0, 1919, 56), fill=(17, 19, 23))
+		return ground
+
+	def drawCorners(self, path, size, color, corner):
+		width, height = size
+		body = "".join(f'<path d="M{x} {y}H{abs(x - corner)}Q{x} {y} {x} {abs(y - corner)}Z" fill="{color}"/>' for x in (0, width) for y in (0, height))
+		writePicture(path, size, body)
+
+	def drawSigns(self, folder):
+		"""Symbols of lines in a ring, like the play key of E2iPlayer."""
+		signs = {
+			"dreamplex": '<path d="M200 150L340 240L200 330Z" fill="#dfe3ea" stroke="#dfe3ea" stroke-linejoin="round"/>',
+			"menu_movies": '<rect x="140" y="160" width="200" height="160" rx="14"/><path d="M180 160V320M300 160V320M140 200H180M140 240H180M140 280H180M300 200H340M300 240H340M300 280H340M180 240H300"/>',
+			"menu_shows": '<rect x="135" y="165" width="210" height="130" rx="14"/><path d="M200 330H280M240 295V330"/><path d="M222 205L268 230L222 255Z" fill="#3b82f6" stroke-linejoin="round"/>',
+			"menu_music": '<path d="M200 300V170L310 150V280" stroke-linejoin="round"/><circle cx="176" cy="300" r="24" fill="#3b82f6"/><circle cx="286" cy="280" r="24" fill="#3b82f6"/>',
+			"menu_photos": '<rect x="140" y="160" width="200" height="160" rx="14"/><circle cx="190" cy="206" r="16"/><path d="M150 306L212 246L250 282L290 230L334 290" stroke-linejoin="round"/>',
+			"menu_system": '<path d="M150 185H330M150 240H330M150 295H330"/><circle cx="280" cy="185" r="16" fill="#111317"/><circle cx="195" cy="240" r="16" fill="#111317"/><circle cx="262" cy="295" r="16" fill="#111317"/>',
+			"menu_tv": '<rect x="135" y="180" width="210" height="140" rx="14"/><path d="M195 135L240 180L285 135" stroke-linejoin="round"/>',
+			"menu_info": '<path d="M240 225V325"/><circle cx="240" cy="172" r="7" fill="#3b82f6"/>',
+		}
+		for name, body in signs.items():
+			writePicture(join(folder, f"{name}.svg"), (480, 480), f'<circle cx="240" cy="240" r="180" fill="none" stroke="#dfe3ea" stroke-width="10"/><g fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round">{body}</g>')
+
+	def drawBars(self, folder, accent):
+		color = toHex(accent)
+		for name, (width, height), ground in (("focus_list", (628, 60), self.SURFACE), ("focus_server", (628, 53), self.SURFACE), ("focus_view", (612, 50), self.SURFACE), ("focus_drop", (570, 44), self.SURFACE), ("focus_settings", (1840, 40), self.GROUND)):
+			writePicture(join(folder, f"{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" fill="{ground}"/><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="9" fill="{color}"/>')
+		for name, (width, height), clear in self.PANELS:
+			writePicture(join(folder, f"panel_{name}.svg"), (width, height), f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{self.SURFACE}" fill-opacity="{clear}" stroke="#2c323c" stroke-width="1.5"/>')
+		for name, size, ground in (("poster", self.LIST[0], self.GROUND), ("backdrop", self.LIST[2], self.GROUND), ("small", self.BACKDROP[0], self.SURFACE), ("player", (195, 268), self.SURFACE)):
+			self.drawCorners(join(folder, f"round_{name}.svg"), size, ground, 16)
+		fillBar(join(folder, "way.svg"), (1570, 8), (58, 64, 75))
+		fillBar(join(folder, "progress_way.svg"), (1570, 8), accent)
+		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
+		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(244, 246, 250, 255))
+		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)
+		self.drawSigns(folder)
+
+
 if __name__ == "__main__":
 	Carousel().make()
 	Glass().make()
@@ -1059,3 +1182,4 @@ if __name__ == "__main__":
 	BlackDon().make()
 	BlueLine().make()
 	Elegance().make()
+	Modern().make()

@@ -395,7 +395,7 @@ class TestTheTexts(unittest.TestCase):
 		for data in ({}, {"type": "show"}, {"type": "show", "childCount": "x"}, {"type": "movie", "duration": "0", "mediaDataArr": []}):
 			self.assertIsInstance(wall.titleTexts.getInfo(data), str)
 			self.assertEqual(wall.titleTexts.getPeople(data), "")
-		self.assertEqual(wall.titleTexts.getInfo({"year": "1979", "contentRating": "de/16", "duration": "7020000", "mediaDataArr": [{"videoResolution": "4k", "audioCodec": "dca"}]}), "1979   1:57:00   16   4K   DCA")
+		self.assertEqual(wall.titleTexts.getInfo({"year": "1979", "contentRating": "de/16", "duration": "7020000", "mediaDataArr": [{"videoResolution": "4k", "audioCodec": "dca"}]}), "1979   1:57:00   16   4K   DTS")
 
 
 class TestTheSkins(unittest.TestCase):

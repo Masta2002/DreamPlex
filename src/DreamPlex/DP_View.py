@@ -43,6 +43,7 @@ from .__common__ import downloadToFile, durationToTime, fireAndForget, getLiveTv
 from .__plugin__ import Plugin
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
+from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_Server import DPS_Server
@@ -67,16 +68,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	lastTagType = None
 	sessionData = False
 
-	# position in the "pixmaps" of the skin; new ones only at the end
-	CODEC_PIXMAPS = {"VC1": 0, "H264": 1, "MPEG4": 2, "MPEG2VIDEO": 3, "HEVC": 4, "H265": 4, "AV1": 5, "VP9": 6}
-	SOUND_PIXMAPS = {"DCA": 0, "AC3": 1, "MP2": 2, "MP3": 3, "EAC3": 4, "AAC": 5, "OPUS": 6, "TRUEHD": 7, "DCA-MA": 8, "FLAC": 9, "PCM": 10}
+	# position in the "pixmaps" of the skin, the others are in DP_MediaFacts.py
 	CHANNELS_PIXMAPS = {"2": 0, "3": 1, "6": 2, "7": 3, "8": 4, "9": 5}
-	RESOLUTION_PIXMAPS = {"1080": 0, "720": 1, "480": 2, "576": 2, "SD": 2, "2160": 3, "4K": 3}
-	ASPECT_PIXMAPS = ((1.5, 0), (2.1, 1), (2.28, 3), (99, 2))  # up to this ratio: 4:3, 16:9, 2.20, 2.35
-	RATED_PIXMAPS = {
-		"PG-13": 0, "TV-14": 0, "PG": 1, "TV-PG": 1, "R": 2, "14A": 2, "NC-17": 3, "TV-MA": 3, "G": 4, "TV-G": 4, "TV-Y": 4, "0": 4,
-		"NOT RATED": 5, "NR": 5, "UNRATED": 5, "6": 6, "TV-Y7": 6, "12": 7, "16": 8, "18": 9
-	}
 
 	backdrop_postfix = ""
 	poster_postfix = ""
@@ -1918,37 +1911,28 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self["backdrop"].instance.setPixmapFromFile(ptr)
 
 	def handleRatedPixmaps(self):
-		# german ratings come as "de/12", "DE/FSK 12" or just "12"
-		rating = self.details.get("contentRating", "").upper().replace("DE/", "").replace("FSK", "").strip(" -")
-		self.showPixmapNum("rated", self.RATED_PIXMAPS.get(rating), rating)
+		rating = mediaFacts.getRating(self.details.get("contentRating", ""))
+		self.showPixmapNum("rated", mediaFacts.RATINGS.get(rating), rating)
 
 	def handleSoundPixmaps(self):
-		media = self.getMedia()
-		audio = media.get("audioCodec", "").upper()
-		if audio == "DCA" and media.get("audioProfile", "").lower() in ("ma", "hra"):
-			audio = "DCA-MA"
-		self.showPixmapNum("sound", self.SOUND_PIXMAPS.get(audio), audio)
+		sound = mediaFacts.getSound(self.getMedia())
+		self.showPixmapNum("sound", mediaFacts.SOUNDS.get(sound), sound)
 
 	def handleSoundChannelsPixmaps(self):
 		channels = self.getMedia().get("audioChannels", "")
 		self.showPixmapNum("soundchannels", self.CHANNELS_PIXMAPS.get(channels), channels)
 
 	def handleResolutionPixmaps(self):
-		resolution = self.getMedia().get("videoResolution", "").upper()
-		self.showPixmapNum("resolution", self.RESOLUTION_PIXMAPS.get(resolution), resolution)
+		resolution = mediaFacts.getResolution(self.getMedia())
+		self.showPixmapNum("resolution", mediaFacts.RESOLUTIONS.get(resolution), resolution)
 
 	def handleAspectPixmaps(self):
-		aspect = self.getMedia().get("aspectRatio", "")
-		try:  # the server rounds to 1.33, 1.66, 1.78, 1.85, 2.20 and 2.35
-			ratio = float(aspect)
-			index = next((y for x, y in self.ASPECT_PIXMAPS if ratio < x), None)
-		except ValueError:
-			index = None
-		self.showPixmapNum("aspect", index, aspect)
+		media = self.getMedia()
+		self.showPixmapNum("aspect", mediaFacts.getAspect(media), media.get("aspectRatio", ""))
 
 	def handleCodecPixmaps(self):
 		codec = self.getMedia().get("videoCodec", "").upper()
-		self.showPixmapNum("codec", self.CODEC_PIXMAPS.get(codec), codec)
+		self.showPixmapNum("codec", mediaFacts.CODECS.get(codec), codec)
 
 	def showPixmapNum(self, name, index, value):
 		"""

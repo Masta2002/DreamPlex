@@ -191,7 +191,7 @@ class TestTheSkinsOfThePackage(ScalerTest):
 			for name in (x for x in names if x.endswith(".svg")):
 				content = self.read(os.path.join(folder, name))
 				self.assertIsNotNone(self.scaler.SVG_SIZE.search(content), name)
-				self.assertLessEqual({x.tag.rpartition("}")[2] for x in ElementTree.fromstring(content).iter()}, {"svg", "defs", "linearGradient", "stop", "rect", "circle", "polygon", "path"}, name)
+				self.assertLessEqual({x.tag.rpartition("}")[2] for x in ElementTree.fromstring(content).iter()}, {"svg", "g", "defs", "linearGradient", "stop", "rect", "circle", "polygon", "path"}, name)
 
 
 if __name__ == "__main__":

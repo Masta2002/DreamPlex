@@ -34,6 +34,7 @@ from Screens.Screen import Screen
 from . import _, ngettext
 from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DP_Display import ShowsOnDisplay
+from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
@@ -67,12 +68,11 @@ class TitleTexts:
 		if data.get("userRating"):
 			parts.append(_("My rating: %s") % f"{float(data['userRating']) / 2:g}/5")
 		parts.append(data.get("contentRating", "").split("/")[-1])
-		media = data.get("mediaDataArr") or [{}]
-		resolution = media[0].get("videoResolution", "")
-		parts.append(f"{resolution}p" if resolution.isdigit() else resolution.upper())
+		resolution, videoRange, sound = mediaFacts.getText((data.get("mediaDataArr") or [{}])[0])
+		parts.append(f"{resolution} {videoRange}".strip())
 		parts.append(_("not on this server") if data.get("tagType") == "Online" else "")
 		parts.append("3D" if threeD.getMode(data) != threeD.OFF else "")
-		parts.append((media[0].get("audioCodec") or "").upper())
+		parts.append(sound)
 		parts.append(data.get("genre", ""))
 		return "   ".join(x for x in parts if x)
 

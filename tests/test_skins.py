@@ -15,6 +15,7 @@ import helpers  # noqa: E402
 
 helpers.setup_environment()
 
+from DreamPlex.DP_MediaFacts import mediaFacts  # noqa: E402
 from DreamPlex.DP_View import DP_View  # noqa: E402
 
 SKINS = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "skins")
@@ -108,11 +109,22 @@ class TestSkins(unittest.TestCase):
 					self.assertEqual({x for x in widgets - getNames(screen.get("name")) if not made.fullmatch(x)}, set(), f"{name} {screen.get('name')}")
 
 	def testThePicturesAreAllThere(self):
-		tables = {"codec": DP_View.CODEC_PIXMAPS, "sound": DP_View.SOUND_PIXMAPS, "resolution": DP_View.RESOLUTION_PIXMAPS, "rated": DP_View.RATED_PIXMAPS, "aspect": dict(DP_View.ASPECT_PIXMAPS)}
+		tables = {"codec": mediaFacts.CODECS, "sound": mediaFacts.SOUNDS, "resolution": mediaFacts.RESOLUTIONS, "rated": mediaFacts.RATINGS, "aspect": dict(mediaFacts.ASPECTS)}
+		some = {
+			"codec": {"VC1": "vc1", "H264": "h264", "HEVC": "hevc", "VVC": "vvc", "MSMPEG4V3": "divx"},
+			"sound": {"DCA": "dts", "AC3": "ac3", "MP2": "mp2", "EAC3-ATMOS": "eac3-atmos", "TRUEHD-ATMOS": "truehd-atmos", "DCA-X": "dtsx", "DCA-MA": "dtshd-ma", "DCA-HRA": "dtshd", "ALAC": "alac"},
+			"resolution": {"1080": "1080", "SD": "sd", "2160": "4k", "8K": "8k", "4K-HDR": "4k-hdr", "4K-DV": "4k-dv", "1080-HLG": "1080-hlg"},
+			"rated": {"PG-13": "pg13", "0": "fsk0", "18": "fsk18", "TV-MA": "tv-ma", "15": "15", "17": "17"},
+			"aspect": {1.5: "4_3", 1.72: "1.66", 1.81: "16_9", 2.1: "1.85", 2.28: "2.20", 99: "2.35"},
+		}
 		for name, root in self.eachSkin():
 			for widget in root.iter("widget"):
-				if widget.get("name") in tables and widget.get("pixmaps"):
-					self.assertGreater(len(widget.get("pixmaps").split(",")), max(tables[widget.get("name")].values()), f"{name} {widget.get('name')}")
+				kind = widget.get("name")
+				if kind in tables and widget.get("pixmaps"):
+					pictures = [re.sub(r".*/[a-z]+-(.*)\.svg$", r"\1", x) for x in widget.get("pixmaps").split(",")]
+					self.assertGreater(len(pictures), max(tables[kind].values()), f"{name} {kind}")
+					for key, picture in some[kind].items():
+						self.assertEqual(pictures[tables[kind][key]], picture, f"{name} {kind} {key}")
 
 
 class Widget(object):
@@ -130,7 +142,7 @@ class Widget(object):
 
 
 class TestThePictures(unittest.TestCase):
-	def shown(self, widget, method, count=20, **media):
+	def shown(self, widget, method, count=30, **media):
 		view = {"widget": Widget(count)}
 		screen = type("View", (DP_View,), {"__init__": lambda x: None, "__getitem__": lambda x, name: view["widget"]})()
 		screen.details = dict(media, mediaDataArr=[media])
@@ -138,23 +150,43 @@ class TestThePictures(unittest.TestCase):
 		return view["widget"].number
 
 	def testSound(self):
-		for codec, profile, number in (("dca", "", 0), ("dca", "ma", 8), ("truehd", "", 7), ("ac3", "", 1), ("wma", "", None), ("", "", None)):
-			self.assertEqual(self.shown("sound", "handleSoundPixmaps", audioCodec=codec, audioProfile=profile), number, codec)
+		sounds = mediaFacts.SOUNDS
+		for codec, profile, name, key in (
+			("dca", "", "", "DCA"), ("dca", "ma", "", "DCA-MA"), ("dca", "hra", "", "DCA-HRA"), ("dca", "ma", "Film.DTS-X.7.1.mkv", "DCA-X"), ("dca", "ma", "Film.DTS-HD.MA.5.1.x264.mkv", "DCA-MA"),
+			("truehd", "", "", "TRUEHD"), ("truehd", "", "Film.TrueHD.Atmos.7.1.mkv", "TRUEHD-ATMOS"), ("eac3", "", "Film.DDP5.1.Atmos.mkv", "EAC3-ATMOS"), ("eac3", "", "Film.DDPA5.1.mkv", "EAC3-ATMOS"),
+			("eac3", "", "Atmosphere.mkv", "EAC3"), ("ac3", "", "Film.Atmos.mkv", "AC3"), ("pcm_s16le", "", "", "PCM")):
+			self.assertEqual(self.shown("sound", "handleSoundPixmaps", audioCodec=codec, audioProfile=profile, Parts=[{"file": f"/films/{name}"}]), sounds[key], f"{codec} {profile} {name}")
+		for codec in ("cook", ""):
+			self.assertIsNone(self.shown("sound", "handleSoundPixmaps", audioCodec=codec))
+
+	def testTheRangeStandsInTheName(self):
+		for name, expected in (
+			("Film.2021.2160p.UHD.HDR10.mkv", "HDR"), ("Film 2021 (4K HDR).mkv", "HDR"), ("Film.HDR10+.mkv", "HDR10+"), ("Film.HDR10Plus.DV.mkv", "DV"), ("Film.Dolby.Vision.mkv", "DV"),
+			("Film.HLG.ts", "HLG"), ("Film.2021.1080p.mkv", ""), ("Adventure.DVD.mkv", ""), ("C:\\Filme HDR\\Film.mkv", "")):
+			self.assertEqual(mediaFacts.getRange({"Parts": [{"file": name}]}), expected, name)
+
+	def testTheLineBelowTheTitle(self):
+		media = {"videoResolution": "4k", "audioCodec": "eac3", "Parts": [{"file": "/f/Film.DV.Atmos.mkv"}]}
+		self.assertEqual(mediaFacts.getText(media), ["4K", "DV", "DD+ Atmos"])
+		self.assertEqual(mediaFacts.getText({"videoResolution": "1080", "audioCodec": "dca"}), ["1080p", "", "DTS"])
+		self.assertEqual(mediaFacts.getText({}), ["", "", ""])
 
 	def testAnOlderSkinHasFewer(self):
 		self.assertIsNone(self.shown("sound", "handleSoundPixmaps", count=7, audioCodec="truehd"))
 
 	def testAspect(self):
-		for aspect, number in (("1.33", 0), ("1.78", 1), ("1.85", 1), ("2.20", 3), ("2.35", 2), ("2.39", 2), ("", None)):
+		for aspect, number in (("1.33", 0), ("1.66", 4), ("1.78", 1), ("1.85", 5), ("2.20", 3), ("2.35", 2), ("2.39", 2), ("", None)):
 			self.assertEqual(self.shown("aspect", "handleAspectPixmaps", aspectRatio=aspect), number, aspect)
 
 	def testRated(self):
-		for rating, number in (("de/6", 6), ("6", 6), ("FSK 12", 7), ("de/0", 4), ("PG-13", 0), ("Not Rated", 5), ("gb/15", None)):
+		for rating, number in (("de/6", 6), ("6", 6), ("FSK 12", 7), ("de/0", 4), ("PG-13", 0), ("Not Rated", 5), ("gb/15", 25), ("TV-MA", 16), ("gb/12A", 18), ("X", None)):
 			self.assertEqual(self.shown("rated", "handleRatedPixmaps", contentRating=rating), number, rating)
 
 	def testVideo(self):
 		self.assertEqual(self.shown("codec", "handleCodecPixmaps", videoCodec="hevc"), 4)
 		self.assertEqual(self.shown("resolution", "handleResolutionPixmaps", videoResolution="4k"), 3)
+		self.assertEqual(self.shown("resolution", "handleResolutionPixmaps", videoResolution="2160", Parts=[{"file": "/f/Film.HDR.mkv"}]), 8)
+		self.assertEqual(self.shown("resolution", "handleResolutionPixmaps", videoResolution="720", Parts=[{"file": "/f/Film.HDR.mkv"}]), 1)
 
 
 if __name__ == "__main__":
