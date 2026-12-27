@@ -568,6 +568,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			data.update({"parentRatingKey": item.get("AlbumId") or "", "parentTitle": item.get("Album") or "", "grandparentTitle": item.get("AlbumArtist") or names(item.get("Artists"))})
 		elif kind == "album":
 			data["parentTitle"] = item.get("AlbumArtist") or ""
+			if item.get("ChildCount"):
+				data["leafCount"] = str(item["ChildCount"])
 
 		if kind in ("show", "season"):
 			count = item.get("RecursiveItemCount") or (item.get("ChildCount") if kind == "season" else None) or 1
