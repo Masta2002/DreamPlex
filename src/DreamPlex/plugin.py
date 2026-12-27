@@ -22,8 +22,6 @@ You should have received a copy of the GNU General Public License
 """
 from traceback import print_exc
 
-from enigma import getDesktop
-
 from Components.config import config
 from Plugins.Plugin import PluginDescriptor
 
@@ -78,7 +76,6 @@ def sessionStart(reason, session=None, **kwargs):
 
 
 def Plugins(**kwargs):
-	icon = "pluginLogoHD.png" if getDesktop(0).size().width() >= 1920 else "plugin.png"
 	settings = config.plugins.dreamplex
 	descriptors = [
 		PluginDescriptor(where=PluginDescriptor.WHERE_AUTOSTART, fnc=autostart),
@@ -86,7 +83,7 @@ def Plugins(**kwargs):
 	]
 	# with all of them off, also by hand in the file, nobody could open it any more
 	if settings.showInPlugins.value or not (settings.showInExtensions.value or settings.showInMainMenu.value):
-		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon=icon, fnc=main))
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon="plugin.png", fnc=main))
 	if settings.showInExtensions.value:
 		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main))
 	if settings.showInMainMenu.value:
