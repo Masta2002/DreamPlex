@@ -52,6 +52,7 @@ class MediaLibrary:
 	PlexLibrary and MediaBrowserLibrary add what differs. The screens know
 	only the methods, not the kind.
 	"""
+	DRAWS_TEXT_SUBTITLES = True  # the server draws them into a film that it converts
 
 	# type of a library: name of the filter, plugin and row of the menu that it opens with
 	SECTION_KINDS = {
@@ -406,8 +407,8 @@ class MediaLibrary:
 					printl("We will be playing raw stream", self, "I")
 					options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
 					playurl = self.appendTokenToUrl(url, self.server)
-				if not isExtraData:
-					subtitleFile = self.getSelectedSubtitleFile()
+			if not isExtraData and (self.g_transcode != "true" or not self.DRAWS_TEXT_SUBTITLES):
+				subtitleFile = self.getSelectedSubtitleFile()
 
 			playurl = self.appendSessionToUrl(playurl)
 			if subtitleFile:  # the last part, the players take all that follows for the file

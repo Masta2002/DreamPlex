@@ -2331,3 +2331,90 @@ msgstr "ja"
 
 msgid "Servers and Libraries"
 msgstr "Server und Bibliotheken"
+
+msgid "Add server"
+msgstr "Server hinzufügen"
+
+msgid "Favourites"
+msgstr "Favoriten"
+
+msgid "Favourites: put on it or take off"
+msgstr "Favoriten: hinzufügen oder entfernen"
+
+msgid "It is one of the favourites now."
+msgstr "Der Titel gehört jetzt zu den Favoriten."
+
+msgid "It is not one of the favourites any more."
+msgstr "Der Titel gehört nicht mehr zu den Favoriten."
+
+msgid "There are no favourites yet."
+msgstr "Es gibt noch keine Favoriten."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Der Server nimmt den Namen oder das Passwort des Benutzers nicht an."
+
+msgid "The server knows no user of the name %s."
+msgstr "Der Server kennt keinen Benutzer mit dem Namen %s."
+
+msgid "The server does not take the API key."
+msgstr "Der Server nimmt den API-Schlüssel nicht an."
+
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Die Antwort ist keine von %s. Bitte Adresse und Art des Servers prüfen."
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Bitte in den Einstellungen des Servers den Namen und das Passwort eines Benutzers eintragen."
+
+msgid "The password is not needed with Quick Connect (blue)."
+msgstr "Mit Quick Connect (blau) wird das Passwort nicht gebraucht."
+
+msgid " > Kind of server"
+msgstr " > Art des Servers"
+
+msgid " > User name"
+msgstr " > Benutzername"
+
+msgid " > Password"
+msgstr " > Passwort"
+
+msgid " > API key (optional)"
+msgstr " > API-Schlüssel (freiwillig)"
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "Statt des Passworts. Der Benutzername sagt, wessen Gesehen-Marken gelten."
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Mit dem Pfad, falls es einen gibt, z. B. mein.server.net/jellyfin"
+
+msgid "Signed in as %s."
+msgstr "Angemeldet als %s."
+
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Öffne Jellyfin auf dem Handy oder PC, wähle im Menü deines Benutzers Quick Connect und gib diesen Code ein:"
+
+msgid "Could not reach %s:\n%s"
+msgstr "%s ist nicht erreichbar:\n%s"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect ist auf dem Server ausgeschaltet."
+
+msgid "Waiting for %s ..."
+msgstr "Warte auf %s ..."
+
+msgid "The server seems to be offline. Start it with Wake on LAN?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Der Server ist anscheinend aus. Mit Wake-on-LAN starten?\n\nHinweis:\nBei Ja wird laut deinen Einstellungen %s Sekunden auf den Server gewartet."
+
+msgid "The server seems to be offline. Please check its settings and the connection!\n\nTry again?"
+msgstr "Der Server ist anscheinend aus. Bitte seine Einstellungen und die Verbindung prüfen!\n\nNoch einmal versuchen?"
+
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Nur wenn der Server die Stelle gefunden hat. Ein Plex-Server braucht dafür einen Plex Pass."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Hebt die Listen eines Plex-Servers auf, dadurch geht es etwas schneller."
+
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Was die Video-Taste zu einem Titel zeigt: die Trailer des Servers (Plex braucht dafür einen Plex Pass) oder eine Suche auf YouTube (braucht das Paket yt-dlp, die Systemprüfung installiert es)."
+
+msgid "Select the folder of the server"
+msgstr "Ordner des Servers auswählen"

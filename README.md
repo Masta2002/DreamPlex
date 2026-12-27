@@ -12,10 +12,10 @@
 
 ### 📦 Overview
 
-Plex client for Enigma2: browse the libraries of a Plex Media Server and play movies, series and music on the receiver.
+Client for Plex, Jellyfin and Emby on Enigma2: browse the libraries of your servers and play movies, series and music on the receiver.
 
 **Key features**
-- **Servers:** by IP address, DNS name or plex.tv account (sign in with a code), Plex Home users included
+- **Servers:** Plex by IP address, DNS name or plex.tv account (sign in with a code), Plex Home users included; Jellyfin and Emby by address, with name and password, an API key or Quick Connect (Jellyfin)
 - **Playback:** streamed, transcoded by the server (picture and sound or the sound only) or direct from a network share; skip intro and credits, chapters, countdown to the next title
 - **Views:** lists, covers, poster wall in three sizes with title pages, banners, filters, search, collections, playlists, photos with slide show, "On Deck" and resume
 - **Remote control:** the Plex app can send media to the receiver

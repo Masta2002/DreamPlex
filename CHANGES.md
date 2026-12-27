@@ -7,6 +7,9 @@ V 3.0
 * new folder structure as in the other oe-alliance-plugins, built with setuptools
 * Python 3 only
 * an installed plugin that is not used loads only its settings at the start of enigma2
+* servers of Jellyfin and Emby next to those of Plex: several of different kinds at the same time, each with its own entry in the main menu
+* Jellyfin and Emby: libraries, search, continue watching, watched marks, favourites, people, versions, tracks, converting at the server, sign in with name and password, an API key or Quick Connect (Jellyfin)
+* main menu sorted anew: servers, live TV, System with everything else
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
 * the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server

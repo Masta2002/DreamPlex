@@ -26,6 +26,7 @@ class MediaBrowserPlayback:
 	What there is to play of a title of Jellyfin or Emby, how the player gets
 	it, and what the server hears of it. A part of MediaBrowserLibrary.
 	"""
+	DRAWS_TEXT_SUBTITLES = False  # that takes minutes to start, the player gets the file
 
 	TEXT_SUBTITLES = {"srt": "srt", "subrip": "srt", "ass": "ass", "ssa": "ssa", "vtt": "vtt", "webvtt": "vtt", "mov_text": "srt", "text": "srt"}  # codec: the file to ask for
 	KIND_OF_EXTRA = {

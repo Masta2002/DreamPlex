@@ -37,9 +37,17 @@ from Components.SystemInfo import BoxInfo
 
 from . import _
 from .DP_CleanUp import StoredFiles
+from .DP_Libraries import libraries
 from .DP_Players import players
 from .DP_YouTube import youTube
-from .DPH_Common import convertSize, getIpText, getSslContext, gstVideoSinkMissing, isAtHome, logFile
+from .DPH_Common import (
+	convertSize,
+	getIpText,
+	getSslContext,
+	gstVideoSinkMissing,
+	isAtHome,
+	logFile,
+)
 
 
 class SystemInfo:
@@ -72,12 +80,14 @@ class SystemInfo:
 			if entry.state.value:
 				kind = entry.connectionType.value
 				host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
+				isPlex = entry.serverKind.value == "plex"
 				servers.append({
+					"settings": None if isPlex else entry,  # of a Jellyfin or an Emby server
 					"name": entry.name.value,
 					"host": host,  # None: plex.tv knows where it is
 					"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
 					"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
-					"usesPlexTv": kind == "2" or entry.localAuth.value,
+					"usesPlexTv": isPlex and (kind == "2" or entry.localAuth.value),
 					"usesYouTube": entry.loadExtraData.value == "2"
 				})
 		return servers
@@ -94,6 +104,11 @@ class SystemInfo:
 	def askServer(self, server):
 		"""@return: version ("" if it does not answer), whether it lets us in, the error"""
 		version, isSignedIn, error = "", False, ""
+		if server.get("settings"):
+			library = libraries.create(server["settings"])
+			version = library.read(library.request(library.getContentUrl(None, "/System/Info/Public"), timeout=self.TIMEOUT)[1]).get("Version") or ""
+			isSignedIn = bool(version) and library.checkAccount()
+			return version and f"{library.getName()} {version}", isSignedIn, library.lastError or ""
 		try:
 			version = fromstring(self.ask(f"{server['url']}/identity", None)).get("version") or "?"
 			self.ask(f"{server['url']}/library/sections", server["token"])

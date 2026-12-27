@@ -102,7 +102,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Extensions (blue key)"), config.plugins.dreamplex.showInExtensions, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
 		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. The themes of TV shows, see the settings for the views, need this.")))
-		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Save plex server answers in cache to speed up a bit.")))
+		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Keeps the lists of a Plex server to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
 
 		# USERINTERFACE SETTINGS
@@ -175,8 +175,8 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, ""))
 		if isServiceAppInstalled():
 			self.cfglist.append(getConfigListEntry(_("> Player for streams"), config.plugins.dreamplex.playerService, _("Plays streams with the chosen player. For a single title there is a choice in the menu.")))
-		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
-		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it, that needs a Plex Pass.")))
+		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it. A Plex server needs a Plex Pass for that.")))
+		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it. A Plex server needs a Plex Pass for that.")))
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
 		self.cfglist.append(getConfigListEntry(_("> Similar titles after a film"), config.plugins.dreamplex.similarAtEnd, _("Shows them when a film was played to its end and no other title follows.")))
 		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))

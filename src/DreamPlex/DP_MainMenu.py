@@ -321,12 +321,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.checkServerState()
 
 	def showWakeMessage(self):
-		message = _("Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings.") % self.g_woldelay
+		message = _("The server seems to be offline. Start it with Wake on LAN?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings.") % self.g_woldelay
 
 		self.session.openWithCallback(self.executeWakeOnLan, MessageBox, message, MessageBox.TYPE_YESNO)
 
 	def showOfflineMessage(self):
-		self.session.openWithCallback(self.startServerMenu, MessageBox, _("Plexserver seems to be offline. Please check your settings or connection!\n Retry?"), MessageBox.TYPE_YESNO)
+		self.session.openWithCallback(self.startServerMenu, MessageBox, _("The server seems to be offline. Please check its settings and the connection!\n\nTry again?"), MessageBox.TYPE_YESNO)
 
 	def executeWakeOnLan(self, confirm):
 		if confirm:

@@ -339,7 +339,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 		self.functions = {
 			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (lambda: self.getWatchedName(self.entries[self.index] if self.entries else None), self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
 			"2": {"blue": (_("show 'Details'"), self.keyOk)},
-			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
+			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
 		}
 		if isLibrary:  # what a title holds has one view and nothing to refresh
 			self.functions["2"].update({"red": (_("Other view"), self.keyView), "yellow": (_("refresh Library"), self.keyRefresh)})
