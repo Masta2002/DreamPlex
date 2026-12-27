@@ -46,12 +46,12 @@ class TestTheOrder(_Case):
 		order.write(self.server, [(SHOWS, False), (FILMS, True), (DECK, False), (SEARCH, False)])
 		self.assertEqual(self.server.libraryOrder.value, "u2,-u1,onDeck,search")
 		self.assertEqual(self.names(ALL), ["Shows", "On Deck", "Search everywhere", "Kids"])
-		self.assertEqual(order.getHiddenSections(self.server, ALL), {"1"})
+		self.assertEqual(order.getHiddenNames(self.server), {"u1"})
 
 	def test_switched_off(self):
 		self.server.libraryOrder.value = "u2,-u1"
 		module.config.plugins.dreamplex.arrangeLibraries.value = False
-		self.assertEqual((order.arrange(self.server, ALL), order.getHiddenSections(self.server, ALL)), (ALL, set()))
+		self.assertEqual((order.arrange(self.server, ALL), order.getHiddenNames(self.server)), (ALL, set()))
 
 	def test_never_empty(self):
 		self.server.libraryOrder.value = "-u1,-u2"
@@ -123,7 +123,7 @@ class TestTheMenu(_Case):
 		order.write(self.server, [(FILMS, True)])
 		callback(True)
 		self.assertEqual([x[0] for x in menu["menu"].setList.call_args[0][0]], ["On Deck", "Shows", "Kids", "Search everywhere"])
-		self.assertEqual(menu.hero.load.call_args[0][1:], (ALL, {"1"}))
+		self.assertEqual(menu.hero.load.call_args[0][1:], (ALL, {"u1"}))
 		menu.onArranged()
 		self.assertEqual(menu["menu"].setList.call_count, 2)
 

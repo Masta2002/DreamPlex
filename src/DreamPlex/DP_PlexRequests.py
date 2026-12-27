@@ -112,10 +112,14 @@ class PlexRequests:
 					entries.append((kind, entry))
 		return entries[:wanted]
 
-	def getSectionsHiddenAtServer(self, address):
-		"""@return: set of their numbers, None if the server does not say it"""
+	def getHiddenSections(self, address, names, withServer):
+		"""
+		@param names: those hidden in the menu, see libraryOrder.getName()
+		@param withServer: those hidden in the settings of the server, too
+		@return: set of their numbers, None if the server does not say it
+		"""
 		libraries = self.getXmlTreeFromUrl(self.getContentUrl(address, "/library/sections"))
-		return {x.get("key") for x in libraries.iter("Directory") if x.get("hidden", "0") != "0"} if len(libraries) else None
+		return {x.get("key") for x in libraries.iter("Directory") if withServer and x.get("hidden", "0") != "0" or (x.get("uuid") or x.get("key")) in names} if len(libraries) else None
 
 	def getNewest(self, contentUrl, count):
 		"""

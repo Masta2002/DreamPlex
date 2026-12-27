@@ -101,6 +101,21 @@ class TestTheBanner(unittest.TestCase):
 		self.load(titles[-5:], libraries=libraries)
 		self.assertEqual(self.titles(), ["1", "2", "3", "4", "5"])
 
+	def test_the_menu_that_puts_libraries_together(self):
+		"""It has no library in it that says where the server is."""
+		video = test_wall.video("1", "A").replace("<Video ", '<Video librarySectionID="%s" ', 1)
+		self.server.add_xml("/library/sections", test_wall.container('<Directory key="1" uuid="u1"/>', '<Directory key="2" uuid="u2"/>', '<Directory key="3" uuid="u3" hidden="1"/>'))
+		self.server.add_xml("/library/onDeck", test_wall.container(*(video.replace('"1"', '"%s"' % x) % x for x in (1, 2, 3))))
+		self.server.add_xml("/library/recentlyAdded", test_wall.container())
+		menu = [("Films", 5, "movieEntry", {}), ("Shows", 6, "showEntry", {})]
+		self.plex.signIn()
+		self.banner.load(self.plex, menu, {"u2"})
+		self.assertEqual(self.titles(), ["1"])
+		with mock.patch.object(self.plex, "isAddressKnown", lambda: False):  # several servers: only their libraries say it
+			self.banner.askedFor, self.banner.entries = None, []
+			self.banner.load(self.plex, menu)
+		self.assertEqual((self.titles(), self.banner.askedFor), ([], None))
+
 	def test_nothing_if_the_libraries_are_not_known(self):
 		self.load([test_wall.video("1", "A")], libraries=None)
 		self.assertEqual(self.titles(), [])

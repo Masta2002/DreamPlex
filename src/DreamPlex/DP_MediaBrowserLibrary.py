@@ -748,8 +748,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 					entries.append((kind, row))
 		return entries[:limit]
 
-	def getSectionsHiddenAtServer(self, address):
-		return set()  # a library that this user has hidden does not come at all
+	def getHiddenSections(self, address, names, withServer):
+		return {x.removesuffix("photo") for x in names}  # one that is hidden at the server does not come at all
 
 	def getNewest(self, contentUrl, count):
 		parentId = parse_qs(urlsplit(contentUrl).query).get("ParentId", [""])[0]

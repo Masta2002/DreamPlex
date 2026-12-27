@@ -215,7 +215,7 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 		self["menu"].setList(self.g_serverDataMenu)
 		newTitles.start(self.plexInstance, self.g_serverDataMenu)
 		if self.hero is not None:
-			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenSections(self.g_serverConfig, rows))
+			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenNames(self.g_serverConfig))
 		self["menu"].setIndex(0)
 		self.refreshMenu()
 

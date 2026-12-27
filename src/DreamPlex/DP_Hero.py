@@ -81,24 +81,24 @@ class HeroBanner:
 		for name in self.TEXTS + ("heroFrame", "heroPoster", "heroProgress"):
 			self.screen[name].hide()
 
-	def load(self, plexInstance, menu, hiddenSections=()):
+	def load(self, plexInstance, menu, hiddenNames=()):
 		"""
-		@param menu: entries of the server, the first library says where it is
-		@param hiddenSections: numbers of the libraries that are left out
+		@param menu: entries of the server. With several servers the first library says where it is
+		@param hiddenNames: names of the libraries that are left out, see libraryOrder
 		"""
-		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value, sorted(hiddenSections)
+		user = plexInstance.getServerConfig().myplexCurrentHomeUserId.value, sorted(hiddenNames)
 		address = next((x[3].get("address") for x in menu if len(x) > 3 and isinstance(x[3], dict) and x[3].get("isSectionRoot") and x[3].get("address")), None)
+		if address is None and plexInstance.isAddressKnown():
+			address = plexInstance.g_currentServer  # "Films", "Shows" ... are no libraries
 		if address and user != self.askedFor and self.isInSkin() and config.plugins.dreamplex.heroBanner.value:
 			self.askedFor = user
-			runInThread(lambda: self.fetch(plexInstance, address, set(hiddenSections)), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
+			runInThread(lambda: self.fetch(plexInstance, address, set(hiddenNames)), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
 
-	def fetch(self, plexInstance, address, hidden):
-		if config.plugins.dreamplex.heroWithoutHidden.value:
-			hiddenAtServer = plexInstance.getSectionsHiddenAtServer(address)
-			if hiddenAtServer is None:
-				return []  # not known what is hidden, so nothing is shown
-			hidden = hidden | hiddenAtServer
-		return plexInstance.getSuggestions(address, hidden, self.LIMIT)
+	def fetch(self, plexInstance, address, hiddenNames):
+		withServer, hidden = config.plugins.dreamplex.heroWithoutHidden.value, set()
+		if withServer or hiddenNames:
+			hidden = plexInstance.getHiddenSections(address, hiddenNames, withServer)
+		return [] if hidden is None else plexInstance.getSuggestions(address, hidden, self.LIMIT)  # None: not known what is hidden, so nothing is shown
 
 	def onEntries(self, entries, error):
 		self.timer.stop()  # it counts on the titles before

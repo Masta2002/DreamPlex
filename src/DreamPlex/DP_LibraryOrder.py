@@ -17,8 +17,6 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from re import search
-
 from Components.ActionMap import ActionMap
 from Components.config import config, configfile
 from Components.MenuList import MenuList
@@ -68,10 +66,8 @@ class LibraryOrder:
 			rows = [row for row, isHidden in self.sort(serverConfig, rows) if not isHidden] or rows
 		return rows
 
-	def getHiddenSections(self, serverConfig, rows):
-		"""@return: the numbers of the hidden libraries on the server"""
-		sections = [search(r"/sections/(\w+)", str(row[3].get("path"))) for row, isHidden in self.sort(serverConfig, rows) if isHidden and self.isLibrary(row)] if self.isWanted() else []
-		return {x[1] for x in sections if x}
+	def getHiddenNames(self, serverConfig):
+		return {name for name, isHidden in self.read(serverConfig) if isHidden} if self.isWanted() else set()
 
 	def write(self, serverConfig, rows):
 		"""@param rows: list of (row, whether it is hidden). What is not among them, as in the menu of films only, keeps its place."""
