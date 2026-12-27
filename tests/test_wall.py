@@ -142,6 +142,11 @@ class _Actions(object):
 		self.actions = actions
 
 
+class _HelpableActions(_Actions):
+	def __init__(self, parent, contexts, actions, prio=0):
+		_Actions.__init__(self, contexts, {name: action for name, (action, text) in actions.items()}, prio)
+
+
 def real(screen):
 	"""The screen with its own __init__, and with widgets that need no enigma2."""
 	class Real(screen):
@@ -168,7 +173,7 @@ class _Case(unittest.TestCase):
 		self.addCleanup(self.server.stop)
 		self.plex = helpers.make_plex_instance(host=self.server.host, port=self.server.port)
 		Singleton().getPlexInstance(self.plex)
-		for name, stand_in in (("Label", _Widget), ("Pixmap", _Widget), ("StaticText", _Widget), ("MenuList", _List), ("ActionMap", _Actions), ("PictureLoader", _Loader), ("ePoint", _Point), ("eSize", _Size), ("fireAndForget", lambda work: work())):
+		for name, stand_in in (("Label", _Widget), ("Pixmap", _Widget), ("StaticText", _Widget), ("MenuList", _List), ("ActionMap", _Actions), ("HelpableActionMap", _HelpableActions), ("PictureLoader", _Loader), ("ePoint", _Point), ("eSize", _Size), ("fireAndForget", lambda work: work())):
 			patch = mock.patch.object(wall, name, stand_in)
 			patch.start()
 			self.addCleanup(patch.stop)

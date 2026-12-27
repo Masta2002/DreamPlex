@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:26+0100\n"
+"POT-Creation-Date: 2026-12-27 02:33+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -288,6 +288,9 @@ msgstr "> Pokazuj dodatkowe informacje dla sekcji plex.tv"
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Pokazuj na listach TV na żywo zamiast teł"
 
+msgid "> Similar titles after a film"
+msgstr "> Podobne tytuły po filmie"
+
 msgid "> Size of the covers in the poster wall"
 msgstr "> Rozmiar okładek na ścianie plakatów"
 
@@ -446,6 +449,9 @@ msgstr "Zawsze pokazuj cały obraz"
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr "Zapowiada następny tytuł podczas napisów końcowych lub na końcu. Tylko gdy tytuły są odtwarzane jeden po drugim."
 
+msgid "Arrange the libraries"
+msgstr "Ułóż biblioteki"
+
 msgid "Artists"
 msgstr "Wykonawcy"
 
@@ -478,6 +484,9 @@ msgstr "Audio:"
 
 msgid "Authors"
 msgstr "Autorzy"
+
+msgid "Back"
+msgstr "Wstecz"
 
 msgid "Backdrop"
 msgstr "Tło"
@@ -603,8 +612,17 @@ msgstr "Rozdział %d"
 msgid "Chapters"
 msgstr "Rozdziały"
 
+msgid "Choose the audio track"
+msgstr "Wybierz ścieżkę dźwiękową"
+
+msgid "Choose the subtitles"
+msgstr "Wybierz napisy"
+
 msgid "Close"
 msgstr "Zamknij"
+
+msgid "Close DreamPlex"
+msgstr "Zamknij DreamPlex"
 
 msgid "Collections"
 msgstr "Kolekcje"
@@ -694,6 +712,9 @@ msgstr "Usuń zapisane obrazy"
 
 msgid "Deleted scene"
 msgstr "Usunięta scena"
+
+msgid "Description and cast"
+msgstr "Opis i obsada"
 
 msgid "Details with covers"
 msgstr "Szczegóły z okładkami"
@@ -801,6 +822,9 @@ msgstr "Wszystko w porządku."
 
 msgid "Extras"
 msgstr "Dodatki"
+
+msgid "Extras and trailers"
+msgstr "Dodatki i zwiastuny"
 
 msgid "Featurette"
 msgstr "Krótki reportaż"
@@ -950,6 +974,12 @@ msgstr "Tytułu nie ma już na liście 'Do obejrzenia'."
 msgid "It is on the watchlist now."
 msgstr "Tytuł jest teraz na liście 'Do obejrzenia'."
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Klawisze 0 do 9: następna pozycja na tę literę"
+
+msgid "Keys 2 to 9: next title with one of these letters"
+msgstr "Klawisze 2 do 9: następny tytuł na jedną z tych liter"
+
 msgid "Large picture with covers"
 msgstr "Duży obraz z okładkami"
 
@@ -974,11 +1004,17 @@ msgstr "Listy bibliotek"
 msgid "Live TV"
 msgstr "TV na żywo"
 
+msgid "Load the pictures and details of this title"
+msgstr "Wczytaj obrazy i szczegóły tego tytułu"
+
 msgid "Loading..."
 msgstr "Wczytywanie..."
 
 msgid "Log file"
 msgstr "Plik logu"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: kopiuj wpis"
 
 msgid "Main Menu"
 msgstr "Menu główne"
@@ -1010,8 +1046,14 @@ msgstr "Oznacz jako obejrzane"
 msgid "Media Functions"
 msgstr "Funkcje mediów"
 
+msgid "Media sync"
+msgstr "Synchronizacja mediów"
+
 msgid "Medias:"
 msgstr "Media:"
+
+msgid "Menu of the title"
+msgstr "Menu tytułu"
 
 msgid "Menus in 3D, side by side"
 msgstr "Menu w 3D, obok siebie"
@@ -1070,6 +1112,12 @@ msgstr "Nowe"
 
 msgid "New code"
 msgstr "Nowy kod"
+
+msgid "Next page"
+msgstr "Następna strona"
+
+msgid "Next page or entry"
+msgstr "Następna strona lub pozycja"
 
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
@@ -1154,6 +1202,12 @@ msgstr "Otwórz"
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Otwórz plex.tv/link na telefonie lub komputerze, zaloguj się i wpisz ten kod:"
+
+msgid "Open the selected entry"
+msgstr "Otwórz wybraną pozycję"
+
+msgid "Open the title in the banner"
+msgstr "Otwórz tytuł z banera"
 
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr "Otwiera bibliotekę z ostatnio używanym widokiem, filtrem i tytułem."
@@ -1277,6 +1331,12 @@ msgstr "Plakaty"
 msgid "Press OK to choose the folder."
 msgstr "Naciśnij OK, aby wybrać katalog."
 
+msgid "Previous page"
+msgstr "Poprzednia strona"
+
+msgid "Previous page or entry"
+msgstr "Poprzednia strona lub pozycja"
+
 msgid "Problem"
 msgstr "Problem"
 
@@ -1389,6 +1449,12 @@ msgstr "Zeskanuj kod QR telefonem lub otwórz plex.tv/link, zaloguj się i wpisz
 msgid "Scene"
 msgstr "Scena"
 
+msgid "Scroll the description down"
+msgstr "Przewiń opis w dół"
+
+msgid "Scroll the description up"
+msgstr "Przewiń opis w górę"
+
 msgid "Search Episodes..."
 msgstr "Szukaj odcinków..."
 
@@ -1499,6 +1565,9 @@ msgstr "Pokazuje listę użytkowników przy otwieraniu tego serwera. Bez wyboru 
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Pokazuje wybrany i odtwarzany tytuł, na dużych wyświetlaczach z plakatem. Po wyłączeniu decyduje skórka wyświetlacza."
 
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Pojawiają się, gdy film dobiegł końca i nie następuje po nim inny tytuł."
+
 msgid "Sign in to plex.tv"
 msgstr "Zaloguj się do plex.tv"
 
@@ -1508,6 +1577,9 @@ msgstr "Zalogowano do plex.tv jako %s."
 
 msgid "Similar"
 msgstr "Podobne"
+
+msgid "Similar titles"
+msgstr "Podobne tytuły"
 
 msgid "Simply a name for better overview"
 msgstr "Dowolna nazwa ułatwiająca orientację"
@@ -1639,6 +1711,12 @@ msgstr "Kontrola systemu"
 
 msgid "TV Shows"
 msgstr "Seriale"
+
+msgid "Tab on the left"
+msgstr "Karta po lewej"
+
+msgid "Tab on the right"
+msgstr "Karta po prawej"
 
 msgid "Target: "
 msgstr "Cel: "
@@ -1936,6 +2014,9 @@ msgstr "Co chcesz usunąć? W razie potrzeby zostanie to pobrane ponownie."
 
 msgid "What happens with a title that does not fit."
 msgstr "Co się dzieje z tytułem, który się nie mieści."
+
+msgid "What stands beside this colour"
+msgstr "To, co jest napisane obok tego koloru"
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
 msgstr "Co przycisk wideo pokazuje dla tytułu: zwiastuny z serwera (wymaga Plex Pass) lub wyszukiwanie na YouTube (wymaga pakietu yt-dlp, instaluje go kontrola systemu)."

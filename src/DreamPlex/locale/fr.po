@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:26+0100\n"
+"POT-Creation-Date: 2026-12-27 02:33+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -165,7 +165,7 @@ msgid "%s: connection to the server"
 msgstr ""
 
 msgid "/"
-msgstr ""
+msgstr "/"
 
 msgid "100 % is as large as it fits."
 msgstr ""
@@ -292,6 +292,9 @@ msgstr "> Afficher les données supplémentaires pour la section plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Afficher LiveTV dans les Vues à la place des vidéo arrière-plan"
+
+msgid "> Similar titles after a film"
+msgstr ""
 
 msgid "> Size of the covers in the poster wall"
 msgstr ""
@@ -451,6 +454,9 @@ msgstr ""
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr ""
 
+msgid "Arrange the libraries"
+msgstr ""
+
 msgid "Artists"
 msgstr ""
 
@@ -482,6 +488,9 @@ msgid "Audio:"
 msgstr "Son:"
 
 msgid "Authors"
+msgstr ""
+
+msgid "Back"
 msgstr ""
 
 msgid "Backdrop"
@@ -596,7 +605,7 @@ msgstr "Acteur:"
 
 #, python-format
 msgid "Cast: %s"
-msgstr ""
+msgstr "Distribution : %s"
 
 msgid "Change the port to your needs."
 msgstr "Changez le port à vos besoins."
@@ -608,11 +617,20 @@ msgstr ""
 msgid "Chapters"
 msgstr ""
 
+msgid "Choose the audio track"
+msgstr ""
+
+msgid "Choose the subtitles"
+msgstr ""
+
 msgid "Close"
 msgstr "Fermer"
 
-msgid "Collections"
+msgid "Close DreamPlex"
 msgstr ""
+
+msgid "Collections"
+msgstr "Collections"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "L'utilisateur confirmé de Plex a été configuré!"
@@ -694,6 +712,9 @@ msgstr ""
 msgid "Deleted scene"
 msgstr ""
 
+msgid "Description and cast"
+msgstr ""
+
 msgid "Details with covers"
 msgstr ""
 
@@ -708,7 +729,7 @@ msgstr "Régisseur:"
 
 #, python-format
 msgid "Director: %s"
-msgstr ""
+msgstr "Réalisateur : %s"
 
 msgid "Directory:"
 msgstr ""
@@ -794,6 +815,9 @@ msgid "Everything is fine."
 msgstr ""
 
 msgid "Extras"
+msgstr ""
+
+msgid "Extras and trailers"
 msgstr ""
 
 msgid "Featurette"
@@ -944,6 +968,12 @@ msgstr ""
 msgid "It is on the watchlist now."
 msgstr ""
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr ""
+
+msgid "Keys 2 to 9: next title with one of these letters"
+msgstr ""
+
 msgid "Large picture with covers"
 msgstr ""
 
@@ -968,10 +998,16 @@ msgstr ""
 msgid "Live TV"
 msgstr "LiveTv"
 
+msgid "Load the pictures and details of this title"
+msgstr ""
+
 msgid "Loading..."
 msgstr ""
 
 msgid "Log file"
+msgstr ""
+
+msgid "MENU: copy the entry"
 msgstr ""
 
 msgid "Main Menu"
@@ -1000,8 +1036,14 @@ msgstr "Marquer comme vu"
 msgid "Media Functions"
 msgstr "Fonctions média"
 
+msgid "Media sync"
+msgstr ""
+
 msgid "Medias:"
 msgstr "Médias:"
+
+msgid "Menu of the title"
+msgstr ""
 
 msgid "Menus in 3D, side by side"
 msgstr ""
@@ -1059,6 +1101,12 @@ msgid "New"
 msgstr "Nouvelle"
 
 msgid "New code"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "Next page or entry"
 msgstr ""
 
 #, python-format
@@ -1145,6 +1193,12 @@ msgstr ""
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr ""
 
+msgid "Open the selected entry"
+msgstr ""
+
+msgid "Open the title in the banner"
+msgstr ""
+
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr ""
 
@@ -1209,7 +1263,7 @@ msgid "Player Settings"
 msgstr ""
 
 msgid "Playlists"
-msgstr ""
+msgstr "Playlists"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr ""
@@ -1267,6 +1321,12 @@ msgstr ""
 msgid "Press OK to choose the folder."
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
+msgid "Previous page or entry"
+msgstr ""
+
 msgid "Problem"
 msgstr ""
 
@@ -1301,7 +1361,7 @@ msgid "Rate"
 msgstr ""
 
 msgid "Rating"
-msgstr ""
+msgstr "Note"
 
 msgid "Rating, subtitles, watchlist"
 msgstr ""
@@ -1377,6 +1437,12 @@ msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter 
 msgstr ""
 
 msgid "Scene"
+msgstr ""
+
+msgid "Scroll the description down"
+msgstr ""
+
+msgid "Scroll the description up"
 msgstr ""
 
 msgid "Search Episodes..."
@@ -1489,6 +1555,9 @@ msgstr ""
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr ""
 
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr ""
+
 msgid "Sign in to plex.tv"
 msgstr ""
 
@@ -1497,6 +1566,9 @@ msgid "Signed in to plex.tv as %s."
 msgstr ""
 
 msgid "Similar"
+msgstr ""
+
+msgid "Similar titles"
 msgstr ""
 
 msgid "Simply a name for better overview"
@@ -1629,6 +1701,12 @@ msgstr "Vérifier l'installation"
 
 msgid "TV Shows"
 msgstr "TV Séries"
+
+msgid "Tab on the left"
+msgstr ""
+
+msgid "Tab on the right"
+msgstr ""
 
 msgid "Target: "
 msgstr "Cible: "
@@ -1895,6 +1973,9 @@ msgid "What do you want to delete? It is loaded again when it is needed."
 msgstr ""
 
 msgid "What happens with a title that does not fit."
+msgstr ""
+
+msgid "What stands beside this colour"
 msgstr ""
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."

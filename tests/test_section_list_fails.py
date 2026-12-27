@@ -131,8 +131,8 @@ class _Menu(server_menu.DPS_ServerMenu):
 			{"ok": self.okbuttonClick, "exit": self.cancel}.get(key, getattr(self, key, None))()
 
 	def letter(self, letter):
-		self.onNumberKeyLastChar = letter
-		self.filter()
+		self.getKey = lambda digit: letter
+		self.jumpToLetter(2)
 
 	@property
 	def rows(self):
@@ -251,9 +251,7 @@ class TestTheMenu(_Case):
 			self.assertEqual(menu.session.messages, [])
 			self.assertEqual(menu.rows, ["On Deck", "New", "Movies", "TV Shows", "Music", "Playlists", "Search everywhere"])
 			menu.letter("T")
-			self.assertEqual(menu.rows, ["TV Shows"])
-			menu.letter(" ")
-			self.assertEqual(len(menu.rows), 7)
+			self.assertEqual((menu["menu"].getIndex(), len(menu.rows)), (3, 7))
 
 
 class TestTheSync(_Case):

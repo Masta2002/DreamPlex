@@ -21,13 +21,15 @@ from os.path import dirname, exists, join
 
 from enigma import ePicLoad, ePoint, eSize, eTimer
 
-from Components.ActionMap import ActionMap
+from Components.ActionMap import ActionMap, HelpableActionMap
 from Components.config import config
 from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.Pixmap import Pixmap
+from Components.ScrollLabel import ScrollLabel
 from Components.Sources.StaticText import StaticText
 from Screens.ChoiceBox import ChoiceBox
+from Screens.HelpMenu import HelpableScreen
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
@@ -203,6 +205,7 @@ class PlaysTitles:
 			self.session.nav.stopService()
 		libraryMemory.forgetSavedLists()
 		self.afterPlayer()
+		similarTitles.offer(self, answer)
 
 	def afterPlayer(self):
 		"""Each screen shows on its own what has changed."""
@@ -227,7 +230,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -287,6 +290,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self.columns, self.rows, self.width, self.height, self.areaHeight = layout
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		HelpableScreen.__init__(self)
 		self.initDisplay()
 		self.skinName = [name, "DPS_PosterWall"] if name.startswith("DPS_PosterWall") else [name]
 		self.isLibrary = isLibrary  # else what a title of it holds, a collection
@@ -311,21 +315,21 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
 		self["key_blue"] = StaticText(_("Other view") if isLibrary else "")
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions"], {
-			"ok": self.keyOk,
-			"cancel": self.keyCancel,
-			"red": self.keyCancel,
-			"green": self.keyPlay,
-			"yellow": self.keyWatched,
-			"blue": self.keyView,
-			"menu": self.keyMenu,
-			"left": lambda: self.move(-1),
-			"right": lambda: self.move(1),
-			"up": lambda: self.move(-self.columns),
-			"down": lambda: self.move(self.columns),
-			"nextBouquet": lambda: self.move(-self.places),
-			"prevBouquet": lambda: self.move(self.places),
-			**{str(x): lambda digit=x: self.jumpToLetter(digit) for x in range(2, 10)}
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions"], {
+			"ok": (self.keyOk, _("Open the selected entry")),
+			"cancel": (self.keyCancel, _("Back")),
+			"red": (self.keyCancel, _("Back")),
+			"green": (self.keyPlay, _("Play")),
+			"yellow": (self.keyWatched, _("Watched")),
+			"blue": (self.keyView, _("Other view")),
+			"menu": (self.keyMenu, _("Menu of the title")),
+			"left": (lambda: self.move(-1), None),
+			"right": (lambda: self.move(1), None),
+			"up": (lambda: self.move(-self.columns), None),
+			"down": (lambda: self.move(self.columns), None),
+			"nextBouquet": (lambda: self.move(-self.places), _("Previous page")),
+			"prevBouquet": (lambda: self.move(self.places), _("Next page")),
+			**{str(x): (lambda digit=x: self.jumpToLetter(digit), _("Keys 2 to 9: next title with one of these letters") if x == 2 else None) for x in range(2, 10)}
 		}, -1)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.reload)
@@ -644,7 +648,7 @@ class DPS_StageWall(DPS_CoverWall):
 		DPS_CoverWall.showBackdrop(self, name, picture)
 
 
-class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
+class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
@@ -685,6 +689,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	def __init__(self, session, entry, libraryName):
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		HelpableScreen.__init__(self)
 		self.initDisplay()
 		self.displayData = entry[1]
 		self.entry = entry
@@ -709,17 +714,17 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions"], {
-			"ok": self.keyOk,
-			"menu": self.keyMenu,
-			"cancel": self.keyCancel,
-			"red": self.keyCancel,
-			"green": self.keyPlay,
-			"yellow": self.keyWatched,
-			"left": lambda: self.changeTab(-1),
-			"right": lambda: self.changeTab(1),
-			"up": self["list"].up,
-			"down": self["list"].down
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions"], {
+			"ok": (self.keyOk, _("Open the selected entry")),
+			"menu": (self.keyMenu, _("Menu of the title")),
+			"cancel": (self.keyCancel, _("Back")),
+			"red": (self.keyCancel, _("Back")),
+			"green": (self.keyPlay, _("Play")),
+			"yellow": (self.keyWatched, _("Watched")),
+			"left": (lambda: self.changeTab(-1), _("Tab on the left")),
+			"right": (lambda: self.changeTab(1), _("Tab on the right")),
+			"up": (self["list"].up, None),
+			"down": (self["list"].down, None)
 		}, -1)
 		self["list"].onSelectionChanged.append(self.showSelected)
 		self.pictures = PictureLoader(self, self.showPicture)
@@ -885,9 +890,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self.load(lambda: plexInstance.getMoviesFromSection(f"{plexInstance.http}://{server}/library/metadata/{extra[5]}"), onTitle)
 
 	def loadSimilar(self):
-		plexInstance = Singleton().getPlexInstance()
-		data = self.entry[1]
-		titles = plexInstance.getMixedContentFromSection(f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}/similar?count=30")[0]
+		titles = similarTitles.load(self.entry[1])[0]
 		return [(f"{x[0]} ({x[1]['year']})" if x[1].get("year") else x[0], lambda entry=x: self.session.open(DPS_TitleDetails, entry, self.libraryName), x) for x in titles]
 
 	def loadPeople(self):
@@ -957,3 +960,71 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 
 	def keyCancel(self):
 		self.close(self.entry)
+
+
+class DPS_TitleInfo(Screen):
+	"""
+	What the title that is playing is about, in front of the picture.
+
+	For skinners: "poster" (Pixmap), "title", "info", "tagline", "people"
+	(Label), "summary" (ScrollLabel).
+	"""
+
+	skin = """
+	<screen name="DPS_TitleInfo" position="40,410" size="1200,270" flags="wfNoBorder" backgroundColor="#20101010" resolution="1280,720" zPosition="50">
+		<widget name="poster" position="15,15" size="160,240" scale="1" />
+		<widget name="title" position="195,12" size="985,36" font="Regular;27" foregroundColor="#00ffffff" backgroundColor="#20101010" noWrap="1" />
+		<widget name="info" position="195,50" size="985,26" font="Regular;18" foregroundColor="#00ffffff" backgroundColor="#20101010" noWrap="1" />
+		<widget name="tagline" position="195,76" size="985,26" font="Regular;18" foregroundColor="#00b0b0b0" backgroundColor="#20101010" noWrap="1" />
+		<widget name="summary" position="195,104" size="985,96" font="Regular;19" foregroundColor="#00ffffff" backgroundColor="#20101010" />
+		<widget name="people" position="195,206" size="985,52" font="Regular;18" foregroundColor="#00b0b0b0" backgroundColor="#20101010" />
+	</screen>"""
+
+	def __init__(self, session, data):
+		Screen.__init__(self, session)
+		self.data = data
+		for name, text in (("title", titleTexts.getName(data)), ("info", titleTexts.getInfo(data)), ("tagline", data.get("tagline", "")), ("people", titleTexts.getPeople(data))):
+			self[name] = Label(text)
+		self["summary"] = ScrollLabel(data.get("summary") or data.get("parentSummary", ""))
+		self["poster"] = Pixmap()
+		self["actions"] = ActionMap(["DPS_TitleInfo", "OkCancelActions", "DirectionActions"], {
+			"close": self.close,
+			"ok": self.close,
+			"cancel": self.close,
+			"up": self["summary"].pageUp,
+			"down": self["summary"].pageDown,
+			"left": self["summary"].pageUp,
+			"right": self["summary"].pageDown
+		}, -1)
+		self.pictures = PictureLoader(self, self.showPicture)
+		self.onLayoutFinish.append(self.loadPoster)
+		self.onClose.append(self.pictures.close)
+
+	def loadPoster(self):
+		size = self["poster"].instance.size()
+		self.pictures.add("poster", self.data, "poster", size.width(), size.height())
+
+	def showPicture(self, name, picture):
+		self[name].instance.setPixmap(picture)
+
+
+class SimilarTitles:
+	"""After a film: what is like it."""
+
+	def load(self, data):
+		"""@return: the list and its header, as the libraries have it"""
+		plexInstance = Singleton().getPlexInstance()
+		return plexInstance.getMixedContentFromSection(f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}/similar?count=30")
+
+	def offer(self, screen, answer):
+		"""@param answer: of the player: (False, title) if that was played to its end"""
+		data = answer[1] if answer and not answer[0] and len(answer) > 1 else {}
+		if config.plugins.dreamplex.similarAtEnd.value and data.get("type") == "movie" and data.get("server"):
+			def onTitles(library, error):
+				if library and library[0] and screen.execing:  # else something else was opened meanwhile
+					screen.session.open(DPS_StageWall, "mixed", lambda: library, _("Similar titles"), False)
+
+			runInThread(lambda: self.load(data), onTitles, screen=screen)
+
+
+similarTitles = SimilarTitles()

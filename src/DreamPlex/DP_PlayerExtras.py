@@ -236,7 +236,7 @@ class PlayerExtras(ShowsOnDisplay):
 			if isWhole:
 				self.wholePicture.start()
 
-		choices = [(_("Go to a time"), self.seekManual)]
+		choices = [(_("Go to a time"), self.seekManual), (_("Description and cast"), self.showTitleInfo)]
 		if self.chapters:
 			choices.append((_("Chapters"), self.showChapters))
 		if self.getTitleData().get("type") == "track":
@@ -247,6 +247,10 @@ class PlayerExtras(ShowsOnDisplay):
 		names = {threeD.OFF: _("Menus normal"), threeD.SIDE_BY_SIDE: _("Menus in 3D, side by side"), threeD.TOP_AND_BOTTOM: _("Menus in 3D, top and bottom")}
 		choices += [(names[x], lambda mode=x: threeD.set(mode)) for x in threeD.getModes()]
 		self.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Player"), list=choices)
+
+	def showTitleInfo(self):
+		from .DP_Wall import DPS_TitleInfo  # only for those who ask for it
+		self.session.open(DPS_TitleInfo, self.getTitleData())
 
 	def getTitleData(self):
 		return self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData or {}

@@ -113,7 +113,6 @@ def loadClass(filename, classname):
 
 
 VIEW_CLASS, VIEW_METHODS = loadClass("DP_View.py", "DP_View")
-FILTER_CLASS, FILTER_METHODS = loadClass("DPH_ScreenHelper.py", "DPH_Filter")
 
 
 def redHandlerInFilterMode():
@@ -235,27 +234,6 @@ class FakeView(object):
 for _name, _function in VIEW_METHODS.items():
 	if _name not in FakeView.__dict__:
 		setattr(FakeView, _name, _function)
-
-
-class FakeMenu(object):
-	"""The section menu, which filters with DPH_Filter.filter()."""
-
-	onNumberKeyLastChar = "#"
-
-	def __init__(self, rows, listbox=_Listbox):
-		self.widgets = {"menu": listbox()}
-		self.listViewList = rows
-		self.beforeFilterListViewList = rows
-		self["menu"].setList(rows)
-
-	def __getitem__(self, key):
-		return self.widgets.setdefault(key, _Label())
-
-	def refreshMenu(self):
-		pass
-
-
-FakeMenu.filter = FILTER_METHODS["filter"]
 
 
 def rows(spec):
@@ -472,25 +450,6 @@ class TestLettersThatMatchNothing(LetterFilterTest):
 
 		self.assertEqual([row[0] for row in view.listViewList], ["UFO Sweden"])
 
-	def test_the_section_menu_keeps_its_list_too(self):
-		menu = FakeMenu([("Pel.lis",), ("Series",), ("Documentals",)], self.LISTBOX)
-		before = menu.listViewList
-
-		menu.onNumberKeyLastChar = "0"
-		menu.filter()
-
-		self.assertIs(menu.listViewList, before, "a letter no section starts with emptied the menu")
-		self.assertIs(menu["menu"].list, before)
-
-	def test_an_empty_section_name_does_not_break_the_menu_filter(self):
-		menu = FakeMenu([("",), ("Series",)], self.LISTBOX)
-
-		menu.onNumberKeyLastChar = "S"
-		menu.filter()
-
-		self.assertEqual([row[0] for row in menu.listViewList], ["Series"])
-
-
 class TestTheCursorAfterFiltering(LetterFilterTest):
 	"""A list filter() puts on screen starts at the top. Only the receiver's
 	listbox can tell: the resetting one puts the cursor there whatever the
@@ -527,16 +486,6 @@ class TestTheCursorAfterFiltering(LetterFilterTest):
 		self.typeLetter(view, " ")
 
 		self.assertEqual(view["listview"].getIndex(), 0)
-
-	def test_the_section_menu_starts_at_the_top_too(self):
-		menu = FakeMenu([("Documentals",), ("Pel.lis",), ("Series",), ("Series infantils",)], self.LISTBOX)
-		menu["menu"].setIndex(3)
-
-		menu.onNumberKeyLastChar = "S"
-		menu.filter()
-
-		self.assertEqual(menu["menu"].getIndex(), 0)
-
 
 class TestEveryRowReplacementGoesThroughOnePlace(unittest.TestCase):
 	"""A row replaced in only one of the two lists is how the old icon came

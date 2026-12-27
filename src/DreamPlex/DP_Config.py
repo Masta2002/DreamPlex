@@ -20,6 +20,8 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from copy import copy
+
 from Components.config import config, ConfigDirectory, ConfigInteger, ConfigIP, ConfigPIN, ConfigSelection, ConfigSubList, ConfigSubsection, ConfigText, ConfigYesNo
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
@@ -52,6 +54,7 @@ config.plugins.dreamplex.wholePicture = ConfigYesNo()
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
 config.plugins.dreamplex.menuLeft = ConfigYesNo()
 config.plugins.dreamplex.heroBanner = ConfigYesNo(default=True)
+config.plugins.dreamplex.similarAtEnd = ConfigYesNo(default=True)
 config.plugins.dreamplex.colorsStage = ConfigYesNo(default=True)
 config.plugins.dreamplex.colorsTitle = ConfigYesNo(default=True)
 config.plugins.dreamplex.colorsCovers = ConfigYesNo()
@@ -205,6 +208,16 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].syncMusic = ConfigYesNo(default=True)
 
 	return config.plugins.dreamplex.Entries[i]
+
+
+def copyServerEntryConfig(source):
+	"""A new entry with the settings of another one, for a second user. The Home user of the first one stays with it."""
+	entry = initServerEntryConfig()
+	for name, item in source.dict().items():
+		if name != "id" and not name.startswith("myplexCurrentHomeUser"):
+			entry.dict()[name].value = copy(item.value)
+	entry.name.value = f"{source.name.value} 2"
+	return entry
 
 
 def initPlexServerConfig():

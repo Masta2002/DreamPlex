@@ -18,7 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from os import listdir, remove
-from os.path import getsize, join
+from os.path import basename, getsize, join
 
 from Components.config import config
 from Screens.ChoiceBox import ChoiceBox
@@ -68,6 +68,16 @@ class StoredFiles:
 					except OSError:  # gone meanwhile
 						pass
 		return files
+
+	def forgetTitles(self, prefix, ratingKeys):
+		"""
+		The pictures of these titles, they are loaded again when they are shown.
+
+		@param prefix: name of the server, as the files begin with it
+		"""
+		starts = tuple(f"{prefix}_{x}_{kind}_" for x in ratingKeys for kind in ("poster", "banner", "backdrop"))
+		files = self.getFiles()
+		return self.delete([x for kind in (self.POSTERS, self.BANNERS, self.BACKDROPS) for x in files[kind] if basename(x[0]).startswith(starts)])
 
 	def delete(self, files):
 		"""@return: how many could not be deleted"""

@@ -15,6 +15,9 @@ V 3.0
 * new skins BlueLine (after Slyk Q by KiddaC and skyNEW by Chabs) and Elegance (after the one by Typhoon), Modern in the look of the player of E2iPlayer, Stream like the apps for televisions
 * view "Large picture with covers": one row of covers, above it the title in front of its picture and in the colours of it
 * the ground of a page in the colours of the picture, to be switched for each of the pages: large picture with covers, page of a title, details with covers, poster wall
+* after a film: similar titles (can be switched off); while a title is playing the info key shows its description and cast
+* the help key works in all menus and lists; number keys jump to a letter in the menus
+* a server can be copied (menu key in the list of servers); "refresh library" loads the pictures again as well
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)

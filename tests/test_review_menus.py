@@ -28,7 +28,7 @@ import DreamPlex.DP_Settings as settings  # noqa: E402
 import DreamPlex.DP_Syncer as syncer  # noqa: E402
 from DreamPlex import _  # noqa: E402
 from DreamPlex.DPH_MovingLabel import DPH_HorizontalMenu  # noqa: E402
-from DreamPlex.DPH_ScreenHelper import DPH_Filter  # noqa: E402
+from DreamPlex.DPH_ScreenHelper import DPH_LetterJump  # noqa: E402
 
 PLEX = helpers.get_config().plugins.dreamplex
 
@@ -322,9 +322,21 @@ class TestTheServerMenu(_Case):
 		self.assertEqual(rows.position, 0)
 
 	def test_a_letter_finds_small_ones_too(self):
-		screen = mock.MagicMock(onNumberKeyLastChar="I", beforeFilterListViewList=[("iPhone films",), ("Movies",), ("",)])
-		DPH_Filter.filter(screen)
-		self.assertEqual(screen.listViewList, [("iPhone films",)])
+		screen = mock.MagicMock()
+		menu = mock.Mock(list=[("iPhone films",), ("Movies",), ("",), ("Internet",)])
+		menu.getIndex.return_value = 0
+		screen.__getitem__.side_effect = {"menu": menu, "number_key_popup": mock.Mock()}.__getitem__
+		screen.getKey.return_value = "i"
+		DPH_LetterJump.jumpToLetter(screen, 4)
+		menu.setIndex.assert_called_once_with(3)
+		menu.getIndex.return_value = 3
+		DPH_LetterJump.jumpToLetter(screen, 4)
+		menu.setIndex.assert_called_with(0)
+		screen.getKey.return_value = "x"
+		DPH_LetterJump.jumpToLetter(screen, 9)
+		menu.list = []
+		DPH_LetterJump.jumpToLetter(screen, 9)
+		self.assertEqual(menu.setIndex.call_count, 2, "a letter no entry begins with")
 
 
 class TestTheSettings(_Case):

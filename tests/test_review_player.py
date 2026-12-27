@@ -164,6 +164,15 @@ class TestLeaving(PlayerCase):
 		self.player.leaveAfterStandby()  # the menu is gone
 		self.assertEqual(self.closed, [(False, )])
 
+	def testAFilmThatWasSeenIsHandedBack(self):
+		"""The caller offers similar titles for it."""
+		data = {"type": "movie"}
+		self.player.getTitleData, self.player.reportEnd = lambda: data, lambda EOF=False: None
+		for answer, isSeen, isExtra, wanted in (("EOF", True, False, (False, data)), ("EOF", False, False, (False, )), ("EOF", True, True, (False, )), (True, True, False, (False, ))):
+			self.player.isSeen, self.player.isExtraData, self.player.execing = isSeen, isExtra, True
+			self.player.leavePlayerConfirmed(answer)
+			self.assertEqual(self.closed.pop(), wanted)
+
 	def testThePlayerClosesWhereEnigma2LetsIt(self):
 		"""close() in onExecBegin is kept for the next time by enigma2: the screen stayed black and took no key."""
 		with open(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", "DP_Player.py"), encoding="utf-8") as handle:

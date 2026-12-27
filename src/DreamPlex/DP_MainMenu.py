@@ -35,12 +35,12 @@ from .DP_PlexLibrary import PlexLibrary
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_ScreenHelper import DPH_Screen, DPH_ScreenHelper
+from .DPH_ScreenHelper import DPH_LetterJump, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_WOL import wake_on_lan
 
 
-class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
+class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
 
 	WAKE_PACKETS = 3  # one can get lost
 
@@ -58,6 +58,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 	def __init__(self, session, allowOverride=True):
 		DPH_Screen.__init__(self, session)
 		DPH_ScreenHelper.__init__(self)
+		DPH_LetterJump.__init__(self)
 
 		self.allowOverride = allowOverride
 
@@ -77,12 +78,12 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper):
 
 		self["actions"] = HelpableActionMap(self, "DP_MainMenuActions",
 			{
-				"ok": (self.okbuttonClick, ""),
-				"left": (self.left, ""),
-				"right": (self.right, ""),
-				"up": (self.up, ""),
-				"down": (self.down, ""),
-				"cancel": (self.cancel, ""),
+				"ok": (self.okbuttonClick, _("Open the selected entry")),
+				"left": (self.left, _("Previous page or entry")),
+				"right": (self.right, _("Next page or entry")),
+				"up": (self.up, None),
+				"down": (self.down, None),
+				"cancel": (self.cancel, _("Back")),
 			}, -2)
 
 		if config.plugins.dreamplex.stopLiveTvOnStartup.value:

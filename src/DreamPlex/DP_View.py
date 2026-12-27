@@ -39,6 +39,7 @@ from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
 
 from . import _
+from .DP_CleanUp import StoredFiles
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
@@ -50,6 +51,7 @@ from .DP_Settings import DPS_Settings
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
+from .DP_Wall import similarTitles
 from .DP_YouTube import YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
@@ -178,23 +180,23 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self["actions"] = HelpableActionMap(self, "DP_View",
 		{
-			"ok": (self.onKeyOk, ""),
-			"cancel": (self.onKeyCancel, ""),
-			"left": (self.onKeyLeft, ""),
-			"right": (self.onKeyRight, ""),
-			"up": (self.onKeyUp, ""),
-			"down": (self.onKeyDown, ""),
-			"info": (self.onKeyInfo, ""),
-			"menu": (self.onKeyMenu, ""),
-			"video": (self.onKeyVideo, ""),
-			"audio": (self.onKeyAudio, ""),
-			"red": (self.onKeyRed, ""),
-			"yellow": (self.onKeyYellow, ""),
-			"blue": (self.onKeyBlue, ""),
-			"green": (self.onKeyGreen, ""),
-			"text": (self.onKeyText, ""),
-			"bouquet_up": (self.bouquetUp, ""),
-			"bouquet_down": (self.bouquetDown, ""),
+			"ok": (self.onKeyOk, _("Open the selected entry")),
+			"cancel": (self.onKeyCancel, _("Back")),
+			"left": (self.onKeyLeft, _("Previous page")),
+			"right": (self.onKeyRight, _("Next page")),
+			"up": (self.onKeyUp, None),
+			"down": (self.onKeyDown, None),
+			"info": (self.onKeyInfo, _("Load the pictures and details of this title")),
+			"menu": (self.onKeyMenu, _("Menu of the title")),
+			"video": (self.onKeyVideo, _("Extras and trailers")),
+			"audio": (self.onKeyAudio, _("Choose the audio track")),
+			"red": (self.onKeyRed, _("What stands beside this colour")),
+			"yellow": (self.onKeyYellow, _("What stands beside this colour")),
+			"blue": (self.onKeyBlue, _("What stands beside this colour")),
+			"green": (self.onKeyGreen, _("What stands beside this colour")),
+			"text": (self.onKeyText, _("Choose the subtitles")),
+			"bouquet_up": (self.bouquetUp, _("Scroll the description up")),
+			"bouquet_down": (self.bouquetDown, _("Scroll the description down")),
 		}, -2)
 
 		self.guiElements = getGuiElements()
@@ -527,6 +529,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.refresh()
 
 		else:
+			similarTitles.offer(self, stillPlaying)
 			self.sessionData = False
 			# the player already reported the final position to the PMS, so
 			# re-read the played item and refresh its seen/unseen marker
@@ -1663,7 +1666,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if not self.isFolder:
 			# the server rescans asynchronously anyway, we do not wait for it
 			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
-			self.getViewListData()
+			ratingKeys = [x[1]["ratingKey"] for x in self.beforeFilterListViewList if "ratingKey" in x[1]]
+			storedFiles = StoredFiles(self.mediaPath, config.plugins.dreamplex.cachefolderpath.value)
+			runInThread(lambda: storedFiles.forgetTitles(self.image_prefix, ratingKeys), lambda failed, error: self.getViewListData(), screen=self)
 
 	def displayAudioMenuCallback(self, choice):
 		"""@param choice: name, id of the title, language, id of the track, server, id of the file, whether it is chosen"""

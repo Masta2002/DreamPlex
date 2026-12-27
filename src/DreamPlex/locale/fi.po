@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:26+0100\n"
+"POT-Creation-Date: 2026-12-27 02:33+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -286,6 +286,9 @@ msgstr "> Näytä plex.tv-osioiden lisätiedot"
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Näytä näkymissä live-TV taustakuvien sijaan"
 
+msgid "> Similar titles after a film"
+msgstr "> Samankaltaiset nimikkeet elokuvan jälkeen"
+
 msgid "> Size of the covers in the poster wall"
 msgstr "> Julisteseinän kansikuvien koko"
 
@@ -444,6 +447,9 @@ msgstr "Näytä aina koko kuva"
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr "Ilmoittaa seuraavasta nimikkeestä lopputekstien aikana tai lopussa. Vain jos nimikkeet toistetaan peräkkäin."
 
+msgid "Arrange the libraries"
+msgstr "Järjestä kirjastot"
+
 msgid "Artists"
 msgstr "Artistit"
 
@@ -476,6 +482,9 @@ msgstr "Ääni:"
 
 msgid "Authors"
 msgstr "Tekijät"
+
+msgid "Back"
+msgstr "Takaisin"
 
 msgid "Backdrop"
 msgstr "Taustakuva"
@@ -601,8 +610,17 @@ msgstr "Luku %d"
 msgid "Chapters"
 msgstr "Luvut"
 
+msgid "Choose the audio track"
+msgstr "Valitse ääniraita"
+
+msgid "Choose the subtitles"
+msgstr "Valitse tekstitys"
+
 msgid "Close"
 msgstr "Sulje"
+
+msgid "Close DreamPlex"
+msgstr "Sulje DreamPlex"
 
 msgid "Collections"
 msgstr "Kokoelmat"
@@ -692,6 +710,9 @@ msgstr "Poista kuvat"
 
 msgid "Deleted scene"
 msgstr "Poistettu kohtaus"
+
+msgid "Description and cast"
+msgstr "Kuvaus ja näyttelijät"
 
 msgid "Details with covers"
 msgstr "Tiedot ja kansikuvat"
@@ -799,6 +820,9 @@ msgstr "Kaikki on kunnossa."
 
 msgid "Extras"
 msgstr "Ekstrat"
+
+msgid "Extras and trailers"
+msgstr "Lisämateriaali ja trailerit"
 
 msgid "Featurette"
 msgstr "Esittelyvideo"
@@ -948,6 +972,12 @@ msgstr "Nimike ei ole enää katselulistalla."
 msgid "It is on the watchlist now."
 msgstr "Nimike on nyt katselulistalla."
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Näppäimet 0–9: seuraava kohde tällä kirjaimella"
+
+msgid "Keys 2 to 9: next title with one of these letters"
+msgstr "Näppäimet 2–9: seuraava nimike jollakin näistä kirjaimista"
+
 msgid "Large picture with covers"
 msgstr "Suuri kuva ja kannet"
 
@@ -972,11 +1002,17 @@ msgstr "Kirjastojen listat"
 msgid "Live TV"
 msgstr "Live-TV"
 
+msgid "Load the pictures and details of this title"
+msgstr "Lataa tämän nimikkeen kuvat ja tiedot"
+
 msgid "Loading..."
 msgstr "Ladataan..."
 
 msgid "Log file"
 msgstr "Lokitiedosto"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: kopioi kohde"
 
 msgid "Main Menu"
 msgstr "Päävalikko"
@@ -1008,8 +1044,14 @@ msgstr "Merkitse katsotuksi"
 msgid "Media Functions"
 msgstr "Mediatoiminnot"
 
+msgid "Media sync"
+msgstr "Median synkronointi"
+
 msgid "Medias:"
 msgstr "Mediat:"
+
+msgid "Menu of the title"
+msgstr "Nimikkeen valikko"
 
 msgid "Menus in 3D, side by side"
 msgstr "Valikot 3D:nä, vierekkäin"
@@ -1068,6 +1110,12 @@ msgstr "Uusi"
 
 msgid "New code"
 msgstr "Uusi koodi"
+
+msgid "Next page"
+msgstr "Seuraava sivu"
+
+msgid "Next page or entry"
+msgstr "Seuraava sivu tai kohde"
 
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
@@ -1152,6 +1200,12 @@ msgstr "Avaa"
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Avaa plex.tv/link puhelimella tai tietokoneella, kirjaudu sisään ja anna tämä koodi:"
+
+msgid "Open the selected entry"
+msgstr "Avaa valittu kohde"
+
+msgid "Open the title in the banner"
+msgstr "Avaa bannerin nimike"
 
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr "Avaa kirjaston viimeksi käytetyllä näkymällä, suodattimella ja nimikkeellä."
@@ -1275,6 +1329,12 @@ msgstr "Julisteet"
 msgid "Press OK to choose the folder."
 msgstr "Valitse kansio painamalla OK."
 
+msgid "Previous page"
+msgstr "Edellinen sivu"
+
+msgid "Previous page or entry"
+msgstr "Edellinen sivu tai kohde"
+
 msgid "Problem"
 msgstr "Ongelma"
 
@@ -1387,6 +1447,12 @@ msgstr "Skannaa QR-koodi puhelimella tai avaa plex.tv/link, kirjaudu sisään ja
 msgid "Scene"
 msgstr "Kohtaus"
 
+msgid "Scroll the description down"
+msgstr "Vieritä kuvausta alas"
+
+msgid "Scroll the description up"
+msgstr "Vieritä kuvausta ylös"
+
 msgid "Search Episodes..."
 msgstr "Hae jaksoja..."
 
@@ -1497,6 +1563,9 @@ msgstr "Näyttää käyttäjälistan, kun tämä palvelin avataan. Ilman valinta
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Näyttää valitun ja toistettavan nimikkeen, suurilla näytöillä myös julisteen. Jos asetus on pois päältä, sisällön määrää näytön ulkoasu."
 
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Näytetään, kun elokuva on katsottu loppuun eikä toista nimikettä seuraa."
+
 msgid "Sign in to plex.tv"
 msgstr "Kirjaudu plex.tv-palveluun"
 
@@ -1506,6 +1575,9 @@ msgstr "Kirjauduttu plex.tv-palveluun käyttäjänä %s."
 
 msgid "Similar"
 msgstr "Samankaltaiset"
+
+msgid "Similar titles"
+msgstr "Samankaltaiset nimikkeet"
 
 msgid "Simply a name for better overview"
 msgstr "Nimi, joka selkeyttää listaa"
@@ -1637,6 +1709,12 @@ msgstr "Järjestelmätarkistus"
 
 msgid "TV Shows"
 msgstr "TV-sarjat"
+
+msgid "Tab on the left"
+msgstr "Välilehti vasemmalla"
+
+msgid "Tab on the right"
+msgstr "Välilehti oikealla"
 
 msgid "Target: "
 msgstr "Kohde: "
@@ -1934,6 +2012,9 @@ msgstr "Mitä haluat poistaa? Se ladataan tarvittaessa uudelleen."
 
 msgid "What happens with a title that does not fit."
 msgstr "Mitä tapahtuu nimelle, joka ei mahdu näytölle."
+
+msgid "What stands beside this colour"
+msgstr "Mitä tämän värin vieressä lukee"
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
 msgstr "Mitä videopainike näyttää nimikkeestä: palvelimen trailerit (vaatii Plex Passin) tai YouTube-haun (vaatii paketin yt-dlp, jonka järjestelmätarkistus asentaa)."

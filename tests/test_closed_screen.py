@@ -304,7 +304,7 @@ class TestWhoAsks(unittest.TestCase):
 					named = [keyword.value for keyword in node.keywords if keyword.arg == "screen"]
 					asked.append(("%s:%d" % (fileName, node.lineno), [ast.unparse(value) for value in named]))
 		self.assertGreater(len(asked), 10)
-		self.assertEqual([where for where, named in asked if named not in (["self"], ["self.screen"], ["None"])], [])  # a helper names the screen it works for, or says that there is none
+		self.assertEqual([where for where, named in asked if named not in (["self"], ["self.screen"], ["screen"], ["None"])], [])  # a helper names the screen it works for, or says that there is none
 
 	def test_no_screen_that_asks_has_a_session_of_its_class(self):
 		"""It would never look closed; and one set to None, never open."""

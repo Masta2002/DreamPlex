@@ -126,6 +126,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	selection = None
 	audioWatcher = None
 	audioAttempts = 0
+	isSeen = False  # this title was played to its end
 	isOver = False  # the player only waits for the chance to close
 	loading = None  # one object for each title that is asked for, None while one plays
 	tempPoster = None
@@ -206,6 +207,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		"chapters": self.showChapters,
 		"chapterNext": self.nextChapter,
 		"chapterPrevious": self.previousChapter,
+		"titleInfo": self.showTitleInfo,
 		}, -2)
 
 		self["poster"] = Pixmap()
@@ -987,7 +989,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.isOver = True
 		if self.execing:
-			self.close((False, ))
+			self.close((False, self.getTitleData()) if answer == "EOF" and self.isSeen and not self.isExtraData else (False, ))
 		# else a menu is open, enigma2 only closes the screen on top: leaveAfterStandby()
 
 	def doEofInternal(self, playing):
@@ -1017,6 +1019,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# this. Here, and not next to the stop report - there are ways out of
 		# this function that send no stop report at all
 		library = self.plexInstance
+		self.isSeen = False
 		sessionReports.close(self.reportsPlayback)
 
 		# ... and the next title of a list starts out not paused: left set, its
@@ -1036,6 +1039,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				else:
 					# the server takes a title for watched by its position
 					currentTime = totalTime
+					self.isSeen = True
 		elif not EOF:
 			# taken for the end, it would mark a title as watched that nobody has seen
 			printl("no valid play position, reporting nothing", self, "D")

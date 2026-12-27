@@ -20,6 +20,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from copy import deepcopy
 from os.path import isfile, join
 
 from enigma import eTimer
@@ -38,7 +39,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _
-from .DP_Config import initServerEntryConfig
+from .DP_Config import copyServerEntryConfig, initServerEntryConfig
 from .DP_Mappings import DPS_Mappings
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SignIn import DPS_SignIn
@@ -91,6 +92,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 				"yellow": self.keyYellow,
 				"green": self.keyGreen,
 				"blue": self.keyBlue,
+				"menu": self.keyMenu,
 				}, -1)
 
 		self.onLayoutFinish.append(self.finishLayout)
@@ -100,7 +102,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()
 
-		self["header"].setText(_("Server List:"))
+		self["header"].setText(f"{_('Server List:')}   {_('MENU: copy the entry')}")
 
 		self["columnHeader"].setText(_("Name                                         IP/plex.tv                                            Port/Email                                        Active"))
 
@@ -155,6 +157,11 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		serverConfig = self.getSelectedServer()
 		if serverConfig is not None:
 			self.session.openWithCallback(self.updateList, DPS_ServerConfig, serverConfig)
+
+	def keyMenu(self):
+		serverConfig = self.getSelectedServer()
+		if serverConfig is not None:
+			self.session.openWithCallback(self.updateList, DPS_ServerConfig, None, source=serverConfig)
 
 	def keyYellow(self):
 		serverConfig = self.getSelectedServer()
@@ -245,12 +252,14 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 	useMappings = False
 	useHomeUsers = False
 	authenticated = False
+	source = None  # the entry this one is a copy of
 
 	# what waits for an answer. In the class: a closed screen has no attributes
 	# of its own any more, and that answer finds this one
 	request = None
 
-	def __init__(self, session, entry, data=None):
+	def __init__(self, session, entry, data=None, source=None):
+		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy"""
 		Screen.__init__(self, session)
 
 		self.guiElements = getGuiElements()
@@ -289,7 +298,8 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 
 		if entry is None:
 			self.newmode = 1
-			self.current = initServerEntryConfig()
+			self.source = source
+			self.current = initServerEntryConfig() if source is None else copyServerEntryConfig(source)
 			if data is not None:
 				ipBlocks = data.get("server").split(".")
 				self.current.name.value = data.get("serverName")
@@ -574,9 +584,25 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 		else:
 			self.saveNow()
 
+	def copyMappings(self):
+		"""The network drives belong to the id of a server."""
+		location = join(config.plugins.dreamplex.configfolderpath.value, "mountMappings")
+		tree = getXmlContent(location) if isfile(location) else None
+		servers = [x for x in tree.findall("server") if x.get("id") == str(self.source.id.value)] if tree is not None else []
+		if servers:
+			server = deepcopy(servers[0])
+			server.set("id", str(self.current.id.value))
+			tree.append(server)
+			try:
+				writeXmlContent(tree, location)
+			except OSError as e:
+				printl(f"{location}: {e}", self, "W")
+
 	def saveNow(self, retval=None):
 		if self.newmode == 1:
 			config.plugins.dreamplex.entriescount.value += 1
+			if self.source is not None:
+				self.copyMappings()
 
 		config.plugins.dreamplex.entriescount.save()
 		config.plugins.dreamplex.Entries.save()

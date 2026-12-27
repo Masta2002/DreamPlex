@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:26+0100\n"
+"POT-Creation-Date: 2026-12-27 02:33+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -286,6 +286,9 @@ msgstr "> Extra informatie voor plex.tv-secties tonen"
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Live-tv in plaats van achtergronden tonen in de lijsten"
 
+msgid "> Similar titles after a film"
+msgstr "> Vergelijkbare titels na een film"
+
 msgid "> Size of the covers in the poster wall"
 msgstr "> Grootte van de covers in de posterwand"
 
@@ -444,6 +447,9 @@ msgstr "Altijd het hele beeld tonen"
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr "Kondigt de volgende titel aan bij de aftiteling of aan het einde. Alleen als de titels na elkaar worden afgespeeld."
 
+msgid "Arrange the libraries"
+msgstr "Bibliotheken ordenen"
+
 msgid "Artists"
 msgstr "Artiesten"
 
@@ -476,6 +482,9 @@ msgstr "Audio:"
 
 msgid "Authors"
 msgstr "Auteurs"
+
+msgid "Back"
+msgstr "Terug"
 
 msgid "Backdrop"
 msgstr "Achtergrond"
@@ -601,8 +610,17 @@ msgstr "Hoofdstuk %d"
 msgid "Chapters"
 msgstr "Hoofdstukken"
 
+msgid "Choose the audio track"
+msgstr "Audiospoor kiezen"
+
+msgid "Choose the subtitles"
+msgstr "Ondertitels kiezen"
+
 msgid "Close"
 msgstr "Sluiten"
+
+msgid "Close DreamPlex"
+msgstr "DreamPlex sluiten"
 
 msgid "Collections"
 msgstr "Collecties"
@@ -692,6 +710,9 @@ msgstr "Opgeslagen afbeeldingen verwijderen"
 
 msgid "Deleted scene"
 msgstr "Verwijderde scène"
+
+msgid "Description and cast"
+msgstr "Beschrijving en cast"
 
 msgid "Details with covers"
 msgstr "Details met covers"
@@ -799,6 +820,9 @@ msgstr "Alles is in orde."
 
 msgid "Extras"
 msgstr "Extra's"
+
+msgid "Extras and trailers"
+msgstr "Extra's en trailers"
 
 msgid "Featurette"
 msgstr "Featurette"
@@ -948,6 +972,12 @@ msgstr "De titel staat niet meer op de kijklijst."
 msgid "It is on the watchlist now."
 msgstr "De titel staat nu op de kijklijst."
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Toetsen 0 tot 9: volgend item met deze letter"
+
+msgid "Keys 2 to 9: next title with one of these letters"
+msgstr "Toetsen 2 tot 9: volgende titel met een van deze letters"
+
 msgid "Large picture with covers"
 msgstr "Grote afbeelding met covers"
 
@@ -972,11 +1002,17 @@ msgstr "Lijsten van de bibliotheken"
 msgid "Live TV"
 msgstr "Live-tv"
 
+msgid "Load the pictures and details of this title"
+msgstr "Afbeeldingen en details van deze titel laden"
+
 msgid "Loading..."
 msgstr "Laden..."
 
 msgid "Log file"
 msgstr "Logbestand"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: item kopiëren"
 
 msgid "Main Menu"
 msgstr "Hoofdmenu"
@@ -1008,8 +1044,14 @@ msgstr "Als bekeken markeren"
 msgid "Media Functions"
 msgstr "Mediafuncties"
 
+msgid "Media sync"
+msgstr "Mediasynchronisatie"
+
 msgid "Medias:"
 msgstr "Media:"
+
+msgid "Menu of the title"
+msgstr "Menu van de titel"
 
 msgid "Menus in 3D, side by side"
 msgstr "Menu's in 3D, naast elkaar"
@@ -1068,6 +1110,12 @@ msgstr "Nieuw"
 
 msgid "New code"
 msgstr "Nieuwe code"
+
+msgid "Next page"
+msgstr "Volgende pagina"
+
+msgid "Next page or entry"
+msgstr "Volgende pagina of volgend item"
 
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
@@ -1152,6 +1200,12 @@ msgstr "Openen"
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Open plex.tv/link op je telefoon of pc, meld je aan en voer deze code in:"
+
+msgid "Open the selected entry"
+msgstr "Gekozen item openen"
+
+msgid "Open the title in the banner"
+msgstr "Titel in de banner openen"
 
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr "Opent een bibliotheek met de weergave, het filter en de titel van de vorige keer."
@@ -1275,6 +1329,12 @@ msgstr "Posters"
 msgid "Press OK to choose the folder."
 msgstr "Druk op OK om de map te kiezen."
 
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+msgid "Previous page or entry"
+msgstr "Vorige pagina of vorig item"
+
 msgid "Problem"
 msgstr "Probleem"
 
@@ -1387,6 +1447,12 @@ msgstr "Scan de QR-code met je telefoon of open plex.tv/link, meld je aan en voe
 msgid "Scene"
 msgstr "Scène"
 
+msgid "Scroll the description down"
+msgstr "Beschrijving omlaag schuiven"
+
+msgid "Scroll the description up"
+msgstr "Beschrijving omhoog schuiven"
+
 msgid "Search Episodes..."
 msgstr "Afleveringen zoeken..."
 
@@ -1497,6 +1563,9 @@ msgstr "Toont de lijst met gebruikers als deze server wordt geopend. Zonder keuz
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Toont de gekozen titel en wat er wordt afgespeeld, op grote displays met de poster. Bij Uit bepaalt de skin van het display wat er te zien is."
 
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Verschijnen als een film tot het einde is afgespeeld en er geen andere titel volgt."
+
 msgid "Sign in to plex.tv"
 msgstr "Aanmelden bij plex.tv"
 
@@ -1506,6 +1575,9 @@ msgstr "Bij plex.tv aangemeld als %s."
 
 msgid "Similar"
 msgstr "Vergelijkbaar"
+
+msgid "Similar titles"
+msgstr "Vergelijkbare titels"
 
 msgid "Simply a name for better overview"
 msgstr "Gewoon een naam voor een beter overzicht"
@@ -1637,6 +1709,12 @@ msgstr "Systeemcontrole"
 
 msgid "TV Shows"
 msgstr "Series"
+
+msgid "Tab on the left"
+msgstr "Tabblad links"
+
+msgid "Tab on the right"
+msgstr "Tabblad rechts"
 
 msgid "Target: "
 msgstr "Doel: "
@@ -1934,6 +2012,9 @@ msgstr "Wat wil je verwijderen? Het wordt opnieuw geladen als het nodig is."
 
 msgid "What happens with a title that does not fit."
 msgstr "Wat er gebeurt met een titel die niet past."
+
+msgid "What stands beside this colour"
+msgstr "Wat naast deze kleur staat"
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
 msgstr "Wat de videotoets bij een titel toont: de trailers van de server (alleen met Plex Pass) of een zoekopdracht op YouTube (heeft het pakket yt-dlp nodig, de systeemcontrole installeert het)."

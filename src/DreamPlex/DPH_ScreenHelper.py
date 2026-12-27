@@ -31,6 +31,7 @@ from Components.config import config, NumericalTextInput
 from Components.Label import Label, MultiColorLabel
 from Components.MenuList import MenuList
 from Components.VideoWindow import VideoWindow
+from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
@@ -298,16 +299,17 @@ class DPH_MultiColorFunctions:
 				self[f"L{i}"].setForegroundColorNum(1)
 
 
-class DPH_Screen(Screen):
+class DPH_Screen(Screen, HelpableScreen):
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		HelpableScreen.__init__(self)
 
 		self["globalActions"] = HelpableActionMap(self, "DP_PluginCloser",
 			{
-				"stop": (self.closePlugin, ""),
+				"stop": (self.closePlugin, _("Close DreamPlex")),
 			}, -2)
 
 		self.onLayoutFinish.append(self.addNewScreen)
@@ -328,16 +330,16 @@ class DPH_Filter(NumericalTextInput):
 
 		self["filterActions"] = HelpableActionMap(self, "DP_FilterMenuActions",
 			{
-			"1": (self.onKey1, ""),
-			"2": (self.onKey2, ""),
-			"3": (self.onKey3, ""),
-			"4": (self.onKey4, ""),
-			"5": (self.onKey5, ""),
-			"6": (self.onKey6, ""),
-			"7": (self.onKey7, ""),
-			"8": (self.onKey8, ""),
-			"9": (self.onKey9, ""),
-			"0": (self.onKey0, ""),
+			"1": (self.onKey1, None),
+			"2": (self.onKey2, None),
+			"3": (self.onKey3, None),
+			"4": (self.onKey4, None),
+			"5": (self.onKey5, None),
+			"6": (self.onKey6, None),
+			"7": (self.onKey7, None),
+			"8": (self.onKey8, None),
+			"9": (self.onKey9, None),
+			"0": (self.onKey0, None),
 			}, -2)
 
 		# for number key input
@@ -401,25 +403,39 @@ class DPH_Filter(NumericalTextInput):
 		self.onNumberKeyPopup(self.onNumberKeyLastChar, False)
 		NumericalTextInput.timeout(self)
 
-	def filter(self):
-		if self.onNumberKeyLastChar == " ":
-			self["menu"].setList(self.beforeFilterListViewList)
 
-			# we also have to reset the variable because this one is passed to player
-			self.listViewList = self.beforeFilterListViewList
-			# a new list starts at the top, the listbox would keep the old index
-			self["menu"].setIndex(0)
-		else:
-			# [:1], not [0]: an empty name would raise
-			matching = [x for x in self.beforeFilterListViewList if x[0][:1].upper() == self.onNumberKeyLastChar]
+class DPH_LetterJump(NumericalTextInput):
+	"""
+	The number keys go to the next entry of "menu" with that letter, twice the
+	same key means its second letter. For skinners: "number_key_popup" (Label).
+	"""
 
-			# with a letter no entry starts with the list stays
-			if matching:
-				self.listViewList = matching
-				self["menu"].setList(self.listViewList)
-				self["menu"].setIndex(0)
+	def __init__(self):
+		NumericalTextInput.__init__(self)
+		self["number_key_popup"] = Label()
+		self["number_key_popup"].hide()
+		actions = {str(x): (lambda digit=x: self.jumpToLetter(digit), None) for x in range(10)}
+		actions["2"] = (actions["2"][0], _("Keys 0 to 9: next entry with this letter"))
+		self["letterActions"] = HelpableActionMap(self, "DP_FilterMenuActions", actions, -2)
+		self.setUseableChars("1234567890abcdefghijklmnopqrstuvwxyz")
 
-		self.refreshMenu()
+	def jumpToLetter(self, digit):
+		letter = self.getKey(digit)
+		if letter:
+			self["number_key_popup"].setText(letter.upper())
+			self["number_key_popup"].show()
+			rows = self["menu"].list or []
+			index = self["menu"].getIndex() or 0
+			for step in range(1, len(rows) + 1):
+				target = (index + step) % len(rows)
+				if str(rows[target][0]).upper().startswith(letter.upper()):
+					self["menu"].setIndex(target)
+					self.refreshMenu()
+					break
+
+	def timeout(self):
+		self["number_key_popup"].hide()
+		NumericalTextInput.timeout(self)
 
 
 class DPH_RowList(MenuList):

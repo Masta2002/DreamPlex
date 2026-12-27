@@ -84,6 +84,9 @@ class ConfigIP(ConfigElement):
 
 
 class ConfigSubsection(object):
+	def dict(self):
+		return self.__dict__
+
 	def save(self):
 		pass
 
