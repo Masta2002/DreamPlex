@@ -45,6 +45,18 @@ class TestThePlan(unittest.TestCase):
 		self.assertIsNone(plan.look(80))
 		self.assertEqual(plan.look(2900), ("ask", "credits", 2995))
 
+	def testAcceptedOnlyOnce(self):
+		"""The player starts with the picture before the target, that is still in the intro."""
+		player = PlayerExtras.__new__(PlayerExtras)
+		player.skipPlan, player.skipTarget, player.jumps = self.plan(), 120, []
+		player.hideHint = lambda: None
+		player.getPlaybackPosition = lambda: 61
+		player.skipTo = player.jumps.append
+		player.acceptSkip()
+		self.assertEqual(player.jumps, [120])
+		self.assertTrue(player.isOkUsed)
+		self.assertIsNone(player.skipPlan.look(116))
+
 	def testOnItsOwnButOnlyOnce(self):
 		plan = self.plan(intro=AUTO)
 		self.assertEqual(plan.look(61), ("seek", 120))

@@ -207,6 +207,7 @@ class PlayerExtras(ShowsOnDisplay):
 		self.initDisplay()
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
+		self.isOkUsed = False  # the info bar opens when OK is released
 		self.chapters = []
 		self.musicCover = None  # screen of the cover, while a song is playing
 		self.lyrics = None  # screen with the words of the song, while they are wanted
@@ -354,6 +355,7 @@ class PlayerExtras(ShowsOnDisplay):
 			self.skipTimer.stop()
 
 	def checkSkip(self):
+		self.isOkUsed = False
 		if self.seekstate == self.SEEK_STATE_PAUSE or (self.resume and self.resumeStamp):
 			return  # not while paused, nor before the jump to the resume point
 		position = self.getPlaybackPosition()
@@ -383,10 +385,13 @@ class PlayerExtras(ShowsOnDisplay):
 
 	def acceptSkip(self):
 		target = self.skipTarget
+		self.isOkUsed = True
 		self.hideHint()
 		if target == "next":
 			self.playNextEntry(EOF=True)
 		elif target is not None:
+			# the picture a player can start with may be before the end of the intro
+			self.skipPlan.refuse(self.getPlaybackPosition() or 0)
 			self.skipTo(target)
 
 	def refuseSkip(self):

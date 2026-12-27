@@ -805,10 +805,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.bufferInfo()
 
 	def toggleShow(self):
-		if self.playbackType != "2":
-			self.bufferInfo()
-
-		super().toggleShow()
+		if self.isOkUsed:  # pressed for an offer, this is its release
+			self.isOkUsed = False
+		else:
+			if self.playbackType != "2":
+				self.bufferInfo()
+			super().toggleShow()
 
 	def bufferInfo(self):
 		if self.ENIGMA_SERVICE_ID in players.PROGRAMS:
