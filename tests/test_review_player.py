@@ -26,7 +26,7 @@ import DreamPlex.DPH_StillPicture as stillPicture  # noqa: E402
 HANDLERS = (
 	"onMediaOptionsReady", "showProblem", "onPlayerDataReady", "playSelectedMedia", "checkResume", "showBuffer", "removeTempPoster", "seekWatcher", "seekToStartPos", "seekToMinute", "getPlayer", "getPlayerState", "resumePlayerData", "setEnigmaServiceId",
 	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
-	"onPlayerClosed", "leavePlayer", "startSubtitleTrack", "showSubtitleTrack",
+	"onPlayerClosed", "leavePlayer", "getSubtitlePosition", "startSubtitleTrack", "showSubtitleTrack",
 )
 
 
@@ -144,15 +144,32 @@ class TestTheSubtitlesOfTheServer(PlayerCase):
 		shown = []
 		lists = [None, [], [(2, 0, 1, 0, "eng"), (2, 1, 1, 0, "ger")]]
 		self.scope.update({"SUBTITLE_START_MS": 500, "SUBTITLE_ATTEMPTS": 9, "eTimer": Timer})
-		self.player.playbackData = {"subtitlePosition": 1}
 		self.player.enableSubtitleNow = shown.append
 		self.player.getServiceInterface = lambda name: types.SimpleNamespace(getSubtitleList=lambda: lists.pop(0))
-		self.player.startSubtitleTrack()
+		self.player.startSubtitleTrack(1)
 		watcher = self.player.subtitleWatcher
 		for x in range(3):
 			self.assertTrue(watcher.isActive())
 			self.player.showSubtitleTrack()
 		self.assertEqual((shown, watcher.isActive(), self.player.subtitleWatcher), ([(2, 1, 1, 0, "ger")], False, None))
+
+
+	def testWhereTheyAreInTheListOfThePlayer(self):
+		"""A file next to the film was handed over, and nobody turned it on."""
+		inside = {"3": [{}, {}]}
+		self.scope["players"] = types.SimpleNamespace(PROGRAMS={5002: "exteplayer3"})
+		for service, playbackType, data, wanted in (
+			(5002, "0", {"subtitlePosition": 1, "tracks": inside}, 1),
+			(4097, "0", {"subtitlePosition": 1, "tracks": inside}, None),  # enigma2 finds it by its language
+			(5002, "0", {"hasSubtitleFile": True, "tracks": inside}, 2),
+			(5002, "1", {"hasSubtitleFile": True, "tracks": inside}, 0),  # a converted film has none inside
+			(4097, "0", {"hasSubtitleFile": True, "tracks": inside}, 0),
+			(4097, "1", {"hasSubtitleFile": True, "tracks": {}}, 0),
+			(5002, "1", {"subtitlePosition": 1}, None),  # drawn into the picture
+			(5002, "0", {}, None)
+		):
+			self.player.ENIGMA_SERVICE_ID, self.player.playbackType, self.player.playbackData = service, playbackType, data
+			self.assertEqual(self.player.getSubtitlePosition(), wanted, (service, playbackType, data))
 
 
 class TestLeaving(PlayerCase):

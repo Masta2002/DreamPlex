@@ -261,7 +261,7 @@ class MenuStyle:
 		elements, (left, top, width, height), row = self.moveColumn(screen, hasUser, style)
 		more = self.getSide(hasUser, True) if style == self.RIGHT else self.getSides(hasUser, True)
 		if style == self.SCROLL:
-			more += self.getLines(left, 360 - self.ROWS * row[0] // 2, width, row)
+			more = self.getLines(left, 360 - self.ROWS * row[0] // 2, width, row) + more  # the list before the pictures, see getSkin()
 		return self.getScreen(name, screen, elements, more)
 
 	def getBar(self):
@@ -315,7 +315,7 @@ class MenuStyle:
 		start, end, line = self.getBar()
 		self.selectedColor = skinLook.highlight
 		labels = [self.getLabel(x, (512 + x * 256 + 8, top, 240, height), 24, "#00ffffff") for x in range(-2, 3)]
-		return self.getHiddenList() + self.getGround(0, top, 1280, height, start, end, line, 6) + self.getGround(512, top + height - 4, 256, 4, skinLook.highlight, skinLook.highlight, skinLook.highlight, 7) + "".join(labels)
+		return self.getGround(0, top, 1280, height, start, end, line, 6) + self.getGround(512, top + height - 4, 256, 4, skinLook.highlight, skinLook.highlight, skinLook.highlight, 7) + "".join(labels)
 
 	def getShade(self):
 		return f"#00{bytes(int(x * 0.6) for x in bytes.fromhex(skinLook.selected[-6:])).hex()}"
@@ -380,7 +380,7 @@ class MenuStyle:
 		if own is not None:
 			return self.fillOwnScreen(name, own, hasUser) if style == self.LEFT else self.getMovedScreen(name, own, hasUser, style)
 		if style == self.WIDE:
-			body = self.getAbove(hasUser)
+			body = self.getHiddenList() + self.getAbove(hasUser)  # the first one at the menu holds the selection, and that is no picture
 		elif style == self.LEFT:
 			body = self.getList(30) + self.getSide(hasUser, left=500)
 		elif style == self.RIGHT:

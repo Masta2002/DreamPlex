@@ -958,7 +958,7 @@ def buildMediaChoiceName(items):
 	"""
 
 	if items[1] is not None:
-		name = items[1].split('/')[-1]
+		name = items[1].replace('\\', '/').split('/')[-1]  # a server on Windows
 	else:
 		size = convertSize(int(items[3]))
 		duration = strftime('%H:%M:%S', gmtime(int(items[4] or 0) // 1000))

@@ -107,6 +107,7 @@ class TestEachSkin(unittest.TestCase):
 						with self.subTest((name, kind, hasUser)):
 							root = ElementTree.fromstring(style.getSkin("DPS_Menu", hasUser, kind))
 							names = [x.get("name") or x.get("source") for x in root.iter("widget") if x.get("render") != "Pixmap"]
+							self.assertEqual(next(x for x in root.iter("widget") if x.get("source") == "menu").get("render"), "Listbox")  # the first one holds the selection
 							self.assertEqual((names.count("menu"), names.count("miniTv"), names.count("help")), (1, 1, 0 if hasUser else 1))
 							for x in ("heroTitle", "heroPoster", "btn_green", "btn_red", "text_HomeUser"):
 								self.assertEqual(names.count(x), 1 if hasUser else 0, x)

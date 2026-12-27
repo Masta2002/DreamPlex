@@ -145,6 +145,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	missingVideoSinkNotified = False
 	whatPoster = None
 	subtitleWatcher = None
+	wantedSubtitle = None  # place of the subtitles that are turned on
 	mhSeekHack = 0  # attempts to resume that came too early
 
 	def __init__(self, session, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=False, isExtraData=False, sessionData=None, subtitleData=None, startedByRemotePlayer=False, wantedPlayer=None, startOffset=0):
@@ -597,8 +598,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		if self.subtitleData is None or self.subtitleData["id"] == -1:
 			self.disableSubtitleNow()
-			if self.subtitleData is None and self.playbackData.get("subtitlePosition") is not None and self.playbackType == "0" and self.ENIGMA_SERVICE_ID in players.PROGRAMS:
-				self.startSubtitleTrack()
+			position = self.getSubtitlePosition()
+			if position is not None:
+				self.startSubtitleTrack(position)
 		elif self.playbackType != "1":  # not for a transcoded title: the server draws them into the picture
 			self.startSubtitleWatcher()
 
@@ -608,8 +610,18 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		"""A file and the players of ServiceApp do not tell how full it is."""
 		self["bufferslider"].setValue(100 if self.playbackType == "2" or self.ENIGMA_SERVICE_ID in players.PROGRAMS else 1)
 
-	def startSubtitleTrack(self):
-		"""The track chosen at the server, its place in the file is that in the list of ServiceApp."""
+	def getSubtitlePosition(self):
+		"""@return: place in the list of the player of what is chosen at the server, None if there is nothing to turn on"""
+		usesServiceApp = self.ENIGMA_SERVICE_ID in players.PROGRAMS
+		isStream = self.playbackType == "0"
+		if self.playbackData.get("hasSubtitleFile"):  # enigma2 has it before those inside the film, ServiceApp after them
+			position = len((self.playbackData.get("tracks") or {}).get("3") or []) if usesServiceApp and isStream else 0
+		else:
+			position = self.playbackData.get("subtitlePosition") if usesServiceApp and isStream else None
+		return position
+
+	def startSubtitleTrack(self, position):
+		self.wantedSubtitle = position
 		self.subtitleAttempts = SUBTITLE_ATTEMPTS
 		self.subtitleWatcher = eTimer()
 		self.subtitleWatcher.callback.append(self.showSubtitleTrack)
@@ -619,7 +631,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.subtitleAttempts -= 1
 		subtitles = self.getServiceInterface("subtitle")
 		tracks = subtitles.getSubtitleList() if subtitles else []
-		track = next((x for x in tracks or [] if x[0] in self.INSIDE and x[1] == self.playbackData["subtitlePosition"]), None)
+		track = next((x for x in tracks or [] if x[0] in self.INSIDE and x[1] == self.wantedSubtitle), None)
 		if track is not None:
 			self.enableSubtitleNow(track)
 		if track is not None or self.subtitleAttempts <= 0:

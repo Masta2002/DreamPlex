@@ -439,6 +439,7 @@ class MediaLibrary:
 			"options": options,
 			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
 			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
+			"hasSubtitleFile": bool(subtitleFile),
 			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
 			"server": self.server,
 			"id": myId,
