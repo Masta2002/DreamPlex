@@ -195,7 +195,7 @@ class Environment:
 		printl(f"version: {__version__}", self, "I")
 		printl(f"box: {getBoxInformation()}", self, "I")
 		printl(f"resolution: {getBoxResolution()} skin of the box: {resolveFilename(SCOPE_CURRENT_SKIN)}", self, "I")
-		for name in ("boxName", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
+		for name in ("boxName", "playerService", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
 			printl(f"{name}: {getattr(config.plugins.dreamplex, name).value}", self, "I")
 
 

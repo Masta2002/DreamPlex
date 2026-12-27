@@ -23,14 +23,13 @@ You should have received a copy of the GNU General Public License
 from http.server import BaseHTTPRequestHandler
 from queue import SimpleQueue
 from time import sleep
-from traceback import print_exc
 from urllib.parse import parse_qs, urlparse
 from xml.sax.saxutils import escape
 
 from Components.config import config
 
 from . import _
-from .DPH_Common import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
+from .DPH_Common import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printError, printl2 as printl
 
 
 class RemoteHandler(BaseHTTPRequestHandler):
@@ -132,8 +131,8 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 				elif path == "player/playback/playMedia":
 					self.playMedia(params)
-		except Exception:
-			print_exc()
+		except Exception as error:
+			printError(error, self)
 
 	def playMedia(self, params):
 		"""The servers of the settings are asked for the title, the same one may be there twice, by address and by plex.tv."""

@@ -30,6 +30,7 @@ V 3.0
 * tested on openATV and OpenViX
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)
+* the log says how long the server, a page and the start of a title took, with which player, and where an error came from
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
 * display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
 * every skin fits HD, FHD and WQHD: it is in the package once and scaled when it is loaded, simple pictures are SVG

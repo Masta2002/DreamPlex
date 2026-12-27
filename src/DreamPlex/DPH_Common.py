@@ -33,8 +33,9 @@ from socket import AF_INET, SOCK_DGRAM, socket
 from ssl import CERT_NONE, create_default_context
 from struct import error as StructError, unpack
 from sys import _getframe
-from threading import Lock, RLock, Thread
+from threading import current_thread, Lock, main_thread, RLock, Thread
 from time import gmtime, monotonic, strftime
+from traceback import format_exception
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from uuid import uuid4
@@ -64,6 +65,8 @@ screens = []
 liveTv = None
 STARTING_MESSAGE = ">>>>>>>>>>"
 CLOSING_MESSAGE = "<<<<<<<<<<"
+LONGEST_LINE = 1500  # letters in the log, but for errors
+WORTH_A_LINE = 0.05  # seconds
 
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
@@ -121,10 +124,28 @@ def printl2(string, parent=None, dmode="D", obfuscate=False):
 			out = f"{parent} -> {string}"
 		else:
 			out = f"{type(parent).__name__}::{_getframe(1).f_code.co_name} -> {string}"
+		if len(out) > LONGEST_LINE and dmode != "E":
+			out = f"{out[:LONGEST_LINE]} ... ({len(out)} letters)"
+		if current_thread() is not main_thread():
+			out = f"[{current_thread().name}] {out}"
 		out += {"S": STARTING_MESSAGE, "C": CLOSING_MESSAGE}.get(dmode, "")
 
 		print(f"[DreamPlex] {dmode}  {out}")
 		logFile.write(dmode, out)
+
+
+def printError(error, parent=None):
+	"""An error nobody has thought of: the way to it is in both logs, in the one of enigma2 always."""
+	text = maskSecrets("".join(format_exception(type(error), error, error.__traceback__)).rstrip())
+	if config.plugins.dreamplex.debugMode.value:
+		printl2(text, parent, "E")
+	else:
+		print(f"[DreamPlex] E  {text}")
+
+
+def getMilliseconds(begin):
+	"""@param begin: monotonic() at the start"""
+	return f"{(monotonic() - begin) * 1000:.0f} ms"
 
 
 def isScreenClosed(screen):
@@ -154,11 +175,18 @@ def runInThread(work, onDone, screen=None):
 		way, and onDone is not called for a screen that was closed meanwhile
 	"""
 
+	name = getattr(work, "__qualname__", type(work).__name__).replace(".<locals>", "").replace(".<lambda>", "")
+
 	def deliver(result, error):
+		if error is not None and not isinstance(error, OSError):
+			printError(error, "DPH_Common::runInThread")
 		if screen is not None and isScreenClosed(screen):
 			printl2(f"the screen was closed meanwhile, its answer is dropped (error: {error})", "DPH_Common::runInThread", "D")
 			return
+		begin = monotonic()
 		onDone(result, error)
+		if monotonic() - begin > WORTH_A_LINE:
+			printl2(f"{name}: the interface waited {getMilliseconds(begin)}", "DPH_Common::runInThread", "D")
 
 	if reactor is None:
 		# no reactor (offline tests): stay synchronous
@@ -170,15 +198,18 @@ def runInThread(work, onDone, screen=None):
 		return
 
 	def worker():
+		begin = monotonic()
 		try:
 			result, error = work(), None
 		except Exception as e:
 			result, error = None, e
+		if monotonic() - begin > WORTH_A_LINE:
+			printl2(f"{getMilliseconds(begin)} in the background", "DPH_Common::runInThread", "D")
 
 		# hop back onto the main loop before touching any GUI state
 		reactor.callFromThread(deliver, result, error)
 
-	thread = Thread(target=worker)
+	thread = Thread(target=worker, name=name)
 	thread.daemon = True
 	thread.start()
 
@@ -193,11 +224,13 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread
 	"""
 	def work():
 		part = f"{target}.{uuid4().hex[:8]}.part"
+		begin = monotonic()
 		try:
 			with urlopen(Request(url, headers=headers or {}), timeout=20, context=getSslContext(urlparse(url).netloc)) as response, open(part, "wb") as localFile:
 				copyfileobj(response, localFile)
 			if not getsize(part):
-				raise ValueError("empty answer")
+				raise OSError("empty answer")
+			printl2(f"{getsize(part)} bytes after {getMilliseconds(begin)}: {url}", "DPH_Common::downloadToFile", "D")
 			replace(part, target)
 		finally:
 			if exists(part):
@@ -702,14 +735,10 @@ def checkDirectory(directory):
 	@param directory: e.g. /media/hdd/
 	@return: none
 	"""
-	printl2(f"checking ... {directory}", "DPH_Common::checkDirectory", "D")
-
 	try:
 		if not exists(directory):
 			makedirs(directory)
-			printl2("directory not found ... added", "DPH_Common::checkDirectory", "D")
-		else:
-			printl2("directory found ... nothing to do", "DPH_Common::checkDirectory", "D")
+			printl2(f"added: {directory}", "DPH_Common::checkDirectory", "D")
 
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "DPH_Common::checkDirectory", "E")

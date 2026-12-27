@@ -22,13 +22,14 @@ You should have received a copy of the GNU General Public License
 """
 from os.path import join
 from re import compile as reCompile
+from time import monotonic
 
 from enigma import ePoint, eSize, loadSVG
 
 from Components.Pixmap import Pixmap
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
-from .DPH_Common import printl2 as printl
+from .DPH_Common import getMilliseconds, printl2 as printl
 
 
 class KeyStrip:
@@ -90,10 +91,19 @@ class ShowsKeys:
 	keysOnScreen = None
 	buttonGroups = ()
 
+	def __new__(cls, *args, **kwargs):
+		screen = super().__new__(cls)
+		screen.beginOfOpening = monotonic()  # before the first line of any __init__()
+		return screen
+
+	def logOpening(self):
+		printl(f"open after {getMilliseconds(self.beginOfOpening)}", self, "D")
+
 	def initKeys(self):
 		self["keys"] = Pixmap()
 		self.onLayoutFinish.append(self.showKeys)
 		self.onLayoutFinish.append(self.findButtons)
+		self.onLayoutFinish.append(self.logOpening)
 
 	def getButton(self, color):
 		"""@return: picture and text of a key, widgets btn_ or drawn from the source key_"""

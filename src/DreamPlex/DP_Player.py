@@ -52,7 +52,7 @@ from . import _
 from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlaybackTime, PlayerExtras
 from .DP_Players import players
-from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
+from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DPH_ScreenHelper import DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 
@@ -162,7 +162,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				InfobarAudioSelectionExtended, InfoBarSimpleEventView, \
 				InfoBarServiceNotifications, InfoBarSubtitleSupport, \
 				InfoBarServiceErrorPopupSupport, InfoBarExtensions, InfoBarNotifications:
-			printl(f"x: {x}", self, "D")
 			x.__init__(self)
 
 		# InfoBarSeek tells us every seek state it settles on: that, and not
@@ -232,9 +231,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			iPlayableService.evBuffering: self.__evUpdatedBufferInfo,
 			iPlayableService.evEOF: self.__evEOF,
 			iPlayableService.evUpdatedInfo: self.__evUpdatedInfo,
+			iPlayableService.evVideoSizeChanged: self.__evVideoSizeChanged,
 		})
 
 		self.resume = False
+		self.playedSince = self.pictureAfter = None  # for the log, until the picture is there
 
 		config.misc.standbyCounter.addNotifier(self.onStandby, initial_call=False)
 		self.onShown.append(self.leaveAfterStandby)  # a close() in onExecBegin waits for the next time, which never comes
@@ -256,6 +257,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.onLayoutFinish.append(self.resumePlayerData)
 
 	def __evUpdatedInfo(self):
+		self.logPicture()
 		if self.resume and self.resumeStamp is not None and self.resumeStamp > 0.0:
 			# evUpdatedInfo fires again and again while a resume is pending, and
 			# enigma2 dispatches it synchronously from C++: a new timer in the
@@ -268,6 +270,24 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 			if not self.seekwatcherThread.isActive():  # each event would put it off
 				self.seekwatcherThread.start(900, False)
+
+	def __evVideoSizeChanged(self):
+		if self.playedSince and self.pictureAfter is None:
+			self.pictureAfter = getMilliseconds(self.playedSince)
+		self.logPicture()
+
+	def logPicture(self):
+		"""When the picture came and what the player makes of it, which it often knows a little later."""
+		service = self.session.nav.getCurrentService() if self.pictureAfter else None
+		info = service and service.info()
+		if info and info.getInfo(iServiceInformation.sVideoWidth) > 0:
+			tracks = service.audioTracks()
+			track = tracks and tracks.getNumberOfTracks() > 0 and tracks.getTrackInfo(max(0, tracks.getCurrentTrack()))
+			sound = f"{track.getDescription()} {track.getLanguage()}".strip() if track else "unknown"
+			rate = info.getInfo(iServiceInformation.sFrameRate)
+			details = f"{info.getInfo(iServiceInformation.sVideoWidth)}x{info.getInfo(iServiceInformation.sVideoHeight)}" + (f", {rate / 1000:g} fps" if rate > 0 else "")
+			printl(f"picture reported after {self.pictureAfter}: {details}, audio: {sound}", self, "I")
+			self.playedSince = self.pictureAfter = None
 
 	def resumePlayerData(self):
 		playerData, self.ptr, x, index = self.sessionData
@@ -502,7 +522,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		else:  # any other file
 			self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 
-		printl(f"self.ENIGMA_SERVICE_ID = {self.ENIGMA_SERVICE_ID}", self, "I")
 
 	def leaveTitle(self, EOF=False):
 		"""This title is over, the next one is not there yet."""
@@ -560,6 +579,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.mhSeekHack = 0
 		self.jumpEnd = monotonic() + JUMP_SECONDS if resume else 0
 
+		how = {"0": "as a stream", "1": "converted by the server", "2": "as a file"}.get(self.playbackType, self.playbackType)
+		player = players.getProgram(self.ENIGMA_SERVICE_ID) if self.ENIGMA_SERVICE_ID in players.PROGRAMS else "enigma2"
+		printl(f"playing {how} with {player} ({self.ENIGMA_SERVICE_ID})", self, "I")
+		self.playedSince, self.pictureAfter = monotonic(), None
 		self.session.nav.playService(self.sref)
 
 		service1 = self.session.nav.getCurrentService()
@@ -878,13 +901,13 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		Notifications.AddNotification(MessageBox, text, type=MessageBox.TYPE_INFO, timeout=timeout)
 
 	def __evEOF(self):
-		printl("got evEOF", self, "W")
+		printl("the end of the stream", self, "I")
 
 		try:
-			err = self.session.nav.getCurrentService().info().getInfoString(iServiceInformation.sUser + 12)
-			printl(f"Error: {err}", self, "W")
-
-			if err != "":
+			service = self.session.nav.getCurrentService()
+			err = service.info().getInfoString(iServiceInformation.sUser + 12) if service else ""
+			if err:
+				printl(f"Error: {err}", self, "W")
 				self.notifyPluginError(err)
 
 		except Exception as e:
