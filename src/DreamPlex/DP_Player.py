@@ -115,12 +115,15 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	resume = False
 	resumeStamp = 0
 	server = None
+	INSIDE = 2, 3  # kinds of subtitles in a file: text and pictures (PGS), with their place in it as the number
+
 	media_id = None
 	id = None
 	url = None
 	transcodingSession = None
 	universalTranscoder = False
 	transcoderHeartbeat = None
+	playbackData = {}
 	videoData = None
 
 	selection = None
@@ -594,7 +597,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.subtitleAttempts -= 1
 		subtitles = self.getServiceInterface("subtitle")
 		tracks = subtitles.getSubtitleList() if subtitles else []
-		track = next((x for x in tracks or [] if x[0] == 2 and x[1] == self.playbackData["subtitlePosition"]), None)
+		track = next((x for x in tracks or [] if x[0] in self.INSIDE and x[1] == self.playbackData["subtitlePosition"]), None)
 		if track is not None:
 			self.enableSubtitleNow(track)
 		if track is not None or self.subtitleAttempts <= 0:
@@ -625,9 +628,16 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		isForcedFile = self.plexInstance.getServerConfig().useForcedSubtitles.value and self.playerData[self.currentIndex].get("usingExtForcedSubs", False)
 		wanted = players.getLanguageName(self.subtitleData["languageCode"])
 
+		# there can be some with the same language: forced, for the deaf, the whole text
+		streams = (self.playbackData.get("tracks") or {}).get("3") or []
+		position = next((x for x, stream in enumerate(streams) if stream.get("id") == self.subtitleData["id"]), None)
+		exact = next((x for x in tracks or [] if x[0] in self.INSIDE and x[1] == position and players.getLanguageName(x[4]) == wanted), None)
+
 		for track in tracks or []:
 			kind, x, subKind, x, code = track[:5]
-			if code == "und":
+			if exact is not None:
+				isMatch = track is exact
+			elif code == "und":
 				isMatch = isForcedFile and (kind, subKind) == (2, 1)  # UTF-8 text
 			else:
 				isForcedFile = False
@@ -1247,7 +1257,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			if 0 <= position < len(tracks["2"]):
 				streams["audioStreamID"] = tracks["2"][position].get("id")
 			chosen = getattr(self, "selected_subtitle", None)
-			isInside = chosen and chosen[0] == 2 and 0 <= chosen[1] < len(tracks["3"])
+			isInside = chosen and chosen[0] in self.INSIDE and 0 <= chosen[1] < len(tracks["3"])
 			streams["subtitleStreamID"] = tracks["3"][chosen[1]].get("id") if isInside else 0
 		return streams
 
@@ -1268,7 +1278,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 					self.tellServer(self.plexInstance.setSubtitleById, 0, tracks["3"][0])
 			elif position is not None:
 				subtitles = self.getServiceInterface("subtitle")
-				track = next((x for x in (subtitles.getSubtitleList() if subtitles else None) or [] if x[0] == 2 and x[1] == position), None)
+				track = next((x for x in (subtitles.getSubtitleList() if subtitles else None) or [] if x[0] in self.INSIDE and x[1] == position), None)
 				if track is not None:
 					self.enableSubtitleNow(track)
 					self.tellServer(self.plexInstance.setSubtitleById, subtitleId, tracks["3"][position])

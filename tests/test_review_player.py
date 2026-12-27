@@ -259,6 +259,13 @@ class TestTheSubtitles(PlayerCase):
 		german = (2, 1, 4, 0, "ger")
 		self.assertEqual(self.choose((2, 0, 7, 0, "eng"), german), [None, german])
 
+	def testTheOneThatWasChosenOfSomeInOneLanguage(self):
+		forced, text, whole = (3, 0, 6, 0, "ger"), (2, 1, 1, 0, "ger"), (3, 2, 6, 0, "ger")
+		self.player.playbackData = {"tracks": {"3": [{"id": 4}, {"id": 5}, {"id": 1}]}}
+		self.assertEqual(self.choose(forced, text, whole), [None, whole])
+		self.assertEqual(self.choose(forced, text), [None, forced])  # the player does not know it
+		self.assertEqual(self.choose(forced, text, (3, 2, 6, 0, "eng")), [None, forced])  # counted in another way
+
 
 class TestTheCommandsOfTheApp(remotePlay._WithTheMainLoop):
 	def testATitleSentWhileOneFromTheLibraryPlays(self):

@@ -117,7 +117,7 @@ class TestTheApp(TitlesCase):
 
 	def testSoundAndSubtitles(self):
 		sound, told, shown = Tracks(["de", "en"], 1), [], []
-		interfaces = {"audioTracks": sound, "subtitle": type("Subtitles", (), {"getSubtitleList": staticmethod(lambda: [(2, 0, 1, 0, "de"), (2, 1, 1, 0, "en")])})}
+		interfaces = {"audioTracks": sound, "subtitle": type("Subtitles", (), {"getSubtitleList": staticmethod(lambda: [(2, 0, 1, 0, "de"), (3, 1, 6, 0, "en")])})}
 		self.player.getServiceInterface = interfaces.get
 		self.player.enableSubtitleNow = shown.append
 		self.player.disableSubtitleNow = lambda: shown.append(None)
@@ -126,14 +126,14 @@ class TestTheApp(TitlesCase):
 		self.player.playbackData = {"tracks": {"2": [{"id": "10", "partid": "1"}, {"id": "11", "partid": "1"}], "3": [{"id": "20", "partid": "1"}, {"id": "21", "partid": "1"}]}}
 		self.player.playbackType = "0"
 		self.assertEqual(self.player.getStreams(), {"audioStreamID": "11", "subtitleStreamID": 0})
-		self.player.selected_subtitle = (2, 1, 1, 0, "en")
+		self.player.selected_subtitle = (3, 1, 6, 0, "en")
 		self.assertEqual(self.player.getStreams()["subtitleStreamID"], "21")
 
 		self.player.setStreams("10")
 		self.player.setStreams(subtitleId="21")
 		self.player.setStreams(subtitleId="0")
 		self.player.setStreams("99", "98")
-		self.assertEqual((sound.selected, shown), ([0], [(2, 1, 1, 0, "en"), None]))
+		self.assertEqual((sound.selected, shown), ([0], [(3, 1, 6, 0, "en"), None]))
 		self.assertEqual(told, [(library.setAudioById, "10", "1"), (library.setSubtitleById, "21", "1"), (library.setSubtitleById, 0, "1")])
 
 		self.player.playbackType = "1"  # the server has put them into the stream
