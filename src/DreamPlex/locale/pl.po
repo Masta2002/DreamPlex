@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:07+0100\n"
+"POT-Creation-Date: 2026-12-27 02:26+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -191,6 +191,18 @@ msgstr "> Nazwa odbiornika"
 
 msgid "> Cache Folder Path"
 msgstr "> Katalog pamięci podręcznej"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kolory obrazu: szczegóły z okładkami"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kolory obrazu: duży obraz z okładkami"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kolory obrazu: strona tytułu"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kolory obrazu: ściana plakatów"
 
 msgid "> Config Folder Path"
 msgstr "> Katalog konfiguracji"
@@ -1692,6 +1704,9 @@ msgstr ""
 "Nie znaleziono pliku na odbiorniku.\n"
 "\n"
 "Sprawdź, czy dysk sieciowy jest zamontowany."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Tło przyjmuje kolory, które serwer znalazł na obrazie tytułu."
 
 #, python-format
 msgid "The local token of %s is stored."

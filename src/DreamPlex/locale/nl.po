@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:07+0100\n"
+"POT-Creation-Date: 2026-12-27 02:26+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -189,6 +189,18 @@ msgstr "> Naam ontvanger"
 
 msgid "> Cache Folder Path"
 msgstr "> Map voor de cache"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kleuren van de afbeelding: details met covers"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kleuren van de afbeelding: grote afbeelding met covers"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kleuren van de afbeelding: pagina van een titel"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kleuren van de afbeelding: posterwand"
 
 msgid "> Config Folder Path"
 msgstr "> Map voor de configuratie"
@@ -1690,6 +1702,9 @@ msgstr ""
 "Het bestand is niet gevonden op de ontvanger.\n"
 "\n"
 "Controleer of de netwerkschijf is aangekoppeld."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "De achtergrond krijgt de kleuren die de server in de afbeelding van de titel heeft gevonden."
 
 #, python-format
 msgid "The local token of %s is stored."

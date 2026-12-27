@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:07+0100\n"
+"POT-Creation-Date: 2026-12-27 02:26+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -196,6 +196,18 @@ msgstr "> Nom de la boîte"
 
 msgid "> Cache Folder Path"
 msgstr "> Chemin du dossier cache (tampon)"
+
+msgid "> Colours of the picture: details with covers"
+msgstr ""
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr ""
+
+msgid "> Colours of the picture: page of a title"
+msgstr ""
+
+msgid "> Colours of the picture: poster wall"
+msgstr ""
 
 msgid "> Config Folder Path"
 msgstr "> Chemin du dossier configuration"
@@ -1667,6 +1679,9 @@ msgid ""
 "The file was not found on the receiver.\n"
 "\n"
 "Please check if the network drive is mounted."
+msgstr ""
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr ""
 
 #, python-format

@@ -236,7 +236,9 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	"state0" ... (Label, one character: watched or started); "frame" (Label,
 	moves behind the selected poster and is larger by FRAME on each side),
 	"title", "info", "summary", "position", "status" (Label), "key_red" and
-	"key_green", "key_yellow", "key_blue" (StaticText). The names of the screen
+	"key_green", "key_yellow", "key_blue" (StaticText); "ground" (Pixmap, the
+	whole page behind all others) gets the colours of the title, if that is
+	switched on. The names of the screen
 	are DPS_PosterWall and the one with the size, which counts first:
 	DPS_PosterWallSmall (13 x 3 places), DPS_PosterWallNormal (9 x 2),
 	DPS_PosterWallLarge (6 x 2); the banners are DPS_BannerWall (3 x 5).
@@ -249,6 +251,8 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	SIZES = {"Small": (13, 3, 80, 120, 400), "Normal": (9, 2, 122, 183, 400), "Large": (6, 2, 164, 246, 520)}
 	GAP = 15
 	FRAME = 4
+	PAGE = shade.POSTERS
+	DELAY = 300  # ms, not for each title that is passed on the way
 
 	@classmethod
 	def getLayout(cls):
@@ -271,7 +275,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		# with large pictures there is no room for it
 		summary = f"""
 		<widget name="summary" position="30,{below + 66}" size="1220,{616 - below}" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />""" if below < 556 else ""
-		return skinLook.build("DPS_PosterWall", f"""<widget name="status" position="30,66" size="1220,{self.areaHeight - 17}" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
+		return skinLook.build("DPS_PosterWall", f"""{self.getGround()}<widget name="status" position="30,66" size="1220,{self.areaHeight - 17}" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
 		<widget name="frame" position="{left - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
 		<widget name="title" position="30,{below}" size="1070,34" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
 		<widget name="position" position="1110,{below}" size="140,34" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />
@@ -299,6 +303,10 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 			self[f"state{index}"] = Label("")
 		for name in ("frame", "title", "info", "summary", "position", "status"):
 			self[name] = Label("")
+		self["ground"] = Pixmap()
+		self.groundTimer = eTimer()
+		self.groundTimer.callback.append(self.showGround)
+		self.onClose.append(self.groundTimer.stop)
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
@@ -326,6 +334,13 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 
 	def showWholeSummary(self):
 		skinLook.showWholeLines(self["summary"], 20)
+
+	def getGround(self):
+		return """<widget name="ground" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
+		""" if shade.isOn(self.PAGE) else ""
+
+	def showGround(self):
+		shade.show(self["ground"], self.entries[self.index][1] if self.entries else None, self.PAGE)
 
 	def remember(self):
 		if self.isLibrary:
@@ -398,6 +413,12 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self["summary"].setText(data.get("summary") or data.get("parentSummary", ""))
 		self["position"].setText(f"{index + 1}/{len(self.entries)}")
 		self.showOnDisplay(data)
+		self.startGround()
+
+	def startGround(self):
+		"""Not for each title that is passed on the way."""
+		if shade.isOn(self.PAGE):
+			self.groundTimer.start(self.DELAY, True)
 
 	def showPage(self):
 		self.pictures.clear()
@@ -504,7 +525,7 @@ class DPS_CoverWall(DPS_PosterWall):
 	and "people" (Label).
 	"""
 
-	DELAY = 300  # ms, not for each title that is passed on the way
+	PAGE = shade.COVERS
 
 	@classmethod
 	def getLayout(cls):
@@ -520,7 +541,7 @@ class DPS_CoverWall(DPS_PosterWall):
 		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="1" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="2" />
 		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{highlight}" halign="center" valign="center" zPosition="3" />""")
-		return skinLook.build("DPS_CoverWall", f"""<widget name="status" position="620,66" size="630,543" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
+		return skinLook.build("DPS_CoverWall", f"""{self.getGround()}<widget name="status" position="620,66" size="630,543" font="{font};26" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="5" />
 		<widget name="frame" position="{620 - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
 		<widget name="backdrop" position="30,66" size="560,315" scale="1" zPosition="1" />
 		<widget name="title" position="30,388" size="560,36" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
@@ -562,13 +583,13 @@ class DPS_StageWall(DPS_CoverWall):
 	One row of covers, above it the selected title in front of its picture,
 	like the apps for televisions.
 
-	For skinners: as DPS_CoverWall with 8 places in one row, and "shade"
-	(Pixmap): the ground in the colours of the picture, clear where the picture
-	is. The picture belongs in its upper right corner, 5/8 as wide and high. Both lie
-	behind title, clock and keys of the skin.
+	For skinners: as DPS_CoverWall with 8 places in one row. "ground" is clear
+	where the picture is, which belongs in its upper right corner, 5/8 as wide
+	and high. Both lie behind title, clock and keys of the skin.
 	"""
 
 	FRAME = 3
+	PAGE = shade.STAGE
 
 	@classmethod
 	def getLayout(cls):
@@ -586,7 +607,7 @@ class DPS_StageWall(DPS_CoverWall):
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="4" />
 		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{skinLook.highlight}" halign="center" valign="center" zPosition="5" />""")
 		return skinLook.build("DPS_StageWall", f"""<widget name="backdrop" position="480,0" size="800,450" scale="1" zPosition="-2" />
-		<widget name="shade" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
+		<widget name="ground" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
 		<widget name="status" position="27,452" size="1226,210" font="{font};26" foregroundColor="#00ffffff" {clear} halign="center" valign="center" zPosition="6" />
 		<widget name="frame" position="{27 - self.FRAME},{452 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00ffffff" zPosition="2" />{"".join(places)}
 		<widget name="title" position="27,82" size="800,54" font="{font};38" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
@@ -597,8 +618,13 @@ class DPS_StageWall(DPS_CoverWall):
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		DPS_CoverWall.__init__(self, session, libraryName, loadLibrary, title or _("Large picture with covers"), isLibrary)
-		self["shade"] = Pixmap()
-		self.onLayoutFinish.append(self.showShade)
+		self.onLayoutFinish.append(self.showPlainGround)
+
+	def showPlainGround(self):
+		shade.show(self["ground"], None, self.PAGE)
+
+	def startGround(self):
+		"""It changes together with the picture."""
 
 	def select(self, index):
 		"""The picture of the title before stays until the new one is there: a dark flash at each step looks bad."""
@@ -611,17 +637,11 @@ class DPS_StageWall(DPS_CoverWall):
 		DPS_CoverWall.loadBackdrop(self)
 		if self.entries and not self.entries[self.index][1].get("art"):
 			self["backdrop"].hide()
-			self.showShade()
+			self.showGround()
 
 	def showBackdrop(self, name, picture):
-		self.showShade(self.entries[self.index][1])
+		self.showGround()
 		DPS_CoverWall.showBackdrop(self, name, picture)
-
-	def showShade(self, data=None):
-		instance = self["shade"].instance
-		picture = shade.load(data or {}, instance.size().width(), instance.size().height()) if instance is not None else None
-		if picture is not None:
-			instance.setPixmap(picture)
 
 
 class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
@@ -629,10 +649,12 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
 
-	For skinners: "backdrop", "shade" and "poster" (Pixmap), "title", "info", "tagline",
+	For skinners: "backdrop", "shade", "ground" and "poster" (Pixmap), "title", "info", "tagline",
 	"summary", "people", "status" (Label), "tab0" ... "tab6" (Label, the
 	selected one is "tabSelected", which moves in front of it), "list" (list),
-	"key_red", "key_green", "key_yellow" (StaticText).
+	"key_red", "key_green", "key_yellow" (StaticText). "shade" is a fixed picture
+	that makes the backdrop darker; "ground" has the colours of the backdrop and
+	is clear where that is: in its upper right corner, half as wide and high.
 	"""
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
@@ -644,14 +666,18 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		dark = f'backgroundColor="{background}" transparent="1"'  # a text with a half transparent background shows the TV instead of the picture
 		tabs = "".join(f"""
 		<widget name="tab{index}" position="{30 + index * 174},370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="#00303030" halign="center" valign="center" zPosition="2" />""" for index in range(self.TABS))
-		return skinLook.build("DPS_TitleDetails", f"""<widget name="backdrop" position="720,60" size="530,298" scale="1" zPosition="0" />
-		<widget name="shade" pixmap="{join(dirname(__file__), "shade.svg")}" position="720,60" size="530,298" alphatest="blend" scale="1" zPosition="1" />
+		isColored = shade.isOn(shade.TITLE)
+		width = 700 if isColored else 1002  # beside the picture, which is brighter then
+		pictures = """<widget name="backdrop" position="640,0" size="640,360" scale="1" zPosition="-2" />
+		<widget name="ground" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />""" if isColored else f"""<widget name="backdrop" position="720,60" size="530,298" scale="1" zPosition="0" />
+		<widget name="shade" pixmap="{join(dirname(__file__), "shade.svg")}" position="720,60" size="530,298" alphatest="blend" scale="1" zPosition="1" />"""
+		return skinLook.build("DPS_TitleDetails", f"""{pictures}
 		<widget name="poster" position="30,60" size="198,298" scale="1" zPosition="1" />
 		<widget name="title" position="248,60" size="1002,44" font="{font};32" foregroundColor="{highlight}" {dark} valign="center" noWrap="1" zPosition="2" />
 		<widget name="info" position="248,104" size="1002,30" font="Regular;20" foregroundColor="#00ffffff" {dark} valign="center" noWrap="1" zPosition="2" />
 		<widget name="tagline" position="248,134" size="1002,28" font="{font};20" foregroundColor="{grey}" {dark} valign="center" noWrap="1" zPosition="2" />
-		<widget name="summary" position="248,162" size="1002,141" font="{font};20" foregroundColor="#00ffffff" {dark} zPosition="2" />
-		<widget name="people" position="248,303" size="1002,55" font="{font};18" foregroundColor="{grey}" {dark} zPosition="2" />{tabs}
+		<widget name="summary" position="248,162" size="{width},141" font="{font};20" foregroundColor="#00ffffff" {dark} zPosition="2" />
+		<widget name="people" position="248,303" size="{width},55" font="{font};18" foregroundColor="{grey}" {dark} zPosition="2" />{tabs}
 		<widget name="tabSelected" position="30,370" size="170,36" font="{font};20" foregroundColor="#00ffffff" backgroundColor="{skinLook.selected}" halign="center" valign="center" zPosition="3" />
 		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" zPosition="1" />
 		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
@@ -677,6 +703,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 		self["backdrop"] = Pixmap()
 		self["shade"] = Pixmap()  # makes the backdrop darker, the texts are in front of it
 		self["shade"].hide()
+		self["ground"] = Pixmap()
 		self["poster"] = Pixmap()
 		self["list"] = MenuList([])
 		self["key_red"] = StaticText(_("Close"))
@@ -705,6 +732,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
 
 	def start(self):
 		self.showTexts(self.entry[1])
+		shade.show(self["ground"], self.entry[1], shade.TITLE)
 		for name, kind in (("poster", "poster"), ("backdrop", "backdrop")):
 			size = self[name].instance.size()
 			self.pictures.add(name, self.entry[1], kind, size.width(), size.height())

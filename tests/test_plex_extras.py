@@ -328,15 +328,48 @@ class TestTheCovers(_Case):
 			self.assertEqual((screen.skinName, screen.places), (["DPS_StageWall"], 8))
 			colors = wall.shade.getColors(screen.entries[0][1])
 			self.assertEqual(colors, ["#542a15", "#102030", "#000000", "#0d1219"], "the brightest is made dark, the wrong one is the default")
-			ElementTree.fromstring(wall.shade.getSvg(screen.entries[0][1], 640, 315))
+			for page in (wall.shade.STAGE, wall.shade.TITLE, wall.shade.COVERS, wall.shade.POSTERS):
+				svg = wall.shade.getSvg(screen.entries[0][1], 640, 360, page)
+				ElementTree.fromstring(svg)
+				self.assertIn("#542a15", svg)
 			shown = []
-			screen.showShade = shown.append
+			screen.showGround = lambda: shown.append(screen.entries[screen.index][1])
 			screen.loadBackdrop()
 			screen.showBackdrop("backdrop", "picture")
 			self.assertTrue(screen["backdrop"].visible)
 			self.assertIs(shown[0], screen.entries[0][1])
 			screen.press("right")
 			self.assertTrue(screen["backdrop"].visible, "until the next one is there")
+
+	def test_the_colours_can_be_switched_off_for_each_page(self):
+		self.server.add_xml("/library/sections/1/all", container(video("1", "A"), video("2", "B")))
+		settings = config.plugins.dreamplex
+		widget = mock.Mock()
+		widget.instance.size.return_value.width.return_value = 1280
+		widget.instance.size.return_value.height.return_value = 720
+		data = {"colors": {"topLeft": "102030"}}
+		for page, screenClass in ((wall.shade.POSTERS, wall.DPS_PosterWall), (wall.shade.COVERS, wall.DPS_CoverWall), (wall.shade.STAGE, wall.DPS_StageWall)):
+			for isOn in (True, False):
+				with mock.patch.object(getattr(settings, page), "value", isOn), mock.patch.object(wall, "eTimer") as timer, mock.patch.object(wall.shade, "load", return_value="picture") as load:
+					screen = self.open(screenClass, "movies", lambda: self.load("/library/sections/1/all"))
+					self.assertEqual('name="ground"' in screen.skin, isOn or page == wall.shade.STAGE, page)
+					if page == wall.shade.POSTERS:
+						self.assertEqual(timer().start.called, isOn)
+					wall.shade.show(widget, data, page)
+					self.assertEqual(load.call_args[0][0], data if isOn else {})
+		with mock.patch.object(settings.colorsTitle, "value", False):
+			skin = wall.DPS_TitleDetails.buildSkin(wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails))
+			self.assertIn('name="shade"', skin)
+			self.assertNotIn('name="ground"', skin)
+
+	def test_without_a_place_in_the_skin_nothing_is_drawn(self):
+		widget = mock.Mock()
+		widget.instance.size.return_value.width.return_value = 0
+		with mock.patch.object(wall.shade, "load") as load:
+			wall.shade.show(widget, {}, wall.shade.TITLE)
+			widget.instance = None
+			wall.shade.show(widget, {}, wall.shade.TITLE)
+		load.assert_not_called()
 
 
 if __name__ == "__main__":

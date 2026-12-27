@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:07+0100\n"
+"POT-Creation-Date: 2026-12-27 02:26+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -189,6 +189,18 @@ msgstr "> Vastaanottimen nimi"
 
 msgid "> Cache Folder Path"
 msgstr "> Välimuistin kansio"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kuvan värit: tiedot ja kansikuvat"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kuvan värit: suuri kuva ja kannet"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kuvan värit: nimikkeen sivu"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kuvan värit: julisteseinä"
 
 msgid "> Config Folder Path"
 msgstr "> Asetusten kansio"
@@ -1690,6 +1702,9 @@ msgstr ""
 "Tiedostoa ei löytynyt vastaanottimesta.\n"
 "\n"
 "Tarkista, onko verkkolevy liitetty."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Tausta saa värit, jotka palvelin on löytänyt nimikkeen kuvasta."
 
 #, python-format
 msgid "The local token of %s is stored."
