@@ -594,7 +594,7 @@ msgid "Chapters"
 msgstr ""
 
 msgid "Close"
-msgstr ""
+msgstr "Zavřít"
 
 msgid "Collections"
 msgstr ""
@@ -1516,7 +1516,7 @@ msgid "Start with filtermode in any media view."
 msgstr ""
 
 msgid "State"
-msgstr ""
+msgstr "Stav"
 
 msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
 msgstr ""

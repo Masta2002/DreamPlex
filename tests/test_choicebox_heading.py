@@ -44,7 +44,7 @@ HEADINGS = {
 }
 
 # the catalogues that translate the dialogs (see test_dialog_titles_translated)
-TRANSLATED = ("cs", "de", "es", "fr")
+TRANSLATED = ("cs", "de", "es", "fi", "fr", "it", "nl", "pl")
 
 
 def literalOf(node):

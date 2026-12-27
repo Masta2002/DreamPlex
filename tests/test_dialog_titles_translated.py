@@ -18,10 +18,7 @@ not count as a translation here either.
 
 Left alone on purpose, and said out loud so nobody takes it for covered:
 
-- da.po: the file holds SPANISH text (and its header says "Language: fr").
-  Pointing one more msgid at a Spanish sentence would not translate anything
-  into Danish; the catalogue as a whole is a separate question.
-- en.po, en_GB.po: the source text is already the translation.
+- da.po: the translation of 2015 knows only the older texts.
 """
 
 import ast
@@ -42,11 +39,11 @@ PO_DIR = os.path.join(ROOT, "src", "DreamPlex", "locale")
 HEADINGS = ("Subtitle Functions", "Audio Functions")
 
 # the languages that do translate these dialogs
-TRANSLATED = ("cs", "de", "es", "fr")
+TRANSLATED = ("cs", "de", "es", "fi", "fr", "it", "nl", "pl")
 
 # every catalogue has to be in exactly one of the two lists, so that a new
 # language cannot slip past this file unnoticed
-NOT_CHECKED = ("da", "en", "en_GB")
+NOT_CHECKED = ("da",)
 
 
 def literalOf(node):

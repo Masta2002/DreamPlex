@@ -597,7 +597,7 @@ msgid "Chapters"
 msgstr ""
 
 msgid "Close"
-msgstr ""
+msgstr "Fermer"
 
 msgid "Collections"
 msgstr ""
@@ -1026,7 +1026,7 @@ msgid "My rating: %s"
 msgstr ""
 
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
 msgstr "Nom                                           IP/plex.tv                                           Port/Email                                         Actif"
@@ -1527,7 +1527,7 @@ msgid "Start with filtermode in any media view."
 msgstr "Démarrer avec le mode filtre sur n’importe quel média."
 
 msgid "State"
-msgstr ""
+msgstr "Status"
 
 msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
 msgstr "Arrêtez la télé en direct. Active les «thèmes de jeu», «utilisation des vidéos de toile de fond»"
