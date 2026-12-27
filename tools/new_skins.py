@@ -1099,11 +1099,11 @@ class Modern(BlueLine):
 	def getViews(self, old):
 		rows, poster, backdrop = (44, 150, 612, 800), (700, 92) + self.LIST[0], (1080, 92) + self.LIST[2]
 		large = [area((0, 0, 1920, 1080), "#000a0c0f", -40)] + self.getHead(0) + [self.getPanel("list", 30, 92), self.getPanel("info", 700, 650), self.getPanel("signs", 1080, 556)]
-		large += self.getBlock(old, (rows, 50), poster, (726, 662, 1140), (1440, 752, 426, 246), (((726, 400), (1140, 280)), 758, 38, 6), (1130, 562, 60), (64, 106, 580))
+		large += self.getBlock(old, (rows, 50), poster, (726, 662, 1140), (1496, 752, 370, 246), (((726, 420), (1146, 340)), 758, 38, 6), (1130, 562, 60), (64, 106, 580))
 		large += self.getPictures(None, backdrop) + [self.getCorners("poster", poster, 51), self.getCorners("backdrop", backdrop, 1)]
 		rows, poster = (44, 688, 570, 308), (644, 656) + self.BACKDROP[0]
 		small = self.getHead(0) + [self.getPanel("bar", 30, 640), area((628, 660, 1, 332), self.LINE, 1)]
-		small += self.getBlock(old, (rows, 44), poster, (894, 650, 970), (1510, 816, 356, 186), (((894, 360), (1264, 230)), 816, 31, 6), (894, 744, 30), (62, 648, 540)) + self.getPictures()
+		small += self.getBlock(old, (rows, 44), poster, (894, 650, 970), (1552, 816, 314, 186), (((894, 354), (1248, 292)), 816, 31, 6), (894, 744, 30), (62, 648, 540)) + self.getPictures()
 		small.append(self.getCorners("small", poster, 51))
 		return "\n".join(large), "\n".join(small).replace("focus_view", "focus_drop")
 
