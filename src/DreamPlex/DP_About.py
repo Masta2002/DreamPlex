@@ -78,7 +78,7 @@ class DPS_About(ShowsKeys, Screen):
 	def getLeftText(self):
 		plugin = [
 			(_("Version"), getVersion()),
-			("Skin", f"{config.plugins.dreamplex.skin.value} {getSkinResolution()} ({getSkinAuthors()})"),
+			("Skin", f"{config.plugins.dreamplex.skin.value} {getSkinResolution()} ({getSkinAuthors().split(';')[0]})"),
 			(_("Authors"), "DonDavici, jbleyel"),
 			(_("Contributors"), "wezhunter, andyblac, rossi2000")
 		]

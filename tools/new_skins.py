@@ -1224,7 +1224,7 @@ class Stream(Modern):
 
 	def finish(self, content):
 		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="#00101318" backgroundColorSelected="#00f4f6f9"') if "selectionPixmap" in x else x for x in content.split("\n"))
-		return content.replace("IamWar; based on default", "the look of the apps for televisions; based on default")
+		return content.replace("IamWar; based on default", "the look of the TV apps; based on default")
 
 	def drawGround(self):
 		"""Blue light from above on the left, green from the corner opposite."""

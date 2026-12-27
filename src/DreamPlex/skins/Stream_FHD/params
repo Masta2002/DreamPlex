@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <xml>
-	<skinParams resolution="FHD" compatibility="v2" skinner="the look of the apps for televisions; based on default" highlighted="#e5a00d" selected="#5b6675" normal="#ffffff"/>
+	<skinParams resolution="FHD" compatibility="v2" skinner="the look of the TV apps; based on default" highlighted="#e5a00d" selected="#5b6675" normal="#ffffff"/>
 
 	<!-- MAIN MENU ORIENTATION -->
 	<menuScreen name="main_menu" type="vertical" highlighted="#e5a00d" normal="#ffffff" />
