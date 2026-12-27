@@ -24,10 +24,7 @@ You should have received a copy of the GNU General Public License
 #=================================
 #IMPORT
 #=================================
-try:
-	from urllib.parse import quote
-except ImportError:
-	from urllib import quote
+from urllib.parse import quote
 
 from Components.ActionMap import HelpableActionMap
 from Components.Input import Input
@@ -116,7 +113,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		DPH_PlexScreen.__init__(self)
 
 		self.selectionOverride = None
-		printl("selectionOverride:" + str(self.selectionOverride), self, "D")
+		printl(f"selectionOverride:{self.selectionOverride}", self, "D")
 		self.session = session
 
 		self.g_serverConfig = g_serverConfig
@@ -228,7 +225,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	#===============================================================================
 	def checkSelectionOverride(self):
 		printl("", self, "S")
-		printl("self.selectionOverride: " + str(self.selectionOverride), self, "D")
+		printl(f"self.selectionOverride: {self.selectionOverride}", self, "D")
 
 		if self.selectionOverride is not None:
 			self.okbuttonClick()
@@ -297,7 +294,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			printl("choice: None - we pressed exit", self, "D")
 			return
 
-		printl("choice: " + str(choice), self, "D")
+		printl(f"choice: {choice}", self, "D")
 		self.isHomeUser = choice[3]
 		self.currentHomeUserId = choice[4]
 		self.currentHomeUserPin = choice[1]
@@ -374,7 +371,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		if error is not None:
 			# one of these: an answer of plex.tv without a user in it
-			printl("error while switching user: " + repr(error), self, "E")
+			printl(f"error while switching user: {repr(error)}", self, "E")
 
 		user, message = result or (None, None)
 
@@ -435,14 +432,14 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			return
 
 		self.currentMenuDataDict[self.menuStep] = self.g_serverDataMenu
-		printl("currentMenuDataDict: " + str(self.currentMenuDataDict), self, "D")
+		printl(f"currentMenuDataDict: {self.currentMenuDataDict}", self, "D")
 
 		# first of all we save the data from the current step
 		self.currentIndexDict[self.menuStep] = self["menu"].getIndex()
 
 		# now we increase the step value because we go to the next step
 		self.menuStep += 1
-		printl("menuStep: " + str(self.menuStep), self, "D")
+		printl(f"menuStep: {self.menuStep}", self, "D")
 
 		# this is used to step in directly into a server when there is only one entry in the serverlist
 		if self.selectionOverride is not None:
@@ -453,12 +450,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		else:
 			selection = self["menu"].getCurrent()
 
-		printl("selection = " + str(selection), self, "D")
+		printl(f"selection = {selection}", self, "D")
 
 		if selection is not None and selection:
 
 			self.selectedEntry = selection[1]
-			printl("selected entry " + str(self.selectedEntry), self, "D")
+			printl(f"selected entry {self.selectedEntry}", self, "D")
 
 			if type(self.selectedEntry) is int:
 				printl("selected entry is int", self, "D")
@@ -485,13 +482,13 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				printl("selected entry is executable", self, "D")
 				self.mediaType = selection[2]
-				printl("mediaType: " + str(self.mediaType), self, "D")
+				printl(f"mediaType: {self.mediaType}", self, "D")
 
 				entryData = selection[3]
-				printl("entryData: " + str(entryData), self, "D")
+				printl(f"entryData: {entryData}", self, "D")
 
 				hasPromptTag = entryData.get('hasPromptTag', False)
-				printl("hasPromptTag: " + str(hasPromptTag), self, "D")
+				printl(f"hasPromptTag: {hasPromptTag}", self, "D")
 				self.menuStep -= 1  # a list or the search box, and back from it to this menu
 				if hasPromptTag:
 					# the field is as long as its first text, so the blanks are the room to type in
@@ -511,7 +508,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	#===========================================================================
 	def addSearchString(self, entryData, searchString=None):
 		printl("", self, "S")
-		printl("entryData: " + str(entryData), self, "D")
+		printl(f"entryData: {entryData}", self, "D")
 
 		# the box gives back the blanks nobody typed over, and nothing on EXIT
 		searchString = encodeThat(searchString or "").strip()
@@ -524,8 +521,8 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		# a copy: the row of the menu is there for the next search
 		searchEntry = dict(entryData[0])
 		# an address with a blank or an accent in it is not even sent
-		searchEntry["contentUrl"] += "&query=" + quote(searchString, safe="")
-		printl("searchUrl: " + str(searchEntry["contentUrl"]), self, "D")
+		searchEntry["contentUrl"] += f"&query={quote(searchString, safe='')}"
+		printl(f"searchUrl: {searchEntry['contentUrl']}", self, "D")
 
 		self.executeSelectedEntry(searchEntry)
 
@@ -599,7 +596,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				self["menu"].pageDown()
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "W")
+			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectNext()
 
 		printl("", self, "C")
@@ -616,7 +613,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			else:
 				self["menu"].pageUp()
 		except Exception as ex:
-			printl("Exception(" + str(type(ex)) + "): " + str(ex), self, "W")
+			printl(f"Exception({type(ex)}): {ex}", self, "W")
 			self["menu"].selectPrevious()
 
 		printl("", self, "C")
@@ -647,7 +644,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self.setTitle(_("Server Menu"))
 
 		self.menuStep -= 1
-		printl("menuStep: " + str(self.menuStep), self, "D")
+		printl(f"menuStep: {self.menuStep}", self, "D")
 
 		if self.menuStep >= 0:
 			self.g_serverDataMenu = self.currentMenuDataDict[self.menuStep]
@@ -720,7 +717,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			self["text_HomeUser"].setText(self.g_serverConfig.myplexTokenUsername.value)
 
 		if error is not None:
-			printl("error while loading server data: " + str(error), self, "E")
+			printl(f"error while loading server data: {error}", self, "E")
 
 		if not serverData:
 			self.showNoDataMessage()
@@ -777,12 +774,12 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		self.setTitle(_("Server Menu"))
 
 		if error is not None:
-			printl("error while loading filter data: " + str(error), self, "E")
+			printl(f"error while loading filter data: {error}", self, "E")
 
 		if not menuData:
 			self.showNoDataMessage()
 			self.menuStep -= 1
-			printl("menuStep: " + str(self.menuStep), self, "D")
+			printl(f"menuStep: {self.menuStep}", self, "D")
 
 		else:
 			self["menu"].setList(menuData)

@@ -26,11 +26,7 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 import os
 
-from six import PY2
-try:
-	import cPickle as pickle
-except:
-	import pickle
+import pickle
 from Screens.Screen import Screen
 
 from Components.config import config
@@ -55,7 +51,7 @@ class DP_LibMain(Screen):
 	#===========================================================================
 	def __init__(self, session, libraryName):
 		printl("", self, "S")
-		printl("libraryName: " + str(libraryName), self, "D")
+		printl(f"libraryName: {libraryName}", self, "D")
 
 		Screen.__init__(self, session)
 		self._libraryName = libraryName
@@ -85,23 +81,19 @@ class DP_LibMain(Screen):
 		printl("", self, "S")
 
 		viewParams = self._views[self.currentViewIndex][2]
-		if PY2:
-			m = __import__(self._views[self.currentViewIndex][1], globals(), locals(), [])
-			self.session.openWithCallback(self.onViewClosed, m.getViewClass(), self._libraryName, self.loadLibrary, viewParams)
-		else:
-			modulename = self._views[self.currentViewIndex][1]
-			if modulename == 'DP_ViewMovies':
-				from .DP_ViewMovies import DPS_ViewMovies
-				self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
-			elif modulename == 'DP_ViewShows':
-				from .DP_ViewShows import DPS_ViewShows
-				self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)
-			elif modulename == 'DP_ViewMusic':
-				from .DP_ViewMusic import DPS_ViewMusic
-				self.session.openWithCallback(self.onViewClosed, DPS_ViewMusic, self._libraryName, self.loadLibrary, viewParams)
-			elif modulename == 'DP_ViewMixed':
-				from .DP_ViewMixed import DPS_ViewMixed
-				self.session.openWithCallback(self.onViewClosed, DPS_ViewMixed, self._libraryName, self.loadLibrary, viewParams)
+		modulename = self._views[self.currentViewIndex][1]
+		if modulename == 'DP_ViewMovies':
+			from .DP_ViewMovies import DPS_ViewMovies
+			self.session.openWithCallback(self.onViewClosed, DPS_ViewMovies, self._libraryName, self.loadLibrary, viewParams)
+		elif modulename == 'DP_ViewShows':
+			from .DP_ViewShows import DPS_ViewShows
+			self.session.openWithCallback(self.onViewClosed, DPS_ViewShows, self._libraryName, self.loadLibrary, viewParams)
+		elif modulename == 'DP_ViewMusic':
+			from .DP_ViewMusic import DPS_ViewMusic
+			self.session.openWithCallback(self.onViewClosed, DPS_ViewMusic, self._libraryName, self.loadLibrary, viewParams)
+		elif modulename == 'DP_ViewMixed':
+			from .DP_ViewMixed import DPS_ViewMixed
+			self.session.openWithCallback(self.onViewClosed, DPS_ViewMixed, self._libraryName, self.loadLibrary, viewParams)
 
 		printl("", self, "C")
 
@@ -121,7 +113,7 @@ class DP_LibMain(Screen):
 		Called if View has closed, react on cause for example change to different view
 		"""
 		printl("", self, "S")
-		printl("cause: %s" % str(cause), self, "D")
+		printl(f"cause: {cause}", self, "D")
 
 		if cause is not None:
 			if cause[0] == DP_View.ON_CLOSED_CAUSE_SAVE_DEFAULT:
@@ -204,7 +196,7 @@ class DP_LibMain(Screen):
 			pickleFileExists = False
 			regeneratePickleFile = False
 			#noinspection PyAttributeOutsideInit
-			self.pickleName = "%s%s_%s_all.cache" % (config.plugins.dreamplex.cachefolderpath.value, uuid, nextViewMode)
+			self.pickleName = f"{config.plugins.dreamplex.cachefolderpath.value}{uuid}_{nextViewMode}_all.cache"
 			if os.path.exists(self.pickleName):
 				pickleFileExists = True
 
@@ -226,8 +218,8 @@ class DP_LibMain(Screen):
 
 			# "All" is read from this file: a search or the unwatched are not to be in it
 			if isWholeSection and (not pickleFileExists or regeneratePickleFile):
-				printl("pickleFileExists: " + str(pickleFileExists), self, "D")
-				printl("regeneratePickleFile: " + str(regeneratePickleFile), self, "D")
+				printl(f"pickleFileExists: {pickleFileExists}", self, "D")
+				printl(f"regeneratePickleFile: {regeneratePickleFile}", self, "D")
 				self.generateCacheForSection(library)
 		else:
 			library = self.getLibraryDataFromPlex(url, nextViewMode, currentViewMode)
@@ -254,8 +246,8 @@ class DP_LibMain(Screen):
 	def getLibraryDataFromPlex(self, url, nextViewMode, currentViewMode):
 		printl("", self, "S")
 
-		printl("nextViewMode: " + str(nextViewMode), self, "D")
-		printl("currentViewMode: " + str(currentViewMode), self, "D")
+		printl(f"nextViewMode: {nextViewMode}", self, "D")
+		printl(f"currentViewMode: {currentViewMode}", self, "D")
 		library = None
 		mediaContainer = None
 
@@ -301,7 +293,7 @@ class DP_LibMain(Screen):
 		try:
 			# up to 2.3.28 the file had no "_all" in its name, and what it held
 			# could be a search or the unwatched: it is not read any more
-			for name in (self.pickleName, self.pickleName[:-len("_all.cache")] + ".cache"):
+			for name in (self.pickleName, f"{self.pickleName[:-len('_all.cache')]}.cache"):
 				if os.path.exists(name):
 					os.remove(name)
 
@@ -312,6 +304,6 @@ class DP_LibMain(Screen):
 				pickle.dump(library, fd, 2)  # pickle.HIGHEST_PROTOCOL
 				fd.close()
 		except Exception as e:
-			printl("Error while saving cache file: " + str(e), self, "D")
+			printl(f"Error while saving cache file: {e}", self, "D")
 
 		printl("", self, "C")

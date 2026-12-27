@@ -43,22 +43,7 @@ from .__init__ import _  # _ is translation
 from .DP_PathSelector import DPS_PathSelector
 from .DP_ViewFactory import getGuiElements
 
-#===============================================================================
-# import cProfile
-#===============================================================================
-try:
-# Python 2.5
-	import xml.etree.cElementTree as etree
-	#printl2("running with cElementTree on Python 2.5+", __name__, "D")
-except ImportError:
-	try:
-		# Python 2.5
-		import xml.etree.ElementTree as etree
-		#printl2("running with ElementTree on Python 2.5+", __name__, "D")
-	except ImportError:
-		etree = None
-		raise Exception
-		#printl2("something weng wrong during xml parsing" + str(e), self, "E")
+from xml.etree import ElementTree as etree
 
 
 #===============================================================================
@@ -84,7 +69,7 @@ class DPS_Mappings(Screen):
 		self.serverpaths = serverpaths
 		self.choice = None
 
-		self.location = config.plugins.dreamplex.configfolderpath.value + "mountMappings"
+		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
 
 		checkXmlFile(self.location)
 
@@ -184,11 +169,11 @@ class DPS_Mappings(Screen):
 
 	def setLocalPathCallback(self, callback=None, myType=None):
 		printl("", self, "S")
-		printl("myType: " + str(myType), self, "S")
-		printl("choice: " + str(self.choice), self, "S")
+		printl(f"myType: {myType}", self, "S")
+		printl(f"choice: {self.choice}", self, "S")
 
 		if callback is not None and len(callback):
-			printl("localPath: " + str(callback), self, "D")
+			printl(f"localPath: {callback}", self, "D")
 			self.localPath = str(callback)
 			if self.choice:
 				self.setRemotePathCallback(self.choice)
@@ -205,7 +190,7 @@ class DPS_Mappings(Screen):
 		printl("", self, "S")
 
 		if callback is not None and len(callback):
-			printl("remotePath: " + str(callback), self, "D")
+			printl(f"remotePath: {callback}", self, "D")
 			self.remotePath = str(callback)
 
 			self["content"].addNewMapping(self.remotePath, self.localPath)
@@ -224,7 +209,7 @@ class DPS_Mappings(Screen):
 		content = self["content"].getCurrent()
 		if content is not None:
 			currentId = content[1][7]
-			printl("currentId: " + str(currentId), self, "D")
+			printl(f"currentId: {currentId}", self, "D")
 
 			self["content"].deleteSelectedMapping(currentId)
 		self.close()
@@ -249,7 +234,7 @@ class DPS_MappingsEntryList(MenuList):
 		self.l.setFont(0, gFont("Regular", 20))
 		self.l.setFont(1, gFont("Regular", 18))
 
-		self.location = config.plugins.dreamplex.configfolderpath.value + "mountMappings"
+		self.location = f"{config.plugins.dreamplex.configfolderpath.value}mountMappings"
 
 		printl("", self, "C")
 
@@ -272,18 +257,18 @@ class DPS_MappingsEntryList(MenuList):
 
 		self.list = []
 
-		printl("serverID: " + str(self.serverID), self, "D")
+		printl(f"serverID: {self.serverID}", self, "D")
 		for server in self.tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 
 				for mapping in server.findall('mapping'):
 					self.lastMappingId = mapping.attrib.get("id")
 					remotePathPart = mapping.attrib.get("remotePathPart")
 					localPathPart = mapping.attrib.get("localPathPart")
-					printl("self.lastMappingId: " + str(self.lastMappingId), self, "D")
-					printl("remotePathPart: " + str(remotePathPart), self, "D")
-					printl("localPathPart: " + str(localPathPart), self, "D")
+					printl(f"self.lastMappingId: {self.lastMappingId}", self, "D")
+					printl(f"remotePathPart: {remotePathPart}", self, "D")
+					printl(f"localPathPart: {localPathPart}", self, "D")
 
 					res = [mapping]
 					res.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 0, 200, 20, 1, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(self.lastMappingId)))
@@ -302,13 +287,13 @@ class DPS_MappingsEntryList(MenuList):
 	def deleteSelectedMapping(self, mappingId):
 		printl("", self, "S")
 		tree = getXmlContent(self.location)
-		printl("serverID: " + str(self.serverID), self, "D")
+		printl(f"serverID: {self.serverID}", self, "D")
 		for server in tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 
 				for mapping in server.findall('mapping'):
-					printl("mapping: " + str(mapping.get('id')), self, "D")
+					printl(f"mapping: {mapping.get('id')}", self, "D")
 					if str(mapping.get('id')) == str(mappingId):
 						server.remove(mapping)
 						writeXmlContent(tree, self.location)
@@ -324,14 +309,14 @@ class DPS_MappingsEntryList(MenuList):
 
 		newId = int(self.lastMappingId) + 1
 
-		printl("newId: " + str(newId), self, "D")
-		printl("remotePath: " + str(remotePath), self, "D")
-		printl("localPath: " + str(localPath), self, "D")
+		printl(f"newId: {newId}", self, "D")
+		printl(f"remotePath: {remotePath}", self, "D")
+		printl(f"localPath: {localPath}", self, "D")
 
 		existingServer = False
 
 		for server in tree.findall("server"):
-			printl("servername: " + str(server.get('id')), self, "D")
+			printl(f"servername: {server.get('id')}", self, "D")
 			if str(server.get('id')) == str(self.serverID):
 				existingServer = True
 

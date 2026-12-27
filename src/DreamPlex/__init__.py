@@ -119,7 +119,7 @@ def initBoxInformation():
 
 	boxInfo = getBoxInformation()
 	printl("=== BOX INFORMATION ===", "__init__::getBoxInformation", "I")
-	printl("Box: " + str(boxInfo), "__init__::getBoxInformation", "I")
+	printl(f"Box: {boxInfo}", "__init__::getBoxInformation", "I")
 
 	printl("", "__init__::getBoxInformation", "C")
 
@@ -132,27 +132,27 @@ def printGlobalSettings():
 	printl("", "__init__::initGlobalSettings", "S")
 
 	printl("=== VERSION ===", "__init__::getBoxInformation", "I")
-	printl("current Version : " + str(version), "__init__::initGlobalSettings", "I")
+	printl(f"current Version : {version}", "__init__::initGlobalSettings", "I")
 
 	printl("=== GLOBAL SETTINGS ===", "__init__::getBoxInformation", "I")
-	printl("debugMode: " + str(config.plugins.dreamplex.debugMode.value), "__init__::initGlobalSettings", "I")
-	printl("writeDebugFile: " + str(config.plugins.dreamplex.writeDebugFile.value), "__init__::initGlobalSettings", "I")
-	printl("boxName: " + str(config.plugins.dreamplex.boxName.value), "__init__::initGlobalSettings", "I")
-	printl("pluginfolderpath: " + str(config.plugins.dreamplex.pluginfolderpath.value), "__init__::initGlobalSettings", "I")
-	printl("logfolderpath: " + str(config.plugins.dreamplex.logfolderpath.value), "__init__::initGlobalSettings", "I")
-	printl("mediafolderpath: " + str(config.plugins.dreamplex.mediafolderpath.value), "__init__::initGlobalSettings", "I")
-	printl("cachefolderpath: " + str(config.plugins.dreamplex.cachefolderpath.value), "__init__::initGlobalSettings", "I")
-	printl("playerTempPath: " + str(config.plugins.dreamplex.playerTempPath.value), "__init__::initGlobalSettings", "I")
-	printl("showInMainMenu: " + str(config.plugins.dreamplex.showInMainMenu.value), "__init__::initGlobalSettings", "I")
-	printl("showFilter: " + str(config.plugins.dreamplex.showFilter.value), "__init__::initGlobalSettings", "I")
-	printl("autoLanguage: " + str(config.plugins.dreamplex.autoLanguage.value), "__init__::initGlobalSettings", "I")
-	printl("stopLiveTvOnStartup: " + str(config.plugins.dreamplex.stopLiveTvOnStartup.value), "__init__::initGlobalSettings", "I")
-	printl("playTheme: " + str(config.plugins.dreamplex.playTheme.value), "__init__::initGlobalSettings", "I")
-	printl("fastScroll: " + str(config.plugins.dreamplex.fastScroll.value), "__init__::initGlobalSettings", "I")
-	printl("summerizeSections: " + str(config.plugins.dreamplex.summerizeSections.value), "__init__::initGlobalSettings", "I")
-	printl("summerizeServers: " + str(config.plugins.dreamplex.summerizeServers.value), "__init__::initGlobalSettings", "I")
-	printl("useCache: " + str(config.plugins.dreamplex.useCache.value), "__init__::initGlobalSettings", "I")
-	printl("usePicCache: " + str(config.plugins.dreamplex.usePicCache.value), "__init__::initGlobalSettings", "I")
+	printl(f"debugMode: {config.plugins.dreamplex.debugMode.value}", "__init__::initGlobalSettings", "I")
+	printl(f"writeDebugFile: {config.plugins.dreamplex.writeDebugFile.value}", "__init__::initGlobalSettings", "I")
+	printl(f"boxName: {config.plugins.dreamplex.boxName.value}", "__init__::initGlobalSettings", "I")
+	printl(f"pluginfolderpath: {config.plugins.dreamplex.pluginfolderpath.value}", "__init__::initGlobalSettings", "I")
+	printl(f"logfolderpath: {config.plugins.dreamplex.logfolderpath.value}", "__init__::initGlobalSettings", "I")
+	printl(f"mediafolderpath: {config.plugins.dreamplex.mediafolderpath.value}", "__init__::initGlobalSettings", "I")
+	printl(f"cachefolderpath: {config.plugins.dreamplex.cachefolderpath.value}", "__init__::initGlobalSettings", "I")
+	printl(f"playerTempPath: {config.plugins.dreamplex.playerTempPath.value}", "__init__::initGlobalSettings", "I")
+	printl(f"showInMainMenu: {config.plugins.dreamplex.showInMainMenu.value}", "__init__::initGlobalSettings", "I")
+	printl(f"showFilter: {config.plugins.dreamplex.showFilter.value}", "__init__::initGlobalSettings", "I")
+	printl(f"autoLanguage: {config.plugins.dreamplex.autoLanguage.value}", "__init__::initGlobalSettings", "I")
+	printl(f"stopLiveTvOnStartup: {config.plugins.dreamplex.stopLiveTvOnStartup.value}", "__init__::initGlobalSettings", "I")
+	printl(f"playTheme: {config.plugins.dreamplex.playTheme.value}", "__init__::initGlobalSettings", "I")
+	printl(f"fastScroll: {config.plugins.dreamplex.fastScroll.value}", "__init__::initGlobalSettings", "I")
+	printl(f"summerizeSections: {config.plugins.dreamplex.summerizeSections.value}", "__init__::initGlobalSettings", "I")
+	printl(f"summerizeServers: {config.plugins.dreamplex.summerizeServers.value}", "__init__::initGlobalSettings", "I")
+	printl(f"useCache: {config.plugins.dreamplex.useCache.value}", "__init__::initGlobalSettings", "I")
+	printl(f"usePicCache: {config.plugins.dreamplex.usePicCache.value}", "__init__::initGlobalSettings", "I")
 
 	printl("", "__init__::initPlexSettings", "C")
 
@@ -191,15 +191,15 @@ def initServerEntryConfig():
 
 	printl("=== SERVER SETTINGS ===", "__init__::initServerEntryConfig", "D")
 	printl("Server Settings: ", "__init__::initServerEntryConfig", "D")
-	printl("id: " + str(config.plugins.dreamplex.Entries[i].id.value), "__init__::initServerEntryConfig", "D")
-	printl("state: " + str(config.plugins.dreamplex.Entries[i].state.value), "__init__::initServerEntryConfig", "D")
-	printl("autostart: " + str(config.plugins.dreamplex.Entries[i].autostart.value), "__init__::initServerEntryConfig", "D")
-	printl("name: " + str(config.plugins.dreamplex.Entries[i].name.value), "__init__::initServerEntryConfig", "D")
-	printl("connectionType: " + str(config.plugins.dreamplex.Entries[i].connectionType.value), "__init__::initServerEntryConfig", "D")
-	printl("ip: " + str(config.plugins.dreamplex.Entries[i].ip.value), "__init__::initServerEntryConfig", "D")
-	printl("dns: " + str(config.plugins.dreamplex.Entries[i].dns.value), "__init__::initServerEntryConfig", "D")
-	printl("port: " + str(config.plugins.dreamplex.Entries[i].port.value), "__init__::initServerEntryConfig", "D")
-	printl("playbackType: " + str(config.plugins.dreamplex.Entries[i].playbackType.value), "__init__::initServerEntryConfig", "D")
+	printl(f"id: {config.plugins.dreamplex.Entries[i].id.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"state: {config.plugins.dreamplex.Entries[i].state.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"autostart: {config.plugins.dreamplex.Entries[i].autostart.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"name: {config.plugins.dreamplex.Entries[i].name.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"connectionType: {config.plugins.dreamplex.Entries[i].connectionType.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"ip: {config.plugins.dreamplex.Entries[i].ip.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"dns: {config.plugins.dreamplex.Entries[i].dns.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"port: {config.plugins.dreamplex.Entries[i].port.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"playbackType: {config.plugins.dreamplex.Entries[i].playbackType.value}", "__init__::initServerEntryConfig", "D")
 
 	# plex.tv
 	config.plugins.dreamplex.Entries[i].myplexUrl = ConfigText(default="plex.tv", visible_width=50, fixed_size=False)
@@ -222,19 +222,19 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserId = ConfigInteger(default=0, limits=(1, 999999999999))
 
 	printl("=== plex.tv ===", "__init__::initServerEntryConfig", "D")
-	printl("plex.tvUrl: " + str(config.plugins.dreamplex.Entries[i].myplexUrl.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvUsername: " + str(config.plugins.dreamplex.Entries[i].myplexUsername.value), "__init__::initServerEntryConfig", "D", True, 8)
-	printl("plex.tvId: " + str(config.plugins.dreamplex.Entries[i].myplexId.value), "__init__::initServerEntryConfig", "D", True, 8)
-	printl("plex.tvPassword: " + str(config.plugins.dreamplex.Entries[i].myplexPassword.value), "__init__::initServerEntryConfig", "D", True, 6)
-	printl("plex.tvPinProtect: " + str(config.plugins.dreamplex.Entries[i].myplexPinProtect.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvPin: " + str(config.plugins.dreamplex.Entries[i].myplexPin.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvToken: " + str(config.plugins.dreamplex.Entries[i].myplexToken.value), "__init__::initServerEntryConfig", "D", True, 8)
-	printl("plex.tvTokenUsername: " + str(config.plugins.dreamplex.Entries[i].myplexTokenUsername.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvHomeUsers: " + str(config.plugins.dreamplex.Entries[i].myplexHomeUsers.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvCurrentHomeUser: " + str(config.plugins.dreamplex.Entries[i].myplexCurrentHomeUser.value), "__init__::initServerEntryConfig", "D")
-	printl("plex.tvCurrentHomeUserPin: " + str(config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserPin.value), "__init__::initServerEntryConfig", "D")
-	printl("protectSettings: " + str(config.plugins.dreamplex.Entries[i].protectSettings.value), "__init__::initServerEntryConfig", "D")
-	printl("settingsPin: " + str(config.plugins.dreamplex.Entries[i].settingsPin.value), "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvUrl: {config.plugins.dreamplex.Entries[i].myplexUrl.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvUsername: {config.plugins.dreamplex.Entries[i].myplexUsername.value}", "__init__::initServerEntryConfig", "D", True, 8)
+	printl(f"plex.tvId: {config.plugins.dreamplex.Entries[i].myplexId.value}", "__init__::initServerEntryConfig", "D", True, 8)
+	printl(f"plex.tvPassword: {config.plugins.dreamplex.Entries[i].myplexPassword.value}", "__init__::initServerEntryConfig", "D", True, 6)
+	printl(f"plex.tvPinProtect: {config.plugins.dreamplex.Entries[i].myplexPinProtect.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvPin: {config.plugins.dreamplex.Entries[i].myplexPin.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvToken: {config.plugins.dreamplex.Entries[i].myplexToken.value}", "__init__::initServerEntryConfig", "D", True, 8)
+	printl(f"plex.tvTokenUsername: {config.plugins.dreamplex.Entries[i].myplexTokenUsername.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvHomeUsers: {config.plugins.dreamplex.Entries[i].myplexHomeUsers.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvCurrentHomeUser: {config.plugins.dreamplex.Entries[i].myplexCurrentHomeUser.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"plex.tvCurrentHomeUserPin: {config.plugins.dreamplex.Entries[i].myplexCurrentHomeUserPin.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"protectSettings: {config.plugins.dreamplex.Entries[i].protectSettings.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"settingsPin: {config.plugins.dreamplex.Entries[i].settingsPin.value}", "__init__::initServerEntryConfig", "D")
 
 	# STREAMED
 	# no options at the moment
@@ -260,17 +260,17 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", _("568x320, 320kbps")), ("1", _("720x480, 720 kbps")), ("2", _("1280x720, 1,5mbps")), ("3", _("1280x720, 2mbps")), ("4", _("1920x1080, 3mbps")), ("5", _("1920x1080, 4mbps")), ("6", _("2560x1440, 8mbps"))])
 
 	printl("=== TRANSCODED ===", "__init__::initServerEntryConfig", "D")
-	printl("universalTranscoder: " + str(config.plugins.dreamplex.Entries[i].universalTranscoder.value), "__init__::initServerEntryConfig", "D")
-	printl("quality: " + str(config.plugins.dreamplex.Entries[i].quality.value), "__init__::initServerEntryConfig", "D")
-	printl("segments: " + str(config.plugins.dreamplex.Entries[i].segments.value), "__init__::initServerEntryConfig", "D")
-	printl("uniQuality: " + str(config.plugins.dreamplex.Entries[i].uniQuality.value), "__init__::initServerEntryConfig", "D")
-	printl("uniQualityHevc: " + str(config.plugins.dreamplex.Entries[i].uniQualityHevc.value), "__init__::initServerEntryConfig", "D")
-	printl("transcodeVideoCodec: " + str(config.plugins.dreamplex.Entries[i].transcodeVideoCodec.value), "__init__::initServerEntryConfig", "D")
+	printl(f"universalTranscoder: {config.plugins.dreamplex.Entries[i].universalTranscoder.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"quality: {config.plugins.dreamplex.Entries[i].quality.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"segments: {config.plugins.dreamplex.Entries[i].segments.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"uniQuality: {config.plugins.dreamplex.Entries[i].uniQuality.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"uniQualityHevc: {config.plugins.dreamplex.Entries[i].uniQualityHevc.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"transcodeVideoCodec: {config.plugins.dreamplex.Entries[i].transcodeVideoCodec.value}", "__init__::initServerEntryConfig", "D")
 	# TRANSCODED VIA PROXY
 
 	# DIRECT LOCAL
 	printl("=== DIRECT LOCAL ===", "__init__::initServerEntryConfig", "D")
-	printl("use forced subtitles: " + str(config.plugins.dreamplex.Entries[i].useForcedSubtitles.value), "__init__::initServerEntryConfig", "D")
+	printl(f"use forced subtitles: {config.plugins.dreamplex.Entries[i].useForcedSubtitles.value}", "__init__::initServerEntryConfig", "D")
 
 	# DIRECT REMOTE
 	config.plugins.dreamplex.Entries[i].smbUser = ConfigText(visible_width=50, fixed_size=False)
@@ -279,10 +279,10 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].nasRoot = ConfigText(default="/", visible_width=50, fixed_size=False)
 
 	printl("=== DIRECT REMOTE ===", "__init__::initServerEntryConfig", "D")
-	printl("smbUser: " + str(config.plugins.dreamplex.Entries[i].smbUser.value), "__init__::initServerEntryConfig", "D", True)
-	printl("smbPassword: " + str(config.plugins.dreamplex.Entries[i].smbPassword.value), "__init__::initServerEntryConfig", "D", True)
-	printl("nasOverrideIp: " + str(config.plugins.dreamplex.Entries[i].nasOverrideIp.value), "__init__::initServerEntryConfig", "D")
-	printl("nasRoot: " + str(config.plugins.dreamplex.Entries[i].nasRoot.value), "__init__::initServerEntryConfig", "D")
+	printl(f"smbUser: {config.plugins.dreamplex.Entries[i].smbUser.value}", "__init__::initServerEntryConfig", "D", True)
+	printl(f"smbPassword: {config.plugins.dreamplex.Entries[i].smbPassword.value}", "__init__::initServerEntryConfig", "D", True)
+	printl(f"nasOverrideIp: {config.plugins.dreamplex.Entries[i].nasOverrideIp.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"nasRoot: {config.plugins.dreamplex.Entries[i].nasRoot.value}", "__init__::initServerEntryConfig", "D")
 
 	# WOL
 	config.plugins.dreamplex.Entries[i].wol = ConfigYesNo()
@@ -290,9 +290,9 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].wol_delay = ConfigInteger(default=60, limits=(1, 180))
 
 	printl("=== WOL ===", "__init__::initServerEntryConfig", "D")
-	printl("wol: " + str(config.plugins.dreamplex.Entries[i].wol.value), "__init__::initServerEntryConfig", "D")
-	printl("wol_mac: " + str(config.plugins.dreamplex.Entries[i].wol_mac.value), "__init__::initServerEntryConfig", "D")
-	printl("wol_delay: " + str(config.plugins.dreamplex.Entries[i].wol_delay.value), "__init__::initServerEntryConfig", "D")
+	printl(f"wol: {config.plugins.dreamplex.Entries[i].wol.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"wol_mac: {config.plugins.dreamplex.Entries[i].wol_mac.value}", "__init__::initServerEntryConfig", "D")
+	printl(f"wol_delay: {config.plugins.dreamplex.Entries[i].wol_delay.value}", "__init__::initServerEntryConfig", "D")
 
 	printl("=== SYNC ===", "__init__::initServerEntryConfig", "D")
 	config.plugins.dreamplex.Entries[i].syncMovies = ConfigYesNo(default=True)
@@ -312,18 +312,18 @@ def registerSkinParamsInstance():
 
 	boxResolution = str(getBoxResolution())
 	skinName = str(config.plugins.dreamplex.skin.value)
-	printl("current skin: " + skinName, "__common__::registerSkinParamsInstance", "S")
+	printl(f"current skin: {skinName}", "__common__::registerSkinParamsInstance", "S")
 
 	# if we are our default we switch automatically between the resolutions
 	if (skinName == "default" or skinName == "BlueMod") and boxResolution == "FHD":
-		skinName = "%s_FHD" % skinName
+		skinName = f"{skinName}_FHD"
 
-	skinfolder = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/%s" % skinName
+	skinfolder = f"/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/{skinName}"
 
 	setSkinFolder(currentSkinFolder=skinfolder)
-	printl("current skinfolder: " + skinfolder, "__common__::checkSkinResolution", "S")
+	printl(f"current skinfolder: {skinfolder}", "__common__::checkSkinResolution", "S")
 
-	configXml = getXmlContent(skinfolder + "/params")
+	configXml = getXmlContent(f"{skinfolder}/params")
 	Singleton().getSkinParamsInstance(configXml)
 
 	printl("", "__init__::registerSkinParamsInstance", "C")
@@ -337,10 +337,10 @@ def checkSkinResolution():
 	printl("", "__init__::checkSkinResolution", "S")
 
 	boxResolution = str(getBoxResolution())
-	printl("boxResolution: " + boxResolution, "__common__::checkSkinResolution", "S")
+	printl(f"boxResolution: {boxResolution}", "__common__::checkSkinResolution", "S")
 
 	skinResolution = str(getSkinResolution())
-	printl("skinResolution: " + skinResolution, "__common__::checkSkinResolution", "S")
+	printl(f"skinResolution: {skinResolution}", "__common__::checkSkinResolution", "S")
 
 	if boxResolution == "HD" and skinResolution == "FHD":
 		# if there is setup another FHD skin but the box skin is HD we switch automatically to default HD skin to avoid wrong screen size
@@ -349,9 +349,9 @@ def checkSkinResolution():
 		printl("switching to default due to mismatch of box and skin resolution!")
 
 		setSkinFolder(currentSkinFolder=skinfolder)
-		printl("current skinfolder: " + skinfolder, "__common__::checkSkinResolution", "S")
+		printl(f"current skinfolder: {skinfolder}", "__common__::checkSkinResolution", "S")
 
-		configXml = getXmlContent(skinfolder + "/params")
+		configXml = getXmlContent(f"{skinfolder}/params")
 		Singleton().getSkinParamsInstance(configXml)
 
 	printl("", "__init__::checkSkinResolution", "C")
@@ -419,7 +419,7 @@ def localeInit():
 	environ["LANGUAGE"] = lang[:2]
 	gettext.bindtextdomain("enigma2", resolveFilename(SCOPE_LANGUAGE))
 	gettext.textdomain("enigma2")
-	gettext.bindtextdomain(PluginLanguageDomain, "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/DreamPlex/locale/"))
+	gettext.bindtextdomain(PluginLanguageDomain, f"{resolveFilename(SCOPE_PLUGINS)}{'Extensions/DreamPlex/locale/'}")
 
 	printl("", "__init__::localeInit", "C")
 
@@ -443,25 +443,25 @@ def getInstalledSkins():
 					mySkins.append(skin)
 	except Exception as ex:
 		printl("no skin found in Dreamplex", "__init__::getInstalledSkins", "D")
-		printl("Exception(" + str(type(ex)) + "): " + str(ex), "__init__::getInstalledSkins", "E")
+		printl(f"Exception({type(ex)}): {ex}", "__init__::getInstalledSkins", "E")
 		mySkins.append(myDefaultSkin)
 
 	#Also check if a real enigma2 skin contains dreamplex screens
 	try:
 		skinPath = resolveFilename(SCOPE_SKIN)
-		printl("__init__:: Current enigma2 skin " + resolveFilename(SCOPE_CURRENT_SKIN), "__init__::getInstalledSkins", "D")
+		printl(f"__init__:: Current enigma2 skin {resolveFilename(SCOPE_CURRENT_SKIN)}", "__init__::getInstalledSkins", "D")
 
 		for skin in listdir(skinPath):
 			path = path_join(skinPath, skin)
 			if isdir(path):
 				xml = path_join(path, "skin_dreamplex.xml")
 				if isfile(xml):
-					mySkins.append("~" + skin)
+					mySkins.append(f"~{skin}")
 	except Exception as ex:
 		printl("no skindata in enigma2 skin found", "__init__::getInstalledSkins", "D")
-		printl("Exception(" + str(type(ex)) + "): " + str(ex), "__init__::getInstalledSkins", "E")
+		printl(f"Exception({type(ex)}): {ex}", "__init__::getInstalledSkins", "E")
 
-	printl("Found enigma2 skins \"%s\"" % str(mySkins), "__init__::getInstalledSkins", "D")
+	printl(f"Found enigma2 skins \"{mySkins}\"", "__init__::getInstalledSkins", "D")
 
 	config.plugins.dreamplex.skin = ConfigSelection(default=myDefaultSkin, choices=mySkins)
 
@@ -536,9 +536,9 @@ def bindOwnCatalogue():
 	_localeBindTried = True  # set first: never retry on every single lookup
 
 	try:
-		gettext.bindtextdomain(PluginLanguageDomain, "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/DreamPlex/locale/"))
+		gettext.bindtextdomain(PluginLanguageDomain, f"{resolveFilename(SCOPE_PLUGINS)}{'Extensions/DreamPlex/locale/'}")
 	except Exception as e:
-		print("[DreamPlex] could not bind the translation catalogue: %s" % str(e))
+		print(f"[DreamPlex] could not bind the translation catalogue: {e}")
 
 
 def _(txt):
@@ -553,7 +553,7 @@ def _(txt):
 	if text == txt:
 		text = gettext.gettext(txt)
 
-	printl("text = " + str(text), "__init__::_(txt)", "D")
+	printl(f"text = {text}", "__init__::_(txt)", "D")
 
 	#printl("", "__init__::_(txt)", "C")
 	return text

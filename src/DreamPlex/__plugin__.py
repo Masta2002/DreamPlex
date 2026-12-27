@@ -46,7 +46,7 @@ def registerPlugin(plugin):
 		ps.append(plugin)
 	for p in ps:
 		if p not in gPlugins:
-			printl("registered: name=" + str(p.name) + " where=" + str(p.where), "__plugin__::registerPlugin", "D")
+			printl(f"registered: name={p.name} where={p.where}", "__plugin__::registerPlugin", "D")
 			gPlugins.append(p)
 
 	printl("", "__plugin__::registerPlugin", "C")
@@ -85,7 +85,7 @@ def getPlugin(pid, where):
 	for plugin in gPlugins:
 		if plugin.pid == pid and plugin.where == where:
 
-			printl("plugin found ... " + str(plugin), "__plugin__::getPlugin", "D")
+			printl(f"plugin found ... {plugin}", "__plugin__::getPlugin", "D")
 			printl("", "__plugin__::getPlugin", "C")
 			return plugin
 

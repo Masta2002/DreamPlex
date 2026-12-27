@@ -28,15 +28,9 @@ import re
 import traceback
 
 from time import sleep
-try:
-	from urllib.parse import urlparse, parse_qs
-except ImportError:
-	from urlparse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs
 
-try:
-	from http.server import BaseHTTPRequestHandler
-except ImportError:
-	from BaseHTTPServer import BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler
 
 from Components.config import config
 
@@ -153,11 +147,11 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				uuid = self.headers.get('X-Plex-Client-Identifier', "")
 				commandID = params.get('commandID', 0)
 
-				printl("host: " + str(host), self, "D")
-				printl("protocol: " + str(protocol), self, "D")
-				printl("port: " + str(port), self, "D")
-				printl("uuid: " + str(uuid), self, "D")
-				printl("commandID: " + str(commandID), self, "D")
+				printl(f"host: {host}", self, "D")
+				printl(f"protocol: {protocol}", self, "D")
+				printl(f"port: {port}", self, "D")
+				printl(f"uuid: {uuid}", self, "D")
+				printl(f"commandID: {commandID}", self, "D")
 
 				data = {"command": "addSubscriber", "protocol": protocol, "host": host, "port": port, "uuid": uuid, "commandID": commandID}
 				#subMgr.addSubscriber(protocol, host, port, uuid, commandID)
@@ -265,7 +259,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				self.currentKey = params['key']
 				self.currentPort = params['port']
 				self.currentProtocol = params.get('protocol', "http")
-				self.currentCompleteAddress = self.currentAddress + ":" + self.currentPort
+				self.currentCompleteAddress = f"{self.currentAddress}:{self.currentPort}"
 
 				if "offset" in params:
 					offset = int(params["offset"])
@@ -273,13 +267,13 @@ class RemoteHandler(BaseHTTPRequestHandler):
 					offset = 0
 
 				machineIdentifier = params["machineIdentifier"]
-				printl("target machineIdentifier: " + str(machineIdentifier), self, "D")
+				printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
 
 				played = False
 				reason = None
 
 				for serverConfig in config.plugins.dreamplex.Entries:
-					printl("current machineIdentifier: " + str(serverConfig.machineIdentifier.value), self, "D")
+					printl(f"current machineIdentifier: {serverConfig.machineIdentifier.value}", self, "D")
 
 					if machineIdentifier in serverConfig.machineIdentifier.value:
 
@@ -290,7 +284,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 						self.plexInstance.signIn()
 						plexTvError = self.plexInstance.lastError
 
-						listViewList, mediaContainer = self.plexInstance.getMixedContentFromSection(self.currentProtocol + "://" + self.currentAddress + ":" + self.currentPort + self.currentKey, fromRemotePlayer=True)
+						listViewList, mediaContainer = self.plexInstance.getMixedContentFromSection(f"{self.currentProtocol}://{self.currentAddress}:{self.currentPort}{self.currentKey}", fromRemotePlayer=True)
 
 						if not listViewList:
 							# the player can not be opened with nothing to play
@@ -379,7 +373,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 	def getResourceXml(self):
 		printl("", self, "S")
 
-		xml = "<MediaContainer><Player protocolCapabilities='playback, navigation' product='" + getMyIp() + "' platformVersion='" + getVersion() + "' platform='Enigma2' machineIdentifier='" + getUUID() + "' title='" + config.plugins.dreamplex.boxName.value + "' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
+		xml = f"<MediaContainer><Player protocolCapabilities='playback, navigation' product='{getMyIp()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{config.plugins.dreamplex.boxName.value}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
 		printl("", self, "C")
 		return xml

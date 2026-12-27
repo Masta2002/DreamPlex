@@ -26,10 +26,7 @@ You should have received a copy of the GNU General Public License
 #===============================================================================
 from enigma import ePythonMessagePump
 
-try:
-	from http.server import HTTPServer
-except ImportError:
-	from BaseHTTPServer import HTTPServer
+from http.server import HTTPServer
 from threading import Thread
 
 from Components.config import config
@@ -196,7 +193,7 @@ class HttpDeamon(Thread):
 
 		sa = self.httpd.socket.getsockname()
 
-		self.remoteListenerInformation = "Serving HTTP on " + str(sa[0]) + " port " + str(sa[1])
+		self.remoteListenerInformation = f"Serving HTTP on {sa[0]} port {sa[1]}"
 
 		printl(self.remoteListenerInformation, __name__, "D")
 		self.httpd.serve_forever()

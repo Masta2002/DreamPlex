@@ -42,7 +42,7 @@ class DP_LibMovies(DP_LibMain):
 		printl("", self, "S")
 
 		self.initalEntryData = initalEntryData
-		printl("initalEntryData: " + str(self.initalEntryData))
+		printl(f"initalEntryData: {self.initalEntryData}")
 
 		libraryName = "movies"
 		DP_LibMain.__init__(self, session, libraryName)

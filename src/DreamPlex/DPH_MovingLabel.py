@@ -62,8 +62,8 @@ class DPH_HorizontalMenu(object):
 
 		rangeList = []
 		for i in range(1, (self.depth + 1)):
-			rangeList.append("-" + str(i))
-			rangeList.append("+" + str(i))
+			rangeList.append(f"-{i}")
+			rangeList.append(f"+{i}")
 
 		rangeList.append("0")
 
@@ -87,7 +87,7 @@ class DPH_HorizontalMenu(object):
 	#===============================================================================
 	def refreshOrientationHorMenu(self, value=None):
 		printl("", self, "S")
-		printl("value: " + str(value), self, "D")
+		printl(f"value: {value}", self, "D")
 
 		if value == 1:
 			self["menu"].selectNext()
@@ -107,7 +107,7 @@ class DPH_HorizontalMenu(object):
 					self[self.translatePositionToName(+i)].setText(content[targetIndex][0])
 				else:
 					firstResult = targetIndex - count
-					printl("firstResult: " + str(firstResult), self, "D")
+					printl(f"firstResult: {firstResult}", self, "D")
 					if firstResult >= count:
 						firstResult = currentIndex
 
@@ -118,7 +118,7 @@ class DPH_HorizontalMenu(object):
 					self[self.translatePositionToName(-i)].setText(content[targetIndex][0])
 				else:
 					secondResult = count + targetIndex
-					printl("secondResult: " + str(secondResult), self, "D")
+					printl(f"secondResult: {secondResult}", self, "D")
 					self[self.translatePositionToName(-i)].setText(content[secondResult][0])
 		except Exception:
 			self[self.translatePositionToName(0)].setText(_("no Data"))

@@ -199,7 +199,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 			sel = self["entryList"].getCurrent()[4]
 
 		except Exception as ex:
-			printl("Exception: " + str(ex), self, "W")
+			printl(f"Exception: {ex}", self, "W")
 			sel = None
 
 		if sel is None:
@@ -231,13 +231,13 @@ class DPS_Server(Screen, DPH_PlexScreen):
 			sel = self["entryList"].getCurrent()[4]
 
 		except Exception as ex:
-			printl("Exception: " + str(ex), self, "W")
+			printl(f"Exception: {ex}", self, "W")
 			sel = None
 
 		if sel is None:
 			return
 
-		printl("config selction: " + str(sel), self, "D")
+		printl(f"config selction: {sel}", self, "D")
 		self.session.openWithCallback(self.updateList, DPS_ServerConfig, sel)
 
 		printl("", self, "C")
@@ -252,13 +252,13 @@ class DPS_Server(Screen, DPH_PlexScreen):
 			serverConfig = self["entryList"].getCurrent()[4]
 
 		except Exception as ex:
-			printl("Exception: " + str(ex), self, "W")
+			printl(f"Exception: {ex}", self, "W")
 			serverConfig = None
 
 		if serverConfig is None:
 			return
 
-		printl("config selction: " + str(serverConfig), self, "D")
+		printl(f"config selction: {serverConfig}", self, "D")
 		self.session.open(DPS_Syncer, "sync", serverConfig)
 
 		printl("", self, "C")
@@ -301,7 +301,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		self.gdmAttempts += 1
 
 		if not self.gdmClient.discovery_complete and self.gdmAttempts < GDM_MAX_ATTEMPTS:
-			printl("waiting for results (%s/%s)" % (self.gdmAttempts, GDM_MAX_ATTEMPTS), self, "D")
+			printl(f"waiting for results ({self.gdmAttempts}/{GDM_MAX_ATTEMPTS})", self, "D")
 			printl("", self, "C")
 			return
 
@@ -312,7 +312,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		self.gdmClient.stop_discovery()
 
 		serverList = self.gdmClient.getServerList()
-		printl("serverList: " + str(serverList), self, "D")
+		printl(f"serverList: {serverList}", self, "D")
 
 		if timedOut and not serverList:
 			printl("discovery timed out with nothing found", self, "W")
@@ -322,10 +322,10 @@ class DPS_Server(Screen, DPH_PlexScreen):
 
 		menu = []
 		for server in serverList:
-			printl("server: " + str(server), self, "D")
-			menu.append((str(server.get("serverName")) + " (" + str(server.get("server")) + ":" + str(server.get("port")) + ")", server,))
+			printl(f"server: {server}", self, "D")
+			menu.append((f"{server.get('serverName')} ({server.get('server')}:{server.get('port')})", server,))
 
-		printl("menu: " + str(menu), self, "D")
+		printl(f"menu: {menu}", self, "D")
 		self.session.openWithCallback(self.useSelectedServerData, ChoiceBox, title=_("Select server"), list=menu)
 
 		printl("", self, "C")
@@ -413,7 +413,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			self.newmode = 0
 			self.current = entry
 			self.currentId = self.current.id.value
-			printl("currentId: " + str(self.currentId), self, "D")
+			printl(f"currentId: {self.currentId}", self, "D")
 
 		self.cfglist = []
 		ConfigListScreen.__init__(self, self.cfglist, session, on_change=self.settingChanged)
@@ -632,7 +632,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 		printl("", self, "S")
 
 		cur = self["config"].getCurrent()
-		printl("cur: " + str(cur), self, "D")
+		printl(f"cur: {cur}", self, "D")
 		self["help"].setText(cur[2])  # = cur and cur[2] or ""
 
 		printl("", self, "C")
@@ -766,7 +766,7 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			if usesPlexTv:
 				return plexInstance.getSharedServerForPlexUser()
 
-			url = "%s://%s:%s" % (plexInstance.http, str(plexInstance.g_host), str(plexInstance.serverConfig_port))
+			url = f"{plexInstance.http}://{plexInstance.g_host}:{plexInstance.serverConfig_port}"
 			return plexInstance.getXmlTreeFromUrl(url)
 
 		self.ask(work, lambda xmlResponse, error: self.onServerAsked(plexInstance, xmlResponse, error))
@@ -791,13 +791,13 @@ class DPS_ServerConfig(ConfigListScreen, Screen, DPH_PlexScreen):
 			for server in xmlResponse.findall("Server"):
 				machineIdentifier = server.get("machineIdentifier")
 				if machineIdentifier is not None:
-					machineIdentifiers += ", " + machineIdentifier
+					machineIdentifiers += f", {machineIdentifier}"
 
 		# remote playback finds the server by this. No answer is no reason to
 		# forget the one we have
 		if machineIdentifiers:
 			self.current.machineIdentifier.value = machineIdentifiers
-		printl("machineIdentifier: " + str(self.current.machineIdentifier.value), self, "D")
+		printl(f"machineIdentifier: {self.current.machineIdentifier.value}", self, "D")
 
 		# Only sign in to plex.tv when there is no token yet. Re-authenticating
 		# on every save breaks servers provisioned with a token but no stored

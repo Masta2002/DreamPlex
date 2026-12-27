@@ -35,7 +35,6 @@ import uuid
 import glob
 import threading
 from collections import deque
-from six import PY2
 
 from enigma import addFont, loadPNG, loadJPG, getDesktop
 from skin import loadSkin
@@ -50,22 +49,7 @@ except ImportError:
 from . import __version__
 from .DPH_Singleton import Singleton
 
-#===============================================================================
-# import cProfile
-#===============================================================================
-try:
-# Python 2.5
-	import xml.etree.cElementTree as etree
-	#printl2("running with cElementTree on Python 2.5+", __name__, "D")
-except ImportError:
-	try:
-		# Python 2.5
-		import xml.etree.ElementTree as etree
-	#printl2("running with ElementTree on Python 2.5+", __name__, "D")
-	except ImportError:
-		#printl2("something went wrong during etree import" + str(e), self, "E")
-		etree = None
-		raise Exception
+from xml.etree import ElementTree as etree
 
 #===============================================================================
 # CONSTANTS
@@ -112,7 +96,7 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 			steps = 8
 			start = offset + 13
 			end = start + steps
-			new_string = string[0:start] + "********" + string[end:]
+			new_string = f"{string[0:start]}********{string[end:]}"
 			string = new_string
 
 		if obfuscate is True:
@@ -128,44 +112,44 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 				classname = classname[1]
 				classname = classname.rstrip("\'>")
 				classname += "::"
-				out = str(classname) + str(sys._getframe(1).f_code.co_name) + " -> " + str(string)
+				out = f"{classname}{sys._getframe(1).f_code.co_name} -> {string}"
 			else:
-				out = str(parent) + " -> " + str(string)
+				out = f"{parent} -> {string}"
 
 		if dmode == "E":
-			print("[DreamPlex] " + "E" + "  " + str(out))
+			print(f"[DreamPlex] E  {out}")
 			writeToLog(dmode, out)
 
 		elif dmode == "W":
-			print("[DreamPlex] " + "W" + "  " + str(out))
+			print(f"[DreamPlex] W  {out}")
 			writeToLog(dmode, out)
 
 		elif dmode == "I":
-			print("[DreamPlex] " + "I" + "  " + str(out))
+			print(f"[DreamPlex] I  {out}")
 			writeToLog(dmode, out)
 
 		elif dmode == "D":
-			print("[DreamPlex] " + "D" + "  " + str(out))
+			print(f"[DreamPlex] D  {out}")
 			writeToLog(dmode, out)
 
 		elif dmode == "S":
-			print("[DreamPlex] " + "S" + "  " + str(out) + STARTING_MESSAGE)
+			print(f"[DreamPlex] S  {out}{STARTING_MESSAGE}")
 			writeToLog(dmode, out + STARTING_MESSAGE)
 
 		elif dmode == "C":
-			print("[DreamPlex] " + "C" + "  " + str(out) + CLOSING_MESSAGE)
+			print(f"[DreamPlex] C  {out}{CLOSING_MESSAGE}")
 			writeToLog(dmode, out + CLOSING_MESSAGE)
 
 		elif dmode == "U":
-			print("[DreamPlex] " + "U  specify me!!!!!" + "  " + str(out))
+			print(f"[DreamPlex] U  specify me!!!!!  {out}")
 			writeToLog(dmode, out)
 
 		elif dmode == "X":
-			print("[DreamPlex] " + "D" + "  " + str(out))
+			print(f"[DreamPlex] D  {out}")
 			writeToLog(dmode, out)
 
 		else:
-			print("[DreamPlex] " + "OLD CHARACTER CHANGE ME !!!!!" + "  " + str(out))
+			print(f"[DreamPlex] OLD CHARACTER CHANGE ME !!!!!  {out}")
 
 #===============================================================================
 #
@@ -206,7 +190,7 @@ def runInThread(work, onDone, screen=None):
 
 	def deliver(result, error):
 		if screen is not None and isScreenClosed(screen):
-			printl2("the screen was closed meanwhile, its answer is dropped (error: " + str(error) + ")", "__common__::runInThread", "D")
+			printl2(f"the screen was closed meanwhile, its answer is dropped (error: {error})", "__common__::runInThread", "D")
 			return
 		onDone(result, error)
 
@@ -263,7 +247,7 @@ def fireAndForget(work):
 	"""
 	def onDone(result, error):
 		if error is not None:
-			printl2("background request failed: " + str(error), "__common__::fireAndForget", "W")
+			printl2(f"background request failed: {error}", "__common__::fireAndForget", "W")
 
 	runInThread(work, onDone)
 
@@ -366,7 +350,7 @@ class SessionReports(object):
 			# no thread to be had: the queue keeps what it has, and the next
 			# report handed in tries again
 			self._working = False
-			printl2("no worker for the session reports: " + str(e), "__common__::SessionReports", "W")
+			printl2(f"no worker for the session reports: {e}", "__common__::SessionReports", "W")
 
 	def _work(self):
 		while True:
@@ -382,7 +366,7 @@ class SessionReports(object):
 			try:
 				work()
 			except Exception as e:
-				printl2("session report failed: " + str(e), "__common__::SessionReports", "W")
+				printl2(f"session report failed: {e}", "__common__::SessionReports", "W")
 
 
 sessionReports = SessionReports()
@@ -461,7 +445,7 @@ def revokeCacheFiles():
 		printl2("", "__common__::revokeCacheFiles", "C")
 
 	except Exception as ex:
-		printl2("Exception(" + str(type(ex)) + "): " + str(ex), "__common__::revokeCacheFiles", "E")
+		printl2(f"Exception({type(ex)}): {ex}", "__common__::revokeCacheFiles", "E")
 
 		printl2("", "__common__::revokeCacheFiles", "C")
 
@@ -497,7 +481,7 @@ def writeToLog(dmode, out):
 			config.plugins.dreamplex.writeDebugFile.value = False
 			config.plugins.dreamplex.debugMode.save()
 
-			printl2("Exception(" + str(type(ex)) + "): " + str(ex), "__common__::writeToLog", "E")
+			printl2(f"Exception({type(ex)}): {ex}", "__common__::writeToLog", "E")
 
 #===============================================================================
 #
@@ -513,17 +497,17 @@ def openLogFile():
 	logDir = config.plugins.dreamplex.logfolderpath.value
 
 	try:
-		if os.path.exists(logDir + "dreamplex_former.log"):
-			os.remove(logDir + "dreamplex_former.log")
+		if os.path.exists(f"{logDir}dreamplex_former.log"):
+			os.remove(f"{logDir}dreamplex_former.log")
 
-		if os.path.exists(logDir + "dreamplex.log"):
-			shutil.copy2(logDir + "dreamplex.log", logDir + "dreamplex_former.log")
+		if os.path.exists(f"{logDir}dreamplex.log"):
+			shutil.copy2(f"{logDir}dreamplex.log", f"{logDir}dreamplex_former.log")
 
 		instance = Singleton()
-		instance.getLogFileInstance(open(logDir + "dreamplex.log", "w"))
+		instance.getLogFileInstance(open(f"{logDir}dreamplex.log", "w"))
 
 	except Exception as ex:
-		printl2("Exception(" + str(type(ex)) + "): " + str(ex), "openLogFile", "E")
+		printl2(f"Exception({type(ex)}): {ex}", "openLogFile", "E")
 
 	#printl2("", "openLogFile", "C")
 
@@ -546,8 +530,8 @@ def testPlexConnectivity(ip, port):
 
 	sock = socket.socket()
 
-	printl2("IP => " + str(ip), "__common__::testPlexConnectivity", "I")
-	printl2("PORT => " + str(port), "__common__::testPlexConnectivity", "I")
+	printl2(f"IP => {ip}", "__common__::testPlexConnectivity", "I")
+	printl2(f"PORT => {port}", "__common__::testPlexConnectivity", "I")
 
 	try:
 		sock.settimeout(5)
@@ -557,7 +541,7 @@ def testPlexConnectivity(ip, port):
 		printl2("", "__common__::testPlexConnectivity", "C")
 		return True
 	except (socket.error, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
-		printl2("Strange error creating socket: %s" % e, "__common__::testPlexConnectivity", "E")
+		printl2(f"Strange error creating socket: {e}", "__common__::testPlexConnectivity", "E")
 		sock.close()
 
 		printl2("", "__common__::testPlexConnectivity", "C")
@@ -582,16 +566,16 @@ def registerPlexFonts():
 
 	for font in tree.findall('font'):
 		path = str(font.get('path'))
-		printl2("path: " + str(font.get('path')), "__common__::registerPlexFonts", "D")
+		printl2(f"path: {font.get('path')}", "__common__::registerPlexFonts", "D")
 
 		size = int(font.get('size'))
-		printl2("size: " + str(font.get('size')), "__common__::registerPlexFonts", "D")
+		printl2(f"size: {font.get('size')}", "__common__::registerPlexFonts", "D")
 
 		name = str(font.get('name'))
-		printl2("name: " + str(font.get('name')), "__common__::registerPlexFonts", "D")
+		printl2(f"name: {font.get('name')}", "__common__::registerPlexFonts", "D")
 
 		addFont(path, name, size, False)
-		printl2("added => " + name, "__common__::registerPlexFonts", "D")
+		printl2(f"added => {name}", "__common__::registerPlexFonts", "D")
 
 	printl2("", "__common__::registerPlexFonts", "C")
 
@@ -606,14 +590,14 @@ def getBoxResolution():
 
 	if boxResoltion is None:
 		screenwidth = getDesktop(0).size().width()
-		printl2("screenwidth => " + str(screenwidth), "__common__::getBoxResolution", "D")
+		printl2(f"screenwidth => {screenwidth}", "__common__::getBoxResolution", "D")
 
 		if screenwidth and screenwidth == 1920:
 			boxResoltion = "FHD"
 		else:
 			boxResoltion = "HD"
 
-	printl2("boxResoltion => " + str(boxResoltion), "__common__::getBoxResolution", "D")
+	printl2(f"boxResoltion => {boxResoltion}", "__common__::getBoxResolution", "D")
 
 	printl2("", "__common__::getBoxResolution", "C")
 	return boxResoltion
@@ -656,27 +640,27 @@ def _boxCanOutputHdr(root):
 	box that offers no 2160p video mode does not count: the Zgemma H8.2H, a
 	1080p chip (hi3716mv430), lists "dolby hdr10 hlg" in hdmi_hdrtype_choices
 	all the same."""
-	modes = _readProc(root + "/proc/stb/video/videomode_choices")
+	modes = _readProc(f"{root}/proc/stb/video/videomode_choices")
 	if modes is not None and "2160p" not in modes:
 		return False
-	if os.path.exists(root + "/proc/stb/hdmi/hlg_support_choices"):
+	if os.path.exists(f"{root}/proc/stb/hdmi/hlg_support_choices"):
 		return True
-	if os.path.exists(root + "/sys/class/amhdmitx/amhdmitx0/config"):
+	if os.path.exists(f"{root}/sys/class/amhdmitx/amhdmitx0/config"):
 		return True
-	choices = _readProc(root + "/proc/stb/video/hdmi_hdrtype_choices")
+	choices = _readProc(f"{root}/proc/stb/video/hdmi_hdrtype_choices")
 	if choices is not None:
 		return "hdr10" in choices.lower() or "hlg" in choices.lower()
-	return os.path.exists(root + "/proc/stb/video/hdmi_hdrtype")
+	return os.path.exists(f"{root}/proc/stb/video/hdmi_hdrtype")
 
 
 def _userTurnedHdrOff(root):
 	"""The video settings the box obeys: HiSilicon's HDR type set to "none"
 	(SDR in the menu), or Broadcom's HLG and HDR10 support both set to "no"."""
-	hdrType = _readProc(root + "/proc/stb/video/hdmi_hdrtype")
+	hdrType = _readProc(f"{root}/proc/stb/video/hdmi_hdrtype")
 	if hdrType is not None and hdrType.strip().lower() == "none":
 		return True
-	hlg = _readProc(root + "/proc/stb/hdmi/hlg_support")
-	hdr10 = _readProc(root + "/proc/stb/hdmi/hdr10_support")
+	hlg = _readProc(f"{root}/proc/stb/hdmi/hlg_support")
+	hdr10 = _readProc(f"{root}/proc/stb/hdmi/hdr10_support")
 	return (hlg is not None and hdr10 is not None
 			and hlg.strip().lower() == "no" and hdr10.strip().lower() == "no")
 
@@ -746,9 +730,9 @@ def gstVideoSinkMissing(root=""):
 	the tests."""
 	looked = False
 	for libdir in ("/usr/lib", "/usr/lib64"):
-		plugins = root + libdir + "/gstreamer-1.0"
+		plugins = f"{root}{libdir}/gstreamer-1.0"
 		if os.path.isdir(plugins):
-			if os.path.exists(plugins + "/libgstdvbvideosink.so"):
+			if os.path.exists(f"{plugins}/libgstdvbvideosink.so"):
 				return False
 			looked = True
 	return looked
@@ -802,7 +786,7 @@ def loadPlexSkin():
 	"""
 	printl2("", "__common__::loadPlexSkin", "S")
 
-	currentSkin = getSkinFolder() + "/skin.xml"
+	currentSkin = f"{getSkinFolder()}/skin.xml"
 
 	loadSkin(currentSkin)
 
@@ -851,7 +835,7 @@ def checkDirectory(directory):
 	@return: none
 	"""
 	printl2("", "__common__::checkDirectory", "S")
-	printl2("checking ... " + directory, "__common__::checkDirectory", "D")
+	printl2(f"checking ... {directory}", "__common__::checkDirectory", "D")
 
 	try:
 		if not os.path.exists(directory):
@@ -861,7 +845,7 @@ def checkDirectory(directory):
 			printl2("directory found ... nothing to do", "__common__::checkDirectory", "D")
 
 	except Exception as ex:
-		printl2("Exception(" + str(type(ex)) + "): " + str(ex), "__common__::checkDirectory", "E")
+		printl2(f"Exception({type(ex)}): {ex}", "__common__::checkDirectory", "E")
 
 	printl2("", "__common__::checkDirectory", "C")
 
@@ -1129,7 +1113,7 @@ def checkXmlFile(location):
 			printl2("io error writing xml", "__common__::checkXmlFile", "D")
 
 		except Exception as e:
-			printl2("unknow error writing xml: " + str(e), "__common__::checkXmlFile", "D")
+			printl2(f"unknow error writing xml: {e}", "__common__::checkXmlFile", "D")
 
 	else:
 		printl2("found xml file, nothing to do", "__common__::checkXmlFile", "D")
@@ -1147,14 +1131,14 @@ def getXmlContent(location):
 	checkXmlFile(location)
 
 	xml = open(location).read()
-	printl2("xml: " + str(xml), "__common__::getXmlContent", "D")
+	printl2(f"xml: {xml}", "__common__::getXmlContent", "D")
 
 	tree = None
 
 	try:
 		tree = etree.fromstring(xml)
 	except Exception as e:
-		printl2("something weng wrong during xml parsing" + str(e), __name__, "E")
+		printl2(f"something weng wrong during xml parsing{e}", __name__, "E")
 
 	printl2("", "__common__::getXmlContent", "C")
 	return tree
@@ -1172,7 +1156,7 @@ def writeXmlContent(content, location):
 	fobj = open(location, "wb")
 	fobj.write(xmlString)
 	fobj.close()
-	printl2("xmlString: " + str(xmlString), "__common__::getXmlContent", "C")
+	printl2(f"xmlString: {xmlString}", "__common__::getXmlContent", "C")
 
 	printl2("", "__common__::getXmlContent", "C")
 
@@ -1190,7 +1174,7 @@ def indentXml(elem, level=0, more_sibs=False):
 	num_kids = len(elem)
 	if num_kids:
 		if not elem.text or not elem.text.strip():
-			elem.text = i + "  "
+			elem.text = f"{i}  "
 			if level:
 				elem.text += '  '
 		count = 0
@@ -1250,7 +1234,7 @@ def convertSize(size):
 	s = round(size / p, 2)
 
 	printl2("", "__common__::convertSize", "C")
-	return '%s %s' % (s, size_name[i])
+	return f"{s} {size_name[i]}"
 
 #===========================================================================
 #
@@ -1275,24 +1259,24 @@ def buildMediaChoiceName(items):
 		size = convertSize(int(items[3]))
 		duration = time.strftime('%H:%M:%S', time.gmtime(int(items[4])))
 		# this is the case when there is no information of the real file name
-		name = items[0] + " (" + items[2] + " / " + size + " / " + duration + ")"
+		name = f"{items[0]} ({items[2]} / {size} / {duration})"
 
 	# prefix the VERSION properties (resolution/codec/size) so
 	# multi-version items are distinguishable
 	versionBits = []
 	if len(items) > 5 and items[5]:
-		versionBits.append("%s" % (items[5],))
+		versionBits.append(f"{items[5]}")
 	if len(items) > 6 and items[6]:
-		versionBits.append("%s" % (items[6],))
+		versionBits.append(f"{items[6]}")
 	if len(items) > 8 and items[8]:
-		versionBits.append("%s" % (items[8],))
+		versionBits.append(f"{items[8]}")
 	if versionBits:
 		try:
 			if items[3]:
 				versionBits.append(convertSize(int(items[3])))
 		except Exception:
 			pass
-		name = "[" + " / ".join(versionBits) + "]  " + name
+		name = f"[{' / '.join(versionBits)}]  {name}"
 
 	printl2("", "__common__::buildMediaChoiceName", "C")
 	return encodeThat(name)
@@ -1338,7 +1322,7 @@ def loadPicture(filename):
 		if not ptr:
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
-	printl2("filename: " + str(filename), "__common__::loadPicture", "D")
+	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
 	printl2("", "__common__::loadPicture", "C")
 	return ptr
 
@@ -1379,7 +1363,7 @@ def saveLiveTv(currentService):
 def getLiveTv():
 	printl2("", "__common__::restoreLiveTv", "S")
 
-	printl2("liveTv: " + str(liveTv), "__common__::restoreLiveTv", "D")
+	printl2(f"liveTv: {liveTv}", "__common__::restoreLiveTv", "D")
 
 	printl2("", "__common__::restoreLiveTv", "C")
 	return liveTv
@@ -1445,14 +1429,14 @@ def getPlexHeader(g_sessionID, asDict=True):
 	else:
 		plexHeader = []
 		plexHeader.append('X-Plex-Platform:iOS')  # + boxData[2]) # arch
-		plexHeader.append('X-Plex-Platform-Version:' + boxData[3])  # version
+		plexHeader.append(f"X-Plex-Platform-Version:{boxData[3]}")  # version
 		plexHeader.append('X-Plex-Provides:player')
 		plexHeader.append('X-Plex-Product:DreamPlex')
-		plexHeader.append('X-Plex-Version:' + getVersion())
-		plexHeader.append('X-Plex-Device:' + boxData[0])  # manu
-		plexHeader.append("X-Plex-Device-Name:" + boxName)
-		plexHeader.append("X-Plex-Model:" + boxData[1])  # model
-		plexHeader.append('X-Plex-Client-Identifier:' + g_sessionID)
+		plexHeader.append(f"X-Plex-Version:{getVersion()}")
+		plexHeader.append(f"X-Plex-Device:{boxData[0]}")  # manu
+		plexHeader.append(f"X-Plex-Device-Name:{boxName}")
+		plexHeader.append(f"X-Plex-Model:{boxData[1]}")  # model
+		plexHeader.append(f"X-Plex-Client-Identifier:{g_sessionID}")
 		plexHeader.append("X-Plex-Client-Platform:iOS")
 
 	printl2("", "__common__::getPlexHeader", "C")
@@ -1483,16 +1467,7 @@ def getUserAgentHeader(asDict=True):
 
 def encodeThat(stringToEncode):
 	#printl2("", "__common__::encodeThat", "S")
-	if PY2:
-		try:
-			encodedString = stringToEncode.encode('utf-8', "ignore")
-		except:
-			encodedString = stringToEncode
-	else:
-		return stringToEncode
-
-	#printl2("", "__common__::encodeThat", "C")
-	return encodedString
+	return stringToEncode
 
 #===========================================================================
 #

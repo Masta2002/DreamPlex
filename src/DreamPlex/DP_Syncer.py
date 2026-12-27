@@ -25,7 +25,6 @@ You should have received a copy of the GNU General Public License
 # IMPORT
 #===============================================================================
 #noinspection PyUnresolvedReferences
-from six import PY2
 from enigma import eTimer, ePythonMessagePump, eConsoleAppContainer
 
 from threading import Thread
@@ -46,11 +45,8 @@ from Components.Pixmap import Pixmap
 # URLopener was removed in Python 3.14 (deprecated since 3.3) and both of the
 # old fallbacks pointed at the same removed symbol, so importing it took the
 # whole plugin - and, being an Autostart plugin, enigma2 itself - down on
-# OpenATV 8.0. Use the modern API, which exists on py2.7 as urllib2 too.
-try:
-	from urllib.request import urlopen, Request
-except ImportError:
-	from urllib2 import urlopen, Request
+# OpenATV 8.0. Use the modern API.
+from urllib.request import urlopen, Request
 
 from Screens.Screen import Screen
 
@@ -156,8 +152,8 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		isRunning = self.mediaSyncerInfo.isRunning()
 		if isRunning:
 			currentMode = self.mediaSyncerInfo.getMode()
-			printl("currentMode: " + str(currentMode), self, "D")
-			printl("_mode: " + str(self._mode), self, "D")
+			printl(f"currentMode: {currentMode}", self, "D")
+			printl(f"_mode: {self._mode}", self, "D")
 
 			if currentMode != self._mode:
 				if self._mode == "render":
@@ -169,7 +165,7 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 				self.close()
 				return
 
-		printl("self.mediaSyncer: " + str(self.mediaSyncerInfo), self, "D")
+		printl(f"self.mediaSyncer: {self.mediaSyncerInfo}", self, "D")
 		self.mediaSyncerInfo.setCallbacks(self.callback_infos, self.callback_finished, self.callback_progress)
 		self.mediaSyncerInfo.setMode(self._mode)
 
@@ -316,10 +312,10 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		self.counter += 1
 
 		if self.counter > 100:
-			self["output"].setText(info + "\n")
+			self["output"].setText(f"{info}\n")
 			self.counter = 0
 		else:
-			self["output"].appendText(info + "\n")
+			self["output"].appendText(f"{info}\n")
 
 		self["output"].lastPage()
 
@@ -526,7 +522,7 @@ class MediaSyncerInfo(object):
 	def isRunning(self):
 		printl("", self, "S")
 
-		printl("running: " + str(self.running), self, "D")
+		printl(f"running: {self.running}", self, "D")
 
 		printl("", self, "C")
 		return self.running
@@ -537,7 +533,7 @@ class MediaSyncerInfo(object):
 	def infoCallBack(self, text):
 		printl("", self, "S")
 
-		printl("Message: " + str(text), self, "D")
+		printl(f"Message: {text}", self, "D")
 		if text and self.callback_infos:
 			self.callback_infos(text)
 
@@ -549,7 +545,7 @@ class MediaSyncerInfo(object):
 	def progressCallBack(self, text):
 		printl("", self, "S")
 
-		printl("Message: " + str(text), self, "D")
+		printl(f"Message: {text}", self, "D")
 		if text and self.callback_progress:
 			self.callback_progress(text)
 
@@ -562,7 +558,7 @@ class MediaSyncerInfo(object):
 		printl("", self, "S")
 
 		if self.callback_finished is not None:
-			printl("callback_finished: " + str(self.callback_finished), self, "D")
+			printl(f"callback_finished: {self.callback_finished}", self, "D")
 			self.callback_finished()
 
 		if self.mode == "render":
@@ -709,7 +705,7 @@ class BackgroundMediaSyncer(Thread):
 		# Once a thread object is created, its activity must be started by calling the thread’s start() method.
 		# This invokes the run() method in a separate thread of control.
 		self.start()
-		printl("mode: " + str(self.mode), self, "D")
+		printl(f"mode: {self.mode}", self, "D")
 
 		printl("", self, "C")
 
@@ -753,7 +749,7 @@ class BackgroundMediaSyncer(Thread):
 		try:
 			from PIL import Image
 		except Exception as e:
-			printl("Error: " + str(e), self, "D")
+			printl(f"Error: {e}", self, "D")
 			self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 			self.messagePump.send(0)
 			return
@@ -792,7 +788,7 @@ class BackgroundMediaSyncer(Thread):
 						imageLocationWoExtension = config.plugins.dreamplex.mediafolderpath.value + myFileWoExtension
 
 						# location string
-						videoLocation = imageLocationWoExtension + ".m1v"
+						videoLocation = f"{imageLocationWoExtension}.m1v"
 						# check if backdrop video exists
 						if fileExists(videoLocation):
 							msg_text = _("backdrop video exists under the location ") + self.getCounter()
@@ -810,10 +806,10 @@ class BackgroundMediaSyncer(Thread):
 							i = Image.open(imageLocation)
 
 							data = i.size
-							printl("data: " + str(data), self, "D")
+							printl(f"data: {data}", self, "D")
 
 							myType = i.format
-							printl("myType: " + str(myType), self, "D")
+							printl(f"myType: {myType}", self, "D")
 
 							if myType == "JPEG":
 								renderCommand = "jpeg2yuv"
@@ -830,8 +826,8 @@ class BackgroundMediaSyncer(Thread):
 							xValid, xResult = isValidSize(i.size[0])
 							yValid, yResult = isValidSize(i.size[1])
 
-							printl("xValid: " + str(xValid), self, "D")
-							printl("yValid: " + str(yValid), self, "D")
+							printl(f"xValid: {xValid}", self, "D")
+							printl(f"yValid: {yValid}", self, "D")
 
 							if not xValid or not yValid:
 								xResult = math.ceil(xResult) * 16
@@ -840,26 +836,22 @@ class BackgroundMediaSyncer(Thread):
 								resizedImage = i.resize(newSize)
 								resizedImage.save(imageLocation, format=extension)
 
-							printl("started rendering : " + str(videoLocation), self, "D")
+							printl(f"started rendering : {videoLocation}", self, "D")
 
 							if self.resolution == "FHD":
-								cmd = renderCommand + " -v 0 -f 25 -n1 -I p -j " + imageLocation + " | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o " + videoLocation
+								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1920 -y 1080 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
 							else:
-								cmd = renderCommand + " -v 0 -f 25 -n1 -I p -j " + imageLocation + " | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o " + videoLocation
+								cmd = f"{renderCommand} -v 0 -f 25 -n1 -I p -j {imageLocation} | mpeg2enc -v 0 -f 12 -x 1280 -y 720 -a 3 -4 1 -2 1 -q 1 -H --level high -o {videoLocation}"
 
-							printl("cmd: " + str(cmd), self, "D")
+							printl(f"cmd: {cmd}", self, "D")
 
-							if PY2:
-								import commands
-								(status, response) = commands.getstatusoutput(cmd)
-							else:
-								(status, response) = subprocess.getstatusoutput(cmd)
+							(status, response) = subprocess.getstatusoutput(cmd)
 
 							if fileExists(videoLocation) and status == 0:
-								printl("finished rendering myFile: " + str(myFile), self, "D")
+								printl(f"finished rendering myFile: {myFile}", self, "D")
 							else:
 								printl("File does not exist after rendering!", self, "D")
-								printl("Error: " + str(response), self, "D")
+								printl(f"Error: {response}", self, "D")
 
 								self.messages.push((THREAD_WORKING, _("Error: ") + str(response) + "Location: " + imageLocation))
 								self.messagePump.send(0)
@@ -871,7 +863,7 @@ class BackgroundMediaSyncer(Thread):
 								break
 
 				except Exception as e:
-					printl("Error: " + str(e), self, "D")
+					printl(f"Error: {e}", self, "D")
 					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 					self.messagePump.send(0)
 		else:
@@ -900,7 +892,7 @@ class BackgroundMediaSyncer(Thread):
 		printl("", self, "S")
 
 		printl("", self, "C")
-		return "(" + str(self.currentIndex) + "/" + str(self.count) + ") "
+		return f"({self.currentIndex}/{self.count}) "
 
 	#===========================================================================
 	#
@@ -916,7 +908,7 @@ class BackgroundMediaSyncer(Thread):
 			for viewParams in views:
 				p_height = viewParams[2]["settings"]["posterHeight"]
 				p_width = viewParams[2]["settings"]["posterWidth"]
-				p_postfix = "_poster_" + p_width + "x" + p_height + "_v2.jpg"
+				p_postfix = f"_poster_{p_width}x{p_height}_v2.jpg"
 				variant = [p_height, p_width, p_postfix]
 
 				if variant in self.posterVariants:
@@ -926,7 +918,7 @@ class BackgroundMediaSyncer(Thread):
 
 				b_height = viewParams[2]["settings"]["backdropHeight"]
 				b_width = viewParams[2]["settings"]["backdropWidth"]
-				b_postfix = "_backdrop_" + b_width + "x" + b_height + "_v2.jpg"
+				b_postfix = f"_backdrop_{b_width}x{b_height}_v2.jpg"
 				variant = [b_height, b_width, b_postfix]
 
 				if variant in self.backdropVariants:
@@ -951,8 +943,8 @@ class BackgroundMediaSyncer(Thread):
 		else:
 			self.backdropVariants.append(variant)
 
-		printl("posterVariants: " + str(self.posterVariants), self, "D")
-		printl("backdropVariants: " + str(self.backdropVariants), self, "D")
+		printl(f"posterVariants: {self.posterVariants}", self, "D")
+		printl(f"backdropVariants: {self.backdropVariants}", self, "D")
 
 	#===========================================================================
 	#
@@ -969,7 +961,7 @@ class BackgroundMediaSyncer(Thread):
 		# get sections from server
 		self.sectionList = self.plexInstance.getAllSections()
 		self.sectionCount = len(self.sectionList)
-		printl("sectionList: " + str(self.sectionList), self, "D")
+		printl(f"sectionList: {self.sectionList}", self, "D")
 
 		# get servername
 		self.prefix = self.plexInstance.getServerName().lower()
@@ -996,13 +988,13 @@ class BackgroundMediaSyncer(Thread):
 			# in this run we gather only the information
 			self.cylceThroughLibrary()
 
-			printl("sectionCount " + str(self.sectionCount), self, "D")
-			printl("movieCount " + str(self.movieCount), self, "D")
-			printl("showCount  " + str(self.showCount), self, "D")
-			printl("seasonCount " + str(self.seasonCount), self, "D")
-			printl("episodeCount " + str(self.episodeCount), self, "D")
-			printl("artistCount " + str(self.artistCount), self, "D")
-			printl("albumCount " + str(self.albumCount), self, "D")
+			printl(f"sectionCount {self.sectionCount}", self, "D")
+			printl(f"movieCount {self.movieCount}", self, "D")
+			printl(f"showCount  {self.showCount}", self, "D")
+			printl(f"seasonCount {self.seasonCount}", self, "D")
+			printl(f"episodeCount {self.episodeCount}", self, "D")
+			printl(f"artistCount {self.artistCount}", self, "D")
+			printl(f"albumCount {self.albumCount}", self, "D")
 
 			# this run really fetches the data
 			self.cylceThroughLibrary(dryRun=False)
@@ -1040,7 +1032,7 @@ class BackgroundMediaSyncer(Thread):
 					if "/all" not in movieUrl:
 						movieUrl += "/all"
 
-					printl("movieUrl: " + str(movieUrl), self, "D")
+					printl(f"movieUrl: {movieUrl}", self, "D")
 					library, mediaContainer = self.plexInstance.getMoviesFromSection(movieUrl)
 
 					if not dryRun:
@@ -1050,13 +1042,13 @@ class BackgroundMediaSyncer(Thread):
 
 			if self.serverConfig.syncShows.value:
 				if section[2] == "showEntry":
-					printl("show: " + str(section))
+					printl(f"show: {section}")
 					showUrl = section[3]["contentUrl"]\
 
 					if "/all" not in showUrl:
 						showUrl += "/all"
 
-					printl("showUrl: " + str(showUrl), self, "D")
+					printl(f"showUrl: {showUrl}", self, "D")
 					library, mediaContainer = self.plexInstance.getShowsFromSection(showUrl)
 
 					if not dryRun:
@@ -1067,10 +1059,10 @@ class BackgroundMediaSyncer(Thread):
 					for seasons in library:
 						if self.cancel:
 							break
-						printl("seasons: " + str(seasons))
+						printl(f"seasons: {seasons}")
 
 						seasonsUrl = seasons[1]["server"] + seasons[1]["key"]
-						printl("seasonsUrl: " + str(seasonsUrl), self, "D")
+						printl(f"seasonsUrl: {seasonsUrl}", self, "D")
 						library, mediaContainer = self.plexInstance.getSeasonsOfShow(seasonsUrl)
 
 						if not dryRun:
@@ -1081,10 +1073,10 @@ class BackgroundMediaSyncer(Thread):
 						for episodes in library:
 							if self.cancel:
 								break
-							printl("episode: " + str(episodes))
+							printl(f"episode: {episodes}")
 
 							episodesUrl = episodes[1]["server"] + episodes[1]["key"]
-							printl("episodesUrl: " + str(episodesUrl), self, "D")
+							printl(f"episodesUrl: {episodesUrl}", self, "D")
 							library, mediaContainer = self.plexInstance.getEpisodesOfSeason(episodesUrl)
 
 							if not dryRun:
@@ -1102,7 +1094,7 @@ class BackgroundMediaSyncer(Thread):
 					if "/all" not in url:
 						url += "/all"
 
-					printl("url: " + str(url), self, "D")
+					printl(f"url: {url}", self, "D")
 					library, mediaContainer = self.plexInstance.getMusicByArtist(url)
 
 					if not dryRun:
@@ -1111,9 +1103,9 @@ class BackgroundMediaSyncer(Thread):
 						self.artistCount += len(library)
 
 					# now we go through the albums
-					url = section[3]["contentUrl"] + "/albums"
+					url = f"{section[3]['contentUrl']}/albums"
 
-					printl("url: " + str(url), self, "D")
+					printl(f"url: {url}", self, "D")
 					library, mediaContainer = self.plexInstance.getMusicByAlbum(url)
 
 					if not dryRun:
@@ -1132,8 +1124,8 @@ class BackgroundMediaSyncer(Thread):
 		for media in library:
 			if self.cancel:
 				break
-			printl("media: " + str(media), self, "D")
-			msg_text = "\n" + str(myType) + " with ratingKey: " + str(media[1]["ratingKey"])
+			printl(f"media: {media}", self, "D")
+			msg_text = f"\n{myType} with ratingKey: {media[1]['ratingKey']}"
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
 			msg_text = _("title: %s") % encodeThat(media[1]["title"])
@@ -1151,7 +1143,7 @@ class BackgroundMediaSyncer(Thread):
 				t_postfix = variant[2]
 
 				# location string
-				location = config.plugins.dreamplex.mediafolderpath.value + str(self.prefix) + "_" + str(media[1]["ratingKey"]) + str(t_postfix)
+				location = f"{config.plugins.dreamplex.mediafolderpath.value}{self.prefix}_{media[1]['ratingKey']}{t_postfix}"
 
 				# check if backdrop exists
 				if fileExists(location):
@@ -1177,7 +1169,7 @@ class BackgroundMediaSyncer(Thread):
 				t_postfix = variant[2]
 
 				# location string
-				location = config.plugins.dreamplex.mediafolderpath.value + str(self.prefix) + "_" + str(media[1]["ratingKey"]) + str(t_postfix)
+				location = f"{config.plugins.dreamplex.mediafolderpath.value}{self.prefix}_{media[1]['ratingKey']}{t_postfix}"
 
 				# check if poster exists
 				if fileExists(location):
@@ -1194,7 +1186,7 @@ class BackgroundMediaSyncer(Thread):
 
 			self.decreaseQueueCount(myType=myType)
 
-			msg_text = "Movies: " + str(self.movieCount) + "\n" + "Shows: " + str(self.showCount)\
+			msg_text = f"Movies: {self.movieCount}\nShows: {self.showCount}"\
 						+ "\n" + "Seasons: " + str(self.seasonCount) + "\n" + "Episodes: " + str(self.episodeCount) \
 						+ "\n" + "Artists: " + str(self.artistCount) + "\n" + "Albums: " + str(self.albumCount)
 			self.progress.push((THREAD_WORKING, msg_text))
@@ -1237,8 +1229,8 @@ class BackgroundMediaSyncer(Thread):
 	def downloadMedia(self, download_url, location, width, height):
 		printl("", self, "S")
 
-		download_url = download_url.replace('&width=999&height=999', '&width=' + width + '&height=' + height)
-		printl("download url " + download_url, self, "D")
+		download_url = download_url.replace('&width=999&height=999', f"&width={width}&height={height}")
+		printl(f"download url {download_url}", self, "D")
 
 		if self.downloadHeaders is None:
 			server = self.plexInstance.getServerFromURL(download_url)
@@ -1252,7 +1244,7 @@ class BackgroundMediaSyncer(Thread):
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
 		except Exception as e:
-			printl("download not possible: " + str(e), self, "D")
+			printl(f"download not possible: {e}", self, "D")
 
 			msg_text = _("... failed")
 			self.messages.push((THREAD_WORKING, msg_text))

@@ -42,7 +42,7 @@ class DP_LibShows(DP_LibMain):
 		printl("", self, "S")
 
 		self.initalEntryData = initalEntryData
-		printl("initalEntryData: " + str(self.initalEntryData), self, "D")
+		printl(f"initalEntryData: {self.initalEntryData}", self, "D")
 
 		libraryName = "shows"
 		DP_LibMain.__init__(self, session, libraryName)

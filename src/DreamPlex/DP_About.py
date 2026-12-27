@@ -96,10 +96,10 @@ class DPS_About(Screen):
 		content = ""
 		content += "Information\n\n"
 		content += "DreamPlex - a plex client for Enigma2 \n"
-		content += "Version: \t" + getVersion() + "\n\n"
+		content += f"Version: \t{getVersion()}\n\n"
 		content += "Author: \t DonDavici and jbleyel\n"
 		content += "\n"
-		content += "Skin: \t" + getSkinAuthors() + "\n"
+		content += f"Skin: \t{getSkinAuthors()}\n"
 		content += "\n"
 		content += "Contributors: \t wezhunter\n"
 		content += "\t andyblac \n"
@@ -108,7 +108,7 @@ class DPS_About(Screen):
 		content += "\n\nIf you like my work you can buy me a beer :-) \n\ndondavici@gmail.com"
 
 		if config.plugins.dreamplex.remoteAgent.value:
-			content += "\n\nRemotePlayer: " + str(information)
+			content += f"\n\nRemotePlayer: {information}"
 
 		printl("", self, "C")
 		return content
