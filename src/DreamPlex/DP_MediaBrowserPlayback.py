@@ -35,7 +35,7 @@ class MediaBrowserPlayback:
 	}
 	SECOND = 10000000  # the servers count in 100 ns
 
-	SUBTITLE_TIMEOUT = 5  # seconds. A server reads a whole film to find the subtitles in it, which can take minutes. It goes on with that, so they are there the next time
+	SUBTITLE_TIMEOUT = 5  # seconds. A server reads a whole film to find the subtitles in it, which can take minutes. Jellyfin goes on with that, so they are there the next time, Emby stops
 
 	versions = ()  # of the title that is chosen, as the server describes them
 	isTrack = False
