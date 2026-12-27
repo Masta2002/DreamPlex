@@ -134,7 +134,7 @@ def user(x, y):
 		element("btn_red", (x, y + 42, 30, 40), 'zPosition="5" alphatest="blend"'),
 		label("btn_redText", (x + 40, y + 42, 190, 40), 24, "grey", 'valign="center"'),
 		element("btn_green", (x + 230, y + 42, 30, 40), 'zPosition="5" alphatest="blend"'),
-		label("btn_greenText", (x + 270, y + 42, 215, 40), 24, "grey", 'valign="center"'),
+		label("btn_greenText", (x + 270, y + 42, 190, 40), 24, "grey", 'valign="center"'),
 	]
 
 
@@ -260,8 +260,8 @@ class Glass:
 		body.append(label("shortDescription", text, 25, "foreground", 'halign="left"', 10))
 		for index, name in enumerate(("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")):
 			top = text[1] + index * 34
-			body.append(label(f"{name}Label", (text[0], top, 190, 34), 22, "bernstein", 'halign="left" noWrap="1"', 9))
-			body.append(label(name, (text[0] + 195, top, text[2] - 195, max(34, text[1] + text[3] - top) if name == "file" else 34), 22, "foreground", 'halign="left"', 9))
+			body.append(label(f"{name}Label", (text[0], top, 215, 34), 22, "bernstein", 'halign="left" noWrap="1"', 9))
+			body.append(label(name, (text[0] + 220, top, text[2] - 220, max(34, text[1] + text[3] - top) if name == "file" else 34), 22, "foreground", 'halign="left"', 9))
 		body += [f'    <widget name="{x}" position="0,0" size="1920,1080" zPosition="{y}" backgroundColor="{z}" />' for x, y, z in (("backdrop", -3, "background40"), ("stillPicture", -30, "background-pig"), ("miniTv", -4, "background-pig"))]
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
 		body += [label(f"L{x}", (1770 + x * 22, 132, 22, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
@@ -517,8 +517,8 @@ class Blockbuster(Glass):
 		body.append(label("shortDescription", (548, 794, 640, 226), 23, "foreground", 'halign="left"', 10))
 		for index, name in enumerate(("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")):
 			place = 790 + index * 28
-			body.append(label(f"{name}Label", (548, place, 190, 28), 20, "bernstein", 'halign="left" noWrap="1"', 9))
-			body.append(label(name, (743, place, 445, 34 if name == "file" else 28), 20, "foreground", 'halign="left"', 9))
+			body.append(label(f"{name}Label", (548, place, 196, 28), 20, "bernstein", 'halign="left" noWrap="1"', 9))
+			body.append(label(name, (748, place, 440, 34 if name == "file" else 28), 20, "foreground", 'halign="left"', 9))
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
 		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 		return body + self.getKeys() + [area((0, 1026, 1920, 2), self.LINE, 1)]
@@ -657,8 +657,8 @@ class BlackDon(Glass):
 			if text[3] < 200:  # two columns
 				left, place = text[0] + index // 4 * (text[2] // 2), text[1] + index % 4 * 36
 			broad = text[2] // 2 if text[3] < 200 else text[2]
-			body.append(label(f"{name}Label", (left, place, 170, 30), 20, "bernstein", 'halign="left" noWrap="1"', 9))
-			body.append(label(name, (left + 175, place, broad - 180, 30), 20, "foreground", 'halign="left" noWrap="1"', 9))
+			body.append(label(f"{name}Label", (left, place, 196, 30), 20, "bernstein", 'halign="left" noWrap="1"', 9))
+			body.append(label(name, (left + 200, place, broad - 205, 30), 20, "foreground", 'halign="left" noWrap="1"', 9))
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
 		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 		return body + self.getKeys()
@@ -945,9 +945,15 @@ class BlueLine(Glass):
 		body.append(label("shortDescription", text, 24, "foreground", 'halign="left"', 10))
 		half = text[2] // 2
 		for index, name in enumerate(("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")):
-			place, line = text[0] + index // 4 * half, text[1] + index % 4 * 38
-			body.append(label(f"{name}Label", (place, line, 170, 34), 20, self.LABEL, 'halign="left" noWrap="1"', 9))
-			body.append(label(name, (place + 172, line, half - 180, 34), 20, "foreground", 'halign="left" noWrap="1"', 9))
+			if half < 260:  # too narrow for two columns
+				lineHeight = min(30, text[3] // 8)
+				letters = min(20, lineHeight * 3 // 4)
+				before, place, line, broad = letters * 10, text[0], text[1] + index * lineHeight, text[2]
+			else:
+				lineHeight, letters, before = 34, 20, 196
+				place, line, broad = text[0] + index // 4 * half, text[1] + index % 4 * 38, half - 6
+			body.append(label(f"{name}Label", (place, line, before, lineHeight), letters, self.LABEL, 'halign="left" noWrap="1"', 9))
+			body.append(label(name, (place + before + 4, line, broad - before - 4, lineHeight), letters, "foreground", 'halign="left" noWrap="1"', 9))
 		x, y, width = counts
 		for name, begin, broad, align in (("totalLabel", 0, 110, "left"), ("total", 114, 80, "left"), ("paginationLabel", width - 220, 110, "right"), ("pagination", width - 100, 100, "left")):
 			body.append(label(name, (x + begin, y, broad, 34), 22, self.LABEL if name.endswith("Label") else "foreground", f'halign="{align}" valign="center"', 7))

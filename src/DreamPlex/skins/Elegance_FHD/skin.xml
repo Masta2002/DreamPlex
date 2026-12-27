@@ -286,7 +286,7 @@
     <widget name="btn_red" position="52,990" size="30,40" zPosition="5" alphatest="blend" />
     <widget name="btn_redText" position="92,990" size="190,40" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_green" position="282,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="322,990" size="215,40" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="btn_greenText" position="322,990" size="190,40" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/menu_movies.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">movieEntry</convert>
       <convert type="ConditionalShowHide" />
@@ -392,22 +392,22 @@
     <widget name="infoLabel" position="1600,950" size="120,32" zPosition="5" font="OpenSans; 21" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="info" position="1726,950" size="164,32" zPosition="5" font="OpenSans; 21" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="shortDescription" position="48,770" size="700,240" zPosition="10" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoCodecLabel" position="48,770" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoCodec" position="220,770" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrateLabel" position="48,808" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrate" position="220,808" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRateLabel" position="48,846" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRate" position="220,846" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannelsLabel" position="48,884" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannels" position="220,884" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatioLabel" position="398,770" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatio" position="570,770" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolutionLabel" position="398,808" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolution" position="570,808" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodecLabel" position="398,846" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodec" position="570,846" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="fileLabel" position="398,884" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="file" position="570,884" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodecLabel" position="48,770" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="248,770" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrateLabel" position="48,808" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="248,808" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRateLabel" position="48,846" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="248,846" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannelsLabel" position="48,884" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="248,884" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatioLabel" position="398,770" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="598,770" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolutionLabel" position="398,808" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="598,808" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodecLabel" position="398,846" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="598,846" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="fileLabel" position="398,884" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="598,884" size="144,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="totalLabel" position="48,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="total" position="162,98" size="80,34" zPosition="7" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="paginationLabel" position="528,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />
@@ -489,22 +489,22 @@
     <widget name="infoLabel" position="1600,746" size="126,34" zPosition="5" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="info" position="1732,746" size="158,34" zPosition="5" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="shortDescription" position="1120,830" size="770,180" zPosition="10" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoCodecLabel" position="1120,830" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoCodec" position="1292,830" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrateLabel" position="1120,868" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrate" position="1292,868" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRateLabel" position="1120,906" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRate" position="1292,906" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannelsLabel" position="1120,944" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannels" position="1292,944" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatioLabel" position="1505,830" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatio" position="1677,830" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolutionLabel" position="1505,868" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolution" position="1677,868" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodecLabel" position="1505,906" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodec" position="1677,906" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="fileLabel" position="1505,944" size="170,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="file" position="1677,944" size="205,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodecLabel" position="1120,830" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="1320,830" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrateLabel" position="1120,868" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="1320,868" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRateLabel" position="1120,906" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="1320,906" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannelsLabel" position="1120,944" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="1320,944" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatioLabel" position="1505,830" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="1705,830" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolutionLabel" position="1505,868" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="1705,868" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodecLabel" position="1505,906" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="1705,906" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="fileLabel" position="1505,944" size="196,34" zPosition="9" font="OpenSans; 20" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="1705,944" size="179,34" zPosition="9" font="OpenSans; 20" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="totalLabel" position="48,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="total" position="162,98" size="80,34" zPosition="7" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="paginationLabel" position="468,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />

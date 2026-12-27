@@ -108,7 +108,7 @@ class CleanUp:
 		names = ((StoredFiles.POSTERS, _("Posters")), (StoredFiles.BANNERS, _("Banners")), (StoredFiles.BACKDROPS, _("Backdrops")), (StoredFiles.VIDEOS, _("Backdrop videos")), (StoredFiles.LISTS, _("Lists of the libraries")))
 		choices = [(f"{name}: {len(files[kind])}, {convertSize(sum(x[1] for x in files[kind]))}", files[kind]) for kind, name in names if files and files[kind]]
 		if choices:
-			self.session.openWithCallback(self.onChoice, ChoiceBox, title=_("What do you want to delete? It is loaded again when it is needed."), list=choices)
+			self.session.openWithCallback(self.onChoice, ChoiceBox, title=f"{_('Delete stored pictures')}\n\n{_('What do you want to delete? It is loaded again when it is needed.')}", list=choices)
 		else:
 			self.session.open(MessageBox, _("There is nothing to delete."), MessageBox.TYPE_INFO, timeout=5)
 

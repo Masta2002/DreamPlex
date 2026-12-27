@@ -320,7 +320,7 @@
     <widget name="btn_red" position="62,990" size="30,40" zPosition="5" alphatest="blend" />
     <widget name="btn_redText" position="102,990" size="190,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_green" position="292,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="332,990" size="215,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="btn_greenText" position="332,990" size="190,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="heroBack" position="720,690" size="1170,360" zPosition="0" backgroundColor="#38000000" />
     <widget name="heroFrame" position="730,700" size="232,342" zPosition="1" backgroundColor="#129bb0" />
     <widget name="heroPoster" position="736,706" size="220,330" zPosition="2" alphatest="blend" />
@@ -396,22 +396,22 @@
     <widget name="durationLabel" position="1140,652" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="duration" position="1285,652" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="shortDescription" position="1140,700" size="750,310" zPosition="10" font="PlexiLight; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoCodecLabel" position="1140,700" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoCodec" position="1335,700" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="bitrateLabel" position="1140,734" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrate" position="1335,734" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoFrameRateLabel" position="1140,768" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRate" position="1335,768" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioChannelsLabel" position="1140,802" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannels" position="1335,802" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="aspectRatioLabel" position="1140,836" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatio" position="1335,836" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoResolutionLabel" position="1140,870" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolution" position="1335,870" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioCodecLabel" position="1140,904" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodec" position="1335,904" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="fileLabel" position="1140,938" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="file" position="1335,938" size="555,72" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoCodecLabel" position="1140,700" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="1360,700" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="bitrateLabel" position="1140,734" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="1360,734" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoFrameRateLabel" position="1140,768" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="1360,768" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioChannelsLabel" position="1140,802" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="1360,802" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="aspectRatioLabel" position="1140,836" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="1360,836" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoResolutionLabel" position="1140,870" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="1360,870" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioCodecLabel" position="1140,904" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="1360,904" size="530,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="fileLabel" position="1140,938" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="1360,938" size="530,72" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
@@ -493,22 +493,22 @@
     <widget name="durationLabel" position="1030,652" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
     <widget name="duration" position="1175,652" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="shortDescription" position="712,716" size="1178,294" zPosition="10" font="PlexiLight; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoCodecLabel" position="712,716" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoCodec" position="907,716" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="bitrateLabel" position="712,750" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="bitrate" position="907,750" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoFrameRateLabel" position="712,784" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoFrameRate" position="907,784" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioChannelsLabel" position="712,818" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioChannels" position="907,818" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="aspectRatioLabel" position="712,852" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="aspectRatio" position="907,852" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="videoResolutionLabel" position="712,886" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="videoResolution" position="907,886" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="audioCodecLabel" position="712,920" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="audioCodec" position="907,920" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
-    <widget name="fileLabel" position="712,954" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
-    <widget name="file" position="907,954" size="983,56" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoCodecLabel" position="712,716" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="932,716" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="bitrateLabel" position="712,750" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="932,750" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoFrameRateLabel" position="712,784" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="932,784" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioChannelsLabel" position="712,818" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="932,818" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="aspectRatioLabel" position="712,852" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="932,852" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoResolutionLabel" position="712,886" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="932,886" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioCodecLabel" position="712,920" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="932,920" size="958,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="fileLabel" position="712,954" size="215,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="932,954" size="958,56" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
     <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
