@@ -40,6 +40,7 @@ from Screens.Screen import Screen
 
 from . import _
 from .DP_Config import copyServerEntryConfig, initServerEntryConfig
+from .DP_KeyStrip import ShowsKeys
 from .DP_Mappings import DPS_Mappings
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SignIn import DPS_SignIn
@@ -55,14 +56,17 @@ from .DPH_Singleton import Singleton
 GDM_MAX_ATTEMPTS = 10
 
 
-class DPS_Server(Screen, DPH_PlexScreen):
+class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 	gdmTimer = None
 	gdmClient = None
 	gdmAttempts = 0
 
+	footerKeys = ("ok", "menu", "exit")
+
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.initKeys()
 
 		self.guiElements = getGuiElements()
 
@@ -247,7 +251,7 @@ class DPS_Server(Screen, DPH_PlexScreen):
 		self.updateList()
 
 
-class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScreen):
+class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScreen):
 
 	useMappings = False
 	useHomeUsers = False
@@ -258,9 +262,12 @@ class DPS_ServerConfig(DPH_SettingsGroups, ConfigListScreen, Screen, DPH_PlexScr
 	# of its own any more, and that answer finds this one
 	request = None
 
+	footerKeys = ("groups", "ok", "exit")
+
 	def __init__(self, session, entry, data=None, source=None):
 		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy"""
 		Screen.__init__(self, session)
+		self.initKeys()
 
 		self.guiElements = getGuiElements()
 

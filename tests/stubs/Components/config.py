@@ -123,5 +123,24 @@ def getConfigListEntry(*args):
 
 
 class NumericalTextInput(object):
+	KEYS = ("0", " 1", "abc2", "def3", "ghi4", "jkl5", "mno6", "pqrs7", "tuv8", "wxyz9")
+	useable, lastKey, position = None, None, 0
+
 	def __init__(self, *args, **kwargs):
 		pass
+
+	def setUseableChars(self, chars):
+		self.useable = chars
+
+	def getKey(self, digit):
+		"""The same key again means its next letter."""
+		letters = [x for x in self.KEYS[digit] if self.useable is None or x in self.useable]
+		self.position = (self.position + 1) % len(letters) if digit == self.lastKey else 0
+		self.lastKey = digit
+		return letters[self.position]
+
+	def nextKey(self):
+		self.lastKey = None
+
+	def timeout(self):
+		self.lastKey = None

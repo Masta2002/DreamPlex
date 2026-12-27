@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:37+0100\n"
+"POT-Creation-Date: 2026-12-27 02:58+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -122,6 +122,10 @@ msgstr[0] "%d jakso"
 msgstr[1] "%d jaksoa"
 
 #, python-format
+msgid "%d minutes"
+msgstr "%d minuuttia"
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d kausi"
@@ -159,6 +163,9 @@ msgstr "%s: yhteys palvelimeen"
 
 msgid "/"
 msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minuutti"
 
 msgid "100 % is as large as it fits."
 msgstr "100 % ilmaisee suurimman mahdollisen koon."
@@ -255,6 +262,9 @@ msgstr "> Muista kirjaston viimeisin näkymä"
 
 msgid "> Remote Player Port"
 msgstr "> Etäohjauksen portti"
+
+msgid "> Screen saver in the menus"
+msgstr "> Näytönsäästäjä valikoissa"
 
 msgid "> Search and use forced subtitles"
 msgstr "> Etsi ja käytä pakotettuja tekstityksiä"
@@ -383,6 +393,9 @@ msgstr ">> Rivin %d koko"
 
 msgid ">> Times with seconds"
 msgstr ">> Ajat sekunteineen"
+
+msgid ">> While live TV is running"
+msgstr ">> Kun suora TV-lähetys on käynnissä"
 
 msgid ">> Without hidden libraries"
 msgstr ">> Ilman piilotettuja kirjastoja"
@@ -975,12 +988,6 @@ msgstr "Nimike on nyt katselulistalla."
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Näppäimet 0–9: seuraava kohde tällä kirjaimella"
 
-msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
-msgstr "Näppäimet 1–3: värinäppäinten muut toiminnot, 4: kirjainnäppäimet"
-
-msgid "Keys 2 to 9: next title with one of these letters"
-msgstr "Näppäimet 2–9: seuraava nimike jollakin näistä kirjaimista"
-
 msgid "Large picture with covers"
 msgstr "Suuri kuva ja kannet"
 
@@ -992,9 +999,6 @@ msgstr "Jätä käyttäjätunnus tai salasana tyhjäksi, jos haluat kirjautua ko
 
 msgid "Length"
 msgstr "Pituus"
-
-msgid "Letter keys off"
-msgstr "Kirjainnäppäimet pois"
 
 msgid "Library for backdrop videos"
 msgstr "Taustavideoiden kirjasto"
@@ -1218,6 +1222,9 @@ msgstr "Avaa kirjaston viimeksi käytetyllä näkymällä, suodattimella ja nimi
 
 msgid "Order of the menu - OK shows or hides"
 msgstr "Valikon järjestys - OK näyttää tai piilottaa"
+
+msgid "Other functions of the colour keys"
+msgstr "Väripainikkeiden muut toiminnot"
 
 msgid "Other view"
 msgstr "Toinen näkymä"
@@ -1554,6 +1561,9 @@ msgstr "Lyhytelokuva"
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr "Näyttää lisäsuodattimet erillisessä valikkovaiheessa, esim. Vuorossa"
 
+msgid "Show only one letter"
+msgstr "Näytä vain yksi kirjain"
+
 msgid "Show the lyrics"
 msgstr "Näytä sanoitukset"
 
@@ -1626,6 +1636,9 @@ msgstr "Synkronoi"
 
 msgid "Start with filtermode in any media view."
 msgstr "Avaa jokaisen medianäkymän suodatustilassa."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Käynnistyy tämän ajan kuluttua ilman näppäimen painallusta, ensimmäinen näppäin lopettaa sen. Ei toiston aikana."
 
 msgid "State"
 msgstr "Tila"
@@ -2031,6 +2044,9 @@ msgstr "Kun palvelin avataan: kunkin kirjaston 50 uusinta elokuvaa ja sarjaa, en
 msgid "Where the picture is, and how much room it gets."
 msgstr "Missä kuva on ja kuinka paljon tilaa se saa."
 
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Ilman suoraa TV-lähetystä valikoiden takana näyttö muuttuu aina mustaksi."
+
 msgid "Without this option we just print to console."
 msgstr "Ilman tätä asetusta viestit näkyvät vain konsolissa."
 
@@ -2062,6 +2078,9 @@ msgstr "automaattisesti"
 
 msgid "beside the title"
 msgstr "nimen vieressä"
+
+msgid "black with logo and clock"
+msgstr "musta, logo ja kello"
 
 msgid "blue"
 msgstr "sininen"
@@ -2113,6 +2132,9 @@ msgstr "harmaa"
 
 msgid "hidden"
 msgstr "piilotettu"
+
+msgid "hide the menus, live TV is seen"
+msgstr "piilota valikot, suora TV-lähetys näkyy"
 
 msgid "internet"
 msgstr "internet"

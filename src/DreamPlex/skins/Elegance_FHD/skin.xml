@@ -71,6 +71,7 @@
       <convert type="MenuEntryCompare">aboutEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
+    <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_About -->
   <screen name="DPS_About" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -85,6 +86,7 @@
   <panel name="clockpanel" />
   <!-- title -->
   <panel name="Title" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Settings -->
   <screen name="DPS_Settings" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -100,8 +102,9 @@
     <!-- hintbox -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
     <widget source="help" render="Label" position="55,900" size="1840,120" font="OpenSans; 30" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
-    <widget name="btn_green" zPosition="15" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_greenText" position="550,1038" zPosition="15" size="360,40" font="OpenSans; 27" halign="left" valign="center" backgroundColor="background" transparent="1" />
+    <widget name="btn_green" zPosition="15" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_greenText" position="86,1023" zPosition="15" size="253,57" font="OpenSans; 21" halign="left" valign="center" backgroundColor="background" transparent="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_SystemCheck -->
   <screen name="DPS_SystemCheck" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -115,6 +118,7 @@
     <widget name="header" zPosition="3" position="40,80" size="1840,50" transparent="1" backgroundColor="background" font="OpenSans; 32" />
     <!-- content -->
     <widget name="content" valign="center" zPosition="3" position="40,150" size="1840,870" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="bernstein" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_settings.svg" font="Regular; 32" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Server -->
   <screen name="DPS_Server" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -145,14 +149,15 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
- <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_blue" zPosition="6" position="1310,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1350,1038" size="360,40" transparent="1" zPosition="1" />
+ <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="640,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="935,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="676,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="971,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_ServerConfig -->
   <screen name="DPS_ServerConfig" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -169,14 +174,15 @@
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
     <widget source="help" render="Label" position="55,900" size="1840,120" font="OpenSans; 30" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
     <!-- functions -->
-    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_blue" zPosition="6" position="1310,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="1350,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="640,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="935,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="676,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="971,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Mappings -->
   <screen name="DPS_Mappings" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -189,10 +195,11 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
-    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_PathSelector -->
   <screen name="DPS_PathSelector" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background">
@@ -207,10 +214,11 @@
     <widget name="target" zPosition="10" position="100,80" transparent="1" size="880,50" valign="center" font="OpenSans; 32" backgroundColor="background" />
     <widget name="filelist" foregroundColor="foreground" foregroundColorSelected="foreground" zPosition="10" position="100,150" size="1720,800" font="OpenSans; 30" itemHeight="40" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
     <!-- functions -->
-    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Users -->
   <screen name="DPS_Users" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -223,12 +231,13 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- functions -->
-    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="640,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="676,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Syncer -->
   <screen name="DPS_Syncer" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
@@ -245,12 +254,13 @@
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/frame-fs8.png" position="0,0" zPosition="11" size="1920,1080" alphatest="blend" transparent="1" />
     <widget name="miniTv" position="54,130" size="818,460" zPosition="10" backgroundColor="background-pig" />
     <!-- functions -->
-    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_blue" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
-    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
-    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="640,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="86,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="381,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="OpenSans; 21" halign="left" valign="center" position="676,1023" size="253,57" transparent="1" zPosition="1" />
+    <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!--DPS_ServerMenu -->
   <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
@@ -306,6 +316,7 @@
     <widget name="heroMeta" position="986,796" size="884,36" zPosition="5" font="OpenSans; 23" foregroundColor="bernstein" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
     <widget name="heroSummary" position="986,838" size="884,150" zPosition="5" font="OpenSans; 23" foregroundColor="grey" backgroundColor="background" transparent="1" />
     <widget name="heroKey" position="986,998" size="260,34" zPosition="5" font="OpenSans; 22" halign="center" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="#00224fcf" />
+    <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_ViewList -->
   <screen name="DPS_ViewList" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
@@ -398,18 +409,18 @@
     <widget name="paginationLabel" position="528,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />
     <widget name="pagination" position="648,98" size="100,34" zPosition="7" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />
-    <widget name="btn_red" position="48,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="72,1031" size="406,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="490,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="514,1031" size="386,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="920,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="944,1031" size="386,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1350,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1374,1031" size="436,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_red" position="40,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_redText" position="74,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_green" position="332,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="366,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_yellow" position="624,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="658,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_blue" position="916,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="950,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="keys" position="1216,1036" size="602,28" zPosition="15" alphatest="blend" />
     <widget name="L1" position="1826,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L2" position="1846,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L3" position="1866,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L4" position="1886,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="backdrop" position="780,90" size="1110,624" zPosition="-3" backgroundColor="background40" />
     <widget name="stillPicture" position="780,90" size="1110,624" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="780,90" size="1110,624" zPosition="-4" backgroundColor="background-pig" />
@@ -495,18 +506,18 @@
     <widget name="paginationLabel" position="468,98" size="110,34" zPosition="7" font="OpenSans; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />
     <widget name="pagination" position="588,98" size="100,34" zPosition="7" font="OpenSans; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
     <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />
-    <widget name="btn_red" position="48,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_redText" position="72,1031" size="406,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_green" position="490,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_greenText" position="514,1031" size="386,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_yellow" position="920,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_yellowText" position="944,1031" size="386,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
-    <widget name="btn_blue" position="1350,1031" size="30,40" zPosition="6" alphatest="blend" />
-    <widget name="btn_blueText" position="1374,1031" size="436,40" zPosition="6" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_red" position="40,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_redText" position="74,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_green" position="332,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="366,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_yellow" position="624,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="658,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="btn_blue" position="916,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="950,1022" size="254,57" zPosition="6" font="OpenSans; 21" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="keys" position="1216,1036" size="602,28" zPosition="15" alphatest="blend" />
     <widget name="L1" position="1826,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L2" position="1846,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="L3" position="1866,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
-    <widget name="L4" position="1886,1038" size="20,28" zPosition="10" font="OpenSans; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
     <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
     <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
     <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />

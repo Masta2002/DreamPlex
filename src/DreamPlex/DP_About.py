@@ -31,11 +31,12 @@ except ImportError:  # only openATV has it
 	QRCode = None
 
 from . import _  # _ is translation
+from .DP_KeyStrip import ShowsKeys
 from .DP_SystemInfo import systemInfo
 from .DPH_Common import getVersion, getSkinAuthors, getSkinResolution, runInThread
 
 
-class DPS_About(Screen):
+class DPS_About(ShowsKeys, Screen):
 	"""
 	For skinners: "leftText" (plugin and receiver, about 12 lines), "rightText"
 	(servers and storage, about 14 lines) and, only if the image can draw it,
@@ -46,6 +47,7 @@ class DPS_About(Screen):
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.initKeys()
 
 		self["leftText"] = Label()
 		self["rightText"] = Label()

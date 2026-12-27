@@ -112,16 +112,21 @@ class SkinLook:
 					parts.append(tostring(element, encoding="unicode"))
 		return parts
 
-	def getKeys(self, keys):
+	def getKeys(self, keys, right):
+		"""@param right: where the pictures of the other keys end"""
 		pictures = getGuiElements() if self.getTemplate() is not None else {}
 		parts = []
+		start, step, size = (40, 205, 14) if len(keys) > 3 else (60, 290, 18)  # small letters stand in two lines
 		for index, name in enumerate(x for x in self.KEYS if x in keys):
-			left = 60 + index * 290
+			left = start + index * step
+			whenUsed = '<convert type="ConditionalShowHide" /></widget>'
 			if f"key_{name}" in pictures:
-				parts.append(f'<ePixmap pixmap="{pictures[f"key_{name}"]}" position="{left},690" size="20,27" alphatest="blend" scale="1" zPosition="5" />')
+				parts.append(f'<widget source="key_{name}" render="Pixmap" pixmap="{pictures[f"key_{name}"]}" position="{left},688" size="20,27" alphatest="blend" scale="1" zPosition="5">{whenUsed}')
 			else:
-				parts.append(f'<eLabel position="{left},692" size="20,22" backgroundColor="{self.KEY_COLORS[name]}" zPosition="5" />')
-			parts.append(f'<widget source="key_{name}" render="Label" position="{left + 28},690" size="250,27" font="{self.font};18" foregroundColor="{self.WHITE}" backgroundColor="{self.background}" transparent="1" valign="center" noWrap="1" zPosition="5" />')
+				parts.append(f'<widget source="key_{name}" render="FixedLabel" text=" " position="{left},690" size="20,22" font="Regular;18" backgroundColor="{self.KEY_COLORS[name]}" zPosition="5">{whenUsed}')
+			parts.append(f'<widget source="key_{name}" render="Label" position="{left + 28},682" size="{step - 34},38" font="{self.font};{size}" foregroundColor="{self.WHITE}" backgroundColor="{self.background}" transparent="1" valign="center" zPosition="5" />')
+		left = start + len(keys) * step + 10
+		parts.append(f'<widget name="keys" position="{left},690" size="{right - left},22" alphatest="blend" zPosition="5" />')
 		return "\n\t\t".join(parts)
 
 	def scale(self, body, factor):
@@ -131,9 +136,9 @@ class SkinLook:
 		body = sub(r'\b(position|size|itemHeight)="([0-9,]+)"', scaleValue, body)
 		return sub(r'\bfont="([^";]+); ?([0-9]+)"', lambda x: f'font="{x[1]};{round(int(x[2]) * factor)}"', body)
 
-	def build(self, name, body, keys=()):
+	def build(self, name, body, keys=(), right=1250):
 		"""@param body: xml of the elements, written after read()"""
-		body = f"{body}\n\t\t{self.getKeys(keys)}"
+		body = f"{body}\n\t\t{self.getKeys(keys, right)}"
 		template = self.getTemplate()
 		if template is None:
 			width, height = 1280, 720

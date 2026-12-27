@@ -16,8 +16,11 @@ V 3.0
 * view "Large picture with covers": one row of covers, above it the title in front of its picture and in the colours of it
 * the ground of a page in the colours of the picture, to be switched for each of the pages: large picture with covers, page of a title, details with covers, poster wall
 * after a film: similar titles (can be switched off); while a title is playing the info key shows its description and cast
-* the help key works in all menus and lists; number keys jump to a letter in the menus
-* poster wall, details and large picture with covers have the functions 1 to 4 of the colour keys, as the lists: the view changes everywhere with 2 and red
+* the help key works in all menus and lists; the number keys jump to a letter in the menus, lists and walls
+* poster wall, details and large picture with covers have the same functions of the colour keys as the lists
+* channel up and down change the functions of the colour keys (it was 1 to 3); rewind and forward turn the pages; the letter filter (it was 4) is in the menu of a list: "Show only one letter"
+* the bottom line of all skins shows the other keys that can be used as pictures, colour keys without a function are not shown
+* screen saver in the menus: after 5 minutes without a key live TV is seen, or a black screen with logo and clock; time and kind can be set, or switched off
 * a server can be copied (menu key in the list of servers); "refresh library" loads the pictures again as well
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works

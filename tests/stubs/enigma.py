@@ -36,6 +36,22 @@ def loadJPG(*args, **kwargs):
 	return None
 
 
+class eActionMap(object):
+	instance = None
+
+	@classmethod
+	def getInstance(cls):
+		if cls.instance is None:
+			cls.instance = cls()
+		return cls.instance
+
+	def bindAction(self, *args):
+		pass
+
+	def unbindAction(self, *args):
+		pass
+
+
 class eTimer(object):
 	def __init__(self, *args, **kwargs):
 		self.callback = []

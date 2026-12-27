@@ -36,6 +36,7 @@ from Screens.Screen import Screen
 from . import _, ngettext
 from .DP_CleanUp import StoredFiles
 from .DP_Display import ShowsOnDisplay
+from .DP_KeyStrip import ShowsKeys
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_Players import players
@@ -46,7 +47,7 @@ from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
-from .DPH_ScreenHelper import DPH_MultiColorFunctions
+from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions
 from .DPH_Singleton import Singleton
 
 
@@ -241,7 +242,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -252,7 +253,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 	"title", "info", "summary", "position", "status" (Label), "key_red" and
 	"key_green", "key_yellow", "key_blue" (StaticText); "ground" (Pixmap, the
 	whole page behind all others) gets the colours of the title, if that is
-	switched on; "L1" ... "L4" (MultiColorLabel, which functions the colour keys
+	switched on; "L1" ... "L3" (MultiColorLabel, which functions the colour keys
 	have). The names of the screen
 	are DPS_PosterWall and the one with the size, which counts first:
 	DPS_PosterWallSmall (13 x 3 places), DPS_PosterWallNormal (9 x 2),
@@ -261,7 +262,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
-	firstFunctionLevel = levelBefore = "1"  # of the next view, see DP_View
+	firstFunctionLevel = "1"  # of the next view, see DP_View
 	functions = None  # a closed screen has none
 	KIND = "poster"
 	# columns, rows, size of a place, height of the area with the places
@@ -296,7 +297,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 		<widget name="frame" position="{left - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
 		<widget name="title" position="30,{below}" size="1070,34" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
 		<widget name="position" position="1110,{below}" size="140,34" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />
-		<widget name="info" position="30,{below + 34}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />{summary}{self.getLevels()}""", ("red", "green", "yellow", "blue"))
+		<widget name="info" position="30,{below + 34}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />{summary}{self.getLevels()}""", ("red", "green", "yellow", "blue"), 1214)
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		"""@param loadLibrary: callable without arguments, gives the list and its header"""
@@ -304,6 +305,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 		self.columns, self.rows, self.width, self.height, self.areaHeight = layout
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initKeys()
 		HelpableScreen.__init__(self)
 		self.initDisplay()
 		self.skinName = [name, "DPS_PosterWall"] if name.startswith("DPS_PosterWall") else [name]
@@ -328,19 +330,18 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 		self.onClose.append(self.groundTimer.stop)
 		for name in ("red", "green", "yellow", "blue"):
 			self[f"key_{name}"] = StaticText("")
-		self.setMultiLevelElements(levels=4)
+		DPH_Letters.__init__(self)
+		self.setMultiLevelElements(levels=3)
 		# as in the lists: number of the level: colour: name and function
 		self.functions = {
 			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (self.getWatchedName, self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
 			"2": {"blue": (_("show 'Details'"), self.keyOk)},
-			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)},
-			"4": {"red": (_("Letter keys off"), lambda: self.showLevel(self.levelBefore))}
+			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
 		}
 		if isLibrary:  # what a title holds has one view and nothing to refresh
 			self.functions["2"].update({"red": (_("Other view"), self.keyView), "yellow": (_("refresh Library"), self.keyRefresh)})
 		self.playbackMode = str(Singleton().getPlexInstance().g_serverConfig.playbackType.value)
-		numbers = _("Keys 1 to 3: other functions of the colour keys, 4: letter keys")
-		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions", "DPS_Wall"], {
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "DPS_Wall"], {
 			"ok": (self.keyOk, _("Open the selected entry")),
 			"cancel": (self.keyCancel, _("Back")),
 			**{x: (lambda color=x: self.keyColor(color), _("What stands beside this colour")) for x in ("red", "green", "yellow", "blue")},
@@ -351,9 +352,10 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 			"right": (lambda: self.move(1), None),
 			"up": (lambda: self.move(-self.columns), None),
 			"down": (lambda: self.move(self.columns), None),
-			"nextBouquet": (lambda: self.move(-self.places), _("Previous page")),
-			"prevBouquet": (lambda: self.move(self.places), _("Next page")),
-			**{str(x): (lambda digit=x: self.keyDigit(digit), numbers if x == 2 else None) for x in range(1, 10)}
+			"levelNext": (lambda: self.changeLevel(1), _("Other functions of the colour keys")),
+			"levelPrevious": (lambda: self.changeLevel(-1), None),
+			"pageUp": (lambda: self.move(-self.places), _("Previous page")),
+			"pageDown": (lambda: self.move(self.places), _("Next page"))
 		}, -1)
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.showFirstLevel)
@@ -365,8 +367,11 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 		skinLook.showWholeLines(self["summary"], 20)
 
 	def getLevels(self):
-		return "".join(f"""
-		<widget name="L{x}" position="{1196 + x * 14},690" size="14,27" font="{skinLook.font};17" backgroundColor="{skinLook.background}" transparent="1" halign="center" valign="center" zPosition="6" />""" for x in range(1, 5))
+		"""Also the letter of a number key, in the middle of the screen."""
+		popup = f"""
+		<widget name="number_key_popup" position="605,325" size="70,70" font="{skinLook.font};48" foregroundColor="{skinLook.highlight}" backgroundColor="#00101010" halign="center" valign="center" zPosition="20" />"""
+		return popup + "".join(f"""
+		<widget name="L{x}" position="{1210 + x * 14},687" size="14,27" font="{skinLook.font};17" backgroundColor="{skinLook.background}" transparent="1" halign="center" valign="center" zPosition="6" />""" for x in range(1, 4))
 
 	def showFirstLevel(self):
 		self.showLevel(self.firstFunctionLevel if self.isLibrary else "1")
@@ -375,7 +380,16 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 		self.setLevelActive(level)
 		self.showKeyNames()
 
+	def getFooterKeys(self):
+		keys = ["digits", "channel", "scroll", "exit"]
+		if self.entries:
+			keys += ["ok", "menu", "info"]
+			if self.entries[self.index][1].get("tagType") == "Video":
+				keys.append("play")
+		return keys
+
 	def showKeyNames(self):
+		self.showKeys()
 		for name in ("red", "green", "yellow", "blue"):
 			text = self.functions[self.currentFunctionLevel].get(name, ("", ))[0]
 			self[f"key_{name}"].setText(text() if callable(text) else text)
@@ -410,13 +424,8 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 	def getWatchedName(self):
 		return _("set 'Unseen'") if self.entries and self.entries[self.index][3] == "seen" else _("set 'Seen'")
 
-	def keyDigit(self, digit):
-		if self.currentFunctionLevel != "4":
-			if digit <= 4:
-				self.levelBefore = self.currentFunctionLevel
-				self.showLevel(str(digit))
-		elif digit > 1:
-			self.jumpToLetter(digit)
+	def changeLevel(self, step):
+		self.showLevel(str((int(self.currentFunctionLevel) - 1 + step) % 3 + 1))
 
 	def keyRefresh(self):
 		"""The server looks for new files, the pictures are loaded again."""
@@ -503,15 +512,9 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunct
 			self.select(target)
 
 	def jumpToLetter(self, digit):
-		"""Keys as on a phone: the next title that begins with one of its letters."""
-		letters = {2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PQRS", 8: "TUV", 9: "WXYZ"}[digit]
-		for step in range(1, len(self.entries)):
-			index = (self.index + step) % len(self.entries)
-			name = self.entries[index][1].get("titleSort") or self.entries[index][0]
-			previous = self.entries[index - 1][1].get("titleSort") or self.entries[index - 1][0]
-			if name[:1].upper() in letters and name[:1].upper() != previous[:1].upper():
-				self.select(index)
-				break
+		index = self.findLetter(digit, [x[1].get("titleSort") or x[0] for x in self.entries], self.index)
+		if index is not None:
+			self.select(index)
 
 	def select(self, index):
 		self.index = index
@@ -667,7 +670,7 @@ class DPS_CoverWall(DPS_PosterWall):
 		<widget name="info" position="30,424" size="560,30" font="Regular;18" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
 		<widget name="summary" position="30,458" size="560,150" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
 		<widget name="people" position="30,616" size="1070,54" font="{font};18" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
-		<widget name="position" position="1110,616" size="140,30" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />{self.getLevels()}""", ("red", "green", "yellow", "blue"))
+		<widget name="position" position="1110,616" size="140,30" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />{self.getLevels()}""", ("red", "green", "yellow", "blue"), 1214)
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		DPS_PosterWall.__init__(self, session, libraryName, loadLibrary, title or _("Details with covers"), isLibrary)
@@ -733,7 +736,7 @@ class DPS_StageWall(DPS_CoverWall):
 		<widget name="info" position="27,140" size="800,32" font="Regular;20" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
 		<widget name="summary" position="27,184" size="620,170" font="{font};20" foregroundColor="#00e4e8ee" {clear} zPosition="3" />
 		<widget name="people" position="27,362" size="620,54" font="{font};18" foregroundColor="{grey}" {clear} zPosition="3" />
-		<widget name="position" position="1110,416" size="143,30" font="{font};22" foregroundColor="#00ffffff" {clear} halign="right" valign="center" zPosition="3" />{self.getLevels()}""", ("red", "green", "yellow", "blue"))
+		<widget name="position" position="1110,416" size="143,30" font="{font};22" foregroundColor="#00ffffff" {clear} halign="right" valign="center" zPosition="3" />{self.getLevels()}""", ("red", "green", "yellow", "blue"), 1214)
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		DPS_CoverWall.__init__(self, session, libraryName, loadLibrary, title or _("Large picture with covers"), isLibrary)
@@ -763,7 +766,7 @@ class DPS_StageWall(DPS_CoverWall):
 		DPS_CoverWall.showBackdrop(self, name, picture)
 
 
-class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
+class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
@@ -801,12 +804,15 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, Titl
 		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" zPosition="1" />
 		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
 
+	footerKeys = ("ok", "play", "menu", "exit")
+
 	def __init__(self, session, entry, libraryName, wall=None):
 		if wall is not None:
 			self.wall = wall
 			self.autoPlayMode, self.resumeMode, self.playbackMode = wall.autoPlayMode, wall.resumeMode, wall.playbackMode
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initKeys()
 		HelpableScreen.__init__(self)
 		self.initDisplay()
 		self.displayData = entry[1]
@@ -832,9 +838,10 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, Titl
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
 		self["key_yellow"] = StaticText(_("Watched"))
-		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions"], {
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "DPS_Wall"], {
 			"ok": (self.keyOk, _("Open the selected entry")),
 			"menu": (self.keyMenu, _("Menu of the title")),
+			"play": (self.keyPlay, _("Play")),
 			"cancel": (self.keyCancel, _("Back")),
 			"red": (self.keyCancel, _("Back")),
 			"green": (self.keyPlay, _("Play")),

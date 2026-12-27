@@ -29,9 +29,11 @@ from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_MenuEntries import Plugin
 from .DP_MenuLeft import menuLeft
 from .DP_PlexLibrary import PlexLibrary
+from .DP_ScreenSaver import ScreenSaver
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DPH_MovingLabel import DPH_HorizontalMenu
@@ -40,7 +42,7 @@ from .DPH_Singleton import Singleton
 from .DPH_WOL import wake_on_lan
 
 
-class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
+class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
 
 	WAKE_PACKETS = 3  # one can get lost
 
@@ -55,8 +57,11 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJ
 	plexInstance = None
 	selectionOverride = None
 
+	footerKeys = ("digits", "ok", "exit")
+
 	def __init__(self, session, allowOverride=True):
 		DPH_Screen.__init__(self, session)
+		self.initKeys()
 		DPH_ScreenHelper.__init__(self)
 		DPH_LetterJump.__init__(self)
 
@@ -89,6 +94,7 @@ class DPS_MainMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJ
 		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
 			self.session.nav.stopService()
 
+		self.screenSaver = ScreenSaver(self)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
 

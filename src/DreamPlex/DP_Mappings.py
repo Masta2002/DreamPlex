@@ -29,19 +29,23 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_PathSelector import DPS_PathSelector
 from .DP_ViewFactory import getGuiElements
 from .DPH_Common import getXmlContent, printl2 as printl
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 
 
-class DPS_Mappings(Screen, DPH_PlexScreen):
+class DPS_Mappings(ShowsKeys, Screen, DPH_PlexScreen):
 
 	remotePath = None
 	localPath = None
 
+	footerKeys = ("exit", )
+
 	def __init__(self, session, serverID, serverpaths):
 		Screen.__init__(self, session)
+		self.initKeys()
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{
 		"cancel": self.cancel,

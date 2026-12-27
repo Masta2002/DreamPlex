@@ -4,10 +4,16 @@
 
 class Label(object):
 	def __init__(self, text=""):
-		self.text = text
+		self.text, self.visible = text, True
 
 	def setText(self, text):
 		self.text = text
+
+	def show(self):
+		self.visible = True
+
+	def hide(self):
+		self.visible = False
 
 
 class MultiColorLabel(object):

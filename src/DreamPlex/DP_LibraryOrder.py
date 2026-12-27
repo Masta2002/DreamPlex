@@ -26,6 +26,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_SkinLook import skinLook
 
 
@@ -85,7 +86,7 @@ class LibraryOrder:
 libraryOrder = LibraryOrder()
 
 
-class DPS_LibraryOrder(Screen):
+class DPS_LibraryOrder(ShowsKeys, Screen):
 	"""
 	Hides the entries of the menu of a server and moves them. Closes with True
 	if it was saved.
@@ -97,6 +98,7 @@ class DPS_LibraryOrder(Screen):
 	def __init__(self, session, serverConfig, rows):
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initKeys()
 		self.serverConfig = serverConfig
 		self.rows = libraryOrder.sort(serverConfig, [x for x in rows if libraryOrder.getName(x)])
 		self["menu"] = MenuList([])

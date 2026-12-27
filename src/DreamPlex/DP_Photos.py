@@ -31,6 +31,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_SkinLook import skinLook
 from .DPH_Common import downloadToFile, isScreenClosed, runInThread
 from .DPH_Singleton import Singleton
@@ -67,7 +68,7 @@ class PhotoAlbum:
 		return self.plexInstance.get_hTokenForServer(self.server) or {}
 
 
-class DPS_Photos(Screen):
+class DPS_Photos(ShowsKeys, Screen):
 	"""
 	Albums and photos of a library.
 
@@ -86,6 +87,7 @@ class DPS_Photos(Screen):
 	def __init__(self, session, entryData):
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
+		self.initKeys()
 		self.setTitle(entryData.get("title") or _("Pictures"))
 		self["menu"] = MenuList([])
 		self["status"] = Label("")

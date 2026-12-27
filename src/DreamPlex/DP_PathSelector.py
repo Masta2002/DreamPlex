@@ -27,13 +27,15 @@ from Components.Pixmap import Pixmap
 from Screens.Screen import Screen
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_ViewFactory import getGuiElements
 from .DPH_ScreenHelper import DPH_PlexScreen
 
 
-class DPS_PathSelector(Screen, DPH_PlexScreen):
+class DPS_PathSelector(ShowsKeys, Screen, DPH_PlexScreen):
 	def __init__(self, session, initDir, myType):
 		Screen.__init__(self, session)
+		self.initKeys()
 
 		self.guiElements = getGuiElements()
 

@@ -103,6 +103,7 @@ def stand_in(base):
 
 		def __init__(self, viewParams=None):
 			self.widgets = _Widgets()
+			self.widgets["keys"] = mock.Mock(instance=None)  # as in a skin without them
 			view.DPH_MultiColorFunctions.__init__(self)
 			self.session = mock.Mock()
 			self.viewParams = {"settings": {}, "elements": defaultdict(lambda: {"visible": True}), "subViews": viewParams or {}}
@@ -295,7 +296,7 @@ class TestTheLevelOfTheColourKeys(_View):
 	def test_a_film_is_started(self):
 		screen = self.open(self.FILM)
 		with mock.patch.object(screen, "startPlayer"):
-			for key, level in ((screen.onKey2, "2"), (screen.onKey3, "3"), (screen.onKey1, "1")):
+			for key, level in ((screen.showLevelTwo, "2"), (screen.showLevelThree, "3"), (screen.showLevelOne, "1")):
 				key()
 				screen.onKeyOk()
 				screen.refresh()
@@ -303,7 +304,7 @@ class TestTheLevelOfTheColourKeys(_View):
 
 	def test_the_library_is_read_again(self):
 		screen = self.open(self.FILM)
-		screen.onKey2()
+		screen.showLevelTwo()
 		screen.refreshUrl = "x"
 		screen.initiateRefresh()
 		self.answer(self.FILM)
@@ -311,8 +312,8 @@ class TestTheLevelOfTheColourKeys(_View):
 
 	def test_the_filter_ends(self):
 		screen = self.open(self.FILM)
-		screen.onKey2()
-		screen.onKey4()
+		screen.showLevelTwo()
+		screen.initFilterMode()
 		self.assertEqual(screen.currentFunctionLevel, "4")
 		screen.leaveFilterMode()
 		self.assertEqual(screen.currentFunctionLevel, "2")
@@ -320,7 +321,7 @@ class TestTheLevelOfTheColourKeys(_View):
 	def test_a_folder_stands_in_for_level_1_only(self):
 		for chosen, below in (("1", "2"), ("2", "2"), ("3", "3")):
 			screen = self.open(self.FILM)
-			getattr(screen, "onKey" + chosen)()
+			{"1": screen.showLevelOne, "2": screen.showLevelTwo, "3": screen.showLevelThree}[chosen]()
 			screen.hideMediaFunctions()
 			self.assertEqual(screen.currentFunctionLevel, below)
 			screen.showMediaFunctions()

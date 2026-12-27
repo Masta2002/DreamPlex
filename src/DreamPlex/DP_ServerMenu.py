@@ -37,6 +37,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
 from .DP_Hero import HeroBanner
+from .DP_KeyStrip import ShowsKeys
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
 from .DP_MenuEntries import Plugin
@@ -61,7 +62,7 @@ class DPS_List(List):
 			self.setIndex((self.getIndex() + 1) % self.count())
 
 
-class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
+class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
 	userWasAsked = False
 	userIsRequired = False  # the server closes without a choice
 
@@ -85,8 +86,11 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Lette
 	# same here: an answer for a screen already closed finds this None
 	pendingLoad = None
 
+	footerKeys = ("digits", "ok", "menu", "exit")
+
 	def __init__(self, session, g_serverConfig):
 		DPH_Screen.__init__(self, session)
+		self.initKeys()
 		DPH_ScreenHelper.__init__(self)
 		DPH_LetterJump.__init__(self)
 

@@ -42,6 +42,7 @@ from . import _
 from .DP_CleanUp import StoredFiles
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
+from .DP_KeyStrip import ShowsKeys
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_MenuEntries import Plugin
@@ -59,7 +60,7 @@ from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
 
 
-class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
+class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 
@@ -116,7 +117,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	miniTvInUse = False
 	chosenLevel = "1"  # by the user. In a folder level 1 is not there and 2 stands in for it
 	keyOneDisabled = False
-	filterMode = False
 	playbackMode = "default"
 	themeMusicIsRunning = False
 	lastPlayedTheme = None
@@ -130,6 +130,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		@return:
 		"""
 		DPH_Screen.__init__(self, session)
+		self.initKeys()
 		self.initDisplay()
 		self.viewParams = viewParams
 		self.miniTv = self.viewParams["settings"]["miniTv"]
@@ -195,8 +196,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			"blue": (self.onKeyBlue, _("What stands beside this colour")),
 			"green": (self.onKeyGreen, _("What stands beside this colour")),
 			"text": (self.onKeyText, _("Choose the subtitles")),
-			"bouquet_up": (self.bouquetUp, _("Scroll the description up")),
-			"bouquet_down": (self.bouquetDown, _("Scroll the description down")),
+			"levelNext": (lambda: self.changeLevel(1), _("Other functions of the colour keys")),
+			"levelPrevious": (lambda: self.changeLevel(-1), None),
+			"scrollUp": (self.scrollUp, _("Scroll the description up")),
+			"scrollDown": (self.scrollDown, _("Scroll the description down")),
 		}, -2)
 
 		self.guiElements = getGuiElements()
@@ -214,7 +217,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.serverConfig = self.plexInstance.getServerConfig()
 
 		# init skin elements
-		self.setMultiLevelElements(levels=4)
+		self.setMultiLevelElements(levels=3)
 
 		self["totalLabel"] = Label()
 		self["totalLabel"].setText(_("Total:"))
@@ -430,10 +433,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self._load()
 
-	def bouquetUp(self):
+	def scrollUp(self):
 		self["shortDescription"].pageUp()
 
-	def bouquetDown(self):
+	def scrollDown(self):
 		self["shortDescription"].pageDown()
 
 	def onKeyOk(self):
@@ -443,6 +446,19 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def onKeyCancel(self):
 		self.onLeave()
+
+	def getFooterKeys(self):
+		keys = ["digits", "exit"] if self.filterMode else ["digits", "channel", "exit"]
+		data = self.selection[1] if self.selection is not None else None
+		if data is not None:
+			keys += ["ok", "menu", "scroll"]
+			if self.fastScroll:  # else all is shown at once
+				keys.append("info")
+			if "ratingKey" in data and self.serverConfig.loadExtraData.value == "1":
+				keys.append("video")
+			if "ratingKey" in data and data.get("tagType") in ("Video", "Track"):
+				keys += ["audio", "text"]
+		return keys
 
 	def onKeyInfo(self):
 		# for this title only, the next one is shown fast again
@@ -819,6 +835,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	def toggleFastScroll(self):
 		self.fastScroll = not self.fastScroll
 		self.initFastScroll()
+		self.showKeys()
 		if self.fastScroll:
 			self["info"].show()
 			self["infoLabel"].show()
@@ -840,16 +857,21 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.setColorFunction(color="blue", level="1", functionList=(_("playback mode '%s'") % name, self.togglePlaybackMode))  # after another level, too
 
 	def initFilterMode(self):
+		self.setLevelActive(currentLevel="4")  # the functions of the filter mode
+		self.alterColorFunctionNames(level="4")
+		self.setUseableChars(self.FILTER_KEYS)
 		self.filterMode = True
 		self["L1"].hide()
 		self["L2"].hide()
 		self["L3"].hide()
 
 		self["btn_redText"].setText(_("turn filter mode off"))
+		self.showKeys()
 
 	def endFilterMode(self):
 		self.nextKey()  # a letter that was typed just now is not taken any more
 		self["number_key_popup"].hide()
+		self.setUseableChars(self.JUMP_KEYS)
 		self.filterMode = False
 		self.showChosenLevel()
 		if not self.keyOneDisabled:
@@ -858,6 +880,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self["L2"].show()
 		self["L3"].show()
+		self.showKeys()
 
 	def leaveFilterMode(self):
 		"""The RED button of the filter mode: bring the whole list back with
@@ -912,83 +935,44 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		"""Another list, another view or the end of the filter: the colour keys stay at the level of the user."""
 		level = self.chosenLevel
 		if level == "3":
-			self.onKey3()
+			self.showLevelThree()
 		elif level == "2" or self.keyOneDisabled:
-			self.onKey2()
+			self.showLevelTwo()
 		else:
-			self.onKey1()
+			self.showLevelOne()
 		self.chosenLevel = level
 
-	def onKey1(self, initial=False):
+	def changeLevel(self, step):
+		"""CH+ and CH-: the next functions of the colour keys. A folder has none of level 1."""
 		if not self.filterMode:
-			if not self.keyOneDisabled:
-				self.chosenLevel = "1"
-				self.setLevelActive(currentLevel="1")
-				self.alterColorFunctionNames(level="1")
+			levels = ("2", "3") if self.keyOneDisabled else ("1", "2", "3")
+			index = levels.index(self.currentFunctionLevel) if self.currentFunctionLevel in levels else 0
+			(self.showLevelOne, self.showLevelTwo, self.showLevelThree)[int(levels[(index + step) % len(levels)]) - 1]()
 
-				if not initial:
-					self.refreshFunctionName()
+	def showLevelOne(self, initial=False):
+		if not self.keyOneDisabled:
+			self.chosenLevel = "1"
+			self.setLevelActive(currentLevel="1")
+			self.alterColorFunctionNames(level="1")
 
-				self.lastTagType = None
+			if not initial:
+				self.refreshFunctionName()
 
-		else:
-			self.onNumberKey(1)
+			self.lastTagType = None
 
-	def onKey2(self):
-		if not self.filterMode:
-			self.chosenLevel = "2"
-			self.setLevelActive(currentLevel="2")
-			self.alterColorFunctionNames(level="2")
-			if self.detailsPaneVisible:
-				self["btn_blueText"].setText(_("show 'Description'"))
+	def showLevelTwo(self):
+		self.chosenLevel = "2"
+		self.setLevelActive(currentLevel="2")
+		self.alterColorFunctionNames(level="2")
+		if self.detailsPaneVisible:
+			self["btn_blueText"].setText(_("show 'Description'"))
 
-			self.initFastScroll()
+		self.initFastScroll()
 
-		else:
-			self.onNumberKey(2)
-
-	def onKey3(self):
-		if not self.filterMode:
-			self.chosenLevel = "3"
-			self.setLevelActive(currentLevel="3")
-			self.alterColorFunctionNames(level="3")
-
-		else:
-			self.onNumberKey(3)
-
-	def onKey4(self):
-		if not self.filterMode:
-			self.setLevelActive(currentLevel="4")
-			self.alterColorFunctionNames(level="4")
-
-			self.initFilterMode()
-
-		else:
-			self.onNumberKey(4)
-
-	def onKey5(self):
-		if self.filterMode:
-			self.onNumberKey(5)
-
-	def onKey6(self):
-		if self.filterMode:
-			self.onNumberKey(6)
-
-	def onKey7(self):
-		if self.filterMode:
-			self.onNumberKey(7)
-
-	def onKey8(self):
-		if self.filterMode:
-			self.onNumberKey(8)
-
-	def onKey9(self):
-		if self.filterMode:
-			self.onNumberKey(9)
-
-	def onKey0(self):
-		if self.filterMode:
-			self.onNumberKey(0)
+	def showLevelThree(self):
+		self.chosenLevel = "3"
+		self.setLevelActive(currentLevel="3")
+		self.alterColorFunctionNames(level="3")
 
 	def onToggleView(self):
 		self.leaveNow((DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, ))
@@ -1213,7 +1197,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# check in settings
 		if self.startWithFilterMode and self.filterableContent:
-			self.onKey4()
+			self.initFilterMode()
 
 	def alterViewStateInList(self, listViewList):
 		icons = {"seen": self.seenPic, "started": self.startedPic, "unseen": self.unseenPic}
@@ -1327,6 +1311,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		else:
 			self["title"].setText(_("No data in this section!"))
 			self["shortDescription"].setText("")
+		self.showKeys()
 
 	def handleViewStateInformation(self):
 		self.seen = int(self.selection[1].get("viewCount") or 0) > 0
@@ -1533,6 +1518,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if self.seenUrl:  # a folder has no mark
 			functionList.append((_("Mark media unwatched"), Plugin("View", fnc=self.markUnwatched), ))
 			functionList.append((_("Mark media watched"), Plugin("View", fnc=self.markWatched), ))
+		if not self.filterMode:
+			functionList.append((_("Show only one letter"), Plugin("View", fnc=self.initFilterMode), ))
 		functionList.append((_("Initiate Library refresh"), Plugin("View", fnc=self.initiateRefresh), ))
 
 		selection = self["listview"].getCurrent()
@@ -1785,9 +1772,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# we do like we pressed the button to init the right names
 		if DP_View.firstFunctionLevel == "2":
-			self.onKey2()
+			self.showLevelTwo()
 		else:
-			self.onKey1(initial=True)
+			self.showLevelOne(initial=True)
 
 		# first we set the pics for buttons
 		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])

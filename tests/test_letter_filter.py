@@ -224,6 +224,14 @@ class FakeView(object):
 	def initResumeMode(self):
 		pass
 
+	FILTER_KEYS = JUMP_KEYS = ""
+
+	def setUseableChars(self, chars):
+		pass
+
+	def showKeys(self):
+		pass
+
 	def nextKey(self):
 		pass
 

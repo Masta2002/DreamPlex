@@ -17,6 +17,7 @@ helpers.setup_environment()
 
 import DreamPlex.DP_Wall as wall
 import DreamPlex.DPH_Common as common
+import DreamPlex.DPH_ScreenHelper as screen_helper
 from DreamPlex.DPH_Singleton import Singleton
 
 VIDEO = '<Video ratingKey="%s" key="/library/metadata/%s" type="%s" title="%s" thumb="/t/%s" art="/a/%s" %s><Media id="1" videoResolution="1080" audioCodec="ac3"><Part id="2" key="/p/%s.mkv" file="/%s.mkv"/></Media></Video>'
@@ -161,7 +162,7 @@ def real(screen):
 
 		def press(self, *keys):
 			for key in keys:
-				self["actions"].actions[key]()
+				(self["letterActions"] if key.isdigit() else self["actions"]).actions[key]()
 
 	return Real
 
@@ -175,6 +176,11 @@ class _Case(unittest.TestCase):
 		Singleton().getPlexInstance(self.plex)
 		for name, stand_in in (("Label", _Widget), ("Pixmap", _Widget), ("StaticText", _Widget), ("MenuList", _List), ("ActionMap", _Actions), ("HelpableActionMap", _HelpableActions), ("PictureLoader", _Loader), ("ePoint", _Point), ("eSize", _Size), ("fireAndForget", lambda work: work())):
 			patch = mock.patch.object(wall, name, stand_in)
+			patch.start()
+			self.addCleanup(patch.stop)
+
+		for name, stand_in in (("Label", _Widget), ("HelpableActionMap", _HelpableActions)):
+			patch = mock.patch.object(screen_helper, name, stand_in)
 			patch.start()
 			self.addCleanup(patch.stop)
 
@@ -213,7 +219,7 @@ class TestTheWall(_Case):
 
 	def test_every_way_stays_in_the_list(self):
 		screen = self.many(40)
-		for keys, index in ((("left",), 39), (("right",), 0), (("up",), 0), (("down",), 9), (("prevBouquet",), 27), (("prevBouquet",), 39), (("down",), 39), (("nextBouquet",), 21), (("up", "up", "up"), 3), (("right", "down"), 13)):
+		for keys, index in ((("left",), 39), (("right",), 0), (("up",), 0), (("down",), 9), (("pageDown",), 27), (("pageDown",), 39), (("down",), 39), (("pageUp",), 21), (("up", "up", "up"), 3), (("right", "down"), 13)):
 			screen.press(*keys)
 			self.assertEqual((keys, screen.index), (keys, index))
 			self.assertEqual(screen["position"].text, "%d/40" % (index + 1))
@@ -222,22 +228,34 @@ class TestTheWall(_Case):
 	def test_only_the_pictures_of_the_page_are_asked_for(self):
 		screen = self.many(20)
 		self.assertEqual(len(screen.pictures.wanted), 18)
-		screen.press("prevBouquet")
+		screen.press("pageDown")
 		self.assertEqual([x[1] for x in screen.pictures.wanted], ["18", "19"])
 		self.assertEqual([screen["name%d" % x].visible for x in (0, 1, 2, 17)], [True, True, False, False])
 
 	def test_the_letters(self):
 		screen = self.wall(*[video(str(index), title) for index, title in enumerate(("Alien", "Aliens", "Brazil", "Casablanca", "Dune", "Gravity"))])
-		screen.press("4")
-		for key, title in (("2", "Brazil"), ("2", "Casablanca"), ("2", "Alien"), ("4", "Gravity"), ("9", "Gravity"), ("3", "Dune")):
+		for key, title in (("2", "Aliens"), ("2", "Brazil"), ("2", "Casablanca"), ("4", "Gravity"), ("9", "Gravity"), ("3", "Dune"), ("0", "Dune"), ("2", "Alien")):
 			screen.press(key)
-			self.assertEqual(screen["title"].text, title)
-		screen.press("red", "2")
-		self.assertEqual((screen["title"].text, screen.currentFunctionLevel), ("Dune", "2"), "the keys choose a level again")
+			self.assertEqual((key, screen["title"].text), (key, title))
+		self.assertEqual((screen["number_key_popup"].text, screen["number_key_popup"].visible), ("A", True))
+		screen.timeout()
+		self.assertFalse(screen["number_key_popup"].visible)
+
+	def test_the_channel_keys_change_the_level(self):
+		screen = self.many(3)
+		seen = []
+		for key in ("levelNext", "levelNext", "levelNext", "levelPrevious"):
+			screen.press(key)
+			seen.append((screen.currentFunctionLevel, screen["key_red"].text))
+		self.assertEqual(seen, [("2", "Other view"), ("3", "Server Settings"), ("1", "playmode 'single'"), ("3", "Server Settings")])
+
+	def test_the_keys_that_do_something(self):
+		self.assertEqual(set(self.wall().getFooterKeys()), {"digits", "channel", "scroll", "exit"})
+		self.assertLess({"ok", "play", "info", "menu"}, set(self.many(1).getFooterKeys()))
 
 	def test_a_library_with_nothing_in_it_and_every_key(self):
 		screen = self.wall()
-		screen.press("up", "down", "left", "right", "nextBouquet", "prevBouquet", "ok", "green", "yellow", "blue", "2", "green", "yellow", "blue", "3", "yellow", "blue", "4", "2", "blue", "1")
+		screen.press("up", "down", "left", "right", "pageUp", "pageDown", "ok", "green", "yellow", "blue", "levelNext", "green", "yellow", "blue", "levelNext", "yellow", "blue", "4", "2", "blue", "info", "play")
 		self.assertTrue(screen["status"].visible)
 		self.assertFalse(screen["frame"].visible)
 		screen.press("cancel")
@@ -272,7 +290,7 @@ class TestTheWall(_Case):
 
 	def test_red_is_the_next_view_as_in_the_lists(self):
 		screen = self.many(3)
-		screen.press("2")
+		screen.press("levelNext")
 		self.assertEqual(screen["key_red"].text, "Other view")
 		screen.press("red")
 		self.assertEqual(screen.answer, ((1,),))
@@ -300,9 +318,9 @@ class TestTheWall(_Case):
 		with mock.patch.object(wall.DPS_PosterWall, "firstFunctionLevel", "2"):
 			screen = self.open(wall.DPS_PosterWall, "movies", lambda: self.load("/library/sections/1/all"), "Bond", False)
 		self.assertEqual(screen.currentFunctionLevel, "1")
-		screen.press("2")
+		screen.press("levelNext")
 		self.assertEqual([screen[f"key_{x}"].text for x in ("red", "yellow", "blue")], ["", "", "show 'Details'"])
-		screen.press("red", "4", "2")
+		screen.press("red", "2", "2")
 		self.assertEqual(screen["title"].text, "Brazil")
 
 	def test_new_pictures(self):
@@ -310,10 +328,10 @@ class TestTheWall(_Case):
 		asked = []
 		screen = self.open(wall.DPS_PosterWall, "movies", lambda **more: asked.append(more) or self.load("/library/sections/1/all"))
 		with mock.patch.object(wall, "StoredFiles") as files, mock.patch.object(wall, "runInThread", lambda work, onDone, screen: onDone(work(), None)):
-			screen.press("2", "yellow")
+			screen.press("levelNext", "yellow")
 			self.assertEqual(files().forgetTitles.call_args[0][1], ["1", "2"])
 			self.assertEqual((asked, len(screen.entries)), ([{}, {"forceUpdate": True}], 2))
-			screen.press("right", "3", "yellow")
+			screen.press("right", "levelNext", "yellow")
 			self.assertEqual(files().forgetTitles.call_args[0][1], ["2"])
 
 	def test_a_collection_opens_another_wall(self):

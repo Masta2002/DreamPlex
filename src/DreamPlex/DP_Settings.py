@@ -33,6 +33,7 @@ from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from . import _
 from .DP_Display import displayLayout
+from .DP_KeyStrip import ShowsKeys
 from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
 from .DP_ThreeD import threeD
@@ -41,12 +42,15 @@ from .DPH_Common import checkDirectory, isServiceAppInstalled, logFile, printl2 
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 
 
-class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
+class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 	RESTART = "restart"  # the answer to the main menu, that opens the plugin again
 
+	footerKeys = ("groups", "ok", "exit")
+
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.initKeys()
 		HelpableScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
@@ -149,6 +153,10 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
 		if config.plugins.dreamplex.showDetailsInList.value:
 			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
+
+		self.cfglist.append(getConfigListEntry(_("> Screen saver in the menus"), config.plugins.dreamplex.screenSaver, _("Starts after this time without a key, the first key ends it. Not while something is played.")))
+		if config.plugins.dreamplex.screenSaver.value != "0":
+			self.cfglist.append(getConfigListEntry(_(">> While live TV is running"), config.plugins.dreamplex.screenSaverMode, _("Without live TV behind the menus the screen always gets black.")))
 
 		# DISPLAY SETTINGS
 		self.addDisplaySettings()

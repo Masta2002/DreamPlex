@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:37+0100\n"
+"POT-Creation-Date: 2026-12-27 02:58+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -126,6 +126,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%d minutes"
+msgstr ""
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] ""
@@ -162,6 +166,9 @@ msgid "%s: connection to the server"
 msgstr ""
 
 msgid "/"
+msgstr ""
+
+msgid "1 minute"
 msgstr ""
 
 msgid "100 % is as large as it fits."
@@ -258,6 +265,9 @@ msgid "> Remember the last use of a library"
 msgstr ""
 
 msgid "> Remote Player Port"
+msgstr ""
+
+msgid "> Screen saver in the menus"
 msgstr ""
 
 msgid "> Search and use forced subtitles"
@@ -386,6 +396,9 @@ msgid ">> Size of line %d"
 msgstr ""
 
 msgid ">> Times with seconds"
+msgstr ""
+
+msgid ">> While live TV is running"
 msgstr ""
 
 msgid ">> Without hidden libraries"
@@ -965,12 +978,6 @@ msgstr ""
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr ""
 
-msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
-msgstr ""
-
-msgid "Keys 2 to 9: next title with one of these letters"
-msgstr ""
-
 msgid "Large picture with covers"
 msgstr ""
 
@@ -981,9 +988,6 @@ msgid "Leave username or password empty to sign in with a code: press blue, then
 msgstr ""
 
 msgid "Length"
-msgstr ""
-
-msgid "Letter keys off"
 msgstr ""
 
 msgid "Library for backdrop videos"
@@ -1200,6 +1204,9 @@ msgid "Opens a library with the view, the filter and the title that were used la
 msgstr ""
 
 msgid "Order of the menu - OK shows or hides"
+msgstr ""
+
+msgid "Other functions of the colour keys"
 msgstr ""
 
 msgid "Other view"
@@ -1535,6 +1542,9 @@ msgstr ""
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr ""
 
+msgid "Show only one letter"
+msgstr ""
+
 msgid "Show the lyrics"
 msgstr ""
 
@@ -1606,6 +1616,9 @@ msgid "Start Sync"
 msgstr ""
 
 msgid "Start with filtermode in any media view."
+msgstr ""
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr ""
 
 msgid "State"
@@ -1980,6 +1993,9 @@ msgstr ""
 msgid "Where the picture is, and how much room it gets."
 msgstr ""
 
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr ""
+
 msgid "Without this option we just print to console."
 msgstr ""
 
@@ -2010,6 +2026,9 @@ msgid "automatically"
 msgstr ""
 
 msgid "beside the title"
+msgstr ""
+
+msgid "black with logo and clock"
 msgstr ""
 
 msgid "blue"
@@ -2061,6 +2080,9 @@ msgid "grey"
 msgstr ""
 
 msgid "hidden"
+msgstr ""
+
+msgid "hide the menus, live TV is seen"
 msgstr ""
 
 msgid "internet"

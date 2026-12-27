@@ -326,6 +326,7 @@ class TestTheServerMenu(_Case):
 		menu = mock.Mock(list=[("iPhone films",), ("Movies",), ("",), ("Internet",)])
 		menu.getIndex.return_value = 0
 		screen.__getitem__.side_effect = {"menu": menu, "number_key_popup": mock.Mock()}.__getitem__
+		screen.findLetter = lambda *args: DPH_LetterJump.findLetter(screen, *args)
 		screen.getKey.return_value = "i"
 		DPH_LetterJump.jumpToLetter(screen, 4)
 		menu.setIndex.assert_called_once_with(3)

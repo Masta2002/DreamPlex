@@ -41,6 +41,7 @@ from Screens.Screen import Screen
 from Tools import Notifications
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_NewTitles import newTitles
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo
@@ -56,7 +57,7 @@ THREAD_PROGRESS = 2
 THREAD_FINISHED = 3
 
 
-class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
+class DPS_Syncer(ShowsKeys, Screen, DPH_ScreenHelper, DPH_PlexScreen):
 	"""
 	Loads the pictures of a whole server (mode "sync"), or makes videos of the
 	backdrops that are there (mode "render"). It can go on without this screen.
@@ -64,8 +65,11 @@ class DPS_Syncer(Screen, DPH_ScreenHelper, DPH_PlexScreen):
 
 	MAX_LINES = 100  # a text that gets longer and longer makes the receiver slow
 
+	footerKeys = ("channel", "exit")
+
 	def __init__(self, session, mode, serverConfig=None):
 		Screen.__init__(self, session)
+		self.initKeys()
 		DPH_ScreenHelper.__init__(self)
 
 		self.guiElements = getGuiElements()

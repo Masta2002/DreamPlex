@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:37+0100\n"
+"POT-Creation-Date: 2026-12-27 02:58+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -122,6 +122,10 @@ msgstr[0] "%d episodio"
 msgstr[1] "%d episodi"
 
 #, python-format
+msgid "%d minutes"
+msgstr "%d minuti"
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d stagione"
@@ -159,6 +163,9 @@ msgstr "%s: connessione al server"
 
 msgid "/"
 msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minuto"
 
 msgid "100 % is as large as it fits."
 msgstr "100 % indica la dimensione massima possibile."
@@ -255,6 +262,9 @@ msgstr "> Ricorda l'ultimo uso di una libreria"
 
 msgid "> Remote Player Port"
 msgstr "> Porta del controllo remoto"
+
+msgid "> Screen saver in the menus"
+msgstr "> Salvaschermo nei menu"
 
 msgid "> Search and use forced subtitles"
 msgstr "> Cerca e usa i sottotitoli forzati"
@@ -383,6 +393,9 @@ msgstr ">> Dimensione della riga %d"
 
 msgid ">> Times with seconds"
 msgstr ">> Tempi con i secondi"
+
+msgid ">> While live TV is running"
+msgstr ">> Con la TV in diretta attiva"
 
 msgid ">> Without hidden libraries"
 msgstr ">> Senza le librerie nascoste"
@@ -975,12 +988,6 @@ msgstr "Il titolo è ora nella watchlist."
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Tasti da 0 a 9: voce successiva con questa lettera"
 
-msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
-msgstr "Tasti da 1 a 3: altre funzioni dei tasti colorati, 4: tasti lettera"
-
-msgid "Keys 2 to 9: next title with one of these letters"
-msgstr "Tasti da 2 a 9: titolo successivo con una di queste lettere"
-
 msgid "Large picture with covers"
 msgstr "Immagine grande con copertine"
 
@@ -992,9 +999,6 @@ msgstr "Lascia vuoto il nome utente o la password per accedere con un codice: pr
 
 msgid "Length"
 msgstr "Durata"
-
-msgid "Letter keys off"
-msgstr "Tasti lettera off"
 
 msgid "Library for backdrop videos"
 msgstr "Libreria per i video di sfondo"
@@ -1218,6 +1222,9 @@ msgstr "Apre una libreria con la vista, il filtro e il titolo usati l'ultima vol
 
 msgid "Order of the menu - OK shows or hides"
 msgstr "Ordine del menu - OK mostra o nasconde"
+
+msgid "Other functions of the colour keys"
+msgstr "Altre funzioni dei tasti colorati"
 
 msgid "Other view"
 msgstr "Altra vista"
@@ -1554,6 +1561,9 @@ msgstr "Cortometraggio"
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr "Mostra altri filtri in un passaggio di menu separato, ad es. On Deck"
 
+msgid "Show only one letter"
+msgstr "Mostra solo una lettera"
+
 msgid "Show the lyrics"
 msgstr "Mostra testo canzone"
 
@@ -1626,6 +1636,9 @@ msgstr "Sincronizza"
 
 msgid "Start with filtermode in any media view."
 msgstr "Avvia ogni vista in modalità filtro."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Si avvia dopo questo tempo senza premere tasti, il primo tasto lo termina. Non durante la riproduzione."
 
 msgid "State"
 msgstr "Stato"
@@ -2031,6 +2044,9 @@ msgstr "All'apertura di un server: i 50 film e serie TV più recenti di ogni lib
 msgid "Where the picture is, and how much room it gets."
 msgstr "Dove si trova l'immagine e quanto spazio occupa."
 
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Senza TV in diretta dietro i menu lo schermo diventa sempre nero."
+
 msgid "Without this option we just print to console."
 msgstr "Senza questa opzione i messaggi compaiono solo nella console."
 
@@ -2062,6 +2078,9 @@ msgstr "automatico"
 
 msgid "beside the title"
 msgstr "accanto al titolo"
+
+msgid "black with logo and clock"
+msgstr "nero con logo e orologio"
 
 msgid "blue"
 msgstr "blu"
@@ -2113,6 +2132,9 @@ msgstr "grigio"
 
 msgid "hidden"
 msgstr "nascosto"
+
+msgid "hide the menus, live TV is seen"
+msgstr "nascondi i menu, si vede la TV in diretta"
 
 msgid "internet"
 msgstr "Internet"

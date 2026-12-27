@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:37+0100\n"
+"POT-Creation-Date: 2026-12-27 02:58+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -122,6 +122,10 @@ msgstr[0] "%d aflevering"
 msgstr[1] "%d afleveringen"
 
 #, python-format
+msgid "%d minutes"
+msgstr "%d minuten"
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d seizoen"
@@ -159,6 +163,9 @@ msgstr "%s: verbinding met de server"
 
 msgid "/"
 msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minuut"
 
 msgid "100 % is as large as it fits."
 msgstr "100 % is zo groot mogelijk."
@@ -255,6 +262,9 @@ msgstr "> Laatste gebruik van een bibliotheek onthouden"
 
 msgid "> Remote Player Port"
 msgstr "> Poort van de afstandsbediening"
+
+msgid "> Screen saver in the menus"
+msgstr "> Schermbeveiliging in de menu's"
 
 msgid "> Search and use forced subtitles"
 msgstr "> Geforceerde ondertitels zoeken en gebruiken"
@@ -383,6 +393,9 @@ msgstr ">> Grootte van regel %d"
 
 msgid ">> Times with seconds"
 msgstr ">> Tijden met seconden"
+
+msgid ">> While live TV is running"
+msgstr ">> Als live-tv aanstaat"
 
 msgid ">> Without hidden libraries"
 msgstr ">> Zonder verborgen bibliotheken"
@@ -975,12 +988,6 @@ msgstr "De titel staat nu op de kijklijst."
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Toetsen 0 tot 9: volgend item met deze letter"
 
-msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
-msgstr "Toetsen 1 tot 3: andere functies van de kleurtoetsen, 4: lettertoetsen"
-
-msgid "Keys 2 to 9: next title with one of these letters"
-msgstr "Toetsen 2 tot 9: volgende titel met een van deze letters"
-
 msgid "Large picture with covers"
 msgstr "Grote afbeelding met covers"
 
@@ -992,9 +999,6 @@ msgstr "Laat gebruikersnaam of wachtwoord leeg om je met een code aan te melden:
 
 msgid "Length"
 msgstr "Lengte"
-
-msgid "Letter keys off"
-msgstr "Lettertoetsen uit"
 
 msgid "Library for backdrop videos"
 msgstr "Bibliotheek voor achtergrondvideo's"
@@ -1218,6 +1222,9 @@ msgstr "Opent een bibliotheek met de weergave, het filter en de titel van de vor
 
 msgid "Order of the menu - OK shows or hides"
 msgstr "Volgorde van het menu - OK toont of verbergt"
+
+msgid "Other functions of the colour keys"
+msgstr "Andere functies van de kleurtoetsen"
 
 msgid "Other view"
 msgstr "Andere weergave"
@@ -1554,6 +1561,9 @@ msgstr "Korte film"
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr "Toont extra filters in een aparte menustap, bijv. On Deck"
 
+msgid "Show only one letter"
+msgstr "Slechts één letter tonen"
+
 msgid "Show the lyrics"
 msgstr "Songtekst tonen"
 
@@ -1626,6 +1636,9 @@ msgstr "Sync starten"
 
 msgid "Start with filtermode in any media view."
 msgstr "Start elke lijst in de filtermodus."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Start na deze tijd zonder toetsdruk, de eerste toets beëindigt hem. Niet tijdens het afspelen."
 
 msgid "State"
 msgstr "Status"
@@ -2031,6 +2044,9 @@ msgstr "Als een server wordt geopend: de 50 nieuwste films en series van elke bi
 msgid "Where the picture is, and how much room it gets."
 msgstr "Waar de afbeelding staat en hoeveel ruimte die krijgt."
 
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Zonder live-tv achter de menu's wordt het scherm altijd zwart."
+
 msgid "Without this option we just print to console."
 msgstr "Zonder deze optie verschijnen de meldingen alleen in de console."
 
@@ -2062,6 +2078,9 @@ msgstr "automatisch"
 
 msgid "beside the title"
 msgstr "naast de titel"
+
+msgid "black with logo and clock"
+msgstr "zwart met logo en klok"
 
 msgid "blue"
 msgstr "blauw"
@@ -2113,6 +2132,9 @@ msgstr "grijs"
 
 msgid "hidden"
 msgstr "verborgen"
+
+msgid "hide the menus, live TV is seen"
+msgstr "menu's verbergen, live-tv is te zien"
 
 msgid "internet"
 msgstr "internet"

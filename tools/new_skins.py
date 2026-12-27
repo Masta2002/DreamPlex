@@ -65,6 +65,24 @@ def label(name, box, size, color="foreground", more="", layer=5):
 	return element(name, box, f'zPosition="{layer}" font="OpenSans; {size}" foregroundColor="{color}" backgroundColor="background" transparent="1" {more}'.rstrip())
 
 
+def getFooter(first, step, box, size, color, right):
+	"""
+	The bottom line of a view: the coloured keys with their text in two lines at
+	most, the pictures of the other keys up to right.
+	"""
+	top, height = box
+	keys = []
+	for index, name in enumerate(("red", "green", "yellow", "blue")):
+		x = first + index * step
+		keys += [element(f"btn_{name}", (x, top + (height - 40) // 2, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{name}Text", (x + 34, top, step - 38, height), size, color, 'halign="left" valign="center"', 6)]
+	left = first + 4 * step + 8
+	return keys + [getKeyPictures((left, top + (height - 28) // 2, right - left, 28))]
+
+
+def getKeyPictures(box=(1240, 1044, 650, 28)):
+	return element("keys", box, 'zPosition="15" alphatest="blend"')
+
+
 def area(box, color, layer=-1):
 	x, y, width, height = box
 	return f'    <eLabel position="{x},{y}" size="{width},{height}" zPosition="{layer}" backgroundColor="{color}" />'
@@ -160,7 +178,7 @@ class Carousel:
 			*frame((538, 126, 704, 398), self.AMBER),
 			element("miniTv", (540, 128, 700, 394), 'zPosition="1" backgroundColor="background-pig"')]
 		server += [menuPicture(f"{DEFAULT}/picons/{x}.png", y, pictures) for x, y in ENTRIES_SERVER] + getHero(540, 610, 1320, self.AMBER) + user(30, 960)
-		skin = replaceScreen(replaceScreen(skin, "DPS_MainMenu", "\n".join(main)), "DPS_ServerMenu", "\n".join(server))
+		skin = replaceScreen(replaceScreen(skin, "DPS_MainMenu", "\n".join(main + [getKeyPictures()])), "DPS_ServerMenu", "\n".join(server + [getKeyPictures()]))
 		write(self.NAME, "skin.xml", skin)
 		params = read("default_FHD", "params").replace('type="horizontal"', 'type="vertical"')
 		for name, size in (("main_menu", (700, 394)), ("server_menu", (700, 394))):
@@ -196,10 +214,8 @@ class Glass:
 		return self.panel((40, 30, 640, height)) + [area((40, 30, 6, height), self.ACCENT, 1), title, area((62, 106, 596, 2), self.LINE, 1)]
 
 	def getKeys(self):
-		keys = [area((710, 1026, 1180, 48), self.PANEL, 1)]  # the picture behind it can be white
-		for x, width, color in ((720, 285, "red"), (1005, 285, "green"), (1290, 295, "yellow"), (1585, 300, "blue")):
-			keys += [element(f"btn_{color}", (x, 1030, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 36, 1030, width - 38, 40), 21, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys
+		# the picture behind it can be white
+		return [area((710, 1022, 1180, 54), self.PANEL, 1)] + getFooter(720, 166, (1023, 52), 18, "foreground", 1882)
 
 	def getView(self, old, poster, info, text, step=34, head=0):
 		"""
@@ -246,7 +262,7 @@ class Glass:
 			body.append(label(name, (text[0] + 195, top, text[2] - 195, max(34, text[1] + text[3] - top) if name == "file" else 34), 22, "foreground", 'halign="left"', 9))
 		body += [f'    <widget name="{x}" position="0,0" size="1920,1080" zPosition="{y}" backgroundColor="{z}" />' for x, y, z in (("backdrop", -3, "background40"), ("stillPicture", -30, "background-pig"), ("miniTv", -4, "background-pig"))]
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
-		body += [label(f"L{x}", (1770 + x * 22, 132, 22, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		body += [label(f"L{x}", (1770 + x * 22, 132, 22, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 		return "\n".join(body + self.getKeys())
 
 	def getPlayer(self):
@@ -282,7 +298,7 @@ class Glass:
 		skin = read("default_FHD", "skin.xml")
 		old = reCompile(r'<screen name="DPS_ViewBackdrop".*?</screen>', DOTALL).search(skin)[0]
 		# the list first: what enigma2 connects first is asked for the chosen entry
-		main, server = (sorted(x, key=lambda x: 'render="Listbox"' not in x) for x in self.getMenus())
+		main, server = (sorted(x, key=lambda x: 'render="Listbox"' not in x) + [getKeyPictures()] for x in self.getMenus())
 		skin = replaceScreen(replaceScreen(skin, "DPS_MainMenu", "\n".join(main)), "DPS_ServerMenu", "\n".join(server))
 		for name, body in zip(("DPS_ViewList", "DPS_ViewBackdrop"), self.getViews(old)):
 			skin = replaceScreen(skin, name, body, "background-pig")
@@ -502,7 +518,7 @@ class Blockbuster(Glass):
 			body.append(label(f"{name}Label", (548, place, 190, 28), 20, "bernstein", 'halign="left" noWrap="1"', 9))
 			body.append(label(name, (743, place, 445, 34 if name == "file" else 28), 20, "foreground", 'halign="left"', 9))
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
-		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 		return body + self.getKeys() + [area((0, 1026, 1920, 2), self.LINE, 1)]
 
 	def getViews(self, old):
@@ -516,10 +532,7 @@ class Blockbuster(Glass):
 		return "\n".join(large), "\n".join(small)
 
 	def getKeys(self):
-		keys = []
-		for x, width, color in ((60, 420, "red"), (500, 400, "green"), (920, 400, "yellow"), (1340, 450, "blue")):
-			keys += [element(f"btn_{color}", (x, 1034, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1034, width - 38, 40), 23, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys
+		return getFooter(30, 292, (1028, 52), 19, "grey", 1822)
 
 	def drawWallpaper(self, size, light):
 		"""Curved lines that meet, with a flower in each field, on a wall with a light from above. @param light: 0 to 1"""
@@ -645,7 +658,7 @@ class BlackDon(Glass):
 			body.append(label(f"{name}Label", (left, place, 170, 30), 20, "bernstein", 'halign="left" noWrap="1"', 9))
 			body.append(label(name, (left + 175, place, broad - 180, 30), 20, "foreground", 'halign="left" noWrap="1"', 9))
 		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
-		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		body += [label(f"L{x}", (1810 + x * 20, 1040, 20, 26), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 		return body + self.getKeys()
 
 	def getCounts(self, x, y):
@@ -667,10 +680,7 @@ class BlackDon(Glass):
 		return "\n".join(large), "\n".join(small)
 
 	def getKeys(self):
-		keys = []
-		for x, width, color in ((60, 420, "red"), (500, 400, "green"), (920, 400, "yellow"), (1340, 450, "blue")):
-			keys += [element(f"btn_{color}", (x, 1034, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 38, 1034, width - 38, 40), 23, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys
+		return getFooter(30, 292, (1026, 54), 19, "grey", 1822)
 
 	def finish(self, content):
 		return content.replace("IamWar; based on default", "DonDavici; based on default")
@@ -873,10 +883,7 @@ class BlueLine(Glass):
 		return [picture(f"{self.images}/head.svg", (0, 0, 1920, 86), "", 0), title] + self.getClock()
 
 	def getKeys(self):
-		keys = [picture(f"{self.images}/keys.svg", (0, 1016, 1920, 64), "", 0)]
-		for x, width, color in ((40, 430, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 460, "blue")):
-			keys += [element(f"btn_{color}", (x, 1029, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 40, 1029, width - 40, 40), 24, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys + [label(f"L{x}", (1806 + x * 20, 1036, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		return [picture(f"{self.images}/keys.svg", (0, 1016, 1920, 64), "", 0)] + getFooter(30, 292, (1019, 58), 21, "foreground", 1818) + [label(f"L{x}", (1806 + x * 20, 1036, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 
 	def getMenu(self, entries, rows):
 		ground = picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)
@@ -1013,10 +1020,7 @@ class Elegance(BlueLine):
 		return [title, area((48, 74, 1842, 1), self.ACCENT, 1)] + self.getClock()
 
 	def getKeys(self):
-		keys = []
-		for x, width, color in ((48, 430, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 460, "blue")):
-			keys += [element(f"btn_{color}", (x, 1031, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 24, 1031, width - 24, 40), 24, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys + [label(f"L{x}", (1806 + x * 20, 1038, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		return getFooter(40, 292, (1022, 57), 21, "grey", 1818) + [label(f"L{x}", (1806 + x * 20, 1038, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3)]
 
 	def getMenu(self, entries, rows):
 		symbols = [menuPicture(f"{self.images}/{name}.png", kind, (1070, 150, 480, 480)) for name, kind in entries]
@@ -1082,10 +1086,7 @@ class Modern(BlueLine):
 		return [self.getPanel("strip", 30, 14), title] + self.getClock()
 
 	def getKeys(self):
-		keys = [self.getPanel("keys", 30, 1023)]
-		for x, width, color in ((56, 420, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 440, "blue")):
-			keys += [element(f"btn_{color}", (x, 1028, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 36, 1028, width - 36, 40), 23, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys + [label(f"L{x}", (1776 + x * 20, 1035, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		return [self.getPanel("keys", 30, 1023)] + getFooter(48, 288, (1022, 52), 19, "grey", 1806) + [label(f"L{x}", (1796 + x * 20, 1035, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3)]
 
 	def getMenu(self, entries, rows):
 		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1055, 132, 480, 480)) for name, kind in entries]
@@ -1195,10 +1196,7 @@ class Stream(Modern):
 		return [self.getPanel("list", 30, 30), title] + self.getClock()
 
 	def getKeys(self):
-		keys = []
-		for x, width, color in ((670, 300, "red"), (970, 280, "green"), (1250, 300, "yellow"), (1550, 250, "blue")):
-			keys += [element(f"btn_{color}", (x, 1028, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 34, 1028, width - 38, 40), 21, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
-		return keys + [label(f"L{x}", (1790 + x * 20, 1035, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3, 4)]
+		return getFooter(670, 168, (1019, 52), 18, "grey", 1822) + [label(f"L{x}", (1810 + x * 20, 1033, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3)]
 
 	def getMenu(self, entries, rows):
 		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1035, 150, 480, 480)) for name, kind in entries]

@@ -30,11 +30,12 @@ from Screens.Screen import Screen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from . import _
+from .DP_KeyStrip import ShowsKeys
 from .DP_SystemInfo import systemInfo
 from .DPH_Common import isServiceAppInstalled, runInThread
 
 
-class DPS_SystemCheck(Screen):
+class DPS_SystemCheck(ShowsKeys, Screen):
 	"""
 	Looks for what keeps DreamPlex from working. OK on a row says what to do
 	and installs a missing package, green installs all of them.
@@ -44,6 +45,7 @@ class DPS_SystemCheck(Screen):
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.initKeys()
 
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{

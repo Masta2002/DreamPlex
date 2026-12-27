@@ -83,7 +83,7 @@ class DPS_ViewMusic(DP_View):
 			self.refresh()
 
 			if self.startWithFilterMode:
-				self.onKey4()
+				self.initFilterMode()
 
 	def onEnter(self):
 		self.endFilterMode()  # before, the keys belong to the filter
