@@ -1952,14 +1952,15 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		@param index: position in the "pixmaps" of the widget in the skin. A
 			skin made before a picture was added has fewer of them
 		"""
-		count = len(getattr(self[name], "iconGlyphs", None) or self[name].pixmaps)
+		widget = self[name]
+		count = len(getattr(widget, "iconGlyphs", None) or getattr(widget, "pixmapfiles", None) or widget.pixmaps)  # OpenViX loads them when the first one is shown
 		if index is not None and index < count:
-			self[name].setPixmapNum(index)
-			self[name].show()
+			widget.setPixmapNum(index)
+			widget.show()
 		else:
 			if value:
 				printl(f"no picture for {name}: {value}", self, "I")
-			self[name].hide()
+			widget.hide()
 
 	def handlePopularityPixmaps(self):
 		# rating is 0-10; the ProgressBar range is 0-100. Multiply before the

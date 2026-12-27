@@ -598,6 +598,17 @@ class TestThePhotos(unittest.TestCase):
 		self.assertEqual(os.listdir(self.folder), [])
 
 
+class TestSigns(unittest.TestCase):
+	"""OpenViX knows only the files until the first picture is shown."""
+
+	def test_how_many_there_are(self):
+		for attributes, isThere in (({"pixmaps": []}, False), ({"pixmaps": [1, 2]}, True), ({"pixmaps": [], "pixmapfiles": ["a.svg", "b.svg"]}, True), ({"pixmaps": [], "iconGlyphs": ["a", "b"]}, True)):
+			widget = mock.Mock(spec=["setPixmapNum", "show", "hide", *attributes], **attributes)
+			view.DP_View.showPixmapNum({"sound": widget}, "sound", 1, "AC3")
+			self.assertEqual(widget.setPixmapNum.mock_calls, [mock.call(1)] if isThere else [], attributes)
+			self.assertEqual((widget.show.called, widget.hide.called), (isThere, not isThere))
+
+
 class TestRatingStars(unittest.TestCase):
 	"""OpenViX refuses the svg of a slider, the picture is set without the skin."""
 
