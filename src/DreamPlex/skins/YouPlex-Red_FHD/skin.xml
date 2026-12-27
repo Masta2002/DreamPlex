@@ -148,10 +148,11 @@
                 <widget source="entryList" render="Listbox" foregroundColorSelected="#00ffffff" position="680,240" size="1160,450" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Red_FHD/selectionbars/SelectionBar_H50x1160.svg" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1">
             <convert type="TemplatedMultiContent">
                 {
-                "template": [ MultiContentEntryText(pos = (0, 0), size = (400, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
-                              MultiContentEntryText(pos = (300, 0), size = (400, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
-                              MultiContentEntryText(pos = (700, 0), size = (400, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 2),
-                              MultiContentEntryText(pos = (1050, 0), size = (400, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3)
+                "template": [ MultiContentEntryText(pos = (46, 0), size = (244, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 0),
+                              MultiContentEntryText(pos = (300, 0), size = (390, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1),
+                              MultiContentEntryText(pos = (700, 0), size = (340, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 2),
+                              MultiContentEntryText(pos = (1050, 0), size = (100, 50), flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3),
+                              MultiContentEntryPixmapAlphaBlend(pos = (0, 8), size = (34, 34), png = 5)
                 ],
                 "fonts": [gFont("youvix-r", 28)],
                 "itemHeight": 50 }

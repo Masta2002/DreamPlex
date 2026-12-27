@@ -168,7 +168,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 
 				elif selection[1] == "DPS_ServerConfig":
 					from .DP_Server import DPS_ServerConfig
-					self.session.openWithCallback(self.onServerAdded, DPS_ServerConfig, None)
+					DPS_ServerConfig.askForKind(self.session, self.onServerAdded)
 
 				elif selection[1] == "DPS_SystemCheck":
 					from .DP_SystemCheck import DPS_SystemCheck
@@ -279,7 +279,9 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 		isMixed = len({x.serverKind.value for x in active}) > 1  # else it is known which one it is
 		for serverConfig in active:
 			kind, name = libraries.NAMES[serverConfig.serverKind.value], serverConfig.name.value
-			entry = (f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name, Plugin.MENU_SERVER, "serverEntry", serverConfig)
+			# the skins choose the picture by this, "serverEntry" is the one of Plex
+			picture = {"plex": "serverEntry"}.get(serverConfig.serverKind.value, f"{serverConfig.serverKind.value}Entry")
+			entry = (f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name, Plugin.MENU_SERVER, picture, serverConfig)
 			self.mainMenuList.append(entry)
 			if serverConfig.autostart.value and allowOverride:
 				self.selectionOverride = entry

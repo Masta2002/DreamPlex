@@ -2424,3 +2424,6 @@ msgstr "Plex-Sender"
 
 msgid "All channels"
 msgstr "Alle Sender"
+
+msgid "Which kind of server do you want to add?"
+msgstr "Welche Art von Server möchtest du hinzufügen?"

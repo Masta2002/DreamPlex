@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License
 from copy import deepcopy
 from os.path import isfile, join
 
-from enigma import eTimer
+from enigma import eTimer, getDesktop
 
 from Components.ActionMap import ActionMap
 from Components.config import config, ConfigBoolean, configfile, ConfigSelection, getConfigListEntry
@@ -37,6 +37,8 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .DP_Config import copyServerEntryConfig, initServerEntryConfig
@@ -58,6 +60,9 @@ GDM_MAX_ATTEMPTS = 10
 
 
 class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
+	"""For skinners: "entryList" has name, address, port or e-mail, active, the settings and the sign of the kind of server (png = 5)."""
+
+	ICONS = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins/default_FHD/icons")
 
 	gdmTimer = None
 	gdmClient = None
@@ -117,6 +122,11 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		self["btn_yellowText"].setText(_("Sync Media"))
 		self["btn_blueText"].setText(_("Discover"))
 
+	def getPicture(self, kind):
+		"""@return: the sign of the kind of server, as large as the skins have the place for it"""
+		size = 34 * getDesktop(0).size().height() // 1080
+		return LoadPixmap(join(self.ICONS, f"server-{kind}.svg"), getDesktop(0), None, size, size)
+
 	def buildEntryList(self):
 		self.myEntryList = []
 
@@ -133,7 +143,7 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 			active = _("yes") if serverConfig.state.value else _("no")
 
-			self.myEntryList.append((name, text1, text2, active, serverConfig))
+			self.myEntryList.append((name, text1, text2, active, serverConfig, self.getPicture(serverConfig.serverKind.value)))
 
 		return self.myEntryList
 
@@ -148,7 +158,7 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		self.close()
 
 	def keyGreen(self):
-		self.session.openWithCallback(self.updateList, DPS_ServerConfig, None)
+		DPS_ServerConfig.askForKind(self.session, self.updateList)
 
 	def keyRed(self):
 		if self.getSelectedServer() is not None:
@@ -274,8 +284,18 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 	footerKeys = ("groups", "ok", "exit")
 
-	def __init__(self, session, entry, data=None, source=None):
-		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy"""
+	@staticmethod
+	def askForKind(session, onClosed):
+		"""A new server: first which kind it is, then its settings."""
+
+		def onKind(choice=None):
+			if choice:
+				session.openWithCallback(onClosed, DPS_ServerConfig, None, kind=choice[1])
+
+		session.openWithCallback(onKind, ChoiceBox, title=_("Which kind of server do you want to add?"), list=[(name, kind) for kind, name in libraries.NAMES.items()])
+
+	def __init__(self, session, entry, data=None, source=None, kind=None):
+		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy, kind the one that was asked for"""
 		Screen.__init__(self, session)
 		self.initKeys()
 
@@ -324,6 +344,9 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 				self.current.port.value = int(data.get("port"))
 				self.current.serverKind.value = data.get("kind", "plex")
 				self.current.secureConnection.value = data.get("isSecure", False)
+			if kind is not None:
+				self.current.serverKind.value = kind
+				self.adaptToKind()
 
 		else:
 			self.newmode = 0

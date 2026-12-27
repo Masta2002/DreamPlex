@@ -47,8 +47,16 @@
     <widget source="global.CurrentTime" render="Label" position="1740,34" size="140,58" zPosition="4" font="OpenSans; 38" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ClockToText">Default</convert>
     </widget>
-    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/dreamplex.svg" zPosition="3" position="1035,150" size="480,480" alphatest="blend">
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/server-plex.svg" zPosition="3" position="1035,150" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">serverEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/server-jellyfin.svg" zPosition="3" position="1035,150" size="480,480" alphatest="blend">
+      <convert type="MenuEntryCompare">jellyfinEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/server-emby.svg" zPosition="3" position="1035,150" size="480,480" alphatest="blend">
+      <convert type="MenuEntryCompare">embyEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/menu_system.svg" zPosition="3" position="1035,150" size="480,480" alphatest="blend">
@@ -135,10 +143,11 @@
     <widget source="entryList" render="Listbox" position="40,200" size="1820,810" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="#00101318" backgroundColorSelected="#00f4f6f9" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{
-				"template": [ MultiContentEntryText(pos = (0, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 0),
-							  MultiContentEntryText(pos = (450, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 1),
-							  MultiContentEntryText(pos = (900, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 2),
-							  MultiContentEntryText(pos = (1350, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 3)
+				"template": [ MultiContentEntryText(pos = (46, 0), size = (374, 40), flags = RT_HALIGN_LEFT, text = 0),
+							  MultiContentEntryText(pos = (430, 0), size = (420, 40), flags = RT_HALIGN_LEFT, text = 1),
+							  MultiContentEntryText(pos = (860, 0), size = (420, 40), flags = RT_HALIGN_LEFT, text = 2),
+							  MultiContentEntryText(pos = (1290, 0), size = (520, 40), flags = RT_HALIGN_LEFT, text = 3),
+							  MultiContentEntryPixmapAlphaBlend(pos = (0, 3), size = (34, 34), png = 5)
 				],
 				"fonts": [gFont("OpenSans", 30)],
 				"itemHeight": 40 }

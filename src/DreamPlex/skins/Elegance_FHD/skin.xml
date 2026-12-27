@@ -55,6 +55,14 @@
       <convert type="MenuEntryCompare">serverEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/server-jellyfin.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
+      <convert type="MenuEntryCompare">jellyfinEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/server-emby.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
+      <convert type="MenuEntryCompare">embyEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/menu_system.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">settingsEntry</convert>
       <convert type="ConditionalShowHide" />
@@ -139,10 +147,11 @@
     <widget source="entryList" render="Listbox" position="40,200" size="1820,810" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="bernstein" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{
-				"template": [ MultiContentEntryText(pos = (0, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 0),
-							  MultiContentEntryText(pos = (450, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 1),
-							  MultiContentEntryText(pos = (900, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 2),
-							  MultiContentEntryText(pos = (1350, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 3)
+				"template": [ MultiContentEntryText(pos = (46, 0), size = (374, 40), flags = RT_HALIGN_LEFT, text = 0),
+							  MultiContentEntryText(pos = (430, 0), size = (420, 40), flags = RT_HALIGN_LEFT, text = 1),
+							  MultiContentEntryText(pos = (860, 0), size = (420, 40), flags = RT_HALIGN_LEFT, text = 2),
+							  MultiContentEntryText(pos = (1290, 0), size = (520, 40), flags = RT_HALIGN_LEFT, text = 3),
+							  MultiContentEntryPixmapAlphaBlend(pos = (0, 3), size = (34, 34), png = 5)
 				],
 				"fonts": [gFont("OpenSans", 30)],
 				"itemHeight": 40 }

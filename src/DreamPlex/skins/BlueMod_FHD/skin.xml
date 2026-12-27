@@ -82,6 +82,14 @@
 			<convert type="MenuEntryCompare">serverEntry</convert>
 			<convert type="ConditionalShowHide" />
 		</widget>
+		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/server-jellyfin.png" zPosition="10" position="1250,150" size="350,350" alphatest="blend" >
+			<convert type="MenuEntryCompare">jellyfinEntry</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/server-emby.png" zPosition="10" position="1250,150" size="350,350" alphatest="blend" >
+			<convert type="MenuEntryCompare">embyEntry</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
 		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/menu_system.png" zPosition="10" position="1250,150" size="350,350" alphatest="blend" >
 			<convert type="MenuEntryCompare">settingsEntry</convert>
 			<convert type="ConditionalShowHide" />
@@ -194,10 +202,11 @@
 		<widget source="entryList" render="Listbox" position="40,180" size="1220,450" zPosition="10" scrollbarMode="showOnDemand" scrollbarSliderBorderWidth="2" scrollbarWidth="10" scrollbarSliderForegroundColor="blue" scrollbarSliderBorderColor="scrollbarcolor" enableWrapAround="1" transparent="1" foregroundColor="grey1" backgroundColor="background"  foregroundColorSelected="white" backgroundColorSelected="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
 			<convert type="TemplatedMultiContent">
 				{
-				"template": [ MultiContentEntryText(pos = (0, 0), size = (380, 40), flags = RT_HALIGN_LEFT, text = 0),
-							  MultiContentEntryText(pos = (375, 0), size = (300, 40), flags = RT_HALIGN_LEFT, text = 1),
-							  MultiContentEntryText(pos = (705, 0), size = (300, 40), flags = RT_HALIGN_LEFT, text = 2),
-							  MultiContentEntryText(pos = (1035, 0), size = (180, 40), flags = RT_HALIGN_LEFT, text = 3)
+				"template": [ MultiContentEntryText(pos = (46, 0), size = (324, 40), flags = RT_HALIGN_LEFT, text = 0),
+							  MultiContentEntryText(pos = (380, 0), size = (320, 40), flags = RT_HALIGN_LEFT, text = 1),
+							  MultiContentEntryText(pos = (710, 0), size = (320, 40), flags = RT_HALIGN_LEFT, text = 2),
+							  MultiContentEntryText(pos = (1040, 0), size = (170, 40), flags = RT_HALIGN_LEFT, text = 3),
+							  MultiContentEntryPixmapAlphaBlend(pos = (0, 3), size = (34, 34), png = 5)
 				],
 				"fonts": [gFont("OpenSans", 27)],
 				"itemHeight": 52 }
@@ -370,6 +379,14 @@
 	<!-- picons -->
 		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/dreamplex.png" zPosition="10" position="50,680" size="350,350" alphatest="blend">
 			<convert type="MenuEntryCompare">serverEntry</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/server-jellyfin.png" zPosition="10" position="50,680" size="350,350" alphatest="blend">
+			<convert type="MenuEntryCompare">jellyfinEntry</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>
+		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/server-emby.png" zPosition="10" position="50,680" size="350,350" alphatest="blend">
+			<convert type="MenuEntryCompare">embyEntry</convert>
 			<convert type="ConditionalShowHide" />
 		</widget>
 		<widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/picons/menu_system.png" zPosition="10" position="50,680" size="350,350" alphatest="blend">
