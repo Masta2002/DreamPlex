@@ -48,7 +48,7 @@ from .DP_Mappings import DPS_Mappings
 from .DP_SignIn import DPS_SignIn, EmbyConnectPin, QuickConnectPin
 from .DP_Users import DPS_Users
 from .DP_ViewFactory import getGuiElements
-from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
+from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, testPlexConnectivity, writeXmlContent
 from .DPH_MediaBrowserFinder import mediaBrowserFinder
 from .DPH_PlexGdm import PlexGdm
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
@@ -347,6 +347,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			if kind is not None:
 				self.current.serverKind.value = kind
 				self.adaptToKind()
+				self.onLayoutFinish.append(self.searchServer)
 
 		else:
 			self.newmode = 0
@@ -368,6 +369,43 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		self.setColorFunctionIcons()
 
 		self.setKeyNames()
+
+	def searchServer(self):
+		"""The address of a new server, if one answers in the local network."""
+		kind = self.current.serverKind.value
+
+		def work():
+			if kind != "plex":
+				return mediaBrowserFinder.search((kind, ))
+			client = PlexGdm()
+			client.discover()
+			return client.getServerList()
+
+		runInThread(work, lambda found, error: self.onServersFound(kind, found or []), screen=self)
+
+	def onServersFound(self, kind, found):
+		if self.current.serverKind.value != kind or self.current.ip.value != self.current.ip.default or self.request is not None:
+			return  # something was entered meanwhile
+		known = {(getIpText(x.ip.value), x.port.value) for x in config.plugins.dreamplex.Entries if x is not self.current and x.connectionType.value == "0"}
+		found = [x for x in found if (x["server"], int(x.get("port") or 0)) not in known]
+		if len(found) > 1 and self.execing:
+			self.session.openWithCallback(self.useFoundServer, ChoiceBox, title=_("Select server"), list=[(f"{x.get('serverName')} ({x['server']}:{x.get('port')})", x) for x in found])
+		elif len(found) == 1:
+			self.useFoundServer(("", found[0]))
+		elif not found:
+			self["help"].setText(_("No server answered the search."))
+
+	def useFoundServer(self, choice=None):
+		if choice:
+			data = choice[1]
+			self.current.ip.value = [int(x) for x in data["server"].split(".")]
+			self.current.port.value = int(data["port"])
+			self.current.secureConnection.value = data.get("isSecure", False)
+			if self.isPlex():  # the others are called like their kind, both name themselves like the computer
+				self.current.name.value = data.get("serverName") or self.current.name.value
+			if self.authenticated:  # else the list is made in a moment
+				self.createSetup()
+			self["help"].setText(_("Found in the home network: %s") % f"{data.get('serverName')} ({data['server']}:{data['port']})")
 
 	def checkForPinUsage(self):
 		self.onShown = []
@@ -754,8 +792,21 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			printl("still asking, leaving ...", self, "D")
 			return
 
-		if not self.isPlex() or self.usesPlexTv():
-			self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=_("How do you want to sign in?"), list=self.getWaysToSignIn())
+		if not self.isPlex():  # all ways need the server
+			library = self.openLibrary()
+			self.ask(lambda: testPlexConnectivity(library.g_host, int(library.serverConfig_port)), lambda isOnline, error: self.onServerTested(library.g_currentServer, isOnline))
+		elif self.usesPlexTv():
+			self.askForWay()
+
+	def onServerTested(self, address, isOnline):
+		self.updateHelp()
+		if isOnline:
+			self.askForWay()
+		else:
+			self.session.open(MessageBox, _("No server answers at %s. Please check the address and the port in these settings.") % address, MessageBox.TYPE_ERROR)
+
+	def askForWay(self):
+		self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=_("How do you want to sign in?"), list=self.getWaysToSignIn())
 
 	def hasPlexTvPassword(self):
 		return bool(self.current.myplexUsername.value and self.current.myplexPassword.value)

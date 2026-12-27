@@ -32,14 +32,14 @@ class MediaBrowserFinder:
 	QUESTIONS = {"jellyfin": b"who is JellyfinServer?", "emby": b"who is EmbyServer?"}
 	SECONDS = 3
 
-	def search(self):
+	def search(self, kinds=tuple(QUESTIONS)):
 		"""Not on the main loop. @return: list of dict with kind, serverName, server and port"""
 		found = {}
-		for kind, question in self.QUESTIONS.items():
+		for kind in kinds:
 			try:
 				with socket(AF_INET, SOCK_DGRAM) as connection:
 					connection.setsockopt(SOL_SOCKET, SO_BROADCAST, 1)
-					connection.sendto(question, ("255.255.255.255", self.PORT))
+					connection.sendto(self.QUESTIONS[kind], ("255.255.255.255", self.PORT))
 					end = monotonic() + self.SECONDS / 2
 					while end > monotonic():
 						connection.settimeout(max(0.05, end - monotonic()))

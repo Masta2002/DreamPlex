@@ -2514,3 +2514,9 @@ msgstr "Version, Autoren und Angaben zum Receiver und zu den Servern."
 
 msgid "Open the libraries of this %s server."
 msgstr "Die Bibliotheken dieses %s-Servers öffnen."
+
+msgid "Found in the home network: %s"
+msgstr "Im Heimnetz gefunden: %s"
+
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Unter %s antwortet kein Server. Bitte die Adresse und den Port in diesen Einstellungen prüfen."
