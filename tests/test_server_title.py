@@ -70,6 +70,16 @@ class TestTheServerInTheTitle(unittest.TestCase):
 		self.setServers(True)
 		self.assertEqual(DPS_ServerMenu.getMenuTitle(menu, []), "Server Menu")
 
+	def test_an_empty_filter_leaves_the_title_of_the_menu(self):
+		menu = mock.Mock(menuStep=2, g_serverDataMenu=[("All", )])
+		menu.getMenuTitle = lambda entries: f"step {menu.menuStep}"
+		DPS_ServerMenu.onFilterDataReady(menu, [], None)
+		menu.setTitle.assert_called_once_with("step 1")
+		menu = mock.Mock(menuStep=2, g_serverDataMenu=[("All", )])
+		menu.getMenuTitle = lambda entries: f"step {menu.menuStep}"
+		DPS_ServerMenu.onServerDataReady(menu, [], None)
+		menu.setTitle.assert_called_once_with("step 1")
+
 	def test_each_skin_has_a_place_for_it(self):
 		folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "skins")
 		for skin in os.listdir(folder):

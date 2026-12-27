@@ -568,7 +568,6 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 			return
 
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(serverData or self.g_serverDataMenu or []))
 
 		if self.g_serverConfig.myplexHomeUsers.value and self.g_serverConfig.myplexCurrentHomeUser.value == "":
 			# known since the first sign-in, which can have been this one
@@ -584,6 +583,7 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 				self.menuStep -= 1
 		else:
 			self.showLibraries(serverData)
+		self.setTitle(self.getMenuTitle(serverData or self.g_serverDataMenu or []))
 
 		if initialLoad:
 			self.finishInitialData()
@@ -623,7 +623,6 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 
 	def onFilterDataReady(self, menuData, error):
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(menuData or self.g_serverDataMenu or []))
 
 		if error is not None:
 			printl(f"error while loading filter data: {error}", self, "E")
@@ -640,6 +639,7 @@ class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu,
 			self["menu"].setIndex(names.index(lastUsed) if lastUsed in names else 0)
 			self.g_serverDataMenu = menuData  # lets save the menu to call it when cancel is pressed
 			self.refreshMenu()
+		self.setTitle(self.getMenuTitle(self.g_serverDataMenu or []))  # after the step back from an empty one
 
 	def showNoDataMessage(self):
 		self.session.open(MessageBox, f"\n{self.plexInstance.getLastErrorMessage()}", MessageBox.TYPE_INFO)
