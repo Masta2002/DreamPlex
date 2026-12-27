@@ -37,7 +37,7 @@ except ImportError:  # only openATV has it
 	QRCode = None
 
 from . import _
-from .__common__ import getPlexHeader, getSslContext, getUUID, printl2 as printl, runInThread
+from .DPH_Common import getPlexHeader, getSslContext, getUUID, printl2 as printl, runInThread
 
 
 class PlexTvPin:

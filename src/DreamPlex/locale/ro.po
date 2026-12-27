@@ -1,0 +1,2123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Token de acces (opțional)"
+
+msgid " > Autostart"
+msgstr " > Pornire automată"
+
+msgid " > Connection Type"
+msgstr " > Tip conexiune"
+
+msgid " > Local Authentication"
+msgstr " > Autentificare locală"
+
+msgid " > Name"
+msgstr " > Nume"
+
+msgid " > Playback Type"
+msgstr " > Tip redare"
+
+msgid " > Secure connection (https)"
+msgstr " > Conexiune securizată (https)"
+
+msgid " > State"
+msgstr " > Stare"
+
+msgid " > Sync Movies Media"
+msgstr " > Sincronizează filmele"
+
+msgid " > Sync Music Media"
+msgstr " > Sincronizează muzica"
+
+msgid " > Sync Shows Media"
+msgstr " > Sincronizează serialele"
+
+msgid " > Trailer"
+msgstr " > Trailer"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Folosește Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Întreabă utilizatorul la pornire"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Convertește sunetul DTS și TrueHD în AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Redenumește subtitrările în modul local direct"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> Adresa MAC (12 caractere fără separator), doar pentru WoL"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Durata segmentului în secunde"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN pentru setări"
+
+msgid " >> Target subtitle language"
+msgstr " >> Limba subtitrărilor"
+
+msgid " >> Transcoding quality"
+msgstr " >> Calitatea transcodării"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Codec video la transcodare"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Protejează setările cu PIN"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Folosește transcoderul universal"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Timp de așteptare a serverului (max. 180 de secunde), doar pentru WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> Utilizatori Home plex.tv"
+
+msgid " >> plex.tv Password"
+msgstr " >> Parolă plex.tv"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> Protecție PIN plex.tv"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> PIN plex.tv"
+
+msgid " >> plex.tv Token"
+msgstr " >> Token plex.tv"
+
+msgid " >> plex.tv Username"
+msgstr " >> Nume utilizator plex.tv"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d episod"
+msgstr[1] "%d episoade"
+msgstr[2] "%d de episoade"
+
+msgid "%d minutes"
+msgstr "%d min"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d sezon"
+msgstr[1] "%d sezoane"
+msgstr[2] "%d de sezoane"
+
+msgid "%d seconds"
+msgstr "%d sec"
+
+msgid "%s - Season %s"
+msgstr "%s - Sezonul %s"
+
+msgid "%s trailer"
+msgstr "%s trailer"
+
+msgid "%s: %d new pictures"
+msgstr "%s: imagini noi: %d"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: imagini noi: %d, eșuate: %d"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: cont la plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: conexiune la server"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 min"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % este cât de mare încape."
+
+msgid "<unknown>"
+msgstr "<necunoscut>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Activează controlul la distanță"
+
+msgid "> Always show the whole picture"
+msgstr "> Arată mereu imaginea întreagă"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Aranjează meniul unui server"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Pista audio în limba receiverului"
+
+msgid "> Banner with suggestions"
+msgstr "> Banner cu sugestii"
+
+msgid "> Boxname"
+msgstr "> Nume receiver"
+
+msgid "> Cache Folder Path"
+msgstr "> Dosar cache"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Culorile imaginii: detalii cu coperte"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Culorile imaginii: imagine mare cu coperte"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Culorile imaginii: pagina unui titlu"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Culorile imaginii: perete de postere"
+
+msgid "> Config Folder Path"
+msgstr "> Dosar configurare"
+
+msgid "> Countdown to the next title"
+msgstr "> Numărătoare inversă până la titlul următor"
+
+msgid "> Cover while music is playing"
+msgstr "> Coperta în timpul redării muzicii"
+
+msgid "> Debug Mode"
+msgstr "> Mod depanare"
+
+msgid "> Default View for Movies"
+msgstr "> Vizualizare implicită pentru filme"
+
+msgid "> Default View for Music"
+msgstr "> Vizualizare implicită pentru muzică"
+
+msgid "> Default View for Shows"
+msgstr "> Vizualizare implicită pentru seriale"
+
+msgid "> Default View for mixed content"
+msgstr "> Vizualizare implicită pentru conținut mixt"
+
+msgid "> Detail type for additional data"
+msgstr "> Tipul datelor suplimentare"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex pe afișajul receiverului"
+
+msgid "> Exit function in Player"
+msgstr "> Funcția tastei EXIT în player"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Încarcă în fundal imaginile titlurilor noi"
+
+msgid "> Media Folder Path"
+msgstr "> Dosar media"
+
+msgid "> Menus as a list on the left"
+msgstr "> Meniuri ca listă în stânga"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Meniuri 3D la filmele 3D"
+
+msgid "> Player Temp Path"
+msgstr "> Dosar temporar player"
+
+msgid "> Player for streams"
+msgstr "> Player pentru stream-uri"
+
+msgid "> Remember the last use of a library"
+msgstr "> Reține ultima folosire a unei biblioteci"
+
+msgid "> Remote Player Port"
+msgstr "> Port control la distanță"
+
+msgid "> Screen saver in the menus"
+msgstr "> Economizor de ecran în meniuri"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Caută și folosește subtitrări forțate"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Arată fundalurile ca video"
+
+msgid "> Show Filter for Section"
+msgstr "> Arată filtrul pentru secțiuni"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Arată posterul playerului pe LCD extern"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Arată pluginul în meniul principal"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Arată pluginul în extensii (tasta albastră)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Arată pluginul în lista de pluginuri"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Arată numărul de văzute/nevăzute la seriale"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Arată date suplimentare pentru secțiunile plex.tv"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Arată TV live în liste în loc de fundaluri"
+
+msgid "> Similar titles after a film"
+msgstr "> Titluri similare după un film"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Mărimea copertelor în peretele de postere"
+
+msgid "> Skip the credits"
+msgstr "> Sari peste genericul final"
+
+msgid "> Skip the intro"
+msgstr "> Sari peste intro"
+
+msgid "> Start with Filtermode"
+msgstr "> Pornește cu modul filtru"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Oprește TV live la pornire"
+
+msgid "> Summarize Sections"
+msgstr "> Grupează secțiunile"
+
+msgid "> Summarize Servers"
+msgstr "> Grupează serverele"
+
+msgid "> Use Cache for Sections"
+msgstr "> Folosește cache pentru secțiuni"
+
+msgid "> Use Picture Cache"
+msgstr "> Folosește cache pentru imagini"
+
+msgid "> Use fastScroll as default"
+msgstr "> Derulare rapidă implicită"
+
+msgid "> Used Skin"
+msgstr "> Skin folosit"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Ocolire prin plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Scrie fișier de depanare"
+
+msgid ">> Alignment of the times"
+msgstr ">> Alinierea timpilor"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Culoarea barei de progres"
+
+msgid ">> Font size on the display"
+msgstr ">> Mărimea fontului pe afișaj"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Cadrul barei de progres"
+
+msgid ">> How often a title scrolls"
+msgstr ">> De câte ori derulează un titlu"
+
+msgid ">> Kind of picture"
+msgstr ">> Tipul imaginii"
+
+msgid ">> Lines between the times"
+msgstr ">> Linii între timpi"
+
+msgid ">> Log Folder Path"
+msgstr ">> Dosar jurnal"
+
+msgid ">> Long titles on the display"
+msgstr ">> Titluri lungi pe afișaj"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Mărimea maximă a fișierului jurnal"
+
+msgid ">> Names above the times"
+msgstr ">> Denumiri deasupra timpilor"
+
+msgid ">> Older log files to keep"
+msgstr ">> Fișiere jurnal vechi de păstrat"
+
+msgid ">> On the right, line %d"
+msgstr ">> În dreapta, linia %d"
+
+msgid ">> Own folder"
+msgstr ">> Dosar propriu"
+
+msgid ">> Picture on the display"
+msgstr ">> Imaginea de pe afișaj"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Redă coloana sonoră la seriale"
+
+msgid ">> Size of line %d"
+msgstr ">> Mărimea liniei %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Timpi cu secunde"
+
+msgid ">> While live TV is running"
+msgstr ">> Cât timp rulează TV live"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Fără bibliotecile ascunse"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Aici se creează un nou dreamplex.log la fiecare pornire. /tmp se află în memorie și este gol după o repornire."
+
+msgid "A new file is started when this size is reached."
+msgstr "Când se atinge această mărime, se începe un fișier nou."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Un text mic deasupra fiecărei linii, de ex. Rămas."
+
+msgid "Abort"
+msgstr "Abandonează"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Permite controlul din orice aplicație cu funcție de telecomandă pentru Plex."
+
+msgid "Active"
+msgstr "Activ"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Add Entry"
+msgstr "Adaugă intrare"
+
+msgid "Add User"
+msgstr "Adaugă utilizator"
+
+msgid "Adding new mapping was not completed"
+msgstr "Adăugarea noii asocieri nu a fost finalizată"
+
+msgid "Adding new user was not completed"
+msgstr "Adăugarea noului utilizator nu a fost finalizată"
+
+msgid "Albums"
+msgstr "Albume"
+
+msgid "All"
+msgstr "Toate"
+
+msgid "All Artists"
+msgstr "Toți artiștii"
+
+msgid "All Movies"
+msgstr "Toate filmele"
+
+msgid "All Shows"
+msgstr "Toate serialele"
+
+msgid "All episodes"
+msgstr "Toate episoadele"
+
+msgid "Always show the whole picture"
+msgstr "Arată mereu imaginea întreagă"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Anunță titlul următor la genericul final sau la sfârșit. Doar dacă titlurile sunt redate unul după altul."
+
+msgid "Arrange the libraries"
+msgstr "Aranjează bibliotecile"
+
+msgid "Artists"
+msgstr "Artiști"
+
+msgid "Ask for pin?"
+msgstr "Se cere PIN-ul?"
+
+msgid "Aspect Ratio:"
+msgstr "Format imagine:"
+
+msgid "Audio Channels:"
+msgstr "Canale audio:"
+
+msgid "Audio Codec:"
+msgstr "Codec audio:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Funcții audio\n\nRețineți că schimbarea limbii aici are efect doar dacă transcodarea este activată!"
+
+msgid "Audio tracks"
+msgstr "Piste audio"
+
+msgid "Audio:"
+msgstr "Audio:"
+
+msgid "Authors"
+msgstr "Autori"
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Backdrop"
+msgstr "Fundal"
+
+msgid "Backdrop %d of %d"
+msgstr "Fundal %d din %d"
+
+msgid "Backdrop videos"
+msgstr "Fundaluri video"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Fără acesta nu se pot crea fundaluri video."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Fără acesta nu se pot afișa fundaluri video."
+
+msgid "Backdrops"
+msgstr "Fundaluri"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Fundaluri cu %dx%d: %d"
+
+msgid "Background"
+msgstr "Fundal"
+
+msgid "Background picture"
+msgstr "Imagine de fundal"
+
+msgid "Banners"
+msgstr "Bannere"
+
+msgid "Behind the scenes"
+msgstr "Din culise"
+
+msgid "Bitrate:"
+msgstr "Rată de biți:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Benzi negre în loc de o imagine deformată sau tăiată cât timp playerul este deschis, indiferent de setarea pentru TV."
+
+msgid "By Actor"
+msgstr "După actor"
+
+msgid "By Age Rating"
+msgstr "După limita de vârstă"
+
+msgid "By Album"
+msgstr "După album"
+
+msgid "By Collection"
+msgstr "După colecție"
+
+msgid "By Content Rating"
+msgstr "După clasificare"
+
+msgid "By Country"
+msgstr "După țară"
+
+msgid "By Decade"
+msgstr "După deceniu"
+
+msgid "By Director"
+msgstr "După regizor"
+
+msgid "By Edition"
+msgstr "După ediție"
+
+msgid "By First Letter"
+msgstr "După prima literă"
+
+msgid "By Folder"
+msgstr "După dosar"
+
+msgid "By Genre"
+msgstr "După gen"
+
+msgid "By Rating"
+msgstr "După evaluare"
+
+msgid "By Resolution"
+msgstr "După rezoluție"
+
+msgid "By Starring Actor"
+msgstr "După actorul principal"
+
+msgid "By Studio"
+msgstr "După studio"
+
+msgid "By Year"
+msgstr "După an"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Le numără și le afișează la seriale."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Crearea fundalurilor video nu poate porni, deoarece o sincronizare este încă în curs."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Sincronizarea nu poate porni, deoarece încă se creează fundaluri video."
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Cancelled!"
+msgstr "Anulat!"
+
+msgid "Cast"
+msgstr "Distribuție"
+
+msgid "Cast:"
+msgstr "Distribuție:"
+
+msgid "Cast: %s"
+msgstr "Distribuție: %s"
+
+msgid "Change the port to your needs."
+msgstr "Schimbați portul dacă este nevoie."
+
+msgid "Chapter %d"
+msgstr "Capitolul %d"
+
+msgid "Chapters"
+msgstr "Capitole"
+
+msgid "Choose the audio track"
+msgstr "Alege pista audio"
+
+msgid "Choose the subtitles"
+msgstr "Alege subtitrările"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Close DreamPlex"
+msgstr "Închide DreamPlex"
+
+msgid "Collections"
+msgstr "Colecții"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Utilizatorul confirmat de Plex a fost configurat!"
+
+msgid "Connection"
+msgstr "Conexiune"
+
+msgid "Connection Settings"
+msgstr "Setări conexiune"
+
+msgid "Continue Watching"
+msgstr "Continuă vizionarea"
+
+msgid "Continue watching"
+msgstr "Continuă vizionarea"
+
+msgid "Contributors"
+msgstr "Colaboratori"
+
+msgid "Converted streams (HLS)"
+msgstr "Stream-uri convertite (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "plex.tv nu a putut fi accesat:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "plex.tv nu a putut fi accesat:\n%s\n\nSfat: folosiți în schimb o conexiune IP cu un token de acces."
+
+msgid "Current User:"
+msgstr "Utilizator curent:"
+
+msgid "Currently Enabled"
+msgstr "Activat în prezent"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date added"
+msgstr "Data adăugării"
+
+msgid "Date and time"
+msgstr "Data și ora"
+
+msgid "Date of release, newest first"
+msgstr "Data lansării, cele mai noi întâi"
+
+msgid "Date of release, oldest first"
+msgstr "Data lansării, cele mai vechi întâi"
+
+msgid "Debug Settings"
+msgstr "Setări depanare"
+
+msgid "Default"
+msgstr "Implicit"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Delete Entry"
+msgstr "Șterge intrarea"
+
+msgid "Delete User"
+msgstr "Șterge utilizatorul"
+
+msgid "Delete stored pictures"
+msgstr "Șterge imaginile salvate"
+
+msgid "Deleted scene"
+msgstr "Scenă eliminată"
+
+msgid "Description and cast"
+msgstr "Descriere și distribuție"
+
+msgid "Details with covers"
+msgstr "Detalii cu coperte"
+
+msgid "Direct Local"
+msgstr "Local direct"
+
+msgid "Director"
+msgstr "Regizor"
+
+msgid "Director:"
+msgstr "Regizor:"
+
+msgid "Director: %s"
+msgstr "Regizor: %s"
+
+msgid "Directory:"
+msgstr "Dosar:"
+
+msgid "Discover"
+msgstr "Caută"
+
+msgid "Display Settings"
+msgstr "Setări afișaj"
+
+msgid "Done"
+msgstr "Progres"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. de stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex nu poate scrie în %s. Alegeți alt dosar în setări."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "DreamPlex trebuie redeschis pentru aceste setări:\n\n%s\n\nÎl redeschideți acum?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Sincronizarea media s-a încheiat!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Crearea fundalurilor video s-a încheiat!\n"
+
+msgid "Duration"
+msgstr "Durată"
+
+msgid "Edit User"
+msgstr "Editează utilizatorul"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Activați doar dacă este nevoie. Încetinește mult pluginul."
+
+msgid "Ends at"
+msgstr "Se termină la"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Introduceți numele receiverului, de ex. Sufragerie."
+
+msgid "Enter the pin here:"
+msgstr "Introduceți PIN-ul aici:"
+
+msgid "Enter the username here:"
+msgstr "Introduceți numele de utilizator aici:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Deschide automat acest server la pornire."
+
+msgid "Episodes"
+msgstr "Episoade"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Eroare!\nMesaj de eroare: %s\nApăsați EXIT pentru a închide."
+
+msgid "Error:"
+msgstr "Eroare:"
+
+msgid "Error: "
+msgstr "Eroare: "
+
+msgid "Everything is fine."
+msgstr "Totul este în regulă."
+
+msgid "Extras"
+msgstr "Extra"
+
+msgid "Extras and trailers"
+msgstr "Extra și trailere"
+
+msgid "Featurette"
+msgstr "Scurt documentar"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Se încarcă toate datele bibliotecilor. Poate dura ceva timp ..."
+
+msgid "File:"
+msgstr "Fișier:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Se completează automat după o autentificare reușită. Puteți introduce aici și un token emis în altă parte. Lăsați câmpul gol pentru a forța o nouă autentificare cu numele de utilizator și parola de mai sus."
+
+msgid "Films have no picture without it."
+msgstr "Fără aceasta filmele nu au imagine."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Fără acesta nu pot fi redate filmele convertite de server."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Încheiat: imagini noi: %d, eșuate: %d."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Încheiat: videoclipuri noi: %d, eșuate: %d."
+
+msgid "Finishes at:"
+msgstr "Se termină la:"
+
+msgid "Folder for pictures"
+msgstr "Dosar pentru imagini"
+
+msgid "Folder for settings"
+msgstr "Dosar pentru setări"
+
+msgid "Folder for the cache"
+msgstr "Dosar pentru cache"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Dosar pentru jurnalele enigma2"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Dosar pe server, de ex. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Pentru programe precum lcd4linux: posterul titlului redat se află în /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Pentru televizoare și receivere fără DTS. Serverul convertește doar sunetul și lasă imaginea neschimbată. Cu ServiceApp și exteplayer3, conversia o face receiverul."
+
+msgid "Framerate:"
+msgstr "Cadre/s:"
+
+msgid "Free"
+msgstr "Liber"
+
+msgid "Free space for pictures"
+msgstr "Spațiu liber pentru imagini"
+
+msgid "General Settings"
+msgstr "Setări generale"
+
+msgid "Genre:"
+msgstr "Gen:"
+
+msgid "Go to a time"
+msgstr "Sari la un moment"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (compatibil)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 funcționează peste tot. HEVC/H.265 înjumătățește rata de biți, dar serverul trebuie să aibă Plex Pass și codare hardware activată ('Enable HEVC video encoding' în setările transcoderului, indisponibil pe AMD). Dacă nu poate, serverul revine la H.264 fără avertizare."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (experimental)"
+
+msgid "HTTP redirect error: %s"
+msgstr "Eroare de redirecționare HTTP: %s"
+
+msgid "HTTP response error: %s"
+msgstr "Eroare de răspuns HTTP: %s"
+
+msgid "Hide the lyrics"
+msgstr "Ascunde versurile"
+
+msgid "Home Users"
+msgstr "Utilizatori Home"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Dacă un server nu poate fi accesat din exterior. Lent, serverul trebuie să micșoreze imaginea. Doar pentru servere plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Dacă serverele nu sunt grupate, aici puteți adăuga informații suplimentare pentru o mai bună orientare."
+
+msgid "Image"
+msgstr "Imagine"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "În liste apar doar ora și data, pentru celelalte trebuie să fie redat un titlu."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "În meniul unui server: ce ați început și ce este nou. Pentru meniurile din stânga și pentru skinurile Carousel și Glass."
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr "Bară info"
+
+msgid "Initiate Library refresh"
+msgstr "Actualizează biblioteca"
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "Install from the feed"
+msgstr "Instalează din feed"
+
+msgid "Install it from the feed now?"
+msgstr "Îl instalați acum din feed?"
+
+msgid "Install the package %s from the feed."
+msgstr "Instalați pachetul %s din feed."
+
+msgid "Interview"
+msgstr "Interviu"
+
+msgid "Invalid Location"
+msgstr "Locație nevalidă"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Este ales ca player, dar nu este instalat. Instalați pachetul %s din feed sau alegeți alt player în setări."
+
+msgid "It is not on the watchlist any more."
+msgstr "Nu mai este în lista de urmărit."
+
+msgid "It is on the watchlist now."
+msgstr "Acum este în lista de urmărit."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Tastele 0 - 9: următoarea intrare cu această literă"
+
+msgid "Large picture with covers"
+msgstr "Imagine mare cu coperte"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Textul mai mare lasă mai puțin loc pentru imagine."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Lăsați gol numele de utilizator sau parola pentru autentificare cu un cod: apăsați tasta albastră, apoi introduceți codul la plex.tv/link."
+
+msgid "Length"
+msgstr "Durată"
+
+msgid "Library for backdrop videos"
+msgstr "Bibliotecă pentru fundaluri video"
+
+msgid "List"
+msgstr "Listă"
+
+msgid "Lists of the libraries"
+msgstr "Listele bibliotecilor"
+
+msgid "Live TV"
+msgstr "TV live"
+
+msgid "Load the pictures and details of this title"
+msgstr "Încarcă imaginile și detaliile acestui titlu"
+
+msgid "Loading..."
+msgstr "Se încarcă..."
+
+msgid "Log file"
+msgstr "Fișier jurnal"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: copiază intrarea"
+
+msgid "Main Menu"
+msgstr "Meniu principal"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Meniul principal și meniul serverului, în locul modului în care le arată skinul."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Asocierea a fost adăugată.\n\nCale pe server: %s\nCale locală: %s"
+
+msgid "Mappings"
+msgstr "Asocieri"
+
+msgid "Mark media unwatched"
+msgstr "Marchează ca nevăzut"
+
+msgid "Mark media watched"
+msgstr "Marchează ca văzut"
+
+msgid "Media Functions"
+msgstr "Funcții media"
+
+msgid "Media sync"
+msgstr "Sincronizare media"
+
+msgid "Medias:"
+msgstr "Media:"
+
+msgid "Menu of the title"
+msgstr "Meniul titlului"
+
+msgid "Menus in 3D, side by side"
+msgstr "Meniuri 3D, alăturate"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Meniuri 3D, suprapuse"
+
+msgid "Menus normal"
+msgstr "Meniuri normale"
+
+msgid "Mixed"
+msgstr "Mixt"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Supraveghează redarea și activează automat subtitrările dacă este nevoie. Mai întâi trebuie să activați subtitrările cu tasta 'Text'."
+
+msgid "More filters..."
+msgstr "Mai multe filtre..."
+
+msgid "Move down"
+msgstr "Mută în jos"
+
+msgid "Move up"
+msgstr "Mută în sus"
+
+msgid "Movies"
+msgstr "Filme"
+
+msgid "Music"
+msgstr "Muzică"
+
+msgid "My rating: %s"
+msgstr "Evaluarea mea: %s"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Nume                                         IP/plex.tv                                            Port/E-mail                                       Activ"
+
+msgid "Name:"
+msgstr "Nume:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Necesar dacă în setările serverului conexiunile securizate sunt obligatorii."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Necesită pluginul HLS al GStreamer, verificarea sistemului îl caută."
+
+msgid "New"
+msgstr "Nou"
+
+msgid "New code"
+msgstr "Cod nou"
+
+msgid "Next page"
+msgstr "Pagina următoare"
+
+msgid "Next page or entry"
+msgstr "Pagina sau intrarea următoare"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Titlul următor în %d s: OK acum, EXIT nu"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Lipsește tokenul de acces! Verificați conexiunea plex.tv și starea Plex Pass."
+
+msgid "No data in this section!"
+msgstr "Nu există date în această secțiune!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Nu s-au găsit materiale extra ...\n\nApăsați EXIT pentru a reveni."
+
+msgid "No rating"
+msgstr "Fără evaluare"
+
+msgid "No server answered the search."
+msgstr "Niciun server nu a răspuns la căutare."
+
+msgid "No subtitles found: %s"
+msgstr "Nu s-au găsit subtitrări: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Nu încarcă informații suplimentare în liste, pentru o derulare mai rapidă."
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Not all files could be deleted."
+msgstr "Nu toate fișierele au putut fi șterse."
+
+msgid "Nothing"
+msgstr "Nimic"
+
+msgid "Nothing is on the watchlist."
+msgstr "Lista de urmărit este goală."
+
+msgid "Nothing to do here."
+msgstr "Nu este nimic de făcut aici."
+
+msgid "Nothing was found."
+msgstr "Nu s-a găsit nimic."
+
+msgid "OK: skip the credits"
+msgstr "OK: sari peste genericul final"
+
+msgid "OK: skip the intro"
+msgstr "OK: sari peste intro"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Lista de pluginuri, extensiile sau meniul principal: una dintre ele rămâne mereu activată."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Lista de pluginuri, extensiile sau meniul principal: una dintre ele trebuie să rămână activată, altfel DreamPlex nu ar mai putea fi deschis."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Spațiu liber: doar %s. Ștergeți imaginile salvate sau alegeți alt dosar."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Doar dacă serverul l-a găsit, pentru aceasta este nevoie de Plex Pass."
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Deschideți plex.tv/link pe telefon sau PC, autentificați-vă și introduceți acest cod:"
+
+msgid "Open the selected entry"
+msgstr "Deschide intrarea selectată"
+
+msgid "Open the title in the banner"
+msgstr "Deschide titlul din banner"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Deschide o bibliotecă cu vizualizarea, filtrul și titlul folosite ultima dată."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Ordinea meniului - OK arată sau ascunde"
+
+msgid "Other functions of the colour keys"
+msgstr "Alte funcții ale tastelor colorate"
+
+msgid "Other view"
+msgstr "Altă vizualizare"
+
+msgid "Own folder"
+msgstr "Dosar propriu"
+
+msgid "Pages:"
+msgstr "Pagini:"
+
+msgid "Partly watched"
+msgstr "Văzut parțial"
+
+msgid "Path Settings"
+msgstr "Setări dosare"
+
+msgid "Path selector"
+msgstr "Selectare dosar"
+
+msgid "Picture as set for TV"
+msgstr "Imagine ca la TV"
+
+msgid "Picture output of GStreamer"
+msgstr "Ieșirea video a GStreamer"
+
+msgid "Pictures"
+msgstr "Imagini"
+
+msgid "Pincode for changing settings"
+msgstr "PIN pentru modificarea setărilor"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN pentru revenirea de la un utilizator Home."
+
+msgid "Play"
+msgstr "Redă"
+
+msgid "Play from the beginning"
+msgstr "Redă de la început"
+
+msgid "Play this list in random order"
+msgstr "Redă această listă în ordine aleatorie"
+
+msgid "Play with another player"
+msgstr "Redă cu alt player"
+
+msgid "Playback Settings"
+msgstr "Setări redare"
+
+msgid "Played"
+msgstr "Redat"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Player Settings"
+msgstr "Setări player"
+
+msgid "Playlists"
+msgstr "Playlisturi"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Redă stream-urile cu playerul ales. Pentru un singur titlu, alegerea se face din meniu."
+
+msgid "Plays tv show themes automatically."
+msgstr "Redă automat coloana sonoră a serialelor."
+
+msgid "Please choose a title with a file first."
+msgstr "Alegeți mai întâi un titlu cu fișier."
+
+msgid "Please enter the pincode!"
+msgstr "Introduceți PIN-ul!"
+
+msgid "Please enter your search string: "
+msgstr "Introduceți textul căutat: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Rulați mai întâi sincronizarea media din meniul unui server. Aceasta încarcă imaginile la mărimea necesară, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Setări Plex"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Serverul Plex pare să fie offline. Verificați setările sau conexiunea!\n Reîncercați?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Serverul Plex pare să fie offline. Îl porniți prin Wake on LAN?\n\nRețineți:\nDacă alegeți Da, se așteaptă pornirea serverului timp de %s sec, conform setărilor."
+
+msgid "Port / e-mail"
+msgstr "Port / e-mail"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Poster wall"
+msgstr "Perete de postere"
+
+msgid "Posters"
+msgstr "Postere"
+
+msgid "Press OK to choose the folder."
+msgstr "Apăsați OK pentru a alege dosarul."
+
+msgid "Previous page"
+msgstr "Pagina anterioară"
+
+msgid "Previous page or entry"
+msgstr "Pagina sau intrarea anterioară"
+
+msgid "Problem"
+msgstr "Problemă"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Probleme: %d. OK arată ce este de făcut, tasta verde instalează ce lipsește."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Probleme: %d. OK arată ce este de făcut."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "Proces abandonat.\nApăsați EXIT pentru a închide."
+
+msgid "Programs for backdrop videos"
+msgstr "Programe pentru fundaluri video"
+
+msgid "Project page and help"
+msgstr "Pagina proiectului și ajutor"
+
+msgid "Python library for pictures"
+msgstr "Bibliotecă Python pentru imagini"
+
+msgid "Random"
+msgstr "Aleatoriu"
+
+msgid "Rate"
+msgstr "Evaluează"
+
+msgid "Rating"
+msgstr "Evaluare"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Evaluare, subtitrări, listă de urmărit"
+
+msgid "Really close without saving settings?"
+msgstr "Sigur închideți fără a salva setările?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Sigur ștergeți acest server?"
+
+msgid "Receiver"
+msgstr "Receiver"
+
+msgid "Recently Added"
+msgstr "Adăugate recent"
+
+msgid "Recently Aired"
+msgstr "Difuzate recent"
+
+msgid "Recently Released"
+msgstr "Lansate recent"
+
+msgid "Recently Viewed"
+msgstr "Văzute recent"
+
+msgid "Recently Viewed Episodes"
+msgstr "Episoade văzute recent"
+
+msgid "Recently Viewed Shows"
+msgstr "Seriale văzute recent"
+
+msgid "Recently watched"
+msgstr "Văzute recent"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Recunoscut după numele fișierului, de ex. 3D.HSBS. Televizorul trebuie trecut separat pe 3D."
+
+msgid "Reconnecting to background task ..."
+msgstr "Reconectare la procesul din fundal ..."
+
+msgid "Remaining"
+msgstr "Rămas"
+
+msgid "Remote Settings"
+msgstr "Control la distanță"
+
+msgid "Remote control"
+msgstr "Control la distanță"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Redenumește automat numefișier.eng.srt în numefișier.srt, pentru ca enigma2 să îl poată citi."
+
+msgid "Resolution:"
+msgstr "Rezoluție:"
+
+msgid "Resume at %s"
+msgstr "Reia de la %s"
+
+msgid "Runtime:"
+msgstr "Durată:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Aceleași rate de biți ca la H.264, dar o imagine mai mare la fiecare treaptă, deoarece HEVC are nevoie de o rată de biți mult mai mică pentru aceeași calitate. 1440p și 2160p solicită mult serverul și merită doar cu o sursă la acea rezoluție."
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Salvează în cache răspunsurile serverului Plex, pentru ceva mai multă viteză."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Scanați codul QR cu telefonul sau deschideți plex.tv/link, autentificați-vă și introduceți acest cod:"
+
+msgid "Scene"
+msgstr "Scenă"
+
+msgid "Scroll the description down"
+msgstr "Derulează descrierea în jos"
+
+msgid "Scroll the description up"
+msgstr "Derulează descrierea în sus"
+
+msgid "Search Albums..."
+msgstr "Caută albume..."
+
+msgid "Search Artists..."
+msgstr "Caută artiști..."
+
+msgid "Search Episodes..."
+msgstr "Caută episoade..."
+
+msgid "Search Shows..."
+msgstr "Caută seriale..."
+
+msgid "Search Tracks..."
+msgstr "Caută piese..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Caută un trailer pe YouTube"
+
+msgid "Search everywhere"
+msgstr "Caută peste tot"
+
+msgid "Search in another language"
+msgstr "Caută în altă limbă"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Text de eliminat din numele fișierului srt."
+
+msgid "Search subtitles online"
+msgstr "Caută subtitrări online"
+
+msgid "Search..."
+msgstr "Caută..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Se caută pe YouTube: %s"
+
+msgid "Season"
+msgstr "Sezon"
+
+msgid "Seasons"
+msgstr "Sezoane"
+
+msgid "Seasons:"
+msgstr "Sezoane:"
+
+msgid "Seen:"
+msgstr "Văzute:"
+
+msgid "Select media to play"
+msgstr "Selectați media de redat"
+
+msgid "Select plex folder"
+msgstr "Selectați dosarul Plex"
+
+msgid "Select server"
+msgstr "Selectați serverul"
+
+msgid "Select your type how the box is reachable."
+msgstr "Selectați modul în care poate fi accesat serverul."
+
+msgid "Series"
+msgstr "Seriale"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Server %s"
+msgstr "Server %s"
+
+msgid "Server Config"
+msgstr "Configurare server"
+
+msgid "Server List:"
+msgstr "Listă servere:"
+
+msgid "Server Menu"
+msgstr "Meniu server"
+
+msgid "Server Menu (internet)"
+msgstr "Meniu server (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Meniu server (rețea locală)"
+
+msgid "Server Settings"
+msgstr "Setări server"
+
+msgid "Server Syncer"
+msgstr "Sincronizare server"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp este folosit doar după repornirea interfeței. O reporniți acum?"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Short film"
+msgstr "Scurtmetraj"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Arată filtre suplimentare într-un pas de meniu separat, de ex. On Deck"
+
+msgid "Show only one letter"
+msgstr "Arată o singură literă"
+
+msgid "Show the lyrics"
+msgstr "Arată versurile"
+
+msgid "Shows"
+msgstr "Seriale"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Arată TV live în timp ce răsfoiți bibliotecile."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Arată coperta, piesa, artistul și albumul. Fără această opțiune ecranul rămâne negru."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Arată lista utilizatorilor la deschiderea acestui server. Fără o alegere, serverul nu se deschide."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Arată titlul selectat și ce se redă, pe afișaje mari împreună cu posterul. Pe Oprit, decide skinul afișajului."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Apar când un film a fost redat până la sfârșit și nu urmează alt titlu."
+
+msgid "Sign in to plex.tv"
+msgstr "Autentificare la plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Autentificat la plex.tv ca %s."
+
+msgid "Similar"
+msgstr "Similare"
+
+msgid "Similar titles"
+msgstr "Titluri similare"
+
+msgid "Simply a name for better overview"
+msgstr "Un nume pentru o mai bună orientare"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Mic arată 39 de titluri, normal 18, mare 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Fără aceasta, unele imagini din liste au mărimea greșită."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "A apărut o eroare la deschiderea fișierului XML cu asocieri!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "A apărut o eroare la deschiderea fișierului XML cu utilizatori!"
+
+msgid "Sorted by..."
+msgstr "Sortat după..."
+
+msgid "Specify the type of additional data."
+msgstr "Stabilește tipul datelor suplimentare."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Stabilește ce face tasta EXIT în player."
+
+msgid "Specify what view type should start automatically."
+msgstr "Stabilește cu ce vizualizare se pornește."
+
+msgid "Speed: double, without sound"
+msgstr "Viteză: dublă, fără sunet"
+
+msgid "Speed: half, without sound"
+msgstr "Viteză: jumătate, fără sunet"
+
+msgid "Speed: normal"
+msgstr "Viteză: normală"
+
+msgid "Start Rendering"
+msgstr "Creează video"
+
+msgid "Start Sync"
+msgstr "Sincronizează"
+
+msgid "Start with filtermode in any media view."
+msgstr "Pornește cu modul filtru în orice listă media."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Pornește după acest timp fără apăsarea unei taste, prima tastă îl oprește. Nu în timpul redării."
+
+msgid "State"
+msgstr "Stare"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Oprește TV live. Necesar pentru coloana sonoră și fundalurile video."
+
+msgid "Storage"
+msgstr "Stocare"
+
+msgid "Stored files"
+msgstr "Fișiere salvate"
+
+msgid "Streamed"
+msgstr "Stream"
+
+msgid "Studio:"
+msgstr "Studio:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Funcții subtitrare\n\nRețineți că schimbarea subtitrărilor aici are efect doar dacă folosiți redarea locală directă sau transcodarea!"
+
+msgid "Subtitle Settings"
+msgstr "Setări subtitrare"
+
+msgid "Subtitles"
+msgstr "Subtitrări"
+
+msgid "Subtitles found: %s"
+msgstr "Subtitrări găsite: %s"
+
+msgid "Subtitles:"
+msgstr "Subtitrări:"
+
+msgid "Successfully removed images!"
+msgstr "Imaginile au fost șterse!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Grupează secțiunile într-un pas de meniu separat."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Grupează serverele într-un pas de meniu separat. (doar plex.tv)"
+
+msgid "Switch User"
+msgstr "Schimbă utilizatorul"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Trece la prima pistă audio în această limbă când pornește un titlu."
+
+msgid "Sync Media"
+msgstr "Sincronizare media"
+
+msgid "Sync Settings"
+msgstr "Setări sincronizare"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Sincronizarea sau crearea fundalurilor video este încă în curs!\nContinuați în fundal?"
+
+msgid "Sync this content."
+msgstr "Sincronizează acest conținut."
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System - System check"
+msgstr "Sistem - Verificare sistem"
+
+msgid "System Server"
+msgstr "Sistem - Server"
+
+msgid "System Settings"
+msgstr "Sistem - Setări"
+
+msgid "System check"
+msgstr "Verificare sistem"
+
+msgid "TV Shows"
+msgstr "Seriale"
+
+msgid "Tab on the left"
+msgstr "Fila din stânga"
+
+msgid "Tab on the right"
+msgstr "Fila din dreapta"
+
+msgid "Target: "
+msgstr "Destinație: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "Skinul DreamPlex '%s' nu poate fi folosit, în locul lui se afișează skinul implicit."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Interfața trebuie repornită pentru aceste setări:\n\n%s\n\nO reporniți acum?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "Răspunsul de la plex.tv nu poate fi citit:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Aplicația a trimis un titlu de pe un server care nu se află în setările DreamPlex."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Imaginea de fundal este lată și umple mai mult din afișaj când este mare."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Bannerul omite bibliotecile excluse din ecranul principal în setările serverului Plex."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Ceasul receiverului este greșit, de aceea conexiunile securizate eșuează. Comutați pe un canal cu semnal orar sau configurați un server de timp."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Fișierul de la ultima pornire este unul dintre ele. Se numește dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Fișierul nu a fost găsit pe unitățile de rețea ale receiverului:\n\n%s\nVerificați asocierile acestui server. Titlul este redat acum ca stream."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Fișierul nu a fost găsit pe receiver.\n\nVerificați dacă unitatea de rețea este montată."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Fundalul preia culorile găsite de server în imaginea titlului."
+
+msgid "The local token of %s is stored."
+msgstr "Tokenul local al %s este salvat."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Tasta MENU ascunde acolo biblioteci și le schimbă ordinea. Aceasta nu este o protecție: căutarea și 'On Deck' găsesc în continuare titlurile lor."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Noul skin va fi folosit la următoarea deschidere a pluginului."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "PIN-ul a fost greșit! Schimbarea utilizatorului este anulată."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "PIN-ul a fost greșit! Se revine ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Serverul răspunde, dar refuză accesul. Deschideți setările lui și autentificați-vă din nou."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Serverul nu răspunde. Este pornit? Adresa și portul sunt corecte?"
+
+msgid "The server has not got the subtitles."
+msgstr "Serverul nu a primit subtitrările."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Subtitrările sunt disponibile și alese pentru acest titlu."
+
+msgid "The user was not found!"
+msgstr "Utilizatorul nu a fost găsit!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Videoclipul nu poate fi afișat: pachetul gstreamer1.0-plugin-dvbmediasink lipsește de pe acest receiver.\nInstalați-l din feed și reporniți interfața."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Videoclipurile nu pot fi create, lipsesc aceste programe: %s\n\nSistem > Verificare sistem instalează pachetul %s.\nApăsați EXIT pentru a închide."
+
+msgid "Then it stands still."
+msgstr "Apoi rămâne pe loc."
+
+msgid "There are no lyrics for this song."
+msgstr "Nu există versuri pentru această piesă."
+
+msgid "There is no playlist on this server."
+msgstr "Nu există niciun playlist pe acest server."
+
+msgid "There is no video at the end."
+msgstr "Nu există video la sfârșit."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Nu există încă niciunul. Adăugați unul la Sistem > Server, tasta albastră îl caută."
+
+msgid "There is nothing here."
+msgstr "Nu este nimic aici."
+
+msgid "There is nothing to delete."
+msgstr "Nu este nimic de șters."
+
+msgid "They cannot be searched without it."
+msgstr "Fără acesta, căutarea nu este posibilă."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Acest receiver nu poate decoda stream-uri %s!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Acest fișier nu poate fi citit:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Acest fișier a fost redat parțial.\n\nReluați redarea?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Încarcă imaginile tuturor titlurilor de pe serverul ales, inclusiv fundalurile în %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Această asociere există deja.\n\nCale pe server: %s\nCale locală: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Această imagine nu poate fi afișată."
+
+msgid "This player can not do that."
+msgstr "Acest player nu poate face asta."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Acest titlu este în lista de urmărit, dar nu pe acest server."
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Stabilește dacă acest server apare în listă."
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Trailer"
+msgstr "Trailer"
+
+msgid "Trailers of YouTube"
+msgstr "Trailere de pe YouTube"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Trailerele de pe YouTube necesită pachetul %s. Verificarea sistemului îl instalează din feed."
+
+msgid "Transcoded"
+msgstr "Transcodat"
+
+msgid "Tv Shows"
+msgstr "Seriale"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Nu se poate realiza conexiunea la %s\nMotiv: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Serverul nu a fost găsit: %s\nVerificați dacă numele este corect"
+
+msgid "Unseen:"
+msgstr "Nevăzute:"
+
+msgid "Unwatched"
+msgstr "Nevăzut"
+
+msgid "Use Home Users?"
+msgstr "Folosiți utilizatori Home?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Se cere PIN-ul la revenirea la utilizatorul plex.tv?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Folosiți dacă aveți videoclipuri m1v ca fundaluri"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Folosiți dacă serverul Plex este securizat în setări."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Folosiți doar dacă aveți destul spațiu pe hard disk sau în memoria flash."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Arată pluginul direct în meniul principal."
+
+msgid "User Interface Settings"
+msgstr "Setări interfață"
+
+msgid "Version"
+msgstr "Versiune"
+
+msgid "Video Codec:"
+msgstr "Codec video:"
+
+msgid "View '%s'"
+msgstr "Vizualizare '%s'"
+
+msgid "View Settings"
+msgstr "Setări vizualizare"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Se așteaptă plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Setări Wake on LAN"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN are nevoie de adresa MAC a serverului, aceasta nu este una: %s"
+
+msgid "Warning:"
+msgstr "Avertisment:"
+
+msgid "Watched"
+msgstr "Văzut"
+
+msgid "Watchlist"
+msgstr "Listă de urmărit"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Listă de urmărit: adaugă sau elimină"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Ce doriți să ștergeți? Se încarcă din nou când este nevoie."
+
+msgid "What happens with a title that does not fit."
+msgstr "Ce se întâmplă cu un titlu care nu încape."
+
+msgid "What stands beside this colour"
+msgstr "Ce se află lângă această culoare"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Ce arată tasta video pentru un titlu: trailerele serverului (necesită Plex Pass) sau o căutare pe YouTube (necesită pachetul yt-dlp, instalat de verificarea sistemului)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "La deschiderea unui server: cele mai noi 50 de filme și seriale din fiecare bibliotecă, cel mult o dată pe oră."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Unde se află imaginea și cât loc primește."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Fără TV live în spatele meniurilor, ecranul devine mereu negru."
+
+msgid "Without this option we just print to console."
+msgstr "Fără această opțiune, mesajele apar doar în consolă."
+
+msgid "Writer:"
+msgstr "Scenarist:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token pentru autentificarea la acest server. Are prioritate față de autentificarea locală și tokenurile plex.tv."
+
+msgid "Year:"
+msgstr "An:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube nu răspunde."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Receiverul nu poate decoda acest stream video!\n%s"
+
+msgid "ask"
+msgstr "întreabă"
+
+msgid "automatically"
+msgstr "automat"
+
+msgid "beside the title"
+msgstr "lângă titlu"
+
+msgid "black with logo and clock"
+msgstr "negru cu logo și ceas"
+
+msgid "blue"
+msgstr "albastru"
+
+msgid "centered"
+msgstr "centrat"
+
+msgid "cyan"
+msgstr "cyan"
+
+msgid "delete Media"
+msgstr "șterge media"
+
+msgid "enabled"
+msgstr "activat"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 doar pentru DTS și TrueHD"
+
+msgid "extra large"
+msgstr "extra mare"
+
+msgid "fastScroll 'Off'"
+msgstr "derulare rapidă 'Oprit'"
+
+msgid "fastScroll 'On'"
+msgstr "derulare rapidă 'Pornit'"
+
+msgid "for the deaf"
+msgstr "pentru surzi"
+
+msgid "for the user:"
+msgstr "pentru utilizatorul:"
+
+msgid "forced"
+msgstr "forțate"
+
+msgid "get local auth Token"
+msgstr "obține token local"
+
+msgid "green"
+msgstr "verde"
+
+msgid "green to red"
+msgstr "verde - roșu"
+
+msgid "grey"
+msgstr "gri"
+
+msgid "hidden"
+msgstr "ascuns"
+
+msgid "hide the menus, live TV is seen"
+msgstr "ascunde meniurile, se vede TV live"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "mare"
+
+msgid "large, times on the right"
+msgstr "mare, timpii în dreapta"
+
+msgid "large, title and times below"
+msgstr "mare, titlul și timpii dedesubt"
+
+msgid "let it scroll"
+msgstr "lasă-l să deruleze"
+
+msgid "like the bar"
+msgstr "ca bara"
+
+msgid "local network"
+msgstr "rețea locală"
+
+msgid "magenta"
+msgstr "magenta"
+
+msgid "no"
+msgstr "nu"
+
+msgid "no Data"
+msgstr "fără date"
+
+msgid "no frame"
+msgstr "fără cadru"
+
+msgid "no limit"
+msgstr "fără limită"
+
+msgid "no picture"
+msgstr "fără imagine"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "not on this server"
+msgstr "nu pe acest server"
+
+msgid "not reachable"
+msgstr "inaccesibil"
+
+msgid "not written"
+msgstr "nu se scrie"
+
+msgid "nothing"
+msgstr "nimic"
+
+msgid "off"
+msgstr "oprit"
+
+msgid "on"
+msgstr "pornit"
+
+msgid "orange"
+msgstr "portocaliu"
+
+msgid "page by page"
+msgstr "pagină cu pagină"
+
+msgid "playback mode '%s'"
+msgstr "mod redare '%s'"
+
+msgid "playmode 'multi'"
+msgstr "redare 'toate'"
+
+msgid "playmode 'single'"
+msgstr "redare 'unul'"
+
+msgid "plex client for enigma2"
+msgstr "client Plex pentru enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv nu mai acceptă autentificarea. Deschideți setările serverului și autentificați-vă din nou."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv nu poate fi accesat. Verificați conexiunea la internet."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "Numele de utilizator sau parola plex.tv lipsește din setările serverului"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "apăsați 'Audio' sau 'Radio'"
+
+msgid "press 'Info'"
+msgstr "apăsați 'Info'"
+
+msgid "press 'Text'"
+msgstr "apăsați 'Text'"
+
+msgid "red"
+msgstr "roșu"
+
+msgid "refresh Library"
+msgstr "actualizează biblioteca"
+
+msgid "resume 'Off'"
+msgstr "reluare 'Oprit'"
+
+msgid "resume 'On'"
+msgstr "reluare 'Pornit'"
+
+msgid "right"
+msgstr "dreapta"
+
+msgid "search library while playing"
+msgstr "răsfoiește biblioteca în timpul redării"
+
+msgid "server"
+msgstr "server"
+
+msgid "set 'Seen'"
+msgstr "marchează 'Văzut'"
+
+msgid "set 'Unseen'"
+msgstr "marchează 'Nevăzut'"
+
+msgid "show 'Description'"
+msgstr "arată 'Descriere'"
+
+msgid "show 'Details'"
+msgstr "arată 'Detalii'"
+
+msgid "sign-in refused"
+msgstr "autentificare refuzată"
+
+msgid "signed in"
+msgstr "autentificat"
+
+msgid "small"
+msgstr "mic"
+
+msgid "smaller text"
+msgstr "text mai mic"
+
+msgid "stop playback, return to library"
+msgstr "oprește redarea, înapoi la bibliotecă"
+
+msgid "turn filter mode off"
+msgstr "oprește modul filtru"
+
+msgid "use for Mapping"
+msgstr "folosește la asociere"
+
+msgid "user"
+msgstr "utilizator"
+
+msgid "very large"
+msgstr "foarte mare"
+
+msgid "white"
+msgstr "alb"
+
+msgid "yellow"
+msgstr "galben"
+
+msgid "yes"
+msgstr "da"

@@ -1,0 +1,2129 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > رمز الوصول (اختياري)"
+
+msgid " > Autostart"
+msgstr " > بدء تلقائي"
+
+msgid " > Connection Type"
+msgstr " > نوع الاتصال"
+
+msgid " > Local Authentication"
+msgstr " > المصادقة المحلية"
+
+msgid " > Name"
+msgstr " > الاسم"
+
+msgid " > Playback Type"
+msgstr " > نوع التشغيل"
+
+msgid " > Secure connection (https)"
+msgstr " > اتصال آمن (https)"
+
+msgid " > State"
+msgstr " > الحالة"
+
+msgid " > Sync Movies Media"
+msgstr " > مزامنة الأفلام"
+
+msgid " > Sync Music Media"
+msgstr " > مزامنة الموسيقى"
+
+msgid " > Sync Shows Media"
+msgstr " > مزامنة المسلسلات"
+
+msgid " > Trailer"
+msgstr " > الإعلان التشويقي"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > استخدام Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> السؤال عن المستخدم عند البدء"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> تحويل صوت DTS و TrueHD إلى AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> إعادة تسمية ملفات الترجمة في الوضع المحلي المباشر"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> عنوان MAC (12 خانة بدون فواصل)، لميزة WoL فقط"
+
+msgid " >> Port"
+msgstr " >> المنفذ"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> حجم المقطع بالثواني"
+
+msgid " >> Settings Pincode"
+msgstr " >> رمز PIN للإعدادات"
+
+msgid " >> Target subtitle language"
+msgstr " >> لغة الترجمة"
+
+msgid " >> Transcoding quality"
+msgstr " >> جودة تحويل الترميز"
+
+msgid " >> Transcoding video codec"
+msgstr " >> ترميز الفيديو عند التحويل"
+
+msgid " >> Use Settings Protection"
+msgstr " >> حماية الإعدادات برمز PIN"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> استخدام محول الترميز الشامل"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> مدة انتظار الخادم (180 ثانية كحد أقصى)، لميزة WoL فقط"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> مستخدمو Home في plex.tv"
+
+msgid " >> plex.tv Password"
+msgstr " >> كلمة مرور plex.tv"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> حماية plex.tv برمز PIN"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> رمز PIN لموقع plex.tv"
+
+msgid " >> plex.tv Token"
+msgstr " >> رمز الوصول إلى plex.tv"
+
+msgid " >> plex.tv Username"
+msgstr " >> اسم مستخدم plex.tv"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d حلقة"
+msgstr[1] "%d حلقة"
+msgstr[2] "%d حلقة"
+msgstr[3] "%d حلقات"
+msgstr[4] "%d حلقة"
+msgstr[5] "%d حلقة"
+
+msgid "%d minutes"
+msgstr "دقائق: %d"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d موسم"
+msgstr[1] "%d موسم"
+msgstr[2] "%d موسم"
+msgstr[3] "%d مواسم"
+msgstr[4] "%d موسما"
+msgstr[5] "%d موسم"
+
+msgid "%d seconds"
+msgstr "ثواني: %d"
+
+msgid "%s - Season %s"
+msgstr "%s - الموسم %s"
+
+msgid "%s trailer"
+msgstr "%s إعلان تشويقي"
+
+msgid "%s: %d new pictures"
+msgstr "%s: عدد الصور الجديدة %d"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: عدد الصور الجديدة %d، فشل %d"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: الحساب في plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: الاتصال بالخادم"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "دقيقة واحدة"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % هو أكبر حجم يتسع له المكان."
+
+msgid "<unknown>"
+msgstr "<غير معروف>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> تفعيل التحكم عن بعد"
+
+msgid "> Always show the whole picture"
+msgstr "> عرض الصورة كاملة دائما"
+
+msgid "> Arrange the menu of a server"
+msgstr "> ترتيب قائمة الخادم"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> مسار الصوت بلغة جهاز الاستقبال"
+
+msgid "> Banner with suggestions"
+msgstr "> شريط الاقتراحات"
+
+msgid "> Boxname"
+msgstr "> اسم الجهاز"
+
+msgid "> Cache Folder Path"
+msgstr "> مجلد ذاكرة التخزين المؤقت"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> ألوان الصورة: التفاصيل مع الأغلفة"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> ألوان الصورة: صورة كبيرة مع الأغلفة"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> ألوان الصورة: صفحة العنوان"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> ألوان الصورة: جدار الملصقات"
+
+msgid "> Config Folder Path"
+msgstr "> مجلد ملفات الإعدادات"
+
+msgid "> Countdown to the next title"
+msgstr "> العد التنازلي للعنوان التالي"
+
+msgid "> Cover while music is playing"
+msgstr "> الغلاف أثناء تشغيل الموسيقى"
+
+msgid "> Debug Mode"
+msgstr "> وضع تصحيح الأخطاء"
+
+msgid "> Default View for Movies"
+msgstr "> العرض الافتراضي للأفلام"
+
+msgid "> Default View for Music"
+msgstr "> العرض الافتراضي للموسيقى"
+
+msgid "> Default View for Shows"
+msgstr "> العرض الافتراضي للمسلسلات"
+
+msgid "> Default View for mixed content"
+msgstr "> العرض الافتراضي للمحتوى المختلط"
+
+msgid "> Detail type for additional data"
+msgstr "> نوع البيانات الإضافية"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex على شاشة العرض الأمامية للجهاز"
+
+msgid "> Exit function in Player"
+msgstr "> وظيفة زر EXIT في المشغل"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> تحميل صور العناوين الجديدة في الخلفية"
+
+msgid "> Media Folder Path"
+msgstr "> مجلد الوسائط"
+
+msgid "> Menus as a list on the left"
+msgstr "> القوائم كلائحة على اليسار"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> قوائم 3D مع أفلام 3D"
+
+msgid "> Player Temp Path"
+msgstr "> المجلد المؤقت للمشغل"
+
+msgid "> Player for streams"
+msgstr "> مشغل البث"
+
+msgid "> Remember the last use of a library"
+msgstr "> تذكر آخر استخدام للمكتبة"
+
+msgid "> Remote Player Port"
+msgstr "> منفذ التحكم عن بعد"
+
+msgid "> Screen saver in the menus"
+msgstr "> شاشة التوقف في القوائم"
+
+msgid "> Search and use forced subtitles"
+msgstr "> البحث عن الترجمة الإجبارية واستخدامها"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> عرض الخلفيات كفيديو"
+
+msgid "> Show Filter for Section"
+msgstr "> عرض مرشح الأقسام"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> عرض ملصق المشغل على شاشة LCD خارجية"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> عرض الإضافة في القائمة الرئيسية"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> عرض الإضافة في الملحقات (الزر الأزرق)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> عرض الإضافة في متصفح الإضافات"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> عرض عدد المشاهد/غير المشاهد في المسلسلات"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> عرض بيانات إضافية لأقسام plex.tv"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> عرض البث المباشر في القوائم بدلا من الخلفيات"
+
+msgid "> Similar titles after a film"
+msgstr "> عناوين مشابهة بعد الفيلم"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> حجم الأغلفة في جدار الملصقات"
+
+msgid "> Skip the credits"
+msgstr "> تخطي شارة النهاية"
+
+msgid "> Skip the intro"
+msgstr "> تخطي المقدمة"
+
+msgid "> Start with Filtermode"
+msgstr "> البدء بوضع التصفية"
+
+msgid "> Stop Live TV on startup"
+msgstr "> إيقاف البث المباشر عند البدء"
+
+msgid "> Summarize Sections"
+msgstr "> تجميع الأقسام"
+
+msgid "> Summarize Servers"
+msgstr "> تجميع الخوادم"
+
+msgid "> Use Cache for Sections"
+msgstr "> التخزين المؤقت للأقسام"
+
+msgid "> Use Picture Cache"
+msgstr "> التخزين المؤقت للصور"
+
+msgid "> Use fastScroll as default"
+msgstr "> التمرير السريع افتراضيا"
+
+msgid "> Used Skin"
+msgstr "> السمة المستخدمة"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> المسار البديل عبر plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> كتابة ملف تصحيح الأخطاء"
+
+msgid ">> Alignment of the times"
+msgstr ">> محاذاة الأوقات"
+
+msgid ">> Color of the progress bar"
+msgstr ">> لون شريط التقدم"
+
+msgid ">> Font size on the display"
+msgstr ">> حجم الخط على شاشة العرض"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> إطار شريط التقدم"
+
+msgid ">> How often a title scrolls"
+msgstr ">> عدد مرات تمرير العنوان"
+
+msgid ">> Kind of picture"
+msgstr ">> نوع الصورة"
+
+msgid ">> Lines between the times"
+msgstr ">> خطوط بين الأوقات"
+
+msgid ">> Log Folder Path"
+msgstr ">> مجلد ملفات السجل"
+
+msgid ">> Long titles on the display"
+msgstr ">> العناوين الطويلة على شاشة العرض"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> الحجم الأقصى لملف السجل"
+
+msgid ">> Names above the times"
+msgstr ">> التسميات فوق الأوقات"
+
+msgid ">> Older log files to keep"
+msgstr ">> عدد ملفات السجل القديمة المحفوظة"
+
+msgid ">> On the right, line %d"
+msgstr ">> على اليمين، السطر %d"
+
+msgid ">> Own folder"
+msgstr ">> مجلد خاص"
+
+msgid ">> Picture on the display"
+msgstr ">> الصورة على شاشة العرض"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> تشغيل موسيقى المسلسلات"
+
+msgid ">> Size of line %d"
+msgstr ">> حجم السطر %d"
+
+msgid ">> Times with seconds"
+msgstr ">> الأوقات مع الثواني"
+
+msgid ">> While live TV is running"
+msgstr ">> أثناء عرض البث المباشر"
+
+msgid ">> Without hidden libraries"
+msgstr ">> بدون المكتبات المخفية"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "يتم هنا إنشاء ملف dreamplex.log جديد عند كل بدء. يقع /tmp في الذاكرة ويصبح فارغا بعد إعادة التشغيل."
+
+msgid "A new file is started when this size is reached."
+msgstr "يبدأ ملف جديد عند بلوغ هذا الحجم."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "نص صغير فوق كل سطر، مثل: المتبقي."
+
+msgid "Abort"
+msgstr "إحباط"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "يتيح التحكم من أي تطبيق يدعم التحكم عن بعد في Plex."
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add Entry"
+msgstr "إضافة إدخال"
+
+msgid "Add User"
+msgstr "إضافة مستخدم"
+
+msgid "Adding new mapping was not completed"
+msgstr "لم تكتمل إضافة الربط الجديد"
+
+msgid "Adding new user was not completed"
+msgstr "لم تكتمل إضافة المستخدم الجديد"
+
+msgid "Albums"
+msgstr "الألبومات"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All Artists"
+msgstr "كل الفنانين"
+
+msgid "All Movies"
+msgstr "كل الأفلام"
+
+msgid "All Shows"
+msgstr "كل المسلسلات"
+
+msgid "All episodes"
+msgstr "كل الحلقات"
+
+msgid "Always show the whole picture"
+msgstr "عرض الصورة كاملة دائما"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "يعلن عن العنوان التالي عند شارة النهاية أو في النهاية. فقط إذا كانت العناوين تعمل واحدا تلو الآخر."
+
+msgid "Arrange the libraries"
+msgstr "ترتيب المكتبات"
+
+msgid "Artists"
+msgstr "الفنانون"
+
+msgid "Ask for pin?"
+msgstr "هل يطلب رمز PIN؟"
+
+msgid "Aspect Ratio:"
+msgstr "نسبة العرض:"
+
+msgid "Audio Channels:"
+msgstr "قنوات الصوت:"
+
+msgid "Audio Codec:"
+msgstr "ترميز الصوت:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "وظائف الصوت\n\nيرجى ملاحظة أن تغيير اللغة هنا لا يسري إلا عند تفعيل تحويل الترميز!"
+
+msgid "Audio tracks"
+msgstr "مسارات الصوت"
+
+msgid "Audio:"
+msgstr "الصوت:"
+
+msgid "Authors"
+msgstr "المؤلفون"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Backdrop"
+msgstr "الخلفية"
+
+msgid "Backdrop %d of %d"
+msgstr "الخلفية %d من %d"
+
+msgid "Backdrop videos"
+msgstr "فيديوهات الخلفية"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "لا يمكن إنشاء فيديوهات الخلفية بدونه."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "لا يمكن عرض فيديوهات الخلفية بدونه."
+
+msgid "Backdrops"
+msgstr "الخلفيات"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "الخلفيات بحجم %dx%d: %d"
+
+msgid "Background"
+msgstr "الخلفية"
+
+msgid "Background picture"
+msgstr "صورة الخلفية"
+
+msgid "Banners"
+msgstr "اللافتات"
+
+msgid "Behind the scenes"
+msgstr "خلف الكواليس"
+
+msgid "Bitrate:"
+msgstr "معدل البت:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "أشرطة سوداء بدلا من صورة مشوهة أو مقصوصة طالما أن المشغل مفتوح، مهما كان إعداد التلفاز."
+
+msgid "By Actor"
+msgstr "حسب الممثل"
+
+msgid "By Age Rating"
+msgstr "حسب الفئة العمرية"
+
+msgid "By Album"
+msgstr "حسب الألبوم"
+
+msgid "By Collection"
+msgstr "حسب المجموعة"
+
+msgid "By Content Rating"
+msgstr "حسب تصنيف المحتوى"
+
+msgid "By Country"
+msgstr "حسب البلد"
+
+msgid "By Decade"
+msgstr "حسب العقد"
+
+msgid "By Director"
+msgstr "حسب المخرج"
+
+msgid "By Edition"
+msgstr "حسب الإصدار"
+
+msgid "By First Letter"
+msgstr "حسب الحرف الأول"
+
+msgid "By Folder"
+msgstr "حسب المجلد"
+
+msgid "By Genre"
+msgstr "حسب التصنيف"
+
+msgid "By Rating"
+msgstr "حسب التقييم"
+
+msgid "By Resolution"
+msgstr "حسب دقة العرض"
+
+msgid "By Starring Actor"
+msgstr "حسب البطل"
+
+msgid "By Studio"
+msgstr "حسب الاستوديو"
+
+msgid "By Year"
+msgstr "حسب السنة"
+
+msgid "Calculate and show them for tv shows."
+msgstr "حسابها وعرضها في المسلسلات."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "لا يمكن إنشاء فيديوهات الخلفية لأن المزامنة ما زالت جارية."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "لا يمكن بدء المزامنة لأن فيديوهات الخلفية ما زالت قيد الإنشاء."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cancelled!"
+msgstr "تم الإلغاء!"
+
+msgid "Cast"
+msgstr "الممثلون"
+
+msgid "Cast:"
+msgstr "الممثلون:"
+
+msgid "Cast: %s"
+msgstr "الممثلون: %s"
+
+msgid "Change the port to your needs."
+msgstr "غير المنفذ حسب الحاجة."
+
+msgid "Chapter %d"
+msgstr "الفصل %d"
+
+msgid "Chapters"
+msgstr "الفصول"
+
+msgid "Choose the audio track"
+msgstr "اختيار مسار الصوت"
+
+msgid "Choose the subtitles"
+msgstr "اختيار الترجمة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close DreamPlex"
+msgstr "إغلاق DreamPlex"
+
+msgid "Collections"
+msgstr "المجموعات"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "تم إعداد المستخدم المؤكد من Plex!"
+
+msgid "Connection"
+msgstr "الاتصال"
+
+msgid "Connection Settings"
+msgstr "إعدادات الاتصال"
+
+msgid "Continue Watching"
+msgstr "متابعة المشاهدة"
+
+msgid "Continue watching"
+msgstr "متابعة المشاهدة"
+
+msgid "Contributors"
+msgstr "المساهمون"
+
+msgid "Converted streams (HLS)"
+msgstr "البث المحول (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "تعذر الوصول إلى plex.tv:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "تعذر الوصول إلى plex.tv:\n%s\n\nنصيحة: استخدم بدلا من ذلك اتصالا عبر IP مع رمز وصول."
+
+msgid "Current User:"
+msgstr "المستخدم الحالي:"
+
+msgid "Currently Enabled"
+msgstr "مفعل حاليا"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date added"
+msgstr "تاريخ الإضافة"
+
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+msgid "Date of release, newest first"
+msgstr "تاريخ الإصدار، الأحدث أولا"
+
+msgid "Date of release, oldest first"
+msgstr "تاريخ الإصدار، الأقدم أولا"
+
+msgid "Debug Settings"
+msgstr "إعدادات تصحيح الأخطاء"
+
+msgid "Default"
+msgstr "الافتراضي"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete Entry"
+msgstr "حذف الإدخال"
+
+msgid "Delete User"
+msgstr "حذف المستخدم"
+
+msgid "Delete stored pictures"
+msgstr "حذف الصور المخزنة"
+
+msgid "Deleted scene"
+msgstr "مشهد محذوف"
+
+msgid "Description and cast"
+msgstr "الوصف والممثلون"
+
+msgid "Details with covers"
+msgstr "التفاصيل مع الأغلفة"
+
+msgid "Direct Local"
+msgstr "محلي مباشر"
+
+msgid "Director"
+msgstr "المخرج"
+
+msgid "Director:"
+msgstr "المخرج:"
+
+msgid "Director: %s"
+msgstr "المخرج: %s"
+
+msgid "Directory:"
+msgstr "المجلد:"
+
+msgid "Discover"
+msgstr "بحث"
+
+msgid "Display Settings"
+msgstr "إعدادات شاشة العرض"
+
+msgid "Done"
+msgstr "التقدم"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. من stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "لا يمكن لبرنامج DreamPlex الكتابة في %s. اختر مجلدا آخر في الإعدادات."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "يجب إعادة فتح DreamPlex لتطبيق هذه الإعدادات:\n\n%s\n\nهل تريد ذلك الآن؟"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: اكتملت مزامنة الوسائط!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: اكتمل إنشاء فيديوهات الخلفية!\n"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "Edit User"
+msgstr "تعديل المستخدم"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "فعله عند الحاجة فقط، فهو يبطئ الإضافة كثيرا."
+
+msgid "Ends at"
+msgstr "ينتهي في"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "أدخل اسم جهازك، مثل: غرفة الجلوس."
+
+msgid "Enter the pin here:"
+msgstr "أدخل رمز PIN هنا:"
+
+msgid "Enter the username here:"
+msgstr "أدخل اسم المستخدم هنا:"
+
+msgid "Enter this server automatically on startup."
+msgstr "فتح هذا الخادم تلقائيا عند البدء."
+
+msgid "Episodes"
+msgstr "الحلقات"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "خطأ!\nرسالة الخطأ: %s\nاضغط EXIT للإغلاق."
+
+msgid "Error:"
+msgstr "خطأ:"
+
+msgid "Error: "
+msgstr "خطأ: "
+
+msgid "Everything is fine."
+msgstr "كل شيء على ما يرام."
+
+msgid "Extras"
+msgstr "مواد إضافية"
+
+msgid "Extras and trailers"
+msgstr "مواد إضافية وإعلانات تشويقية"
+
+msgid "Featurette"
+msgstr "تقرير قصير"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "جاري جلب كل بيانات المكتبة. قد يستغرق ذلك بعض الوقت ..."
+
+msgid "File:"
+msgstr "الملف:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "يملأ تلقائيا بعد تسجيل الدخول بنجاح. يمكنك أيضا لصق رمز وصول صادر من مكان آخر هنا. اتركه فارغا لتسجيل دخول جديد باسم المستخدم وكلمة المرور أعلاه."
+
+msgid "Films have no picture without it."
+msgstr "لا تظهر صورة الأفلام بدونه."
+
+msgid "Films that the server converts do not play without it."
+msgstr "لا تعمل الأفلام التي يحولها الخادم بدونه."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "انتهى: عدد الصور الجديدة %d، فشل %d."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "انتهى: عدد الفيديوهات الجديدة %d، فشل %d."
+
+msgid "Finishes at:"
+msgstr "ينتهي في:"
+
+msgid "Folder for pictures"
+msgstr "مجلد الصور"
+
+msgid "Folder for settings"
+msgstr "مجلد الإعدادات"
+
+msgid "Folder for the cache"
+msgstr "مجلد ذاكرة التخزين المؤقت"
+
+msgid "Folder for the logs of enigma2"
+msgstr "مجلد سجلات Enigma2"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "مجلد على الخادم، مثل: %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "لبرامج مثل lcd4linux: ملصق العنوان قيد التشغيل موجود في /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "لأجهزة التلفاز والاستقبال التي لا تدعم DTS. يحول الخادم الصوت فقط ويترك الصورة كما هي. مع ServiceApp و exteplayer3 يقوم جهاز الاستقبال بذلك بنفسه."
+
+msgid "Framerate:"
+msgstr "معدل الإطارات:"
+
+msgid "Free"
+msgstr "المتاح"
+
+msgid "Free space for pictures"
+msgstr "المساحة الحرة للصور"
+
+msgid "General Settings"
+msgstr "الإعدادات العامة"
+
+msgid "Genre:"
+msgstr "التصنيف:"
+
+msgid "Go to a time"
+msgstr "الانتقال إلى وقت محدد"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (متوافق)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "يعمل H.264 في كل مكان. يخفض HEVC/H.265 معدل البت إلى النصف، لكن الخادم يحتاج إلى Plex Pass مع تفعيل الترميز بالعتاد ('Enable HEVC video encoding' في إعدادات Transcoder، غير متاح مع AMD). إن لم يستطع الخادم ذلك فإنه يستخدم H.264 دون تنبيه."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (تجريبي)"
+
+msgid "HTTP redirect error: %s"
+msgstr "خطأ في إعادة توجيه HTTP: %s"
+
+msgid "HTTP response error: %s"
+msgstr "خطأ في استجابة HTTP: %s"
+
+msgid "Hide the lyrics"
+msgstr "إخفاء كلمات الأغنية"
+
+msgid "Home Users"
+msgstr "مستخدمو Home"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "إذا تعذر الوصول إلى الخادم من الخارج. بطيء، إذ يجب على الخادم تصغير الصورة. لخوادم plex.tv فقط."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "إذا كان تجميع الخوادم متوقفا، يمكنك هنا عرض بيانات إضافية لمزيد من الوضوح."
+
+msgid "Image"
+msgstr "نظام التشغيل"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "يظهر في القوائم الوقت والتاريخ فقط، أما البقية فتحتاج إلى عنوان قيد التشغيل."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "في قائمة الخادم: ما بدأت مشاهدته وما هو جديد. للقوائم على اليسار وللسمتين Carousel و Glass."
+
+msgid "Info:"
+msgstr "معلومات:"
+
+msgid "InfoBar"
+msgstr "شريط المعلومات"
+
+msgid "Initiate Library refresh"
+msgstr "تحديث المكتبة"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "Install from the feed"
+msgstr "التثبيت من مستودع الحزم"
+
+msgid "Install it from the feed now?"
+msgstr "هل تريد تثبيته الآن من مستودع الحزم؟"
+
+msgid "Install the package %s from the feed."
+msgstr "ثبت الحزمة %s من مستودع الحزم."
+
+msgid "Interview"
+msgstr "مقابلة"
+
+msgid "Invalid Location"
+msgstr "موقع غير صالح"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "تم اختياره كمشغل لكنه غير مثبت. ثبت الحزمة %s من مستودع الحزم أو اختر مشغلا آخر في الإعدادات."
+
+msgid "It is not on the watchlist any more."
+msgstr "لم يعد العنوان في قائمة المشاهدة."
+
+msgid "It is on the watchlist now."
+msgstr "العنوان الآن في قائمة المشاهدة."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "الأزرار من 0 إلى 9: الإدخال التالي بهذا الحرف"
+
+msgid "Large picture with covers"
+msgstr "صورة كبيرة مع الأغلفة"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "النص الأكبر يترك مساحة أقل للصورة."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "اترك اسم المستخدم أو كلمة المرور فارغا لتسجيل الدخول برمز: اضغط الأزرق ثم أدخل الرمز في plex.tv/link."
+
+msgid "Length"
+msgstr "الطول"
+
+msgid "Library for backdrop videos"
+msgstr "مكتبة فيديوهات الخلفية"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Lists of the libraries"
+msgstr "قوائم المكتبات"
+
+msgid "Live TV"
+msgstr "البث المباشر"
+
+msgid "Load the pictures and details of this title"
+msgstr "تحميل صور هذا العنوان وتفاصيله"
+
+msgid "Loading..."
+msgstr "جاري التحميل..."
+
+msgid "Log file"
+msgstr "ملف السجل"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: نسخ الإدخال"
+
+msgid "Main Menu"
+msgstr "القائمة الرئيسية"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "القائمة الرئيسية وقائمة الخادم، بدلا من الطريقة التي تعرضهما بها السمة."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "تمت إضافة الربط بنجاح.\n\nالمسار على الخادم: %s\nالمسار المحلي: %s"
+
+msgid "Mappings"
+msgstr "عمليات الربط"
+
+msgid "Mark media unwatched"
+msgstr "تحديد كغير مشاهد"
+
+msgid "Mark media watched"
+msgstr "تحديد كمشاهد"
+
+msgid "Media Functions"
+msgstr "وظائف الوسائط"
+
+msgid "Media sync"
+msgstr "مزامنة الوسائط"
+
+msgid "Medias:"
+msgstr "الوسائط:"
+
+msgid "Menu of the title"
+msgstr "قائمة العنوان"
+
+msgid "Menus in 3D, side by side"
+msgstr "قوائم 3D، جنبا إلى جنب"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "قوائم 3D، أعلى وأسفل"
+
+msgid "Menus normal"
+msgstr "قوائم عادية"
+
+msgid "Mixed"
+msgstr "مختلط"
+
+msgid "Model"
+msgstr "الطراز"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "يراقب التشغيل ويفعل الترجمة تلقائيا عند الحاجة. يجب أولا تفعيل الترجمة بزر 'Text'."
+
+msgid "More filters..."
+msgstr "مرشحات أخرى..."
+
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+msgid "Movies"
+msgstr "الأفلام"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "My rating: %s"
+msgstr "تقييمي: %s"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "الاسم                                        IP/plex.tv                                            المنفذ/البريد                                     نشط"
+
+msgid "Name:"
+msgstr "الاسم:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "مطلوب إذا كانت الاتصالات الآمنة إلزامية في إعدادات الخادم."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "يحتاج إلى إضافة HLS الخاصة بـ GStreamer، ويبحث عنها فحص النظام."
+
+msgid "New"
+msgstr "جديد"
+
+msgid "New code"
+msgstr "رمز جديد"
+
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgid "Next page or entry"
+msgstr "الصفحة التالية أو الإدخال التالي"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "العنوان التالي خلال %d ث: OK الآن، EXIT لا"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "لا يوجد رمز وصول! تحقق من الاتصال بموقع plex.tv ومن حالة Plex Pass."
+
+msgid "No data in this section!"
+msgstr "لا توجد بيانات في هذا القسم!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "لم يتم العثور على مواد إضافية ...\n\nاضغط EXIT للرجوع."
+
+msgid "No rating"
+msgstr "بدون تقييم"
+
+msgid "No server answered the search."
+msgstr "لم يستجب أي خادم للبحث."
+
+msgid "No subtitles found: %s"
+msgstr "لم يتم العثور على ترجمة: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "لا يحمل بيانات إضافية في القوائم لتسريع التصفح."
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Not all files could be deleted."
+msgstr "تعذر حذف كل الملفات."
+
+msgid "Nothing"
+msgstr "لا شيء"
+
+msgid "Nothing is on the watchlist."
+msgstr "قائمة المشاهدة فارغة."
+
+msgid "Nothing to do here."
+msgstr "لا يوجد ما يجب فعله هنا."
+
+msgid "Nothing was found."
+msgstr "لم يتم العثور على شيء."
+
+msgid "OK: skip the credits"
+msgstr "OK: تخطي شارة النهاية"
+
+msgid "OK: skip the intro"
+msgstr "OK: تخطي المقدمة"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "متصفح الإضافات أو الملحقات أو القائمة الرئيسية: يبقى واحد منها مفعلا دائما."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "متصفح الإضافات أو الملحقات أو القائمة الرئيسية: يجب أن يبقى واحد منها مفعلا، وإلا فلن يمكن فتح DreamPlex بعد ذلك."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "المساحة الحرة %s فقط. احذف الصور المخزنة أو اختر مجلدا آخر."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "فقط إذا عثر الخادم على الموضع، ويتطلب ذلك Plex Pass."
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "افتح plex.tv/link على هاتفك أو حاسوبك، وسجل الدخول وأدخل هذا الرمز:"
+
+msgid "Open the selected entry"
+msgstr "فتح الإدخال المحدد"
+
+msgid "Open the title in the banner"
+msgstr "فتح العنوان المعروض في الشريط"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "يفتح المكتبة بالعرض والمرشح والعنوان المستخدمة آخر مرة."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "ترتيب القائمة - OK للإظهار أو الإخفاء"
+
+msgid "Other functions of the colour keys"
+msgstr "الوظائف الأخرى للأزرار الملونة"
+
+msgid "Other view"
+msgstr "عرض آخر"
+
+msgid "Own folder"
+msgstr "مجلد خاص"
+
+msgid "Pages:"
+msgstr "الصفحات:"
+
+msgid "Partly watched"
+msgstr "مشاهد جزئيا"
+
+msgid "Path Settings"
+msgstr "إعدادات المجلدات"
+
+msgid "Path selector"
+msgstr "اختيار المجلد"
+
+msgid "Picture as set for TV"
+msgstr "الصورة كما في إعداد التلفاز"
+
+msgid "Picture output of GStreamer"
+msgstr "إخراج الصورة في GStreamer"
+
+msgid "Pictures"
+msgstr "الصور"
+
+msgid "Pincode for changing settings"
+msgstr "رمز PIN لتغيير الإعدادات"
+
+msgid "Pincode for switching back from any home user."
+msgstr "رمز PIN للرجوع من أي مستخدم Home."
+
+msgid "Play"
+msgstr "تشغيل"
+
+msgid "Play from the beginning"
+msgstr "التشغيل من البداية"
+
+msgid "Play this list in random order"
+msgstr "تشغيل هذه القائمة بترتيب عشوائي"
+
+msgid "Play with another player"
+msgstr "التشغيل بمشغل آخر"
+
+msgid "Playback Settings"
+msgstr "إعدادات التشغيل"
+
+msgid "Played"
+msgstr "المنقضي"
+
+msgid "Player"
+msgstr "المشغل"
+
+msgid "Player Settings"
+msgstr "إعدادات المشغل"
+
+msgid "Playlists"
+msgstr "قوائم التشغيل"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "يشغل البث بالمشغل المختار. ويمكن الاختيار لعنوان واحد من القائمة."
+
+msgid "Plays tv show themes automatically."
+msgstr "يشغل موسيقى المسلسلات تلقائيا."
+
+msgid "Please choose a title with a file first."
+msgstr "اختر أولا عنوانا له ملف."
+
+msgid "Please enter the pincode!"
+msgstr "يرجى إدخال رمز PIN!"
+
+msgid "Please enter your search string: "
+msgstr "يرجى إدخال نص البحث: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "يرجى أولا تشغيل مزامنة الوسائط من قائمة الخادم. فهي تحمل الصور بالحجم المطلوب، %dx%d."
+
+msgid "Plex Settings"
+msgstr "إعدادات Plex"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "يبدو أن خادم Plex غير متصل. يرجى التحقق من الإعدادات أو الاتصال!\n إعادة المحاولة؟"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "يبدو أن خادم Plex غير متصل. هل تريد تشغيله عبر Wake on LAN؟\n\nملاحظة:\nعند اختيار نعم سيتم الانتظار %s ثانية حتى يبدأ الخادم، وفقا لإعداداتك."
+
+msgid "Port / e-mail"
+msgstr "المنفذ / البريد"
+
+msgid "Poster"
+msgstr "الملصق"
+
+msgid "Poster wall"
+msgstr "جدار الملصقات"
+
+msgid "Posters"
+msgstr "الملصقات"
+
+msgid "Press OK to choose the folder."
+msgstr "اضغط OK لاختيار المجلد."
+
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+msgid "Previous page or entry"
+msgstr "الصفحة السابقة أو الإدخال السابق"
+
+msgid "Problem"
+msgstr "مشكلة"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "المشاكل: %d. يعرض OK ما يجب فعله، ويثبت الأخضر ما هو ناقص."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "المشاكل: %d. يعرض OK ما يجب فعله."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "تم إحباط العملية.\nاضغط EXIT للإغلاق."
+
+msgid "Programs for backdrop videos"
+msgstr "برامج فيديوهات الخلفية"
+
+msgid "Project page and help"
+msgstr "صفحة المشروع والمساعدة"
+
+msgid "Python library for pictures"
+msgstr "مكتبة Python للصور"
+
+msgid "Random"
+msgstr "عشوائي"
+
+msgid "Rate"
+msgstr "تقييم"
+
+msgid "Rating"
+msgstr "التقييم"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "التقييم والترجمة وقائمة المشاهدة"
+
+msgid "Really close without saving settings?"
+msgstr "هل تريد فعلا الإغلاق دون حفظ الإعدادات؟"
+
+msgid "Really delete this Server Entry?"
+msgstr "هل تريد فعلا حذف هذا الخادم؟"
+
+msgid "Receiver"
+msgstr "الجهاز"
+
+msgid "Recently Added"
+msgstr "أضيف مؤخرا"
+
+msgid "Recently Aired"
+msgstr "عرض مؤخرا"
+
+msgid "Recently Released"
+msgstr "صدر مؤخرا"
+
+msgid "Recently Viewed"
+msgstr "شوهد مؤخرا"
+
+msgid "Recently Viewed Episodes"
+msgstr "الحلقات المشاهدة مؤخرا"
+
+msgid "Recently Viewed Shows"
+msgstr "المسلسلات المشاهدة مؤخرا"
+
+msgid "Recently watched"
+msgstr "شوهد مؤخرا"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "يتم التعرف عليه من اسم الملف، مثل: 3D.HSBS. يجب تحويل التلفاز نفسه إلى وضع 3D."
+
+msgid "Reconnecting to background task ..."
+msgstr "جاري إعادة الاتصال بمهمة الخلفية ..."
+
+msgid "Remaining"
+msgstr "المتبقي"
+
+msgid "Remote Settings"
+msgstr "إعدادات التحكم عن بعد"
+
+msgid "Remote control"
+msgstr "التحكم عن بعد"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "يعيد تسمية filename.eng.srt تلقائيا إلى filename.srt حتى يتمكن Enigma2 من قراءته."
+
+msgid "Resolution:"
+msgstr "دقة العرض:"
+
+msgid "Resume at %s"
+msgstr "الاستئناف من %s"
+
+msgid "Runtime:"
+msgstr "المدة:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "معدلات البت نفسها كما في H.264 لكن بصورة أكبر في كل مستوى، لأن HEVC يحتاج إلى معدل بت أقل بكثير للجودة نفسها. يتطلب 1440p و 2160p الكثير من الخادم ولا يفيدان إلا إذا كان المصدر بهذه الدقة."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "يخزن إجابات خادم Plex مؤقتا لتسريع العمل قليلا."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "امسح رمز QR بهاتفك أو افتح plex.tv/link، وسجل الدخول وأدخل هذا الرمز:"
+
+msgid "Scene"
+msgstr "مشهد"
+
+msgid "Scroll the description down"
+msgstr "تمرير الوصف لأسفل"
+
+msgid "Scroll the description up"
+msgstr "تمرير الوصف لأعلى"
+
+msgid "Search Albums..."
+msgstr "بحث في الألبومات..."
+
+msgid "Search Artists..."
+msgstr "بحث في الفنانين..."
+
+msgid "Search Episodes..."
+msgstr "بحث في الحلقات..."
+
+msgid "Search Shows..."
+msgstr "بحث في المسلسلات..."
+
+msgid "Search Tracks..."
+msgstr "بحث في المقطوعات..."
+
+msgid "Search a trailer on YouTube"
+msgstr "البحث عن إعلان تشويقي في YouTube"
+
+msgid "Search everywhere"
+msgstr "البحث في كل مكان"
+
+msgid "Search in another language"
+msgstr "البحث بلغة أخرى"
+
+msgid "Search string that should be removed from srt file."
+msgstr "النص المراد حذفه من اسم ملف srt."
+
+msgid "Search subtitles online"
+msgstr "البحث عن الترجمة عبر الإنترنت"
+
+msgid "Search..."
+msgstr "بحث..."
+
+msgid "Searching on YouTube: %s"
+msgstr "جاري البحث في YouTube: %s"
+
+msgid "Season"
+msgstr "الموسم"
+
+msgid "Seasons"
+msgstr "المواسم"
+
+msgid "Seasons:"
+msgstr "المواسم:"
+
+msgid "Seen:"
+msgstr "المشاهد:"
+
+msgid "Select media to play"
+msgstr "اختيار الوسائط للتشغيل"
+
+msgid "Select plex folder"
+msgstr "اختيار مجلد Plex"
+
+msgid "Select server"
+msgstr "اختيار الخادم"
+
+msgid "Select your type how the box is reachable."
+msgstr "اختر كيفية الوصول إلى الخادم."
+
+msgid "Series"
+msgstr "المسلسلات"
+
+msgid "Server"
+msgstr "الخادم"
+
+msgid "Server %s"
+msgstr "الخادم %s"
+
+msgid "Server Config"
+msgstr "إعداد الخادم"
+
+msgid "Server List:"
+msgstr "قائمة الخوادم:"
+
+msgid "Server Menu"
+msgstr "قائمة الخادم"
+
+msgid "Server Menu (internet)"
+msgstr "قائمة الخادم (الإنترنت)"
+
+msgid "Server Menu (local network)"
+msgstr "قائمة الخادم (الشبكة المحلية)"
+
+msgid "Server Settings"
+msgstr "إعدادات الخادم"
+
+msgid "Server Syncer"
+msgstr "مزامنة الخادم"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "لا يستخدم ServiceApp إلا بعد إعادة تشغيل الواجهة الرسومية (GUI). هل تريد إعادة تشغيلها الآن؟"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Short film"
+msgstr "فيلم قصير"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "عرض مرشحات إضافية في خطوة منفصلة من القائمة، مثل: On Deck"
+
+msgid "Show only one letter"
+msgstr "عرض حرف واحد فقط"
+
+msgid "Show the lyrics"
+msgstr "عرض كلمات الأغنية"
+
+msgid "Shows"
+msgstr "المسلسلات"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "يعرض البث المباشر أثناء تصفح مكتباتك."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "يعرض الغلاف والأغنية والفنان والألبوم. بدونه تبقى الشاشة سوداء."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "يعرض قائمة المستخدمين عند فتح هذا الخادم. لا يفتح الخادم دون اختيار."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "يعرض العنوان المحدد والعنوان قيد التشغيل، مع الملصق على شاشات العرض الكبيرة. عند الإيقاف يترك الأمر لسمة شاشة العرض."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "تظهر عند انتهاء الفيلم حتى آخره وعدم وجود عنوان آخر بعده."
+
+msgid "Sign in to plex.tv"
+msgstr "تسجيل الدخول إلى plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "تم تسجيل الدخول إلى plex.tv باسم %s."
+
+msgid "Similar"
+msgstr "مشابه"
+
+msgid "Similar titles"
+msgstr "عناوين مشابهة"
+
+msgid "Simply a name for better overview"
+msgstr "مجرد اسم لمزيد من الوضوح"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "الصغير يعرض 39 عنوانا، والعادي 18، والكبير 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "بدونه يكون حجم بعض الصور في القوائم خاطئا."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "حدث خطأ أثناء فتح ملف XML الخاص بعمليات الربط!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "حدث خطأ أثناء فتح ملف XML الخاص بالمستخدمين!"
+
+msgid "Sorted by..."
+msgstr "الترتيب حسب..."
+
+msgid "Specify the type of additional data."
+msgstr "يحدد نوع البيانات الإضافية."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "يحدد وظيفة زر EXIT في المشغل."
+
+msgid "Specify what view type should start automatically."
+msgstr "يحدد العرض الذي يبدأ تلقائيا."
+
+msgid "Speed: double, without sound"
+msgstr "السرعة: مضاعفة، بدون صوت"
+
+msgid "Speed: half, without sound"
+msgstr "السرعة: نصف، بدون صوت"
+
+msgid "Speed: normal"
+msgstr "السرعة: عادية"
+
+msgid "Start Rendering"
+msgstr "إنشاء الفيديوهات"
+
+msgid "Start Sync"
+msgstr "بدء المزامنة"
+
+msgid "Start with filtermode in any media view."
+msgstr "بدء كل قائمة وسائط بوضع التصفية."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "تبدأ بعد هذه المدة دون ضغط أي زر، وينهيها أول زر. لا تعمل أثناء التشغيل."
+
+msgid "State"
+msgstr "الحالة"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "يوقف البث المباشر. مطلوب لموسيقى المسلسلات وفيديوهات الخلفية."
+
+msgid "Storage"
+msgstr "التخزين"
+
+msgid "Stored files"
+msgstr "الملفات المخزنة"
+
+msgid "Streamed"
+msgstr "بث"
+
+msgid "Studio:"
+msgstr "الاستوديو:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "وظائف الترجمة\n\nيرجى ملاحظة أن تغيير الترجمة هنا لا يسري إلا مع التشغيل المحلي المباشر أو تحويل الترميز!"
+
+msgid "Subtitle Settings"
+msgstr "إعدادات الترجمة"
+
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgid "Subtitles found: %s"
+msgstr "تم العثور على ترجمة: %s"
+
+msgid "Subtitles:"
+msgstr "الترجمة:"
+
+msgid "Successfully removed images!"
+msgstr "تم حذف الصور بنجاح!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "يجمع الأقسام في خطوة منفصلة من القائمة."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "يجمع الخوادم في خطوة منفصلة من القائمة. (plex.tv فقط)"
+
+msgid "Switch User"
+msgstr "تبديل المستخدم"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "ينتقل إلى أول مسار صوت بهذه اللغة عند بدء العنوان."
+
+msgid "Sync Media"
+msgstr "مزامنة الوسائط"
+
+msgid "Sync Settings"
+msgstr "إعدادات المزامنة"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "ما زالت المزامنة أو إنشاء الفيديوهات قيد التنفيذ!\nهل تريد المتابعة في الخلفية؟"
+
+msgid "Sync this content."
+msgstr "مزامنة هذا المحتوى."
+
+msgid "System"
+msgstr "النظام"
+
+msgid "System - System check"
+msgstr "النظام - فحص النظام"
+
+msgid "System Server"
+msgstr "النظام - الخادم"
+
+msgid "System Settings"
+msgstr "النظام - الإعدادات"
+
+msgid "System check"
+msgstr "فحص النظام"
+
+msgid "TV Shows"
+msgstr "المسلسلات"
+
+msgid "Tab on the left"
+msgstr "علامة التبويب اليسرى"
+
+msgid "Tab on the right"
+msgstr "علامة التبويب اليمنى"
+
+msgid "Target: "
+msgstr "الهدف: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "لا يمكن استخدام سمة DreamPlex '%s'، وتعرض السمة الافتراضية بدلا منها."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "يجب إعادة تشغيل الواجهة الرسومية (GUI) لتطبيق هذه الإعدادات:\n\n%s\n\nهل تريد إعادة تشغيلها الآن؟"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "لا يمكن قراءة إجابة plex.tv:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "أرسل التطبيق عنوانا من خادم غير موجود في إعدادات DreamPlex."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "صورة الخلفية عريضة وتملأ جزءا أكبر من شاشة العرض عندما تكون كبيرة."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "لا يعرض الشريط المكتبات المستبعدة من الشاشة الرئيسية في إعدادات خادم Plex."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "ساعة جهاز الاستقبال خاطئة، ولذلك تفشل الاتصالات الآمنة. انتقل إلى قناة ترسل إشارة الوقت أو اضبط خادم وقت."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "ملف البدء السابق واحد منها، واسمه dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "لم يتم العثور على الملف على محركات أقراص الشبكة في جهاز الاستقبال:\n\n%s\nيرجى التحقق من عمليات الربط لهذا الخادم. يعمل العنوان الآن عبر البث."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "لم يتم العثور على الملف على جهاز الاستقبال.\n\nيرجى التحقق من توصيل محرك أقراص الشبكة."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "تأخذ الخلفية الألوان التي وجدها الخادم في صورة العنوان."
+
+msgid "The local token of %s is stored."
+msgstr "تم حفظ رمز الوصول المحلي للمستخدم %s."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "يخفي زر MENU المكتبات هناك ويغير ترتيبها. هذه ليست حماية: فالبحث و 'On Deck' ما زالا يعثران على عناوينها."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "تستخدم السمة الجديدة عند فتح الإضافة في المرة القادمة."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "رمز PIN خاطئ! تم إحباط تبديل المستخدم."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "رمز PIN خاطئ! جاري الرجوع ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "الخادم يستجيب لكنه يرفض الوصول. افتح إعداداته وسجل الدخول من جديد."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "الخادم لا يستجيب. هل هو قيد التشغيل، وهل العنوان والمنفذ صحيحان؟"
+
+msgid "The server has not got the subtitles."
+msgstr "لم يحصل الخادم على الترجمة."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "الترجمة متوفرة وتم اختيارها لهذا العنوان."
+
+msgid "The user was not found!"
+msgstr "لم يتم العثور على المستخدم!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "لا يمكن عرض الفيديو: الحزمة gstreamer1.0-plugin-dvbmediasink غير موجودة على جهاز الاستقبال هذا.\nثبتها من مستودع الحزم وأعد تشغيل الواجهة الرسومية (GUI)."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "لا يمكن إنشاء الفيديوهات، فهذه البرامج غير موجودة: %s\n\nالنظام > فحص النظام يثبت الحزمة %s.\nاضغط EXIT للإغلاق."
+
+msgid "Then it stands still."
+msgstr "بعد ذلك يتوقف عن الحركة."
+
+msgid "There are no lyrics for this song."
+msgstr "لا توجد كلمات لهذه الأغنية."
+
+msgid "There is no playlist on this server."
+msgstr "لا توجد قائمة تشغيل على هذا الخادم."
+
+msgid "There is no video at the end."
+msgstr "لا يوجد فيديو في النهاية."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "لا يوجد أي خادم بعد. أضف واحدا في النظام > الخادم، والأزرق يبحث عنه."
+
+msgid "There is nothing here."
+msgstr "لا يوجد شيء هنا."
+
+msgid "There is nothing to delete."
+msgstr "لا يوجد ما يمكن حذفه."
+
+msgid "They cannot be searched without it."
+msgstr "لا يمكن البحث عنها بدونه."
+
+msgid "This Box can't decode %s streams!"
+msgstr "لا يستطيع هذا الجهاز فك ترميز بث %s!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "لا يمكن قراءة هذا الملف:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "تم تشغيل هذا الملف جزئيا.\n\nهل تريد الاستئناف؟"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "يحمل صور كل عناوين الخادم المختار، والخلفيات أيضا بحجم %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "هذا الربط موجود بالفعل.\n\nالمسار على الخادم: %s\nالمسار المحلي: %s"
+
+msgid "This picture cannot be shown."
+msgstr "لا يمكن عرض هذه الصورة."
+
+msgid "This player can not do that."
+msgstr "لا يستطيع هذا المشغل فعل ذلك."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "هذا العنوان في قائمة المشاهدة، لكنه ليس على هذا الخادم."
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "يحدد ما إذا كان هذا الخادم يظهر في القائمة."
+
+msgid "Total:"
+msgstr "المجموع:"
+
+msgid "Trailer"
+msgstr "الإعلان التشويقي"
+
+msgid "Trailers of YouTube"
+msgstr "إعلانات تشويقية من YouTube"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "تحتاج الإعلانات التشويقية من YouTube إلى الحزمة %s. يثبتها فحص النظام من مستودع الحزم."
+
+msgid "Transcoded"
+msgstr "تحويل الترميز"
+
+msgid "Tv Shows"
+msgstr "المسلسلات"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "تعذر الاتصال بـ %s\nالسبب: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "تعذر العثور على المضيف: %s\nتحقق من صحة اسم المضيف"
+
+msgid "Unseen:"
+msgstr "غير المشاهد:"
+
+msgid "Unwatched"
+msgstr "غير مشاهد"
+
+msgid "Use Home Users?"
+msgstr "هل تريد استخدام مستخدمي Home؟"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "هل يطلب رمز PIN للرجوع إلى مستخدم plex.tv؟"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "استخدمه إذا كان خادم Plex محميا في إعداداته."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "استخدمه فقط إذا كانت هناك مساحة كافية على القرص الصلب أو ذاكرة الفلاش."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "يعرض الإضافة مباشرة في القائمة الرئيسية."
+
+msgid "User Interface Settings"
+msgstr "إعدادات واجهة المستخدم"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Video Codec:"
+msgstr "ترميز الفيديو:"
+
+msgid "View '%s'"
+msgstr "العرض '%s'"
+
+msgid "View Settings"
+msgstr "إعدادات العرض"
+
+msgid "Waiting for plex.tv ..."
+msgstr "في انتظار plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "إعدادات Wake on LAN"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "يحتاج Wake on LAN إلى عنوان MAC للخادم، وهذا ليس عنوان MAC: %s"
+
+msgid "Warning:"
+msgstr "تحذير:"
+
+msgid "Watched"
+msgstr "مشاهد"
+
+msgid "Watchlist"
+msgstr "قائمة المشاهدة"
+
+msgid "Watchlist: put on it or take off"
+msgstr "قائمة المشاهدة: إضافة أو إزالة"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "ماذا تريد أن تحذف؟ يعاد تحميله عند الحاجة."
+
+msgid "What happens with a title that does not fit."
+msgstr "ما يحدث لعنوان لا يتسع له المكان."
+
+msgid "What stands beside this colour"
+msgstr "ما هو مكتوب بجانب هذا اللون"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "ما يعرضه زر الفيديو لعنوان ما: الإعلانات التشويقية من الخادم (يتطلب Plex Pass) أو البحث في YouTube (يتطلب الحزمة yt-dlp، ويثبتها فحص النظام)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "عند فتح الخادم: أحدث 50 فيلما ومسلسلا من كل مكتبة، مرة واحدة في الساعة كحد أقصى."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "مكان الصورة والمساحة التي تأخذها."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "بدون البث المباشر خلف القوائم تصبح الشاشة سوداء دائما."
+
+msgid "Without this option we just print to console."
+msgstr "بدون هذا الخيار تظهر الرسائل في وحدة التحكم فقط."
+
+msgid "Writer:"
+msgstr "الكاتب:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "رمز X-Plex-Token للمصادقة على هذا الخادم. له الأولوية على المصادقة المحلية ورموز الوصول إلى plex.tv."
+
+msgid "Year:"
+msgstr "السنة:"
+
+msgid "YouTube does not answer."
+msgstr "موقع YouTube لا يستجيب."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "لا يستطيع هذا الجهاز فك ترميز هذا الفيديو!\n%s"
+
+msgid "ask"
+msgstr "سؤال"
+
+msgid "automatically"
+msgstr "تلقائيا"
+
+msgid "beside the title"
+msgstr "بجانب العنوان"
+
+msgid "black with logo and clock"
+msgstr "سوداء مع الشعار والساعة"
+
+msgid "blue"
+msgstr "أزرق"
+
+msgid "centered"
+msgstr "في الوسط"
+
+msgid "cyan"
+msgstr "سماوي"
+
+msgid "delete Media"
+msgstr "حذف الوسائط"
+
+msgid "enabled"
+msgstr "مفعل"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 فقط لصوت DTS و TrueHD"
+
+msgid "extra large"
+msgstr "كبير للغاية"
+
+msgid "fastScroll 'Off'"
+msgstr "التمرير السريع 'إيقاف'"
+
+msgid "fastScroll 'On'"
+msgstr "التمرير السريع 'تشغيل'"
+
+msgid "for the deaf"
+msgstr "للصم"
+
+msgid "for the user:"
+msgstr "للمستخدم:"
+
+msgid "forced"
+msgstr "إجبارية"
+
+msgid "get local auth Token"
+msgstr "جلب رمز الوصول المحلي"
+
+msgid "green"
+msgstr "أخضر"
+
+msgid "green to red"
+msgstr "من الأخضر إلى الأحمر"
+
+msgid "grey"
+msgstr "رمادي"
+
+msgid "hidden"
+msgstr "مخفي"
+
+msgid "hide the menus, live TV is seen"
+msgstr "إخفاء القوائم ليظهر البث المباشر"
+
+msgid "internet"
+msgstr "الإنترنت"
+
+msgid "large"
+msgstr "كبير"
+
+msgid "large, times on the right"
+msgstr "كبيرة، الأوقات على اليمين"
+
+msgid "large, title and times below"
+msgstr "كبيرة، العنوان والأوقات أسفلها"
+
+msgid "let it scroll"
+msgstr "تمرير"
+
+msgid "like the bar"
+msgstr "مثل الشريط"
+
+msgid "local network"
+msgstr "الشبكة المحلية"
+
+msgid "magenta"
+msgstr "أرجواني"
+
+msgid "no"
+msgstr "لا"
+
+msgid "no Data"
+msgstr "لا توجد بيانات"
+
+msgid "no frame"
+msgstr "بدون إطار"
+
+msgid "no limit"
+msgstr "بدون حد"
+
+msgid "no picture"
+msgstr "بدون صورة"
+
+msgid "normal"
+msgstr "عادي"
+
+msgid "not on this server"
+msgstr "ليس على هذا الخادم"
+
+msgid "not reachable"
+msgstr "لا يمكن الوصول إليه"
+
+msgid "not written"
+msgstr "لا يكتب"
+
+msgid "nothing"
+msgstr "لا شيء"
+
+msgid "off"
+msgstr "إيقاف"
+
+msgid "on"
+msgstr "تشغيل"
+
+msgid "orange"
+msgstr "برتقالي"
+
+msgid "page by page"
+msgstr "صفحة بصفحة"
+
+msgid "playback mode '%s'"
+msgstr "وضع التشغيل '%s'"
+
+msgid "playmode 'multi'"
+msgstr "تشغيل 'الكل'"
+
+msgid "playmode 'single'"
+msgstr "تشغيل 'واحد'"
+
+msgid "plex client for enigma2"
+msgstr "عميل Plex لنظام Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "لم يعد plex.tv يقبل تسجيل الدخول. افتح إعدادات الخادم وسجل الدخول من جديد."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "لا يمكن الوصول إلى plex.tv. تحقق من الاتصال بالإنترنت."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "اسم المستخدم أو كلمة المرور الخاصة بـ plex.tv غير موجودة في إعدادات الخادم"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "اضغط 'Audio' أو 'Radio'"
+
+msgid "press 'Info'"
+msgstr "اضغط 'Info'"
+
+msgid "press 'Text'"
+msgstr "اضغط 'Text'"
+
+msgid "red"
+msgstr "أحمر"
+
+msgid "refresh Library"
+msgstr "تحديث المكتبة"
+
+msgid "resume 'Off'"
+msgstr "الاستئناف 'إيقاف'"
+
+msgid "resume 'On'"
+msgstr "الاستئناف 'تشغيل'"
+
+msgid "right"
+msgstr "يمين"
+
+msgid "search library while playing"
+msgstr "تصفح المكتبة أثناء التشغيل"
+
+msgid "server"
+msgstr "الخادم"
+
+msgid "set 'Seen'"
+msgstr "تعيين 'مشاهد'"
+
+msgid "set 'Unseen'"
+msgstr "تعيين 'غير مشاهد'"
+
+msgid "show 'Description'"
+msgstr "عرض 'الوصف'"
+
+msgid "show 'Details'"
+msgstr "عرض 'التفاصيل'"
+
+msgid "sign-in refused"
+msgstr "تم رفض تسجيل الدخول"
+
+msgid "signed in"
+msgstr "تم تسجيل الدخول"
+
+msgid "small"
+msgstr "صغير"
+
+msgid "smaller text"
+msgstr "خط أصغر"
+
+msgid "stop playback, return to library"
+msgstr "إيقاف التشغيل والرجوع إلى المكتبة"
+
+msgid "turn filter mode off"
+msgstr "إيقاف وضع التصفية"
+
+msgid "use for Mapping"
+msgstr "استخدام للربط"
+
+msgid "user"
+msgstr "المستخدم"
+
+msgid "very large"
+msgstr "كبير جدا"
+
+msgid "white"
+msgstr "أبيض"
+
+msgid "yellow"
+msgstr "أصفر"
+
+msgid "yes"
+msgstr "نعم"

@@ -1,0 +1,2121 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Access Token (προαιρετικό)"
+
+msgid " > Autostart"
+msgstr " > Αυτόματη εκκίνηση"
+
+msgid " > Connection Type"
+msgstr " > Τύπος σύνδεσης"
+
+msgid " > Local Authentication"
+msgstr " > Τοπική ταυτοποίηση"
+
+msgid " > Name"
+msgstr " > Όνομα"
+
+msgid " > Playback Type"
+msgstr " > Τύπος αναπαραγωγής"
+
+msgid " > Secure connection (https)"
+msgstr " > Ασφαλής σύνδεση (https)"
+
+msgid " > State"
+msgstr " > Κατάσταση"
+
+msgid " > Sync Movies Media"
+msgstr " > Συγχρονισμός ταινιών"
+
+msgid " > Sync Music Media"
+msgstr " > Συγχρονισμός μουσικής"
+
+msgid " > Sync Shows Media"
+msgstr " > Συγχρονισμός σειρών"
+
+msgid " > Trailer"
+msgstr " > Τρέιλερ"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Χρήση Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Ερώτηση για τον χρήστη στην εκκίνηση"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Μετατροπή ήχου DTS και TrueHD σε AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Μετονομασία υποτίτλων στην απευθείας τοπική λειτουργία"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> Διεύθυνση MAC (12 χαρακτήρες χωρίς διαχωριστικά), μόνο για WoL"
+
+msgid " >> Port"
+msgstr " >> Θύρα"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Μέγεθος τμήματος σε δευτερόλεπτα"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN ρυθμίσεων"
+
+msgid " >> Target subtitle language"
+msgstr " >> Γλώσσα υποτίτλων"
+
+msgid " >> Transcoding quality"
+msgstr " >> Ποιότητα διακωδικοποίησης"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Codec βίντεο διακωδικοποίησης"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Προστασία ρυθμίσεων με PIN"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Χρήση καθολικού διακωδικοποιητή"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Αναμονή για τον διακομιστή (έως 180 δευτερόλεπτα), μόνο για WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> Χρήστες Home του plex.tv"
+
+msgid " >> plex.tv Password"
+msgstr " >> Κωδικός plex.tv"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> Προστασία PIN του plex.tv"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> PIN του plex.tv"
+
+msgid " >> plex.tv Token"
+msgstr " >> Token του plex.tv"
+
+msgid " >> plex.tv Username"
+msgstr " >> Όνομα χρήστη plex.tv"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d επεισόδιο"
+msgstr[1] "%d επεισόδια"
+
+msgid "%d minutes"
+msgstr "%d λεπτά"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d σεζόν"
+msgstr[1] "%d σεζόν"
+
+msgid "%d seconds"
+msgstr "%d δευτερόλεπτα"
+
+msgid "%s - Season %s"
+msgstr "%s - Σεζόν %s"
+
+msgid "%s trailer"
+msgstr "%s τρέιλερ"
+
+msgid "%s: %d new pictures"
+msgstr "%s: %d νέες εικόνες"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: %d νέες εικόνες, %d απέτυχαν"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: λογαριασμός στο plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: σύνδεση με τον διακομιστή"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 λεπτό"
+
+msgid "100 % is as large as it fits."
+msgstr "Το 100 % είναι το μέγιστο μέγεθος που χωράει."
+
+msgid "<unknown>"
+msgstr "<άγνωστο>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Ενεργοποίηση τηλεχειρισμού"
+
+msgid "> Always show the whole picture"
+msgstr "> Εμφάνιση πάντα ολόκληρης της εικόνας"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Διάταξη του μενού ενός διακομιστή"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Ροή ήχου στη γλώσσα του δέκτη"
+
+msgid "> Banner with suggestions"
+msgstr "> Μπάνερ με προτάσεις"
+
+msgid "> Boxname"
+msgstr "> Όνομα δέκτη"
+
+msgid "> Cache Folder Path"
+msgstr "> Φάκελος προσωρινής μνήμης"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Χρώματα της εικόνας: λεπτομέρειες με εξώφυλλα"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Χρώματα της εικόνας: μεγάλη εικόνα με εξώφυλλα"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Χρώματα της εικόνας: σελίδα τίτλου"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Χρώματα της εικόνας: τοίχος αφισών"
+
+msgid "> Config Folder Path"
+msgstr "> Φάκελος ρυθμίσεων"
+
+msgid "> Countdown to the next title"
+msgstr "> Αντίστροφη μέτρηση για τον επόμενο τίτλο"
+
+msgid "> Cover while music is playing"
+msgstr "> Εξώφυλλο κατά την αναπαραγωγή μουσικής"
+
+msgid "> Debug Mode"
+msgstr "> Λειτουργία debug"
+
+msgid "> Default View for Movies"
+msgstr "> Προεπιλεγμένη προβολή ταινιών"
+
+msgid "> Default View for Music"
+msgstr "> Προεπιλεγμένη προβολή μουσικής"
+
+msgid "> Default View for Shows"
+msgstr "> Προεπιλεγμένη προβολή σειρών"
+
+msgid "> Default View for mixed content"
+msgstr "> Προεπιλεγμένη προβολή μικτού περιεχομένου"
+
+msgid "> Detail type for additional data"
+msgstr "> Τύπος πρόσθετων στοιχείων"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> Το DreamPlex στην οθόνη ενδείξεων του δέκτη"
+
+msgid "> Exit function in Player"
+msgstr "> Λειτουργία του EXIT στο player"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Φόρτωση εικόνων νέων τίτλων στο παρασκήνιο"
+
+msgid "> Media Folder Path"
+msgstr "> Φάκελος πολυμέσων"
+
+msgid "> Menus as a list on the left"
+msgstr "> Μενού ως λίστα στα αριστερά"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Μενού σε 3D με ταινίες 3D"
+
+msgid "> Player Temp Path"
+msgstr "> Προσωρινός φάκελος του player"
+
+msgid "> Player for streams"
+msgstr "> Player για ροές"
+
+msgid "> Remember the last use of a library"
+msgstr "> Απομνημόνευση τελευταίας χρήσης βιβλιοθήκης"
+
+msgid "> Remote Player Port"
+msgstr "> Θύρα τηλεχειρισμού"
+
+msgid "> Screen saver in the menus"
+msgstr "> Προφύλαξη οθόνης στα μενού"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Αναζήτηση και χρήση αναγκαστικών υποτίτλων"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Εμφάνιση φόντων ως βίντεο"
+
+msgid "> Show Filter for Section"
+msgstr "> Εμφάνιση φίλτρου ενοτήτων"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Εμφάνιση αφίσας του player σε εξωτερική LCD"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Εμφάνιση στο κύριο μενού"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Εμφάνιση στις επεκτάσεις (μπλε πλήκτρο)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Εμφάνιση στον πλοηγό προσθέτων"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Πλήθος προβληθέντων/μη προβληθέντων στις σειρές"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Πρόσθετα στοιχεία για τις ενότητες του plex.tv"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Ζωντανή TV στις προβολές αντί για φόντα"
+
+msgid "> Similar titles after a film"
+msgstr "> Παρόμοιοι τίτλοι μετά από ταινία"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Μέγεθος εξωφύλλων στον τοίχο αφισών"
+
+msgid "> Skip the credits"
+msgstr "> Παράλειψη τίτλων τέλους"
+
+msgid "> Skip the intro"
+msgstr "> Παράλειψη εισαγωγής"
+
+msgid "> Start with Filtermode"
+msgstr "> Έναρξη σε λειτουργία φίλτρου"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Διακοπή ζωντανής TV στην εκκίνηση"
+
+msgid "> Summarize Sections"
+msgstr "> Ομαδοποίηση ενοτήτων"
+
+msgid "> Summarize Servers"
+msgstr "> Ομαδοποίηση διακομιστών"
+
+msgid "> Use Cache for Sections"
+msgstr "> Προσωρινή μνήμη για ενότητες"
+
+msgid "> Use Picture Cache"
+msgstr "> Προσωρινή μνήμη για εικόνες"
+
+msgid "> Use fastScroll as default"
+msgstr "> Γρήγορη κύλιση ως προεπιλογή"
+
+msgid "> Used Skin"
+msgstr "> Θέμα σε χρήση"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Παράκαμψη μέσω plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Εγγραφή αρχείου debug"
+
+msgid ">> Alignment of the times"
+msgstr ">> Στοίχιση των χρόνων"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Χρώμα της μπάρας προόδου"
+
+msgid ">> Font size on the display"
+msgstr ">> Μέγεθος γραμμάτων στην οθόνη ενδείξεων"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Πλαίσιο της μπάρας προόδου"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Πόσες φορές κυλάει ένας τίτλος"
+
+msgid ">> Kind of picture"
+msgstr ">> Είδος εικόνας"
+
+msgid ">> Lines between the times"
+msgstr ">> Γραμμές ανάμεσα στους χρόνους"
+
+msgid ">> Log Folder Path"
+msgstr ">> Φάκελος αρχείων log"
+
+msgid ">> Long titles on the display"
+msgstr ">> Μεγάλοι τίτλοι στην οθόνη ενδείξεων"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Μέγιστο μέγεθος αρχείου log"
+
+msgid ">> Names above the times"
+msgstr ">> Ονομασίες πάνω από τους χρόνους"
+
+msgid ">> Older log files to keep"
+msgstr ">> Παλαιότερα αρχεία log"
+
+msgid ">> On the right, line %d"
+msgstr ">> Δεξιά, γραμμή %d"
+
+msgid ">> Own folder"
+msgstr ">> Δικός σας φάκελος"
+
+msgid ">> Picture on the display"
+msgstr ">> Εικόνα στην οθόνη ενδείξεων"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Μουσική τίτλων στις σειρές"
+
+msgid ">> Size of line %d"
+msgstr ">> Μέγεθος γραμμής %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Χρόνοι με δευτερόλεπτα"
+
+msgid ">> While live TV is running"
+msgstr ">> Όσο παίζει ζωντανή TV"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Χωρίς κρυφές βιβλιοθήκες"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Σε κάθε εκκίνηση δημιουργείται εδώ ένα νέο dreamplex.log. Το /tmp βρίσκεται στη μνήμη και αδειάζει μετά από επανεκκίνηση."
+
+msgid "A new file is started when this size is reached."
+msgstr "Όταν συμπληρωθεί αυτό το μέγεθος, ξεκινά νέο αρχείο."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Ένα μικρό κείμενο πάνω από κάθε γραμμή, π.χ. Απομένουν."
+
+msgid "Abort"
+msgstr "Ματαίωση"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Επιτρέπει τον έλεγχο από κάθε εφαρμογή με λειτουργία τηλεχειρισμού για το Plex."
+
+msgid "Active"
+msgstr "Ενεργό"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Add Entry"
+msgstr "Προσθήκη καταχώρισης"
+
+msgid "Add User"
+msgstr "Προσθήκη χρήστη"
+
+msgid "Adding new mapping was not completed"
+msgstr "Η προσθήκη νέας αντιστοίχισης δεν ολοκληρώθηκε"
+
+msgid "Adding new user was not completed"
+msgstr "Η προσθήκη νέου χρήστη δεν ολοκληρώθηκε"
+
+msgid "Albums"
+msgstr "Άλμπουμ"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "All Artists"
+msgstr "Όλοι οι καλλιτέχνες"
+
+msgid "All Movies"
+msgstr "Όλες οι ταινίες"
+
+msgid "All Shows"
+msgstr "Όλες οι σειρές"
+
+msgid "All episodes"
+msgstr "Όλα τα επεισόδια"
+
+msgid "Always show the whole picture"
+msgstr "Εμφάνιση πάντα ολόκληρης της εικόνας"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Αναγγέλλει τον επόμενο τίτλο στους τίτλους τέλους ή στο τέλος. Μόνο αν οι τίτλοι παίζουν ο ένας μετά τον άλλο."
+
+msgid "Arrange the libraries"
+msgstr "Διάταξη βιβλιοθηκών"
+
+msgid "Artists"
+msgstr "Καλλιτέχνες"
+
+msgid "Ask for pin?"
+msgstr "Ερώτηση για το PIN;"
+
+msgid "Aspect Ratio:"
+msgstr "Λόγος πλευρών:"
+
+msgid "Audio Channels:"
+msgstr "Κανάλια ήχου:"
+
+msgid "Audio Codec:"
+msgstr "Codec ήχου:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Λειτουργίες ήχου\n\nΗ αλλαγή της γλώσσας εδώ έχει αποτέλεσμα μόνο αν είναι ενεργή η διακωδικοποίηση!"
+
+msgid "Audio tracks"
+msgstr "Ροές ήχου"
+
+msgid "Audio:"
+msgstr "Ήχος:"
+
+msgid "Authors"
+msgstr "Συγγραφείς"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Backdrop"
+msgstr "Φόντο"
+
+msgid "Backdrop %d of %d"
+msgstr "Φόντο %d από %d"
+
+msgid "Backdrop videos"
+msgstr "Βίντεο φόντου"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Χωρίς αυτό δεν μπορούν να δημιουργηθούν βίντεο φόντου."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Χωρίς αυτό δεν μπορούν να εμφανιστούν βίντεο φόντου."
+
+msgid "Backdrops"
+msgstr "Φόντα"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Φόντα με %dx%d: %d"
+
+msgid "Background"
+msgstr "Παρασκήνιο"
+
+msgid "Background picture"
+msgstr "Εικόνα φόντου"
+
+msgid "Banners"
+msgstr "Μπάνερ"
+
+msgid "Behind the scenes"
+msgstr "Στα παρασκήνια"
+
+msgid "Bitrate:"
+msgstr "Ρυθμός bit:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Μαύρες μπάρες αντί για παραμορφωμένη ή κομμένη εικόνα όσο παίζει ένας τίτλος, ανεξάρτητα από τη ρύθμιση για την TV."
+
+msgid "By Actor"
+msgstr "Ανά ηθοποιό"
+
+msgid "By Age Rating"
+msgstr "Ανά ηλικιακή κατηγορία"
+
+msgid "By Album"
+msgstr "Ανά άλμπουμ"
+
+msgid "By Collection"
+msgstr "Ανά συλλογή"
+
+msgid "By Content Rating"
+msgstr "Ανά καταλληλότητα"
+
+msgid "By Country"
+msgstr "Ανά χώρα"
+
+msgid "By Decade"
+msgstr "Ανά δεκαετία"
+
+msgid "By Director"
+msgstr "Ανά σκηνοθέτη"
+
+msgid "By Edition"
+msgstr "Ανά έκδοση"
+
+msgid "By First Letter"
+msgstr "Ανά πρώτο γράμμα"
+
+msgid "By Folder"
+msgstr "Ανά φάκελο"
+
+msgid "By Genre"
+msgstr "Ανά είδος"
+
+msgid "By Rating"
+msgstr "Ανά βαθμολογία"
+
+msgid "By Resolution"
+msgstr "Ανά ανάλυση"
+
+msgid "By Starring Actor"
+msgstr "Ανά πρωταγωνιστή"
+
+msgid "By Studio"
+msgstr "Ανά στούντιο"
+
+msgid "By Year"
+msgstr "Ανά έτος"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Υπολογισμός και εμφάνισή τους στις σειρές."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Τα βίντεο φόντου δεν μπορούν να δημιουργηθούν, επειδή εκτελείται ακόμη συγχρονισμός."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Ο συγχρονισμός δεν μπορεί να ξεκινήσει, επειδή δημιουργούνται ακόμη βίντεο φόντου."
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Cancelled!"
+msgstr "Ακυρώθηκε!"
+
+msgid "Cast"
+msgstr "Ηθοποιοί"
+
+msgid "Cast:"
+msgstr "Ηθοποιοί:"
+
+msgid "Cast: %s"
+msgstr "Ηθοποιοί: %s"
+
+msgid "Change the port to your needs."
+msgstr "Αλλάξτε τη θύρα αν χρειάζεται."
+
+msgid "Chapter %d"
+msgstr "Κεφάλαιο %d"
+
+msgid "Chapters"
+msgstr "Κεφάλαια"
+
+msgid "Choose the audio track"
+msgstr "Επιλογή ροής ήχου"
+
+msgid "Choose the subtitles"
+msgstr "Επιλογή υποτίτλων"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Close DreamPlex"
+msgstr "Κλείσιμο του DreamPlex"
+
+msgid "Collections"
+msgstr "Συλλογές"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Ρυθμίστηκε ο επιβεβαιωμένος χρήστης του Plex!"
+
+msgid "Connection"
+msgstr "Σύνδεση"
+
+msgid "Connection Settings"
+msgstr "Ρυθμίσεις σύνδεσης"
+
+msgid "Continue Watching"
+msgstr "Συνέχεια προβολής"
+
+msgid "Continue watching"
+msgstr "Συνέχεια προβολής"
+
+msgid "Contributors"
+msgstr "Συντελεστές"
+
+msgid "Converted streams (HLS)"
+msgstr "Διακωδικοποιημένες ροές (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n%s\n\nΣυμβουλή: χρησιμοποιήστε σύνδεση μέσω IP με Access Token."
+
+msgid "Current User:"
+msgstr "Τρέχων χρήστης:"
+
+msgid "Currently Enabled"
+msgstr "Ενεργό αυτήν τη στιγμή"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Date added"
+msgstr "Ημερομηνία προσθήκης"
+
+msgid "Date and time"
+msgstr "Ημερομηνία και ώρα"
+
+msgid "Date of release, newest first"
+msgstr "Ημερομηνία κυκλοφορίας, νεότερα πρώτα"
+
+msgid "Date of release, oldest first"
+msgstr "Ημερομηνία κυκλοφορίας, παλαιότερα πρώτα"
+
+msgid "Debug Settings"
+msgstr "Ρυθμίσεις debug"
+
+msgid "Default"
+msgstr "Προεπιλογή"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Delete Entry"
+msgstr "Διαγραφή καταχώρισης"
+
+msgid "Delete User"
+msgstr "Διαγραφή χρήστη"
+
+msgid "Delete stored pictures"
+msgstr "Διαγραφή αποθηκευμένων εικόνων"
+
+msgid "Deleted scene"
+msgstr "Κομμένη σκηνή"
+
+msgid "Description and cast"
+msgstr "Περιγραφή και ηθοποιοί"
+
+msgid "Details with covers"
+msgstr "Λεπτομέρειες με εξώφυλλα"
+
+msgid "Direct Local"
+msgstr "Απευθείας τοπικά"
+
+msgid "Director"
+msgstr "Σκηνοθέτης"
+
+msgid "Director:"
+msgstr "Σκηνοθέτης:"
+
+msgid "Director: %s"
+msgstr "Σκηνοθέτης: %s"
+
+msgid "Directory:"
+msgstr "Φάκελος:"
+
+msgid "Discover"
+msgstr "Αναζήτηση"
+
+msgid "Display Settings"
+msgstr "Ρυθμίσεις οθόνης ενδείξεων"
+
+msgid "Done"
+msgstr "Πρόοδος"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. από stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "Το DreamPlex δεν μπορεί να γράψει στο %s. Επιλέξτε άλλον φάκελο στις ρυθμίσεις."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "Για αυτές τις ρυθμίσεις το DreamPlex πρέπει να ανοίξει ξανά:\n\n%s\n\nΝα γίνει τώρα;"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Ο συγχρονισμός πολυμέσων ολοκληρώθηκε!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Τα βίντεο φόντου είναι έτοιμα!\n"
+
+msgid "Duration"
+msgstr "Διάρκεια"
+
+msgid "Edit User"
+msgstr "Επεξεργασία χρήστη"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Ενεργοποιήστε το μόνο αν χρειάζεται. Επιβραδύνει αισθητά το πρόσθετο."
+
+msgid "Ends at"
+msgstr "Τέλος στις"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Το όνομα του δέκτη σας, π.χ. Σαλόνι."
+
+msgid "Enter the pin here:"
+msgstr "Εισαγάγετε το PIN εδώ:"
+
+msgid "Enter the username here:"
+msgstr "Εισαγάγετε το όνομα χρήστη εδώ:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Αυτόματο άνοιγμα αυτού του διακομιστή στην εκκίνηση."
+
+msgid "Episodes"
+msgstr "Επεισόδια"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Σφάλμα!\nΜήνυμα σφάλματος: %s\nΠιέστε EXIT για κλείσιμο."
+
+msgid "Error:"
+msgstr "Σφάλμα:"
+
+msgid "Error: "
+msgstr "Σφάλμα: "
+
+msgid "Everything is fine."
+msgstr "Όλα είναι εντάξει."
+
+msgid "Extras"
+msgstr "Έξτρα"
+
+msgid "Extras and trailers"
+msgstr "Έξτρα και τρέιλερ"
+
+msgid "Featurette"
+msgstr "Μικρό αφιέρωμα"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Λήψη όλων των δεδομένων της βιβλιοθήκης. Μπορεί να διαρκέσει λίγο ..."
+
+msgid "File:"
+msgstr "Αρχείο:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Συμπληρώνεται αυτόματα μετά από επιτυχή σύνδεση. Μπορείτε επίσης να επικολλήσετε εδώ ένα token που εκδόθηκε αλλού. Αφήστε το κενό για νέα σύνδεση με το παραπάνω όνομα χρήστη και τον κωδικό."
+
+msgid "Films have no picture without it."
+msgstr "Χωρίς αυτό οι ταινίες δεν έχουν εικόνα."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Χωρίς αυτό δεν παίζουν οι ταινίες που μετατρέπει ο διακομιστής."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Τέλος: %d νέες εικόνες, %d απέτυχαν."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Τέλος: %d νέα βίντεο, %d απέτυχαν."
+
+msgid "Finishes at:"
+msgstr "Τέλος στις:"
+
+msgid "Folder for pictures"
+msgstr "Φάκελος για εικόνες"
+
+msgid "Folder for settings"
+msgstr "Φάκελος για ρυθμίσεις"
+
+msgid "Folder for the cache"
+msgstr "Φάκελος για την προσωρινή μνήμη"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Φάκελος log του Enigma2"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Φάκελος στον διακομιστή, π.χ. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Για προγράμματα όπως το lcd4linux: η αφίσα του τίτλου που παίζει είναι στο /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Για τηλεοράσεις και δέκτες χωρίς DTS. Ο διακομιστής μετατρέπει μόνο τον ήχο και αφήνει την εικόνα ως έχει. Με ServiceApp και exteplayer3 το κάνει ο ίδιος ο δέκτης."
+
+msgid "Framerate:"
+msgstr "Ρυθμός καρέ:"
+
+msgid "Free"
+msgstr "Ελεύθερα"
+
+msgid "Free space for pictures"
+msgstr "Ελεύθερος χώρος για εικόνες"
+
+msgid "General Settings"
+msgstr "Γενικές ρυθμίσεις"
+
+msgid "Genre:"
+msgstr "Είδος:"
+
+msgid "Go to a time"
+msgstr "Μετάβαση σε χρόνο"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (συμβατό)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "Το H.264 παίζει παντού. Το HEVC/H.265 μειώνει τον ρυθμό bit στο μισό, αλλά ο διακομιστής χρειάζεται Plex Pass και κωδικοποίηση μέσω υλικού ('Enable HEVC video encoding' στις ρυθμίσεις Transcoder, όχι με AMD). Αν δεν μπορεί, ο διακομιστής χρησιμοποιεί H.264 χωρίς ειδοποίηση."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (πειραματικό)"
+
+msgid "HTTP redirect error: %s"
+msgstr "Σφάλμα ανακατεύθυνσης HTTP: %s"
+
+msgid "HTTP response error: %s"
+msgstr "Σφάλμα απόκρισης HTTP: %s"
+
+msgid "Hide the lyrics"
+msgstr "Απόκρυψη στίχων"
+
+msgid "Home Users"
+msgstr "Χρήστες Home"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Αν ένας διακομιστής δεν είναι προσβάσιμος από έξω. Αργό, ο διακομιστής πρέπει να μικρύνει την εικόνα. Μόνο για διακομιστές του plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Αν οι διακομιστές δεν ομαδοποιούνται, μπορείτε να εμφανίσετε εδώ πρόσθετα στοιχεία για καλύτερη εποπτεία."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "Στις λίστες εμφανίζονται μόνο ώρα και ημερομηνία, για τα υπόλοιπα πρέπει να παίζει ένας τίτλος."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "Στο μενού ενός διακομιστή: όσα ξεκινήσατε και ό,τι νέο υπάρχει. Για μενού στα αριστερά και για τα θέματα Carousel και Glass."
+
+msgid "Info:"
+msgstr "Πληροφορίες:"
+
+msgid "InfoBar"
+msgstr "Μπάρα πληροφοριών"
+
+msgid "Initiate Library refresh"
+msgstr "Ανανέωση βιβλιοθήκης"
+
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+msgid "Install from the feed"
+msgstr "Εγκατάσταση από το feed"
+
+msgid "Install it from the feed now?"
+msgstr "Να εγκατασταθεί τώρα από το feed;"
+
+msgid "Install the package %s from the feed."
+msgstr "Εγκαταστήστε το πακέτο %s από το feed."
+
+msgid "Interview"
+msgstr "Συνέντευξη"
+
+msgid "Invalid Location"
+msgstr "Μη έγκυρη τοποθεσία"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Έχει επιλεγεί ως player, αλλά δεν είναι εγκατεστημένο. Εγκαταστήστε το πακέτο %s από το feed ή επιλέξτε άλλο player στις ρυθμίσεις."
+
+msgid "It is not on the watchlist any more."
+msgstr "Ο τίτλος δεν είναι πλέον στη λίστα παρακολούθησης."
+
+msgid "It is on the watchlist now."
+msgstr "Ο τίτλος είναι τώρα στη λίστα παρακολούθησης."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Πλήκτρα 0 έως 9: επόμενη καταχώριση με αυτό το γράμμα"
+
+msgid "Large picture with covers"
+msgstr "Μεγάλη εικόνα με εξώφυλλα"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Το μεγαλύτερο κείμενο αφήνει λιγότερο χώρο για την εικόνα."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Αφήστε κενό το όνομα χρήστη ή τον κωδικό για σύνδεση με κωδικό μίας χρήσης: πιέστε το μπλε και εισαγάγετε τον στο plex.tv/link."
+
+msgid "Length"
+msgstr "Διάρκεια"
+
+msgid "Library for backdrop videos"
+msgstr "Βιβλιοθήκη για βίντεο φόντου"
+
+msgid "List"
+msgstr "Λίστα"
+
+msgid "Lists of the libraries"
+msgstr "Λίστες των βιβλιοθηκών"
+
+msgid "Live TV"
+msgstr "Ζωντανή TV"
+
+msgid "Load the pictures and details of this title"
+msgstr "Φόρτωση εικόνων και λεπτομερειών αυτού του τίτλου"
+
+msgid "Loading..."
+msgstr "Φόρτωση..."
+
+msgid "Log file"
+msgstr "Αρχείο log"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: αντιγραφή καταχώρισης"
+
+msgid "Main Menu"
+msgstr "Κύριο μενού"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Κύριο μενού και μενού διακομιστή, αντί για τον τρόπο που τα δείχνει το θέμα."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Η αντιστοίχιση προστέθηκε.\n\nΔιαδρομή στον διακομιστή: %s\nΤοπική διαδρομή: %s"
+
+msgid "Mappings"
+msgstr "Αντιστοιχίσεις"
+
+msgid "Mark media unwatched"
+msgstr "Σήμανση ως μη προβληθέν"
+
+msgid "Mark media watched"
+msgstr "Σήμανση ως προβληθέν"
+
+msgid "Media Functions"
+msgstr "Λειτουργίες πολυμέσων"
+
+msgid "Media sync"
+msgstr "Συγχρονισμός πολυμέσων"
+
+msgid "Medias:"
+msgstr "Πολυμέσα:"
+
+msgid "Menu of the title"
+msgstr "Μενού του τίτλου"
+
+msgid "Menus in 3D, side by side"
+msgstr "Μενού σε 3D, δίπλα δίπλα"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Μενού σε 3D, πάνω και κάτω"
+
+msgid "Menus normal"
+msgstr "Κανονικά μενού"
+
+msgid "Mixed"
+msgstr "Μικτά"
+
+msgid "Model"
+msgstr "Μοντέλο"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Παρακολουθεί την αναπαραγωγή και ενεργοποιεί αυτόματα τους υποτίτλους όταν χρειάζεται. Πρέπει πρώτα να ενεργοποιήσετε τους υποτίτλους με το πλήκτρο 'Text'."
+
+msgid "More filters..."
+msgstr "Περισσότερα φίλτρα..."
+
+msgid "Move down"
+msgstr "Προς τα κάτω"
+
+msgid "Move up"
+msgstr "Προς τα πάνω"
+
+msgid "Movies"
+msgstr "Ταινίες"
+
+msgid "Music"
+msgstr "Μουσική"
+
+msgid "My rating: %s"
+msgstr "Η βαθμολογία μου: %s"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Όνομα                                        IP/plex.tv                                            Θύρα/Email                                        Ενεργό"
+
+msgid "Name:"
+msgstr "Όνομα:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Χρειάζεται αν στις ρυθμίσεις του διακομιστή απαιτούνται ασφαλείς συνδέσεις."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Χρειάζεται το πρόσθετο HLS του GStreamer, ο έλεγχος συστήματος το αναζητά."
+
+msgid "New"
+msgstr "Νέα"
+
+msgid "New code"
+msgstr "Νέος κωδικός"
+
+msgid "Next page"
+msgstr "Επόμενη σελίδα"
+
+msgid "Next page or entry"
+msgstr "Επόμενη σελίδα ή καταχώριση"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Επόμενος τίτλος σε %d δ.: OK τώρα, EXIT όχι"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Δεν υπάρχει Access Token! Ελέγξτε τη σύνδεση με το plex.tv και την κατάσταση του Plex Pass."
+
+msgid "No data in this section!"
+msgstr "Δεν υπάρχουν δεδομένα στην ενότητα!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Δεν βρέθηκαν έξτρα ...\n\nΠιέστε EXIT για επιστροφή."
+
+msgid "No rating"
+msgstr "Χωρίς βαθμολογία"
+
+msgid "No server answered the search."
+msgstr "Κανένας διακομιστής δεν απάντησε στην αναζήτηση."
+
+msgid "No subtitles found: %s"
+msgstr "Δεν βρέθηκαν υπότιτλοι: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Δεν φορτώνει πρόσθετα στοιχεία στις λίστες, ώστε η κύλιση να είναι πιο γρήγορη."
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Not all files could be deleted."
+msgstr "Δεν ήταν δυνατή η διαγραφή όλων των αρχείων."
+
+msgid "Nothing"
+msgstr "Τίποτα"
+
+msgid "Nothing is on the watchlist."
+msgstr "Η λίστα παρακολούθησης είναι κενή."
+
+msgid "Nothing to do here."
+msgstr "Δεν χρειάζεται κάτι εδώ."
+
+msgid "Nothing was found."
+msgstr "Δεν βρέθηκε τίποτα."
+
+msgid "OK: skip the credits"
+msgstr "OK: παράλειψη τίτλων τέλους"
+
+msgid "OK: skip the intro"
+msgstr "OK: παράλειψη εισαγωγής"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Πλοηγός προσθέτων, επεκτάσεις ή κύριο μενού: ένα από αυτά μένει πάντα ενεργό."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Πλοηγός προσθέτων, επεκτάσεις ή κύριο μενού: ένα από αυτά πρέπει να μείνει ενεργό, αλλιώς το DreamPlex δεν θα μπορεί πλέον να ανοίξει."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Απομένουν μόνο %s ελεύθερα. Διαγράψτε αποθηκευμένες εικόνες ή επιλέξτε άλλον φάκελο."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Μόνο αν ο διακομιστής έχει βρει το σημείο, για αυτό χρειάζεται Plex Pass."
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Ανοίξτε το plex.tv/link στο κινητό ή στον υπολογιστή, συνδεθείτε και εισαγάγετε αυτόν τον κωδικό:"
+
+msgid "Open the selected entry"
+msgstr "Άνοιγμα της επιλογής"
+
+msgid "Open the title in the banner"
+msgstr "Άνοιγμα του τίτλου στο μπάνερ"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Ανοίγει μια βιβλιοθήκη με την προβολή, το φίλτρο και τον τίτλο της τελευταίας χρήσης."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Σειρά του μενού - το OK εμφανίζει ή αποκρύπτει"
+
+msgid "Other functions of the colour keys"
+msgstr "Άλλες λειτουργίες των χρωματιστών πλήκτρων"
+
+msgid "Other view"
+msgstr "Άλλη προβολή"
+
+msgid "Own folder"
+msgstr "Δικός σας φάκελος"
+
+msgid "Pages:"
+msgstr "Σελίδες:"
+
+msgid "Partly watched"
+msgstr "Μερικώς προβληθέν"
+
+msgid "Path Settings"
+msgstr "Ρυθμίσεις φακέλων"
+
+msgid "Path selector"
+msgstr "Επιλογή φακέλου"
+
+msgid "Picture as set for TV"
+msgstr "Εικόνα όπως στην TV"
+
+msgid "Picture output of GStreamer"
+msgstr "Έξοδος εικόνας του GStreamer"
+
+msgid "Pictures"
+msgstr "Εικόνες"
+
+msgid "Pincode for changing settings"
+msgstr "PIN για αλλαγή των ρυθμίσεων"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN για επιστροφή από οποιονδήποτε χρήστη Home."
+
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+msgid "Play from the beginning"
+msgstr "Αναπαραγωγή από την αρχή"
+
+msgid "Play this list in random order"
+msgstr "Αναπαραγωγή αυτής της λίστας με τυχαία σειρά"
+
+msgid "Play with another player"
+msgstr "Αναπαραγωγή με άλλο player"
+
+msgid "Playback Settings"
+msgstr "Ρυθμίσεις αναπαραγωγής"
+
+msgid "Played"
+msgstr "Πέρασαν"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Player Settings"
+msgstr "Ρυθμίσεις player"
+
+msgid "Playlists"
+msgstr "Λίστες αναπαραγωγής"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Αναπαράγει τις ροές με το επιλεγμένο player. Για έναν μεμονωμένο τίτλο υπάρχει επιλογή στο μενού."
+
+msgid "Plays tv show themes automatically."
+msgstr "Αναπαράγει αυτόματα τη μουσική τίτλων των σειρών."
+
+msgid "Please choose a title with a file first."
+msgstr "Επιλέξτε πρώτα έναν τίτλο με αρχείο."
+
+msgid "Please enter the pincode!"
+msgstr "Εισαγάγετε το PIN!"
+
+msgid "Please enter your search string: "
+msgstr "Εισαγάγετε το κείμενο αναζήτησης: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Εκτελέστε πρώτα τον συγχρονισμό πολυμέσων στο μενού ενός διακομιστή. Φορτώνει τις εικόνες στο μέγεθος που χρειάζεται, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Ρυθμίσεις Plex"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Ο διακομιστής Plex φαίνεται εκτός σύνδεσης. Ελέγξτε τις ρυθμίσεις ή τη σύνδεση!\n Νέα προσπάθεια;"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Ο διακομιστής Plex φαίνεται εκτός σύνδεσης. Εκκίνηση με Wake on LAN;\n\nΣημείωση:\nΑν επιλέξετε Ναι, θα υπάρξει αναμονή %s δευτερολέπτων για την εκκίνηση του διακομιστή, σύμφωνα με τις ρυθμίσεις σας."
+
+msgid "Port / e-mail"
+msgstr "Θύρα / e-mail"
+
+msgid "Poster"
+msgstr "Αφίσα"
+
+msgid "Poster wall"
+msgstr "Τοίχος αφισών"
+
+msgid "Posters"
+msgstr "Αφίσες"
+
+msgid "Press OK to choose the folder."
+msgstr "Πιέστε OK για επιλογή φακέλου."
+
+msgid "Previous page"
+msgstr "Προηγούμενη σελίδα"
+
+msgid "Previous page or entry"
+msgstr "Προηγούμενη σελίδα ή καταχώριση"
+
+msgid "Problem"
+msgstr "Πρόβλημα"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Προβλήματα: %d. Το OK δείχνει τι πρέπει να γίνει, το πράσινο εγκαθιστά ό,τι λείπει."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Προβλήματα: %d. Το OK δείχνει τι πρέπει να γίνει."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "Η διαδικασία ματαιώθηκε.\nΠιέστε EXIT για κλείσιμο."
+
+msgid "Programs for backdrop videos"
+msgstr "Προγράμματα για βίντεο φόντου"
+
+msgid "Project page and help"
+msgstr "Σελίδα του έργου και βοήθεια"
+
+msgid "Python library for pictures"
+msgstr "Βιβλιοθήκη Python για εικόνες"
+
+msgid "Random"
+msgstr "Τυχαία"
+
+msgid "Rate"
+msgstr "Βαθμολόγηση"
+
+msgid "Rating"
+msgstr "Βαθμολογία"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Βαθμολογία, υπότιτλοι, λίστα παρακολούθησης"
+
+msgid "Really close without saving settings?"
+msgstr "Κλείσιμο χωρίς αποθήκευση των ρυθμίσεων;"
+
+msgid "Really delete this Server Entry?"
+msgstr "Να διαγραφεί σίγουρα αυτός ο διακομιστής;"
+
+msgid "Receiver"
+msgstr "Δέκτης"
+
+msgid "Recently Added"
+msgstr "Προστέθηκαν πρόσφατα"
+
+msgid "Recently Aired"
+msgstr "Μεταδόθηκαν πρόσφατα"
+
+msgid "Recently Released"
+msgstr "Κυκλοφόρησαν πρόσφατα"
+
+msgid "Recently Viewed"
+msgstr "Προβλήθηκαν πρόσφατα"
+
+msgid "Recently Viewed Episodes"
+msgstr "Επεισόδια που προβλήθηκαν πρόσφατα"
+
+msgid "Recently Viewed Shows"
+msgstr "Σειρές που προβλήθηκαν πρόσφατα"
+
+msgid "Recently watched"
+msgstr "Προβλήθηκαν πρόσφατα"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Αναγνωρίζεται από το όνομα του αρχείου, π.χ. 3D.HSBS. Η τηλεόραση πρέπει να ρυθμιστεί ξεχωριστά σε 3D."
+
+msgid "Reconnecting to background task ..."
+msgstr "Επανασύνδεση με την εργασία παρασκηνίου ..."
+
+msgid "Remaining"
+msgstr "Απομένουν"
+
+msgid "Remote Settings"
+msgstr "Ρυθμίσεις τηλεχειρισμού"
+
+msgid "Remote control"
+msgstr "Τηλεχειρισμός"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Μετονομάζει αυτόματα το filename.eng.srt σε filename.srt, ώστε να μπορεί να το διαβάσει το Enigma2."
+
+msgid "Resolution:"
+msgstr "Ανάλυση:"
+
+msgid "Resume at %s"
+msgstr "Συνέχιση από %s"
+
+msgid "Runtime:"
+msgstr "Διάρκεια:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Ίδιοι ρυθμοί bit με το H.264 αλλά μεγαλύτερη εικόνα σε κάθε βαθμίδα, γιατί το HEVC χρειάζεται αισθητά χαμηλότερο ρυθμό bit για την ίδια ποιότητα. Τα 1440p και 2160p επιβαρύνουν πολύ τον διακομιστή και αξίζουν μόνο αν η πηγή έχει αυτήν την ανάλυση."
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Αποθηκεύει προσωρινά τις απαντήσεις του διακομιστή Plex για λίγο μεγαλύτερη ταχύτητα."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Σαρώστε τον κωδικό QR με το κινητό ή ανοίξτε το plex.tv/link, συνδεθείτε και εισαγάγετε αυτόν τον κωδικό:"
+
+msgid "Scene"
+msgstr "Σκηνή"
+
+msgid "Scroll the description down"
+msgstr "Κύλιση της περιγραφής κάτω"
+
+msgid "Scroll the description up"
+msgstr "Κύλιση της περιγραφής πάνω"
+
+msgid "Search Albums..."
+msgstr "Αναζήτηση άλμπουμ..."
+
+msgid "Search Artists..."
+msgstr "Αναζήτηση καλλιτεχνών..."
+
+msgid "Search Episodes..."
+msgstr "Αναζήτηση επεισοδίων..."
+
+msgid "Search Shows..."
+msgstr "Αναζήτηση σειρών..."
+
+msgid "Search Tracks..."
+msgstr "Αναζήτηση κομματιών..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Αναζήτηση τρέιλερ στο YouTube"
+
+msgid "Search everywhere"
+msgstr "Αναζήτηση παντού"
+
+msgid "Search in another language"
+msgstr "Αναζήτηση σε άλλη γλώσσα"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Κείμενο που θα αφαιρείται από το όνομα του αρχείου srt."
+
+msgid "Search subtitles online"
+msgstr "Αναζήτηση υποτίτλων στο διαδίκτυο"
+
+msgid "Search..."
+msgstr "Αναζήτηση..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Αναζήτηση στο YouTube: %s"
+
+msgid "Season"
+msgstr "Σεζόν"
+
+msgid "Seasons"
+msgstr "Σεζόν"
+
+msgid "Seasons:"
+msgstr "Σεζόν:"
+
+msgid "Seen:"
+msgstr "Προβληθέντα:"
+
+msgid "Select media to play"
+msgstr "Επιλογή πολυμέσων για αναπαραγωγή"
+
+msgid "Select plex folder"
+msgstr "Επιλογή φακέλου Plex"
+
+msgid "Select server"
+msgstr "Επιλογή διακομιστή"
+
+msgid "Select your type how the box is reachable."
+msgstr "Επιλέξτε πώς είναι προσβάσιμος ο διακομιστής."
+
+msgid "Series"
+msgstr "Σειρές"
+
+msgid "Server"
+msgstr "Διακομιστής"
+
+msgid "Server %s"
+msgstr "Διακομιστής %s"
+
+msgid "Server Config"
+msgstr "Ρύθμιση διακομιστή"
+
+msgid "Server List:"
+msgstr "Λίστα διακομιστών:"
+
+msgid "Server Menu"
+msgstr "Μενού διακομιστή"
+
+msgid "Server Menu (internet)"
+msgstr "Μενού διακομιστή (διαδίκτυο)"
+
+msgid "Server Menu (local network)"
+msgstr "Μενού διακομιστή (τοπικό δίκτυο)"
+
+msgid "Server Settings"
+msgstr "Ρυθμίσεις διακομιστή"
+
+msgid "Server Syncer"
+msgstr "Συγχρονισμός διακομιστή"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "Το ServiceApp θα χρησιμοποιηθεί μόνο μετά από επανεκκίνηση του GUI. Επανεκκίνηση τώρα;"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Short film"
+msgstr "Μικρού μήκους"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Εμφανίζει πρόσθετα φίλτρα σε ξεχωριστό βήμα του μενού, π.χ. On Deck"
+
+msgid "Show only one letter"
+msgstr "Εμφάνιση μόνο ενός γράμματος"
+
+msgid "Show the lyrics"
+msgstr "Εμφάνιση στίχων"
+
+msgid "Shows"
+msgstr "Σειρές"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Δείχνει ζωντανή TV όσο περιηγείστε στις βιβλιοθήκες σας."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Δείχνει το εξώφυλλο, το τραγούδι, τον καλλιτέχνη και το άλμπουμ. Χωρίς αυτό η οθόνη μένει μαύρη."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Δείχνει τη λίστα χρηστών όταν ανοίγει αυτός ο διακομιστής. Χωρίς επιλογή δεν ανοίγει."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Δείχνει τον επιλεγμένο τίτλο και αυτόν που παίζει, σε μεγάλες οθόνες ενδείξεων με την αφίσα. Αν είναι κλειστό, αποφασίζει το θέμα της οθόνης ενδείξεων."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Εμφανίζονται όταν μια ταινία έπαιξε ως το τέλος και δεν ακολουθεί άλλος τίτλος."
+
+msgid "Sign in to plex.tv"
+msgstr "Σύνδεση στο plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Συνδεδεμένος λογαριασμός στο plex.tv: %s."
+
+msgid "Similar"
+msgstr "Παρόμοια"
+
+msgid "Similar titles"
+msgstr "Παρόμοιοι τίτλοι"
+
+msgid "Simply a name for better overview"
+msgstr "Απλώς ένα όνομα για καλύτερη εποπτεία"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Το μικρό δείχνει 39 τίτλους, το κανονικό 18, το μεγάλο 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Χωρίς αυτό ορισμένες εικόνες στις λίστες έχουν λάθος μέγεθος."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Παρουσιάστηκε σφάλμα κατά το άνοιγμα του XML των αντιστοιχίσεων!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Παρουσιάστηκε σφάλμα κατά το άνοιγμα του XML των χρηστών!"
+
+msgid "Sorted by..."
+msgstr "Ταξινόμηση κατά..."
+
+msgid "Specify the type of additional data."
+msgstr "Καθορίζει ποια πρόσθετα στοιχεία εμφανίζονται."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Καθορίζει τι κάνει το πλήκτρο EXIT στο player."
+
+msgid "Specify what view type should start automatically."
+msgstr "Καθορίζει ποια προβολή ανοίγει αυτόματα."
+
+msgid "Speed: double, without sound"
+msgstr "Ταχύτητα: διπλή, χωρίς ήχο"
+
+msgid "Speed: half, without sound"
+msgstr "Ταχύτητα: μισή, χωρίς ήχο"
+
+msgid "Speed: normal"
+msgstr "Ταχύτητα: κανονική"
+
+msgid "Start Rendering"
+msgstr "Δημιουργία βίντεο"
+
+msgid "Start Sync"
+msgstr "Έναρξη συγχρονισμού"
+
+msgid "Start with filtermode in any media view."
+msgstr "Έναρξη κάθε προβολής σε λειτουργία φίλτρου."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Ξεκινά μετά από αυτόν τον χρόνο χωρίς πάτημα πλήκτρου, το πρώτο πλήκτρο την τερματίζει. Όχι κατά την αναπαραγωγή."
+
+msgid "State"
+msgstr "Κατάσταση"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Διακόπτει τη ζωντανή TV. Απαιτείται για τη μουσική τίτλων και τα βίντεο φόντου."
+
+msgid "Storage"
+msgstr "Χώρος"
+
+msgid "Stored files"
+msgstr "Αποθηκευμένα αρχεία"
+
+msgid "Streamed"
+msgstr "Ροή"
+
+msgid "Studio:"
+msgstr "Στούντιο:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Λειτουργίες υποτίτλων\n\nΗ αλλαγή των υποτίτλων εδώ έχει αποτέλεσμα μόνο με απευθείας τοπική αναπαραγωγή ή διακωδικοποίηση!"
+
+msgid "Subtitle Settings"
+msgstr "Ρυθμίσεις υποτίτλων"
+
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+msgid "Subtitles found: %s"
+msgstr "Βρέθηκαν υπότιτλοι: %s"
+
+msgid "Subtitles:"
+msgstr "Υπότιτλοι:"
+
+msgid "Successfully removed images!"
+msgstr "Οι εικόνες διαγράφηκαν!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Ομαδοποιεί τις ενότητες σε ξεχωριστό βήμα του μενού."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Ομαδοποιεί τους διακομιστές σε ξεχωριστό βήμα του μενού. (μόνο plex.tv)"
+
+msgid "Switch User"
+msgstr "Αλλαγή χρήστη"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Επιλέγει την πρώτη ροή ήχου σε αυτήν τη γλώσσα όταν ξεκινά ένας τίτλος."
+
+msgid "Sync Media"
+msgstr "Συγχρονισμός πολυμέσων"
+
+msgid "Sync Settings"
+msgstr "Ρυθμίσεις συγχρονισμού"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Ο συγχρονισμός ή η δημιουργία βίντεο εκτελείται ακόμη!\nΣυνέχιση στο παρασκήνιο;"
+
+msgid "Sync this content."
+msgstr "Συγχρονισμός αυτού του περιεχομένου."
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "System - System check"
+msgstr "Σύστημα - Έλεγχος συστήματος"
+
+msgid "System Server"
+msgstr "Σύστημα - Διακομιστής"
+
+msgid "System Settings"
+msgstr "Σύστημα - Ρυθμίσεις"
+
+msgid "System check"
+msgstr "Έλεγχος συστήματος"
+
+msgid "TV Shows"
+msgstr "Σειρές"
+
+msgid "Tab on the left"
+msgstr "Καρτέλα αριστερά"
+
+msgid "Tab on the right"
+msgstr "Καρτέλα δεξιά"
+
+msgid "Target: "
+msgstr "Προορισμός: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "Το θέμα '%s' του DreamPlex δεν μπορεί να χρησιμοποιηθεί, εμφανίζεται το προεπιλεγμένο."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Για αυτές τις ρυθμίσεις χρειάζεται επανεκκίνηση του GUI:\n\n%s\n\nΕπανεκκίνηση τώρα;"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "Η απάντηση του plex.tv δεν μπορεί να διαβαστεί:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Η εφαρμογή έστειλε τίτλο από διακομιστή που δεν υπάρχει στις ρυθμίσεις του DreamPlex."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Η εικόνα φόντου είναι πλατιά και γεμίζει μεγαλύτερο μέρος της οθόνης ενδείξεων όταν είναι μεγάλη."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Το μπάνερ παραλείπει τις βιβλιοθήκες που έχουν εξαιρεθεί από την αρχική οθόνη στις ρυθμίσεις του διακομιστή Plex."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Το ρολόι του δέκτη είναι λάθος, γι' αυτό αποτυγχάνουν οι ασφαλείς συνδέσεις. Επιλέξτε ένα κανάλι με σήμα ώρας ή ρυθμίστε έναν διακομιστή ώρας."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Σε αυτά μετράει και το αρχείο της τελευταίας εκκίνησης. Το όνομά του είναι dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Το αρχείο δεν βρέθηκε στους δίσκους δικτύου του δέκτη:\n\n%s\nΕλέγξτε τις αντιστοιχίσεις αυτού του διακομιστή. Ο τίτλος παίζει τώρα ως ροή."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Το αρχείο δεν βρέθηκε στον δέκτη.\n\nΕλέγξτε αν ο δίσκος δικτύου είναι προσαρτημένος."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Το φόντο παίρνει τα χρώματα που βρήκε ο διακομιστής στην εικόνα του τίτλου."
+
+msgid "The local token of %s is stored."
+msgstr "Το τοπικό token του %s αποθηκεύτηκε."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Το πλήκτρο MENU αποκρύπτει εκεί βιβλιοθήκες και αλλάζει τη σειρά τους. Αυτό δεν είναι προστασία: η αναζήτηση και το 'On Deck' βρίσκουν ακόμη τους τίτλους τους."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Το νέο θέμα θα χρησιμοποιηθεί στο επόμενο άνοιγμα του προσθέτου."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "Λάθος PIN! Η αλλαγή χρήστη ματαιώνεται."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "Λάθος PIN! Επιστροφή ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Ο διακομιστής απαντά, αλλά αρνείται την πρόσβαση. Ανοίξτε τις ρυθμίσεις του και συνδεθείτε ξανά."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Ο διακομιστής δεν απαντά. Είναι ενεργοποιημένος, και είναι σωστές η διεύθυνση και η θύρα;"
+
+msgid "The server has not got the subtitles."
+msgstr "Ο διακομιστής δεν έλαβε τους υποτίτλους."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Οι υπότιτλοι υπάρχουν και έχουν επιλεγεί για αυτόν τον τίτλο."
+
+msgid "The user was not found!"
+msgstr "Ο χρήστης δεν βρέθηκε!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Το βίντεο δεν μπορεί να εμφανιστεί: λείπει από τον δέκτη το πακέτο gstreamer1.0-plugin-dvbmediasink.\nΕγκαταστήστε το από το feed και επανεκκινήστε το GUI."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Τα βίντεο δεν μπορούν να δημιουργηθούν, λείπουν αυτά τα προγράμματα: %s\n\nΤο Σύστημα > Έλεγχος συστήματος εγκαθιστά το πακέτο %s.\nΠιέστε EXIT για κλείσιμο."
+
+msgid "Then it stands still."
+msgstr "Μετά μένει ακίνητος."
+
+msgid "There are no lyrics for this song."
+msgstr "Δεν υπάρχουν στίχοι για αυτό το τραγούδι."
+
+msgid "There is no playlist on this server."
+msgstr "Δεν υπάρχει λίστα αναπαραγωγής σε αυτόν τον διακομιστή."
+
+msgid "There is no video at the end."
+msgstr "Στο τέλος δεν υπάρχει βίντεο."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Δεν υπάρχει ακόμη κανένας. Προσθέστε έναν στο Σύστημα > Διακομιστής, το μπλε τον αναζητά."
+
+msgid "There is nothing here."
+msgstr "Δεν υπάρχει τίποτα εδώ."
+
+msgid "There is nothing to delete."
+msgstr "Δεν υπάρχει τίποτα για διαγραφή."
+
+msgid "They cannot be searched without it."
+msgstr "Χωρίς αυτό δεν είναι δυνατή η αναζήτηση."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Αυτός ο δέκτης δεν μπορεί να αναπαραγάγει ροές %s!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Αυτό το αρχείο δεν μπορεί να διαβαστεί:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Αυτό το αρχείο έχει αναπαραχθεί εν μέρει.\n\nΘέλετε να συνεχίσετε;"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Φορτώνει τις εικόνες όλων των τίτλων του επιλεγμένου διακομιστή, τα φόντα και σε %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Αυτή η αντιστοίχιση υπάρχει ήδη.\n\nΔιαδρομή στον διακομιστή: %s\nΤοπική διαδρομή: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Αυτή η εικόνα δεν μπορεί να εμφανιστεί."
+
+msgid "This player can not do that."
+msgstr "Αυτό το player δεν μπορεί να το κάνει."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Αυτός ο τίτλος είναι στη λίστα παρακολούθησης, αλλά όχι σε αυτόν τον διακομιστή."
+
+msgid "Time"
+msgstr "Ώρα"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Καθορίζει αν αυτός ο διακομιστής εμφανίζεται στη λίστα."
+
+msgid "Total:"
+msgstr "Σύνολο:"
+
+msgid "Trailer"
+msgstr "Τρέιλερ"
+
+msgid "Trailers of YouTube"
+msgstr "Τρέιλερ από το YouTube"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Τα τρέιλερ από το YouTube χρειάζονται το πακέτο %s. Ο έλεγχος συστήματος το εγκαθιστά από το feed."
+
+msgid "Transcoded"
+msgstr "Διακωδικοποίηση"
+
+msgid "Tv Shows"
+msgstr "Σειρές"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Αδύνατη η σύνδεση με %s\nΑιτία: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Δεν βρέθηκε ο διακομιστής: %s\nΕλέγξτε αν το όνομα είναι σωστό"
+
+msgid "Unseen:"
+msgstr "Μη προβληθέντα:"
+
+msgid "Unwatched"
+msgstr "Μη προβληθέντα"
+
+msgid "Use Home Users?"
+msgstr "Χρήση χρηστών Home;"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Χρήση PIN για επιστροφή στον χρήστη του plex.tv;"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Χρησιμοποιήστε το αν έχετε βίντεο m1v ως φόντα"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Χρησιμοποιήστε το αν ο διακομιστής Plex απαιτεί ταυτοποίηση."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Χρησιμοποιήστε το μόνο αν υπάρχει αρκετός χώρος στον δίσκο ή στη μνήμη flash."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Εμφανίζει το πρόσθετο απευθείας στο κύριο μενού."
+
+msgid "User Interface Settings"
+msgstr "Ρυθμίσεις περιβάλλοντος χρήστη"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "Video Codec:"
+msgstr "Codec βίντεο:"
+
+msgid "View '%s'"
+msgstr "Προβολή '%s'"
+
+msgid "View Settings"
+msgstr "Ρυθμίσεις προβολής"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Αναμονή για το plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Ρυθμίσεις Wake on LAN"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Το Wake on LAN χρειάζεται τη διεύθυνση MAC του διακομιστή, αυτή δεν είναι: %s"
+
+msgid "Warning:"
+msgstr "Προειδοποίηση:"
+
+msgid "Watched"
+msgstr "Προβληθέντα"
+
+msgid "Watchlist"
+msgstr "Λίστα παρακολούθησης"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Λίστα παρακολούθησης: προσθήκη ή αφαίρεση"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Τι θέλετε να διαγράψετε; Θα φορτωθεί ξανά όταν χρειαστεί."
+
+msgid "What happens with a title that does not fit."
+msgstr "Τι γίνεται με έναν τίτλο που δεν χωράει."
+
+msgid "What stands beside this colour"
+msgstr "Ό,τι γράφει δίπλα σε αυτό το χρώμα"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Τι δείχνει το πλήκτρο βίντεο για έναν τίτλο: τα τρέιλερ του διακομιστή (χρειάζεται Plex Pass) ή αναζήτηση στο YouTube (χρειάζεται το πακέτο yt-dlp, το εγκαθιστά ο έλεγχος συστήματος)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Όταν ανοίγει ένας διακομιστής: οι 50 νεότερες ταινίες και σειρές κάθε βιβλιοθήκης, το πολύ μία φορά την ώρα."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Πού βρίσκεται η εικόνα και πόσο χώρο παίρνει."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Χωρίς ζωντανή TV πίσω από τα μενού η οθόνη γίνεται πάντα μαύρη."
+
+msgid "Without this option we just print to console."
+msgstr "Χωρίς αυτήν την επιλογή τα μηνύματα εμφανίζονται μόνο στην κονσόλα."
+
+msgid "Writer:"
+msgstr "Σενάριο:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token για ταυτοποίηση σε αυτόν τον διακομιστή. Υπερισχύει της τοπικής ταυτοποίησης και των token του plex.tv."
+
+msgid "Year:"
+msgstr "Έτος:"
+
+msgid "YouTube does not answer."
+msgstr "Το YouTube δεν απαντά."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Αυτός ο δέκτης δεν μπορεί να αναπαραγάγει αυτό το βίντεο!\n%s"
+
+msgid "ask"
+msgstr "ερώτηση"
+
+msgid "automatically"
+msgstr "αυτόματα"
+
+msgid "beside the title"
+msgstr "δίπλα στον τίτλο"
+
+msgid "black with logo and clock"
+msgstr "μαύρη με λογότυπο και ρολόι"
+
+msgid "blue"
+msgstr "μπλε"
+
+msgid "centered"
+msgstr "στο κέντρο"
+
+msgid "cyan"
+msgstr "κυανό"
+
+msgid "delete Media"
+msgstr "διαγραφή πολυμέσων"
+
+msgid "enabled"
+msgstr "ενεργό"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 μόνο για DTS και TrueHD"
+
+msgid "extra large"
+msgstr "εξαιρετικά μεγάλο"
+
+msgid "fastScroll 'Off'"
+msgstr "γρήγορη κύλιση 'Κλειστό'"
+
+msgid "fastScroll 'On'"
+msgstr "γρήγορη κύλιση 'Ανοικτό'"
+
+msgid "for the deaf"
+msgstr "για κωφούς"
+
+msgid "for the user:"
+msgstr "για τον χρήστη:"
+
+msgid "forced"
+msgstr "αναγκαστικοί"
+
+msgid "get local auth Token"
+msgstr "λήψη τοπικού token"
+
+msgid "green"
+msgstr "πράσινο"
+
+msgid "green to red"
+msgstr "πράσινο έως κόκκινο"
+
+msgid "grey"
+msgstr "γκρι"
+
+msgid "hidden"
+msgstr "κρυφό"
+
+msgid "hide the menus, live TV is seen"
+msgstr "απόκρυψη των μενού, φαίνεται η ζωντανή TV"
+
+msgid "internet"
+msgstr "διαδίκτυο"
+
+msgid "large"
+msgstr "μεγάλο"
+
+msgid "large, times on the right"
+msgstr "μεγάλη, χρόνοι δεξιά"
+
+msgid "large, title and times below"
+msgstr "μεγάλη, τίτλος και χρόνοι από κάτω"
+
+msgid "let it scroll"
+msgstr "κύλιση"
+
+msgid "like the bar"
+msgstr "όπως η μπάρα"
+
+msgid "local network"
+msgstr "τοπικό δίκτυο"
+
+msgid "magenta"
+msgstr "ματζέντα"
+
+msgid "no"
+msgstr "όχι"
+
+msgid "no Data"
+msgstr "χωρίς δεδομένα"
+
+msgid "no frame"
+msgstr "χωρίς πλαίσιο"
+
+msgid "no limit"
+msgstr "χωρίς όριο"
+
+msgid "no picture"
+msgstr "χωρίς εικόνα"
+
+msgid "normal"
+msgstr "κανονικό"
+
+msgid "not on this server"
+msgstr "όχι σε αυτόν τον διακομιστή"
+
+msgid "not reachable"
+msgstr "μη προσβάσιμος"
+
+msgid "not written"
+msgstr "δεν γράφεται"
+
+msgid "nothing"
+msgstr "τίποτα"
+
+msgid "off"
+msgstr "κλειστό"
+
+msgid "on"
+msgstr "ανοικτό"
+
+msgid "orange"
+msgstr "πορτοκαλί"
+
+msgid "page by page"
+msgstr "ανά σελίδα"
+
+msgid "playback mode '%s'"
+msgstr "αναπαραγωγή '%s'"
+
+msgid "playmode 'multi'"
+msgstr "αναπαραγωγή 'όλα'"
+
+msgid "playmode 'single'"
+msgstr "αναπαραγωγή 'ένα'"
+
+msgid "plex client for enigma2"
+msgstr "πελάτης Plex για το Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "Το plex.tv δεν δέχεται πλέον τη σύνδεση. Ανοίξτε τις ρυθμίσεις του διακομιστή και συνδεθείτε ξανά."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "Το plex.tv δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση στο διαδίκτυο."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "Λείπει το όνομα χρήστη ή ο κωδικός του plex.tv στις ρυθμίσεις διακομιστή"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "πιέστε 'Audio' ή 'Radio'"
+
+msgid "press 'Info'"
+msgstr "πιέστε 'Info'"
+
+msgid "press 'Text'"
+msgstr "πιέστε 'Text'"
+
+msgid "red"
+msgstr "κόκκινο"
+
+msgid "refresh Library"
+msgstr "ανανέωση βιβλιοθήκης"
+
+msgid "resume 'Off'"
+msgstr "συνέχιση 'Κλειστό'"
+
+msgid "resume 'On'"
+msgstr "συνέχιση 'Ανοικτό'"
+
+msgid "right"
+msgstr "δεξιά"
+
+msgid "search library while playing"
+msgstr "περιήγηση στη βιβλιοθήκη κατά την αναπαραγωγή"
+
+msgid "server"
+msgstr "διακομιστής"
+
+msgid "set 'Seen'"
+msgstr "σε 'Προβληθέν'"
+
+msgid "set 'Unseen'"
+msgstr "σε 'Μη προβληθέν'"
+
+msgid "show 'Description'"
+msgstr "εμφάνιση 'Περιγραφή'"
+
+msgid "show 'Details'"
+msgstr "εμφάνιση 'Λεπτομέρειες'"
+
+msgid "sign-in refused"
+msgstr "η σύνδεση απορρίφθηκε"
+
+msgid "signed in"
+msgstr "συνδεδεμένος"
+
+msgid "small"
+msgstr "μικρό"
+
+msgid "smaller text"
+msgstr "μικρότερα γράμματα"
+
+msgid "stop playback, return to library"
+msgstr "διακοπή αναπαραγωγής, επιστροφή στη βιβλιοθήκη"
+
+msgid "turn filter mode off"
+msgstr "τέλος λειτουργίας φίλτρου"
+
+msgid "use for Mapping"
+msgstr "χρήση για αντιστοίχιση"
+
+msgid "user"
+msgstr "χρήστης"
+
+msgid "very large"
+msgstr "πολύ μεγάλο"
+
+msgid "white"
+msgstr "λευκό"
+
+msgid "yellow"
+msgstr "κίτρινο"
+
+msgid "yes"
+msgstr "ναι"

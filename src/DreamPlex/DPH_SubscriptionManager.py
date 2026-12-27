@@ -22,32 +22,39 @@ You should have received a copy of the GNU General Public License
 """
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from re import search
+from xml.sax.saxutils import quoteattr
 
-from .__common__ import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
+from .DPH_Common import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
 
 
 class SubscriptionManager:
 	"""Tells the apps what the player does. Everything here runs on the main loop."""
 
 	CONTROLLABLE = "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
+	STREAMS = "audioStream,subtitleStream"
 	SILENCE = 30  # seconds without a sign of an app until it is forgotten
 
 	def __init__(self, session=None):
 		self.session = session
 		self.subscribers = {}
 
+	@staticmethod
+	def findPlayer(session):
+		"""@return: the player, also the one below a menu or a message"""
+		screens = [session.current_dialog] + [x[0] for x in reversed(session.dialog_stack)] if session is not None else []
+		return next((x for x in screens if hasattr(x, "getPlayerState")), None)
+
 	def msg(self, players):
 		"""@param players: what DP_Player.getPlayer() says, {} without a player"""
-		dialog = self.session.current_dialog
-		getState = getattr(dialog, "getPlayerState", None)
-		state = (getState() or {}) if players and getState is not None else {}
+		player = self.findPlayer(self.session) if players else None
+		state = (player.getPlayerState() or {}) if player is not None else {}
 		kind = next((x.get("type") for x in players.values()), None)
 		location = f"fullScreen{kind.capitalize()}" if kind else "navigation"
 
 		text = f'{getXMLHeader()}<MediaContainer commandID="INSERTCOMMANDID" location="{location}">'
 		for name in ("music", "photo"):
 			text += f"<Timeline seekRange='0-0' state='stopped' time='0' type='{name}'></Timeline>"
-		text += "\r\n" + self.getTimelineXML(location, state, dialog.getVolume() if state else 0)
+		text += "\r\n" + self.getTimelineXML(location, state, player.getVolume() if state else 0)
 		return f"{text}\r\n</MediaContainer>"
 
 	def getTimelineXML(self, location, state, volume):
@@ -55,11 +62,11 @@ class SubscriptionManager:
 		if state:
 			protocol, address, port, machineIdentifier = state["server"]
 			key = state["lastKey"]
-			number = search(r"(\d+)$", key)
+			number = search(r"[0-9]+$", key)
 			values.update({
 				"duration": state["duration"],
 				"seekRange": f"0-{state['duration']}",
-				"controllable": self.CONTROLLABLE,
+				"controllable": f"{self.CONTROLLABLE},{self.STREAMS}" if state.get("streams") else self.CONTROLLABLE,
 				"machineIdentifier": machineIdentifier or getUUID(),
 				"protocol": protocol,
 				"address": address,
@@ -70,9 +77,11 @@ class SubscriptionManager:
 				"volume": volume,
 				"shuffle": 0
 			})
+			values.update(state.get("streams") or {})
+			values.update(state.get("queue") or {})
 			if number:
 				values["ratingKey"] = number.group()
-		return f"<Timeline {' '.join(f'{x}="{y}"' for x, y in values.items())}/>"
+		return f"<Timeline {' '.join(f'{x}={quoteattr(str(y))}' for x, y in values.items())}/>"
 
 	def updateCommandID(self, uuid, commandID):
 		if commandID and uuid in self.subscribers:

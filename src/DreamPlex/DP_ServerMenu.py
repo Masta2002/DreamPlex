@@ -36,16 +36,17 @@ from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .__common__ import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
-from .__plugin__ import Plugin
 from .DP_Hero import HeroBanner
+from .DP_KeyStrip import ShowsKeys
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
+from .DP_MenuEntries import Plugin
 from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_ScreenHelper import DPH_Filter, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
+from .DPH_ScreenHelper import DPH_LetterJump, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 
 
@@ -61,7 +62,7 @@ class DPS_List(List):
 			self.setIndex((self.getIndex() + 1) % self.count())
 
 
-class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filter, DPH_PlexScreen):
+class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
 	userWasAsked = False
 	userIsRequired = False  # the server closes without a choice
 
@@ -71,7 +72,7 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	g_serverConfig = None
 
 	# rows, also before the first answer and when none comes: the keys work on it
-	g_serverDataMenu = beforeFilterListViewList = []
+	g_serverDataMenu = []
 	plexInstance = None
 	menuStep = 0  # how many steps we made, to restore the navigation data
 	isHomeUser = False
@@ -87,8 +88,9 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 	def __init__(self, session, g_serverConfig):
 		DPH_Screen.__init__(self, session)
+		self.initKeys()
 		DPH_ScreenHelper.__init__(self)
-		DPH_Filter.__init__(self)
+		DPH_LetterJump.__init__(self)
 
 		self.filterKeys = {}  # menuStep: the library whose menu is shown there, see LibraryMemory
 		self.currentMenuDataDict = {}  # menuStep: the list of it
@@ -112,19 +114,21 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 
 		self["actions"] = HelpableActionMap(self, "DP_MainMenuActions",
 			{
-				"ok": (self.okbuttonClick, ""),
-				"left": (self.left, ""),
-				"right": (self.right, ""),
-				"up": (self.up, ""),
-				"down": (self.down, ""),
-				"cancel": (self.cancel, ""),
-				"red": (self.onKeyRed, ""),
-				"green": (self.onKeyGreen, ""),
-				"blue": (self.onKeyBlue, ""),
-				"menu": (self.onKeyMenu, ""),
+				"ok": (self.okbuttonClick, _("Open the selected entry")),
+				"left": (self.left, _("Previous page or entry")),
+				"right": (self.right, _("Next page or entry")),
+				"up": (self.up, None),
+				"down": (self.down, None),
+				"cancel": (self.cancel, _("Back")),
+				"red": (self.onKeyRed, _("Media sync")),
+				"green": (self.onKeyGreen, _("Switch User")),
+				"blue": (self.onKeyBlue, _("Open the title in the banner")),
+				"menu": (self.onKeyMenu, _("Arrange the libraries")),
 			}, -2)
 		self.hero = HeroBanner(self)
 
+		self["btn_red"] = Pixmap()
+		self["btn_redText"] = Label(_("Media sync"))
 		self["btn_green"] = Pixmap()
 		self["btn_green"].hide()
 		self["btn_greenText"] = Label()
@@ -190,10 +194,15 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 	def onKeyBlue(self):
 		self.hero.open()
 
+	def canArrange(self):
+		return libraryOrder.isWanted() and any(libraryOrder.isLibrary(x) for x in self.libraryRows.get(self.menuStep, ()))
+
+	def getFooterKeys(self):
+		return ("digits", "ok", "menu", "exit") if self.canArrange() else ("digits", "ok", "exit")
+
 	def onKeyMenu(self):
-		rows = self.libraryRows.get(self.menuStep, ())
-		if self.pendingLoad is None and libraryOrder.isWanted() and any(libraryOrder.isLibrary(x) for x in rows):
-			self.session.openWithCallback(self.onArranged, DPS_LibraryOrder, self.g_serverConfig, rows)
+		if self.pendingLoad is None and self.canArrange():
+			self.session.openWithCallback(self.onArranged, DPS_LibraryOrder, self.g_serverConfig, self.libraryRows[self.menuStep])
 
 	def onArranged(self, isSaved=False):
 		if isSaved:
@@ -207,7 +216,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		newTitles.start(self.plexInstance, self.g_serverDataMenu)
 		if self.hero is not None:
 			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenSections(self.g_serverConfig, rows))
-		self.beforeFilterListViewList = self.g_serverDataMenu
 		self["menu"].setIndex(0)
 		self.refreshMenu()
 
@@ -516,13 +524,13 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 		if self.menuStep >= 0:
 			self.g_serverDataMenu = self.currentMenuDataDict[self.menuStep]
 			self["menu"].setList(self.g_serverDataMenu)
-			self.beforeFilterListViewList = self.g_serverDataMenu
 			self["menu"].setIndex(self.currentIndexDict[self.menuStep])
 			self.refreshMenu()
 		else:
 			self.exit()
 
 	def refreshMenu(self):
+		self.showKeys()
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
 
@@ -622,7 +630,6 @@ class DPS_ServerMenu(DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_Filte
 			lastUsed = libraryMemory.get("filter", self.filterKeys.get(self.menuStep, ""))
 			self["menu"].setIndex(names.index(lastUsed) if lastUsed in names else 0)
 			self.g_serverDataMenu = menuData  # lets save the menu to call it when cancel is pressed
-			self.beforeFilterListViewList = self.g_serverDataMenu
 			self.refreshMenu()
 
 	def showNoDataMessage(self):

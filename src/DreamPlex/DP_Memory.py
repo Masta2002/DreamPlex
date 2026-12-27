@@ -25,7 +25,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from Components.config import config
 
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 
 
 class LibraryMemory:

@@ -101,7 +101,7 @@ class Shapes:
 		fillBar(join(images, "progress.svg"), (500, 5), (0, 50, 144))
 
 	def makeYouPlex(self):
-		stars = (("bright", 1), ("dark", 0.5))
+		stars = (("bright", 1), ("dark", 0.3))
 		for name, (color, light, dark) in self.YOUPLEX.items():
 			folder = join(SKINS, f"YouPlex-{name}_FHD")
 			for direction, size, places in (("up", (50, 32), ((8, 23), (23, 8), (38, 23))), ("down", (50, 32), ((8, 8), (23, 23), (38, 8))), ("left", (32, 50), ((23, 8), (8, 23), (23, 38))), ("right", (32, 50), ((8, 8), (23, 23), (8, 38)))):
@@ -112,7 +112,7 @@ class Shapes:
 			write(join(folder, "selectionbars", "SelectionBar_H50x1160.svg"), (1160, 50), '<rect width="1160" height="50" fill="url(#a)"/>', fill)
 		folder = join(SKINS, "YouPlex-Blue_FHD")
 		for name, strength in stars:
-			write(join(folder, "icons", f"five_stars_{name}.svg"), (315, 32), self.getStars(10, 15.7, 31.4, 17, 16.6, 0.43, f'fill="url(#a)" fill-opacity="{strength}"'), gradient("a", (0, 1, 0, 30), (0, "#47b2ea"), (1, "#1177ad")))
+			write(join(folder, "icons", f"five_stars_{name}.svg"), (315, 32), self.getStars(10, 15.7, 31.4, 17, 16.6, 0.43, f'fill="url(#a)" opacity="{strength}"'), gradient("a", (0, 1, 0, 30), (0, "#47b2ea"), (1, "#1177ad")))
 		for name, light, color in (("red", "#ff5050", "#eb0000"), ("green", "#6ab83a", "#268200"), ("yellow", "#ffe83c", "#d7b90f"), ("blue", "#50aaff", "#0a69c8")):
 			body = f'<circle cx="17.5" cy="18.5" r="16.5" fill="{color}" fill-opacity="0.2"/><circle cx="17.5" cy="16.8" r="15" fill="#000000"/><circle cx="17.5" cy="16.8" r="12.3" fill="url(#a)"/>'
 			write(join(folder, "buttons", f"btn_{name}.svg"), (35, 35), body, gradient("a", (8, 6, 16, 16), (0, light), (1, color)))

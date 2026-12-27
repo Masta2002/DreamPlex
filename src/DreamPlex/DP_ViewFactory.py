@@ -21,7 +21,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from . import _
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DPH_Singleton import Singleton
 
 # only shown with "show 'Details'"
@@ -84,6 +84,7 @@ def getAllViews(libraryName):
 		views.append((_("Banners"), "DP_BannerWall", None))
 	if libraryName != "music":  # at the end, the settings hold the number of a view
 		views.append((_("Details with covers"), "DP_CoverWall", None))
+		views.append((_("Large picture with covers"), "DP_StageWall", None))
 	return views
 
 

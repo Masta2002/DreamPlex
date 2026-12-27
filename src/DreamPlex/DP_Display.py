@@ -35,7 +35,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import ScreenSummary
 
 from . import _
-from .__common__ import isScreenClosed, printl2 as printl
+from .DPH_Common import isScreenClosed, printl2 as printl
 
 
 class DisplayBar:
@@ -160,6 +160,8 @@ class DisplayLayout:
 				options, wrapped = "direction=left,step=3", 'noWrap="1"'
 			else:
 				options, wrapped = "direction=top,pause=1500,wrap=1", ""
+				height = min(height, int(int(height / (size * self.LINE)) * size * self.LINE) + size // 8)  # no half line at the bottom
+				box = (*box[:3], height)
 			# the first of the runs is the text that stands still
 			options = f"movetype=running,startpoint=0,steptime=60,startdelay=3000,always=0,{options},repeat={runs + 1 if runs else 0},oneshot=8000"
 			text = self.getText("source", "titleText", box, size, f'render="RunningText" options="{options}" {wrapped} {more} backgroundColor="#00000000" transparent="1" />')
@@ -342,11 +344,25 @@ class DPS_DisplayTitle(ScreenSummary):
 		self.pictures.clear()
 		self["poster"].hide()
 		self.showText(titleTexts.getFullName(data) if data else self.source.getTitle())
-		self["info"].setText(titleTexts.getInfo(data) if data else "")
+		self.showInfo(titleTexts.getInfo(data) if data else "")
 		instance = self["poster"].instance
 		if data and instance is not None:  # the small ones have none
 			width, height = self.pictureBox[2:] if self.pictureBox else (instance.size().width(), instance.size().height())
-			self.pictures.add("poster", data, config.plugins.dreamplex.displayArt.value, width, height)
+			if width > 0 and height > 0:  # else it is not in this skin
+				self.pictures.add("poster", data, config.plugins.dreamplex.displayArt.value, width, height)
+
+	def showInfo(self, text):
+		"""Only as many of the details as there is room for, none of them cut or in two lines."""
+		parts = [x.replace(" ", "\u00a0") for x in text.split("   ")]
+		instance = self["info"].instance
+		self["info"].setText("   ".join(parts))
+		while instance is not None and len(parts) > 1 and not self.isFitting(instance):
+			parts.pop()
+			self["info"].setText("   ".join(parts))
+
+	def isFitting(self, label):
+		wanted, place = label.calculateSize(), label.size()
+		return wanted.width() <= place.width() and wanted.height() <= place.height()
 
 	def showText(self, text):
 		self["titleText"].setText(text)
@@ -422,6 +438,7 @@ class DPS_DisplayPlayer(DPS_DisplayTitle):
 	def showTimes(self):
 		if not isScreenClosed(self.source):
 			percent, texts = self.getTimes(self.source.getPlaybackPosition(), self.source.getMediaDuration(), datetime.now())
+			percent = max(1, percent)  # enigma2 draws the whole picture of a bar that is empty
 			if percent != self["progress"].value:
 				self["progress"].value = percent
 			for name, text in zip(self.TIMES, texts):

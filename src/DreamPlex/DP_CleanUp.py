@@ -18,14 +18,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from os import listdir, remove
-from os.path import getsize, join
+from os.path import basename, getsize, join
 
 from Components.config import config
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .__common__ import convertSize, printl2 as printl, runInThread
+from .DPH_Common import convertSize, printl2 as printl, runInThread
 
 
 class StoredFiles:
@@ -69,6 +69,16 @@ class StoredFiles:
 						pass
 		return files
 
+	def forgetTitles(self, prefix, ratingKeys):
+		"""
+		The pictures of these titles, they are loaded again when they are shown.
+
+		@param prefix: name of the server, as the files begin with it
+		"""
+		starts = tuple(f"{prefix}_{x}_{kind}_" for x in ratingKeys for kind in ("poster", "banner", "backdrop"))
+		files = self.getFiles()
+		return self.delete([x for kind in (self.POSTERS, self.BANNERS, self.BACKDROPS) for x in files[kind] if basename(x[0]).startswith(starts)])
+
 	def delete(self, files):
 		"""@return: how many could not be deleted"""
 		failed = 0
@@ -98,7 +108,7 @@ class CleanUp:
 		names = ((StoredFiles.POSTERS, _("Posters")), (StoredFiles.BANNERS, _("Banners")), (StoredFiles.BACKDROPS, _("Backdrops")), (StoredFiles.VIDEOS, _("Backdrop videos")), (StoredFiles.LISTS, _("Lists of the libraries")))
 		choices = [(f"{name}: {len(files[kind])}, {convertSize(sum(x[1] for x in files[kind]))}", files[kind]) for kind, name in names if files and files[kind]]
 		if choices:
-			self.session.openWithCallback(self.onChoice, ChoiceBox, title=_("What do you want to delete? It is loaded again when it is needed."), list=choices)
+			self.session.openWithCallback(self.onChoice, ChoiceBox, title=f"{_('Delete stored pictures')}\n\n{_('What do you want to delete? It is loaded again when it is needed.')}", list=choices)
 		else:
 			self.session.open(MessageBox, _("There is nothing to delete."), MessageBox.TYPE_INFO, timeout=5)
 

@@ -25,8 +25,9 @@ from os.path import exists, join
 from random import shuffle
 from urllib.parse import quote_plus
 
-from enigma import ePicLoad, eServiceReference, eTimer
+from enigma import ePicLoad, eServiceReference, eSize, eTimer, gFont
 
+from skin import parseFont
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
 from Components.Label import Label
@@ -37,26 +38,50 @@ from Components.Sources.List import List
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
+from Tools.LoadPixmap import LoadPixmap
+from Tools.TextBoundary import getTextBoundarySize
 
 from . import _
-from .__common__ import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
-from .__plugin__ import Plugin
+from .DP_CleanUp import StoredFiles
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
+from .DP_KeyStrip import ShowsKeys
+from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
+from .DP_MenuEntries import Plugin
 from .DP_Players import players
 from .DP_Server import DPS_Server
 from .DP_Settings import DPS_Settings
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
+from .DP_Wall import similarTitles
 from .DP_YouTube import YouTubeTrailer
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
 
 
-class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
+class RatingStars(ProgressBar):
+	"""OpenViX drops the svg of a ProgressBar: it sets "alphatest" for each svg, and a slider has none."""
+
+	def applySkin(self, desktop, parent):
+		attributes = self.skinAttributes or []
+		picture = next((value for name, value in attributes if name == "pixmap" and value.endswith(".svg")), None)
+		if picture is None:
+			return ProgressBar.applySkin(self, desktop, parent)
+		self.skinAttributes = [x for x in attributes if x[0] != "pixmap"]
+		isApplied = ProgressBar.applySkin(self, desktop, parent)
+		self.skinAttributes = attributes
+		size = self.instance.size()
+		pixmap = LoadPixmap(picture, desktop, None, size.width(), size.height())
+		if pixmap is not None:
+			self.instance.setPixmap(pixmap)
+		return isApplied
+
+
+class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 
@@ -67,16 +92,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	lastTagType = None
 	sessionData = False
 
-	# position in the "pixmaps" of the skin; new ones only at the end
-	CODEC_PIXMAPS = {"VC1": 0, "H264": 1, "MPEG4": 2, "MPEG2VIDEO": 3, "HEVC": 4, "H265": 4, "AV1": 5, "VP9": 6}
-	SOUND_PIXMAPS = {"DCA": 0, "AC3": 1, "MP2": 2, "MP3": 3, "EAC3": 4, "AAC": 5, "OPUS": 6, "TRUEHD": 7, "DCA-MA": 8, "FLAC": 9, "PCM": 10}
+	# position in the "pixmaps" of the skin, the others are in DP_MediaFacts.py
 	CHANNELS_PIXMAPS = {"2": 0, "3": 1, "6": 2, "7": 3, "8": 4, "9": 5}
-	RESOLUTION_PIXMAPS = {"1080": 0, "720": 1, "480": 2, "576": 2, "SD": 2, "2160": 3, "4K": 3}
-	ASPECT_PIXMAPS = ((1.5, 0), (2.1, 1), (2.28, 3), (99, 2))  # up to this ratio: 4:3, 16:9, 2.20, 2.35
-	RATED_PIXMAPS = {
-		"PG-13": 0, "TV-14": 0, "PG": 1, "TV-PG": 1, "R": 2, "14A": 2, "NC-17": 3, "TV-MA": 3, "G": 4, "TV-G": 4, "TV-Y": 4, "0": 4,
-		"NOT RATED": 5, "NR": 5, "UNRATED": 5, "6": 6, "TV-Y7": 6, "12": 7, "16": 8, "18": 9
-	}
 
 	backdrop_postfix = ""
 	poster_postfix = ""
@@ -121,7 +138,6 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	miniTvInUse = False
 	chosenLevel = "1"  # by the user. In a folder level 1 is not there and 2 stands in for it
 	keyOneDisabled = False
-	filterMode = False
 	playbackMode = "default"
 	themeMusicIsRunning = False
 	lastPlayedTheme = None
@@ -135,6 +151,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		@return:
 		"""
 		DPH_Screen.__init__(self, session)
+		self.initKeys()
 		self.initDisplay()
 		self.viewParams = viewParams
 		self.miniTv = self.viewParams["settings"]["miniTv"]
@@ -185,23 +202,25 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self["actions"] = HelpableActionMap(self, "DP_View",
 		{
-			"ok": (self.onKeyOk, ""),
-			"cancel": (self.onKeyCancel, ""),
-			"left": (self.onKeyLeft, ""),
-			"right": (self.onKeyRight, ""),
-			"up": (self.onKeyUp, ""),
-			"down": (self.onKeyDown, ""),
-			"info": (self.onKeyInfo, ""),
-			"menu": (self.onKeyMenu, ""),
-			"video": (self.onKeyVideo, ""),
-			"audio": (self.onKeyAudio, ""),
-			"red": (self.onKeyRed, ""),
-			"yellow": (self.onKeyYellow, ""),
-			"blue": (self.onKeyBlue, ""),
-			"green": (self.onKeyGreen, ""),
-			"text": (self.onKeyText, ""),
-			"bouquet_up": (self.bouquetUp, ""),
-			"bouquet_down": (self.bouquetDown, ""),
+			"ok": (self.onKeyOk, _("Open the selected entry")),
+			"cancel": (self.onKeyCancel, _("Back")),
+			"left": (self.onKeyLeft, _("Previous page")),
+			"right": (self.onKeyRight, _("Next page")),
+			"up": (self.onKeyUp, None),
+			"down": (self.onKeyDown, None),
+			"info": (self.onKeyInfo, _("Load the pictures and details of this title")),
+			"menu": (self.onKeyMenu, _("Menu of the title")),
+			"video": (self.onKeyVideo, _("Extras and trailers")),
+			"audio": (self.onKeyAudio, _("Choose the audio track")),
+			"red": (self.onKeyRed, _("What stands beside this colour")),
+			"yellow": (self.onKeyYellow, _("What stands beside this colour")),
+			"blue": (self.onKeyBlue, _("What stands beside this colour")),
+			"green": (self.onKeyGreen, _("What stands beside this colour")),
+			"text": (self.onKeyText, _("Choose the subtitles")),
+			"levelNext": (lambda: self.changeLevel(1), _("Other functions of the colour keys")),
+			"levelPrevious": (lambda: self.changeLevel(-1), None),
+			"scrollUp": (self.scrollUp, _("Scroll the description up")),
+			"scrollDown": (self.scrollDown, _("Scroll the description down")),
 		}, -2)
 
 		self.guiElements = getGuiElements()
@@ -219,7 +238,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.serverConfig = self.plexInstance.getServerConfig()
 
 		# init skin elements
-		self.setMultiLevelElements(levels=4)
+		self.setMultiLevelElements(levels=3)
 
 		self["totalLabel"] = Label()
 		self["totalLabel"].setText(_("Total:"))
@@ -331,7 +350,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self["backdrop"].hide()
 
 		self["poster"] = Pixmap()
-		self["rating_stars"] = ProgressBar()
+		self["rating_stars"] = RatingStars()
 
 		# media details
 		self["videoCodec"] = Label()
@@ -406,19 +425,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.onClose.append(self.forgetSavedLists)
 
 		# on layout finish we have to do some stuff
-		self.onLayoutFinish.append(self.setPara)
+		self.onLayoutFinish.append(self.fitLabels)
 		self.onLayoutFinish.append(self.processGuiElements)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onFirstExecBegin.append(self.getViewListData)
-
-	def setPara(self):
-		"""
-		set params for poster and backdrop via ePicLoad object
-		"""
-
-		for name, loader in (("poster", self.EXpicloadPoster), ("backdrop", self.EXpicloadBackdrop)):
-			size = self[name].instance.size()
-			loader.setPara([size.width(), size.height(), 1, 1, 0, 1, "#002C2C39"])
 
 	def setListViewElementsCount(self):
 		self.itemsPerPage = int(self.viewParams["settings"]['itemsPerPage'])
@@ -435,10 +445,10 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self._load()
 
-	def bouquetUp(self):
+	def scrollUp(self):
 		self["shortDescription"].pageUp()
 
-	def bouquetDown(self):
+	def scrollDown(self):
 		self["shortDescription"].pageDown()
 
 	def onKeyOk(self):
@@ -448,6 +458,19 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def onKeyCancel(self):
 		self.onLeave()
+
+	def getFooterKeys(self):
+		keys = ["digits", "exit"] if self.filterMode else ["digits", "channel", "exit"]
+		data = self.selection[1] if self.selection is not None else None
+		if data is not None:
+			keys += ["ok", "menu", "scroll"]
+			if self.fastScroll:  # else all is shown at once
+				keys.append("info")
+			if "ratingKey" in data and self.serverConfig.loadExtraData.value == "1":
+				keys.append("video")
+			if "ratingKey" in data and data.get("tagType") in ("Video", "Track"):
+				keys += ["audio", "text"]
+		return keys
 
 	def onKeyInfo(self):
 		# for this title only, the next one is shown fast again
@@ -486,7 +509,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		elif self.serverConfig.loadExtraData.value == "2":
 			selection = self["listview"].getCurrent()
 			if selection is not None and "ratingKey" in selection[1]:
-				YouTubeTrailer(self.session).open(selection[1])
+				YouTubeTrailer(self.session, self.stopBackdropVideo if self.loadedStillPictureLib else None).open(selection[1])
 
 	def selectMedia(self, count, options, server):
 		# if we have two or more extras then present a screen
@@ -534,6 +557,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 			self.refresh()
 
 		else:
+			similarTitles.offer(self, stillPlaying)
 			self.sessionData = False
 			# the player already reported the final position to the PMS, so
 			# re-read the played item and refresh its seen/unseen marker
@@ -823,6 +847,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 	def toggleFastScroll(self):
 		self.fastScroll = not self.fastScroll
 		self.initFastScroll()
+		self.showKeys()
 		if self.fastScroll:
 			self["info"].show()
 			self["infoLabel"].show()
@@ -844,16 +869,21 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.setColorFunction(color="blue", level="1", functionList=(_("playback mode '%s'") % name, self.togglePlaybackMode))  # after another level, too
 
 	def initFilterMode(self):
+		self.setLevelActive(currentLevel="4")  # the functions of the filter mode
+		self.alterColorFunctionNames(level="4")
+		self.setUseableChars(self.FILTER_KEYS)
 		self.filterMode = True
 		self["L1"].hide()
 		self["L2"].hide()
 		self["L3"].hide()
 
 		self["btn_redText"].setText(_("turn filter mode off"))
+		self.showKeys()
 
 	def endFilterMode(self):
 		self.nextKey()  # a letter that was typed just now is not taken any more
 		self["number_key_popup"].hide()
+		self.setUseableChars(self.JUMP_KEYS)
 		self.filterMode = False
 		self.showChosenLevel()
 		if not self.keyOneDisabled:
@@ -862,6 +892,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		self["L2"].show()
 		self["L3"].show()
+		self.showKeys()
 
 	def leaveFilterMode(self):
 		"""The RED button of the filter mode: bring the whole list back with
@@ -916,83 +947,44 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		"""Another list, another view or the end of the filter: the colour keys stay at the level of the user."""
 		level = self.chosenLevel
 		if level == "3":
-			self.onKey3()
+			self.showLevelThree()
 		elif level == "2" or self.keyOneDisabled:
-			self.onKey2()
+			self.showLevelTwo()
 		else:
-			self.onKey1()
+			self.showLevelOne()
 		self.chosenLevel = level
 
-	def onKey1(self, initial=False):
+	def changeLevel(self, step):
+		"""CH+ and CH-: the next functions of the colour keys. A folder has none of level 1."""
 		if not self.filterMode:
-			if not self.keyOneDisabled:
-				self.chosenLevel = "1"
-				self.setLevelActive(currentLevel="1")
-				self.alterColorFunctionNames(level="1")
+			levels = ("2", "3") if self.keyOneDisabled else ("1", "2", "3")
+			index = levels.index(self.currentFunctionLevel) if self.currentFunctionLevel in levels else 0
+			(self.showLevelOne, self.showLevelTwo, self.showLevelThree)[int(levels[(index + step) % len(levels)]) - 1]()
 
-				if not initial:
-					self.refreshFunctionName()
+	def showLevelOne(self, initial=False):
+		if not self.keyOneDisabled:
+			self.chosenLevel = "1"
+			self.setLevelActive(currentLevel="1")
+			self.alterColorFunctionNames(level="1")
 
-				self.lastTagType = None
+			if not initial:
+				self.refreshFunctionName()
 
-		else:
-			self.onNumberKey(1)
+			self.lastTagType = None
 
-	def onKey2(self):
-		if not self.filterMode:
-			self.chosenLevel = "2"
-			self.setLevelActive(currentLevel="2")
-			self.alterColorFunctionNames(level="2")
-			if self.detailsPaneVisible:
-				self["btn_blueText"].setText(_("show 'Description'"))
+	def showLevelTwo(self):
+		self.chosenLevel = "2"
+		self.setLevelActive(currentLevel="2")
+		self.alterColorFunctionNames(level="2")
+		if self.detailsPaneVisible:
+			self["btn_blueText"].setText(_("show 'Description'"))
 
-			self.initFastScroll()
+		self.initFastScroll()
 
-		else:
-			self.onNumberKey(2)
-
-	def onKey3(self):
-		if not self.filterMode:
-			self.chosenLevel = "3"
-			self.setLevelActive(currentLevel="3")
-			self.alterColorFunctionNames(level="3")
-
-		else:
-			self.onNumberKey(3)
-
-	def onKey4(self):
-		if not self.filterMode:
-			self.setLevelActive(currentLevel="4")
-			self.alterColorFunctionNames(level="4")
-
-			self.initFilterMode()
-
-		else:
-			self.onNumberKey(4)
-
-	def onKey5(self):
-		if self.filterMode:
-			self.onNumberKey(5)
-
-	def onKey6(self):
-		if self.filterMode:
-			self.onNumberKey(6)
-
-	def onKey7(self):
-		if self.filterMode:
-			self.onNumberKey(7)
-
-	def onKey8(self):
-		if self.filterMode:
-			self.onNumberKey(8)
-
-	def onKey9(self):
-		if self.filterMode:
-			self.onNumberKey(9)
-
-	def onKey0(self):
-		if self.filterMode:
-			self.onNumberKey(0)
+	def showLevelThree(self):
+		self.chosenLevel = "3"
+		self.setLevelActive(currentLevel="3")
+		self.alterColorFunctionNames(level="3")
 
 	def onToggleView(self):
 		self.leaveNow((DP_View.ON_CLOSED_CAUSE_CHANGE_VIEW, ))
@@ -1217,7 +1209,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# check in settings
 		if self.startWithFilterMode and self.filterableContent:
-			self.onKey4()
+			self.initFilterMode()
 
 	def alterViewStateInList(self, listViewList):
 		icons = {"seen": self.seenPic, "started": self.startedPic, "unseen": self.unseenPic}
@@ -1331,6 +1323,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		else:
 			self["title"].setText(_("No data in this section!"))
 			self["shortDescription"].setText("")
+		self.showKeys()
 
 	def handleViewStateInformation(self):
 		self.seen = int(self.selection[1].get("viewCount") or 0) > 0
@@ -1537,6 +1530,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if self.seenUrl:  # a folder has no mark
 			functionList.append((_("Mark media unwatched"), Plugin("View", fnc=self.markUnwatched), ))
 			functionList.append((_("Mark media watched"), Plugin("View", fnc=self.markWatched), ))
+		if not self.filterMode:
+			functionList.append((_("Show only one letter"), Plugin("View", fnc=self.initFilterMode), ))
 		functionList.append((_("Initiate Library refresh"), Plugin("View", fnc=self.initiateRefresh), ))
 
 		selection = self["listview"].getCurrent()
@@ -1670,7 +1665,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		if not self.isFolder:
 			# the server rescans asynchronously anyway, we do not wait for it
 			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
-			self.getViewListData()
+			ratingKeys = [x[1]["ratingKey"] for x in self.beforeFilterListViewList if "ratingKey" in x[1]]
+			storedFiles = StoredFiles(self.mediaPath, config.plugins.dreamplex.cachefolderpath.value)
+			runInThread(lambda: storedFiles.forgetTitles(self.image_prefix, ratingKeys), lambda failed, error: self.getViewListData(), screen=self)
 
 	def displayAudioMenuCallback(self, choice):
 		"""@param choice: name, id of the title, language, id of the track, server, id of the file, whether it is chosen"""
@@ -1715,6 +1712,8 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 	def showPicture(self, name, loader, picture):
 		if picture is not None:
+			size = self[name].instance.size()
+			loader.setPara(pictureFit.getPara(picture, size.width(), size.height(), "#002C2C39"))
 			loader.startDecode(picture, 0, 0, False)
 			ptr = loader.getData()
 			if ptr is not None:
@@ -1787,9 +1786,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 
 		# we do like we pressed the button to init the right names
 		if DP_View.firstFunctionLevel == "2":
-			self.onKey2()
+			self.showLevelTwo()
 		else:
-			self.onKey1(initial=True)
+			self.showLevelOne(initial=True)
 
 		# first we set the pics for buttons
 		self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
@@ -1840,6 +1839,23 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self.unseenPic = loadPicture(str(self.guiElements["unseenPic"]))
 		printl(f"self.unseenPic: {self.unseenPic}", self, "D")
 
+	def fitLabels(self):
+		"""Smaller letters where a translation is wider than its place in front of the value."""
+		for name in [x for x in self if f"{x}Label" in self]:
+			label, value = self[f"{name}Label"], self[name]
+			attributes = dict(label.skinAttributes or ())
+			if label.instance and value.instance and "font" in attributes:
+				width, height = label.instance.size().width(), label.instance.size().height()
+				(left, top), (valueLeft, valueTop) = label.getPosition(), value.getPosition()
+				if left < valueLeft < left + width and abs(top - valueTop) < height // 2:
+					width = valueLeft - left
+				font = parseFont(attributes["font"], self.scale)
+				wanted = size = font.pointSize
+				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText(), True).width() > width:
+					size -= 1
+				if size < wanted:
+					label.instance.setFont(gFont(font.family, size))
+
 	def processGuiElements(self):
 		# this is always the case when the view starts the first time
 
@@ -1865,6 +1881,9 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 				if "xCoord" not in before:
 					before["xCoord"], before["yCoord"] = self[element].getPosition()
 				self.alterGuiElementPosition(element, int(params["xCoord"]), int(params["yCoord"]))
+
+		if not self.fastScroll:  # the list is also set again after the playback, without a refresh
+			self.alterGuiElementVisibility("info", False)
 
 	def restoreElementsInViewStep(self):
 		"""
@@ -1900,7 +1919,7 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		xElement, yElement = self[element].getPosition()
 
 		label = f"{element}Label"
-		if label in self and self[label].skinAttributes is not None:  # it moves along
+		if label in self and self[label].skinAttributes:  # it moves along
 			xLabel, yLabel = self[label].getPosition()
 			self[label].setPosition(xCoord + xLabel - xElement, yCoord + yLabel - yElement)
 
@@ -1918,37 +1937,28 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		self["backdrop"].instance.setPixmapFromFile(ptr)
 
 	def handleRatedPixmaps(self):
-		# german ratings come as "de/12", "DE/FSK 12" or just "12"
-		rating = self.details.get("contentRating", "").upper().replace("DE/", "").replace("FSK", "").strip(" -")
-		self.showPixmapNum("rated", self.RATED_PIXMAPS.get(rating), rating)
+		rating = mediaFacts.getRating(self.details.get("contentRating", ""))
+		self.showPixmapNum("rated", mediaFacts.RATINGS.get(rating), rating)
 
 	def handleSoundPixmaps(self):
-		media = self.getMedia()
-		audio = media.get("audioCodec", "").upper()
-		if audio == "DCA" and media.get("audioProfile", "").lower() in ("ma", "hra"):
-			audio = "DCA-MA"
-		self.showPixmapNum("sound", self.SOUND_PIXMAPS.get(audio), audio)
+		sound = mediaFacts.getSound(self.getMedia())
+		self.showPixmapNum("sound", mediaFacts.SOUNDS.get(sound), sound)
 
 	def handleSoundChannelsPixmaps(self):
 		channels = self.getMedia().get("audioChannels", "")
 		self.showPixmapNum("soundchannels", self.CHANNELS_PIXMAPS.get(channels), channels)
 
 	def handleResolutionPixmaps(self):
-		resolution = self.getMedia().get("videoResolution", "").upper()
-		self.showPixmapNum("resolution", self.RESOLUTION_PIXMAPS.get(resolution), resolution)
+		resolution = mediaFacts.getResolution(self.getMedia())
+		self.showPixmapNum("resolution", mediaFacts.RESOLUTIONS.get(resolution), resolution)
 
 	def handleAspectPixmaps(self):
-		aspect = self.getMedia().get("aspectRatio", "")
-		try:  # the server rounds to 1.33, 1.66, 1.78, 1.85, 2.20 and 2.35
-			ratio = float(aspect)
-			index = next((y for x, y in self.ASPECT_PIXMAPS if ratio < x), None)
-		except ValueError:
-			index = None
-		self.showPixmapNum("aspect", index, aspect)
+		media = self.getMedia()
+		self.showPixmapNum("aspect", mediaFacts.getAspect(media), media.get("aspectRatio", ""))
 
 	def handleCodecPixmaps(self):
 		codec = self.getMedia().get("videoCodec", "").upper()
-		self.showPixmapNum("codec", self.CODEC_PIXMAPS.get(codec), codec)
+		self.showPixmapNum("codec", mediaFacts.CODECS.get(codec), codec)
 
 	def showPixmapNum(self, name, index, value):
 		"""
@@ -1957,14 +1967,15 @@ class DP_View(ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFuncti
 		@param index: position in the "pixmaps" of the widget in the skin. A
 			skin made before a picture was added has fewer of them
 		"""
-		count = len(getattr(self[name], "iconGlyphs", None) or self[name].pixmaps)
+		widget = self[name]
+		count = len(getattr(widget, "iconGlyphs", None) or getattr(widget, "pixmapfiles", None) or widget.pixmaps)  # OpenViX loads them when the first one is shown
 		if index is not None and index < count:
-			self[name].setPixmapNum(index)
-			self[name].show()
+			widget.setPixmapNum(index)
+			widget.show()
 		else:
 			if value:
 				printl(f"no picture for {name}: {value}", self, "I")
-			self[name].hide()
+			widget.hide()
 
 	def handlePopularityPixmaps(self):
 		# rating is 0-10; the ProgressBar range is 0-100. Multiply before the

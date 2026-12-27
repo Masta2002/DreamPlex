@@ -20,7 +20,7 @@ You should have received a copy of the GNU General Public License
 from os.path import exists
 from re import compile as reCompile, IGNORECASE
 
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 
 
 class ThreeD:

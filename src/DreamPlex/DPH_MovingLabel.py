@@ -25,7 +25,7 @@ from skin import parseColor
 from Components.Label import MultiColorLabel
 
 from . import _
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DPH_Singleton import Singleton
 
 

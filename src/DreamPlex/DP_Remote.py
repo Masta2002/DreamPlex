@@ -26,9 +26,10 @@ from Screens import Standby  # the module: inStandby changes while the box runs
 from Screens.MessageBox import MessageBox
 from Tools import Notifications
 
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DPH_RemoteListener import HttpDaemon
 from .DPH_Singleton import Singleton
+from .DPH_SubscriptionManager import SubscriptionManager
 
 PTS = 90000
 STEP_FORWARD, STEP_BACK = 30, 15  # seconds, as in the app
@@ -82,9 +83,8 @@ def isRemoteRunning():
 
 
 def getPlayerScreen():
-	"""@return: the player if it is on top. Not asked with its class: that would load the player when enigma2 starts"""
-	dialog = globalvars.session.current_dialog if globalvars.session is not None else None
-	return dialog if hasattr(dialog, "startedByRemotePlayer") else None
+	"""@return: the player, a menu may lie over it. Not asked with its class: that would load the player when enigma2 starts"""
+	return SubscriptionManager.findPlayer(globalvars.session)
 
 
 def gotThreadMsg(msg):
@@ -94,13 +94,15 @@ def gotThreadMsg(msg):
 
 	command = data.get("command")
 	player = getPlayerScreen()
+	if player is not None and player.isOver:
+		player = None  # it only waits until it can close
 
 	if command in ("playMedia", "showError") and Standby.inStandby is not None:
 		# only what somebody wants to see. The app asks for the state every second
 		Standby.inStandby.Power()
 
 	if command == "playMedia":
-		if player is not None and data["currentKey"] == globalvars.lastKey:
+		if player is not None and data["currentKey"] == globalvars.lastKey == (player.getPlayerState() or {}).get("lastKey"):
 			printl("this title is playing already", "DP_Remote::gotThreadMsg", "D")
 		else:
 			startPlayback(data, player)
@@ -152,6 +154,12 @@ def controlPlayer(player, command, data):
 
 	elif command == "seekTo":
 		player.doSeek(int(float(data["offset"])) * PTS // 1000)  # the app counts in milliseconds
+
+	elif command == "skipTo":
+		player.playTitleOfQueue(data["key"], data["itemId"])
+
+	elif command == "setStreams":
+		player.setStreams(data["audioId"], data["subtitleId"])
 
 	elif command == "setVolume":
 		player.setVolume(int(data["volume"]))

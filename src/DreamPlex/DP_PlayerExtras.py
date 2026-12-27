@@ -23,22 +23,24 @@ You should have received a copy of the GNU General Public License
 from bisect import bisect_right
 from os.path import join
 
-from enigma import eTimer
+from enigma import eTimer, iPlayableService
 
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Label import Label
+from Components.Sources.Source import Source
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import printl2 as printl, runInThread
 from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
+from .DP_MusicCover import DPS_MusicCover
 from .DP_NewTitles import newTitles
 from .DP_PlexExtras import PlexExtras
 from .DP_ThreeD import threeD
+from .DPH_Common import printl2 as printl, runInThread
 
 
 class SkipPlan:
@@ -159,6 +161,45 @@ class WholePicture:
 		self.before = {}
 
 
+class PlaybackTime(Source):
+	"""
+	Stands in for session.CurrentService in front of the converter
+	ServicePosition. The service of the image says 0 as long as a pause lasts
+	and knows neither position nor length when the server converts the title.
+	The player knows both, and the chapters.
+	"""
+
+	MARK = 2  # type of an entry in a cut list
+	PTS = 90000  # of a second
+
+	def __init__(self, player):
+		Source.__init__(self)
+		self.player = player
+
+	def getService(self):
+		return self
+
+	service = property(getService)
+
+	def seek(self):
+		return self
+
+	def cueSheet(self):
+		return self
+
+	def getLength(self):
+		return 0, self.player.getMediaDuration() * self.PTS
+
+	def getPlayPosition(self):
+		return 0, (self.player.getPlaybackPosition() or 0) * self.PTS
+
+	def getCutList(self):
+		return [(x["start"] * self.PTS, self.MARK) for x in self.player.chapters]
+
+	def showNewTitle(self):
+		self.changed((self.CHANGED_SPECIFIC, iPlayableService.evCuesheetChanged))
+
+
 class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
@@ -166,7 +207,9 @@ class PlayerExtras(ShowsOnDisplay):
 		self.initDisplay()
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
+		self.isOkUsed = False  # the info bar opens when OK is released
 		self.chapters = []
+		self.musicCover = None  # screen of the cover, while a song is playing
 		self.lyrics = None  # screen with the words of the song, while they are wanted
 		self.hint = self.session.instantiateDialog(DPS_PlayerHint)
 		self.skipTimer = eTimer()
@@ -180,6 +223,8 @@ class PlayerExtras(ShowsOnDisplay):
 		if config.plugins.dreamplex.wholePicture.value:
 			self.wholePicture.start()
 		self["menuActions"] = ActionMap(["MenuActions"], {"menu": self.showPlayerMenu}, -5)
+		self.onExecBegin.append(self.uncoverMusicCover)
+		self.onExecEnd.append(self.coverMusicCover)
 		self.onClose.append(self.closeExtras)
 
 	def closeExtras(self):
@@ -188,6 +233,7 @@ class PlayerExtras(ShowsOnDisplay):
 		self.skipTimer.stop()
 		self.session.deleteDialog(self.hint)
 		self.hideLyrics()
+		self.hideMusicCover()
 
 	def showPlayerMenu(self):
 		"""Settings for the title that is playing, they end with the player."""
@@ -196,17 +242,21 @@ class PlayerExtras(ShowsOnDisplay):
 			if isWhole:
 				self.wholePicture.start()
 
-		choices = [(_("Go to a time"), self.seekManual)]
+		choices = [(_("Go to a time"), self.seekManual), (_("Description and cast"), self.showTitleInfo)]
 		if self.chapters:
 			choices.append((_("Chapters"), self.showChapters))
 		if self.getTitleData().get("type") == "track":
-			choices.append((_("Hide the lyrics"), self.hideLyrics) if self.lyrics is not None else (_("Show the lyrics"), self.showLyrics))
+			choices.append((_("Hide the lyrics"), self.endLyrics) if self.lyrics is not None else (_("Show the lyrics"), self.showLyrics))
 		if self.isSpeedPossible():
 			choices += [(text, lambda state=state: self.setSpeed(state)) for text, state in ((_("Speed: normal"), self.SEEK_STATE_PLAY), (_("Speed: double, without sound"), self.makeStateForward(2)), (_("Speed: half, without sound"), self.makeStateSlowMotion(2)))]
 		choices += [(_("Always show the whole picture"), lambda: setPicture(True)), (_("Picture as set for TV"), lambda: setPicture(False))]
 		names = {threeD.OFF: _("Menus normal"), threeD.SIDE_BY_SIDE: _("Menus in 3D, side by side"), threeD.TOP_AND_BOTTOM: _("Menus in 3D, top and bottom")}
 		choices += [(names[x], lambda mode=x: threeD.set(mode)) for x in threeD.getModes()]
 		self.session.openWithCallback(lambda choice: choice[1]() if choice else None, ChoiceBox, title=_("Player"), list=choices)
+
+	def showTitleInfo(self):
+		from .DP_Wall import DPS_TitleInfo  # only for those who ask for it
+		self.session.open(DPS_TitleInfo, self.getTitleData())
 
 	def getTitleData(self):
 		return self.listViewList[self.currentIndex][1] if self.currentIndex < len(self.listViewList) else self.videoData or {}
@@ -225,6 +275,7 @@ class PlayerExtras(ShowsOnDisplay):
 	def showLyrics(self):
 		if self.lyrics is None:
 			self.lyrics = self.session.instantiateDialog(DPS_Lyrics, self.getExactPosition, self.getMediaDuration)
+		self.hideMusicCover()  # the lyrics have its place
 		self.lyrics.showText(_("Loading..."))
 		self.lyrics.show()
 		data = self.getTitleData()
@@ -249,11 +300,40 @@ class PlayerExtras(ShowsOnDisplay):
 			self.session.deleteDialog(self.lyrics)
 			self.lyrics = None
 
+	def endLyrics(self):
+		self.hideLyrics()
+		self.showMusicCover()
+
+	def showMusicCover(self):
+		data = self.getTitleData()
+		if data.get("type") != "track" or self.lyrics is not None or not config.plugins.dreamplex.musicCover.value:
+			self.hideMusicCover()
+		else:
+			if self.musicCover is None:
+				self.musicCover = self.session.instantiateDialog(DPS_MusicCover)
+				self.musicCover.show()
+			self.musicCover.showSong(data, self.plexInstance)
+
+	def uncoverMusicCover(self):
+		if self.musicCover is not None:
+			self.musicCover.show()
+
+	def coverMusicCover(self):
+		"""A menu opens, it would be below."""
+		if self.musicCover is not None:
+			self.musicCover.hide()
+
+	def hideMusicCover(self):
+		if self.musicCover is not None:
+			self.session.deleteDialog(self.musicCover)
+			self.musicCover = None
+
 	def startExtras(self):
 		"""a title begins, videoData is the one of this title"""
 		settings = config.plugins.dreamplex
 		countdown = int(settings.nextTitleCountdown.value) if self.autoPlayMode and self.nextPlaylistEntryAvailable() else 0
 		self.chapters = self.videoData.get("chapters", [])
+		self["playbackTime"].showNewTitle()
 		newTitles.stop()
 		data = self.getTitleData()
 		if self.lyrics is not None:
@@ -261,6 +341,7 @@ class PlayerExtras(ShowsOnDisplay):
 				self.showLyrics()
 			else:
 				self.hideLyrics()
+		self.showMusicCover()
 		threeD.restore()  # the title before could have been one
 		mode = threeD.getMode(data)
 		if settings.threeD.value and mode != threeD.OFF:
@@ -274,6 +355,7 @@ class PlayerExtras(ShowsOnDisplay):
 			self.skipTimer.stop()
 
 	def checkSkip(self):
+		self.isOkUsed = False
 		if self.seekstate == self.SEEK_STATE_PAUSE or (self.resume and self.resumeStamp):
 			return  # not while paused, nor before the jump to the resume point
 		position = self.getPlaybackPosition()
@@ -303,10 +385,13 @@ class PlayerExtras(ShowsOnDisplay):
 
 	def acceptSkip(self):
 		target = self.skipTarget
+		self.isOkUsed = True
 		self.hideHint()
 		if target == "next":
 			self.playNextEntry(EOF=True)
 		elif target is not None:
+			# the picture a player can start with may be before the end of the intro
+			self.skipPlan.refuse(self.getPlaybackPosition() or 0)
 			self.skipTo(target)
 
 	def refuseSkip(self):

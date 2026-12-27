@@ -32,21 +32,25 @@ from Screens.Screen import Screen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from . import _
-from .__common__ import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
 from .DP_Display import displayLayout
+from .DP_KeyStrip import ShowsKeys
 from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
 from .DP_ThreeD import threeD
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 
 
-class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
+class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen, DPH_PlexScreen):
 
 	RESTART = "restart"  # the answer to the main menu, that opens the plugin again
 
+	footerKeys = ("groups", "ok", "exit")
+
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		self.initKeys()
 		HelpableScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
@@ -107,6 +111,13 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
 		if config.plugins.dreamplex.heroBanner.value:
 			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))
+		hint = _("The ground takes the colours that the server has found in the picture of the title.")
+		for text, entry in (
+			(_("> Colours of the picture: large picture with covers"), config.plugins.dreamplex.colorsStage),
+			(_("> Colours of the picture: page of a title"), config.plugins.dreamplex.colorsTitle),
+			(_("> Colours of the picture: details with covers"), config.plugins.dreamplex.colorsCovers),
+			(_("> Colours of the picture: poster wall"), config.plugins.dreamplex.colorsPosters)):
+			self.cfglist.append(getConfigListEntry(text, entry, hint))
 		self.cfglist.append(getConfigListEntry(_("> Arrange the menu of a server"), config.plugins.dreamplex.arrangeLibraries, _("The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
 		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
@@ -143,6 +154,10 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		if config.plugins.dreamplex.showDetailsInList.value:
 			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
 
+		self.cfglist.append(getConfigListEntry(_("> Screen saver in the menus"), config.plugins.dreamplex.screenSaver, _("Starts after this time without a key, the first key ends it. Not while something is played.")))
+		if config.plugins.dreamplex.screenSaver.value != "0":
+			self.cfglist.append(getConfigListEntry(_(">> While live TV is running"), config.plugins.dreamplex.screenSaverMode, _("Without live TV behind the menus the screen always gets black.")))
+
 		# DISPLAY SETTINGS
 		self.addDisplaySettings()
 
@@ -165,7 +180,9 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		self.cfglist.append(getConfigListEntry(_("> Skip the intro"), config.plugins.dreamplex.skipIntro, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Skip the credits"), config.plugins.dreamplex.skipCredits, _("Only if the server has found it, that needs a Plex Pass.")))
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
+		self.cfglist.append(getConfigListEntry(_("> Similar titles after a film"), config.plugins.dreamplex.similarAtEnd, _("Shows them when a film was played to its end and no other title follows.")))
 		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))
+		self.cfglist.append(getConfigListEntry(_("> Cover while music is playing"), config.plugins.dreamplex.musicCover, _("Shows the cover, the song, the artist and the album. Without it the screen stays black.")))
 		if threeD.getModes():
 			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
@@ -304,11 +321,11 @@ class DPS_Settings(DPH_SettingsGroups, Screen, ConfigListScreen, HelpableScreen,
 		if needGui or needPlugin:
 			names = "\n".join(x[0].lstrip("> ") for x in self.cfglist if x[1] in needGui + needPlugin)
 			question = _("The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?") if needGui else _("DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?")
-			self.session.openWithCallback(lambda isWanted: self.restart(isWanted, bool(needGui)), MessageBox, question % names, MessageBox.TYPE_YESNO)
+			self.session.openWithCallback(lambda isWanted: self.onRestartAnswer(isWanted, bool(needGui)), MessageBox, question % names, MessageBox.TYPE_YESNO)
 		else:
 			self.close(None)
 
-	def restart(self, isWanted, isGui):
+	def onRestartAnswer(self, isWanted, isGui):
 		if isWanted and isGui:
 			# it asks itself when a recording is running, and comes back here after a no
 			self.session.openWithCallback(lambda *args: self.close(None), TryQuitMainloop, QUIT_RESTART)

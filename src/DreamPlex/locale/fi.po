@@ -1,0 +1,2327 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Access Token (valinnainen)"
+
+msgid " > Autostart"
+msgstr " > Automaattikäynnistys"
+
+msgid " > Connection Type"
+msgstr " > Yhteystyyppi"
+
+msgid " > Local Authentication"
+msgstr " > Paikallinen tunnistautuminen"
+
+msgid " > Name"
+msgstr " > Nimi"
+
+msgid " > Playback Type"
+msgstr " > Toistotapa"
+
+msgid " > Secure connection (https)"
+msgstr " > Suojattu yhteys (https)"
+
+msgid " > State"
+msgstr " > Tila"
+
+msgid " > Sync Movies Media"
+msgstr " > Synkronoi elokuvat"
+
+msgid " > Sync Music Media"
+msgstr " > Synkronoi musiikki"
+
+msgid " > Sync Shows Media"
+msgstr " > Synkronoi sarjat"
+
+msgid " > Trailer"
+msgstr " > Traileri"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Käytä Wake on LAN -toimintoa (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Kysy käyttäjää käynnistettäessä"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Muunna DTS- ja TrueHD-ääni AC3-muotoon"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Nimeä tekstitykset uudelleen suorassa paikallisessa toistossa"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC-osoite (12 merkkiä ilman erottimia), vain WoL"
+
+msgid " >> Port"
+msgstr " >> Portti"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Segmentin koko sekunteina"
+
+msgid " >> Settings Pincode"
+msgstr " >> Asetusten PIN-koodi"
+
+msgid " >> Target subtitle language"
+msgstr " >> Tekstityksen kieli"
+
+msgid " >> Transcoding quality"
+msgstr " >> Transkoodauksen laatu"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Transkoodauksen videokoodekki"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Suojaa asetukset PIN-koodilla"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Käytä yleistä transkooderia"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Palvelimen odotusaika (enintään 180 sekuntia), vain WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv:n Home-käyttäjät"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv:n salasana"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv:n PIN-suojaus"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv:n PIN-koodi"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv:n token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv:n käyttäjätunnus"
+
+#, python-format
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d jakso"
+msgstr[1] "%d jaksoa"
+
+#, python-format
+msgid "%d minutes"
+msgstr "%d minuuttia"
+
+#, python-format
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d kausi"
+msgstr[1] "%d kautta"
+
+#, python-format
+msgid "%d seconds"
+msgstr "%d sekuntia"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
+msgid "%s - Season %s"
+msgstr "%s - Kausi %s"
+
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
+msgid "%s trailer"
+msgstr "%s trailer"
+
+#, python-format
+msgid "%s: %d new pictures"
+msgstr "%s: uusia kuvia %d"
+
+#, python-format
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: uusia kuvia %d, epäonnistui %d"
+
+#, python-format
+msgid "%s: account at plex.tv"
+msgstr "%s: plex.tv-tili"
+
+#, python-format
+msgid "%s: connection to the server"
+msgstr "%s: yhteys palvelimeen"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minuutti"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % ilmaisee suurimman mahdollisen koon."
+
+msgid "<unknown>"
+msgstr "<tuntematon>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Ota etäohjaus käyttöön"
+
+msgid "> Always show the whole picture"
+msgstr "> Näytä aina koko kuva"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Järjestä palvelimen valikko"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Ääniraita vastaanottimen kielellä"
+
+msgid "> Banner with suggestions"
+msgstr "> Ehdotusbanneri"
+
+msgid "> Boxname"
+msgstr "> Vastaanottimen nimi"
+
+msgid "> Cache Folder Path"
+msgstr "> Välimuistin kansio"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kuvan värit: tiedot ja kansikuvat"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kuvan värit: suuri kuva ja kannet"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kuvan värit: nimikkeen sivu"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kuvan värit: julisteseinä"
+
+msgid "> Config Folder Path"
+msgstr "> Asetusten kansio"
+
+msgid "> Countdown to the next title"
+msgstr "> Lähtölaskenta seuraavaan nimikkeeseen"
+
+msgid "> Cover while music is playing"
+msgstr "> Kansikuva musiikin aikana"
+
+msgid "> Debug Mode"
+msgstr "> Debug-tila"
+
+msgid "> Default View for Movies"
+msgstr "> Elokuvien oletusnäkymä"
+
+msgid "> Default View for Music"
+msgstr "> Musiikin oletusnäkymä"
+
+msgid "> Default View for Shows"
+msgstr "> Sarjojen oletusnäkymä"
+
+msgid "> Default View for mixed content"
+msgstr "> Sekasisällön oletusnäkymä"
+
+msgid "> Detail type for additional data"
+msgstr "> Lisätietojen tyyppi"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex vastaanottimen näytöllä"
+
+msgid "> Exit function in Player"
+msgstr "> EXIT-painikkeen toiminto soittimessa"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Lataa uusien nimikkeiden kuvat taustalla"
+
+msgid "> Media Folder Path"
+msgstr "> Median kansio"
+
+msgid "> Menus as a list on the left"
+msgstr "> Valikot listana vasemmalla"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Valikot 3D:nä 3D-elokuvissa"
+
+msgid "> Player Temp Path"
+msgstr "> Soittimen väliaikaiskansio"
+
+msgid "> Player for streams"
+msgstr "> Suoratoiston soitin"
+
+msgid "> Remember the last use of a library"
+msgstr "> Muista kirjaston viimeisin näkymä"
+
+msgid "> Remote Player Port"
+msgstr "> Etäohjauksen portti"
+
+msgid "> Screen saver in the menus"
+msgstr "> Näytönsäästäjä valikoissa"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Etsi ja käytä pakotettuja tekstityksiä"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Näytä taustakuvat videoina"
+
+msgid "> Show Filter for Section"
+msgstr "> Näytä osioiden suodatin"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Näytä soittimen juliste ulkoisella LCD-näytöllä"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Näytä lisäosa päävalikossa"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Näytä lisäosa laajennuksissa (sininen painike)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Näytä lisäosa lisäosaluettelossa"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Näytä sarjojen katsottujen/katsomattomien määrä"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Näytä plex.tv-osioiden lisätiedot"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Näytä näkymissä live-TV taustakuvien sijaan"
+
+msgid "> Similar titles after a film"
+msgstr "> Samankaltaiset nimikkeet elokuvan jälkeen"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Julisteseinän kansikuvien koko"
+
+msgid "> Skip the credits"
+msgstr "> Ohita lopputekstit"
+
+msgid "> Skip the intro"
+msgstr "> Ohita intro"
+
+msgid "> Start with Filtermode"
+msgstr "> Aloita suodatustilassa"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Pysäytä live-TV käynnistettäessä"
+
+msgid "> Summarize Sections"
+msgstr "> Ryhmittele osiot"
+
+msgid "> Summarize Servers"
+msgstr "> Ryhmittele palvelimet"
+
+msgid "> Use Cache for Sections"
+msgstr "> Käytä välimuistia osioille"
+
+msgid "> Use Picture Cache"
+msgstr "> Käytä kuvien välimuistia"
+
+msgid "> Use fastScroll as default"
+msgstr "> Käytä pikavieritystä oletuksena"
+
+msgid "> Used Skin"
+msgstr "> Ulkoasu"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Kiertotie plex.tv:n kautta (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Kirjoita debug-tiedosto"
+
+msgid ">> Alignment of the times"
+msgstr ">> Aikojen tasaus"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Edistymispalkin väri"
+
+msgid ">> Font size on the display"
+msgstr ">> Näytön fonttikoko"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Edistymispalkin kehys"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Montako kertaa nimi vierii"
+
+msgid ">> Kind of picture"
+msgstr ">> Kuvan tyyppi"
+
+msgid ">> Lines between the times"
+msgstr ">> Viivat aikojen välissä"
+
+msgid ">> Log Folder Path"
+msgstr ">> Lokikansio"
+
+msgid ">> Long titles on the display"
+msgstr ">> Pitkät nimet näytöllä"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Lokitiedoston enimmäiskoko"
+
+msgid ">> Names above the times"
+msgstr ">> Selitteet aikojen yläpuolella"
+
+msgid ">> Older log files to keep"
+msgstr ">> Säilytettävät vanhat lokitiedostot"
+
+#, python-format
+msgid ">> On the right, line %d"
+msgstr ">> Oikealla, rivi %d"
+
+msgid ">> Own folder"
+msgstr ">> Oma kansio"
+
+msgid ">> Picture on the display"
+msgstr ">> Kuva näytöllä"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Toista sarjojen tunnusmusiikki"
+
+#, python-format
+msgid ">> Size of line %d"
+msgstr ">> Rivin %d koko"
+
+msgid ">> Times with seconds"
+msgstr ">> Ajat sekunteineen"
+
+msgid ">> While live TV is running"
+msgstr ">> Kun suora TV-lähetys on käynnissä"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Ilman piilotettuja kirjastoja"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Tänne luodaan joka käynnistyksellä uusi dreamplex.log. /tmp on keskusmuistissa ja tyhjenee uudelleenkäynnistyksessä."
+
+msgid "A new file is started when this size is reached."
+msgstr "Kun tämä koko täyttyy, aloitetaan uusi tiedosto."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Pieni teksti jokaisen rivin yläpuolella, esim. Jäljellä."
+
+msgid "Abort"
+msgstr "Keskeytä"
+
+msgid "About"
+msgstr "Tietoja"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Sallii etäohjauksen millä tahansa sovelluksella, joka tukee Plexin etäohjausta."
+
+msgid "Active"
+msgstr "Aktiivinen"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "Add Entry"
+msgstr "Lisää merkintä"
+
+msgid "Add User"
+msgstr "Lisää käyttäjä"
+
+msgid "Adding new mapping was not completed"
+msgstr "Uutta polkumääritystä ei lisätty"
+
+msgid "Adding new user was not completed"
+msgstr "Uutta käyttäjää ei lisätty"
+
+msgid "Albums"
+msgstr "Albumit"
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "All Artists"
+msgstr "Kaikki artistit"
+
+msgid "All Movies"
+msgstr "Kaikki elokuvat"
+
+msgid "All Shows"
+msgstr "Kaikki sarjat"
+
+msgid "All episodes"
+msgstr "Kaikki jaksot"
+
+msgid "Always show the whole picture"
+msgstr "Näytä aina koko kuva"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Ilmoittaa seuraavasta nimikkeestä lopputekstien aikana tai lopussa. Vain jos nimikkeet toistetaan peräkkäin."
+
+msgid "Arrange the libraries"
+msgstr "Järjestä kirjastot"
+
+msgid "Artists"
+msgstr "Artistit"
+
+msgid "Ask for pin?"
+msgstr "Kysy PIN-koodi?"
+
+msgid "Aspect Ratio:"
+msgstr "Kuvasuhde:"
+
+msgid "Audio Channels:"
+msgstr "Äänikanavat:"
+
+msgid "Audio Codec:"
+msgstr "Äänikoodekki:"
+
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Ääniraidat\n"
+"\n"
+"Huomaa, että kielen vaihto vaikuttaa tässä vain, jos toistotapana on Transkoodaus!"
+
+msgid "Audio tracks"
+msgstr "Ääniraidat"
+
+msgid "Audio:"
+msgstr "Ääni:"
+
+msgid "Authors"
+msgstr "Tekijät"
+
+msgid "Back"
+msgstr "Takaisin"
+
+msgid "Backdrop"
+msgstr "Taustakuva"
+
+#, python-format
+msgid "Backdrop %d of %d"
+msgstr "Taustakuva %d/%d"
+
+msgid "Backdrop videos"
+msgstr "Taustavideot"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Taustavideoita ei voi luoda ilman tätä."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Taustavideoita ei voi näyttää ilman tätä."
+
+msgid "Backdrops"
+msgstr "Taustakuvat"
+
+#, python-format
+msgid "Backdrops with %dx%d: %d"
+msgstr "Taustakuvat, koko %dx%d: %d"
+
+msgid "Background"
+msgstr "Tausta"
+
+msgid "Background picture"
+msgstr "Taustakuva"
+
+msgid "Banners"
+msgstr "Bannerit"
+
+msgid "Behind the scenes"
+msgstr "Kulissien takana"
+
+msgid "Bitrate:"
+msgstr "Bittinopeus:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Kun soitin on auki, näytetään mustat palkit venytetyn tai rajatun kuvan sijaan TV-katselun asetuksista riippumatta."
+
+msgid "By Actor"
+msgstr "Näyttelijän mukaan"
+
+msgid "By Age Rating"
+msgstr "Ikärajan mukaan"
+
+msgid "By Album"
+msgstr "Albumin mukaan"
+
+msgid "By Collection"
+msgstr "Kokoelman mukaan"
+
+msgid "By Content Rating"
+msgstr "Ikärajan mukaan"
+
+msgid "By Country"
+msgstr "Maan mukaan"
+
+msgid "By Decade"
+msgstr "Vuosikymmenen mukaan"
+
+msgid "By Director"
+msgstr "Ohjaajan mukaan"
+
+msgid "By Edition"
+msgstr "Version mukaan"
+
+msgid "By First Letter"
+msgstr "Alkukirjaimen mukaan"
+
+msgid "By Folder"
+msgstr "Kansion mukaan"
+
+msgid "By Genre"
+msgstr "Lajityypin mukaan"
+
+msgid "By Rating"
+msgstr "Arvosanan mukaan"
+
+msgid "By Resolution"
+msgstr "Tarkkuuden mukaan"
+
+msgid "By Starring Actor"
+msgstr "Pääosan mukaan"
+
+msgid "By Studio"
+msgstr "Studion mukaan"
+
+msgid "By Year"
+msgstr "Vuoden mukaan"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Laskee ne sarjoista ja näyttää määrät."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Taustavideoita ei voi luoda, koska synkronointi on vielä käynnissä."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Synkronointia ei voi aloittaa, koska taustavideoiden luonti on vielä käynnissä."
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Cancelled!"
+msgstr "Peruutettu!"
+
+msgid "Cast"
+msgstr "Näyttelijät"
+
+msgid "Cast:"
+msgstr "Näyttelijät:"
+
+#, python-format
+msgid "Cast: %s"
+msgstr "Näyttelijät: %s"
+
+msgid "Change the port to your needs."
+msgstr "Muuta porttia tarvittaessa."
+
+#, python-format
+msgid "Chapter %d"
+msgstr "Luku %d"
+
+msgid "Chapters"
+msgstr "Luvut"
+
+msgid "Choose the audio track"
+msgstr "Valitse ääniraita"
+
+msgid "Choose the subtitles"
+msgstr "Valitse tekstitys"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Close DreamPlex"
+msgstr "Sulje DreamPlex"
+
+msgid "Collections"
+msgstr "Kokoelmat"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Plexin vahvistama käyttäjä on määritetty!"
+
+msgid "Connection"
+msgstr "Yhteys"
+
+msgid "Connection Settings"
+msgstr "Yhteysasetukset"
+
+msgid "Continue Watching"
+msgstr "Jatka katselua"
+
+msgid "Continue watching"
+msgstr "Jatka katselua"
+
+msgid "Contributors"
+msgstr "Avustajat"
+
+msgid "Converted streams (HLS)"
+msgstr "Muunnetut suoratoistot (HLS)"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv ei ole tavoitettavissa:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv ei ole tavoitettavissa:\n"
+"%s\n"
+"\n"
+"Vinkki: käytä sen sijaan IP-yhteyttä ja Access Tokenia."
+
+msgid "Current User:"
+msgstr "Nykyinen käyttäjä:"
+
+msgid "Currently Enabled"
+msgstr "Nyt käytössä"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgid "Date added"
+msgstr "Lisäyspäivä"
+
+msgid "Date and time"
+msgstr "Päivä ja kellonaika"
+
+msgid "Date of release, newest first"
+msgstr "Julkaisupäivä, uusin ensin"
+
+msgid "Date of release, oldest first"
+msgstr "Julkaisupäivä, vanhin ensin"
+
+msgid "Debug Settings"
+msgstr "Debug-asetukset"
+
+msgid "Default"
+msgstr "Oletus"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Delete Entry"
+msgstr "Poista merkintä"
+
+msgid "Delete User"
+msgstr "Poista käyttäjä"
+
+msgid "Delete stored pictures"
+msgstr "Poista kuvat"
+
+msgid "Deleted scene"
+msgstr "Poistettu kohtaus"
+
+msgid "Description and cast"
+msgstr "Kuvaus ja näyttelijät"
+
+msgid "Details with covers"
+msgstr "Tiedot ja kansikuvat"
+
+msgid "Direct Local"
+msgstr "Suora paikallinen"
+
+msgid "Director"
+msgstr "Ohjaaja"
+
+msgid "Director:"
+msgstr "Ohjaaja:"
+
+#, python-format
+msgid "Director: %s"
+msgstr "Ohjaaja: %s"
+
+msgid "Directory:"
+msgstr "Kansio:"
+
+msgid "Discover"
+msgstr "Etsi"
+
+msgid "Display Settings"
+msgstr "Näytön asetukset"
+
+msgid "Done"
+msgstr "Edistyminen"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. tekijä stein17"
+
+#, python-format
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex ei voi kirjoittaa kansioon %s. Valitse asetuksista toinen kansio."
+
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"DreamPlex on avattava uudelleen näiden asetusten vuoksi:\n"
+"\n"
+"%s\n"
+"\n"
+"Avataanko nyt?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Median synkronointi on valmis!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Taustavideot ovat valmiit!\n"
+
+msgid "Duration"
+msgstr "Kesto"
+
+msgid "Edit User"
+msgstr "Muokkaa käyttäjää"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Ota käyttöön vain tarvittaessa. Hidastaa lisäosaa huomattavasti."
+
+msgid "Ends at"
+msgstr "Päättyy klo"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Anna vastaanottimelle nimi, esim. Olohuone."
+
+msgid "Enter the pin here:"
+msgstr "Anna PIN-koodi:"
+
+msgid "Enter the username here:"
+msgstr "Anna käyttäjätunnus:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Avaa tämä palvelin automaattisesti käynnistettäessä."
+
+msgid "Episodes"
+msgstr "Jaksot"
+
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Virhe!\n"
+"Virheilmoitus: %s\n"
+"Sulje painamalla EXIT."
+
+msgid "Error:"
+msgstr "Virhe:"
+
+msgid "Error: "
+msgstr "Virhe: "
+
+msgid "Everything is fine."
+msgstr "Kaikki on kunnossa."
+
+msgid "Extras"
+msgstr "Ekstrat"
+
+msgid "Extras and trailers"
+msgstr "Lisämateriaali ja trailerit"
+
+msgid "Featurette"
+msgstr "Esittelyvideo"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Haetaan kirjastojen kaikkia tietoja. Tämä voi kestää hetken..."
+
+msgid "File:"
+msgstr "Tiedosto:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Täytetään automaattisesti onnistuneen kirjautumisen jälkeen. Voit myös syöttää tähän muualla luodun tokenin. Jos kenttä on tyhjä, kirjaudutaan uudelleen yllä olevalla käyttäjätunnuksella ja salasanalla."
+
+msgid "Films have no picture without it."
+msgstr "Elokuvissa ei ole kuvaa ilman tätä."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Palvelimen muuntamat elokuvat eivät toimi ilman tätä."
+
+#, python-format
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Valmis: uusia kuvia %d, epäonnistui %d."
+
+#, python-format
+msgid "Finished: %d new videos, %d failed."
+msgstr "Valmis: uusia videoita %d, epäonnistui %d."
+
+msgid "Finishes at:"
+msgstr "Päättyy klo:"
+
+msgid "Folder for pictures"
+msgstr "Kuvien kansio"
+
+msgid "Folder for settings"
+msgstr "Asetusten kansio"
+
+msgid "Folder for the cache"
+msgstr "Välimuistin kansio"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Enigma2:n lokikansio"
+
+#, python-format
+msgid "Folder on the server, e.g. %s"
+msgstr "Kansio palvelimella, esim. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Esimerkiksi lcd4linux-ohjelmaa varten: toistettavan nimikkeen juliste on tiedostossa /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Televisioille ja vastaanottimille, jotka eivät tue DTS-ääntä. Palvelin muuntaa vain äänen ja jättää kuvan ennalleen. Jos käytössä ovat ServiceApp ja exteplayer3, vastaanotin tekee muunnoksen itse."
+
+msgid "Framerate:"
+msgstr "Kuvataajuus:"
+
+msgid "Free"
+msgstr "Vapaana"
+
+msgid "Free space for pictures"
+msgstr "Vapaa tila kuville"
+
+msgid "General Settings"
+msgstr "Yleiset asetukset"
+
+msgid "Genre:"
+msgstr "Lajityyppi:"
+
+msgid "Go to a time"
+msgstr "Siirry aikaan"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (yhteensopiva)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 toimii kaikkialla. HEVC/H.265 puolittaa bittinopeuden, mutta palvelimella on oltava Plex Pass ja laitteistokoodaus käytössä (HEVC-videokoodaus transkooderin asetuksissa, ei saatavilla AMD:llä). Jos palvelin ei pysty siihen, se käyttää ilmoittamatta H.264-koodausta."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (kokeellinen)"
+
+#, python-format
+msgid "HTTP redirect error: %s"
+msgstr "HTTP-uudelleenohjauksen virhe: %s"
+
+#, python-format
+msgid "HTTP response error: %s"
+msgstr "HTTP-vastauksen virhe: %s"
+
+msgid "Hide the lyrics"
+msgstr "Piilota sanoitukset"
+
+msgid "Home Users"
+msgstr "Home-käyttäjät"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Käytä, jos palvelimeen ei saa yhteyttä ulkoverkosta. Hidas, koska palvelimen on pienennettävä kuvaa. Vain plex.tv:n palvelimille."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Jos palvelimia ei ole ryhmitelty, tässä voi näyttää lisätietoja selkeyden vuoksi."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "Listoissa näkyvät vain kellonaika ja päivämäärä, muut vaativat toistettavan nimikkeen."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "Palvelimen valikossa: mitä olet aloittanut ja mitä uutta on. Vasemmalla oleville valikoille sekä ulkoasuille Carousel ja Glass."
+
+msgid "Info:"
+msgstr "Tiedot:"
+
+msgid "InfoBar"
+msgstr "Tietopalkki"
+
+msgid "Initiate Library refresh"
+msgstr "Päivitä kirjasto"
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "Install from the feed"
+msgstr "Asenna feedistä"
+
+msgid "Install it from the feed now?"
+msgstr "Asennetaanko se nyt feedistä?"
+
+#, python-format
+msgid "Install the package %s from the feed."
+msgstr "Asenna paketti %s feedistä."
+
+msgid "Interview"
+msgstr "Haastattelu"
+
+msgid "Invalid Location"
+msgstr "Virheellinen sijainti"
+
+#, python-format
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Se on valittu soittimeksi, mutta sitä ei ole asennettu. Asenna paketti %s feedistä tai valitse asetuksista toinen soitin."
+
+msgid "It is not on the watchlist any more."
+msgstr "Nimike ei ole enää katselulistalla."
+
+msgid "It is on the watchlist now."
+msgstr "Nimike on nyt katselulistalla."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Näppäimet 0–9: seuraava kohde tällä kirjaimella"
+
+msgid "Large picture with covers"
+msgstr "Suuri kuva ja kannet"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Suurempi teksti jättää kuvalle vähemmän tilaa."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Jätä käyttäjätunnus tai salasana tyhjäksi, jos haluat kirjautua koodilla: paina sinistä ja anna koodi osoitteessa plex.tv/link."
+
+msgid "Length"
+msgstr "Pituus"
+
+msgid "Library for backdrop videos"
+msgstr "Taustavideoiden kirjasto"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Lists of the libraries"
+msgstr "Kirjastojen listat"
+
+msgid "Live TV"
+msgstr "Live-TV"
+
+msgid "Load the pictures and details of this title"
+msgstr "Lataa tämän nimikkeen kuvat ja tiedot"
+
+msgid "Loading..."
+msgstr "Ladataan..."
+
+msgid "Log file"
+msgstr "Lokitiedosto"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: kopioi kohde"
+
+msgid "Main Menu"
+msgstr "Päävalikko"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Päävalikko ja palvelimen valikko ulkoasun oman esitystavan sijaan."
+
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Polkumääritys lisättiin.\n"
+"\n"
+"Polku palvelimella: %s\n"
+"Polku vastaanottimessa: %s"
+
+msgid "Mappings"
+msgstr "Polkumääritykset"
+
+msgid "Mark media unwatched"
+msgstr "Merkitse katsomattomaksi"
+
+msgid "Mark media watched"
+msgstr "Merkitse katsotuksi"
+
+msgid "Media Functions"
+msgstr "Mediatoiminnot"
+
+msgid "Media sync"
+msgstr "Median synkronointi"
+
+msgid "Medias:"
+msgstr "Mediat:"
+
+msgid "Menu of the title"
+msgstr "Nimikkeen valikko"
+
+msgid "Menus in 3D, side by side"
+msgstr "Valikot 3D:nä, vierekkäin"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Valikot 3D:nä, allekkain"
+
+msgid "Menus normal"
+msgstr "Valikot normaalisti"
+
+msgid "Mixed"
+msgstr "Sekalaista"
+
+msgid "Model"
+msgstr "Malli"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Tarkkailee toistoa ja ottaa tekstitykset tarvittaessa automaattisesti käyttöön. Tekstitykset on ensin kytkettävä päälle 'Text'-painikkeella."
+
+msgid "More filters..."
+msgstr "Lisää suodattimia..."
+
+msgid "Move down"
+msgstr "Siirrä alas"
+
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+msgid "Movies"
+msgstr "Elokuvat"
+
+msgid "Music"
+msgstr "Musiikki"
+
+#, python-format
+msgid "My rating: %s"
+msgstr "Oma arvosana: %s"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Nimi                                         IP/plex.tv                                            Portti/sähköposti                                 Aktiivinen"
+
+msgid "Name:"
+msgstr "Nimi:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Tarvitaan, jos palvelimen asetuksissa vaaditaan suojattu yhteys."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Vaatii GStreamerin HLS-lisäosan, jonka järjestelmätarkistus etsii."
+
+msgid "New"
+msgstr "Uusi"
+
+msgid "New code"
+msgstr "Uusi koodi"
+
+msgid "Next page"
+msgstr "Seuraava sivu"
+
+msgid "Next page or entry"
+msgstr "Seuraava sivu tai kohde"
+
+#, python-format
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Seuraava nimike %d s: OK heti, EXIT ei"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Ei Access Tokenia! Tarkista plex.tv-yhteys ja Plex Passin tila."
+
+msgid "No data in this section!"
+msgstr "Tässä osiossa ei ole tietoja!"
+
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Ekstroja ei löytynyt...\n"
+"\n"
+"Palaa painamalla EXIT."
+
+msgid "No rating"
+msgstr "Ei arvosanaa"
+
+msgid "No server answered the search."
+msgstr "Yksikään palvelin ei vastannut hakuun."
+
+#, python-format
+msgid "No subtitles found: %s"
+msgstr "Tekstityksiä ei löytynyt: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Ei lataa listoihin lisätietoja, mikä nopeuttaa selaamista."
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Not all files could be deleted."
+msgstr "Kaikkia tiedostoja ei voitu poistaa."
+
+msgid "Nothing"
+msgstr "Ei mitään"
+
+msgid "Nothing is on the watchlist."
+msgstr "Katselulista on tyhjä."
+
+msgid "Nothing to do here."
+msgstr "Täällä ei ole mitään tehtävää."
+
+msgid "Nothing was found."
+msgstr "Mitään ei löytynyt."
+
+msgid "OK: skip the credits"
+msgstr "OK: ohita lopputekstit"
+
+msgid "OK: skip the intro"
+msgstr "OK: ohita intro"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "Vuorossa"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Lisäosaluettelo, laajennukset tai päävalikko: vähintään yksi näistä pysyy aina päällä."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Lisäosaluettelo, laajennukset tai päävalikko: vähintään yhden on oltava päällä, muuten DreamPlexia ei voisi enää avata."
+
+#, python-format
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Vapaata tilaa on vain %s. Poista tallennettuja kuvia tai valitse toinen kansio."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Vain jos palvelin on löytänyt kohdan. Siihen tarvitaan Plex Pass."
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Avaa plex.tv/link puhelimella tai tietokoneella, kirjaudu sisään ja anna tämä koodi:"
+
+msgid "Open the selected entry"
+msgstr "Avaa valittu kohde"
+
+msgid "Open the title in the banner"
+msgstr "Avaa bannerin nimike"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Avaa kirjaston viimeksi käytetyllä näkymällä, suodattimella ja nimikkeellä."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Valikon järjestys - OK näyttää tai piilottaa"
+
+msgid "Other functions of the colour keys"
+msgstr "Väripainikkeiden muut toiminnot"
+
+msgid "Other view"
+msgstr "Toinen näkymä"
+
+msgid "Own folder"
+msgstr "Oma kansio"
+
+msgid "Pages:"
+msgstr "Sivut:"
+
+msgid "Partly watched"
+msgstr "Osittain katsottu"
+
+msgid "Path Settings"
+msgstr "Kansioasetukset"
+
+msgid "Path selector"
+msgstr "Kansion valinta"
+
+msgid "Picture as set for TV"
+msgstr "Kuva kuten TV:ssä"
+
+msgid "Picture output of GStreamer"
+msgstr "GStreamerin kuvalähtö"
+
+msgid "Pictures"
+msgstr "Kuvat"
+
+msgid "Pincode for changing settings"
+msgstr "PIN-koodi asetusten muuttamiseen"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN-koodi Home-käyttäjästä takaisin vaihtamiseen."
+
+msgid "Play"
+msgstr "Toista"
+
+msgid "Play from the beginning"
+msgstr "Toista alusta"
+
+msgid "Play this list in random order"
+msgstr "Toista tämä lista satunnaisesti"
+
+msgid "Play with another player"
+msgstr "Toista toisella soittimella"
+
+msgid "Playback Settings"
+msgstr "Toistoasetukset"
+
+msgid "Played"
+msgstr "Toistettu"
+
+msgid "Player"
+msgstr "Soitin"
+
+msgid "Player Settings"
+msgstr "Soittimen asetukset"
+
+msgid "Playlists"
+msgstr "Soittolistat"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Toistaa suoratoistot valitulla soittimella. Yksittäiselle nimikkeelle soittimen voi valita valikosta."
+
+msgid "Plays tv show themes automatically."
+msgstr "Toistaa sarjojen tunnusmusiikin automaattisesti."
+
+msgid "Please choose a title with a file first."
+msgstr "Valitse ensin nimike, jolla on tiedosto."
+
+msgid "Please enter the pincode!"
+msgstr "Anna PIN-koodi!"
+
+msgid "Please enter your search string: "
+msgstr "Anna hakusana: "
+
+#, python-format
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Suorita ensin median synkronointi palvelimen valikosta. Se lataa kuvat tarvittavassa koossa, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Plex-asetukset"
+
+msgid ""
+"Plexserver seems to be offline. Please check your settings or connection!\n"
+" Retry?"
+msgstr ""
+"Plex-palvelin ei ole tavoitettavissa. Tarkista asetukset ja yhteys!\n"
+" Yritetäänkö uudelleen?"
+
+#, python-format
+msgid ""
+"Plexserver seems to be offline. Start with Wake on Lan settings?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Plex-palvelin näyttää olevan pois päältä. Käynnistetäänkö se Wake on LAN -toiminnolla?\n"
+"\n"
+"Huomaa:\n"
+"Jos valitset kyllä, palvelimen käynnistymistä odotetaan asetusten mukaisesti %s sekuntia."
+
+msgid "Port / e-mail"
+msgstr "Portti / sähköposti"
+
+msgid "Poster"
+msgstr "Juliste"
+
+msgid "Poster wall"
+msgstr "Julisteseinä"
+
+msgid "Posters"
+msgstr "Julisteet"
+
+msgid "Press OK to choose the folder."
+msgstr "Valitse kansio painamalla OK."
+
+msgid "Previous page"
+msgstr "Edellinen sivu"
+
+msgid "Previous page or entry"
+msgstr "Edellinen sivu tai kohde"
+
+msgid "Problem"
+msgstr "Ongelma"
+
+#, python-format
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Ongelmia: %d. OK näyttää, mitä pitää tehdä, vihreä asentaa puuttuvat."
+
+#, python-format
+msgid "Problems: %d. OK shows what to do."
+msgstr "Ongelmia: %d. OK näyttää, mitä pitää tehdä."
+
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Toiminto keskeytettiin.\n"
+"Sulje painamalla EXIT."
+
+msgid "Programs for backdrop videos"
+msgstr "Taustavideoiden ohjelmat"
+
+msgid "Project page and help"
+msgstr "Projektin sivu ja ohje"
+
+msgid "Python library for pictures"
+msgstr "Pythonin kuvakirjasto"
+
+msgid "Random"
+msgstr "Satunnainen"
+
+msgid "Rate"
+msgstr "Arvioi"
+
+msgid "Rating"
+msgstr "Arvosana"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Arvosana, tekstitykset, katselulista"
+
+msgid "Really close without saving settings?"
+msgstr "Suljetaanko varmasti tallentamatta asetuksia?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Poistetaanko tämä palvelin varmasti?"
+
+msgid "Receiver"
+msgstr "Vastaanotin"
+
+msgid "Recently Added"
+msgstr "Viimeksi lisätyt"
+
+msgid "Recently Aired"
+msgstr "Viimeksi esitetyt"
+
+msgid "Recently Released"
+msgstr "Viimeksi julkaistut"
+
+msgid "Recently Viewed"
+msgstr "Viimeksi katsotut"
+
+msgid "Recently Viewed Episodes"
+msgstr "Viimeksi katsotut jaksot"
+
+msgid "Recently Viewed Shows"
+msgstr "Viimeksi katsotut sarjat"
+
+msgid "Recently watched"
+msgstr "Viimeksi katsotut"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Tunnistetaan tiedoston nimestä, esim. 3D.HSBS. Kytke televisio itse 3D-tilaan."
+
+msgid "Reconnecting to background task ..."
+msgstr "Yhdistetään taustalla käynnissä olevaan tehtävään..."
+
+msgid "Remaining"
+msgstr "Jäljellä"
+
+msgid "Remote Settings"
+msgstr "Etäohjauksen asetukset"
+
+msgid "Remote control"
+msgstr "Etäohjaus"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Nimeää tiedoston tiedostonimi.eng.srt automaattisesti muotoon tiedostonimi.srt, jotta Enigma2 voi lukea sen."
+
+msgid "Resolution:"
+msgstr "Tarkkuus:"
+
+#, python-format
+msgid "Resume at %s"
+msgstr "Jatka kohdasta %s"
+
+msgid "Runtime:"
+msgstr "Kesto:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Samat bittinopeudet kuin H.264:ssä, mutta jokaisella tasolla suurempi kuva, koska HEVC tarvitsee samaan laatuun selvästi pienemmän bittinopeuden. 1440p ja 2160p kuormittavat palvelinta paljon ja kannattavat vain, jos lähteessä on sama tarkkuus."
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Tallentaa Plex-palvelimen vastaukset välimuistiin, mikä nopeuttaa hieman toimintaa."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Skannaa QR-koodi puhelimella tai avaa plex.tv/link, kirjaudu sisään ja anna tämä koodi:"
+
+msgid "Scene"
+msgstr "Kohtaus"
+
+msgid "Scroll the description down"
+msgstr "Vieritä kuvausta alas"
+
+msgid "Scroll the description up"
+msgstr "Vieritä kuvausta ylös"
+
+msgid "Search Albums..."
+msgstr "Hae albumeita..."
+
+msgid "Search Artists..."
+msgstr "Hae artisteja..."
+
+msgid "Search Episodes..."
+msgstr "Hae jaksoja..."
+
+msgid "Search Shows..."
+msgstr "Hae sarjoja..."
+
+msgid "Search Tracks..."
+msgstr "Hae kappaleita..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Hae traileria YouTubesta"
+
+msgid "Search everywhere"
+msgstr "Hae kaikkialta"
+
+msgid "Search in another language"
+msgstr "Hae toisella kielellä"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Teksti, joka poistetaan srt-tiedoston nimestä."
+
+msgid "Search subtitles online"
+msgstr "Hae tekstityksiä verkosta"
+
+msgid "Search..."
+msgstr "Hae..."
+
+#, python-format
+msgid "Searching on YouTube: %s"
+msgstr "Haetaan YouTubesta: %s"
+
+msgid "Season"
+msgstr "Kausi"
+
+msgid "Seasons"
+msgstr "Kaudet"
+
+msgid "Seasons:"
+msgstr "Kaudet:"
+
+msgid "Seen:"
+msgstr "Katsottu:"
+
+msgid "Select media to play"
+msgstr "Valitse toistettava media"
+
+msgid "Select plex folder"
+msgstr "Valitse Plex-kansio"
+
+msgid "Select server"
+msgstr "Valitse palvelin"
+
+msgid "Select your type how the box is reachable."
+msgstr "Valitse, miten palvelimeen saa yhteyden."
+
+msgid "Series"
+msgstr "Sarjat"
+
+msgid "Server"
+msgstr "Palvelin"
+
+#, python-format
+msgid "Server %s"
+msgstr "Palvelin %s"
+
+msgid "Server Config"
+msgstr "Palvelimen määritys"
+
+msgid "Server List:"
+msgstr "Palvelinlista:"
+
+msgid "Server Menu"
+msgstr "Palvelimen valikko"
+
+msgid "Server Menu (internet)"
+msgstr "Palvelimen valikko (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Palvelimen valikko (lähiverkko)"
+
+msgid "Server Settings"
+msgstr "Palvelimen asetukset"
+
+msgid "Server Syncer"
+msgstr "Palvelimen synkronointi"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp otetaan käyttöön vasta, kun käyttöliittymä käynnistetään uudelleen. Käynnistetäänkö se nyt uudelleen?"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Short film"
+msgstr "Lyhytelokuva"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Näyttää lisäsuodattimet erillisessä valikkovaiheessa, esim. Vuorossa"
+
+msgid "Show only one letter"
+msgstr "Näytä vain yksi kirjain"
+
+msgid "Show the lyrics"
+msgstr "Näytä sanoitukset"
+
+msgid "Shows"
+msgstr "Sarjat"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Näyttää live-TV:tä, kun selaat kirjastojasi."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Näyttää kansikuvan, kappaleen, esittäjän ja albumin. Ilman tätä näyttö pysyy mustana."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Näyttää käyttäjälistan, kun tämä palvelin avataan. Ilman valintaa palvelinta ei avata."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Näyttää valitun ja toistettavan nimikkeen, suurilla näytöillä myös julisteen. Jos asetus on pois päältä, sisällön määrää näytön ulkoasu."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Näytetään, kun elokuva on katsottu loppuun eikä toista nimikettä seuraa."
+
+msgid "Sign in to plex.tv"
+msgstr "Kirjaudu plex.tv-palveluun"
+
+#, python-format
+msgid "Signed in to plex.tv as %s."
+msgstr "Kirjauduttu plex.tv-palveluun käyttäjänä %s."
+
+msgid "Similar"
+msgstr "Samankaltaiset"
+
+msgid "Similar titles"
+msgstr "Samankaltaiset nimikkeet"
+
+msgid "Simply a name for better overview"
+msgstr "Nimi, joka selkeyttää listaa"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Pieni näyttää 39 nimikettä, normaali 18 ja suuri 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Ilman sitä osa listojen kuvista on väärän kokoisia."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Polkumääritysten XML-tiedoston avaamisessa tapahtui virhe!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Käyttäjien XML-tiedoston avaamisessa tapahtui virhe!"
+
+msgid "Sorted by..."
+msgstr "Lajittelu..."
+
+msgid "Specify the type of additional data."
+msgstr "Määrittää näytettävien lisätietojen tyypin."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Määrittää, mitä EXIT-painike tekee soittimessa."
+
+msgid "Specify what view type should start automatically."
+msgstr "Määrittää, mikä näkymä avataan ensin."
+
+msgid "Speed: double, without sound"
+msgstr "Nopeus: kaksinkertainen, ilman ääntä"
+
+msgid "Speed: half, without sound"
+msgstr "Nopeus: puolet, ilman ääntä"
+
+msgid "Speed: normal"
+msgstr "Nopeus: normaali"
+
+msgid "Start Rendering"
+msgstr "Luo videot"
+
+msgid "Start Sync"
+msgstr "Synkronoi"
+
+msgid "Start with filtermode in any media view."
+msgstr "Avaa jokaisen medianäkymän suodatustilassa."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Käynnistyy tämän ajan kuluttua ilman näppäimen painallusta, ensimmäinen näppäin lopettaa sen. Ei toiston aikana."
+
+msgid "State"
+msgstr "Tila"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Pysäyttää live-TV:n. Tarvitaan tunnusmusiikkia ja taustavideoita varten."
+
+msgid "Storage"
+msgstr "Tallennustila"
+
+msgid "Stored files"
+msgstr "Tallennetut tiedostot"
+
+msgid "Streamed"
+msgstr "Suoratoisto"
+
+msgid "Studio:"
+msgstr "Studio:"
+
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Tekstitykset\n"
+"\n"
+"Huomaa, että tekstityksen vaihto vaikuttaa tässä vain, jos toistotapana on Suora paikallinen tai Transkoodaus!"
+
+msgid "Subtitle Settings"
+msgstr "Tekstitysasetukset"
+
+msgid "Subtitles"
+msgstr "Tekstitykset"
+
+#, python-format
+msgid "Subtitles found: %s"
+msgstr "Tekstityksiä löytyi: %s"
+
+msgid "Subtitles:"
+msgstr "Tekstitykset:"
+
+msgid "Successfully removed images!"
+msgstr "Kuvat poistettiin!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Ryhmittelee osiot erilliseen valikkovaiheeseen."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Ryhmittelee palvelimet erilliseen valikkovaiheeseen. (vain plex.tv)"
+
+msgid "Switch User"
+msgstr "Vaihda käyttäjää"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Valitsee nimikkeen alkaessa ensimmäisen ääniraidan tällä kielellä."
+
+msgid "Sync Media"
+msgstr "Synkronoi media"
+
+msgid "Sync Settings"
+msgstr "Synkronointiasetukset"
+
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Synkronointi tai videoiden luonti on vielä käynnissä!\n"
+"Jatketaanko taustalla?"
+
+msgid "Sync this content."
+msgstr "Synkronoi tämä sisältö."
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "System - System check"
+msgstr "Järjestelmä - Järjestelmätarkistus"
+
+msgid "System Server"
+msgstr "Järjestelmä - Palvelin"
+
+msgid "System Settings"
+msgstr "Järjestelmä - Asetukset"
+
+msgid "System check"
+msgstr "Järjestelmätarkistus"
+
+msgid "TV Shows"
+msgstr "TV-sarjat"
+
+msgid "Tab on the left"
+msgstr "Välilehti vasemmalla"
+
+msgid "Tab on the right"
+msgstr "Välilehti oikealla"
+
+msgid "Target: "
+msgstr "Kohde: "
+
+#, python-format
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "DreamPlexin ulkoasua '%s' ei voi käyttää, sen sijaan näytetään oletusulkoasu."
+
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Käyttöliittymä on käynnistettävä uudelleen näiden asetusten vuoksi:\n"
+"\n"
+"%s\n"
+"\n"
+"Käynnistetäänkö se nyt uudelleen?"
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"plex.tv:n vastausta ei voi lukea:\n"
+"%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Sovellus lähetti nimikkeen palvelimelta, jota ei ole DreamPlexin asetuksissa."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Taustakuva on leveä ja täyttää suurena enemmän näytöstä."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Banneri jättää pois kirjastot, joita Plex-palvelimen asetusten mukaan ei näytetä aloitusnäytössä."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Vastaanottimen kello on väärässä, joten suojatut yhteydet epäonnistuvat. Vaihda kanavalle, joka lähettää aikasignaalin, tai määritä aikapalvelin."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Viimeisimmän käynnistyksen tiedosto on yksi niistä. Sen nimi on dreamplex_former.log."
+
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Tiedostoa ei löytynyt vastaanottimen verkkolevyiltä:\n"
+"\n"
+"%s\n"
+"Tarkista tämän palvelimen polkumääritykset. Nimike toistetaan nyt suoratoistona."
+
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Tiedostoa ei löytynyt vastaanottimesta.\n"
+"\n"
+"Tarkista, onko verkkolevy liitetty."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Tausta saa värit, jotka palvelin on löytänyt nimikkeen kuvasta."
+
+#, python-format
+msgid "The local token of %s is stored."
+msgstr "Paikallinen token on tallennettu: %s."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Menu-painike piilottaa siellä kirjastoja ja muuttaa niiden järjestystä. Tämä ei ole suojaus: haku ja 'Vuorossa' löytävät niiden nimikkeet edelleen."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Uusi ulkoasu otetaan käyttöön, kun lisäosa avataan seuraavan kerran."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "Väärä PIN-koodi! Käyttäjää ei vaihdeta."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "Väärä PIN-koodi! Palataan..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Palvelin vastaa, mutta estää pääsyn. Avaa sen asetukset ja kirjaudu uudelleen."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Palvelin ei vastaa. Onko se päällä, ja ovatko osoite ja portti oikein?"
+
+msgid "The server has not got the subtitles."
+msgstr "Palvelin ei ole saanut tekstityksiä."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Tekstitykset ovat saatavilla ja valittu tälle nimikkeelle."
+
+msgid "The user was not found!"
+msgstr "Käyttäjää ei löytynyt!"
+
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Videota ei voi näyttää: vastaanottimesta puuttuu paketti gstreamer1.0-plugin-dvbmediasink.\n"
+"Asenna se feedistä ja käynnistä käyttöliittymä uudelleen."
+
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videoita ei voi luoda, nämä ohjelmat puuttuvat: %s\n"
+"\n"
+"Järjestelmä > Järjestelmätarkistus asentaa paketin %s.\n"
+"Sulje painamalla EXIT."
+
+msgid "Then it stands still."
+msgstr "Sen jälkeen se pysyy paikallaan."
+
+msgid "There are no lyrics for this song."
+msgstr "Tälle kappaleelle ei ole sanoituksia."
+
+msgid "There is no playlist on this server."
+msgstr "Tällä palvelimella ei ole soittolistoja."
+
+msgid "There is no video at the end."
+msgstr "Lopputuloksena ei ole videota."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Palvelinta ei vielä ole. Lisää sellainen kohdassa Järjestelmä > Palvelin, sininen etsii sen."
+
+msgid "There is nothing here."
+msgstr "Täällä ei ole mitään."
+
+msgid "There is nothing to delete."
+msgstr "Poistettavaa ei ole."
+
+msgid "They cannot be searched without it."
+msgstr "Haku ei ole mahdollinen ilman tätä."
+
+#, python-format
+msgid "This Box can't decode %s streams!"
+msgstr "Tämä vastaanotin ei pysty toistamaan muotoa %s!"
+
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Tätä tiedostoa ei voi lukea:\n"
+"%s"
+
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Tämä nimike on jo osittain toistettu.\n"
+"\n"
+"Haluatko jatkaa?"
+
+#, python-format
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Lataa valitun palvelimen kaikkien nimikkeiden kuvat, taustakuvat myös koossa %dx%d."
+
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Tämä polkumääritys on jo olemassa.\n"
+"\n"
+"Polku palvelimella: %s\n"
+"Polku vastaanottimessa: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Tätä kuvaa ei voi näyttää."
+
+msgid "This player can not do that."
+msgstr "Tämä soitin ei pysty siihen."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Tämä nimike on katselulistalla, mutta sitä ei ole tällä palvelimella."
+
+msgid "Time"
+msgstr "Kellonaika"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Määrittää, näytetäänkö tämä palvelin listassa."
+
+msgid "Total:"
+msgstr "Yhteensä:"
+
+msgid "Trailer"
+msgstr "Traileri"
+
+msgid "Trailers of YouTube"
+msgstr "YouTuben trailerit"
+
+#, python-format
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "YouTuben trailerit vaativat paketin %s. Järjestelmätarkistus asentaa sen feedistä."
+
+msgid "Transcoded"
+msgstr "Transkoodaus"
+
+msgid "Tv Shows"
+msgstr "TV-sarjat"
+
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Yhteyttä ei voitu muodostaa: %s\n"
+"Syy: %s"
+
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Palvelinta ei löydy: %s\n"
+"Tarkista, että palvelimen nimi on oikein"
+
+msgid "Unseen:"
+msgstr "Katsomatta:"
+
+msgid "Unwatched"
+msgstr "Katsomatta"
+
+msgid "Use Home Users?"
+msgstr "Käytä Home-käyttäjiä?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Vaaditaanko PIN-koodi, kun vaihdetaan takaisin plex.tv-käyttäjään?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Käytä tätä, jos taustakuvina on m1v-videoita"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Käytä tätä, jos Plex-palvelin vaatii kirjautumisen."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Käytä tätä vain, jos kiintolevyllä tai flash-muistissa on riittävästi tilaa."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Näyttää lisäosan suoraan päävalikossa."
+
+msgid "User Interface Settings"
+msgstr "Käyttöliittymän asetukset"
+
+msgid "Version"
+msgstr "Versio"
+
+msgid "Video Codec:"
+msgstr "Videokoodekki:"
+
+#, python-format
+msgid "View '%s'"
+msgstr "Näkymä '%s'"
+
+msgid "View Settings"
+msgstr "Näkymäasetukset"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Odotetaan plex.tv-palvelua..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake on LAN -asetukset"
+
+#, python-format
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN vaatii palvelimen MAC-osoitteen, tämä ei ole sellainen: %s"
+
+msgid "Warning:"
+msgstr "Varoitus:"
+
+msgid "Watched"
+msgstr "Katsottu"
+
+msgid "Watchlist"
+msgstr "Katselulista"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Katselulista: lisää tai poista"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Mitä haluat poistaa? Se ladataan tarvittaessa uudelleen."
+
+msgid "What happens with a title that does not fit."
+msgstr "Mitä tapahtuu nimelle, joka ei mahdu näytölle."
+
+msgid "What stands beside this colour"
+msgstr "Mitä tämän värin vieressä lukee"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Mitä videopainike näyttää nimikkeestä: palvelimen trailerit (vaatii Plex Passin) tai YouTube-haun (vaatii paketin yt-dlp, jonka järjestelmätarkistus asentaa)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Kun palvelin avataan: kunkin kirjaston 50 uusinta elokuvaa ja sarjaa, enintään kerran tunnissa."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Missä kuva on ja kuinka paljon tilaa se saa."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Ilman suoraa TV-lähetystä valikoiden takana näyttö muuttuu aina mustaksi."
+
+msgid "Without this option we just print to console."
+msgstr "Ilman tätä asetusta viestit näkyvät vain konsolissa."
+
+msgid "Writer:"
+msgstr "Käsikirjoitus:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token, jolla tähän palvelimeen kirjaudutaan. Ohittaa paikallisen tunnistautumisen ja plex.tv-tokenin."
+
+msgid "Year:"
+msgstr "Vuosi:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube ei vastaa."
+
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Tämä vastaanotin ei pysty toistamaan tätä videota!\n"
+"%s"
+
+msgid "ask"
+msgstr "kysy"
+
+msgid "automatically"
+msgstr "automaattisesti"
+
+msgid "beside the title"
+msgstr "nimen vieressä"
+
+msgid "black with logo and clock"
+msgstr "musta, logo ja kello"
+
+msgid "blue"
+msgstr "sininen"
+
+msgid "centered"
+msgstr "keskitetty"
+
+msgid "cyan"
+msgstr "syaani"
+
+msgid "delete Media"
+msgstr "poista media"
+
+msgid "enabled"
+msgstr "käytössä"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 vain DTS- ja TrueHD-äänelle"
+
+msgid "extra large"
+msgstr "erikoissuuri"
+
+msgid "fastScroll 'Off'"
+msgstr "pikavieritys 'Pois'"
+
+msgid "fastScroll 'On'"
+msgstr "pikavieritys 'Päällä'"
+
+msgid "for the deaf"
+msgstr "kuulovammaisille"
+
+msgid "for the user:"
+msgstr "käyttäjälle:"
+
+msgid "forced"
+msgstr "pakotettu"
+
+msgid "get local auth Token"
+msgstr "hae paikallinen token"
+
+msgid "green"
+msgstr "vihreä"
+
+msgid "green to red"
+msgstr "vihreästä punaiseen"
+
+msgid "grey"
+msgstr "harmaa"
+
+msgid "hidden"
+msgstr "piilotettu"
+
+msgid "hide the menus, live TV is seen"
+msgstr "piilota valikot, suora TV-lähetys näkyy"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "suuri"
+
+msgid "large, times on the right"
+msgstr "suuri, ajat oikealla"
+
+msgid "large, title and times below"
+msgstr "suuri, nimi ja ajat alla"
+
+msgid "let it scroll"
+msgstr "vieritä"
+
+msgid "like the bar"
+msgstr "kuten palkki"
+
+msgid "local network"
+msgstr "lähiverkko"
+
+msgid "magenta"
+msgstr "magenta"
+
+msgid "no"
+msgstr "ei"
+
+msgid "no Data"
+msgstr "ei tietoja"
+
+msgid "no frame"
+msgstr "ei kehystä"
+
+msgid "no limit"
+msgstr "ei rajaa"
+
+msgid "no picture"
+msgstr "ei kuvaa"
+
+msgid "normal"
+msgstr "normaali"
+
+msgid "not on this server"
+msgstr "ei tällä palvelimella"
+
+msgid "not reachable"
+msgstr "ei tavoitettavissa"
+
+msgid "not written"
+msgstr "ei kirjoiteta"
+
+msgid "nothing"
+msgstr "ei mitään"
+
+msgid "off"
+msgstr "pois"
+
+msgid "on"
+msgstr "päällä"
+
+msgid "orange"
+msgstr "oranssi"
+
+msgid "page by page"
+msgstr "sivu kerrallaan"
+
+#, python-format
+msgid "playback mode '%s'"
+msgstr "toistotapa '%s'"
+
+msgid "playmode 'multi'"
+msgstr "toistotila 'kaikki'"
+
+msgid "playmode 'single'"
+msgstr "toistotila 'yksi'"
+
+msgid "plex client for enigma2"
+msgstr "Plex-asiakasohjelma Enigma2:lle"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv ei enää hyväksy kirjautumista. Avaa palvelimen asetukset ja kirjaudu uudelleen."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv ei ole tavoitettavissa. Tarkista internetyhteys."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "plex.tv-käyttäjätunnus tai -salasana puuttuu palvelimen asetuksista"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "paina 'Audio' tai 'Radio'"
+
+msgid "press 'Info'"
+msgstr "paina 'Info'"
+
+msgid "press 'Text'"
+msgstr "paina 'Text'"
+
+msgid "red"
+msgstr "punainen"
+
+msgid "refresh Library"
+msgstr "päivitä kirjasto"
+
+msgid "resume 'Off'"
+msgstr "jatkaminen 'Pois'"
+
+msgid "resume 'On'"
+msgstr "jatkaminen 'Päällä'"
+
+msgid "right"
+msgstr "oikealla"
+
+msgid "search library while playing"
+msgstr "selaa kirjastoa toiston aikana"
+
+msgid "server"
+msgstr "palvelin"
+
+msgid "set 'Seen'"
+msgstr "merkitse 'Katsottu'"
+
+msgid "set 'Unseen'"
+msgstr "merkitse 'Katsomatta'"
+
+msgid "show 'Description'"
+msgstr "näytä 'Kuvaus'"
+
+msgid "show 'Details'"
+msgstr "näytä 'Tiedot'"
+
+msgid "sign-in refused"
+msgstr "kirjautuminen evätty"
+
+msgid "signed in"
+msgstr "kirjauduttu"
+
+msgid "small"
+msgstr "pieni"
+
+msgid "smaller text"
+msgstr "pienempi teksti"
+
+msgid "stop playback, return to library"
+msgstr "lopeta toisto, palaa kirjastoon"
+
+msgid "turn filter mode off"
+msgstr "lopeta suodatustila"
+
+msgid "use for Mapping"
+msgstr "käytä polkumäärityksessä"
+
+msgid "user"
+msgstr "käyttäjä"
+
+msgid "very large"
+msgstr "erittäin suuri"
+
+msgid "white"
+msgstr "valkoinen"
+
+msgid "yellow"
+msgstr "keltainen"
+
+msgid "yes"
+msgstr "kyllä"

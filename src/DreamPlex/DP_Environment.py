@@ -28,12 +28,12 @@ from Components.config import config, ConfigSelection
 from Tools.Directories import resolveFilename, SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN
 
 from . import _, __version__
-from .__common__ import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
-from .__plugin__ import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
+from .DP_MenuEntries import Plugin, registerPlugin
 from .DP_SkinLoader import skinLoader
 from .DP_SkinScaler import skinScaler
 from .DP_ViewFactory import getAllViews, getMissingSetting
+from .DPH_Common import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
 from .DPH_Singleton import Singleton
 
 
@@ -95,7 +95,7 @@ class Environment:
 	# skin
 
 	def initSkinChoices(self):
-		choices = ["default"]  # the first one is taken when the chosen skin is not there any more
+		choices = [("default", _("Default"))]  # the first one is taken when the chosen skin is not there any more
 		folder = config.plugins.dreamplex.skinfolderpath.value
 		if isdir(folder):
 			choices += sorted({self.getSkinName(x) for x in listdir(folder) if isdir(join(folder, x))} - {"default"})
@@ -195,7 +195,7 @@ class Environment:
 		printl(f"version: {__version__}", self, "I")
 		printl(f"box: {getBoxInformation()}", self, "I")
 		printl(f"resolution: {getBoxResolution()} skin of the box: {resolveFilename(SCOPE_CURRENT_SKIN)}", self, "I")
-		for name in ("boxName", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
+		for name in ("boxName", "playerService", "logPlace", "logfolderpath", "mediafolderpath", "cachefolderpath", "configfolderpath", "playerTempPath", "showFilter", "autoLanguage", "stopLiveTvOnStartup", "playTheme", "fastScroll", "summerizeSections", "summerizeServers", "useCache", "usePicCache"):
 			printl(f"{name}: {getattr(config.plugins.dreamplex, name).value}", self, "I")
 
 

@@ -26,7 +26,7 @@ from enigma import eWidget
 
 from Components.Renderer.Renderer import Renderer
 
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 
 
 class Showiframe:
@@ -49,7 +49,8 @@ class Showiframe:
 
 	def showStillpicture(self, pic):
 		if self.show is not None:
-			self.show(pic if isinstance(pic, bytes) else pic.encode())
+			for x in range(2):  # the decoder shows a picture when the next one comes
+				self.show(pic if isinstance(pic, bytes) else pic.encode())
 
 	def finishStillPicture(self):
 		if self.finish is not None:
@@ -87,7 +88,7 @@ class StillPicture(Renderer):
 			self.changed()
 
 	def postWidgetCreate(self, instance):
-		self.element = self.skinAttributes is not None
+		self.element = bool(self.skinAttributes)
 
 	def showStillPicture(self):
 		if self.elementExists() and self.getStillpicture():

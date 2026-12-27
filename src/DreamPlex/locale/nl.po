@@ -1,0 +1,2327 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Access Token (optioneel)"
+
+msgid " > Autostart"
+msgstr " > Autostart"
+
+msgid " > Connection Type"
+msgstr " > Verbindingstype"
+
+msgid " > Local Authentication"
+msgstr " > Lokale aanmelding"
+
+msgid " > Name"
+msgstr " > Naam"
+
+msgid " > Playback Type"
+msgstr " > Afspeelmethode"
+
+msgid " > Secure connection (https)"
+msgstr " > Beveiligde verbinding (https)"
+
+msgid " > State"
+msgstr " > Status"
+
+msgid " > Sync Movies Media"
+msgstr " > Films synchroniseren"
+
+msgid " > Sync Music Media"
+msgstr " > Muziek synchroniseren"
+
+msgid " > Sync Shows Media"
+msgstr " > Series synchroniseren"
+
+msgid " > Trailer"
+msgstr " > Trailer"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Wake on LAN (WoL) gebruiken"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Bij het starten om de gebruiker vragen"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> DTS- en TrueHD-geluid omzetten naar AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Ondertitels hernoemen in de modus Direct lokaal"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC-adres (12 tekens zonder scheidingstekens), alleen voor WoL"
+
+msgid " >> Port"
+msgstr " >> Poort"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Segmentgrootte in seconden"
+
+msgid " >> Settings Pincode"
+msgstr " >> Pincode voor de instellingen"
+
+msgid " >> Target subtitle language"
+msgstr " >> Taal van de ondertitels"
+
+msgid " >> Transcoding quality"
+msgstr " >> Kwaliteit bij transcoderen"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Videocodec bij transcoderen"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Instellingen met pincode beveiligen"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Universele transcoder gebruiken"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Wachttijd voor de server (max. 180 seconden), alleen voor WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv Home-gebruikers"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv-wachtwoord"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv-pincodebeveiliging"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv-pincode"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv-token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv-gebruikersnaam"
+
+#, python-format
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d aflevering"
+msgstr[1] "%d afleveringen"
+
+#, python-format
+msgid "%d minutes"
+msgstr "%d minuten"
+
+#, python-format
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d seizoen"
+msgstr[1] "%d seizoenen"
+
+#, python-format
+msgid "%d seconds"
+msgstr "%d seconden"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
+msgid "%s - Season %s"
+msgstr "%s - Seizoen %s"
+
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
+msgid "%s trailer"
+msgstr "%s trailer Nederlands"
+
+#, python-format
+msgid "%s: %d new pictures"
+msgstr "%s: %d nieuwe afbeeldingen"
+
+#, python-format
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: %d nieuwe afbeeldingen, %d mislukt"
+
+#, python-format
+msgid "%s: account at plex.tv"
+msgstr "%s: account bij plex.tv"
+
+#, python-format
+msgid "%s: connection to the server"
+msgstr "%s: verbinding met de server"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minuut"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % is zo groot mogelijk."
+
+msgid "<unknown>"
+msgstr "<onbekend>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Afstandsbediening inschakelen"
+
+msgid "> Always show the whole picture"
+msgstr "> Altijd het hele beeld tonen"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Menu van een server indelen"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Audiospoor in de taal van de ontvanger"
+
+msgid "> Banner with suggestions"
+msgstr "> Banner met suggesties"
+
+msgid "> Boxname"
+msgstr "> Naam ontvanger"
+
+msgid "> Cache Folder Path"
+msgstr "> Map voor de cache"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kleuren van de afbeelding: details met covers"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kleuren van de afbeelding: grote afbeelding met covers"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kleuren van de afbeelding: pagina van een titel"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kleuren van de afbeelding: posterwand"
+
+msgid "> Config Folder Path"
+msgstr "> Map voor de configuratie"
+
+msgid "> Countdown to the next title"
+msgstr "> Aftellen tot de volgende titel"
+
+msgid "> Cover while music is playing"
+msgstr "> Hoes tijdens muziek"
+
+msgid "> Debug Mode"
+msgstr "> Debugmodus"
+
+msgid "> Default View for Movies"
+msgstr "> Standaardweergave voor films"
+
+msgid "> Default View for Music"
+msgstr "> Standaardweergave voor muziek"
+
+msgid "> Default View for Shows"
+msgstr "> Standaardweergave voor series"
+
+msgid "> Default View for mixed content"
+msgstr "> Standaardweergave voor gemengde inhoud"
+
+msgid "> Detail type for additional data"
+msgstr "> Soort extra informatie"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex op het display van de ontvanger"
+
+msgid "> Exit function in Player"
+msgstr "> Functie van de EXIT-toets in de speler"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Afbeeldingen van nieuwe titels op de achtergrond laden"
+
+msgid "> Media Folder Path"
+msgstr "> Map voor media"
+
+msgid "> Menus as a list on the left"
+msgstr "> Menu's als lijst aan de linkerkant"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Menu's in 3D bij 3D-films"
+
+msgid "> Player Temp Path"
+msgstr "> Tijdelijke map van de speler"
+
+msgid "> Player for streams"
+msgstr "> Speler voor streams"
+
+msgid "> Remember the last use of a library"
+msgstr "> Laatste gebruik van een bibliotheek onthouden"
+
+msgid "> Remote Player Port"
+msgstr "> Poort van de afstandsbediening"
+
+msgid "> Screen saver in the menus"
+msgstr "> Schermbeveiliging in de menu's"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Geforceerde ondertitels zoeken en gebruiken"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Achtergronden als video tonen"
+
+msgid "> Show Filter for Section"
+msgstr "> Filter voor secties tonen"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Poster van de speler op extern lcd tonen"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Plugin in het hoofdmenu tonen"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Plugin in de uitbreidingen tonen (blauwe toets)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Plugin in de pluginbrowser tonen"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Aantal bekeken/niet bekeken bij series tonen"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Extra informatie voor plex.tv-secties tonen"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Live-tv in plaats van achtergronden tonen in de lijsten"
+
+msgid "> Similar titles after a film"
+msgstr "> Vergelijkbare titels na een film"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Grootte van de covers in de posterwand"
+
+msgid "> Skip the credits"
+msgstr "> Aftiteling overslaan"
+
+msgid "> Skip the intro"
+msgstr "> Intro overslaan"
+
+msgid "> Start with Filtermode"
+msgstr "> Starten met filtermodus"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Live-tv stoppen bij het starten"
+
+msgid "> Summarize Sections"
+msgstr "> Secties groeperen"
+
+msgid "> Summarize Servers"
+msgstr "> Servers groeperen"
+
+msgid "> Use Cache for Sections"
+msgstr "> Cache voor secties gebruiken"
+
+msgid "> Use Picture Cache"
+msgstr "> Cache voor afbeeldingen gebruiken"
+
+msgid "> Use fastScroll as default"
+msgstr "> Snel scrollen als standaard"
+
+msgid "> Used Skin"
+msgstr "> Gebruikte skin"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Omweg via plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Debugbestand schrijven"
+
+msgid ">> Alignment of the times"
+msgstr ">> Uitlijning van de tijden"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Kleur van de voortgangsbalk"
+
+msgid ">> Font size on the display"
+msgstr ">> Lettergrootte op het display"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Kader van de voortgangsbalk"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Hoe vaak een titel scrolt"
+
+msgid ">> Kind of picture"
+msgstr ">> Soort afbeelding"
+
+msgid ">> Lines between the times"
+msgstr ">> Lijnen tussen de tijden"
+
+msgid ">> Log Folder Path"
+msgstr ">> Map voor logbestanden"
+
+msgid ">> Long titles on the display"
+msgstr ">> Lange titels op het display"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Maximale grootte van het logbestand"
+
+msgid ">> Names above the times"
+msgstr ">> Namen boven de tijden"
+
+msgid ">> Older log files to keep"
+msgstr ">> Oudere logbestanden bewaren"
+
+#, python-format
+msgid ">> On the right, line %d"
+msgstr ">> Rechts, regel %d"
+
+msgid ">> Own folder"
+msgstr ">> Eigen map"
+
+msgid ">> Picture on the display"
+msgstr ">> Afbeelding op het display"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Titelmuziek bij series afspelen"
+
+#, python-format
+msgid ">> Size of line %d"
+msgstr ">> Grootte van regel %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Tijden met seconden"
+
+msgid ">> While live TV is running"
+msgstr ">> Als live-tv aanstaat"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Zonder verborgen bibliotheken"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Hier wordt bij elke start een nieuwe dreamplex.log aangemaakt. /tmp staat in het werkgeheugen en is na een herstart leeg."
+
+msgid "A new file is started when this size is reached."
+msgstr "Zodra deze grootte is bereikt, wordt een nieuw bestand begonnen."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Een kleine tekst boven elke regel, bijv. Resterend."
+
+msgid "Abort"
+msgstr "Afbreken"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Hiermee kun je DreamPlex bedienen met elke app die Plex op afstand kan bedienen."
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Add Entry"
+msgstr "Item toevoegen"
+
+msgid "Add User"
+msgstr "Gebruiker toevoegen"
+
+msgid "Adding new mapping was not completed"
+msgstr "De nieuwe koppeling is niet toegevoegd"
+
+msgid "Adding new user was not completed"
+msgstr "De nieuwe gebruiker is niet toegevoegd"
+
+msgid "Albums"
+msgstr "Albums"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All Artists"
+msgstr "Alle artiesten"
+
+msgid "All Movies"
+msgstr "Alle films"
+
+msgid "All Shows"
+msgstr "Alle series"
+
+msgid "All episodes"
+msgstr "Alle afleveringen"
+
+msgid "Always show the whole picture"
+msgstr "Altijd het hele beeld tonen"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Kondigt de volgende titel aan bij de aftiteling of aan het einde. Alleen als de titels na elkaar worden afgespeeld."
+
+msgid "Arrange the libraries"
+msgstr "Bibliotheken ordenen"
+
+msgid "Artists"
+msgstr "Artiesten"
+
+msgid "Ask for pin?"
+msgstr "Om pincode vragen?"
+
+msgid "Aspect Ratio:"
+msgstr "Beeldverhouding:"
+
+msgid "Audio Channels:"
+msgstr "Audiokanalen:"
+
+msgid "Audio Codec:"
+msgstr "Audiocodec:"
+
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Audiosporen\n"
+"\n"
+"Let op: een andere taal kiezen werkt hier alleen als de afspeelmethode Getranscodeerd is ingesteld!"
+
+msgid "Audio tracks"
+msgstr "Audiosporen"
+
+msgid "Audio:"
+msgstr "Audio:"
+
+msgid "Authors"
+msgstr "Auteurs"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Backdrop"
+msgstr "Achtergrond"
+
+#, python-format
+msgid "Backdrop %d of %d"
+msgstr "Achtergrond %d van %d"
+
+msgid "Backdrop videos"
+msgstr "Achtergrondvideo's"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Zonder dit kunnen geen achtergrondvideo's worden gemaakt."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Zonder dit kunnen geen achtergrondvideo's worden getoond."
+
+msgid "Backdrops"
+msgstr "Achtergronden"
+
+#, python-format
+msgid "Backdrops with %dx%d: %d"
+msgstr "Achtergronden met %dx%d: %d"
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Background picture"
+msgstr "Achtergrondafbeelding"
+
+msgid "Banners"
+msgstr "Banners"
+
+msgid "Behind the scenes"
+msgstr "Achter de schermen"
+
+msgid "Bitrate:"
+msgstr "Bitrate:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Zwarte balken in plaats van een uitgerekt of bijgesneden beeld zolang de speler open is, ongeacht de instelling voor tv."
+
+msgid "By Actor"
+msgstr "Op acteur"
+
+msgid "By Age Rating"
+msgstr "Op leeftijdskeuring"
+
+msgid "By Album"
+msgstr "Op album"
+
+msgid "By Collection"
+msgstr "Op collectie"
+
+msgid "By Content Rating"
+msgstr "Op leeftijdskeuring"
+
+msgid "By Country"
+msgstr "Op land"
+
+msgid "By Decade"
+msgstr "Op decennium"
+
+msgid "By Director"
+msgstr "Op regisseur"
+
+msgid "By Edition"
+msgstr "Op editie"
+
+msgid "By First Letter"
+msgstr "Op beginletter"
+
+msgid "By Folder"
+msgstr "Op map"
+
+msgid "By Genre"
+msgstr "Op genre"
+
+msgid "By Rating"
+msgstr "Op beoordeling"
+
+msgid "By Resolution"
+msgstr "Op resolutie"
+
+msgid "By Starring Actor"
+msgstr "Op hoofdrolspeler"
+
+msgid "By Studio"
+msgstr "Op studio"
+
+msgid "By Year"
+msgstr "Op jaar"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Telt ze bij series en toont het aantal."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "De achtergrondvideo's kunnen niet worden gemaakt, omdat er nog een synchronisatie loopt."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "De synchronisatie kan niet starten, omdat er nog achtergrondvideo's worden gemaakt."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Cancelled!"
+msgstr "Geannuleerd!"
+
+msgid "Cast"
+msgstr "Cast"
+
+msgid "Cast:"
+msgstr "Cast:"
+
+#, python-format
+msgid "Cast: %s"
+msgstr "Cast: %s"
+
+msgid "Change the port to your needs."
+msgstr "Pas de poort zo nodig aan."
+
+#, python-format
+msgid "Chapter %d"
+msgstr "Hoofdstuk %d"
+
+msgid "Chapters"
+msgstr "Hoofdstukken"
+
+msgid "Choose the audio track"
+msgstr "Audiospoor kiezen"
+
+msgid "Choose the subtitles"
+msgstr "Ondertitels kiezen"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Close DreamPlex"
+msgstr "DreamPlex sluiten"
+
+msgid "Collections"
+msgstr "Collecties"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "De door Plex bevestigde gebruiker is ingesteld!"
+
+msgid "Connection"
+msgstr "Verbinding"
+
+msgid "Connection Settings"
+msgstr "Verbindingsinstellingen"
+
+msgid "Continue Watching"
+msgstr "Verder kijken"
+
+msgid "Continue watching"
+msgstr "Verder kijken"
+
+msgid "Contributors"
+msgstr "Medewerkers"
+
+msgid "Converted streams (HLS)"
+msgstr "Omgezette streams (HLS)"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv is niet bereikbaar:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv is niet bereikbaar:\n"
+"%s\n"
+"\n"
+"Tip: gebruik in plaats daarvan een IP-verbinding met een Access Token."
+
+msgid "Current User:"
+msgstr "Huidige gebruiker:"
+
+msgid "Currently Enabled"
+msgstr "Nu ingeschakeld"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date added"
+msgstr "Datum toegevoegd"
+
+msgid "Date and time"
+msgstr "Datum en tijd"
+
+msgid "Date of release, newest first"
+msgstr "Releasedatum, nieuwste eerst"
+
+msgid "Date of release, oldest first"
+msgstr "Releasedatum, oudste eerst"
+
+msgid "Debug Settings"
+msgstr "Debuginstellingen"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Delete Entry"
+msgstr "Item verwijderen"
+
+msgid "Delete User"
+msgstr "Gebruiker verwijderen"
+
+msgid "Delete stored pictures"
+msgstr "Opgeslagen afbeeldingen verwijderen"
+
+msgid "Deleted scene"
+msgstr "Verwijderde scène"
+
+msgid "Description and cast"
+msgstr "Beschrijving en cast"
+
+msgid "Details with covers"
+msgstr "Details met covers"
+
+msgid "Direct Local"
+msgstr "Direct lokaal"
+
+msgid "Director"
+msgstr "Regisseur"
+
+msgid "Director:"
+msgstr "Regisseur:"
+
+#, python-format
+msgid "Director: %s"
+msgstr "Regisseur: %s"
+
+msgid "Directory:"
+msgstr "Map:"
+
+msgid "Discover"
+msgstr "Zoeken"
+
+msgid "Display Settings"
+msgstr "Displayinstellingen"
+
+msgid "Done"
+msgstr "Voortgang"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. van stein17"
+
+#, python-format
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex kan niet schrijven naar %s. Kies een andere map in de instellingen."
+
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Voor deze instellingen moet DreamPlex opnieuw worden geopend:\n"
+"\n"
+"%s\n"
+"\n"
+"Nu doen?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: de mediasync is klaar!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: de achtergrondvideo's zijn klaar!\n"
+
+msgid "Duration"
+msgstr "Duur"
+
+msgid "Edit User"
+msgstr "Gebruiker bewerken"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Alleen inschakelen als het nodig is. Maakt de plugin veel trager."
+
+msgid "Ends at"
+msgstr "Eindigt om"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Vul de naam van je ontvanger in, bijv. Woonkamer."
+
+msgid "Enter the pin here:"
+msgstr "Voer hier de pincode in:"
+
+msgid "Enter the username here:"
+msgstr "Voer hier de gebruikersnaam in:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Deze server bij het starten automatisch openen."
+
+msgid "Episodes"
+msgstr "Afleveringen"
+
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Fout!\n"
+"Foutmelding: %s\n"
+"Druk op EXIT om te sluiten."
+
+msgid "Error:"
+msgstr "Fout:"
+
+msgid "Error: "
+msgstr "Fout: "
+
+msgid "Everything is fine."
+msgstr "Alles is in orde."
+
+msgid "Extras"
+msgstr "Extra's"
+
+msgid "Extras and trailers"
+msgstr "Extra's en trailers"
+
+msgid "Featurette"
+msgstr "Featurette"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Alle gegevens van de bibliotheek worden opgehaald. Dit kan even duren..."
+
+msgid "File:"
+msgstr "Bestand:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Wordt na het aanmelden automatisch ingevuld. Je kunt hier ook een token plakken dat elders is aangemaakt. Laat het leeg om opnieuw aan te melden met de gebruikersnaam en het wachtwoord hierboven."
+
+msgid "Films have no picture without it."
+msgstr "Zonder dit hebben films geen beeld."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Zonder dit worden films die de server omzet niet afgespeeld."
+
+#, python-format
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Klaar: %d nieuwe afbeeldingen, %d mislukt."
+
+#, python-format
+msgid "Finished: %d new videos, %d failed."
+msgstr "Klaar: %d nieuwe video's, %d mislukt."
+
+msgid "Finishes at:"
+msgstr "Eindigt om:"
+
+msgid "Folder for pictures"
+msgstr "Map voor afbeeldingen"
+
+msgid "Folder for settings"
+msgstr "Map voor instellingen"
+
+msgid "Folder for the cache"
+msgstr "Map voor de cache"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Map voor de logbestanden van Enigma2"
+
+#, python-format
+msgid "Folder on the server, e.g. %s"
+msgstr "Map op de server, bijv. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Voor programma's zoals lcd4linux: de poster van de titel die wordt afgespeeld is /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Voor televisies en ontvangers zonder DTS. De server zet alleen het geluid om en laat het beeld zoals het is. Met ServiceApp en exteplayer3 doet de ontvanger dit zelf."
+
+msgid "Framerate:"
+msgstr "Framerate:"
+
+msgid "Free"
+msgstr "Vrij"
+
+msgid "Free space for pictures"
+msgstr "Vrije ruimte voor afbeeldingen"
+
+msgid "General Settings"
+msgstr "Algemene instellingen"
+
+msgid "Genre:"
+msgstr "Genre:"
+
+msgid "Go to a time"
+msgstr "Naar tijdstip gaan"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (compatibel)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 werkt overal. HEVC/H.265 halveert de bitrate, maar vereist een server met Plex Pass en hardwarecodering (HEVC-codering inschakelen in de transcoderinstellingen, niet beschikbaar met AMD). Kan de server dit niet, dan gebruikt hij zonder melding H.264."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (experimenteel)"
+
+#, python-format
+msgid "HTTP redirect error: %s"
+msgstr "Fout bij HTTP-omleiding: %s"
+
+#, python-format
+msgid "HTTP response error: %s"
+msgstr "Fout in HTTP-antwoord: %s"
+
+msgid "Hide the lyrics"
+msgstr "Songtekst verbergen"
+
+msgid "Home Users"
+msgstr "Home-gebruikers"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Voor als een server van buitenaf niet bereikbaar is. Traag, de server moet het beeld verkleinen. Alleen voor servers van plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Als de servers niet zijn gegroepeerd, kun je hier extra informatie laten tonen voor een beter overzicht."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "In lijsten worden alleen tijd en datum getoond, voor de andere moet er een titel worden afgespeeld."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "In het menu van een server: wat je bent begonnen en wat nieuw is. Voor menu's aan de linkerkant en voor de skins Carousel en Glass."
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr "Infobalk"
+
+msgid "Initiate Library refresh"
+msgstr "Bibliotheek vernieuwen"
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Install from the feed"
+msgstr "Installeren vanaf de feed"
+
+msgid "Install it from the feed now?"
+msgstr "Nu installeren vanaf de feed?"
+
+#, python-format
+msgid "Install the package %s from the feed."
+msgstr "Installeer het pakket %s vanaf de feed."
+
+msgid "Interview"
+msgstr "Interview"
+
+msgid "Invalid Location"
+msgstr "Ongeldige locatie"
+
+#, python-format
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Gekozen als speler, maar niet geïnstalleerd. Installeer het pakket %s vanaf de feed of kies een andere speler in de instellingen."
+
+msgid "It is not on the watchlist any more."
+msgstr "De titel staat niet meer op de kijklijst."
+
+msgid "It is on the watchlist now."
+msgstr "De titel staat nu op de kijklijst."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Toetsen 0 tot 9: volgend item met deze letter"
+
+msgid "Large picture with covers"
+msgstr "Grote afbeelding met covers"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Grotere tekst laat minder ruimte over voor de afbeelding."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Laat gebruikersnaam of wachtwoord leeg om je met een code aan te melden: druk op de blauwe toets en voer de code in op plex.tv/link."
+
+msgid "Length"
+msgstr "Lengte"
+
+msgid "Library for backdrop videos"
+msgstr "Bibliotheek voor achtergrondvideo's"
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "Lists of the libraries"
+msgstr "Lijsten van de bibliotheken"
+
+msgid "Live TV"
+msgstr "Live-tv"
+
+msgid "Load the pictures and details of this title"
+msgstr "Afbeeldingen en details van deze titel laden"
+
+msgid "Loading..."
+msgstr "Laden..."
+
+msgid "Log file"
+msgstr "Logbestand"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: item kopiëren"
+
+msgid "Main Menu"
+msgstr "Hoofdmenu"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Hoofdmenu en servermenu, in plaats van zoals de skin ze toont."
+
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"De koppeling is toegevoegd.\n"
+"\n"
+"Pad op de server: %s\n"
+"Pad op de ontvanger: %s"
+
+msgid "Mappings"
+msgstr "Koppelingen"
+
+msgid "Mark media unwatched"
+msgstr "Als niet bekeken markeren"
+
+msgid "Mark media watched"
+msgstr "Als bekeken markeren"
+
+msgid "Media Functions"
+msgstr "Mediafuncties"
+
+msgid "Media sync"
+msgstr "Mediasynchronisatie"
+
+msgid "Medias:"
+msgstr "Media:"
+
+msgid "Menu of the title"
+msgstr "Menu van de titel"
+
+msgid "Menus in 3D, side by side"
+msgstr "Menu's in 3D, naast elkaar"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Menu's in 3D, boven elkaar"
+
+msgid "Menus normal"
+msgstr "Menu's normaal"
+
+msgid "Mixed"
+msgstr "Gemengd"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Bewaakt het afspelen en schakelt ondertitels zo nodig automatisch in. Daarvoor moet je de ondertitels eerst inschakelen met de toets 'Text'."
+
+msgid "More filters..."
+msgstr "Meer filters..."
+
+msgid "Move down"
+msgstr "Omlaag"
+
+msgid "Move up"
+msgstr "Omhoog"
+
+msgid "Movies"
+msgstr "Films"
+
+msgid "Music"
+msgstr "Muziek"
+
+#, python-format
+msgid "My rating: %s"
+msgstr "Mijn beoordeling: %s"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Naam                                         IP/plex.tv                                            Poort/e-mail                                      Actief"
+
+msgid "Name:"
+msgstr "Naam:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Nodig als de server in zijn instellingen beveiligde verbindingen vereist."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Heeft de HLS-plugin van GStreamer nodig, de systeemcontrole zoekt ernaar."
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "New code"
+msgstr "Nieuwe code"
+
+msgid "Next page"
+msgstr "Volgende pagina"
+
+msgid "Next page or entry"
+msgstr "Volgende pagina of volgend item"
+
+#, python-format
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Volgende titel over %d s: OK nu, EXIT niet"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Geen Access Token! Controleer de verbinding met plex.tv en de status van Plex Pass."
+
+msgid "No data in this section!"
+msgstr "Geen gegevens in deze sectie!"
+
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Geen extra's gevonden...\n"
+"\n"
+"Druk op EXIT om terug te gaan."
+
+msgid "No rating"
+msgstr "Geen beoordeling"
+
+msgid "No server answered the search."
+msgstr "Geen server heeft op de zoekopdracht geantwoord."
+
+#, python-format
+msgid "No subtitles found: %s"
+msgstr "Geen ondertitels gevonden: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Laadt in de lijsten geen extra informatie, waardoor het bladeren sneller gaat."
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Not all files could be deleted."
+msgstr "Niet alle bestanden konden worden verwijderd."
+
+msgid "Nothing"
+msgstr "Niets"
+
+msgid "Nothing is on the watchlist."
+msgstr "Er staat niets op de kijklijst."
+
+msgid "Nothing to do here."
+msgstr "Hier hoef je niets te doen."
+
+msgid "Nothing was found."
+msgstr "Er is niets gevonden."
+
+msgid "OK: skip the credits"
+msgstr "OK: aftiteling overslaan"
+
+msgid "OK: skip the intro"
+msgstr "OK: intro overslaan"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Pluginbrowser, uitbreidingen en hoofdmenu: minstens één ervan blijft altijd ingeschakeld."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Pluginbrowser, uitbreidingen en hoofdmenu: minstens één ervan moet ingeschakeld blijven, anders kan DreamPlex niet meer worden geopend."
+
+#, python-format
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Er is maar %s vrij. Verwijder opgeslagen afbeeldingen of kies een andere map."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Alleen als de server het fragment heeft gevonden, daarvoor is een Plex Pass nodig."
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Open plex.tv/link op je telefoon of pc, meld je aan en voer deze code in:"
+
+msgid "Open the selected entry"
+msgstr "Gekozen item openen"
+
+msgid "Open the title in the banner"
+msgstr "Titel in de banner openen"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Opent een bibliotheek met de weergave, het filter en de titel van de vorige keer."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Volgorde van het menu - OK toont of verbergt"
+
+msgid "Other functions of the colour keys"
+msgstr "Andere functies van de kleurtoetsen"
+
+msgid "Other view"
+msgstr "Andere weergave"
+
+msgid "Own folder"
+msgstr "Eigen map"
+
+msgid "Pages:"
+msgstr "Pagina's:"
+
+msgid "Partly watched"
+msgstr "Deels bekeken"
+
+msgid "Path Settings"
+msgstr "Mapinstellingen"
+
+msgid "Path selector"
+msgstr "Map kiezen"
+
+msgid "Picture as set for TV"
+msgstr "Beeld zoals ingesteld voor tv"
+
+msgid "Picture output of GStreamer"
+msgstr "Beelduitvoer van GStreamer"
+
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgid "Pincode for changing settings"
+msgstr "Pincode voor het wijzigen van de instellingen"
+
+msgid "Pincode for switching back from any home user."
+msgstr "Pincode om terug te schakelen vanaf een Home-gebruiker."
+
+msgid "Play"
+msgstr "Afspelen"
+
+msgid "Play from the beginning"
+msgstr "Vanaf het begin afspelen"
+
+msgid "Play this list in random order"
+msgstr "Deze lijst in willekeurige volgorde afspelen"
+
+msgid "Play with another player"
+msgstr "Met een andere speler afspelen"
+
+msgid "Playback Settings"
+msgstr "Afspeelinstellingen"
+
+msgid "Played"
+msgstr "Afgespeeld"
+
+msgid "Player"
+msgstr "Speler"
+
+msgid "Player Settings"
+msgstr "Spelerinstellingen"
+
+msgid "Playlists"
+msgstr "Afspeellijsten"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Speelt streams af met de gekozen speler. Voor een afzonderlijke titel kun je in het menu kiezen."
+
+msgid "Plays tv show themes automatically."
+msgstr "Speelt titelmuziek van series automatisch af."
+
+msgid "Please choose a title with a file first."
+msgstr "Kies eerst een titel met een bestand."
+
+msgid "Please enter the pincode!"
+msgstr "Voer de pincode in!"
+
+msgid "Please enter your search string: "
+msgstr "Voer je zoekterm in: "
+
+#, python-format
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Start eerst de mediasync in het menu van een server. Die laadt de afbeeldingen in de benodigde grootte, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Plex-instellingen"
+
+msgid ""
+"Plexserver seems to be offline. Please check your settings or connection!\n"
+" Retry?"
+msgstr ""
+"De Plex-server lijkt offline te zijn. Controleer je instellingen of de verbinding!\n"
+" Opnieuw proberen?"
+
+#, python-format
+msgid ""
+"Plexserver seems to be offline. Start with Wake on Lan settings?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"De Plex-server lijkt offline te zijn. Starten met Wake on LAN?\n"
+"\n"
+"Let op:\n"
+"Als je Ja kiest, wordt er volgens je instellingen %s seconden gewacht tot de server is gestart."
+
+msgid "Port / e-mail"
+msgstr "Poort / e-mail"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Poster wall"
+msgstr "Posterwand"
+
+msgid "Posters"
+msgstr "Posters"
+
+msgid "Press OK to choose the folder."
+msgstr "Druk op OK om de map te kiezen."
+
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+msgid "Previous page or entry"
+msgstr "Vorige pagina of vorig item"
+
+msgid "Problem"
+msgstr "Probleem"
+
+#, python-format
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Problemen: %d. OK toont wat je moet doen, groen installeert wat ontbreekt."
+
+#, python-format
+msgid "Problems: %d. OK shows what to do."
+msgstr "Problemen: %d. OK toont wat je moet doen."
+
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Proces afgebroken.\n"
+"Druk op EXIT om te sluiten."
+
+msgid "Programs for backdrop videos"
+msgstr "Programma's voor achtergrondvideo's"
+
+msgid "Project page and help"
+msgstr "Projectpagina en hulp"
+
+msgid "Python library for pictures"
+msgstr "Python-bibliotheek voor afbeeldingen"
+
+msgid "Random"
+msgstr "Willekeurig"
+
+msgid "Rate"
+msgstr "Beoordelen"
+
+msgid "Rating"
+msgstr "Beoordeling"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Beoordeling, ondertitels, kijklijst"
+
+msgid "Really close without saving settings?"
+msgstr "Echt sluiten zonder de instellingen op te slaan?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Deze server echt verwijderen?"
+
+msgid "Receiver"
+msgstr "Ontvanger"
+
+msgid "Recently Added"
+msgstr "Onlangs toegevoegd"
+
+msgid "Recently Aired"
+msgstr "Onlangs uitgezonden"
+
+msgid "Recently Released"
+msgstr "Onlangs uitgebracht"
+
+msgid "Recently Viewed"
+msgstr "Onlangs bekeken"
+
+msgid "Recently Viewed Episodes"
+msgstr "Onlangs bekeken afleveringen"
+
+msgid "Recently Viewed Shows"
+msgstr "Onlangs bekeken series"
+
+msgid "Recently watched"
+msgstr "Onlangs bekeken"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Wordt herkend aan de bestandsnaam, bijv. 3D.HSBS. De tv moet je zelf op 3D zetten."
+
+msgid "Reconnecting to background task ..."
+msgstr "Loopt al op de achtergrond, wordt weer getoond..."
+
+msgid "Remaining"
+msgstr "Resterend"
+
+msgid "Remote Settings"
+msgstr "Afstandsbediening"
+
+msgid "Remote control"
+msgstr "Afstandsbediening"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Hernoemt bestandsnaam.eng.srt automatisch naar bestandsnaam.srt, zodat Enigma2 het bestand kan lezen."
+
+msgid "Resolution:"
+msgstr "Resolutie:"
+
+#, python-format
+msgid "Resume at %s"
+msgstr "Hervatten vanaf %s"
+
+msgid "Runtime:"
+msgstr "Speelduur:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Dezelfde bitrates als H.264, maar bij elke stap een groter beeld, omdat HEVC voor dezelfde kwaliteit duidelijk minder bitrate nodig heeft. 1440p en 2160p vragen veel van de server en hebben alleen zin als de bron die resolutie heeft."
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Bewaart antwoorden van de Plex-server in de cache, waardoor het iets sneller gaat."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Scan de QR-code met je telefoon of open plex.tv/link, meld je aan en voer deze code in:"
+
+msgid "Scene"
+msgstr "Scène"
+
+msgid "Scroll the description down"
+msgstr "Beschrijving omlaag schuiven"
+
+msgid "Scroll the description up"
+msgstr "Beschrijving omhoog schuiven"
+
+msgid "Search Albums..."
+msgstr "Albums zoeken..."
+
+msgid "Search Artists..."
+msgstr "Artiesten zoeken..."
+
+msgid "Search Episodes..."
+msgstr "Afleveringen zoeken..."
+
+msgid "Search Shows..."
+msgstr "Series zoeken..."
+
+msgid "Search Tracks..."
+msgstr "Nummers zoeken..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Trailer zoeken op YouTube"
+
+msgid "Search everywhere"
+msgstr "Overal zoeken"
+
+msgid "Search in another language"
+msgstr "In een andere taal zoeken"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Tekst die uit de naam van het srt-bestand moet worden verwijderd."
+
+msgid "Search subtitles online"
+msgstr "Ondertitels online zoeken"
+
+msgid "Search..."
+msgstr "Zoeken..."
+
+#, python-format
+msgid "Searching on YouTube: %s"
+msgstr "Zoeken op YouTube: %s"
+
+msgid "Season"
+msgstr "Seizoen"
+
+msgid "Seasons"
+msgstr "Seizoenen"
+
+msgid "Seasons:"
+msgstr "Seizoenen:"
+
+msgid "Seen:"
+msgstr "Bekeken:"
+
+msgid "Select media to play"
+msgstr "Media kiezen om af te spelen"
+
+msgid "Select plex folder"
+msgstr "Plex-map kiezen"
+
+msgid "Select server"
+msgstr "Server kiezen"
+
+msgid "Select your type how the box is reachable."
+msgstr "Kies hoe de server bereikbaar is."
+
+msgid "Series"
+msgstr "Series"
+
+msgid "Server"
+msgstr "Server"
+
+#, python-format
+msgid "Server %s"
+msgstr "Server %s"
+
+msgid "Server Config"
+msgstr "Server instellen"
+
+msgid "Server List:"
+msgstr "Serverlijst:"
+
+msgid "Server Menu"
+msgstr "Servermenu"
+
+msgid "Server Menu (internet)"
+msgstr "Servermenu (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Servermenu (lokaal netwerk)"
+
+msgid "Server Settings"
+msgstr "Serverinstellingen"
+
+msgid "Server Syncer"
+msgstr "Serversync"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp wordt pas gebruikt na een herstart van de GUI. Nu herstarten?"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Short film"
+msgstr "Korte film"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Toont extra filters in een aparte menustap, bijv. On Deck"
+
+msgid "Show only one letter"
+msgstr "Slechts één letter tonen"
+
+msgid "Show the lyrics"
+msgstr "Songtekst tonen"
+
+msgid "Shows"
+msgstr "Series"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Toont live-tv terwijl je door je bibliotheken bladert."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Toont de hoes, het nummer, de artiest en het album. Zonder deze optie blijft het scherm zwart."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Toont de lijst met gebruikers als deze server wordt geopend. Zonder keuze wordt hij niet geopend."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Toont de gekozen titel en wat er wordt afgespeeld, op grote displays met de poster. Bij Uit bepaalt de skin van het display wat er te zien is."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Verschijnen als een film tot het einde is afgespeeld en er geen andere titel volgt."
+
+msgid "Sign in to plex.tv"
+msgstr "Aanmelden bij plex.tv"
+
+#, python-format
+msgid "Signed in to plex.tv as %s."
+msgstr "Bij plex.tv aangemeld als %s."
+
+msgid "Similar"
+msgstr "Vergelijkbaar"
+
+msgid "Similar titles"
+msgstr "Vergelijkbare titels"
+
+msgid "Simply a name for better overview"
+msgstr "Gewoon een naam voor een beter overzicht"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Klein toont 39 titels, normaal 18, groot 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Zonder heeft een deel van de afbeeldingen in de lijsten het verkeerde formaat."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Er is iets misgegaan bij het openen van het XML-bestand met koppelingen!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Er is iets misgegaan bij het openen van het XML-bestand met gebruikers!"
+
+msgid "Sorted by..."
+msgstr "Gesorteerd op..."
+
+msgid "Specify the type of additional data."
+msgstr "Bepaalt welke extra informatie wordt getoond."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Bepaalt wat de EXIT-toets in de speler doet."
+
+msgid "Specify what view type should start automatically."
+msgstr "Bepaalt met welke weergave wordt gestart."
+
+msgid "Speed: double, without sound"
+msgstr "Snelheid: dubbel, zonder geluid"
+
+msgid "Speed: half, without sound"
+msgstr "Snelheid: half, zonder geluid"
+
+msgid "Speed: normal"
+msgstr "Snelheid: normaal"
+
+msgid "Start Rendering"
+msgstr "Video's maken"
+
+msgid "Start Sync"
+msgstr "Sync starten"
+
+msgid "Start with filtermode in any media view."
+msgstr "Start elke lijst in de filtermodus."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Start na deze tijd zonder toetsdruk, de eerste toets beëindigt hem. Niet tijdens het afspelen."
+
+msgid "State"
+msgstr "Status"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Stopt live-tv. Nodig voor titelmuziek en achtergrondvideo's."
+
+msgid "Storage"
+msgstr "Opslag"
+
+msgid "Stored files"
+msgstr "Opgeslagen bestanden"
+
+msgid "Streamed"
+msgstr "Gestreamd"
+
+msgid "Studio:"
+msgstr "Studio:"
+
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Ondertitels\n"
+"\n"
+"Let op: andere ondertitels kiezen werkt hier alleen als de afspeelmethode Direct lokaal of Getranscodeerd is ingesteld!"
+
+msgid "Subtitle Settings"
+msgstr "Ondertitelinstellingen"
+
+msgid "Subtitles"
+msgstr "Ondertitels"
+
+#, python-format
+msgid "Subtitles found: %s"
+msgstr "Ondertitels gevonden: %s"
+
+msgid "Subtitles:"
+msgstr "Ondertitels:"
+
+msgid "Successfully removed images!"
+msgstr "De afbeeldingen zijn verwijderd!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Groepeert secties in een aparte menustap."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Groepeert servers in een aparte menustap. (alleen plex.tv)"
+
+msgid "Switch User"
+msgstr "Gebruiker wisselen"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Schakelt bij de start van een titel naar het eerste audiospoor in deze taal."
+
+msgid "Sync Media"
+msgstr "Mediasync"
+
+msgid "Sync Settings"
+msgstr "Sync-instellingen"
+
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"De synchronisatie of het maken van de video's loopt nog!\n"
+"Op de achtergrond doorgaan?"
+
+msgid "Sync this content."
+msgstr "Deze inhoud synchroniseren."
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "System - System check"
+msgstr "Systeem - Systeemcontrole"
+
+msgid "System Server"
+msgstr "Systeem - Server"
+
+msgid "System Settings"
+msgstr "Systeem - Instellingen"
+
+msgid "System check"
+msgstr "Systeemcontrole"
+
+msgid "TV Shows"
+msgstr "Series"
+
+msgid "Tab on the left"
+msgstr "Tabblad links"
+
+msgid "Tab on the right"
+msgstr "Tabblad rechts"
+
+msgid "Target: "
+msgstr "Doel: "
+
+#, python-format
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "De DreamPlex-skin '%s' kan niet worden gebruikt, in plaats daarvan wordt de standaardskin getoond."
+
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Voor deze instellingen moet de GUI worden herstart:\n"
+"\n"
+"%s\n"
+"\n"
+"Nu herstarten?"
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Het antwoord van plex.tv kan niet worden gelezen:\n"
+"%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "De app heeft een titel gestuurd van een server die niet in de instellingen van DreamPlex staat."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "De achtergrondafbeelding is breed en vult bij een grote weergave meer van het display."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "De banner laat de bibliotheken weg die in de instellingen van de Plex-server van het startscherm zijn uitgesloten."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "De klok van de ontvanger loopt verkeerd, waardoor beveiligde verbindingen mislukken. Schakel naar een zender met een tijdsignaal of stel een tijdserver in."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Het bestand van de laatste start telt mee. Het heet dreamplex_former.log."
+
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Het bestand is niet gevonden op de netwerkschijven van de ontvanger:\n"
+"\n"
+"%s\n"
+"Controleer de koppelingen van deze server. De titel wordt nu gestreamd."
+
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Het bestand is niet gevonden op de ontvanger.\n"
+"\n"
+"Controleer of de netwerkschijf is aangekoppeld."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "De achtergrond krijgt de kleuren die de server in de afbeelding van de titel heeft gevonden."
+
+#, python-format
+msgid "The local token of %s is stored."
+msgstr "Het lokale token van %s is opgeslagen."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "De menutoets verbergt daar bibliotheken en wijzigt hun volgorde. Dit is geen beveiliging: zoeken en 'On Deck' vinden hun titels nog steeds."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "De nieuwe skin wordt gebruikt als de plugin de volgende keer wordt geopend."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "De pincode is onjuist! De gebruiker wordt niet gewisseld."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "De pincode is onjuist! Terug..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "De server antwoordt, maar weigert de toegang. Open de instellingen van de server en meld je opnieuw aan."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "De server antwoordt niet. Is hij ingeschakeld en kloppen het adres en de poort?"
+
+msgid "The server has not got the subtitles."
+msgstr "De server heeft de ondertitels niet ontvangen."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "De ondertitels zijn er en zijn voor deze titel gekozen."
+
+msgid "The user was not found!"
+msgstr "De gebruiker is niet gevonden!"
+
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"De video kan niet worden getoond: op deze ontvanger ontbreekt het pakket gstreamer1.0-plugin-dvbmediasink.\n"
+"Installeer het vanaf de feed en herstart de GUI."
+
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"De video's kunnen niet worden gemaakt, deze programma's ontbreken: %s\n"
+"\n"
+"Systeem > Systeemcontrole installeert het pakket %s.\n"
+"Druk op EXIT om te sluiten."
+
+msgid "Then it stands still."
+msgstr "Daarna blijft de titel stilstaan."
+
+msgid "There are no lyrics for this song."
+msgstr "Er is geen songtekst voor dit nummer."
+
+msgid "There is no playlist on this server."
+msgstr "Er is geen afspeellijst op deze server."
+
+msgid "There is no video at the end."
+msgstr "Aan het einde is er geen video."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Er is er nog geen. Voeg er een toe via Systeem > Server, met blauw wordt ernaar gezocht."
+
+msgid "There is nothing here."
+msgstr "Hier is niets."
+
+msgid "There is nothing to delete."
+msgstr "Er is niets om te verwijderen."
+
+msgid "They cannot be searched without it."
+msgstr "Zonder dit kan er niet worden gezocht."
+
+#, python-format
+msgid "This Box can't decode %s streams!"
+msgstr "Deze ontvanger kan geen %s-streams afspelen!"
+
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Dit bestand kan niet worden gelezen:\n"
+"%s"
+
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Deze titel is al deels afgespeeld.\n"
+"\n"
+"Wil je hervatten?"
+
+#, python-format
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Dit laadt de afbeeldingen van alle titels van de gekozen server, de achtergronden ook in %dx%d."
+
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Deze koppeling bestaat al.\n"
+"\n"
+"Pad op de server: %s\n"
+"Pad op de ontvanger: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Deze afbeelding kan niet worden getoond."
+
+msgid "This player can not do that."
+msgstr "Deze speler kan dat niet."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Deze titel staat op de kijklijst, maar is niet aanwezig op deze server."
+
+msgid "Time"
+msgstr "Tijd"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Bepaalt of deze server in de lijst wordt getoond."
+
+msgid "Total:"
+msgstr "Totaal:"
+
+msgid "Trailer"
+msgstr "Trailer"
+
+msgid "Trailers of YouTube"
+msgstr "Trailers van YouTube"
+
+#, python-format
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Trailers van YouTube hebben het pakket %s nodig. De systeemcontrole installeert het vanaf de feed."
+
+msgid "Transcoded"
+msgstr "Getranscodeerd"
+
+msgid "Tv Shows"
+msgstr "Series"
+
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Kan geen verbinding maken met %s\n"
+"Reden: %s"
+
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Kan de host niet vinden: %s\n"
+"Controleer of de hostnaam klopt"
+
+msgid "Unseen:"
+msgstr "Niet bekeken:"
+
+msgid "Unwatched"
+msgstr "Niet bekeken"
+
+msgid "Use Home Users?"
+msgstr "Home-gebruikers gebruiken?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Pincode vragen om terug te schakelen naar de plex.tv-gebruiker?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Gebruik dit als je m1v-video's als achtergronden hebt"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Gebruik dit als je Plex-server aanmelding vereist."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Gebruik dit alleen als je genoeg ruimte hebt op je harde schijf of in het flashgeheugen."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Toont de plugin direct in het hoofdmenu."
+
+msgid "User Interface Settings"
+msgstr "Interface-instellingen"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "Video Codec:"
+msgstr "Videocodec:"
+
+#, python-format
+msgid "View '%s'"
+msgstr "Weergave '%s'"
+
+msgid "View Settings"
+msgstr "Weergave-instellingen"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Wachten op plex.tv..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake-on-LAN-instellingen"
+
+#, python-format
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN heeft het MAC-adres van de server nodig, dit is er geen: %s"
+
+msgid "Warning:"
+msgstr "Waarschuwing:"
+
+msgid "Watched"
+msgstr "Bekeken"
+
+msgid "Watchlist"
+msgstr "Kijklijst"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Kijklijst: toevoegen of verwijderen"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Wat wil je verwijderen? Het wordt opnieuw geladen als het nodig is."
+
+msgid "What happens with a title that does not fit."
+msgstr "Wat er gebeurt met een titel die niet past."
+
+msgid "What stands beside this colour"
+msgstr "Wat naast deze kleur staat"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Wat de videotoets bij een titel toont: de trailers van de server (alleen met Plex Pass) of een zoekopdracht op YouTube (heeft het pakket yt-dlp nodig, de systeemcontrole installeert het)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Als een server wordt geopend: de 50 nieuwste films en series van elke bibliotheek, hoogstens één keer per uur."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Waar de afbeelding staat en hoeveel ruimte die krijgt."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Zonder live-tv achter de menu's wordt het scherm altijd zwart."
+
+msgid "Without this option we just print to console."
+msgstr "Zonder deze optie verschijnen de meldingen alleen in de console."
+
+msgid "Writer:"
+msgstr "Schrijver:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token voor de aanmelding bij deze server. Heeft voorrang op de lokale aanmelding en plex.tv-tokens."
+
+msgid "Year:"
+msgstr "Jaar:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube antwoordt niet."
+
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Deze ontvanger kan deze videostream niet afspelen!\n"
+"%s"
+
+msgid "ask"
+msgstr "vragen"
+
+msgid "automatically"
+msgstr "automatisch"
+
+msgid "beside the title"
+msgstr "naast de titel"
+
+msgid "black with logo and clock"
+msgstr "zwart met logo en klok"
+
+msgid "blue"
+msgstr "blauw"
+
+msgid "centered"
+msgstr "gecentreerd"
+
+msgid "cyan"
+msgstr "cyaan"
+
+msgid "delete Media"
+msgstr "media verwijderen"
+
+msgid "enabled"
+msgstr "ingeschakeld"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 alleen voor DTS en TrueHD"
+
+msgid "extra large"
+msgstr "extra groot"
+
+msgid "fastScroll 'Off'"
+msgstr "snel scrollen 'Uit'"
+
+msgid "fastScroll 'On'"
+msgstr "snel scrollen 'Aan'"
+
+msgid "for the deaf"
+msgstr "voor slechthorenden"
+
+msgid "for the user:"
+msgstr "voor de gebruiker:"
+
+msgid "forced"
+msgstr "geforceerd"
+
+msgid "get local auth Token"
+msgstr "lokaal token ophalen"
+
+msgid "green"
+msgstr "groen"
+
+msgid "green to red"
+msgstr "groen naar rood"
+
+msgid "grey"
+msgstr "grijs"
+
+msgid "hidden"
+msgstr "verborgen"
+
+msgid "hide the menus, live TV is seen"
+msgstr "menu's verbergen, live-tv is te zien"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "groot"
+
+msgid "large, times on the right"
+msgstr "groot, tijden rechts"
+
+msgid "large, title and times below"
+msgstr "groot, titel en tijden eronder"
+
+msgid "let it scroll"
+msgstr "laten scrollen"
+
+msgid "like the bar"
+msgstr "zoals de balk"
+
+msgid "local network"
+msgstr "lokaal netwerk"
+
+msgid "magenta"
+msgstr "magenta"
+
+msgid "no"
+msgstr "nee"
+
+msgid "no Data"
+msgstr "geen gegevens"
+
+msgid "no frame"
+msgstr "geen kader"
+
+msgid "no limit"
+msgstr "geen limiet"
+
+msgid "no picture"
+msgstr "geen afbeelding"
+
+msgid "normal"
+msgstr "normaal"
+
+msgid "not on this server"
+msgstr "niet op deze server"
+
+msgid "not reachable"
+msgstr "niet bereikbaar"
+
+msgid "not written"
+msgstr "niet geschreven"
+
+msgid "nothing"
+msgstr "niets"
+
+msgid "off"
+msgstr "uit"
+
+msgid "on"
+msgstr "aan"
+
+msgid "orange"
+msgstr "oranje"
+
+msgid "page by page"
+msgstr "per pagina"
+
+#, python-format
+msgid "playback mode '%s'"
+msgstr "afspeelmethode '%s'"
+
+msgid "playmode 'multi'"
+msgstr "afspelen 'alle'"
+
+msgid "playmode 'single'"
+msgstr "afspelen 'één'"
+
+msgid "plex client for enigma2"
+msgstr "Plex-client voor Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv accepteert de aanmelding niet meer. Open de instellingen van de server en meld je opnieuw aan."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv is niet bereikbaar. Controleer de internetverbinding."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "In de serverinstellingen ontbreekt de plex.tv-gebruikersnaam of het wachtwoord"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "druk op 'Audio'"
+
+msgid "press 'Info'"
+msgstr "druk op 'Info'"
+
+msgid "press 'Text'"
+msgstr "druk op 'Text'"
+
+msgid "red"
+msgstr "rood"
+
+msgid "refresh Library"
+msgstr "bibliotheek vernieuwen"
+
+msgid "resume 'Off'"
+msgstr "hervatten 'Uit'"
+
+msgid "resume 'On'"
+msgstr "hervatten 'Aan'"
+
+msgid "right"
+msgstr "rechts"
+
+msgid "search library while playing"
+msgstr "door bibliotheek bladeren tijdens afspelen"
+
+msgid "server"
+msgstr "server"
+
+msgid "set 'Seen'"
+msgstr "zet op 'Bekeken'"
+
+msgid "set 'Unseen'"
+msgstr "zet op 'Niet bekeken'"
+
+msgid "show 'Description'"
+msgstr "toon 'Beschrijving'"
+
+msgid "show 'Details'"
+msgstr "toon 'Details'"
+
+msgid "sign-in refused"
+msgstr "aanmelding geweigerd"
+
+msgid "signed in"
+msgstr "aangemeld"
+
+msgid "small"
+msgstr "klein"
+
+msgid "smaller text"
+msgstr "kleinere tekst"
+
+msgid "stop playback, return to library"
+msgstr "afspelen stoppen, terug naar bibliotheek"
+
+msgid "turn filter mode off"
+msgstr "filtermodus uitschakelen"
+
+msgid "use for Mapping"
+msgstr "voor koppeling gebruiken"
+
+msgid "user"
+msgstr "gebruiker"
+
+msgid "very large"
+msgstr "zeer groot"
+
+msgid "white"
+msgstr "wit"
+
+msgid "yellow"
+msgstr "geel"
+
+msgid "yes"
+msgstr "ja"

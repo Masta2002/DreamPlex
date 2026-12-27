@@ -27,10 +27,11 @@ from pickle import dump, load
 from Components.config import config
 from Screens.Screen import Screen
 
-from .__common__ import printl2 as printl
 from .DP_Memory import libraryMemory
 from .DP_View import DP_View
 from .DP_ViewFactory import getAllViews
+from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall, DPS_StageWall
+from .DPH_Common import printl2 as printl
 from .DPH_Singleton import Singleton
 
 
@@ -55,7 +56,7 @@ class DP_LibMain(Screen):
 		if libraryMemory.get("view") in names:
 			self.currentViewIndex = names.index(libraryMemory.get("view"))
 
-		DP_View.firstFunctionLevel = "1"
+		DP_View.firstFunctionLevel = DPS_PosterWall.firstFunctionLevel = "1"
 		self.onFirstExecBegin.append(self.showView)
 
 	def showView(self):
@@ -70,8 +71,7 @@ class DP_LibMain(Screen):
 		elif module == "DP_ViewMixed":
 			from .DP_ViewMixed import DPS_ViewMixed as view
 		else:
-			from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall
-			view = {"DP_BannerWall": DPS_BannerWall, "DP_CoverWall": DPS_CoverWall}.get(module, DPS_PosterWall)
+			view = {"DP_BannerWall": DPS_BannerWall, "DP_CoverWall": DPS_CoverWall, "DP_StageWall": DPS_StageWall}.get(module, DPS_PosterWall)
 			more = self.initialEntryData.get("title")
 		self.session.openWithCallback(self.onViewClosed, view, self.libraryName, self.loadLibrary, more)
 
@@ -87,7 +87,7 @@ class DP_LibMain(Screen):
 
 			# only what differs from the settings, they can still be changed
 			libraryMemory.set("view", str(self.views[self.currentViewIndex][0]) if self.currentViewIndex != self.defaultViewIndex else None)
-			DP_View.firstFunctionLevel = "2"  # so the red key goes on to the next view
+			DP_View.firstFunctionLevel = DPS_PosterWall.firstFunctionLevel = "2"  # so the red key goes on to the next view
 			self.showView()
 		else:
 			self.close()

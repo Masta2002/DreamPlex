@@ -34,7 +34,7 @@ from shutil import copyfile
 from socket import gaierror, gethostbyname
 from sys import version_info
 from threading import Lock
-from traceback import print_exc
+from time import monotonic
 from unicodedata import normalize
 from urllib.parse import quote, quote_plus, unquote, urljoin
 from urllib.request import Request, urlopen
@@ -43,10 +43,10 @@ from xml.etree import ElementTree as etree
 from Components.config import config
 
 from . import _
-from .__common__ import boxSupportsHdr, callOnMainLoop, getIpText, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printl2 as printl
-from .__plugin__ import getPlugin, Plugin
+from .DP_MenuEntries import getPlugin, Plugin
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
+from .DPH_Common import boxSupportsHdr, callOnMainLoop, getIpText, getMilliseconds, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printError, printl2 as printl
 from .DPH_Relay import relays
 
 PLEXTV_SERVER = "plex.tv"
@@ -731,6 +731,10 @@ class PlexLibrary:
 		entryData["thumb"] = self.getImage(entry, server, myType=thumb)
 		entryData["art"] = self.getImage(entry, server, myType=art)
 
+		colors = entry.find("UltraBlurColors")  # of the corners of its picture
+		if colors is not None:
+			entryData["colors"] = dict(colors.items())
+
 		# in some cases there are other images
 		for name in ("parentThumb", "banner"):
 			if name in entryData:
@@ -1110,6 +1114,7 @@ class PlexLibrary:
 
 		try:
 			while True:
+				begin, outcome = monotonic(), "no answer"
 				if currentUrl.startswith("https"):
 					conn = HTTPSConnection(server, timeout=CONNECT_TIMEOUT, context=getSslContext(server))
 				else:
@@ -1125,6 +1130,7 @@ class PlexLibrary:
 
 					data = conn.getresponse()
 					status = int(data.status)
+					outcome = f"status {status}"
 
 					if status in (301, 302, 303, 307, 308):
 						location = data.getheader("Location")
@@ -1155,10 +1161,13 @@ class PlexLibrary:
 						return False
 
 					else:
-						return data.read()
+						answer = data.read()
+						outcome += f", {len(answer)} bytes"
+						return answer
 
 				finally:
 					conn.close()
+					printl(f"{outcome} after {getMilliseconds(begin)}: {currentUrl.partition('?')[0]}", self, "D")
 
 		except gaierror:
 			self.lastError = _("Unable to look up host: %s\nCheck host name is correct") % server
@@ -1166,7 +1175,7 @@ class PlexLibrary:
 		except Exception as ex:
 			self.lastError = _("Unable to connect to %s\nReason: %s") % (server, ex)
 			if not isinstance(ex, OSError):
-				print_exc()
+				printError(ex, self)
 
 		printl(self.lastError, self, "D")
 		return False
@@ -1419,6 +1428,8 @@ class PlexLibrary:
 
 		# the server has these at each version, not at the title
 		streamData["audioCodecs"] = [x.get("audioCodec", "") for x in title.iterfind("Media")]
+		for media in title.iterfind("Media"):
+			printl("version at the server: " + ", ".join(f"{x} {media.get(x)}" for x in ("container", "videoCodec", "width", "height", "videoFrameRate", "bitrate", "audioCodec", "audioChannels") if media.get(x)), self, "I")
 
 		if loadExtraData:
 			streamData["parts"] = self.getExtras(server, title)
@@ -1475,7 +1486,7 @@ class PlexLibrary:
 				streams = [dict(x.items()) for x in part.iter("Stream")]
 
 				# the players count the tracks inside the file, a file next to it is none
-				self.g_tracks.setdefault(mediaIndex, {x: [y for y in streams if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")})
+				self.g_tracks.setdefault(mediaIndex, {x: [{**y, "partid": part.get("id")} for y in streams if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")})
 
 				subtitles = [x for x in streams if x.get("streamType") == "3"]
 				files = [x for x in subtitles if x.get("key")]
@@ -1573,6 +1584,7 @@ class PlexLibrary:
 			"playUrl": playurl,
 			"serviceId": serviceId,
 			"options": options,
+			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
 			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
 			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
 			"server": self.server,
@@ -1646,17 +1658,20 @@ class PlexLibrary:
 		response = None
 		lastException = None
 		for attempt in range(2):
+			begin = monotonic()
 			try:
 				conn = HTTPSConnection(PLEXTV_SERVER, timeout=8, port=443, context=getSslContext(PLEXTV_SERVER))
 				try:
 					conn.request(url=url, method=requestType, headers=myplex_header)
-					response = conn.getresponse().read()
+					data = conn.getresponse()
+					response = data.read()
+					printl(f"plex.tv: status {data.status}, {len(response)} bytes after {getMilliseconds(begin)}: {url}", self, "D")
 				finally:
 					conn.close()
 				break
 			except OSError as e:
 				lastException = e
-				printl(f"plex.tv attempt {attempt + 1} failed: {e}", self, "W")
+				printl(f"plex.tv attempt {attempt + 1} failed after {getMilliseconds(begin)}: {e}", self, "W")
 			except Exception as e:
 				lastException = e
 				printl(f"plex.tv unexpected error: {e}", self, "W")

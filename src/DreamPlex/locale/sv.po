@@ -1,0 +1,2121 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Åtkomsttoken (valfritt)"
+
+msgid " > Autostart"
+msgstr " > Autostart"
+
+msgid " > Connection Type"
+msgstr " > Anslutningstyp"
+
+msgid " > Local Authentication"
+msgstr " > Lokal inloggning"
+
+msgid " > Name"
+msgstr " > Namn"
+
+msgid " > Playback Type"
+msgstr " > Uppspelningstyp"
+
+msgid " > Secure connection (https)"
+msgstr " > Säker anslutning (https)"
+
+msgid " > State"
+msgstr " > Status"
+
+msgid " > Sync Movies Media"
+msgstr " > Synka filmer"
+
+msgid " > Sync Music Media"
+msgstr " > Synka musik"
+
+msgid " > Sync Shows Media"
+msgstr " > Synka serier"
+
+msgid " > Trailer"
+msgstr " > Trailer"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Använd Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Fråga efter användare vid start"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Omvandla DTS- och TrueHD-ljud till AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Byt namn på undertexter i läget Direkt lokalt"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC-adress (12 tecken utan avgränsare), endast för WoL"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Segmentstorlek i sekunder"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN-kod för inställningar"
+
+msgid " >> Target subtitle language"
+msgstr " >> Språk för undertexter"
+
+msgid " >> Transcoding quality"
+msgstr " >> Kvalitet vid omkodning"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Videocodec vid omkodning"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Skydda inställningarna med PIN-kod"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Använd universell omkodare"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Väntetid på servern (max 180 sekunder), endast för WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv Home-användare"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv-lösenord"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv PIN-skydd"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv PIN-kod"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv-token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv-användarnamn"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d avsnitt"
+msgstr[1] "%d avsnitt"
+
+msgid "%d minutes"
+msgstr "%d minuter"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d säsong"
+msgstr[1] "%d säsonger"
+
+msgid "%d seconds"
+msgstr "%d sekunder"
+
+msgid "%s - Season %s"
+msgstr "%s - Säsong %s"
+
+msgid "%s trailer"
+msgstr "%s trailer"
+
+msgid "%s: %d new pictures"
+msgstr "%s: %d nya bilder"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: %d nya bilder, %d misslyckades"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: konto på plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: anslutning till servern"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minut"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % är så stort som får plats."
+
+msgid "<unknown>"
+msgstr "<okänd>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Aktivera fjärrstyrning"
+
+msgid "> Always show the whole picture"
+msgstr "> Visa alltid hela bilden"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Ordna menyn för en server"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Ljudspår på mottagarens språk"
+
+msgid "> Banner with suggestions"
+msgstr "> Banner med förslag"
+
+msgid "> Boxname"
+msgstr "> Mottagarnamn"
+
+msgid "> Cache Folder Path"
+msgstr "> Cachekatalog"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Bildens färger: detaljer med omslag"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Bildens färger: stor bild med omslag"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Bildens färger: titelsida"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Bildens färger: affischvägg"
+
+msgid "> Config Folder Path"
+msgstr "> Konfigurationskatalog"
+
+msgid "> Countdown to the next title"
+msgstr "> Nedräkning till nästa titel"
+
+msgid "> Cover while music is playing"
+msgstr "> Omslag när musik spelas"
+
+msgid "> Debug Mode"
+msgstr "> Felsökningsläge"
+
+msgid "> Default View for Movies"
+msgstr "> Standardvy för filmer"
+
+msgid "> Default View for Music"
+msgstr "> Standardvy för musik"
+
+msgid "> Default View for Shows"
+msgstr "> Standardvy för serier"
+
+msgid "> Default View for mixed content"
+msgstr "> Standardvy för blandat innehåll"
+
+msgid "> Detail type for additional data"
+msgstr "> Typ av ytterligare uppgifter"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex på mottagarens display"
+
+msgid "> Exit function in Player"
+msgstr "> EXIT-knappens funktion i spelaren"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Hämta bilder för nya titlar i bakgrunden"
+
+msgid "> Media Folder Path"
+msgstr "> Mediekatalog"
+
+msgid "> Menus as a list on the left"
+msgstr "> Menyer som lista till vänster"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Menyer i 3D vid 3D-filmer"
+
+msgid "> Player Temp Path"
+msgstr "> Spelarens temp-katalog"
+
+msgid "> Player for streams"
+msgstr "> Spelare för strömmar"
+
+msgid "> Remember the last use of a library"
+msgstr "> Kom ihåg senaste vyn av ett bibliotek"
+
+msgid "> Remote Player Port"
+msgstr "> Port för fjärrstyrning"
+
+msgid "> Screen saver in the menus"
+msgstr "> Skärmsläckare i menyerna"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Sök och använd tvingade undertexter"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Visa bakgrunder som video"
+
+msgid "> Show Filter for Section"
+msgstr "> Visa filter för sektioner"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Visa spelarens affisch på extern LCD"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Visa plugin i huvudmenyn"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Visa plugin bland tilläggen (blå knapp)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Visa plugin i pluginlistan"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Visa antal sedda/osedda för serier"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Visa ytterligare uppgifter för plex.tv-sektioner"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Visa live-TV i vyerna i stället för bakgrunder"
+
+msgid "> Similar titles after a film"
+msgstr "> Liknande titlar efter en film"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Omslagens storlek på affischväggen"
+
+msgid "> Skip the credits"
+msgstr "> Hoppa över eftertexterna"
+
+msgid "> Skip the intro"
+msgstr "> Hoppa över introt"
+
+msgid "> Start with Filtermode"
+msgstr "> Starta i filterläge"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Stoppa live-TV vid start"
+
+msgid "> Summarize Sections"
+msgstr "> Slå ihop sektioner"
+
+msgid "> Summarize Servers"
+msgstr "> Slå ihop servrar"
+
+msgid "> Use Cache for Sections"
+msgstr "> Använd cache för sektioner"
+
+msgid "> Use Picture Cache"
+msgstr "> Använd bildcache"
+
+msgid "> Use fastScroll as default"
+msgstr "> Snabbrullning som standard"
+
+msgid "> Used Skin"
+msgstr "> Använt skin"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Omväg via plex.tv (relä)"
+
+msgid "> Write debugfile"
+msgstr "> Skriv felsökningsfil"
+
+msgid ">> Alignment of the times"
+msgstr ">> Tidernas justering"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Förloppsindikatorns färg"
+
+msgid ">> Font size on the display"
+msgstr ">> Teckenstorlek på displayen"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Förloppsindikatorns ram"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Hur ofta en titel rullar"
+
+msgid ">> Kind of picture"
+msgstr ">> Typ av bild"
+
+msgid ">> Lines between the times"
+msgstr ">> Linjer mellan tiderna"
+
+msgid ">> Log Folder Path"
+msgstr ">> Loggkatalog"
+
+msgid ">> Long titles on the display"
+msgstr ">> Långa titlar på displayen"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Loggfilens maximala storlek"
+
+msgid ">> Names above the times"
+msgstr ">> Namn ovanför tiderna"
+
+msgid ">> Older log files to keep"
+msgstr ">> Äldre loggfiler att behålla"
+
+msgid ">> On the right, line %d"
+msgstr ">> Till höger, rad %d"
+
+msgid ">> Own folder"
+msgstr ">> Egen katalog"
+
+msgid ">> Picture on the display"
+msgstr ">> Bild på displayen"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Spela temamusik för serier"
+
+msgid ">> Size of line %d"
+msgstr ">> Storlek på rad %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Tider med sekunder"
+
+msgid ">> While live TV is running"
+msgstr ">> När live-TV visas"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Utan dolda bibliotek"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Här skapas en ny dreamplex.log vid varje start. /tmp ligger i arbetsminnet och är tom efter en omstart."
+
+msgid "A new file is started when this size is reached."
+msgstr "En ny fil påbörjas när den här storleken har nåtts."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "En liten text ovanför varje rad, t.ex. Återstår."
+
+msgid "Abort"
+msgstr "Avbryt"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Tillåter fjärrstyrning från alla appar som har stöd för det i Plex."
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add Entry"
+msgstr "Lägg till post"
+
+msgid "Add User"
+msgstr "Lägg till användare"
+
+msgid "Adding new mapping was not completed"
+msgstr "Den nya mappningen lades inte till"
+
+msgid "Adding new user was not completed"
+msgstr "Den nya användaren lades inte till"
+
+msgid "Albums"
+msgstr "Album"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "All Artists"
+msgstr "Alla artister"
+
+msgid "All Movies"
+msgstr "Alla filmer"
+
+msgid "All Shows"
+msgstr "Alla serier"
+
+msgid "All episodes"
+msgstr "Alla avsnitt"
+
+msgid "Always show the whole picture"
+msgstr "Visa alltid hela bilden"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Presenterar nästa titel vid eftertexterna eller i slutet. Endast om titlarna spelas efter varandra."
+
+msgid "Arrange the libraries"
+msgstr "Ordna biblioteken"
+
+msgid "Artists"
+msgstr "Artister"
+
+msgid "Ask for pin?"
+msgstr "Fråga efter PIN-kod?"
+
+msgid "Aspect Ratio:"
+msgstr "Bildförhållande:"
+
+msgid "Audio Channels:"
+msgstr "Ljudkanaler:"
+
+msgid "Audio Codec:"
+msgstr "Ljudcodec:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Ljudspår\n\nObservera att ett byte av språk här bara har effekt om omkodning är aktiverad!"
+
+msgid "Audio tracks"
+msgstr "Ljudspår"
+
+msgid "Audio:"
+msgstr "Ljud:"
+
+msgid "Authors"
+msgstr "Författare"
+
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "Backdrop"
+msgstr "Bakgrund"
+
+msgid "Backdrop %d of %d"
+msgstr "Bakgrund %d av %d"
+
+msgid "Backdrop videos"
+msgstr "Bakgrundsvideor"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Utan det går det inte att skapa bakgrundsvideor."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Utan det går det inte att visa bakgrundsvideor."
+
+msgid "Backdrops"
+msgstr "Bakgrunder"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Bakgrunder med %dx%d: %d"
+
+msgid "Background"
+msgstr "Bakgrund"
+
+msgid "Background picture"
+msgstr "Bakgrundsbild"
+
+msgid "Banners"
+msgstr "Banner"
+
+msgid "Behind the scenes"
+msgstr "Bakom kulisserna"
+
+msgid "Bitrate:"
+msgstr "Bithastighet:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Svarta kanter i stället för en utdragen eller beskuren bild medan spelaren är öppen, oavsett vad som är inställt för TV."
+
+msgid "By Actor"
+msgstr "Efter skådespelare"
+
+msgid "By Age Rating"
+msgstr "Efter åldersgräns"
+
+msgid "By Album"
+msgstr "Efter album"
+
+msgid "By Collection"
+msgstr "Efter samling"
+
+msgid "By Content Rating"
+msgstr "Efter åldersgräns"
+
+msgid "By Country"
+msgstr "Efter land"
+
+msgid "By Decade"
+msgstr "Efter årtionde"
+
+msgid "By Director"
+msgstr "Efter regissör"
+
+msgid "By Edition"
+msgstr "Efter utgåva"
+
+msgid "By First Letter"
+msgstr "Efter första bokstav"
+
+msgid "By Folder"
+msgstr "Efter mapp"
+
+msgid "By Genre"
+msgstr "Efter genre"
+
+msgid "By Rating"
+msgstr "Efter betyg"
+
+msgid "By Resolution"
+msgstr "Efter upplösning"
+
+msgid "By Starring Actor"
+msgstr "Efter huvudroll"
+
+msgid "By Studio"
+msgstr "Efter studio"
+
+msgid "By Year"
+msgstr "Efter år"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Räknar dem för serier och visar antalet."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Bakgrundsvideorna kan inte skapas eftersom en synkning fortfarande pågår."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Synkningen kan inte starta eftersom bakgrundsvideor fortfarande skapas."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Cancelled!"
+msgstr "Avbrutet!"
+
+msgid "Cast"
+msgstr "Rollista"
+
+msgid "Cast:"
+msgstr "Rollista:"
+
+msgid "Cast: %s"
+msgstr "Rollista: %s"
+
+msgid "Change the port to your needs."
+msgstr "Ändra porten vid behov."
+
+msgid "Chapter %d"
+msgstr "Kapitel %d"
+
+msgid "Chapters"
+msgstr "Kapitel"
+
+msgid "Choose the audio track"
+msgstr "Välj ljudspår"
+
+msgid "Choose the subtitles"
+msgstr "Välj undertexter"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Close DreamPlex"
+msgstr "Stäng DreamPlex"
+
+msgid "Collections"
+msgstr "Samlingar"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Användaren som Plex har bekräftat har ställts in!"
+
+msgid "Connection"
+msgstr "Anslutning"
+
+msgid "Connection Settings"
+msgstr "Anslutningsinställningar"
+
+msgid "Continue Watching"
+msgstr "Fortsätt titta"
+
+msgid "Continue watching"
+msgstr "Fortsätt titta"
+
+msgid "Contributors"
+msgstr "Medverkande"
+
+msgid "Converted streams (HLS)"
+msgstr "Omkodade strömmar (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "Det gick inte att nå plex.tv:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "Det gick inte att nå plex.tv:\n%s\n\nTips: använd en IP-anslutning med en åtkomsttoken i stället."
+
+msgid "Current User:"
+msgstr "Aktuell användare:"
+
+msgid "Currently Enabled"
+msgstr "För närvarande aktiverat"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date added"
+msgstr "Tillagd"
+
+msgid "Date and time"
+msgstr "Datum och tid"
+
+msgid "Date of release, newest first"
+msgstr "Utgivningsdatum, nyast först"
+
+msgid "Date of release, oldest first"
+msgstr "Utgivningsdatum, äldst först"
+
+msgid "Debug Settings"
+msgstr "Felsökningsinställningar"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Delete Entry"
+msgstr "Ta bort post"
+
+msgid "Delete User"
+msgstr "Ta bort användare"
+
+msgid "Delete stored pictures"
+msgstr "Ta bort sparade bilder"
+
+msgid "Deleted scene"
+msgstr "Bortklippt scen"
+
+msgid "Description and cast"
+msgstr "Handling och rollista"
+
+msgid "Details with covers"
+msgstr "Detaljer med omslag"
+
+msgid "Direct Local"
+msgstr "Direkt lokalt"
+
+msgid "Director"
+msgstr "Regissör"
+
+msgid "Director:"
+msgstr "Regissör:"
+
+msgid "Director: %s"
+msgstr "Regissör: %s"
+
+msgid "Directory:"
+msgstr "Katalog:"
+
+msgid "Discover"
+msgstr "Sök"
+
+msgid "Display Settings"
+msgstr "Displayinställningar"
+
+msgid "Done"
+msgstr "Klart"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. av stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex kan inte skriva till %s. Välj en annan katalog i inställningarna."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "DreamPlex måste öppnas på nytt för de här inställningarna:\n\n%s\n\nGöra det nu?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Mediesynkningen är klar!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Bakgrundsvideorna är klara!\n"
+
+msgid "Duration"
+msgstr "Längd"
+
+msgid "Edit User"
+msgstr "Redigera användare"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Aktivera endast vid behov. Gör pluginet betydligt långsammare."
+
+msgid "Ends at"
+msgstr "Slutar"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Ange mottagarens namn, t.ex. Vardagsrum."
+
+msgid "Enter the pin here:"
+msgstr "Ange PIN-koden här:"
+
+msgid "Enter the username here:"
+msgstr "Ange användarnamnet här:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Öppna den här servern automatiskt vid start."
+
+msgid "Episodes"
+msgstr "Avsnitt"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Fel!\nFelmeddelande: %s\nTryck på EXIT för att stänga."
+
+msgid "Error:"
+msgstr "Fel:"
+
+msgid "Error: "
+msgstr "Fel: "
+
+msgid "Everything is fine."
+msgstr "Allt är i sin ordning."
+
+msgid "Extras"
+msgstr "Extra"
+
+msgid "Extras and trailers"
+msgstr "Extramaterial och trailrar"
+
+msgid "Featurette"
+msgstr "Kortreportage"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Hämtar alla data från biblioteken. Det kan ta en stund ..."
+
+msgid "File:"
+msgstr "Fil:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Fylls i automatiskt efter en lyckad inloggning. Du kan också klistra in en token som skapats någon annanstans. Lämna fältet tomt för att logga in på nytt med användarnamnet och lösenordet ovan."
+
+msgid "Films have no picture without it."
+msgstr "Utan det har filmer ingen bild."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Utan det går det inte att spela filmer som servern omkodar."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Klart: %d nya bilder, %d misslyckades."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Klart: %d nya videor, %d misslyckades."
+
+msgid "Finishes at:"
+msgstr "Slutar:"
+
+msgid "Folder for pictures"
+msgstr "Katalog för bilder"
+
+msgid "Folder for settings"
+msgstr "Katalog för inställningar"
+
+msgid "Folder for the cache"
+msgstr "Katalog för cachen"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Katalog för Enigma2-loggar"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Mapp på servern, t.ex. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "För program som lcd4linux: affischen för titeln som spelas finns i /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "För TV-apparater och mottagare utan DTS. Servern omvandlar bara ljudet och lämnar bilden som den är. Med ServiceApp och exteplayer3 gör mottagaren det själv."
+
+msgid "Framerate:"
+msgstr "Bildfrekvens:"
+
+msgid "Free"
+msgstr "Ledigt"
+
+msgid "Free space for pictures"
+msgstr "Ledigt utrymme för bilder"
+
+msgid "General Settings"
+msgstr "Allmänna inställningar"
+
+msgid "Genre:"
+msgstr "Genre:"
+
+msgid "Go to a time"
+msgstr "Gå till en tid"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (kompatibelt)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 fungerar överallt. HEVC/H.265 halverar bithastigheten, men servern måste ha Plex Pass och hårdvarukodning aktiverad ('Enable HEVC video encoding' i omkodarens inställningar, inte tillgängligt med AMD). Om servern inte klarar det använder den H.264 utan att meddela det."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (experimentellt)"
+
+msgid "HTTP redirect error: %s"
+msgstr "Fel vid HTTP-omdirigering: %s"
+
+msgid "HTTP response error: %s"
+msgstr "Fel i HTTP-svar: %s"
+
+msgid "Hide the lyrics"
+msgstr "Dölj låttexten"
+
+msgid "Home Users"
+msgstr "Home-användare"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Om en server inte kan nås utifrån. Långsamt, servern måste göra bilden mindre. Endast för servrar på plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Om servrarna inte slås ihop kan du här visa ytterligare uppgifter för bättre överblick."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "I listor visas bara tid och datum, de andra kräver en titel som spelas."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "I serverns meny: det du har börjat på och det som är nytt. För menyer till vänster och för skinen Carousel och Glass."
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr "Infofält"
+
+msgid "Initiate Library refresh"
+msgstr "Uppdatera biblioteket"
+
+msgid "Install"
+msgstr "Installera"
+
+msgid "Install from the feed"
+msgstr "Installera från feeden"
+
+msgid "Install it from the feed now?"
+msgstr "Installera det från feeden nu?"
+
+msgid "Install the package %s from the feed."
+msgstr "Installera paketet %s från feeden."
+
+msgid "Interview"
+msgstr "Intervju"
+
+msgid "Invalid Location"
+msgstr "Ogiltig plats"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Den är vald som spelare men är inte installerad. Installera paketet %s från feeden eller välj en annan spelare i inställningarna."
+
+msgid "It is not on the watchlist any more."
+msgstr "Titeln finns inte längre på bevakningslistan."
+
+msgid "It is on the watchlist now."
+msgstr "Titeln finns nu på bevakningslistan."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Knapparna 0 till 9: nästa post med den bokstaven"
+
+msgid "Large picture with covers"
+msgstr "Stor bild med omslag"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Större text ger mindre plats för bilden."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Lämna användarnamn eller lösenord tomt för att logga in med en kod: tryck på blå och ange sedan koden på plex.tv/link."
+
+msgid "Length"
+msgstr "Längd"
+
+msgid "Library for backdrop videos"
+msgstr "Bibliotek för bakgrundsvideor"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Lists of the libraries"
+msgstr "Bibliotekens listor"
+
+msgid "Live TV"
+msgstr "Live-TV"
+
+msgid "Load the pictures and details of this title"
+msgstr "Hämta bilder och detaljer för den här titeln"
+
+msgid "Loading..."
+msgstr "Laddar ..."
+
+msgid "Log file"
+msgstr "Loggfil"
+
+msgid "MENU: copy the entry"
+msgstr "MENY: kopiera posten"
+
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Huvudmeny och servermeny, i stället för så som skinet visar dem."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Mappningen har lagts till.\n\nSökväg på servern: %s\nLokal sökväg: %s"
+
+msgid "Mappings"
+msgstr "Mappningar"
+
+msgid "Mark media unwatched"
+msgstr "Markera som osedd"
+
+msgid "Mark media watched"
+msgstr "Markera som sedd"
+
+msgid "Media Functions"
+msgstr "Mediefunktioner"
+
+msgid "Media sync"
+msgstr "Mediesynk"
+
+msgid "Medias:"
+msgstr "Medier:"
+
+msgid "Menu of the title"
+msgstr "Titelns meny"
+
+msgid "Menus in 3D, side by side"
+msgstr "Menyer i 3D, sida vid sida"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Menyer i 3D, över och under"
+
+msgid "Menus normal"
+msgstr "Menyer normalt"
+
+msgid "Mixed"
+msgstr "Blandat"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Övervakar uppspelningen och aktiverar undertexter automatiskt vid behov. Du måste först aktivera undertexter med knappen 'Text'."
+
+msgid "More filters..."
+msgstr "Fler filter ..."
+
+msgid "Move down"
+msgstr "Flytta ned"
+
+msgid "Move up"
+msgstr "Flytta upp"
+
+msgid "Movies"
+msgstr "Filmer"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "My rating: %s"
+msgstr "Mitt betyg: %s"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Namn                                         IP/plex.tv                                            Port/E-post                                       Aktiv"
+
+msgid "Name:"
+msgstr "Namn:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Behövs om säkra anslutningar är obligatoriska i serverns inställningar."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Kräver GStreamers HLS-plugin, systemkontrollen letar efter det."
+
+msgid "New"
+msgstr "Ny"
+
+msgid "New code"
+msgstr "Ny kod"
+
+msgid "Next page"
+msgstr "Nästa sida"
+
+msgid "Next page or entry"
+msgstr "Nästa sida eller post"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Nästa titel om %d s: OK nu, EXIT nej"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Ingen åtkomsttoken! Kontrollera anslutningen till plex.tv och Plex Pass."
+
+msgid "No data in this section!"
+msgstr "Inga data i den här sektionen!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Inget extramaterial hittades ...\n\nTryck på EXIT för att gå tillbaka."
+
+msgid "No rating"
+msgstr "Inget betyg"
+
+msgid "No server answered the search."
+msgstr "Ingen server svarade på sökningen."
+
+msgid "No subtitles found: %s"
+msgstr "Inga undertexter hittades: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Hämtar inga ytterligare uppgifter i listorna, så att bläddringen går snabbare."
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Not all files could be deleted."
+msgstr "Alla filer kunde inte tas bort."
+
+msgid "Nothing"
+msgstr "Inget"
+
+msgid "Nothing is on the watchlist."
+msgstr "Bevakningslistan är tom."
+
+msgid "Nothing to do here."
+msgstr "Det finns inget att göra här."
+
+msgid "Nothing was found."
+msgstr "Inget hittades."
+
+msgid "OK: skip the credits"
+msgstr "OK: hoppa över eftertexterna"
+
+msgid "OK: skip the intro"
+msgstr "OK: hoppa över introt"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Pluginlistan, tilläggen eller huvudmenyn: minst en av dem är alltid aktiverad."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Pluginlistan, tilläggen eller huvudmenyn: minst en av dem måste vara aktiverad, annars går det inte längre att öppna DreamPlex."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Bara %s är ledigt. Ta bort sparade bilder eller välj en annan katalog."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Endast om servern har hittat stället, vilket kräver Plex Pass."
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Öppna plex.tv/link på telefonen eller datorn, logga in och ange den här koden:"
+
+msgid "Open the selected entry"
+msgstr "Öppna den valda posten"
+
+msgid "Open the title in the banner"
+msgstr "Öppna titeln i bannern"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Öppnar ett bibliotek med den vy, det filter och den titel som användes senast."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Menyns ordning - OK visar eller döljer"
+
+msgid "Other functions of the colour keys"
+msgstr "Färgknapparnas andra funktioner"
+
+msgid "Other view"
+msgstr "Annan vy"
+
+msgid "Own folder"
+msgstr "Egen katalog"
+
+msgid "Pages:"
+msgstr "Sidor:"
+
+msgid "Partly watched"
+msgstr "Delvis sedd"
+
+msgid "Path Settings"
+msgstr "Kataloginställningar"
+
+msgid "Path selector"
+msgstr "Välj katalog"
+
+msgid "Picture as set for TV"
+msgstr "Bild som för TV"
+
+msgid "Picture output of GStreamer"
+msgstr "GStreamers bildutmatning"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Pincode for changing settings"
+msgstr "PIN-kod för att ändra inställningarna"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN-kod för att växla tillbaka från en Home-användare."
+
+msgid "Play"
+msgstr "Spela"
+
+msgid "Play from the beginning"
+msgstr "Spela från början"
+
+msgid "Play this list in random order"
+msgstr "Spela listan i slumpmässig ordning"
+
+msgid "Play with another player"
+msgstr "Spela med en annan spelare"
+
+msgid "Playback Settings"
+msgstr "Uppspelningsinställningar"
+
+msgid "Played"
+msgstr "Spelat"
+
+msgid "Player"
+msgstr "Spelare"
+
+msgid "Player Settings"
+msgstr "Spelarinställningar"
+
+msgid "Playlists"
+msgstr "Spellistor"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Spelar strömmar med den valda spelaren. För en enskild titel finns valet i menyn."
+
+msgid "Plays tv show themes automatically."
+msgstr "Spelar seriernas temamusik automatiskt."
+
+msgid "Please choose a title with a file first."
+msgstr "Välj först en titel med en fil."
+
+msgid "Please enter the pincode!"
+msgstr "Ange PIN-koden!"
+
+msgid "Please enter your search string: "
+msgstr "Ange sökord: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Kör först mediesynken i en servers meny. Den hämtar bilderna i den storlek som behövs, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Plex-inställningar"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Plex-servern verkar vara offline. Kontrollera inställningarna eller anslutningen!\n Försöka igen?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Plex-servern verkar vara offline. Starta den med Wake on LAN?\n\nObservera:\nOm du svarar ja väntar DreamPlex %s sekunder på att servern ska starta, enligt dina inställningar."
+
+msgid "Port / e-mail"
+msgstr "Port / e-post"
+
+msgid "Poster"
+msgstr "Affisch"
+
+msgid "Poster wall"
+msgstr "Affischvägg"
+
+msgid "Posters"
+msgstr "Affischer"
+
+msgid "Press OK to choose the folder."
+msgstr "Tryck på OK för att välja katalog."
+
+msgid "Previous page"
+msgstr "Föregående sida"
+
+msgid "Previous page or entry"
+msgstr "Föregående sida eller post"
+
+msgid "Problem"
+msgstr "Problem"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Problem: %d. OK visar vad du kan göra, grön installerar det som saknas."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Problem: %d. OK visar vad du kan göra."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "Processen avbröts.\nTryck på EXIT för att stänga."
+
+msgid "Programs for backdrop videos"
+msgstr "Program för bakgrundsvideor"
+
+msgid "Project page and help"
+msgstr "Projektsida och hjälp"
+
+msgid "Python library for pictures"
+msgstr "Python-bibliotek för bilder"
+
+msgid "Random"
+msgstr "Slumpmässigt"
+
+msgid "Rate"
+msgstr "Betygsätt"
+
+msgid "Rating"
+msgstr "Betyg"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Betyg, undertexter, bevakningslista"
+
+msgid "Really close without saving settings?"
+msgstr "Vill du verkligen stänga utan att spara inställningarna?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Vill du verkligen ta bort den här servern?"
+
+msgid "Receiver"
+msgstr "Mottagare"
+
+msgid "Recently Added"
+msgstr "Nyligen tillagt"
+
+msgid "Recently Aired"
+msgstr "Nyligen sänt"
+
+msgid "Recently Released"
+msgstr "Nyligen utgivet"
+
+msgid "Recently Viewed"
+msgstr "Nyligen sett"
+
+msgid "Recently Viewed Episodes"
+msgstr "Nyligen sedda avsnitt"
+
+msgid "Recently Viewed Shows"
+msgstr "Nyligen sedda serier"
+
+msgid "Recently watched"
+msgstr "Nyligen sett"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Känns igen på filnamnet, t.ex. 3D.HSBS. TV:n måste själv ställas om till 3D."
+
+msgid "Reconnecting to background task ..."
+msgstr "Återansluter till bakgrundsaktiviteten ..."
+
+msgid "Remaining"
+msgstr "Återstår"
+
+msgid "Remote Settings"
+msgstr "Fjärrstyrning"
+
+msgid "Remote control"
+msgstr "Fjärrstyrning"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Byter automatiskt namn på filnamn.eng.srt till filnamn.srt så att Enigma2 kan läsa filen."
+
+msgid "Resolution:"
+msgstr "Upplösning:"
+
+msgid "Resume at %s"
+msgstr "Fortsätt från %s"
+
+msgid "Runtime:"
+msgstr "Speltid:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Samma bithastigheter som H.264 men större bild i varje steg, eftersom HEVC behöver klart lägre bithastighet för samma kvalitet. 1440p och 2160p kräver mycket av servern och lönar sig bara om källan har den upplösningen."
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Sparar Plex-serverns svar i cachen så att det går lite snabbare."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Skanna QR-koden med telefonen eller öppna plex.tv/link, logga in och ange den här koden:"
+
+msgid "Scene"
+msgstr "Scen"
+
+msgid "Scroll the description down"
+msgstr "Rulla beskrivningen nedåt"
+
+msgid "Scroll the description up"
+msgstr "Rulla beskrivningen uppåt"
+
+msgid "Search Albums..."
+msgstr "Sök album ..."
+
+msgid "Search Artists..."
+msgstr "Sök artister ..."
+
+msgid "Search Episodes..."
+msgstr "Sök avsnitt ..."
+
+msgid "Search Shows..."
+msgstr "Sök serier ..."
+
+msgid "Search Tracks..."
+msgstr "Sök låtar ..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Sök trailer på YouTube"
+
+msgid "Search everywhere"
+msgstr "Sök överallt"
+
+msgid "Search in another language"
+msgstr "Sök på ett annat språk"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Text som ska tas bort ur srt-filens namn."
+
+msgid "Search subtitles online"
+msgstr "Sök undertexter online"
+
+msgid "Search..."
+msgstr "Sök ..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Söker på YouTube: %s"
+
+msgid "Season"
+msgstr "Säsong"
+
+msgid "Seasons"
+msgstr "Säsonger"
+
+msgid "Seasons:"
+msgstr "Säsonger:"
+
+msgid "Seen:"
+msgstr "Sedda:"
+
+msgid "Select media to play"
+msgstr "Välj media att spela"
+
+msgid "Select plex folder"
+msgstr "Välj Plex-mapp"
+
+msgid "Select server"
+msgstr "Välj server"
+
+msgid "Select your type how the box is reachable."
+msgstr "Välj hur servern kan nås."
+
+msgid "Series"
+msgstr "Serier"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Server %s"
+msgstr "Server %s"
+
+msgid "Server Config"
+msgstr "Konfigurera server"
+
+msgid "Server List:"
+msgstr "Serverlista:"
+
+msgid "Server Menu"
+msgstr "Servermeny"
+
+msgid "Server Menu (internet)"
+msgstr "Servermeny (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Servermeny (lokalt nätverk)"
+
+msgid "Server Settings"
+msgstr "Serverinställningar"
+
+msgid "Server Syncer"
+msgstr "Serversynk"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp används först efter en omstart av gränssnittet. Starta om det nu?"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Short film"
+msgstr "Kortfilm"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Visar fler filter i ett eget menysteg, t.ex. On Deck"
+
+msgid "Show only one letter"
+msgstr "Visa bara en bokstav"
+
+msgid "Show the lyrics"
+msgstr "Visa låttexten"
+
+msgid "Shows"
+msgstr "Serier"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Visar live-TV medan du bläddrar i dina bibliotek."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Visar omslag, låt, artist och album. Annars förblir skärmen svart."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Visar användarlistan när den här servern öppnas. Utan ett val öppnas den inte."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Visar den valda titeln och det som spelas, på stora displayer med affisch. Av överlåter det till displayens skin."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Visas när en film har spelats till slutet och ingen annan titel följer."
+
+msgid "Sign in to plex.tv"
+msgstr "Logga in på plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Inloggad på plex.tv som %s."
+
+msgid "Similar"
+msgstr "Liknande"
+
+msgid "Similar titles"
+msgstr "Liknande titlar"
+
+msgid "Simply a name for better overview"
+msgstr "Ett namn för bättre överblick"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Liten visar 39 titlar, normal 18, stor 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Utan det får vissa bilder i listorna fel storlek."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Något gick fel när XML-filen med mappningar öppnades!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Något gick fel när XML-filen med användare öppnades!"
+
+msgid "Sorted by..."
+msgstr "Sorterat efter ..."
+
+msgid "Specify the type of additional data."
+msgstr "Anger vilka ytterligare uppgifter som visas."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Anger vad EXIT-knappen gör i spelaren."
+
+msgid "Specify what view type should start automatically."
+msgstr "Anger vilken vy som öppnas automatiskt."
+
+msgid "Speed: double, without sound"
+msgstr "Hastighet: dubbel, utan ljud"
+
+msgid "Speed: half, without sound"
+msgstr "Hastighet: halv, utan ljud"
+
+msgid "Speed: normal"
+msgstr "Hastighet: normal"
+
+msgid "Start Rendering"
+msgstr "Skapa videor"
+
+msgid "Start Sync"
+msgstr "Starta synk"
+
+msgid "Start with filtermode in any media view."
+msgstr "Startar alla medievyer i filterläge."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Startar efter den här tiden utan knapptryckning, den första knappen avslutar den. Inte under uppspelning."
+
+msgid "State"
+msgstr "Status"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Stoppar live-TV. Krävs för temamusik och bakgrundsvideor."
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "Stored files"
+msgstr "Sparade filer"
+
+msgid "Streamed"
+msgstr "Strömmad"
+
+msgid "Studio:"
+msgstr "Studio:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Undertexter\n\nObservera att ett byte av undertexter här bara har effekt om du använder Direkt lokalt eller omkodning!"
+
+msgid "Subtitle Settings"
+msgstr "Undertextinställningar"
+
+msgid "Subtitles"
+msgstr "Undertexter"
+
+msgid "Subtitles found: %s"
+msgstr "Undertexter hittades: %s"
+
+msgid "Subtitles:"
+msgstr "Undertexter:"
+
+msgid "Successfully removed images!"
+msgstr "Bilderna har tagits bort!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Slår ihop sektionerna i ett eget menysteg."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Slår ihop servrarna i ett eget menysteg. (endast plex.tv)"
+
+msgid "Switch User"
+msgstr "Byt användare"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Växlar till det första ljudspåret på det här språket när en titel startar."
+
+msgid "Sync Media"
+msgstr "Synka media"
+
+msgid "Sync Settings"
+msgstr "Synkinställningar"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Synkningen pågår eller videor skapas fortfarande!\nFortsätta i bakgrunden?"
+
+msgid "Sync this content."
+msgstr "Synka det här innehållet."
+
+msgid "System"
+msgstr "System"
+
+msgid "System - System check"
+msgstr "System - Systemkontroll"
+
+msgid "System Server"
+msgstr "System - Server"
+
+msgid "System Settings"
+msgstr "System - Inställningar"
+
+msgid "System check"
+msgstr "Systemkontroll"
+
+msgid "TV Shows"
+msgstr "Serier"
+
+msgid "Tab on the left"
+msgstr "Flik till vänster"
+
+msgid "Tab on the right"
+msgstr "Flik till höger"
+
+msgid "Target: "
+msgstr "Mål: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "DreamPlex-skinet '%s' kan inte användas, standardskinet visas i stället."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Gränssnittet måste startas om för de här inställningarna:\n\n%s\n\nStarta om det nu?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "Svaret från plex.tv kan inte läsas:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Appen har skickat en titel från en server som inte finns i DreamPlex inställningar."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Bakgrundsbilden är bred och fyller mer av displayen när den är stor."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Bannern utelämnar de bibliotek som är undantagna från startsidan i Plex-serverns inställningar."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Mottagarens klocka går fel, därför misslyckas säkra anslutningar. Byt till en kanal med tidssignal eller ställ in en tidsserver."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Filen från förra starten är en av dem. Den heter dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Filen hittades inte på mottagarens nätverksenheter:\n\n%s\nKontrollera serverns mappningar. Titeln strömmas nu i stället."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Filen hittades inte på mottagaren.\n\nKontrollera att nätverksenheten är monterad."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Bakgrunden får de färger som servern har hittat i titelns bild."
+
+msgid "The local token of %s is stored."
+msgstr "Den lokala token för %s har sparats."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Menyknappen döljer bibliotek där och ändrar deras ordning. Det är inget skydd: sökningen och 'On Deck' hittar fortfarande deras titlar."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Det nya skinet används nästa gång pluginet öppnas."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "Fel PIN-kod! Användaren byts inte."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "Fel PIN-kod! Går tillbaka ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Servern svarar men nekar åtkomst. Öppna dess inställningar och logga in igen."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Servern svarar inte. Är den påslagen, och stämmer adress och port?"
+
+msgid "The server has not got the subtitles."
+msgstr "Servern har inte fått undertexterna."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Undertexterna finns nu och är valda för den här titeln."
+
+msgid "The user was not found!"
+msgstr "Användaren hittades inte!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Videon kan inte visas: paketet gstreamer1.0-plugin-dvbmediasink saknas på den här mottagaren.\nInstallera det från feeden och starta om gränssnittet."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Videorna kan inte skapas, de här programmen saknas: %s\n\nSystem > Systemkontroll installerar paketet %s.\nTryck på EXIT för att stänga."
+
+msgid "Then it stands still."
+msgstr "Sedan står den still."
+
+msgid "There are no lyrics for this song."
+msgstr "Det finns ingen text till den här låten."
+
+msgid "There is no playlist on this server."
+msgstr "Det finns ingen spellista på den här servern."
+
+msgid "There is no video at the end."
+msgstr "Det finns ingen video i slutet."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Det finns ingen än. Lägg till en under System > Server, blå söker efter den."
+
+msgid "There is nothing here."
+msgstr "Här finns inget."
+
+msgid "There is nothing to delete."
+msgstr "Det finns inget att ta bort."
+
+msgid "They cannot be searched without it."
+msgstr "Utan det går det inte att söka efter dem."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Den här mottagaren kan inte avkoda %s-strömmar!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Filen kan inte läsas:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Den här filen har spelats delvis.\n\nVill du fortsätta?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Hämtar bilderna till alla titlar på den valda servern, bakgrunderna även i %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Mappningen finns redan.\n\nSökväg på servern: %s\nLokal sökväg: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Bilden kan inte visas."
+
+msgid "This player can not do that."
+msgstr "Den här spelaren kan inte göra det."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Titeln finns på bevakningslistan men inte på den här servern."
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Anger om den här servern ska visas i listan eller inte."
+
+msgid "Total:"
+msgstr "Totalt:"
+
+msgid "Trailer"
+msgstr "Trailer"
+
+msgid "Trailers of YouTube"
+msgstr "Trailrar från YouTube"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Trailrar från YouTube kräver paketet %s. Systemkontrollen installerar det från feeden."
+
+msgid "Transcoded"
+msgstr "Omkodad"
+
+msgid "Tv Shows"
+msgstr "Serier"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Det gick inte att ansluta till %s\nOrsak: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Servern hittades inte: %s\nKontrollera att värdnamnet är rätt"
+
+msgid "Unseen:"
+msgstr "Osedda:"
+
+msgid "Unwatched"
+msgstr "Osett"
+
+msgid "Use Home Users?"
+msgstr "Använd Home-användare?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Kräv PIN-kod för att växla tillbaka till plex.tv-användaren?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Använd detta om du har m1v-videor som bakgrunder"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Använd detta om din Plex-server kräver inloggning."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Använd detta endast om det finns tillräckligt med plats på hårddisken eller i flashminnet."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Visar pluginet direkt i huvudmenyn."
+
+msgid "User Interface Settings"
+msgstr "Gränssnittsinställningar"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Video Codec:"
+msgstr "Videocodec:"
+
+msgid "View '%s'"
+msgstr "Vy '%s'"
+
+msgid "View Settings"
+msgstr "Vyinställningar"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Väntar på plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake on LAN-inställningar"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN kräver serverns MAC-adress, detta är ingen sådan: %s"
+
+msgid "Warning:"
+msgstr "Varning:"
+
+msgid "Watched"
+msgstr "Sett"
+
+msgid "Watchlist"
+msgstr "Bevakningslista"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Bevakningslista: lägg till eller ta bort"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Vad vill du ta bort? Det hämtas igen när det behövs."
+
+msgid "What happens with a title that does not fit."
+msgstr "Vad som händer med en titel som inte får plats."
+
+msgid "What stands beside this colour"
+msgstr "Vad som står bredvid den här färgen"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Vad videoknappen visar för en titel: serverns trailrar (kräver Plex Pass) eller en sökning på YouTube (kräver paketet yt-dlp, systemkontrollen installerar det)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "När en server öppnas: de 50 nyaste filmerna och serierna i varje bibliotek, högst en gång i timmen."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Var bilden visas och hur mycket plats den får."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Utan live-TV bakom menyerna blir skärmen alltid svart."
+
+msgid "Without this option we just print to console."
+msgstr "Utan det här alternativet visas meddelandena bara i konsolen."
+
+msgid "Writer:"
+msgstr "Manus:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token för inloggning på den här servern. Går före lokal inloggning och plex.tv-token."
+
+msgid "Year:"
+msgstr "År:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube svarar inte."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Den här mottagaren kan inte avkoda videoströmmen!\n%s"
+
+msgid "ask"
+msgstr "fråga"
+
+msgid "automatically"
+msgstr "automatiskt"
+
+msgid "beside the title"
+msgstr "bredvid titeln"
+
+msgid "black with logo and clock"
+msgstr "svart med logotyp och klocka"
+
+msgid "blue"
+msgstr "blå"
+
+msgid "centered"
+msgstr "centrerat"
+
+msgid "cyan"
+msgstr "cyan"
+
+msgid "delete Media"
+msgstr "ta bort media"
+
+msgid "enabled"
+msgstr "aktiverad"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 endast för DTS och TrueHD"
+
+msgid "extra large"
+msgstr "extra stor"
+
+msgid "fastScroll 'Off'"
+msgstr "snabbrullning 'Av'"
+
+msgid "fastScroll 'On'"
+msgstr "snabbrullning 'På'"
+
+msgid "for the deaf"
+msgstr "för hörselskadade"
+
+msgid "for the user:"
+msgstr "för användaren:"
+
+msgid "forced"
+msgstr "tvingad"
+
+msgid "get local auth Token"
+msgstr "hämta lokal token"
+
+msgid "green"
+msgstr "grön"
+
+msgid "green to red"
+msgstr "grön till röd"
+
+msgid "grey"
+msgstr "grå"
+
+msgid "hidden"
+msgstr "dold"
+
+msgid "hide the menus, live TV is seen"
+msgstr "dölj menyerna, live-TV syns"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "stor"
+
+msgid "large, times on the right"
+msgstr "stor, tider till höger"
+
+msgid "large, title and times below"
+msgstr "stor, titel och tider under"
+
+msgid "let it scroll"
+msgstr "låt den rulla"
+
+msgid "like the bar"
+msgstr "som indikatorn"
+
+msgid "local network"
+msgstr "lokalt nätverk"
+
+msgid "magenta"
+msgstr "magenta"
+
+msgid "no"
+msgstr "nej"
+
+msgid "no Data"
+msgstr "inga data"
+
+msgid "no frame"
+msgstr "ingen ram"
+
+msgid "no limit"
+msgstr "ingen gräns"
+
+msgid "no picture"
+msgstr "ingen bild"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "not on this server"
+msgstr "inte på den här servern"
+
+msgid "not reachable"
+msgstr "kan inte nås"
+
+msgid "not written"
+msgstr "skrivs inte"
+
+msgid "nothing"
+msgstr "inget"
+
+msgid "off"
+msgstr "av"
+
+msgid "on"
+msgstr "på"
+
+msgid "orange"
+msgstr "orange"
+
+msgid "page by page"
+msgstr "sida för sida"
+
+msgid "playback mode '%s'"
+msgstr "uppspelningsläge '%s'"
+
+msgid "playmode 'multi'"
+msgstr "spelläge 'alla'"
+
+msgid "playmode 'single'"
+msgstr "spelläge 'enstaka'"
+
+msgid "plex client for enigma2"
+msgstr "Plex-klient för Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv godtar inte längre inloggningen. Öppna serverns inställningar och logga in igen."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv kan inte nås. Kontrollera internetanslutningen."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "Användarnamn eller lösenord för plex.tv saknas i serverinställningarna"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "tryck på 'Audio' eller 'Radio'"
+
+msgid "press 'Info'"
+msgstr "tryck på 'Info'"
+
+msgid "press 'Text'"
+msgstr "tryck på 'Text'"
+
+msgid "red"
+msgstr "röd"
+
+msgid "refresh Library"
+msgstr "uppdatera biblioteket"
+
+msgid "resume 'Off'"
+msgstr "fortsätt 'Av'"
+
+msgid "resume 'On'"
+msgstr "fortsätt 'På'"
+
+msgid "right"
+msgstr "höger"
+
+msgid "search library while playing"
+msgstr "sök i biblioteket under uppspelning"
+
+msgid "server"
+msgstr "server"
+
+msgid "set 'Seen'"
+msgstr "markera 'Sedd'"
+
+msgid "set 'Unseen'"
+msgstr "markera 'Osedd'"
+
+msgid "show 'Description'"
+msgstr "visa 'Beskrivning'"
+
+msgid "show 'Details'"
+msgstr "visa 'Detaljer'"
+
+msgid "sign-in refused"
+msgstr "inloggning nekad"
+
+msgid "signed in"
+msgstr "inloggad"
+
+msgid "small"
+msgstr "liten"
+
+msgid "smaller text"
+msgstr "mindre text"
+
+msgid "stop playback, return to library"
+msgstr "stoppa uppspelningen, tillbaka till biblioteket"
+
+msgid "turn filter mode off"
+msgstr "stäng av filterläget"
+
+msgid "use for Mapping"
+msgstr "använd för mappning"
+
+msgid "user"
+msgstr "användare"
+
+msgid "very large"
+msgstr "mycket stor"
+
+msgid "white"
+msgstr "vit"
+
+msgid "yellow"
+msgstr "gul"
+
+msgid "yes"
+msgstr "ja"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:56+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -125,6 +125,10 @@ msgstr[0] "%d Episode"
 msgstr[1] "%d Episoden"
 
 #, python-format
+msgid "%d minutes"
+msgstr "%d Minuten"
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d Staffel"
@@ -163,6 +167,9 @@ msgstr "%s: Verbindung zum Server"
 msgid "/"
 msgstr "/"
 
+msgid "1 minute"
+msgstr "1 Minute"
+
 msgid "100 % is as large as it fits."
 msgstr "100 % ist so groß, wie es passt."
 
@@ -193,11 +200,26 @@ msgstr "> Boxname"
 msgid "> Cache Folder Path"
 msgstr "> Cache-Verzeichnis"
 
+msgid "> Colours of the picture: details with covers"
+msgstr "> Farben des Bildes: Details mit Covern"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Farben des Bildes: Großes Bild mit Covern"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Farben des Bildes: Titelseite"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Farben des Bildes: Posterwand"
+
 msgid "> Config Folder Path"
 msgstr "> Konfigurations-Verzeichnis"
 
 msgid "> Countdown to the next title"
 msgstr "> Countdown bis zum nächsten Titel"
+
+msgid "> Cover while music is playing"
+msgstr "> Cover während der Musik"
 
 msgid "> Debug Mode"
 msgstr "> Debug-Modus"
@@ -247,6 +269,9 @@ msgstr "> Letzte Ansicht einer Bibliothek merken"
 msgid "> Remote Player Port"
 msgstr "> Port der Fernsteuerung"
 
+msgid "> Screen saver in the menus"
+msgstr "> Bildschirmschoner in den Menüs"
+
 msgid "> Search and use forced subtitles"
 msgstr "> Erzwungene Untertitel suchen und verwenden"
 
@@ -276,6 +301,9 @@ msgstr "> Zusätzliche Angaben für plex.tv-Bereiche zeigen"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Live-TV statt Hintergrundbildern in den Listen zeigen"
+
+msgid "> Similar titles after a film"
+msgstr "> Ähnliche Titel nach einem Film"
 
 msgid "> Size of the covers in the poster wall"
 msgstr "> Größe der Cover in der Posterwand"
@@ -372,6 +400,9 @@ msgstr ">> Größe von Zeile %d"
 msgid ">> Times with seconds"
 msgstr ">> Zeiten mit Sekunden"
 
+msgid ">> While live TV is running"
+msgstr ">> Bei laufendem Live-TV"
+
 msgid ">> Without hidden libraries"
 msgstr ">> Ohne ausgeblendete Bibliotheken"
 
@@ -435,6 +466,9 @@ msgstr "Immer das ganze Bild zeigen"
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr "Kündigt den nächsten Titel beim Abspann oder am Ende an. Nur wenn die Titel nacheinander abgespielt werden."
 
+msgid "Arrange the libraries"
+msgstr "Bibliotheken anordnen"
+
 msgid "Artists"
 msgstr "Interpreten"
 
@@ -467,6 +501,12 @@ msgstr "Audio:"
 
 msgid "Authors"
 msgstr "Autoren"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Backdrop"
+msgstr "Hintergrund"
 
 #, python-format
 msgid "Backdrop %d of %d"
@@ -512,6 +552,9 @@ msgstr "nach Schauspieler"
 msgid "By Age Rating"
 msgstr "nach Altersfreigabe"
 
+msgid "By Album"
+msgstr "nach Album"
+
 msgid "By Collection"
 msgstr "nach Sammlung"
 
@@ -526,6 +569,9 @@ msgstr "nach Jahrzehnt"
 
 msgid "By Director"
 msgstr "nach Regisseur"
+
+msgid "By Edition"
+msgstr "nach Edition"
 
 msgid "By First Letter"
 msgstr "nach Anfangsbuchstabe"
@@ -586,8 +632,17 @@ msgstr "Kapitel %d"
 msgid "Chapters"
 msgstr "Kapitel"
 
+msgid "Choose the audio track"
+msgstr "Tonspur wählen"
+
+msgid "Choose the subtitles"
+msgstr "Untertitel wählen"
+
 msgid "Close"
 msgstr "Schließen"
+
+msgid "Close DreamPlex"
+msgstr "DreamPlex schließen"
 
 msgid "Collections"
 msgstr "Sammlungen"
@@ -600,6 +655,9 @@ msgstr "Verbindung"
 
 msgid "Connection Settings"
 msgstr "Verbindungs-Einstellungen"
+
+msgid "Continue Watching"
+msgstr "Weiterschauen"
 
 msgid "Continue watching"
 msgstr "Weiterschauen"
@@ -674,6 +732,9 @@ msgstr "Bilder löschen"
 
 msgid "Deleted scene"
 msgstr "Entfallene Szene"
+
+msgid "Description and cast"
+msgstr "Handlung und Besetzung"
 
 msgid "Details with covers"
 msgstr "Details mit Covern"
@@ -781,6 +842,9 @@ msgstr "Alles in Ordnung."
 
 msgid "Extras"
 msgstr "Extras"
+
+msgid "Extras and trailers"
+msgstr "Extras und Trailer"
 
 msgid "Featurette"
 msgstr "Kurzbericht"
@@ -904,6 +968,9 @@ msgstr "Infoleiste"
 msgid "Initiate Library refresh"
 msgstr "Bibliothek aktualisieren"
 
+msgid "Install"
+msgstr "Installieren"
+
 msgid "Install from the feed"
 msgstr "Aus dem Feed installieren"
 
@@ -930,6 +997,12 @@ msgstr "Der Titel steht nicht mehr auf der Merkliste."
 msgid "It is on the watchlist now."
 msgstr "Der Titel steht jetzt auf der Merkliste."
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Tasten 0 bis 9: nächster Eintrag mit diesem Buchstaben"
+
+msgid "Large picture with covers"
+msgstr "Großes Bild mit Covern"
+
 msgid "Larger text leaves less room for the picture."
 msgstr "Größerer Text lässt weniger Platz für das Bild."
 
@@ -942,17 +1015,26 @@ msgstr "Länge"
 msgid "Library for backdrop videos"
 msgstr "Bibliothek für Hintergrundvideos"
 
+msgid "List"
+msgstr "Liste"
+
 msgid "Lists of the libraries"
 msgstr "Listen der Bibliotheken"
 
 msgid "Live TV"
 msgstr "Live-TV"
 
+msgid "Load the pictures and details of this title"
+msgstr "Bilder und Details dieses Titels laden"
+
 msgid "Loading..."
 msgstr "Wird geladen ..."
 
 msgid "Log file"
 msgstr "Log-Datei"
+
+msgid "MENU: copy the entry"
+msgstr "MENÜ: Eintrag kopieren"
 
 msgid "Main Menu"
 msgstr "Hauptmenü"
@@ -984,8 +1066,14 @@ msgstr "Als gesehen markieren"
 msgid "Media Functions"
 msgstr "Medienfunktionen"
 
+msgid "Media sync"
+msgstr "Medienabgleich"
+
 msgid "Medias:"
 msgstr "Medien:"
+
+msgid "Menu of the title"
+msgstr "Menü des Titels"
 
 msgid "Menus in 3D, side by side"
 msgstr "Menüs in 3D, nebeneinander"
@@ -1045,6 +1133,12 @@ msgstr "Neu"
 msgid "New code"
 msgstr "Neuer Code"
 
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "Next page or entry"
+msgstr "Nächste Seite oder nächster Eintrag"
+
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Nächster Titel in %d s: OK sofort, EXIT nicht"
@@ -1095,9 +1189,6 @@ msgstr "Hier ist nichts zu tun."
 msgid "Nothing was found."
 msgstr "Nichts gefunden."
 
-msgid "OK"
-msgstr "OK"
-
 msgid "OK: skip the credits"
 msgstr "OK: Abspann überspringen"
 
@@ -1129,11 +1220,20 @@ msgstr "Öffnen"
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "plex.tv/link auf dem Handy oder PC öffnen, anmelden und diesen Code eingeben:"
 
+msgid "Open the selected entry"
+msgstr "Gewählten Eintrag öffnen"
+
+msgid "Open the title in the banner"
+msgstr "Titel im Banner öffnen"
+
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr "Öffnet eine Bibliothek mit der Ansicht, dem Filter und dem Titel vom letzten Mal."
 
 msgid "Order of the menu - OK shows or hides"
 msgstr "Reihenfolge des Menüs - OK zeigt oder versteckt"
+
+msgid "Other functions of the colour keys"
+msgstr "Andere Funktionen der Farbtasten"
 
 msgid "Other view"
 msgstr "Andere Ansicht"
@@ -1251,6 +1351,12 @@ msgstr "Poster"
 msgid "Press OK to choose the folder."
 msgstr "Mit OK das Verzeichnis auswählen."
 
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+msgid "Previous page or entry"
+msgstr "Vorherige Seite oder vorheriger Eintrag"
+
 msgid "Problem"
 msgstr "Problem"
 
@@ -1363,11 +1469,26 @@ msgstr "QR-Code mit dem Handy scannen oder plex.tv/link öffnen, anmelden und di
 msgid "Scene"
 msgstr "Szene"
 
+msgid "Scroll the description down"
+msgstr "Beschreibung nach unten blättern"
+
+msgid "Scroll the description up"
+msgstr "Beschreibung nach oben blättern"
+
+msgid "Search Albums..."
+msgstr "Alben suchen ..."
+
+msgid "Search Artists..."
+msgstr "Interpreten suchen ..."
+
 msgid "Search Episodes..."
 msgstr "Episoden suchen ..."
 
 msgid "Search Shows..."
 msgstr "Serien suchen ..."
+
+msgid "Search Tracks..."
+msgstr "Titel suchen ..."
 
 msgid "Search a trailer on YouTube"
 msgstr "Trailer auf YouTube suchen"
@@ -1458,6 +1579,9 @@ msgstr "Kurzfilm"
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr "Zeigt weitere Filter in einem eigenen Menüschritt, z. B. On Deck"
 
+msgid "Show only one letter"
+msgstr "Nur einen Buchstaben zeigen"
+
 msgid "Show the lyrics"
 msgstr "Liedtext anzeigen"
 
@@ -1467,11 +1591,17 @@ msgstr "Serien"
 msgid "Shows live TV while you go through your libraries."
 msgstr "Zeigt Live-TV, während du durch deine Bibliotheken blätterst."
 
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Zeigt Cover, Lied, Interpret und Album. Ohne die Option bleibt der Bildschirm schwarz."
+
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
 msgstr "Zeigt beim Öffnen dieses Servers die Liste der Benutzer. Ohne Auswahl wird er nicht geöffnet."
 
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Zeigt den ausgewählten und den laufenden Titel, auf großen Displays mit Poster. Bei Aus bestimmt der Skin des Displays, was zu sehen ist."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Erscheinen, wenn ein Film bis zum Ende lief und kein anderer Titel folgt."
 
 msgid "Sign in to plex.tv"
 msgstr "Bei plex.tv anmelden"
@@ -1483,11 +1613,17 @@ msgstr "Bei plex.tv angemeldet als %s."
 msgid "Similar"
 msgstr "Ähnliche"
 
+msgid "Similar titles"
+msgstr "Ähnliche Titel"
+
 msgid "Simply a name for better overview"
 msgstr "Ein Name für mehr Übersicht"
 
 msgid "Small shows 39 titles, normal 18, large 12."
 msgstr "Klein zeigt 39 Titel, normal 18, groß 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Einige Bilder in den Listen haben sonst die falsche Größe."
 
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Beim Laden der XML-Datei der Zuordnungen ist ein Fehler aufgetreten!"
@@ -1524,6 +1660,9 @@ msgstr "Abgleich starten"
 
 msgid "Start with filtermode in any media view."
 msgstr "Startet jede Liste im Filtermodus."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Startet nach dieser Zeit ohne Tastendruck, die erste Taste beendet ihn. Nicht während der Wiedergabe."
 
 msgid "State"
 msgstr "Status"
@@ -1614,6 +1753,12 @@ msgstr "Systemprüfung"
 msgid "TV Shows"
 msgstr "Serien"
 
+msgid "Tab on the left"
+msgstr "Reiter links"
+
+msgid "Tab on the right"
+msgstr "Reiter rechts"
+
 msgid "Target: "
 msgstr "Ziel: "
 
@@ -1642,6 +1787,9 @@ msgid ""
 msgstr ""
 "Die Antwort von plex.tv ist nicht lesbar:\n"
 "%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Die App hat einen Titel von einem Server geschickt, der nicht in den Einstellungen von DreamPlex steht."
 
 msgid "The background picture is wide and fills more of the display when it is large."
 msgstr "Das Hintergrundbild ist breit und füllt bei großer Darstellung mehr vom Display."
@@ -1675,6 +1823,9 @@ msgstr ""
 "Die Datei wurde auf dem Receiver nicht gefunden.\n"
 "\n"
 "Bitte prüfen, ob das Netzlaufwerk eingebunden ist."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Der Hintergrund bekommt die Farben, die der Server im Bild des Titels gefunden hat."
 
 #, python-format
 msgid "The local token of %s is stored."
@@ -1905,6 +2056,9 @@ msgstr "Was soll gelöscht werden? Bei Bedarf wird es neu geladen."
 msgid "What happens with a title that does not fit."
 msgstr "Was mit einem Titel passiert, der nicht hineinpasst."
 
+msgid "What stands beside this colour"
+msgstr "Was neben dieser Farbe steht"
+
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
 msgstr "Was die Video-Taste zu einem Titel zeigt: die Trailer des Servers (nur mit Plex Pass) oder eine Suche auf YouTube (braucht das Paket yt-dlp, die Systemprüfung installiert es)."
 
@@ -1913,6 +2067,9 @@ msgstr "Beim Öffnen eines Servers: die 50 neuesten Filme und Serien jeder Bibli
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Wo das Bild steht und wie viel Platz es bekommt."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Ohne Live-TV hinter den Menüs wird der Bildschirm immer schwarz."
 
 msgid "Without this option we just print to console."
 msgstr "Ohne diese Option erscheinen die Meldungen nur in der Konsole."
@@ -1945,6 +2102,9 @@ msgstr "automatisch"
 
 msgid "beside the title"
 msgstr "neben dem Titel"
+
+msgid "black with logo and clock"
+msgstr "schwarz mit Logo und Uhr"
 
 msgid "blue"
 msgstr "Blau"
@@ -1996,6 +2156,9 @@ msgstr "Grau"
 
 msgid "hidden"
 msgstr "versteckt"
+
+msgid "hide the menus, live TV is seen"
+msgstr "Menüs ausblenden, Live-TV ist zu sehen"
 
 msgid "internet"
 msgstr "Internet"
@@ -2089,7 +2252,7 @@ msgid "plex.tv username or password missing in the server settings"
 msgstr "In den Server-Einstellungen fehlt der plex.tv Benutzername oder das Passwort"
 
 msgid "press 'Audio' or 'Radio'"
-msgstr "drücke 'Audio' oder 'Radio'"
+msgstr "drücke 'Audio'"
 
 msgid "press 'Info'"
 msgstr "drücke 'Info'"

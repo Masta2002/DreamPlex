@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:56+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,6 +127,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%d minutes"
+msgstr ""
+
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] ""
@@ -165,6 +169,9 @@ msgstr ""
 msgid "/"
 msgstr ""
 
+msgid "1 minute"
+msgstr ""
+
 msgid "100 % is as large as it fits."
 msgstr ""
 
@@ -195,10 +202,25 @@ msgstr ""
 msgid "> Cache Folder Path"
 msgstr ""
 
+msgid "> Colours of the picture: details with covers"
+msgstr ""
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr ""
+
+msgid "> Colours of the picture: page of a title"
+msgstr ""
+
+msgid "> Colours of the picture: poster wall"
+msgstr ""
+
 msgid "> Config Folder Path"
 msgstr ""
 
 msgid "> Countdown to the next title"
+msgstr ""
+
+msgid "> Cover while music is playing"
 msgstr ""
 
 msgid "> Debug Mode"
@@ -249,6 +271,9 @@ msgstr ""
 msgid "> Remote Player Port"
 msgstr ""
 
+msgid "> Screen saver in the menus"
+msgstr ""
+
 msgid "> Search and use forced subtitles"
 msgstr ""
 
@@ -277,6 +302,9 @@ msgid "> Show additional data for plex.tv sections"
 msgstr ""
 
 msgid "> Show live TV in views instead of backdrops"
+msgstr ""
+
+msgid "> Similar titles after a film"
 msgstr ""
 
 msgid "> Size of the covers in the poster wall"
@@ -374,6 +402,9 @@ msgstr ""
 msgid ">> Times with seconds"
 msgstr ""
 
+msgid ">> While live TV is running"
+msgstr ""
+
 msgid ">> Without hidden libraries"
 msgstr ""
 
@@ -437,6 +468,9 @@ msgstr ""
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
 msgstr ""
 
+msgid "Arrange the libraries"
+msgstr ""
+
 msgid "Artists"
 msgstr ""
 
@@ -465,6 +499,12 @@ msgid "Audio:"
 msgstr ""
 
 msgid "Authors"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Backdrop"
 msgstr ""
 
 #, python-format
@@ -511,6 +551,9 @@ msgstr ""
 msgid "By Age Rating"
 msgstr ""
 
+msgid "By Album"
+msgstr ""
+
 msgid "By Collection"
 msgstr ""
 
@@ -524,6 +567,9 @@ msgid "By Decade"
 msgstr ""
 
 msgid "By Director"
+msgstr ""
+
+msgid "By Edition"
 msgstr ""
 
 msgid "By First Letter"
@@ -585,7 +631,16 @@ msgstr ""
 msgid "Chapters"
 msgstr ""
 
+msgid "Choose the audio track"
+msgstr ""
+
+msgid "Choose the subtitles"
+msgstr ""
+
 msgid "Close"
+msgstr ""
+
+msgid "Close DreamPlex"
 msgstr ""
 
 msgid "Collections"
@@ -598,6 +653,9 @@ msgid "Connection"
 msgstr ""
 
 msgid "Connection Settings"
+msgstr ""
+
+msgid "Continue Watching"
 msgstr ""
 
 msgid "Continue watching"
@@ -666,6 +724,9 @@ msgid "Delete stored pictures"
 msgstr ""
 
 msgid "Deleted scene"
+msgstr ""
+
+msgid "Description and cast"
 msgstr ""
 
 msgid "Details with covers"
@@ -765,6 +826,9 @@ msgid "Everything is fine."
 msgstr ""
 
 msgid "Extras"
+msgstr ""
+
+msgid "Extras and trailers"
 msgstr ""
 
 msgid "Featurette"
@@ -889,6 +953,9 @@ msgstr ""
 msgid "Initiate Library refresh"
 msgstr ""
 
+msgid "Install"
+msgstr ""
+
 msgid "Install from the feed"
 msgstr ""
 
@@ -915,6 +982,12 @@ msgstr ""
 msgid "It is on the watchlist now."
 msgstr ""
 
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr ""
+
+msgid "Large picture with covers"
+msgstr ""
+
 msgid "Larger text leaves less room for the picture."
 msgstr ""
 
@@ -927,16 +1000,25 @@ msgstr ""
 msgid "Library for backdrop videos"
 msgstr ""
 
+msgid "List"
+msgstr ""
+
 msgid "Lists of the libraries"
 msgstr ""
 
 msgid "Live TV"
 msgstr ""
 
+msgid "Load the pictures and details of this title"
+msgstr ""
+
 msgid "Loading..."
 msgstr ""
 
 msgid "Log file"
+msgstr ""
+
+msgid "MENU: copy the entry"
 msgstr ""
 
 msgid "Main Menu"
@@ -965,7 +1047,13 @@ msgstr ""
 msgid "Media Functions"
 msgstr ""
 
+msgid "Media sync"
+msgstr ""
+
 msgid "Medias:"
+msgstr ""
+
+msgid "Menu of the title"
 msgstr ""
 
 msgid "Menus in 3D, side by side"
@@ -1026,6 +1114,12 @@ msgstr ""
 msgid "New code"
 msgstr ""
 
+msgid "Next page"
+msgstr ""
+
+msgid "Next page or entry"
+msgstr ""
+
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr ""
@@ -1073,9 +1167,6 @@ msgstr ""
 msgid "Nothing was found."
 msgstr ""
 
-msgid "OK"
-msgstr ""
-
 msgid "OK: skip the credits"
 msgstr ""
 
@@ -1107,10 +1198,19 @@ msgstr ""
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr ""
 
+msgid "Open the selected entry"
+msgstr ""
+
+msgid "Open the title in the banner"
+msgstr ""
+
 msgid "Opens a library with the view, the filter and the title that were used last."
 msgstr ""
 
 msgid "Order of the menu - OK shows or hides"
+msgstr ""
+
+msgid "Other functions of the colour keys"
 msgstr ""
 
 msgid "Other view"
@@ -1223,6 +1323,12 @@ msgstr ""
 msgid "Press OK to choose the folder."
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
+msgid "Previous page or entry"
+msgstr ""
+
 msgid "Problem"
 msgstr ""
 
@@ -1333,10 +1439,25 @@ msgstr ""
 msgid "Scene"
 msgstr ""
 
+msgid "Scroll the description down"
+msgstr ""
+
+msgid "Scroll the description up"
+msgstr ""
+
+msgid "Search Albums..."
+msgstr ""
+
+msgid "Search Artists..."
+msgstr ""
+
 msgid "Search Episodes..."
 msgstr ""
 
 msgid "Search Shows..."
+msgstr ""
+
+msgid "Search Tracks..."
 msgstr ""
 
 msgid "Search a trailer on YouTube"
@@ -1428,6 +1549,9 @@ msgstr ""
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
 msgstr ""
 
+msgid "Show only one letter"
+msgstr ""
+
 msgid "Show the lyrics"
 msgstr ""
 
@@ -1437,10 +1561,16 @@ msgstr ""
 msgid "Shows live TV while you go through your libraries."
 msgstr ""
 
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr ""
+
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
 msgstr ""
 
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr ""
+
+msgid "Shows them when a film was played to its end and no other title follows."
 msgstr ""
 
 msgid "Sign in to plex.tv"
@@ -1453,10 +1583,16 @@ msgstr ""
 msgid "Similar"
 msgstr ""
 
+msgid "Similar titles"
+msgstr ""
+
 msgid "Simply a name for better overview"
 msgstr ""
 
 msgid "Small shows 39 titles, normal 18, large 12."
+msgstr ""
+
+msgid "Some pictures in the lists have the wrong size without it."
 msgstr ""
 
 msgid "Something went wrong while opening mappings xml!"
@@ -1493,6 +1629,9 @@ msgid "Start Sync"
 msgstr ""
 
 msgid "Start with filtermode in any media view."
+msgstr ""
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr ""
 
 msgid "State"
@@ -1579,6 +1718,12 @@ msgstr ""
 msgid "TV Shows"
 msgstr ""
 
+msgid "Tab on the left"
+msgstr ""
+
+msgid "Tab on the right"
+msgstr ""
+
 msgid "Target: "
 msgstr ""
 
@@ -1599,6 +1744,9 @@ msgstr ""
 msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
+msgstr ""
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr ""
 
 msgid "The background picture is wide and fills more of the display when it is large."
@@ -1625,6 +1773,9 @@ msgid ""
 "The file was not found on the receiver.\n"
 "\n"
 "Please check if the network drive is mounted."
+msgstr ""
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr ""
 
 #, python-format
@@ -1837,6 +1988,9 @@ msgstr ""
 msgid "What happens with a title that does not fit."
 msgstr ""
 
+msgid "What stands beside this colour"
+msgstr ""
+
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
 msgstr ""
 
@@ -1844,6 +1998,9 @@ msgid "When a server is opened: the 50 newest films and shows of each library, a
 msgstr ""
 
 msgid "Where the picture is, and how much room it gets."
+msgstr ""
+
+msgid "Without live TV behind the menus the screen always gets black."
 msgstr ""
 
 msgid "Without this option we just print to console."
@@ -1874,6 +2031,9 @@ msgid "automatically"
 msgstr ""
 
 msgid "beside the title"
+msgstr ""
+
+msgid "black with logo and clock"
 msgstr ""
 
 msgid "blue"
@@ -1925,6 +2085,9 @@ msgid "grey"
 msgstr ""
 
 msgid "hidden"
+msgstr ""
+
+msgid "hide the menus, live TV is seen"
 msgstr ""
 
 msgid "internet"

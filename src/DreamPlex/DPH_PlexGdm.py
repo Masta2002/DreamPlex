@@ -31,7 +31,7 @@ from time import sleep
 
 from Components.config import config
 
-from .__common__ import getBoxInformation, getMyIp, getUUID, getVersion, printl2 as printl
+from .DPH_Common import getBoxInformation, getMyIp, getUUID, getVersion, printl2 as printl
 
 
 class PlexGdm:
@@ -67,7 +67,7 @@ class PlexGdm:
 			("Version", getVersion()),
 			("Protocol", "plex"),
 			("Protocol-Version", "1"),
-			("Protocol-Capabilities", "playback, navigation"),
+			("Protocol-Capabilities", "timeline,playback,playqueues"),
 			("Device-Class", "stb")
 		))
 

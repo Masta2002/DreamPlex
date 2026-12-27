@@ -28,12 +28,13 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .__common__ import getXmlContent, printl2 as printl, runInThread
+from .DP_KeyStrip import ShowsKeys
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import getXmlContent, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 
 
-class DPS_Users(Screen, DPH_PlexScreen):
+class DPS_Users(ShowsKeys, Screen, DPH_PlexScreen):
 
 	editMode = False
 
@@ -41,8 +42,11 @@ class DPS_Users(Screen, DPH_PlexScreen):
 	# attributes of its own any more, and that answer finds this one
 	userRequest = None
 
+	footerKeys = ("exit", )
+
 	def __init__(self, session, serverID, plexInstance):
 		Screen.__init__(self, session)
+		self.initKeys()
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"], {
 			"cancel": self.cancel,
 			"red": self.redKey,

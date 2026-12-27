@@ -27,7 +27,7 @@ from Components.Language import language
 from Tools.ISO639 import LanguageCodes
 
 from . import _
-from .__common__ import isServiceAppInstalled, printl2 as printl
+from .DPH_Common import isServiceAppInstalled, printl2 as printl
 
 
 class Players:

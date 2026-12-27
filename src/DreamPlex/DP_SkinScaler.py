@@ -26,7 +26,7 @@ from shutil import rmtree
 from skin import getSkinFactor, parameters
 
 from . import __version__
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 
 
 class SkinScaler:

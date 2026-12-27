@@ -31,11 +31,12 @@ from Components.config import config, NumericalTextInput
 from Components.Label import Label, MultiColorLabel
 from Components.MenuList import MenuList
 from Components.VideoWindow import VideoWindow
+from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
 from .DP_ViewFactory import translateValues
+from .DPH_Common import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
 from .DPH_Singleton import Singleton
 
 
@@ -298,16 +299,17 @@ class DPH_MultiColorFunctions:
 				self[f"L{i}"].setForegroundColorNum(1)
 
 
-class DPH_Screen(Screen):
+class DPH_Screen(Screen, HelpableScreen):
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
+		HelpableScreen.__init__(self)
 
 		self["globalActions"] = HelpableActionMap(self, "DP_PluginCloser",
 			{
-				"stop": (self.closePlugin, ""),
+				"stop": (self.closePlugin, _("Close DreamPlex")),
 			}, -2)
 
 		self.onLayoutFinish.append(self.addNewScreen)
@@ -319,107 +321,83 @@ class DPH_Screen(Screen):
 		closePlugin(self.session)
 
 
-class DPH_Filter(NumericalTextInput):
+class DPH_Letters(NumericalTextInput):
+	"""
+	The number keys go to the next entry with that letter, twice the same key
+	means its second letter. For skinners: "number_key_popup" (Label).
+	"""
+
+	JUMP_KEYS = "1234567890abcdefghijklmnopqrstuvwxyz"
+
 	def __init__(self):
 		NumericalTextInput.__init__(self)
-
 		self["number_key_popup"] = Label()
 		self["number_key_popup"].hide()
+		actions = {str(x): (lambda digit=x: self.onDigit(digit), None) for x in range(10)}
+		actions["2"] = (actions["2"][0], _("Keys 0 to 9: next entry with this letter"))
+		self["letterActions"] = HelpableActionMap(self, "DP_FilterMenuActions", actions, -2)
+		self.setUseableChars(self.JUMP_KEYS)
 
-		self["filterActions"] = HelpableActionMap(self, "DP_FilterMenuActions",
-			{
-			"1": (self.onKey1, ""),
-			"2": (self.onKey2, ""),
-			"3": (self.onKey3, ""),
-			"4": (self.onKey4, ""),
-			"5": (self.onKey5, ""),
-			"6": (self.onKey6, ""),
-			"7": (self.onKey7, ""),
-			"8": (self.onKey8, ""),
-			"9": (self.onKey9, ""),
-			"0": (self.onKey0, ""),
-			}, -2)
+	def onDigit(self, digit):
+		self.jumpToLetter(digit)
 
-		# for number key input
-		self.setUseableChars(' 1234567890abcdefghijklmnopqrstuvwxyz')
-
-	def onKey1(self):
-		self.onNumberKey(1)
-
-	def onKey2(self):
-		self.onNumberKey(2)
-
-	def onKey3(self):
-		self.onNumberKey(3)
-
-	def onKey4(self):
-		self.onNumberKey(4)
-
-	def onKey5(self):
-		self.onNumberKey(5)
-
-	def onKey6(self):
-		self.onNumberKey(6)
-
-	def onKey7(self):
-		self.onNumberKey(7)
-
-	def onKey8(self):
-		self.onNumberKey(8)
-
-	def onKey9(self):
-		self.onNumberKey(9)
-
-	def onKey0(self):
-		self.onNumberKey(0)
-
-	def onNumberKey(self, number):
-		printl(str(number), self, "I")
-
-		key = self.getKey(number)
-		if key is not None:
-			keyvalue = key
-			if len(keyvalue) == 1:
-				self.onNumberKeyLastChar = keyvalue[0].upper()
-				self.onNumberKeyPopup(self.onNumberKeyLastChar, True)
-
-	def onNumberKeyPopup(self, value, visible):
-		if visible:
-			self["number_key_popup"].setText(value)
+	def findLetter(self, digit, names, index):
+		"""@return: the place of the next name with the letter of this key, None if there is none"""
+		target = None
+		letter = self.getKey(digit)
+		if letter:
+			letter = letter.upper()
+			self["number_key_popup"].setText(letter)
 			self["number_key_popup"].show()
-		else:
-			self["number_key_popup"].hide()
+			places = [(index + x) % len(names) for x in range(1, len(names) + 1)]
+			target = next((x for x in places if str(names[x]).upper().startswith(letter)), None)
+		return target
 
 	def timeout(self):
-		"""
-		onNumberKeyTimeout
-		"""
-
-		printl(self.onNumberKeyLastChar, self, "I")
-		self.filter()
-
-		self.onNumberKeyPopup(self.onNumberKeyLastChar, False)
+		self["number_key_popup"].hide()
 		NumericalTextInput.timeout(self)
 
-	def filter(self):
-		if self.onNumberKeyLastChar == " ":
-			self["menu"].setList(self.beforeFilterListViewList)
 
-			# we also have to reset the variable because this one is passed to player
-			self.listViewList = self.beforeFilterListViewList
-			# a new list starts at the top, the listbox would keep the old index
-			self["menu"].setIndex(0)
+class DPH_Filter(DPH_Letters):
+	"""Goes to a letter as well; in the filter mode the list shows only the entries with it."""
+
+	FILTER_KEYS = " 1234567890abcdefghijklmnopqrstuvwxyz"
+
+	filterMode = False
+
+	def onDigit(self, digit):
+		if self.filterMode:
+			self.onNumberKey(digit)
 		else:
-			# [:1], not [0]: an empty name would raise
-			matching = [x for x in self.beforeFilterListViewList if x[0][:1].upper() == self.onNumberKeyLastChar]
+			self.jumpToLetter(digit)
 
-			# with a letter no entry starts with the list stays
-			if matching:
-				self.listViewList = matching
-				self["menu"].setList(self.listViewList)
-				self["menu"].setIndex(0)
+	def jumpToLetter(self, digit):
+		index = self.findLetter(digit, [x[1].get("titleSort") or x[0] for x in self["listview"].list or []], self["listview"].getIndex() or 0)
+		if index is not None:
+			self["listview"].setIndex(index)
+			self.refresh()
 
-		self.refreshMenu()
+	def onNumberKey(self, number):
+		key = self.getKey(number)
+		if key is not None and len(key) == 1:
+			self.onNumberKeyLastChar = key.upper()
+			self["number_key_popup"].setText(self.onNumberKeyLastChar)
+			self["number_key_popup"].show()
+
+	def timeout(self):
+		if self.filterMode:
+			self.filter()
+		DPH_Letters.timeout(self)
+
+
+class DPH_LetterJump(DPH_Letters):
+	"""For the entries of "menu"."""
+
+	def jumpToLetter(self, digit):
+		index = self.findLetter(digit, [x[0] for x in self["menu"].list or []], self["menu"].getIndex() or 0)
+		if index is not None:
+			self["menu"].setIndex(index)
+			self.refreshMenu()
 
 
 class DPH_RowList(MenuList):
@@ -495,6 +473,6 @@ class DPH_StoredRows(DPH_RowList):
 				server.remove(row)
 		if values is not None:
 			if rowId is None:
-				rowId = max((int(x.get("id")) for x in rows), default=0) + 1
+				rowId = max((int(x.get("id")) for x in rows if (x.get("id") or "").isdecimal()), default=0) + 1  # a file can be written by hand
 			SubElement(server, self.ROW, {"id": str(rowId), **values})
 		writeXmlContent(tree, self.location)
