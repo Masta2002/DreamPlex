@@ -47,22 +47,10 @@ class PhotoAlbum:
 
 	def load(self):
 		"""@return: list of (text, url of an album or None, path of a photo or None)"""
-		entries = []
-		for entry in self.plexInstance.getXmlTreeFromUrlPaged(self.url):
-			title = entry.get("title") or entry.get("year") or ""
-			if entry.tag == "Directory":
-				key = entry.get("key", "")
-				url = f"{self.plexInstance.http}://{self.server}{key}" if key.startswith("/") else f"{self.url}/{key}"
-				entries.append((f"[{title}]", url, None))
-			elif entry.tag == "Photo":
-				part = entry.find("Media/Part")
-				path = part.get("key") if part is not None else entry.get("thumb")
-				if path:
-					entries.append((title, None, path))
-		return entries
+		return self.plexInstance.getPhotos(self.url)
 
 	def getPhotoUrl(self, path, width, height):
-		return self.plexInstance.photoTranscode(self.server, f"http://localhost:32400{path}", width, height)
+		return self.plexInstance.getPhotoUrl(self.server, path, width, height)
 
 	def getHeaders(self):
 		return self.plexInstance.get_hTokenForServer(self.server) or {}

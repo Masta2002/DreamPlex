@@ -38,7 +38,6 @@ from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
 from .DP_MusicCover import DPS_MusicCover
 from .DP_NewTitles import newTitles
-from .DP_PlexExtras import PlexExtras
 from .DP_ThreeD import threeD
 from .DPH_Common import printl2 as printl, runInThread
 
@@ -288,7 +287,7 @@ class PlayerExtras(ShowsOnDisplay):
 				else:
 					screen.showText(str(error))
 
-		runInThread(lambda: PlexExtras(plex).getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
+		runInThread(lambda: plex.createExtras().getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
 
 	def getExactPosition(self):
 		"""Not only whole seconds, or a line comes too late."""

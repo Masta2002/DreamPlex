@@ -92,23 +92,12 @@ class HeroBanner:
 			runInThread(lambda: self.fetch(plexInstance, address, set(hiddenSections)), lambda entries, error: self.onEntries(entries, error) if user == self.askedFor else None, screen=self.screen)
 
 	def fetch(self, plexInstance, address, hidden):
-		entries, known, limit = [], set(), self.LIMIT
 		if config.plugins.dreamplex.heroWithoutHidden.value:
-			libraries = plexInstance.getXmlTreeFromUrl(plexInstance.getContentUrl(address, "/library/sections"))
-			if not len(libraries):
+			hiddenAtServer = plexInstance.getSectionsHiddenAtServer(address)
+			if hiddenAtServer is None:
 				return []  # not known what is hidden, so nothing is shown
-			hidden = hidden | {x.get("key") for x in libraries.iter("Directory") if x.get("hidden", "0") != "0"}
-		if hidden:
-			hidden.add(None)  # a title that does not say where it is from
-			limit *= 5  # some of them are left out
-		for path, kind in (("/library/onDeck", _("Continue watching")), ("/library/recentlyAdded", _("New"))):
-			titles = plexInstance.getMixedContentFromSection(plexInstance.getContentUrl(address, path), limit=limit)[0]
-			for entry in titles:
-				key = entry[1].get("ratingKey")
-				if (entry[1].get("tagType") == "Video" or entry[1].get("type") == "season") and key not in known and entry[1].get("librarySectionID") not in hidden:
-					known.add(key)
-					entries.append((kind, entry))
-		return entries[:self.LIMIT]
+			hidden = hidden | hiddenAtServer
+		return plexInstance.getSuggestions(address, hidden, self.LIMIT)
 
 	def onEntries(self, entries, error):
 		self.timer.stop()  # it counts on the titles before

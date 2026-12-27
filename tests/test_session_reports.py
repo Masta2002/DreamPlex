@@ -16,8 +16,8 @@ no progress after the stop), that a report says what was true when it was
 MADE - the player may be on the next title by the time it leaves - and that
 the pause follows the seek state enigma2 settles on.
 
-Not ported, because here it is different: the reports are URLs the player
-builds itself and hands to doRequest(), so there is no library call to teach
+Not ported, because here it is different: the library only makes the
+report, and the player sends it, so there is no library call to teach
 about playbacks; and the key the queue tells playbacks apart by is the
 player's own, not the server's session id (see TestEveryPlaybackHasItsOwnKey).
 
@@ -58,7 +58,7 @@ RESUME_POINT = "/:/progress"  # servers from before the timeline
 WATCHED = "/:/scrobble"
 
 HANDLERS = (
-	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline", "buildTimelineUrl",
+	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
 	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative",
 )
@@ -983,13 +983,13 @@ class TestTheWiring(unittest.TestCase):
 		inTheQueue = {}
 		for name, work in self.queued():
 			for node in ast.walk(work):
-				if self._is_method_call(node, None, ("doRequest",)):
+				if self._is_method_call(node, "library", ("send",)):
 					inTheQueue[node.lineno] = name
 
 		pastTheQueue = {}
 		for method in self.methods():
 			for node in ast.walk(method):
-				if self._is_method_call(node, None, ("doRequest",)) and node.lineno not in inTheQueue:
+				if self._is_method_call(node, "library", ("send",)) and node.lineno not in inTheQueue:
 					pastTheQueue[node.lineno] = method.name
 
 		self.assertEqual(sorted(set(pastTheQueue.values())), sorted(NOT_A_REPORT),

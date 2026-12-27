@@ -266,12 +266,12 @@ class TestTheRest(unittest.TestCase):
 		def rows(name, *keys):
 			def answer(url):
 				asked.append(url)
-				return [(x, {"ratingKey": x, "server": "s:1", "key": "/k/%s" % x, "title": x, "summary": "long"}) for x in keys], {}
+				return [(x, {"ratingKey": x, "server": "s:1", "key": "/k/%s" % x, "title": x, "summary": "long"}, None, None, "http://s:1/k/%s" % x) for x in keys], {}
 			return answer
 
 		thread = syncer.BackgroundMediaSyncer("sync", helpers.make_server_config())
 		thread.plexInstance = types.SimpleNamespace(
-			getAllSections=lambda: [("Shows", 1, "showEntry", {"contentUrl": "http://s:1/library/sections/2"})], getContentUrl=lambda server, path: "http://%s%s" % (server, path),
+			getAllSections=lambda: [("Shows", 1, "showEntry", {"contentUrl": "http://s:1/library/sections/2"})], getListOfSection=lambda url, name: "%s/%s" % (url, name),
 			getShowsFromSection=rows("shows", "a", "b"), getSeasonsOfShow=rows("seasons", "c"), getEpisodesOfSeason=rows("episodes", "d", "e"))
 		thread.getSizes = lambda: set()
 		seen = []

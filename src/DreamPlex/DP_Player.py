@@ -52,7 +52,7 @@ from . import _
 from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlaybackTime, PlayerExtras
 from .DP_Players import players
-from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
+from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, getSizedUrl, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DPH_ScreenHelper import DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 
@@ -1093,8 +1093,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# lingers in the dashboard until the entry times out. Queued
 		# behind whatever report is on its way, so the server gets
 		# them in this order, and nobody waits here for the answer
-		url = self.buildTimelineUrl("stopped", currentTime, totalTime)
-		sessionReports.send(lambda: library.doRequest(url))
+		request = library.getReport("stopped", self.server, self.id, currentTime, totalTime, self.playSessionID)
+		sessionReports.send(lambda: library.send(request))
 
 	def keepTranscoderAlive(self):
 		# periodic ping: must not stall playback if the server is slow. Not
@@ -1102,16 +1102,15 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# the playback is, and one every ten seconds must never pile up in
 		# front of a stop report on a slow server
 		library = self.plexInstance  # a closed player has none any more when the thread asks for it
-		url = f"{library.http}://{self.server}/video/:/transcode/universal/ping?session={self.transcodingSession}"
-		fireAndForget(lambda: library.doRequest(url))
+		request = library.getPing(self.server, self.transcodingSession)
+		fireAndForget(lambda: library.send(request))
 
 	def stopTranscoding(self):
 		# sent while leaving playback: no answer needed, never block on it.
 		# Through the queue, so it reaches the server after the stop report
 		library = self.plexInstance
-		kind = "universal" if self.universalTranscoder else "segmented"
-		url = f"{library.http}://{self.server}/video/:/transcode/{kind}/stop?session={self.transcodingSession}"
-		sessionReports.send(lambda: library.doRequest(url))
+		request = library.getTranscodingStop(self.server, self.transcodingSession, self.universalTranscoder)
+		sessionReports.send(lambda: library.send(request))
 
 	def startAudioWatcher(self):
 		if config.plugins.dreamplex.autoLanguage.value:
@@ -1209,20 +1208,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		super().doSeekRelative(pts)
 
-	def buildTimelineUrl(self, state, currentTime, totalTime):
-		"""Timeline report the server builds its "now playing" entry from.
-
-		Without `identifier` and `X-Plex-Session-Identifier` the server still
-		moves the resume point, but it never shows the box as playing anything.
-		"""
-		url = f"{self.plexInstance.http}://{self.server}/:/timeline?containerKey=/library/sections/onDeck&identifier=com.plexapp.plugins.library"
-		url += f"&key=/library/metadata/{self.id}&ratingKey={self.id}&state={state}&time={currentTime * 1000}&duration={totalTime * 1000}"
-
-		if self.playSessionID:
-			url += f"&X-Plex-Session-Identifier={self.playSessionID}"
-
-		return url
-
 	def updateTimeline(self):
 		# decoder position when valid, own clock in transcoded HLS. The length
 		# has to come from the metadata: a transcoded HLS stream has none
@@ -1249,9 +1234,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# stutter the GUI on every tick, so it goes out in the background.
 		# Through the queue, under the key of this playback: one report
 		# at a time, in order, and none once the playback is closed
-		url = self.buildTimelineUrl(state, currentTime, totalTime)
 		library = self.plexInstance
-		sessionReports.sendProgress(self.reportsPlayback, lambda: library.doRequest(url))
+		request = library.getReport(state, self.server, self.id, currentTime, totalTime, self.playSessionID)
+		sessionReports.sendProgress(self.reportsPlayback, lambda: library.send(request))
 
 	def getPlayerState(self):
 		"""For the apps, in milliseconds. {} without a title."""
@@ -1399,8 +1384,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.ptr = None
 			self.removeTempPoster()  # that is the one of the title before
 			if url:
-				url = url.replace("&width=999&height=999", f"&width={self.width}&height={self.height}")
-				downloadToFile(url, self.whatPoster, self.plexInstance.get_hTokenForServer(data["server"]), self.onPosterLoaded, self)
+				downloadToFile(getSizedUrl(url, self.width, self.height), self.whatPoster, self.plexInstance.get_hTokenForServer(data["server"]), self.onPosterLoaded, self)
 
 	def preparePosterForExternalUsage(self):
 		self.tempPoster = "/tmp/dreamplex.jpg"  # for programs that show it on a display

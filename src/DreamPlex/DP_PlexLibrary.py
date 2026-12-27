@@ -46,6 +46,7 @@ from . import _
 from .DP_MenuEntries import getPlugin, Plugin
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
+from .DP_PlexRequests import PlexRequests
 from .DPH_Common import boxSupportsHdr, callOnMainLoop, getIpText, getMilliseconds, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printError, printl2 as printl
 from .DPH_Relay import relays
 
@@ -78,7 +79,7 @@ def videoRangeOfPart(part):
 	return ""
 
 
-class PlexLibrary:
+class PlexLibrary(PlexRequests):
 	"""The requests to a server and to plex.tv, and what their answers mean."""
 
 	# type of a library: name of the filter, plugin and row of the menu that it opens with
@@ -218,9 +219,12 @@ class PlexLibrary:
 	def getMenuOfServer(self, address):
 		"""What is not about one library: DP_ServerMenu opens it itself."""
 		menu = [(_("Search everywhere"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "search", "hasPromptTag": True})]
-		if PlexExtras(self).getAccountToken():
+		if self.createExtras().getAccountToken():
 			menu.append((_("Watchlist"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "watchlist"}))
 		return menu
+
+	def createExtras(self):
+		return PlexExtras(self)
 
 	def getServerSectionPaths(self):
 		sectionpaths = []

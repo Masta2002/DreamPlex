@@ -143,6 +143,13 @@ def printError(error, parent=None):
 		print(f"[DreamPlex] E  {text}")
 
 
+def getSizedUrl(url, width, height):
+	"""
+	@param url: of a picture as the lists have it, with 999 as its size
+	"""
+	return url.replace("idth=999&", f"idth={width}&").replace("eight=999", f"eight={height}")
+
+
 def getMilliseconds(begin):
 	"""@param begin: monotonic() at the start"""
 	return f"{(monotonic() - begin) * 1000:.0f} ms"

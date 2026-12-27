@@ -412,8 +412,7 @@ class TestTheKeys(_View):
 
 	def test_the_music_of_a_show_ends_with_the_library(self):
 		screen = self.open([row("1", "Alien", theme="/theme/1"), row("2", "Bones")], base=DPS_ViewShows)
-		self.plex.http = "http"
-		self.plex.get_aTokenForServer.return_value = None
+		self.plex.getThemeUrl.return_value = "http://server/theme/1"
 		screen.refresh()
 		screen.playTheme()  # the timer
 		screen["listview"].setIndex(1)

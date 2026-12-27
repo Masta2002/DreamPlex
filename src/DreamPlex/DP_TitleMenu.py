@@ -24,7 +24,6 @@ from Screens.MessageBox import MessageBox
 from . import _
 from .DP_Memory import libraryMemory
 from .DP_Players import players
-from .DP_PlexExtras import PlexExtras
 from .DPH_Common import runInThread
 from .DPH_Singleton import Singleton
 
@@ -46,7 +45,7 @@ class TitleFunctions:
 			functions.append((_("Rate"), lambda: self.askForRating(entry)))
 			if data.get("tagType") == "Video":
 				functions.append((_("Search subtitles online"), lambda: self.searchSubtitles(entry)))
-		extras = PlexExtras(Singleton().getPlexInstance())
+		extras = Singleton().getPlexInstance().createExtras()
 		if extras.getAccountToken() and (extras.getGuid(data) or data.get("tagType") == "Online"):
 			functions.append((_("Watchlist: put on it or take off"), lambda: self.changeWatchlist(entry)))
 		return functions
@@ -61,7 +60,7 @@ class TitleFunctions:
 
 	def askExtras(self, work, onDone):
 		"""
-		@param work: callable(PlexExtras) for the thread
+		@param work: callable(extras of the library) for the thread
 		@param onDone: callable(result), not called after an error or with something else on the screen
 		"""
 		plexInstance = Singleton().getPlexInstance()
@@ -81,7 +80,7 @@ class TitleFunctions:
 
 		plexInstance.lastError = None
 		self.setTitle(_("Loading..."))
-		runInThread(lambda: work(PlexExtras(plexInstance)), onAnswer, screen=self)
+		runInThread(lambda: work(plexInstance.createExtras()), onAnswer, screen=self)
 
 	# rating
 

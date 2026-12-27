@@ -57,7 +57,7 @@ from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
 from .DP_Wall import similarTitles
 from .DP_YouTube import YouTubeTrailer
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSizedUrl, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
@@ -529,10 +529,8 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 		if choice is not None:
 			plexInstance = self.plexInstance
-			address = f"{plexInstance.http}://{self.server}"
-			ratingKey = choice[3]
-			# cloud-hosted extras come with an absolute URL already
-			url = str(choice[2]) if str(choice[2]).startswith("http") else f"{address}{choice[2]}"
+			server, ratingKey = self.server, choice[3]
+			url = plexInstance.getAddress(server, str(choice[2]))
 
 			def onTitle(library, error):
 				if not self.execing:  # something else was opened meanwhile
@@ -546,7 +544,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 					printl(f"could not load the extra: {error}", self, "W")
 					self.session.open(MessageBox, _("No extras found ...\n\nPress exit to return."), MessageBox.TYPE_INFO)
 
-			runInThread(lambda: plexInstance.getMoviesFromSection(f"{address}/library/metadata/{ratingKey}"), onTitle, screen=self)
+			runInThread(lambda: plexInstance.getTitle(server, ratingKey), onTitle, screen=self)
 
 	def myCallback(self, stillPlaying):
 		if stillPlaying[0]:  # Bool
@@ -584,12 +582,12 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 				return
 
 			plexInstance = Singleton().getPlexInstance()
-			url = f"{plexInstance.http}://{entryData['server']}/library/metadata/{entryData['ratingKey']}"
+			server, ratingKey = entryData["server"], entryData["ratingKey"]
 
 			# fetch off the main loop, then patch the row in the callback. The
 			# callback gets the row's dict, not its index: by the time the answer
 			# arrives a letter filter may have changed which row sits there.
-			runInThread(lambda: plexInstance.getMoviesFromSection(url),
+			runInThread(lambda: plexInstance.getTitle(server, ratingKey),
 					lambda result, error: self.applyRefreshedViewState(entryData, result, error), screen=self)
 
 		except Exception as e:
@@ -1638,15 +1636,15 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 	def sendWatchState(self, isWatched):
 		"""Tells the server and returns the selected row with its new icon."""
 		currentSelection = self["listview"].getCurrent()
-		url = self.seenUrl if isWatched else self.unseenUrl
-		if currentSelection is None or not url:
+		request = self.seenUrl if isWatched else self.unseenUrl
+		if currentSelection is None or not request:
 			return None
 
 		self.forceUpdate = True
 		self.watchStateChanged = True
 
 		# in the background, the icon does not wait for the answer
-		fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+		fireAndForget(lambda: Singleton().getPlexInstance().send(request))
 
 		myList = list(currentSelection)
 		myList[3] = self.seenPic if isWatched else self.unseenPic
@@ -1664,7 +1662,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 		if not self.isFolder:
 			# the server rescans asynchronously anyway, we do not wait for it
-			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
+			fireAndForget(lambda request=self.refreshUrl: Singleton().getPlexInstance().send(request))
 			ratingKeys = [x[1]["ratingKey"] for x in self.beforeFilterListViewList if "ratingKey" in x[1]]
 			storedFiles = StoredFiles(self.mediaPath, config.plugins.dreamplex.cachefolderpath.value)
 			runInThread(lambda: storedFiles.forgetTitles(self.image_prefix, ratingKeys), lambda failed, error: self.getViewListData(), screen=self)
@@ -1702,9 +1700,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		theme = self.details.get("theme")
 		if theme and theme != self.lastPlayedTheme and self.execing:
 			printl(f"theme: {theme}", self, "D")
-			plexInstance = Singleton().getPlexInstance()
-			server = self.details["server"]
-			url = f"{plexInstance.http}://{server}{theme}{plexInstance.get_aTokenForServer(server) or ''}"
+			url = Singleton().getPlexInstance().getThemeUrl(self.details)
 			self.session.nav.stopService()
 			self.session.nav.playService(eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}"))
 			self.themeMusicIsRunning = True
@@ -1764,7 +1760,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 				onLoaded(name, error)
 
 		if details.get(key):
-			url = details[key].replace("&width=999&height=999", f"&width={width}&height={height}")
+			url = getSizedUrl(details[key], width, height)
 			printl(f"download url: {url}", self, "D")
 			# an unknown server has no token
 			downloadToFile(url, target, self.plexInstance.get_hTokenForServer(details["server"]), onDone, self)

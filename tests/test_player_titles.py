@@ -15,6 +15,7 @@ import helpers  # noqa: E402
 helpers.setup_environment()
 
 import DreamPlex.DP_Players as playersModule  # noqa: E402
+from DreamPlex.DPH_Common import getSizedUrl  # noqa: E402
 import test_session_reports as reports  # noqa: E402
 
 HANDLERS = (
@@ -228,7 +229,7 @@ class TestTheCover(TitlesCase):
 		TitlesCase.setUp(self)
 		self.loads, self.shown = [], []
 		self.scope.update({
-			"fileExists": lambda path: False, "join": os.path.join,
+			"fileExists": lambda path: False, "join": os.path.join, "getSizedUrl": getSizedUrl,
 			"downloadToFile": lambda url, target, header, onDone, screen: self.loads.append((url, target)),
 			"config": type("config", (), {"plugins": type("p", (), {"dreamplex": type("d", (), {"mediafolderpath": Switch("/m/"), "lcd4linux": Switch(False)})})}),
 		})

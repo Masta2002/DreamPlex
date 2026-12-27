@@ -430,16 +430,15 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 		# a copy: the row of the menu is there for the next search
 		searchEntry = dict(entryData)
 		# an address with a blank or an accent in it is not even sent
-		searchEntry["contentUrl"] += f"&query={quote(searchString, safe='')}"
+		searchEntry["contentUrl"] = self.plexInstance.addSearch(searchEntry["contentUrl"], quote(searchString, safe=""))
 		printl(f"searchUrl: {searchEntry['contentUrl']}", self, "D")
 
 		self.executeSelectedEntry(searchEntry)
 
 	def openSpecial(self, entryData, text=""):
 		"""Titles of all libraries of the server."""
-		from .DP_PlexExtras import PlexExtras
 		from .DP_Wall import DPS_PosterWall
-		extras = PlexExtras(self.plexInstance)
+		extras = self.plexInstance.createExtras()
 		if entryData["special"] == "search":
 			title, load = f"{_('Search everywhere')}: {text}", lambda: extras.search(entryData["address"], text)
 		else:
