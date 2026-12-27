@@ -36,6 +36,11 @@
   </screen>
   <!--DPS_MainMenu -->
   <screen name="DPS_MainMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="46,130" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" enableWrapAround="1">
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 32)], "itemHeight": 60, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#38000000" />
     <widget source="Title" render="Label" position="62,40" size="600,70" zPosition="4" font="PlexiLight; 46" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <eLabel position="62,112" size="596,1" zPosition="1" backgroundColor="grey" />
@@ -69,11 +74,6 @@
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_info.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
       <convert type="MenuEntryCompare">aboutEntry</convert>
       <convert type="ConditionalShowHide" />
-    </widget>
-    <widget source="menu" render="Listbox" position="46,130" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" enableWrapAround="1">
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 32)], "itemHeight": 60, "scrollbarMode": "showNever"}
-      </convert>
     </widget>
     <eLabel position="1480,496" size="410,260" zPosition="-1" backgroundColor="#38000000" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/logo.png" position="1573,514" size="225,225" zPosition="1" alphatest="blend" />
@@ -260,6 +260,11 @@
   </screen>
   <!--DPS_ServerMenu -->
   <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="46,130" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#38000000" />
     <widget source="Title" render="Label" position="62,40" size="600,70" zPosition="4" font="PlexiLight; 46" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <eLabel position="62,112" size="596,1" zPosition="1" backgroundColor="grey" />
@@ -297,11 +302,6 @@
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/dreamplex.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
       <convert type="MenuEntryCompare">serverFilter</convert>
       <convert type="ConditionalShowHide" />
-    </widget>
-    <widget source="menu" render="Listbox" position="46,130" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" >
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
-      </convert>
     </widget>
     <widget name="text_HomeUserLabel" position="62,948" size="200,34" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="267,948" size="230,34" zPosition="5" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />

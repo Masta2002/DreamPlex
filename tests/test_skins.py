@@ -85,6 +85,16 @@ class TestSkins(unittest.TestCase):
 			overlap = [min(output[x + 2], progress[x + 2]) - max(output[x], progress[x]) for x in (0, 1)]
 			self.assertLessEqual(min(overlap), 1, name)  # 1: from rounding
 
+	def testTheListComesBeforeItsPictures(self):
+		"""The first widget of a source is the one that enigma2 asks for the chosen entry, OK did nothing with a picture there."""
+		for name, skin in self.eachSkin():
+			for screen in skin.iter("screen"):
+				renderers = {}
+				for widget in screen.iter("widget"):
+					renderers.setdefault(widget.get("source"), []).append(widget.get("render"))
+				wrong = [x for x, y in renderers.items() if x and "Listbox" in y and y[0] != "Listbox"]
+				self.assertEqual(wrong, [], f"{name} {screen.get('name')}")
+
 	def testEachWidgetHasItsComponent(self):
 		"""One without it is an error in the log of the box, one with a wrong name is a missing key."""
 		classes = {}

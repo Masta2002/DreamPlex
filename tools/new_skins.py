@@ -279,7 +279,8 @@ class Glass:
 	def make(self):
 		skin = read("default_FHD", "skin.xml")
 		old = reCompile(r'<screen name="DPS_ViewBackdrop".*?</screen>', DOTALL).search(skin)[0]
-		main, server = self.getMenus()
+		# the list first: what enigma2 connects first is asked for the chosen entry
+		main, server = (sorted(x, key=lambda x: 'render="Listbox"' not in x) for x in self.getMenus())
 		skin = replaceScreen(replaceScreen(skin, "DPS_MainMenu", "\n".join(main)), "DPS_ServerMenu", "\n".join(server))
 		for name, body in zip(("DPS_ViewList", "DPS_ViewBackdrop"), self.getViews(old)):
 			skin = replaceScreen(skin, name, body, "background-pig")

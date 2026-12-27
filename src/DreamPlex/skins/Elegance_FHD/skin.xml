@@ -36,6 +36,11 @@
   </screen>
   <!--DPS_MainMenu -->
   <screen name="DPS_MainMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="36,126" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="bernstein" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_list.svg" enableWrapAround="1">
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 33)], "itemHeight": 60, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="0,0" size="1920,1080" zPosition="-3" backgroundColor="#00000000" />
     <widget source="Title" render="Label" position="48,14" size="1100,54" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <eLabel position="48,74" size="1842,1" zPosition="1" backgroundColor="#0000b6fc" />
@@ -46,11 +51,6 @@
       <convert type="ClockToText">Format:%A, %d. %B</convert>
     </widget>
     <eLabel position="700,110" size="1,930" zPosition="1" backgroundColor="#00303438" />
-    <widget source="menu" render="Listbox" position="36,126" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="bernstein" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_list.svg" enableWrapAround="1">
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 33)], "itemHeight": 60, "scrollbarMode": "showNever"}
-      </convert>
-    </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/dreamplex.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">serverEntry</convert>
       <convert type="ConditionalShowHide" />
@@ -254,6 +254,11 @@
   </screen>
   <!--DPS_ServerMenu -->
   <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="36,126" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="bernstein" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="0,0" size="1920,1080" zPosition="-3" backgroundColor="#00000000" />
     <widget source="Title" render="Label" position="48,14" size="1100,54" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <eLabel position="48,74" size="1842,1" zPosition="1" backgroundColor="#0000b6fc" />
@@ -264,11 +269,6 @@
       <convert type="ClockToText">Format:%A, %d. %B</convert>
     </widget>
     <eLabel position="700,110" size="1,930" zPosition="1" backgroundColor="#00303438" />
-    <widget source="menu" render="Listbox" position="36,126" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="bernstein" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/focus_list.svg" >
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
-      </convert>
-    </widget>
     <widget name="text_HomeUserLabel" position="52,948" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="257,948" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_green" position="52,990" size="30,40" zPosition="5" alphatest="blend" />

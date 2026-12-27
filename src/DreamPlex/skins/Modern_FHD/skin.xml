@@ -36,6 +36,11 @@
   </screen>
   <!--DPS_MainMenu -->
   <screen name="DPS_MainMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="36,126" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/focus_list.svg" enableWrapAround="1">
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 33)], "itemHeight": 60, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/background2.png" position="0,0" size="1920,1080" zPosition="-3"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_strip.svg" position="30,14" size="1860,62" zPosition="-1" alphatest="blend" />
     <widget source="Title" render="Label" position="56,16" size="1100,58" zPosition="4" font="OpenSans; 30" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
@@ -47,11 +52,6 @@
     </widget>
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_menu.svg" position="30,92" size="640,960" zPosition="-1" alphatest="blend" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_stage.svg" position="700,92" size="1190,560" zPosition="-1" alphatest="blend" />
-    <widget source="menu" render="Listbox" position="36,126" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/focus_list.svg" enableWrapAround="1">
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 33)], "itemHeight": 60, "scrollbarMode": "showNever"}
-      </convert>
-    </widget>
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/dreamplex.svg" zPosition="3" position="1055,132" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">serverEntry</convert>
       <convert type="ConditionalShowHide" />
@@ -255,6 +255,11 @@
   </screen>
   <!--DPS_ServerMenu -->
   <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="36,126" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/focus_server.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/background2.png" position="0,0" size="1920,1080" zPosition="-3"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_strip.svg" position="30,14" size="1860,62" zPosition="-1" alphatest="blend" />
     <widget source="Title" render="Label" position="56,16" size="1100,58" zPosition="4" font="OpenSans; 30" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
@@ -266,11 +271,6 @@
     </widget>
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_menu.svg" position="30,92" size="640,960" zPosition="-1" alphatest="blend" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/panel_stage.svg" position="700,92" size="1190,560" zPosition="-1" alphatest="blend" />
-    <widget source="menu" render="Listbox" position="36,126" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Modern_FHD/images/focus_server.svg" >
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
-      </convert>
-    </widget>
     <widget name="text_HomeUserLabel" position="52,948" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="257,948" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_green" position="52,990" size="30,40" zPosition="5" alphatest="blend" />

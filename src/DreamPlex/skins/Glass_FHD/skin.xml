@@ -36,6 +36,11 @@
   </screen>
   <!--DPS_MainMenu -->
   <screen name="DPS_MainMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="46,120" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_list.svg" enableWrapAround="1">
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 32)], "itemHeight": 60, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#40080c10" />
     <eLabel position="40,30" size="640,2" zPosition="0" backgroundColor="#0050606a" />
     <eLabel position="40,1048" size="640,2" zPosition="0" backgroundColor="#0050606a" />
@@ -58,11 +63,6 @@
     </widget>
     <widget source="global.CurrentTime" render="Label" position="1726,70" size="156,34" zPosition="4" font="OpenSans; 22" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1">
       <convert type="ClockToText">Format:%d.%m.%Y</convert>
-    </widget>
-    <widget source="menu" render="Listbox" position="46,120" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_list.svg" enableWrapAround="1">
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 32)], "itemHeight": 60, "scrollbarMode": "showNever"}
-      </convert>
     </widget>
   </screen>
   <!-- DPS_About -->
@@ -247,6 +247,11 @@
   </screen>
   <!--DPS_ServerMenu -->
   <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <widget source="menu" render="Listbox" position="46,120" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
     <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#40080c10" />
     <eLabel position="40,30" size="640,2" zPosition="0" backgroundColor="#0050606a" />
     <eLabel position="40,1048" size="640,2" zPosition="0" backgroundColor="#0050606a" />
@@ -269,11 +274,6 @@
     </widget>
     <widget source="global.CurrentTime" render="Label" position="1726,70" size="156,34" zPosition="4" font="OpenSans; 22" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1">
       <convert type="ClockToText">Format:%d.%m.%Y</convert>
-    </widget>
-    <widget source="menu" render="Listbox" position="46,120" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Glass_FHD/images/focus_list.svg" >
-      <convert type="TemplatedMultiContent">
-        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
-      </convert>
     </widget>
     <widget name="text_HomeUserLabel" position="62,948" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="267,948" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
