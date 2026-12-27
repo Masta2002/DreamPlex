@@ -117,6 +117,17 @@ class TestEachSkin(unittest.TestCase):
 			with mock.patch.object(look.skinLook, "selected", selected):
 				self.assertEqual(menu.menuLeft.getBar()[0] == "#0026292c", isGrey, selected)
 
+	def test_a_menu_with_the_tv_starts_it(self):
+		for name in sorted(os.listdir(SKINS)):
+			skin, params = [ElementTree.parse(os.path.join(SKINS, name, x)).getroot() for x in ("skin.xml", "params")]
+			for screen, key in (("DPS_MainMenu", "main_menu"), ("DPS_ServerMenu", "server_menu")):
+				widget = next((x for x in skin.iter("screen") if x.get("name") == screen)).find("widget[@name='miniTv']")
+				settings = next(x for x in params.iter("screen") if x.get("name") == key)
+				self.assertEqual(settings.get("miniTv"), str(widget is not None), (name, key))
+				if widget is not None:
+					width = int(widget.get("size").split(",")[0])
+					self.assertLessEqual(abs(width - int(settings.get("width"))), 2, (name, key))
+
 	def test_no_half_line(self):
 		size = mock.Mock()
 		size.width.return_value, size.height.return_value = 1220, 100

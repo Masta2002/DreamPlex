@@ -8,7 +8,7 @@
 
 	<!-- SCREEN OPTIONS -->
 	<!-- if miniTv = False you can delete height and width -->
-	<screen name="main_menu" miniTv="False" />
+	<screen name="main_menu" miniTv="True" height="460" width="816" />
 	<screen name="server_menu" miniTv="False" />
 	<screen name="syncer" miniTv="True" height="460" width="816" />
     <!-- we use height and width for the poster size here -->
