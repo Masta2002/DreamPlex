@@ -47,11 +47,343 @@ V 3.0
 * number of watched episodes in the lists of shows, the setting had no effect before
 * texts of the skins can be translated
 * pictures a third smaller, unused ones removed
+* new translations: Italian, Polish, Finnish, Dutch; German complete, Danish of 2015 restored
+* the player shows the right time in a pause and while the server converts, with chapter marks in the bar
+* a stop shortly after resuming a converted title no longer loses the resume point
 
-V 2.2.0
+V 2.3.2 to 2.3.28 (2026-07-14 to 2026-12-21)
+==========
+* versions of the fork of jrodzar, all of them are part of 3.0
+* libraries of current Plex servers open again, the filter menu (all, unwatched, genre ...) is made by the plugin
+* shared libraries of plex.tv open again
+* transcoding works with Python 3, optional HEVC output with its own quality levels
+* new setting per server: access token, for servers without a sign in to plex.tv
+* very large libraries are loaded in parts
+* choice of the version if a title has more than one, HDR10, HLG and Dolby Vision are named, SDR comes first if the receiver or the TV shows no HDR
+* playback is reported to the server all the time, also when transcoding and in a pause, and shows up in its dashboard
+* resume and seeking repaired for transcoded titles, a stop during a pause keeps the position
+* a title is no longer marked as watched when it was not watched
+* external forced subtitles start by themselves in every language, not only in English
+* watched marks change right after the playback, trailers of the server play again
+* the GUI no longer freezes while data is loaded, at Wake on LAN, at the search for servers and at the sign in to plex.tv
+* spinner and hint while something is loaded
+* plex.tv or a server out of reach gives a message, not a crash
+* starts with Python 3.14, an error in the plugin no longer keeps enigma2 from booting
+* the audio key in the player no longer crashes on openATV 7.6 and later
+* going back a level no longer plays the wrong title
+* letter filter: keeps the watched marks, the red key brings back the whole list, a letter without a match no longer empties it
+* a list plays in the playback mode it shows
+* tells which package is missing if GStreamer has no video sink
+* settings of a server: closed without the pin, can be changed with only a token stored, a server set up by name is asked itself if it is online
+* Plex Home and playback started by the app: messages instead of crashes or nothing at all
+* default skin: menu of a server as a vertical list, plot of a movie visible again, rating stars filled
+* new icons for 4K, HEVC, AV1, VP9, EAC3, AAC and OPUS
+* Spanish translation reworked, many texts can be translated now
+
+V 2.3.0, later changes (2022-01-27 to 2026-07-25)
+==========
+* no version number of their own
+* fixed crashes in the main menu and in the menu of a server
+* fixed a missing sign in header in the requests to the server
+* default FHD skin updated by stein17
+* fixed and improved subtitles (direct local, forced)
+* no longer needs boxbranding
+* fixed an import that no longer exists in Python 3.14
+
+V 2.3.0 (2022-01-26)
+==========
+* new skin BlueMod by stein17 (HD and FHD)
+* default HD skin improved
+* menu navigation improved
+* fixed plex.tv and the playback
+* fixed the search for Plex servers in the network
+* improved folder mappings (local / remote)
+* fixed wrong or missing backdrops of episodes
+* fixed several crashes (red key, transcoding, missing token, posters)
+* fixes for images with Python 2
+
+V 2.2.0 (2021-11-06)
 ==========
 * PEP8
 * Python3 compat fixes
 * remove update
 * remove dreambox specific functions
 * rename myplex to plex.tv
+* fixed restoring live tv when live tv is shown in the views
+* new Spanish translation, German and French translation improved
+* precompiled libraries removed
+
+V 2.1.4 to 2.1.6 (2020-10-27 to 2021-02-19)
+==========
+* versions of a separate fork for DreamOS (OE 2.5), taken over with 2.2.0
+* 2.1.4: fixes for OE 2.5, dependencies added to the package
+* 2.1.5: fixed a restart of the receiver after resuming a title
+* 2.1.6: resolution 4K is recognized
+
+V 2.1.3 (2015-04-03)
+==========
+* fixed resuming live tv
+
+V 2.1.2 (2015-03-29)
+==========
+* fixed a crash when there is no ip address
+
+V 2.1.1 (2015-03-22)
+==========
+* possible fix for restoring live tv
+
+V 2.1.0 (2015-03-17)
+==========
+* stable version of the betas below: remote player, home users, FHD skin, subtitles and mapping helper for direct local, DM7080
+* new since beta54: fixed a crash in the player
+
+V 2.1.0-beta33 to beta54 (2015-02-01 to 2015-03-15)
+==========
+* filter in the menu of a server with the number keys
+* new default skin in FHD, thx to iamwar, HD and FHD are switched automatically to fit the skin of the receiver
+* icons for sound channels, thx to iamwar, new picons, thx to maggy
+* mapping helper for direct local: finds the folder of a title and sets up the mapping (blue key, function level 3)
+* servers of myPlex can be summarized
+* refresh of the library for all types of content
+* cache is deleted when the ip of a server changes, or by hand in the system check
+* audio menu can be opened without an audio key
+* several fixes for subtitles (OpenPLi, automatic selection, language of any length)
+* fixed remote player with music
+* fixed resume and progress, more time for hard disks to spin up
+* fixed backdrop videos for movies and shows
+* updates come from SourceForge
+* new Danish translation
+
+V 2.1.0-beta17 to beta32 (2014-10-12 to 2015-01-30)
+==========
+* Plex Home users with pin (with myPlex or local authentication)
+* subtitles in direct local mode, option for forced subtitles
+* works on the DM7080 and OE 2.2, package as deb
+* transcoder stays alive during a pause
+* new setting for what the exit key does in the player
+* option: search while playing
+* remote player sends its progress to the app, more commands, fixed resume
+* fixed trailers with Plex Pass
+* fixed restoring live tv
+* fixed a boot loop when python-imaging is missing
+* removed the option to show the infobar when the buffer is empty, it did not work
+* new French translation
+
+V 2.1.0-beta1 to beta16 (2014-09-12 to 2014-10-07)
+==========
+* new remote player: Plex apps and Plex web can start and control the playback, also with DreamPlex closed or the receiver in standby
+* trailers and other extras (Plex Pass or YouTube)
+* end time of the title in the player
+* posters and backdrops in Full HD if the skin asks for it
+* skins: global colors, mini tv can be turned off, screen for LCD displays, default skin as fallback if a skin is broken
+* ok key shows and hides the infobar
+* fixed several crashes, for example without internet or network
+* can be built with bitbake
+
+V 2.0.3 (2014-09-12)
+==========
+* more time for requests, so that hard disks can spin up
+
+V 2.0.2 (2014-09-11)
+==========
+* works again on images with Python 2.6
+
+V 2.0.1 (2014-09-11)
+==========
+* added the missing dependencies pyopenssl and textutils
+
+V 2.0.0 (2014-09-10)
+==========
+* large parts rewritten, faster
+* new default skin (big thx to IPMAN), skins for 1.x do not fit any more
+* music libraries, play all
+* media sync: downloads the pictures of a server in advance
+* renderer: makes videos out of the backdrops
+* live tv as small picture in the menus and views, or instead of the backdrops
+* color keys with several levels of functions
+* playback mode, resume and play all can be switched in the view
+* on deck and new of all libraries in the menu of a server
+* poster in the player, technical details in the view
+* filter with the number keys can be active from the start
+* delete the stored pictures of a title
+* https without curl
+* fixed watched marks, Wake on LAN, direct local, themes and many crashes
+* new French translation, German translation updated
+
+V 1.09.8 (2014-02-22)
+==========
+* removed a wrong folder from the skins of the package
+
+V 1.09.7 (2014-02-01)
+==========
+* a title played to the end is marked as watched
+* fixed progress reports that went on after the playback
+* error messages say more and close by themselves
+* fixed Wake on LAN
+
+V 1.09.6 (2014-02-01)
+==========
+* added local authentication
+* fixed watched marks
+* fixed messages of Wake on LAN
+* fixed gs
+
+V 1.09.5 (2014-01-28)
+==========
+* fixed update function
+* fixed fastScroll
+* fixed audio selection
+* fixed playback and live tv with backdrop videos
+* fixed seen/unseen marks
+* more information in error messages
+
+V 1.09.4 (2014-01-26)
+==========
+* fixed division by zero in the player
+* possible fixes for audio selection, restoring live tv and a gs on OE 1.6
+* German translation updated
+
+V 1.09.3 (2014-01-05)
+==========
+* new German and Czech translation
+
+V 1.09.2 (2013-12-30)
+==========
+* fixed playback in onDeck
+* fixed gs when selecting movies by genre
+* fixed cache with an active filter
+* more views and season information for onDeck
+
+V 1.09.1 (2013-12-27)
+==========
+* fixed missing pictures in onDeck and recently added
+* more information about the server for myPlex connections
+* fixed sorting when returning to movies and tv shows
+* seen/unseen icons are loaded only once
+* possible fix for a gs after installing
+
+V 1.09 (2013-12-04)
+==========
+* multiview: the skin describes its views itself, with views of their own for sub levels
+* backdrops as still picture videos (option)
+* faster scrolling
+* icons in the menus
+* partially seen shows are marked
+* fixed stored default view
+* fixed next / previous page
+* fixed the stop key while a recording is running
+* several bugfixes
+
+V 1.08.3 (2013-11-10)
+==========
+* fixed page navigation
+
+V 1.08.2 (2013-11-05)
+==========
+* no changes in the functions
+
+V 1.08.1 (2013-10-29)
+==========
+* fixed gs in the filter section with folders
+
+V 1.08 (2013-10-26)
+==========
+* more than one skin possible, new skin Plexi by IPMAN, additional skins have their own repositories now
+* servers can be opened automatically at the start and turned off
+* option: turn off the picture cache
+* option: show infobar when the buffer is empty
+* progress is reported in direct local mode and for more than one user
+* fixed audio and subtitle selection
+* fixed mark as watched / unwatched in the menu
+* fixed gs with damaged or missing pictures
+* fixed servers found by discovery that were not saved
+* lots of clean ups
+
+V 1.07 (2013-09-29)
+==========
+* cache for the data of the libraries
+* refresh of a section with the menu key
+* help texts in the settings
+* new path selector
+* update function: checks at the start (option), stable or beta versions
+* new versions of the skins MetrixHD and PlatinumHD
+* fixed seeking
+* fixed selection if a title has more than one part or version
+
+V 1.06 (2013-09-24)
+==========
+* fixed #56: theme stops playing on leave
+* uses the universal transcoder of the Plex server
+* audio and subtitle selection for transcoded titles
+* search for servers in the network
+* playback progress by the timeline of Plex 0.9.8
+* new handling of tokens, several myPlex connections
+* title of the movie or episode on the display of the receiver
+* exit only hides the infobar, it does not end the playback
+* fixed resume
+
+V 1.05 (2013-06-29)
+==========
+* fixed direct play location check for windows server
+* added some code to prevent misconfiguration in direct play ( slashes and backslashes)
+* fixed order (plex defaults are untouched now :-)
+* fixed newest and recently added in tv shows
+* fixed gs when option live tv is enabled
+* fixed streamed mode (buffer drained)
+* fixed update function
+* fixed media selection if more than one version is available
+* fixed yellow button toggle name direct local mode
+* added font details to xml for skinners
+* several clean ups
+
+V 1.04a (2013-05-23, bugfix release)
+==========
+* fixed gs in tvshow section
+
+V 1.04 (2013-05-21)
+==========
+* fixed direct local with UNC path
+* fixed direct local for plex on windows
+* new choicebox if there is more than one version of the media in plex
+* new function show location of file => menu key
+* new views (long list and backdroplist) thx to tobi79ac for skinning :-) => blue key
+* complete new mapping handler for direct local
+* new show seen/unseen count for tvshows
+* several bugfixes
+* new update location => bintray
+
+V 1.03 (2013-03-19)
+==========
+* UI tweaks
+* added Help
+* added About
+* fixed when live tv stop is disabled
+
+V 1.02 (2013-03-18)
+==========
+* added update function
+* fixed navigation in tvshows
+* removed buffer settings (didnt work)
+* fixed quality issue playback mode "transcoded"
+* options show up only when needed according to other options
+* direct local mode is now also available for plex on windows
+* added logrotator to have log even after greenscreen
+* several bugfixes and tweaks
+
+V 1.01
+==========
+* added fastScroll feature
+* fixed onDeck and recentlyViewed in TvShows
+* added option: stop live tv on startup
+* added option: summarize Sections
+* implemented media menu
+* new feature media menu => mark as watched, unwatched and refresh library section
+* small skin tweaks
+* little bugfixes
+
+V 1.00
+==========
+* new hd skin (big thx to IPMAN)
+* removed sd and xd skin for now
+* tons of bugfixes
+* another tons of bugfixes
