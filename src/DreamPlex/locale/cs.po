@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:07+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -11,6 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Poedit 1.5.7\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
@@ -18,7 +19,7 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " > Access Token (optional)"
-msgstr ""
+msgstr " > Access Token (volitelné)"
 
 msgid " > Autostart"
 msgstr " > Autostart"
@@ -27,7 +28,7 @@ msgid " > Connection Type"
 msgstr " > Typ připojení"
 
 msgid " > Local Authentication"
-msgstr ""
+msgstr " > Místní přihlášení"
 
 msgid " > Name"
 msgstr " > Jméno"
@@ -36,37 +37,37 @@ msgid " > Playback Type"
 msgstr " > Typ přehrávání"
 
 msgid " > Secure connection (https)"
-msgstr ""
+msgstr " > Zabezpečené připojení (https)"
 
 msgid " > State"
 msgstr " > Stav"
 
 msgid " > Sync Movies Media"
-msgstr ""
+msgstr " > Synchronizovat filmy"
 
 msgid " > Sync Music Media"
-msgstr ""
+msgstr " > Synchronizovat hudbu"
 
 msgid " > Sync Shows Media"
-msgstr ""
+msgstr " > Synchronizovat seriály"
 
 msgid " > Trailer"
-msgstr ""
+msgstr " > Trailer"
 
 msgid " > Use Wake on Lan (WoL)"
-msgstr " > Použít Vzdálené spouštění pořítače (WoL)"
+msgstr " > Použít vzdálené spouštění počítače (WoL)"
 
 msgid " >> Ask for the user at the start"
-msgstr ""
+msgstr " >> Při startu se zeptat na uživatele"
 
 msgid " >> Convert DTS and TrueHD sound to AC3"
-msgstr ""
+msgstr " >> Převádět zvuk DTS a TrueHD na AC3"
 
 msgid " >> DNS"
 msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
-msgstr ""
+msgstr " >> Přejmenovat titulky v režimu Direct Local"
 
 msgid " >> IP"
 msgstr " >> IP"
@@ -81,19 +82,19 @@ msgid " >> Segmentsize in seconds"
 msgstr " >> Velikost segmentu v sekundách"
 
 msgid " >> Settings Pincode"
-msgstr ""
+msgstr " >> PIN pro nastavení"
 
 msgid " >> Target subtitle language"
-msgstr ""
+msgstr " >> Jazyk titulků"
 
 msgid " >> Transcoding quality"
 msgstr " >> Kvalita transkodování"
 
 msgid " >> Transcoding video codec"
-msgstr ""
+msgstr " >> Videokodek pro transkodování"
 
 msgid " >> Use Settings Protection"
-msgstr ""
+msgstr " >> Chránit nastavení PINem"
 
 msgid " >> Use universal Transcoder"
 msgstr " >> Použít univerzální Transkodér"
@@ -102,19 +103,19 @@ msgid " >> Wait for server delay (max 180 seconds) only for WoL"
 msgstr " >> Doba čekání na probuzení (max. 180 sekund) jen pro WoL"
 
 msgid " >> plex.tv Home Users"
-msgstr ""
+msgstr " >> Uživatelé plex.tv Home"
 
 msgid " >> plex.tv Password"
 msgstr " >> plex.tv Heslo"
 
 msgid " >> plex.tv Pin Protection"
-msgstr ""
+msgstr " >> plex.tv Ochrana PINem"
 
 msgid " >> plex.tv Pincode"
-msgstr ""
+msgstr " >> plex.tv PIN"
 
 msgid " >> plex.tv Token"
-msgstr "plex.tv Token:"
+msgstr " >> plex.tv Token"
 
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv Uživatelské jméno"
@@ -122,174 +123,179 @@ msgstr " >> plex.tv Uživatelské jméno"
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d epizoda"
+msgstr[1] "%d epizody"
+msgstr[2] "%d epizod"
 
 #, python-format
 msgid "%d minutes"
-msgstr ""
+msgstr "%d minut"
 
 #, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d série"
+msgstr[1] "%d série"
+msgstr[2] "%d sérií"
 
 #, python-format
 msgid "%d seconds"
-msgstr ""
+msgstr "%d sekund"
 
 #. TRANSLATORS: name of the show and number of its season
 #, python-format
 msgid "%s - Season %s"
-msgstr ""
+msgstr "%s - Série %s"
 
 #. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
 #, python-format
 msgid "%s trailer"
-msgstr ""
+msgstr "%s trailer"
 
 #, python-format
 msgid "%s: %d new pictures"
-msgstr ""
+msgstr "%s: nové obrázky: %d"
 
 #, python-format
 msgid "%s: %d new pictures, %d failed"
-msgstr ""
+msgstr "%s: nové obrázky: %d, chyby: %d"
 
 #, python-format
 msgid "%s: account at plex.tv"
-msgstr ""
+msgstr "%s: účet na plex.tv"
 
 #, python-format
 msgid "%s: connection to the server"
-msgstr ""
+msgstr "%s: připojení k serveru"
 
 msgid "/"
-msgstr ""
+msgstr "/"
 
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuta"
 
 msgid "100 % is as large as it fits."
-msgstr ""
+msgstr "100 % je největší velikost, která se vejde."
 
 msgid "<unknown>"
-msgstr ""
+msgstr "<neznámé>"
 
 msgid ">"
-msgstr ""
+msgstr ">"
 
 msgid "> Activate Remote Player"
-msgstr ""
+msgstr "> Zapnout vzdálené ovládání"
 
 msgid "> Always show the whole picture"
-msgstr ""
+msgstr "> Vždy zobrazit celý obraz"
 
 msgid "> Arrange the menu of a server"
-msgstr ""
+msgstr "> Uspořádat menu serveru"
 
 msgid "> Audio track in the language of the receiver"
-msgstr ""
+msgstr "> Zvuková stopa v jazyce přijímače"
 
 msgid "> Banner with suggestions"
-msgstr ""
+msgstr "> Banner s návrhy"
 
 msgid "> Boxname"
-msgstr ""
+msgstr "> Název boxu"
 
 msgid "> Cache Folder Path"
 msgstr "> Složka pro cache"
 
 msgid "> Colours of the picture: details with covers"
-msgstr ""
+msgstr "> Barvy obrázku: detaily s obaly"
 
 msgid "> Colours of the picture: large picture with covers"
-msgstr ""
+msgstr "> Barvy obrázku: velký obrázek s obaly"
 
 msgid "> Colours of the picture: page of a title"
-msgstr ""
+msgstr "> Barvy obrázku: stránka titulu"
 
 msgid "> Colours of the picture: poster wall"
-msgstr ""
+msgstr "> Barvy obrázku: stěna plakátů"
 
 msgid "> Config Folder Path"
 msgstr "> Složka pro konfiguraci"
 
 msgid "> Countdown to the next title"
-msgstr ""
+msgstr "> Odpočet do dalšího titulu"
+
+msgid "> Cover while music is playing"
+msgstr "> Obal při přehrávání hudby"
 
 msgid "> Debug Mode"
 msgstr "> Debug mód"
 
 msgid "> Default View for Movies"
-msgstr ""
+msgstr "> Výchozí zobrazení filmů"
 
 msgid "> Default View for Music"
-msgstr ""
+msgstr "> Výchozí zobrazení hudby"
 
 msgid "> Default View for Shows"
-msgstr ""
+msgstr "> Výchozí zobrazení seriálů"
 
 msgid "> Default View for mixed content"
-msgstr ""
+msgstr "> Výchozí zobrazení smíšeného obsahu"
 
 msgid "> Detail type for additional data"
 msgstr "> Detailní typ pro dodatečné informace"
 
 msgid "> DreamPlex on the display of the receiver"
-msgstr ""
+msgstr "> DreamPlex na displeji přijímače"
 
 msgid "> Exit function in Player"
-msgstr ""
+msgstr "> Funkce tlačítka EXIT v přehrávači"
 
 msgid "> Load pictures of new titles in the background"
-msgstr ""
+msgstr "> Načítat obrázky nových titulů na pozadí"
 
 msgid "> Media Folder Path"
 msgstr "> Složka pro média"
 
 msgid "> Menus as a list on the left"
-msgstr ""
+msgstr "> Menu jako seznam vlevo"
 
 msgid "> Menus in 3D with 3D films"
-msgstr ""
+msgstr "> Menu ve 3D u 3D filmů"
 
 msgid "> Player Temp Path"
 msgstr "> Složka pro přehrávač"
 
 msgid "> Player for streams"
-msgstr ""
+msgstr "> Přehrávač pro streamy"
 
 msgid "> Remember the last use of a library"
-msgstr ""
+msgstr "> Pamatovat poslední zobrazení knihovny"
 
 msgid "> Remote Player Port"
-msgstr ""
+msgstr "> Port vzdáleného ovládání"
 
 msgid "> Screen saver in the menus"
-msgstr ""
+msgstr "> Spořič obrazovky v menu"
 
 msgid "> Search and use forced subtitles"
-msgstr ""
+msgstr "> Hledat a použít vynucené titulky"
 
 msgid "> Show Backdrops as Videos"
-msgstr ""
+msgstr "> Zobrazit pozadí jako video"
 
 msgid "> Show Filter for Section"
 msgstr "> Zobrazit filter pro sekci"
 
 msgid "> Show Player Poster on external LCD"
-msgstr ""
+msgstr "> Zobrazit plakát přehrávače na externím LCD"
 
 msgid "> Show Plugin in Main Menu"
 msgstr "> Zobrazit plugin v hlavním menu"
 
 msgid "> Show Plugin in the Extensions (blue key)"
-msgstr ""
+msgstr "> Zobrazit plugin v rozšířeních (modré tlačítko)"
 
 msgid "> Show Plugin in the Plugin Browser"
-msgstr ""
+msgstr "> Zobrazit plugin v seznamu pluginů"
 
 msgid "> Show Seen/Unseen count in TvShows"
 msgstr "> Zobrazit počet zhlédnutých/nezhlédnutých dílů u TV seriálů"
@@ -298,22 +304,22 @@ msgid "> Show additional data for plex.tv sections"
 msgstr "> Zobrazit dodatečné informace pro plex.tv sekce"
 
 msgid "> Show live TV in views instead of backdrops"
-msgstr ""
+msgstr "> Zobrazit v seznamech živou TV místo pozadí"
 
 msgid "> Similar titles after a film"
-msgstr ""
+msgstr "> Podobné tituly po filmu"
 
 msgid "> Size of the covers in the poster wall"
-msgstr ""
+msgstr "> Velikost obalů ve stěně plakátů"
 
 msgid "> Skip the credits"
-msgstr ""
+msgstr "> Přeskočit závěrečné titulky"
 
 msgid "> Skip the intro"
-msgstr ""
+msgstr "> Přeskočit úvod"
 
 msgid "> Start with Filtermode"
-msgstr ""
+msgstr "> Spustit v režimu filtru"
 
 msgid "> Stop Live TV on startup"
 msgstr "> Zastavit TV vysílání při spuštění"
@@ -322,7 +328,7 @@ msgid "> Summarize Sections"
 msgstr "> Shrnovat informace k dané sekci"
 
 msgid "> Summarize Servers"
-msgstr ""
+msgstr "> Shrnout servery"
 
 msgid "> Use Cache for Sections"
 msgstr "> Použít cache pro sekce"
@@ -337,93 +343,93 @@ msgid "> Used Skin"
 msgstr "> Použitý skin"
 
 msgid "> Way round over plex.tv (relay)"
-msgstr ""
+msgstr "> Oklikou přes plex.tv (relay)"
 
 msgid "> Write debugfile"
-msgstr ""
+msgstr "> Zapisovat debug soubor"
 
 msgid ">> Alignment of the times"
-msgstr ""
+msgstr ">> Zarovnání časů"
 
 msgid ">> Color of the progress bar"
-msgstr ""
+msgstr ">> Barva ukazatele průběhu"
 
 msgid ">> Font size on the display"
-msgstr ""
+msgstr ">> Velikost písma na displeji"
 
 msgid ">> Frame of the progress bar"
-msgstr ""
+msgstr ">> Rámeček ukazatele průběhu"
 
 msgid ">> How often a title scrolls"
-msgstr ""
+msgstr ">> Kolikrát se název posune"
 
 msgid ">> Kind of picture"
-msgstr ""
+msgstr ">> Druh obrázku"
 
 msgid ">> Lines between the times"
-msgstr ""
+msgstr ">> Čáry mezi časy"
 
 msgid ">> Log Folder Path"
-msgstr ""
+msgstr ">> Složka pro logy"
 
 msgid ">> Long titles on the display"
-msgstr ""
+msgstr ">> Dlouhé názvy na displeji"
 
 msgid ">> Maximum size of the log file"
-msgstr ""
+msgstr ">> Maximální velikost logu"
 
 msgid ">> Names above the times"
-msgstr ""
+msgstr ">> Popisky nad časy"
 
 msgid ">> Older log files to keep"
-msgstr ""
+msgstr ">> Počet starších logů"
 
 #, python-format
 msgid ">> On the right, line %d"
-msgstr ""
+msgstr ">> Vpravo, řádek %d"
 
 msgid ">> Own folder"
-msgstr ""
+msgstr ">> Vlastní složka"
 
 msgid ">> Picture on the display"
-msgstr ""
+msgstr ">> Obrázek na displeji"
 
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Přehrát  témata u TV seriálů"
 
 #, python-format
 msgid ">> Size of line %d"
-msgstr ""
+msgstr ">> Velikost řádku %d"
 
 msgid ">> Times with seconds"
-msgstr ""
+msgstr ">> Časy se sekundami"
 
 msgid ">> While live TV is running"
-msgstr ""
+msgstr ">> Při běžící živé TV"
 
 msgid ">> Without hidden libraries"
-msgstr ""
+msgstr ">> Bez skrytých knihoven"
 
 msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
-msgstr ""
+msgstr "Při každém startu se zde založí nový dreamplex.log. /tmp je v paměti a po restartu je prázdný."
 
 msgid "A new file is started when this size is reached."
-msgstr ""
+msgstr "Po dosažení této velikosti se založí nový soubor."
 
 msgid "A small text above each line, e.g. Remaining."
-msgstr ""
+msgstr "Malý text nad každým řádkem, např. Zbývá."
 
 msgid "Abort"
-msgstr ""
+msgstr "Přerušit"
 
 msgid "About"
 msgstr "O aplikaci"
 
 msgid "Activate to be able to use with any app with remote function for Plex."
-msgstr ""
+msgstr "Umožní ovládání z každé aplikace, která to pro Plex umí."
 
 msgid "Active"
-msgstr ""
+msgstr "Aktivní"
 
 msgid "Add"
 msgstr "Přidat"
@@ -432,22 +438,22 @@ msgid "Add Entry"
 msgstr "Přidat záznam"
 
 msgid "Add User"
-msgstr ""
+msgstr "Přidat uživatele"
 
 msgid "Adding new mapping was not completed"
 msgstr "Přidání nového mapování nebylo dokončeno"
 
 msgid "Adding new user was not completed"
-msgstr ""
+msgstr "Přidání nového uživatele nebylo dokončeno"
 
 msgid "Albums"
-msgstr ""
+msgstr "Alba"
 
 msgid "All"
 msgstr "Všechny"
 
 msgid "All Artists"
-msgstr ""
+msgstr "Všichni interpreti"
 
 msgid "All Movies"
 msgstr "Všechny filmy"
@@ -459,28 +465,28 @@ msgid "All episodes"
 msgstr "Všechny epizody"
 
 msgid "Always show the whole picture"
-msgstr ""
+msgstr "Vždy zobrazit celý obraz"
 
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
-msgstr ""
+msgstr "Oznámí další titul při závěrečných titulcích nebo na konci. Jen když se tituly přehrávají po sobě."
 
 msgid "Arrange the libraries"
-msgstr ""
+msgstr "Uspořádat knihovny"
 
 msgid "Artists"
-msgstr ""
+msgstr "Interpreti"
 
 msgid "Ask for pin?"
-msgstr ""
+msgstr "Ptát se na PIN?"
 
 msgid "Aspect Ratio:"
-msgstr ""
+msgstr "Poměr stran:"
 
 msgid "Audio Channels:"
-msgstr ""
+msgstr "Zvukové kanály:"
 
 msgid "Audio Codec:"
-msgstr ""
+msgstr "Audiokodek:"
 
 msgid ""
 "Audio Functions\n"
@@ -498,60 +504,60 @@ msgid "Audio:"
 msgstr "Audio:"
 
 msgid "Authors"
-msgstr ""
+msgstr "Autoři"
 
 msgid "Back"
-msgstr ""
+msgstr "Zpět"
 
 msgid "Backdrop"
-msgstr ""
+msgstr "Pozadí"
 
 #, python-format
 msgid "Backdrop %d of %d"
-msgstr ""
+msgstr "Pozadí %d z %d"
 
 msgid "Backdrop videos"
-msgstr ""
+msgstr "Videa na pozadí"
 
 msgid "Backdrop videos cannot be made without it."
-msgstr ""
+msgstr "Bez toho nelze videa na pozadí vytvořit."
 
 msgid "Backdrop videos cannot be shown without it."
-msgstr ""
+msgstr "Bez toho nelze videa na pozadí zobrazit."
 
 msgid "Backdrops"
-msgstr ""
+msgstr "Pozadí"
 
 #, python-format
 msgid "Backdrops with %dx%d: %d"
-msgstr ""
+msgstr "Pozadí v rozlišení %dx%d: %d"
 
 msgid "Background"
-msgstr ""
+msgstr "Pozadí"
 
 msgid "Background picture"
-msgstr ""
+msgstr "Obrázek na pozadí"
 
 msgid "Banners"
-msgstr ""
+msgstr "Bannery"
 
 msgid "Behind the scenes"
-msgstr ""
+msgstr "Ze zákulisí"
 
 msgid "Bitrate:"
-msgstr ""
+msgstr "Datový tok:"
 
 msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
-msgstr ""
+msgstr "Černé pruhy místo roztaženého nebo oříznutého obrazu, dokud je přehrávač otevřený, bez ohledu na nastavení TV."
 
 msgid "By Actor"
-msgstr ""
+msgstr "Podle herce"
 
 msgid "By Age Rating"
-msgstr ""
+msgstr "Podle věkového omezení"
 
 msgid "By Album"
-msgstr ""
+msgstr "Podle alba"
 
 msgid "By Collection"
 msgstr "Podle sbírky"
@@ -569,7 +575,7 @@ msgid "By Director"
 msgstr "Podle režiséra"
 
 msgid "By Edition"
-msgstr ""
+msgstr "Podle edice"
 
 msgid "By First Letter"
 msgstr "Podle prvního písmene"
@@ -590,87 +596,89 @@ msgid "By Starring Actor"
 msgstr "Podle herce v hlavní roli"
 
 msgid "By Studio"
-msgstr ""
+msgstr "Podle studia"
 
 msgid "By Year"
 msgstr "Podle roku"
 
 msgid "Calculate and show them for tv shows."
-msgstr ""
+msgstr "Spočítá je u seriálů a zobrazí."
 
 msgid "Can not start renderer because there is still a syncer running."
-msgstr ""
+msgstr "Videa na pozadí nelze vytvářet, protože ještě běží synchronizace."
 
 msgid "Can not start syncer because there is still a renderer running."
-msgstr ""
+msgstr "Synchronizaci nelze spustit, protože se ještě vytvářejí videa na pozadí."
 
 msgid "Cancel"
 msgstr "Zrušit"
 
 msgid "Cancelled!"
-msgstr ""
+msgstr "Zrušeno!"
 
 msgid "Cast"
-msgstr ""
+msgstr "Obsazení"
 
 msgid "Cast:"
-msgstr ""
+msgstr "Obsazení:"
 
 #, python-format
 msgid "Cast: %s"
 msgstr "Obsazení: %s"
 
 msgid "Change the port to your needs."
-msgstr ""
+msgstr "Změňte port podle potřeby."
 
 #, python-format
 msgid "Chapter %d"
-msgstr ""
+msgstr "Kapitola %d"
 
 msgid "Chapters"
-msgstr ""
+msgstr "Kapitoly"
 
 msgid "Choose the audio track"
-msgstr ""
+msgstr "Vybrat zvukovou stopu"
 
 msgid "Choose the subtitles"
-msgstr ""
+msgstr "Vybrat titulky"
 
 msgid "Close"
 msgstr "Zavřít"
 
 msgid "Close DreamPlex"
-msgstr ""
+msgstr "Zavřít DreamPlex"
 
 msgid "Collections"
 msgstr "Kolekce"
 
 msgid "Confirmed User from Plex was configured!"
-msgstr ""
+msgstr "Uživatel potvrzený službou Plex byl nastaven!"
 
 msgid "Connection"
-msgstr ""
+msgstr "Připojení"
 
 msgid "Connection Settings"
 msgstr "Nastavení připojení"
 
 msgid "Continue Watching"
-msgstr ""
+msgstr "Pokračovat ve sledování"
 
 msgid "Continue watching"
-msgstr ""
+msgstr "Pokračovat ve sledování"
 
 msgid "Contributors"
-msgstr ""
+msgstr "Spolupracovali"
 
 msgid "Converted streams (HLS)"
-msgstr ""
+msgstr "Převedené streamy (HLS)"
 
 #, python-format
 msgid ""
 "Could not reach plex.tv:\n"
 "%s"
 msgstr ""
+"plex.tv je nedostupný:\n"
+"%s"
 
 #, python-format
 msgid ""
@@ -679,36 +687,40 @@ msgid ""
 "\n"
 "Tip: use an IP connection with an Access Token instead."
 msgstr ""
+"plex.tv je nedostupný:\n"
+"%s\n"
+"\n"
+"Tip: použijte místo toho připojení přes IP s Access Tokenem."
 
 msgid "Current User:"
-msgstr ""
+msgstr "Aktuální uživatel:"
 
 msgid "Currently Enabled"
-msgstr ""
+msgstr "Nyní zapnuto"
 
 msgid "DNS"
 msgstr "DNS"
 
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 msgid "Date added"
-msgstr ""
+msgstr "Datum přidání"
 
 msgid "Date and time"
-msgstr ""
+msgstr "Datum a čas"
 
 msgid "Date of release, newest first"
-msgstr ""
+msgstr "Datum vydání, od nejnovějších"
 
 msgid "Date of release, oldest first"
-msgstr ""
+msgstr "Datum vydání, od nejstarších"
 
 msgid "Debug Settings"
-msgstr ""
+msgstr "Nastavení debugu"
 
 msgid "Default"
-msgstr ""
+msgstr "Výchozí"
 
 msgid "Delete"
 msgstr "Smazat"
@@ -717,54 +729,54 @@ msgid "Delete Entry"
 msgstr "Smazat záznam"
 
 msgid "Delete User"
-msgstr ""
+msgstr "Smazat uživatele"
 
 msgid "Delete stored pictures"
-msgstr ""
+msgstr "Smazat uložené obrázky"
 
 msgid "Deleted scene"
-msgstr ""
+msgstr "Vystřižená scéna"
 
 msgid "Description and cast"
-msgstr ""
+msgstr "Popis a obsazení"
 
 msgid "Details with covers"
-msgstr ""
+msgstr "Detaily s obaly"
 
 msgid "Direct Local"
 msgstr "Přímé přehrávání (Direct Local)"
 
 msgid "Director"
-msgstr ""
+msgstr "Režie"
 
 msgid "Director:"
-msgstr ""
+msgstr "Režie:"
 
 #, python-format
 msgid "Director: %s"
 msgstr "Režie: %s"
 
 msgid "Directory:"
-msgstr ""
+msgstr "Složka:"
 
 msgid "Discover"
 msgstr "Vyhledat"
 
 msgid "Display Settings"
-msgstr ""
+msgstr "Nastavení displeje"
 
 msgid "Done"
-msgstr ""
+msgstr "Průběh"
 
 msgid "DreamPlex"
 msgstr "DreamPlex"
 
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
-msgstr ""
+msgstr "DreamPlex FHD-Blue-Mod. od stein17"
 
 #, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
-msgstr ""
+msgstr "DreamPlex nemůže zapisovat do %s. Vyberte v nastavení jinou složku."
 
 #, python-format
 msgid ""
@@ -774,39 +786,44 @@ msgid ""
 "\n"
 "Do that now?"
 msgstr ""
+"Pro tato nastavení je nutné DreamPlex znovu otevřít:\n"
+"\n"
+"%s\n"
+"\n"
+"Otevřít znovu nyní?"
 
 msgid "DreamPlex: Mediasync finished!\n"
-msgstr ""
+msgstr "DreamPlex: Synchronizace médií dokončena!\n"
 
 msgid "DreamPlex: Rendering finished!\n"
-msgstr ""
+msgstr "DreamPlex: Videa na pozadí jsou hotová!\n"
 
 msgid "Duration"
-msgstr ""
+msgstr "Délka"
 
 msgid "Edit User"
-msgstr ""
+msgstr "Upravit uživatele"
 
 msgid "Enable only if needed. Slows down rapidly."
-msgstr ""
+msgstr "Zapněte jen v případě potřeby. Výrazně zpomaluje."
 
 msgid "Ends at"
-msgstr ""
+msgstr "Konec v"
 
 msgid "Enter the name of your box, e.g. Livingroom."
-msgstr ""
+msgstr "Zadejte název boxu, např. Obývák."
 
 msgid "Enter the pin here:"
-msgstr ""
+msgstr "Zde zadejte PIN:"
 
 msgid "Enter the username here:"
-msgstr ""
+msgstr "Zde zadejte uživatelské jméno:"
 
 msgid "Enter this server automatically on startup."
 msgstr "Zadat tento server automaticky při startu."
 
 msgid "Episodes"
-msgstr ""
+msgstr "Epizody"
 
 #, python-format
 msgid ""
@@ -814,81 +831,84 @@ msgid ""
 "Error-message:%s\n"
 "Press Exit to close."
 msgstr ""
+"Chyba!\n"
+"Chybové hlášení: %s\n"
+"Zavřete tlačítkem EXIT."
 
 msgid "Error:"
-msgstr ""
+msgstr "Chyba:"
 
 msgid "Error: "
-msgstr ""
+msgstr "Chyba: "
 
 msgid "Everything is fine."
-msgstr ""
+msgstr "Vše je v pořádku."
 
 msgid "Extras"
-msgstr ""
+msgstr "Bonusy"
 
 msgid "Extras and trailers"
-msgstr ""
+msgstr "Bonusy a trailery"
 
 msgid "Featurette"
-msgstr ""
+msgstr "Krátký dokument"
 
 msgid "Fetching complete library data. This could take a while ..."
-msgstr ""
+msgstr "Načítají se všechna data knihoven. Může to chvíli trvat ..."
 
 msgid "File:"
-msgstr ""
+msgstr "Soubor:"
 
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
-msgstr ""
+msgstr "Po úspěšném přihlášení se vyplní samo. Můžete sem také vložit token získaný jinde. Je-li pole prázdné, proběhne nové přihlášení s uživatelským jménem a heslem uvedeným výše."
 
 msgid "Films have no picture without it."
-msgstr ""
+msgstr "Bez toho nemají filmy obraz."
 
 msgid "Films that the server converts do not play without it."
-msgstr ""
+msgstr "Bez toho se nepřehrají filmy, které převádí server."
 
 #, python-format
 msgid "Finished: %d new pictures, %d failed."
-msgstr ""
+msgstr "Hotovo: nové obrázky: %d, chyby: %d."
 
 #, python-format
 msgid "Finished: %d new videos, %d failed."
-msgstr ""
+msgstr "Hotovo: nová videa: %d, chyby: %d."
 
 msgid "Finishes at:"
-msgstr ""
+msgstr "Skončí v:"
 
 msgid "Folder for pictures"
-msgstr ""
+msgstr "Složka pro obrázky"
 
 msgid "Folder for settings"
-msgstr ""
+msgstr "Složka pro nastavení"
 
 msgid "Folder for the cache"
-msgstr ""
+msgstr "Složka pro cache"
 
 msgid "Folder for the logs of enigma2"
-msgstr ""
+msgstr "Složka pro logy Enigma2"
 
 #, python-format
 msgid "Folder on the server, e.g. %s"
-msgstr ""
+msgstr "Složka na serveru, např. %s"
 
 msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
-msgstr ""
+msgstr "Pro programy jako lcd4linux: plakát přehrávaného titulu je v /tmp/dreamplex.jpg."
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
-msgstr ""
+msgstr "Pro televizory a přijímače bez DTS. Server převede jen zvuk a obraz ponechá beze změny. S ServiceApp a exteplayer3 to udělá přijímač."
 
 msgid "Framerate:"
-msgstr ""
+msgstr "Snímková frekvence:"
 
 msgid "Free"
-msgstr ""
+msgstr "Volné"
 
 msgid "Free space for pictures"
-msgstr ""
+msgstr "Volné místo pro obrázky"
 
 msgid "General Settings"
 msgstr "Hlavní nastavení"
@@ -897,134 +917,134 @@ msgid "Genre:"
 msgstr "Žánr:"
 
 msgid "Go to a time"
-msgstr ""
+msgstr "Přejít na čas"
 
 msgid "H.264 (compatible)"
-msgstr ""
+msgstr "H.264 (kompatibilní)"
 
 msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
-msgstr ""
+msgstr "H.264 funguje všude. HEVC/H.265 sníží datový tok na polovinu, ale server musí mít Plex Pass a zapnuté hardwarové kódování (kódování videa HEVC v nastavení transkodéru, ne s AMD). Pokud to server neumí, bez upozornění použije H.264."
 
 msgid "HEVC/H.265 (experimental)"
-msgstr ""
+msgstr "HEVC/H.265 (experimentální)"
 
 #, python-format
 msgid "HTTP redirect error: %s"
-msgstr ""
+msgstr "Chyba přesměrování HTTP: %s"
 
 #, python-format
 msgid "HTTP response error: %s"
-msgstr ""
+msgstr "Chyba odpovědi HTTP: %s"
 
 msgid "Hide the lyrics"
-msgstr ""
+msgstr "Skrýt text písně"
 
 msgid "Home Users"
-msgstr ""
+msgstr "Uživatelé Home"
 
 msgid "IP"
 msgstr "IP"
 
 msgid "IP / plex.tv"
-msgstr ""
+msgstr "IP / plex.tv"
 
 msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
-msgstr ""
+msgstr "Když server není dostupný zvenčí. Pomalé, server musí obraz zmenšit. Jen pro servery z plex.tv."
 
 msgid "If server summarize is off you can here add additional information for better overview."
-msgstr ""
+msgstr "Nejsou-li servery shrnuty, lze zde pro lepší přehled přidat dodatečné informace."
 
 msgid "Image"
-msgstr ""
+msgstr "Image"
 
 msgid "In lists only time and date are shown, the others need a title that is playing."
-msgstr ""
+msgstr "V seznamech se zobrazí jen čas a datum, ostatní vyžadují přehrávaný titul."
 
 msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr ""
+msgstr "V menu serveru: co máte rozkoukané a co je nového. Pro menu vlevo a pro skiny Carousel a Glass."
 
 msgid "Info:"
-msgstr ""
+msgstr "Info:"
 
 msgid "InfoBar"
-msgstr ""
+msgstr "Infobar"
 
 msgid "Initiate Library refresh"
 msgstr "Iniciovat aktualizaci knihovny"
 
 msgid "Install"
-msgstr ""
+msgstr "Instalovat"
 
 msgid "Install from the feed"
-msgstr ""
+msgstr "Instalovat z feedu"
 
 msgid "Install it from the feed now?"
-msgstr ""
+msgstr "Nainstalovat nyní z feedu?"
 
 #, python-format
 msgid "Install the package %s from the feed."
-msgstr ""
+msgstr "Nainstalujte balíček %s z feedu."
 
 msgid "Interview"
-msgstr ""
+msgstr "Rozhovor"
 
 msgid "Invalid Location"
 msgstr "Neplatné umístění"
 
 #, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
-msgstr ""
+msgstr "Je vybrán jako přehrávač, ale není nainstalován. Nainstalujte balíček %s z feedu nebo vyberte v nastavení jiný přehrávač."
 
 msgid "It is not on the watchlist any more."
-msgstr ""
+msgstr "Titul už není v seznamu Ke zhlédnutí."
 
 msgid "It is on the watchlist now."
-msgstr ""
+msgstr "Titul je nyní v seznamu Ke zhlédnutí."
 
 msgid "Keys 0 to 9: next entry with this letter"
-msgstr ""
+msgstr "Tlačítka 0 až 9: další záznam s tímto písmenem"
 
 msgid "Large picture with covers"
-msgstr ""
+msgstr "Velký obrázek s obaly"
 
 msgid "Larger text leaves less room for the picture."
-msgstr ""
+msgstr "Větší text nechává méně místa pro obrázek."
 
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
-msgstr ""
+msgstr "Pro přihlášení kódem nechte uživatelské jméno nebo heslo prázdné: stiskněte modré tlačítko a zadejte kód na plex.tv/link."
 
 msgid "Length"
-msgstr ""
+msgstr "Délka"
 
 msgid "Library for backdrop videos"
-msgstr ""
+msgstr "Knihovna pro videa na pozadí"
 
 msgid "List"
-msgstr ""
+msgstr "Seznam"
 
 msgid "Lists of the libraries"
-msgstr ""
+msgstr "Seznamy knihoven"
 
 msgid "Live TV"
-msgstr ""
+msgstr "Živá TV"
 
 msgid "Load the pictures and details of this title"
-msgstr ""
+msgstr "Načíst obrázky a detaily tohoto titulu"
 
 msgid "Loading..."
-msgstr ""
+msgstr "Načítání..."
 
 msgid "Log file"
-msgstr ""
+msgstr "Log"
 
 msgid "MENU: copy the entry"
-msgstr ""
+msgstr "MENU: kopírovat záznam"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Hlavní menu"
 
 msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr ""
+msgstr "Hlavní menu a menu serveru, místo zobrazení podle skinu."
 
 #, python-format
 msgid ""
@@ -1033,54 +1053,58 @@ msgid ""
 "Remote path: %s\n"
 "Local path: %s"
 msgstr ""
+"Mapování bylo přidáno.\n"
+"\n"
+"Vzdálená cesta: %s\n"
+"Místní cesta: %s"
 
 msgid "Mappings"
 msgstr "Mapování:"
 
 msgid "Mark media unwatched"
-msgstr "Označit jako neshlédnuté"
+msgstr "Označit jako nezhlédnuté"
 
 msgid "Mark media watched"
-msgstr "Označit jako shlédnuté"
+msgstr "Označit jako zhlédnuté"
 
 msgid "Media Functions"
 msgstr "Nastavení pro média"
 
 msgid "Media sync"
-msgstr ""
+msgstr "Synchronizace médií"
 
 msgid "Medias:"
-msgstr ""
+msgstr "Média:"
 
 msgid "Menu of the title"
-msgstr ""
+msgstr "Menu titulu"
 
 msgid "Menus in 3D, side by side"
-msgstr ""
+msgstr "Menu ve 3D, vedle sebe"
 
 msgid "Menus in 3D, top and bottom"
-msgstr ""
+msgstr "Menu ve 3D, nad sebou"
 
 msgid "Menus normal"
-msgstr ""
+msgstr "Menu normálně"
 
 msgid "Mixed"
-msgstr ""
+msgstr "Smíšené"
 
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
-msgstr ""
+msgstr "Sleduje přehrávání a v případě potřeby samo zapne titulky. Nejprve je nutné titulky zapnout tlačítkem 'Text'."
 
 msgid "More filters..."
-msgstr ""
+msgstr "Další filtry..."
 
 msgid "Move down"
-msgstr ""
+msgstr "Posunout dolů"
 
 msgid "Move up"
-msgstr ""
+msgstr "Posunout nahoru"
 
 msgid "Movies"
 msgstr "Filmy"
@@ -1090,209 +1114,212 @@ msgstr "Hudba"
 
 #, python-format
 msgid "My rating: %s"
-msgstr ""
+msgstr "Moje hodnocení: %s"
 
 msgid "Name"
 msgstr "Jméno"
 
 msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
-msgstr ""
+msgstr "Jméno                                        IP/plex.tv                                            Port/E-mail                                       Aktivní"
 
 msgid "Name:"
 msgstr "Jméno"
 
 msgid "Needed if secure connections are set to required in the settings of the server."
-msgstr ""
+msgstr "Nutné, pokud server ve svém nastavení vyžaduje zabezpečené připojení."
 
 msgid "Needs the HLS plugin of GStreamer, System check looks for it."
-msgstr ""
+msgstr "Vyžaduje HLS plugin pro GStreamer, zjistí ho Ověření systému."
 
 msgid "New"
-msgstr ""
+msgstr "Nové"
 
 msgid "New code"
-msgstr ""
+msgstr "Nový kód"
 
 msgid "Next page"
-msgstr ""
+msgstr "Další stránka"
 
 msgid "Next page or entry"
-msgstr ""
+msgstr "Další stránka nebo záznam"
 
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
-msgstr ""
+msgstr "Další titul za %d s: OK hned, EXIT ne"
 
 msgid "No accessToken! Check plex.tv connection and plexPass status."
-msgstr ""
+msgstr "Chybí Access Token! Zkontrolujte připojení k plex.tv a stav Plex Pass."
 
 msgid "No data in this section!"
-msgstr ""
+msgstr "V této sekci nejsou žádná data!"
 
 msgid ""
 "No extras found ...\n"
 "\n"
 "Press exit to return."
 msgstr ""
+"Nebyly nalezeny žádné bonusy ...\n"
+"\n"
+"Zpět tlačítkem EXIT."
 
 msgid "No rating"
-msgstr ""
+msgstr "Bez hodnocení"
 
 msgid "No server answered the search."
-msgstr ""
+msgstr "Na hledání neodpověděl žádný server."
 
 #, python-format
 msgid "No subtitles found: %s"
-msgstr ""
+msgstr "Titulky nenalezeny: %s"
 
 msgid "No update for additional information in media views to speed up."
-msgstr ""
+msgstr "Nenačítá v seznamech dodatečné informace, procházení je tak rychlejší."
 
 msgid "None"
-msgstr ""
+msgstr "Žádné"
 
 msgid "Not all files could be deleted."
-msgstr ""
+msgstr "Některé soubory se nepodařilo smazat."
 
 msgid "Nothing"
-msgstr ""
+msgstr "Nic"
 
 msgid "Nothing is on the watchlist."
-msgstr ""
+msgstr "Seznam Ke zhlédnutí je prázdný."
 
 msgid "Nothing to do here."
-msgstr ""
+msgstr "Zde není co dělat."
 
 msgid "Nothing was found."
-msgstr ""
+msgstr "Nic nebylo nalezeno."
 
 msgid "OK: skip the credits"
-msgstr ""
+msgstr "OK: přeskočit závěrečné titulky"
 
 msgid "OK: skip the intro"
-msgstr ""
+msgstr "OK: přeskočit úvod"
 
 msgid "Ok"
-msgstr ""
+msgstr "OK"
 
 msgid "On Deck"
-msgstr "Rozsledované"
+msgstr "Rozkoukané"
 
 msgid "One of plugin browser, extensions and main menu always stays on."
-msgstr ""
+msgstr "Seznam pluginů, rozšíření nebo hlavní menu: alespoň jedno vždy zůstane zapnuté."
 
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
-msgstr ""
+msgstr "Seznam pluginů, rozšíření nebo hlavní menu: alespoň jedno musí zůstat zapnuté, jinak by DreamPlex už nešlo otevřít."
 
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
-msgstr ""
+msgstr "Volných je jen %s. Smažte uložené obrázky nebo vyberte jinou složku."
 
 msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr ""
+msgstr "Jen pokud server dané místo našel, k tomu potřebuje Plex Pass."
 
 msgid "Open"
-msgstr ""
+msgstr "Otevřít"
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
-msgstr ""
+msgstr "Otevřete plex.tv/link v telefonu nebo PC, přihlaste se a zadejte tento kód:"
 
 msgid "Open the selected entry"
-msgstr ""
+msgstr "Otevřít vybraný záznam"
 
 msgid "Open the title in the banner"
-msgstr ""
+msgstr "Otevřít titul v banneru"
 
 msgid "Opens a library with the view, the filter and the title that were used last."
-msgstr ""
+msgstr "Otevře knihovnu s naposledy použitým zobrazením, filtrem a titulem."
 
 msgid "Order of the menu - OK shows or hides"
-msgstr ""
+msgstr "Pořadí menu - OK zobrazí nebo skryje"
 
 msgid "Other functions of the colour keys"
-msgstr ""
+msgstr "Další funkce barevných tlačítek"
 
 msgid "Other view"
-msgstr ""
+msgstr "Jiné zobrazení"
 
 msgid "Own folder"
-msgstr ""
+msgstr "Vlastní složka"
 
 msgid "Pages:"
 msgstr "Stránka:"
 
 msgid "Partly watched"
-msgstr ""
+msgstr "Částečně zhlédnuté"
 
 msgid "Path Settings"
 msgstr "Nastavení složek"
 
 msgid "Path selector"
-msgstr ""
+msgstr "Výběr složky"
 
 msgid "Picture as set for TV"
-msgstr ""
+msgstr "Obraz podle nastavení TV"
 
 msgid "Picture output of GStreamer"
-msgstr ""
+msgstr "Obrazový výstup GStreamer"
 
 msgid "Pictures"
 msgstr "Fotky"
 
 msgid "Pincode for changing settings"
-msgstr ""
+msgstr "PIN pro změnu nastavení"
 
 msgid "Pincode for switching back from any home user."
-msgstr ""
+msgstr "PIN pro přepnutí zpět z uživatele Home."
 
 msgid "Play"
-msgstr ""
+msgstr "Přehrát"
 
 msgid "Play from the beginning"
-msgstr ""
+msgstr "Přehrát od začátku"
 
 msgid "Play this list in random order"
-msgstr ""
+msgstr "Přehrát tento seznam náhodně"
 
 msgid "Play with another player"
-msgstr ""
+msgstr "Přehrát jiným přehrávačem"
 
 msgid "Playback Settings"
 msgstr "Nastavení přehrávání"
 
 msgid "Played"
-msgstr ""
+msgstr "Přehráno"
 
 msgid "Player"
-msgstr ""
+msgstr "Přehrávač"
 
 msgid "Player Settings"
-msgstr ""
+msgstr "Nastavení přehrávače"
 
 msgid "Playlists"
 msgstr "Playlisty"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
-msgstr ""
+msgstr "Přehrává streamy vybraným přehrávačem. Pro jednotlivý titul je volba v menu."
 
 msgid "Plays tv show themes automatically."
-msgstr ""
+msgstr "Automaticky přehrává témata (znělky) seriálů."
 
 msgid "Please choose a title with a file first."
-msgstr ""
+msgstr "Nejprve vyberte titul se souborem."
 
 msgid "Please enter the pincode!"
-msgstr ""
+msgstr "Zadejte PIN!"
 
 msgid "Please enter your search string: "
-msgstr ""
+msgstr "Zadejte hledaný text: "
 
 #, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
-msgstr ""
+msgstr "Nejprve spusťte synchronizaci médií v menu serveru. Načte obrázky v potřebné velikosti, %dx%d."
 
 msgid "Plex Settings"
-msgstr ""
+msgstr "Nastavení Plex"
 
 msgid ""
 "Plexserver seems to be offline. Please check your settings or connection!\n"
@@ -1314,71 +1341,73 @@ msgstr ""
 "Stisknete-li ano, počká se %s sekund na spuštění serveru, podle vašeho nastavení."
 
 msgid "Port / e-mail"
-msgstr ""
+msgstr "Port / e-mail"
 
 msgid "Poster"
-msgstr ""
+msgstr "Plakát"
 
 msgid "Poster wall"
-msgstr ""
+msgstr "Stěna plakátů"
 
 msgid "Posters"
-msgstr ""
+msgstr "Plakáty"
 
 msgid "Press OK to choose the folder."
-msgstr ""
+msgstr "Složku vyberete tlačítkem OK."
 
 msgid "Previous page"
-msgstr ""
+msgstr "Předchozí stránka"
 
 msgid "Previous page or entry"
-msgstr ""
+msgstr "Předchozí stránka nebo záznam"
 
 msgid "Problem"
-msgstr ""
+msgstr "Problém"
 
 #, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
-msgstr ""
+msgstr "Problémy: %d. OK ukáže, co dělat, zelené tlačítko nainstaluje, co chybí."
 
 #, python-format
 msgid "Problems: %d. OK shows what to do."
-msgstr ""
+msgstr "Problémy: %d. OK ukáže, co dělat."
 
 msgid ""
 "Process aborted.\n"
 "Press Exit to close."
 msgstr ""
+"Proces přerušen.\n"
+"Zavřete tlačítkem EXIT."
 
 msgid "Programs for backdrop videos"
-msgstr ""
+msgstr "Programy pro videa na pozadí"
 
 msgid "Project page and help"
-msgstr ""
+msgstr "Stránka projektu a nápověda"
 
 msgid "Python library for pictures"
-msgstr ""
+msgstr "Knihovna Pythonu pro obrázky"
 
 msgid "Random"
-msgstr ""
+msgstr "Náhodně"
 
 msgid "Rate"
-msgstr ""
+msgstr "Ohodnotit"
 
 msgid "Rating"
 msgstr "Hodnocení"
 
 msgid "Rating, subtitles, watchlist"
-msgstr ""
+msgstr "Hodnocení, titulky, Ke zhlédnutí"
 
 msgid "Really close without saving settings?"
-msgstr ""
+msgstr "Opravdu zavřít bez uložení nastavení?"
 
 msgid "Really delete this Server Entry?"
 msgstr "Chcete skutečně smazat tento server?"
 
 msgid "Receiver"
-msgstr ""
+msgstr "Přijímač"
 
 msgid "Recently Added"
 msgstr "Nedávno přidané"
@@ -1390,71 +1419,71 @@ msgid "Recently Released"
 msgstr "Nedávno vydané"
 
 msgid "Recently Viewed"
-msgstr "Nedávno shlédnuté"
+msgstr "Nedávno zhlédnuté"
 
 msgid "Recently Viewed Episodes"
-msgstr "Nedávno shlédnuté epizody"
+msgstr "Nedávno zhlédnuté epizody"
 
 msgid "Recently Viewed Shows"
-msgstr "Nedávno shlédnuté seriály"
+msgstr "Nedávno zhlédnuté seriály"
 
 msgid "Recently watched"
-msgstr ""
+msgstr "Nedávno zhlédnuté"
 
 msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
-msgstr ""
+msgstr "Pozná se podle názvu souboru, např. 3D.HSBS. Televizor je nutné do 3D přepnout zvlášť."
 
 msgid "Reconnecting to background task ..."
-msgstr ""
+msgstr "Opětovné připojení k úloze na pozadí ..."
 
 msgid "Remaining"
-msgstr ""
+msgstr "Zbývá"
 
 msgid "Remote Settings"
-msgstr ""
+msgstr "Nastavení vzdáleného ovládání"
 
 msgid "Remote control"
-msgstr ""
+msgstr "Vzdálené ovládání"
 
 msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
-msgstr ""
+msgstr "Automaticky přejmenuje filename.eng.srt na filename.srt, aby soubor Enigma2 přečetla."
 
 msgid "Resolution:"
-msgstr ""
+msgstr "Rozlišení:"
 
 #, python-format
 msgid "Resume at %s"
-msgstr ""
+msgstr "Pokračovat od %s"
 
 msgid "Runtime:"
 msgstr "Délka:"
 
 msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
-msgstr ""
+msgstr "Stejné datové toky jako u H.264, ale na každém stupni větší obraz, protože HEVC potřebuje pro stejnou kvalitu výrazně nižší datový tok. 1440p a 2160p server hodně zatíží a vyplatí se jen u zdroje v tomto rozlišení."
 
 msgid "Save"
 msgstr "Uložit"
 
 msgid "Save plex server answers in cache to speed up a bit."
-msgstr ""
+msgstr "Ukládá odpovědi serveru Plex do cache, vše je pak o něco rychlejší."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
-msgstr ""
+msgstr "Naskenujte QR kód telefonem nebo otevřete plex.tv/link, přihlaste se a zadejte tento kód:"
 
 msgid "Scene"
-msgstr ""
+msgstr "Scéna"
 
 msgid "Scroll the description down"
-msgstr ""
+msgstr "Posunout popis dolů"
 
 msgid "Scroll the description up"
-msgstr ""
+msgstr "Posunout popis nahoru"
 
 msgid "Search Albums..."
-msgstr ""
+msgstr "Vyhledat alba..."
 
 msgid "Search Artists..."
-msgstr ""
+msgstr "Vyhledat interprety..."
 
 msgid "Search Episodes..."
 msgstr "Vyhledat epizody..."
@@ -1463,53 +1492,53 @@ msgid "Search Shows..."
 msgstr "Vyhledat seriály..."
 
 msgid "Search Tracks..."
-msgstr ""
+msgstr "Vyhledat skladby..."
 
 msgid "Search a trailer on YouTube"
-msgstr ""
+msgstr "Vyhledat trailer na YouTube"
 
 msgid "Search everywhere"
-msgstr ""
+msgstr "Vyhledat všude"
 
 msgid "Search in another language"
-msgstr ""
+msgstr "Vyhledat v jiném jazyce"
 
 msgid "Search string that should be removed from srt file."
-msgstr ""
+msgstr "Text, který se má odstranit z názvu souboru srt."
 
 msgid "Search subtitles online"
-msgstr ""
+msgstr "Vyhledat titulky online"
 
 msgid "Search..."
 msgstr "Vyhledat..."
 
 #, python-format
 msgid "Searching on YouTube: %s"
-msgstr ""
+msgstr "Hledání na YouTube: %s"
 
 msgid "Season"
-msgstr ""
+msgstr "Série"
 
 msgid "Seasons"
-msgstr ""
+msgstr "Série"
 
 msgid "Seasons:"
-msgstr ""
+msgstr "Série:"
 
 msgid "Seen:"
-msgstr ""
+msgstr "Zhlédnuté:"
 
 msgid "Select media to play"
 msgstr "Výběr média pro přehrání"
 
 msgid "Select plex folder"
-msgstr ""
+msgstr "Vybrat složku Plex"
 
 msgid "Select server"
 msgstr "Vyber server"
 
 msgid "Select your type how the box is reachable."
-msgstr ""
+msgstr "Vyberte, jak je server dostupný."
 
 msgid "Series"
 msgstr "Série"
@@ -1519,137 +1548,143 @@ msgstr "Server"
 
 #, python-format
 msgid "Server %s"
-msgstr ""
+msgstr "Server %s"
 
 msgid "Server Config"
-msgstr ""
+msgstr "Konfigurace serveru"
 
 msgid "Server List:"
-msgstr ""
+msgstr "Seznam serverů:"
 
 msgid "Server Menu"
-msgstr ""
+msgstr "Menu serveru"
 
 msgid "Server Menu (internet)"
-msgstr ""
+msgstr "Menu serveru (internet)"
 
 msgid "Server Menu (local network)"
-msgstr ""
+msgstr "Menu serveru (místní síť)"
 
 msgid "Server Settings"
-msgstr ""
+msgstr "Nastavení serveru"
 
 msgid "Server Syncer"
-msgstr ""
+msgstr "Synchronizace serveru"
 
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
-msgstr ""
+msgstr "ServiceApp se použije až po restartu GUI. Restartovat nyní?"
 
 msgid "Settings"
 msgstr "Nastavení"
 
 msgid "Short film"
-msgstr ""
+msgstr "Krátký film"
 
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
-msgstr ""
+msgstr "Zobrazí další filtry v samostatném kroku menu, např. On Deck"
 
 msgid "Show only one letter"
-msgstr ""
+msgstr "Zobrazit jen jedno písmeno"
 
 msgid "Show the lyrics"
-msgstr ""
+msgstr "Zobrazit text písně"
 
 msgid "Shows"
 msgstr "Seriály"
 
 msgid "Shows live TV while you go through your libraries."
-msgstr ""
+msgstr "Zobrazuje živou TV při procházení knihoven."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Zobrazí obal, skladbu, interpreta a album. Bez toho zůstane obrazovka černá."
 
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
-msgstr ""
+msgstr "Při otevření tohoto serveru zobrazí seznam uživatelů. Bez výběru se server neotevře."
 
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
-msgstr ""
+msgstr "Zobrazí vybraný a přehrávaný titul, na velkých displejích i s plakátem. Při vypnutí rozhoduje skin displeje."
 
 msgid "Shows them when a film was played to its end and no other title follows."
-msgstr ""
+msgstr "Zobrazí je, když film dohrál do konce a nenásleduje další titul."
 
 msgid "Sign in to plex.tv"
-msgstr ""
+msgstr "Přihlásit se k plex.tv"
 
 #, python-format
 msgid "Signed in to plex.tv as %s."
-msgstr ""
+msgstr "Přihlášeno k plex.tv jako %s."
 
 msgid "Similar"
-msgstr ""
+msgstr "Podobné"
 
 msgid "Similar titles"
-msgstr ""
+msgstr "Podobné tituly"
 
 msgid "Simply a name for better overview"
-msgstr ""
+msgstr "Název pro lepší přehled"
 
 msgid "Small shows 39 titles, normal 18, large 12."
-msgstr ""
+msgstr "Malá zobrazí 39 titulů, normální 18, velká 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Bez ní mají některé obrázky v seznamech špatnou velikost."
 
 msgid "Something went wrong while opening mappings xml!"
-msgstr ""
+msgstr "Při otevírání XML souboru mapování došlo k chybě!"
 
 msgid "Something went wrong while opening users xml!"
-msgstr ""
+msgstr "Při otevírání XML souboru uživatelů došlo k chybě!"
 
 msgid "Sorted by..."
-msgstr ""
+msgstr "Seřadit podle..."
 
 msgid "Specify the type of additional data."
-msgstr ""
+msgstr "Určuje typ dodatečných informací."
 
 msgid "Specify what the exit button in the player should do."
-msgstr ""
+msgstr "Určuje, co v přehrávači udělá tlačítko EXIT."
 
 msgid "Specify what view type should start automatically."
-msgstr ""
+msgstr "Určuje, které zobrazení se otevře automaticky."
 
 msgid "Speed: double, without sound"
-msgstr ""
+msgstr "Rychlost: dvojnásobná, bez zvuku"
 
 msgid "Speed: half, without sound"
-msgstr ""
+msgstr "Rychlost: poloviční, bez zvuku"
 
 msgid "Speed: normal"
-msgstr ""
+msgstr "Rychlost: normální"
 
 msgid "Start Rendering"
-msgstr ""
+msgstr "Vytvořit videa"
 
 msgid "Start Sync"
-msgstr ""
+msgstr "Spustit synchronizaci"
 
 msgid "Start with filtermode in any media view."
-msgstr ""
+msgstr "Každý seznam se otevře v režimu filtru."
 
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
-msgstr ""
+msgstr "Spustí se po této době bez stisku tlačítka, první stisk ho ukončí. Ne během přehrávání."
 
 msgid "State"
 msgstr "Stav"
 
 msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr ""
+msgstr "Zastaví živou TV. Nutné pro témata seriálů a videa na pozadí."
 
 msgid "Storage"
-msgstr ""
+msgstr "Úložiště"
 
 msgid "Stored files"
-msgstr ""
+msgstr "Uložené soubory"
 
 msgid "Streamed"
 msgstr "Streamování (Streamed)"
 
 msgid "Studio:"
-msgstr ""
+msgstr "Studio:"
 
 msgid ""
 "Subtitle Functions\n"
@@ -1661,58 +1696,60 @@ msgstr ""
 "Upozornění: změna titulků se zde projeví pouze v režimu Přímé přehrávání (Direct Local) nebo Transkodování (Transcoded)!"
 
 msgid "Subtitle Settings"
-msgstr ""
+msgstr "Nastavení titulků"
 
 msgid "Subtitles"
 msgstr "Titulky"
 
 #, python-format
 msgid "Subtitles found: %s"
-msgstr ""
+msgstr "Titulky nalezeny: %s"
 
 msgid "Subtitles:"
 msgstr "Titulky:"
 
 msgid "Successfully removed images!"
-msgstr ""
+msgstr "Obrázky byly smazány!"
 
 msgid "Summarize sections in an additional menu step."
-msgstr ""
+msgstr "Shrne sekce do samostatného kroku menu."
 
 msgid "Summarize servers in an additional menu step. (plex.tv only)"
-msgstr ""
+msgstr "Shrne servery do samostatného kroku menu. (jen plex.tv)"
 
 msgid "Switch User"
-msgstr ""
+msgstr "Přepnout uživatele"
 
 msgid "Switches to the first audio track in this language when a title starts."
-msgstr ""
+msgstr "Při spuštění titulu přepne na první zvukovou stopu v tomto jazyce."
 
 msgid "Sync Media"
-msgstr ""
+msgstr "Synchronizovat média"
 
 msgid "Sync Settings"
-msgstr ""
+msgstr "Nastavení synchronizace"
 
 msgid ""
 "Sync or Renderer is still running!\n"
 "Continue in background?"
 msgstr ""
+"Synchronizace nebo vytváření videí ještě běží!\n"
+"Pokračovat na pozadí?"
 
 msgid "Sync this content."
-msgstr ""
+msgstr "Synchronizovat tento obsah."
 
 msgid "System"
 msgstr "Systém"
 
 msgid "System - System check"
-msgstr ""
+msgstr "Systém - Ověření systému"
 
 msgid "System Server"
-msgstr ""
+msgstr "Systém - Server"
 
 msgid "System Settings"
-msgstr ""
+msgstr "Systém - Nastavení"
 
 msgid "System check"
 msgstr "Ověření systému"
@@ -1721,17 +1758,17 @@ msgid "TV Shows"
 msgstr "TV Seriály"
 
 msgid "Tab on the left"
-msgstr ""
+msgstr "Karta vlevo"
 
 msgid "Tab on the right"
-msgstr ""
+msgstr "Karta vpravo"
 
 msgid "Target: "
-msgstr ""
+msgstr "Cíl: "
 
 #, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
-msgstr ""
+msgstr "Skin DreamPlex '%s' nelze použít, místo něj se zobrazí výchozí skin."
 
 #, python-format
 msgid ""
@@ -1741,27 +1778,34 @@ msgid ""
 "\n"
 "Restart it now?"
 msgstr ""
+"Pro tato nastavení je nutné restartovat GUI:\n"
+"\n"
+"%s\n"
+"\n"
+"Restartovat nyní?"
 
 #, python-format
 msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
 msgstr ""
+"Odpověď plex.tv nelze přečíst:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
-msgstr ""
+msgstr "Aplikace poslala titul ze serveru, který není v nastavení DreamPlex."
 
 msgid "The background picture is wide and fills more of the display when it is large."
-msgstr ""
+msgstr "Obrázek na pozadí je široký a při velkém zobrazení vyplní větší část displeje."
 
 msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
-msgstr ""
+msgstr "Banner vynechává knihovny, které jsou v nastavení serveru Plex vyloučeny z domovské obrazovky."
 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
-msgstr ""
+msgstr "Hodiny přijímače jdou špatně, proto zabezpečená připojení selhávají. Přepněte na kanál s časovým signálem nebo nastavte časový server."
 
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
-msgstr ""
+msgstr "Počítá se i soubor z posledního startu, jmenuje se dreamplex_former.log."
 
 #, python-format
 msgid ""
@@ -1770,51 +1814,60 @@ msgid ""
 "%s\n"
 "Please check the mappings of this server. The title comes as a stream now."
 msgstr ""
+"Soubor nebyl nalezen na síťových jednotkách přijímače:\n"
+"\n"
+"%s\n"
+"Zkontrolujte mapování tohoto serveru. Titul se nyní přehraje jako stream."
 
 msgid ""
 "The file was not found on the receiver.\n"
 "\n"
 "Please check if the network drive is mounted."
 msgstr ""
+"Soubor nebyl v přijímači nalezen.\n"
+"\n"
+"Zkontrolujte, zda je síťová jednotka připojena."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
-msgstr ""
+msgstr "Pozadí převezme barvy, které server našel v obrázku titulu."
 
 #, python-format
 msgid "The local token of %s is stored."
-msgstr ""
+msgstr "Místní token pro %s je uložen."
 
 msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
-msgstr ""
+msgstr "Tlačítko MENU tam skrývá knihovny a mění jejich pořadí. Není to ochrana: hledání a 'Rozkoukané' jejich tituly stále najdou."
 
 msgid "The new skin is used when the plugin is opened the next time."
-msgstr ""
+msgstr "Nový skin se použije při příštím otevření pluginu."
 
 msgid "The pin was wrong! Aborting user switch."
-msgstr ""
+msgstr "PIN byl nesprávný! Uživatel se nepřepne."
 
 msgid "The pin was wrong! Returning ..."
-msgstr ""
+msgstr "PIN byl nesprávný! Návrat ..."
 
 msgid "The server answers and refuses access. Open its settings and sign in again."
-msgstr ""
+msgstr "Server odpovídá, ale odmítá přístup. Otevřete jeho nastavení a znovu se přihlaste."
 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
-msgstr ""
+msgstr "Server neodpovídá. Je zapnutý a jsou adresa a port správné?"
 
 msgid "The server has not got the subtitles."
-msgstr ""
+msgstr "Server titulky nezískal."
 
 msgid "The subtitles are there and chosen for this title."
-msgstr ""
+msgstr "Titulky jsou k dispozici a pro tento titul vybrané."
 
 msgid "The user was not found!"
-msgstr ""
+msgstr "Uživatel nebyl nalezen!"
 
 msgid ""
 "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
 "Install it from the feed and restart the interface."
 msgstr ""
+"Video nelze zobrazit: v tomto přijímači chybí balíček gstreamer1.0-plugin-dvbmediasink.\n"
+"Nainstalujte ho z feedu a restartujte GUI."
 
 #, python-format
 msgid ""
@@ -1823,30 +1876,34 @@ msgid ""
 "System > System check installs the package %s.\n"
 "Press Exit to close."
 msgstr ""
+"Videa nelze vytvořit, chybí tyto programy: %s\n"
+"\n"
+"Systém > Ověření systému nainstaluje balíček %s.\n"
+"Zavřete tlačítkem EXIT."
 
 msgid "Then it stands still."
-msgstr ""
+msgstr "Pak zůstane stát."
 
 msgid "There are no lyrics for this song."
-msgstr ""
+msgstr "K této písni není text."
 
 msgid "There is no playlist on this server."
-msgstr ""
+msgstr "Na tomto serveru není žádný playlist."
 
 msgid "There is no video at the end."
-msgstr ""
+msgstr "Na konci není žádné video."
 
 msgid "There is none yet. Add one at System > Server, blue searches for it."
-msgstr ""
+msgstr "Zatím žádný není. Přidejte ho v Systém > Server, modré tlačítko ho vyhledá."
 
 msgid "There is nothing here."
-msgstr ""
+msgstr "Nic tu není."
 
 msgid "There is nothing to delete."
-msgstr ""
+msgstr "Není co smazat."
 
 msgid "They cannot be searched without it."
-msgstr ""
+msgstr "Bez toho je nelze vyhledat."
 
 #, python-format
 msgid "This Box can't decode %s streams!"
@@ -1857,6 +1914,8 @@ msgid ""
 "This file cannot be read:\n"
 "%s"
 msgstr ""
+"Tento soubor nelze přečíst:\n"
+"%s"
 
 msgid ""
 "This file was partially played.\n"
@@ -1869,7 +1928,7 @@ msgstr ""
 
 #, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
-msgstr ""
+msgstr "Načte obrázky všech titulů vybraného serveru, pozadí i v rozlišení %dx%d."
 
 #, python-format
 msgid ""
@@ -1878,34 +1937,38 @@ msgid ""
 "Remote path: %s\n"
 "Local path: %s"
 msgstr ""
+"Toto mapování již existuje.\n"
+"\n"
+"Vzdálená cesta: %s\n"
+"Místní cesta: %s"
 
 msgid "This picture cannot be shown."
-msgstr ""
+msgstr "Tento obrázek nelze zobrazit."
 
 msgid "This player can not do that."
-msgstr ""
+msgstr "Tento přehrávač to neumí."
 
 msgid "This title is on the watchlist, but not on this server."
-msgstr ""
+msgstr "Tento titul je v seznamu Ke zhlédnutí, ale není na tomto serveru."
 
 msgid "Time"
-msgstr ""
+msgstr "Čas"
 
 msgid "Toggle state to on/off to show this server in the list or not."
-msgstr "Přepnout stav zapnout / vypnout, zda se server ztratil nebo ne."
+msgstr "Zapnout nebo vypnout zobrazení tohoto serveru v seznamu."
 
 msgid "Total:"
 msgstr "Celkem:"
 
 msgid "Trailer"
-msgstr ""
+msgstr "Trailer"
 
 msgid "Trailers of YouTube"
-msgstr ""
+msgstr "Trailery z YouTube"
 
 #, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
-msgstr ""
+msgstr "Trailery z YouTube vyžadují balíček %s. Ověření systému ho nainstaluje z feedu."
 
 msgid "Transcoded"
 msgstr "Transkodování (Transcoded)"
@@ -1918,110 +1981,114 @@ msgid ""
 "Unable to connect to %s\n"
 "Reason: %s"
 msgstr ""
+"Nelze se připojit k %s\n"
+"Důvod: %s"
 
 #, python-format
 msgid ""
 "Unable to look up host: %s\n"
 "Check host name is correct"
 msgstr ""
+"Server nelze najít: %s\n"
+"Zkontrolujte správnost názvu"
 
 msgid "Unseen:"
-msgstr ""
+msgstr "Nezhlédnuté:"
 
 msgid "Unwatched"
-msgstr "Neshlédnuté"
+msgstr "Nezhlédnuté"
 
 msgid "Use Home Users?"
-msgstr ""
+msgstr "Použít uživatele Home?"
 
 msgid "Use Pinprotection for switch back to plex.tv user?"
-msgstr ""
+msgstr "Vyžadovat PIN pro přepnutí zpět na uživatele plex.tv?"
 
 msgid "Use this if you have m1v videos as backdrops"
 msgstr "Použijte tohle jestli máte m1v videa pozadí"
 
 msgid "Use this if you secured your plex server in the settings."
-msgstr ""
+msgstr "Použijte, pokud server Plex vyžaduje přihlášení."
 
 msgid "Use this only if you do have enough space on your hdd drive or flash."
-msgstr ""
+msgstr "Použijte jen při dostatku místa na disku nebo ve flash paměti."
 
 msgid "Use this to start the plugin direct in the main menu."
-msgstr ""
+msgstr "Zobrazí plugin přímo v hlavním menu."
 
 msgid "User Interface Settings"
 msgstr "Nastavení uživatelského prostředí"
 
 msgid "Version"
-msgstr ""
+msgstr "Verze"
 
 msgid "Video Codec:"
-msgstr ""
+msgstr "Videokodek:"
 
 #, python-format
 msgid "View '%s'"
-msgstr ""
+msgstr "Zobrazení '%s'"
 
 msgid "View Settings"
-msgstr ""
+msgstr "Nastavení zobrazení"
 
 msgid "Waiting for plex.tv ..."
-msgstr ""
+msgstr "Čeká se na plex.tv ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Nastavení pro vzdálené spuštění počítače (Wake On Lan)"
 
 #, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
-msgstr ""
+msgstr "Wake on LAN potřebuje MAC adresu serveru, toto není platná: %s"
 
 msgid "Warning:"
 msgstr "Upozornění:"
 
 msgid "Watched"
-msgstr ""
+msgstr "Zhlédnuté"
 
 msgid "Watchlist"
-msgstr ""
+msgstr "Ke zhlédnutí"
 
 msgid "Watchlist: put on it or take off"
-msgstr ""
+msgstr "Ke zhlédnutí: přidat nebo odebrat"
 
 msgid "What do you want to delete? It is loaded again when it is needed."
-msgstr ""
+msgstr "Co chcete smazat? V případě potřeby se to načte znovu."
 
 msgid "What happens with a title that does not fit."
-msgstr ""
+msgstr "Co se stane s názvem, který se nevejde."
 
 msgid "What stands beside this colour"
-msgstr ""
+msgstr "Co je vedle této barvy"
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr ""
+msgstr "Co tlačítko Video u titulu zobrazí: trailery ze serveru (vyžaduje Plex Pass) nebo hledání na YouTube (vyžaduje balíček yt-dlp, nainstaluje ho Ověření systému)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
-msgstr ""
+msgstr "Při otevření serveru: 50 nejnovějších filmů a seriálů z každé knihovny, nejvýše jednou za hodinu."
 
 msgid "Where the picture is, and how much room it gets."
-msgstr ""
+msgstr "Kde obrázek je a kolik místa dostane."
 
 msgid "Without live TV behind the menus the screen always gets black."
-msgstr ""
+msgstr "Bez živé TV za menu obrazovka vždy zčerná."
 
 msgid "Without this option we just print to console."
-msgstr ""
+msgstr "Bez této volby se hlášení vypisují jen do konzole."
 
 msgid "Writer:"
-msgstr ""
+msgstr "Scénář:"
 
 msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
-msgstr ""
+msgstr "X-Plex-Token pro přihlášení k tomuto serveru. Má přednost před místním přihlášením a tokeny plex.tv."
 
 msgid "Year:"
 msgstr "Rok:"
 
 msgid "YouTube does not answer."
-msgstr ""
+msgstr "YouTube neodpovídá."
 
 #, python-format
 msgid ""
@@ -2032,146 +2099,146 @@ msgstr ""
 "%s"
 
 msgid "ask"
-msgstr ""
+msgstr "zeptat se"
 
 msgid "automatically"
-msgstr ""
+msgstr "automaticky"
 
 msgid "beside the title"
-msgstr ""
+msgstr "vedle názvu"
 
 msgid "black with logo and clock"
-msgstr ""
+msgstr "černá s logem a hodinami"
 
 msgid "blue"
-msgstr ""
+msgstr "modrá"
 
 msgid "centered"
-msgstr ""
+msgstr "na střed"
 
 msgid "cyan"
-msgstr ""
+msgstr "azurová"
 
 msgid "delete Media"
-msgstr ""
+msgstr "smazat média"
 
 msgid "enabled"
-msgstr ""
+msgstr "zapnuto"
 
 msgid "exteplayer3 only for DTS and TrueHD"
-msgstr ""
+msgstr "exteplayer3 jen pro DTS a TrueHD"
 
 msgid "extra large"
-msgstr ""
+msgstr "extra velká"
 
 msgid "fastScroll 'Off'"
-msgstr ""
+msgstr "rychlé rolování 'Vyp'"
 
 msgid "fastScroll 'On'"
-msgstr ""
+msgstr "rychlé rolování 'Zap'"
 
 msgid "for the deaf"
-msgstr ""
+msgstr "pro neslyšící"
 
 msgid "for the user:"
 msgstr "pro uživatele:"
 
 msgid "forced"
-msgstr ""
+msgstr "vynucené"
 
 msgid "get local auth Token"
-msgstr ""
+msgstr "získat místní token"
 
 msgid "green"
-msgstr ""
+msgstr "zelená"
 
 msgid "green to red"
-msgstr ""
+msgstr "zelená až červená"
 
 msgid "grey"
-msgstr ""
+msgstr "šedá"
 
 msgid "hidden"
-msgstr ""
+msgstr "skryto"
 
 msgid "hide the menus, live TV is seen"
-msgstr ""
+msgstr "skrýt menu, je vidět živá TV"
 
 msgid "internet"
-msgstr ""
+msgstr "internet"
 
 msgid "large"
-msgstr ""
+msgstr "velká"
 
 msgid "large, times on the right"
-msgstr ""
+msgstr "velký, časy vpravo"
 
 msgid "large, title and times below"
-msgstr ""
+msgstr "velký, název a časy pod ním"
 
 msgid "let it scroll"
-msgstr ""
+msgstr "posouvat"
 
 msgid "like the bar"
-msgstr ""
+msgstr "jako ukazatel"
 
 msgid "local network"
-msgstr ""
+msgstr "místní síť"
 
 msgid "magenta"
-msgstr ""
+msgstr "purpurová"
 
 msgid "no"
-msgstr ""
+msgstr "ne"
 
 msgid "no Data"
-msgstr ""
+msgstr "žádná data"
 
 msgid "no frame"
-msgstr ""
+msgstr "bez rámečku"
 
 msgid "no limit"
-msgstr ""
+msgstr "bez omezení"
 
 msgid "no picture"
-msgstr ""
+msgstr "bez obrázku"
 
 msgid "normal"
-msgstr ""
+msgstr "normální"
 
 msgid "not on this server"
-msgstr ""
+msgstr "není na tomto serveru"
 
 msgid "not reachable"
-msgstr ""
+msgstr "nedostupný"
 
 msgid "not written"
-msgstr ""
+msgstr "nezapisuje se"
 
 msgid "nothing"
-msgstr ""
+msgstr "nic"
 
 msgid "off"
-msgstr ""
+msgstr "vypnuto"
 
 msgid "on"
-msgstr ""
+msgstr "zapnuto"
 
 msgid "orange"
-msgstr ""
+msgstr "oranžová"
 
 msgid "page by page"
-msgstr ""
+msgstr "po stránkách"
 
 #, python-format
 msgid "playback mode '%s'"
-msgstr ""
+msgstr "režim přehrávání '%s'"
 
 msgid "playmode 'multi'"
-msgstr ""
+msgstr "přehrávání 'vše'"
 
 msgid "playmode 'single'"
-msgstr ""
+msgstr "přehrávání 'jednotlivě'"
 
 msgid "plex client for enigma2"
 msgstr "Plex klient pro enigma2"
@@ -2180,88 +2247,88 @@ msgid "plex.tv"
 msgstr "plex.tv"
 
 msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
-msgstr ""
+msgstr "plex.tv už přihlášení nepřijímá. Otevřete nastavení serveru a znovu se přihlaste."
 
 msgid "plex.tv is not reachable. Check the internet connection."
-msgstr ""
+msgstr "plex.tv je nedostupný. Zkontrolujte připojení k internetu."
 
 msgid "plex.tv username or password missing in the server settings"
-msgstr ""
+msgstr "V nastavení serveru chybí uživatelské jméno nebo heslo plex.tv"
 
 msgid "press 'Audio' or 'Radio'"
-msgstr ""
+msgstr "stiskněte 'Audio' nebo 'Radio'"
 
 msgid "press 'Info'"
-msgstr ""
+msgstr "stiskněte 'Info'"
 
 msgid "press 'Text'"
-msgstr ""
+msgstr "stiskněte 'Text'"
 
 msgid "red"
-msgstr ""
+msgstr "červená"
 
 msgid "refresh Library"
-msgstr ""
+msgstr "aktualizovat knihovnu"
 
 msgid "resume 'Off'"
-msgstr ""
+msgstr "pokračovat 'Vyp'"
 
 msgid "resume 'On'"
-msgstr ""
+msgstr "pokračovat 'Zap'"
 
 msgid "right"
-msgstr ""
+msgstr "vpravo"
 
 msgid "search library while playing"
-msgstr ""
+msgstr "procházet knihovnu při přehrávání"
 
 msgid "server"
 msgstr "Server"
 
 msgid "set 'Seen'"
-msgstr ""
+msgstr "na 'Zhlédnuté'"
 
 msgid "set 'Unseen'"
-msgstr ""
+msgstr "na 'Nezhlédnuté'"
 
 msgid "show 'Description'"
-msgstr ""
+msgstr "zobrazit 'Popis'"
 
 msgid "show 'Details'"
-msgstr ""
+msgstr "zobrazit 'Detaily'"
 
 msgid "sign-in refused"
-msgstr ""
+msgstr "přihlášení odmítnuto"
 
 msgid "signed in"
-msgstr ""
+msgstr "přihlášeno"
 
 msgid "small"
-msgstr ""
+msgstr "malá"
 
 msgid "smaller text"
-msgstr ""
+msgstr "menší písmo"
 
 msgid "stop playback, return to library"
-msgstr ""
+msgstr "ukončit přehrávání, zpět do knihovny"
 
 msgid "turn filter mode off"
-msgstr ""
+msgstr "vypnout režim filtru"
 
 msgid "use for Mapping"
-msgstr ""
+msgstr "použít pro mapování"
 
 msgid "user"
-msgstr ""
+msgstr "uživatel"
 
 msgid "very large"
-msgstr ""
+msgstr "velmi velká"
 
 msgid "white"
-msgstr ""
+msgstr "bílá"
 
 msgid "yellow"
-msgstr ""
+msgstr "žlutá"
 
 msgid "yes"
-msgstr ""
+msgstr "ano"

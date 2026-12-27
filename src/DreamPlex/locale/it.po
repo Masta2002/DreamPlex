@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:07+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -214,6 +214,9 @@ msgstr "> Cartella della configurazione"
 
 msgid "> Countdown to the next title"
 msgstr "> Conto alla rovescia per il titolo successivo"
+
+msgid "> Cover while music is playing"
+msgstr "> Copertina durante la musica"
 
 msgid "> Debug Mode"
 msgstr "> Modalità debug"
@@ -1585,6 +1588,9 @@ msgstr "Serie TV"
 msgid "Shows live TV while you go through your libraries."
 msgstr "Mostra la TV in diretta mentre scorri le tue librerie."
 
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Mostra la copertina, il brano, l'artista e l'album. Senza questa opzione lo schermo resta nero."
+
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
 msgstr "Mostra l'elenco degli utenti all'apertura di questo server. Senza una scelta non viene aperto."
 
@@ -1612,6 +1618,9 @@ msgstr "Un nome per una migliore panoramica"
 
 msgid "Small shows 39 titles, normal 18, large 12."
 msgstr "Piccola mostra 39 titoli, normale 18, grande 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Senza, alcune immagini negli elenchi hanno la dimensione sbagliata."
 
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Errore durante l'apertura del file XML delle mappature!"

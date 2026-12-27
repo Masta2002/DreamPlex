@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:07+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: 2015-03-09 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -16,10 +16,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid " > Access Token (optional)"
-msgstr ""
+msgstr " > Access Token (valgfri)"
 
 msgid " > Autostart"
-msgstr ""
+msgstr " > Autostart"
 
 msgid " > Connection Type"
 msgstr " > Forbindelsestype"
@@ -34,19 +34,19 @@ msgid " > Playback Type"
 msgstr " > Afspilnings type"
 
 msgid " > Secure connection (https)"
-msgstr ""
+msgstr " > Sikker forbindelse (https)"
 
 msgid " > State"
 msgstr " > Tilstand"
 
 msgid " > Sync Movies Media"
-msgstr ""
+msgstr " > Synkroniser film"
 
 msgid " > Sync Music Media"
-msgstr ""
+msgstr " > Synkroniser musik"
 
 msgid " > Sync Shows Media"
-msgstr ""
+msgstr " > Synkroniser serier"
 
 msgid " > Trailer"
 msgstr " > Forfilm"
@@ -55,43 +55,43 @@ msgid " > Use Wake on Lan (WoL)"
 msgstr " > Brug Wake on Lan (WoL)"
 
 msgid " >> Ask for the user at the start"
-msgstr ""
+msgstr " >> Spørg efter brugeren ved start"
 
 msgid " >> Convert DTS and TrueHD sound to AC3"
-msgstr ""
+msgstr " >> Konverter DTS- og TrueHD-lyd til AC3"
 
 msgid " >> DNS"
-msgstr ""
+msgstr " >> DNS"
 
 msgid " >> Enable Subtitle renaming in direct local mode"
-msgstr ""
+msgstr " >> Omdøb undertekster i tilstanden Direkte lokal"
 
 msgid " >> IP"
-msgstr ""
+msgstr " >> IP"
 
 msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
-msgstr ""
+msgstr " >> MAC-adresse (12 tegn uden skilletegn) kun for WoL"
 
 msgid " >> Port"
-msgstr ""
+msgstr " >> Port"
 
 msgid " >> Segmentsize in seconds"
 msgstr " >> Segmentstørrelse i sekunder"
 
 msgid " >> Settings Pincode"
-msgstr ""
+msgstr " >> PIN-kode til indstillinger"
 
 msgid " >> Target subtitle language"
-msgstr ""
+msgstr " >> Sprog for undertekster"
 
 msgid " >> Transcoding quality"
 msgstr " >> Transcoding kvalitet"
 
 msgid " >> Transcoding video codec"
-msgstr ""
+msgstr " >> Video codec ved transcoding"
 
 msgid " >> Use Settings Protection"
-msgstr ""
+msgstr " >> Beskyt indstillinger med PIN"
 
 msgid " >> Use universal Transcoder"
 msgstr " >> Brug universal Transcoder"
@@ -100,98 +100,98 @@ msgid " >> Wait for server delay (max 180 seconds) only for WoL"
 msgstr " >> Vent på server forsinkelse (max 180 sekunder) kun for WoL"
 
 msgid " >> plex.tv Home Users"
-msgstr ""
+msgstr " >> plex.tv Home-brugere"
 
 msgid " >> plex.tv Password"
-msgstr ""
+msgstr " >> plex.tv adgangskode"
 
 msgid " >> plex.tv Pin Protection"
-msgstr ""
+msgstr " >> plex.tv PIN-beskyttelse"
 
 msgid " >> plex.tv Pincode"
-msgstr ""
+msgstr " >> plex.tv PIN-kode"
 
 msgid " >> plex.tv Token"
-msgstr ""
+msgstr " >> plex.tv Token"
 
 msgid " >> plex.tv Username"
-msgstr ""
+msgstr " >> plex.tv brugernavn"
 
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d episode"
+msgstr[1] "%d episoder"
 
 #, python-format
 msgid "%d minutes"
-msgstr ""
+msgstr "%d minutter"
 
 #, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d sæson"
+msgstr[1] "%d sæsoner"
 
 #, python-format
 msgid "%d seconds"
-msgstr ""
+msgstr "%d sekunder"
 
 #. TRANSLATORS: name of the show and number of its season
 #, python-format
 msgid "%s - Season %s"
-msgstr ""
+msgstr "%s - Sæson %s"
 
 #. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
 #, python-format
 msgid "%s trailer"
-msgstr ""
+msgstr "%s forfilm"
 
 #, python-format
 msgid "%s: %d new pictures"
-msgstr ""
+msgstr "%s: %d nye billeder"
 
 #, python-format
 msgid "%s: %d new pictures, %d failed"
-msgstr ""
+msgstr "%s: %d nye billeder, %d mislykkedes"
 
 #, python-format
 msgid "%s: account at plex.tv"
-msgstr ""
+msgstr "%s: konto hos plex.tv"
 
 #, python-format
 msgid "%s: connection to the server"
-msgstr ""
+msgstr "%s: forbindelse til serveren"
 
 msgid "/"
-msgstr ""
+msgstr "/"
 
 msgid "1 minute"
-msgstr ""
+msgstr "1 minut"
 
 msgid "100 % is as large as it fits."
-msgstr ""
+msgstr "100 % er så stort, som der er plads til."
 
 msgid "<unknown>"
-msgstr ""
+msgstr "<ukendt>"
 
 msgid ">"
-msgstr ""
+msgstr ">"
 
 msgid "> Activate Remote Player"
 msgstr "> Aktiver fjern afspiller"
 
 msgid "> Always show the whole picture"
-msgstr ""
+msgstr "> Vis altid hele billedet"
 
 msgid "> Arrange the menu of a server"
-msgstr ""
+msgstr "> Tilpas menuen for en server"
 
 msgid "> Audio track in the language of the receiver"
-msgstr ""
+msgstr "> Lydspor på modtagerens sprog"
 
 msgid "> Banner with suggestions"
-msgstr ""
+msgstr "> Banner med forslag"
 
 msgid "> Boxname"
 msgstr "> Boxnavn"
@@ -200,22 +200,25 @@ msgid "> Cache Folder Path"
 msgstr "> Sti til cache"
 
 msgid "> Colours of the picture: details with covers"
-msgstr ""
+msgstr "> Billedets farver: detaljer med covers"
 
 msgid "> Colours of the picture: large picture with covers"
-msgstr ""
+msgstr "> Billedets farver: stort billede med covers"
 
 msgid "> Colours of the picture: page of a title"
-msgstr ""
+msgstr "> Billedets farver: titelside"
 
 msgid "> Colours of the picture: poster wall"
-msgstr ""
+msgstr "> Billedets farver: plakatvæg"
 
 msgid "> Config Folder Path"
-msgstr "> Sti til konfigurations folder"
+msgstr "> Sti til konfigurationsmappe"
 
 msgid "> Countdown to the next title"
-msgstr ""
+msgstr "> Nedtælling til næste titel"
+
+msgid "> Cover while music is playing"
+msgstr "> Cover når der spilles musik"
 
 msgid "> Debug Mode"
 msgstr "> Debug Tilstand"
@@ -230,46 +233,46 @@ msgid "> Default View for Shows"
 msgstr "> Standard visning for serier"
 
 msgid "> Default View for mixed content"
-msgstr ""
+msgstr "> Standard visning for blandet indhold"
 
 msgid "> Detail type for additional data"
 msgstr "> Detaljer for yderligere data"
 
 msgid "> DreamPlex on the display of the receiver"
-msgstr ""
+msgstr "> DreamPlex på modtagerens display"
 
 msgid "> Exit function in Player"
-msgstr ""
+msgstr "> EXIT-tastens funktion i afspilleren"
 
 msgid "> Load pictures of new titles in the background"
-msgstr ""
+msgstr "> Hent billeder til nye titler i baggrunden"
 
 msgid "> Media Folder Path"
-msgstr "> Sti til medie folder"
+msgstr "> Sti til mediemappe"
 
 msgid "> Menus as a list on the left"
-msgstr ""
+msgstr "> Menuer som liste til venstre"
 
 msgid "> Menus in 3D with 3D films"
-msgstr ""
+msgstr "> Menuer i 3D ved 3D-film"
 
 msgid "> Player Temp Path"
 msgstr "> Sti til afspillerens temp mappe"
 
 msgid "> Player for streams"
-msgstr ""
+msgstr "> Afspiller til streams"
 
 msgid "> Remember the last use of a library"
-msgstr ""
+msgstr "> Husk seneste visning af et bibliotek"
 
 msgid "> Remote Player Port"
-msgstr ""
+msgstr "> Port til fjern afspiller"
 
 msgid "> Screen saver in the menus"
-msgstr ""
+msgstr "> Pauseskærm i menuerne"
 
 msgid "> Search and use forced subtitles"
-msgstr ""
+msgstr "> Søg og brug tvungne undertekster"
 
 msgid "> Show Backdrops as Videos"
 msgstr "> Vis baggrunde som videoer"
@@ -284,31 +287,31 @@ msgid "> Show Plugin in Main Menu"
 msgstr "> Vis plugin i hovedmenu"
 
 msgid "> Show Plugin in the Extensions (blue key)"
-msgstr ""
+msgstr "> Vis plugin i udvidelser (blå tast)"
 
 msgid "> Show Plugin in the Plugin Browser"
-msgstr ""
+msgstr "> Vis plugin i plugin-listen"
 
 msgid "> Show Seen/Unseen count in TvShows"
 msgstr "> Vis tæller for sete/usete i TV Serier"
 
 msgid "> Show additional data for plex.tv sections"
-msgstr ""
+msgstr "> Vis yderligere data for plex.tv-sektioner"
 
 msgid "> Show live TV in views instead of backdrops"
-msgstr ""
+msgstr "> Vis live TV i visninger i stedet for baggrunde"
 
 msgid "> Similar titles after a film"
-msgstr ""
+msgstr "> Lignende titler efter en film"
 
 msgid "> Size of the covers in the poster wall"
-msgstr ""
+msgstr "> Størrelse på covers i plakatvæggen"
 
 msgid "> Skip the credits"
-msgstr ""
+msgstr "> Spring rulleteksterne over"
 
 msgid "> Skip the intro"
-msgstr ""
+msgstr "> Spring introen over"
 
 msgid "> Start with Filtermode"
 msgstr "> Start i filtreringstilstand"
@@ -317,10 +320,10 @@ msgid "> Stop Live TV on startup"
 msgstr "> Stop Live TV ved start"
 
 msgid "> Summarize Sections"
-msgstr ""
+msgstr "> Saml sektioner"
 
 msgid "> Summarize Servers"
-msgstr ""
+msgstr "> Saml servere"
 
 msgid "> Use Cache for Sections"
 msgstr "> Brug cache til Sektioner"
@@ -335,81 +338,81 @@ msgid "> Used Skin"
 msgstr "> Skin i brug"
 
 msgid "> Way round over plex.tv (relay)"
-msgstr ""
+msgstr "> Omvej via plex.tv (relay)"
 
 msgid "> Write debugfile"
 msgstr "> Skriv debugfil"
 
 msgid ">> Alignment of the times"
-msgstr ""
+msgstr ">> Justering af tiderne"
 
 msgid ">> Color of the progress bar"
-msgstr ""
+msgstr ">> Statuslinjens farve"
 
 msgid ">> Font size on the display"
-msgstr ""
+msgstr ">> Skriftstørrelse på displayet"
 
 msgid ">> Frame of the progress bar"
-msgstr ""
+msgstr ">> Statuslinjens ramme"
 
 msgid ">> How often a title scrolls"
-msgstr ""
+msgstr ">> Hvor ofte en titel ruller"
 
 msgid ">> Kind of picture"
-msgstr ""
+msgstr ">> Billedtype"
 
 msgid ">> Lines between the times"
-msgstr ""
+msgstr ">> Linjer mellem tiderne"
 
 msgid ">> Log Folder Path"
-msgstr ""
+msgstr ">> Sti til logmappe"
 
 msgid ">> Long titles on the display"
-msgstr ""
+msgstr ">> Lange titler på displayet"
 
 msgid ">> Maximum size of the log file"
-msgstr ""
+msgstr ">> Logfilens maksimale størrelse"
 
 msgid ">> Names above the times"
-msgstr ""
+msgstr ">> Navne over tiderne"
 
 msgid ">> Older log files to keep"
-msgstr ""
+msgstr ">> Behold ældre logfiler"
 
 #, python-format
 msgid ">> On the right, line %d"
-msgstr ""
+msgstr ">> Til højre, linje %d"
 
 msgid ">> Own folder"
-msgstr ""
+msgstr ">> Egen mappe"
 
 msgid ">> Picture on the display"
-msgstr ""
+msgstr ">> Billede på displayet"
 
 msgid ">> Play Themes in TV Shows"
 msgstr ">> Afspil temaer i TV Serier"
 
 #, python-format
 msgid ">> Size of line %d"
-msgstr ""
+msgstr ">> Størrelse på linje %d"
 
 msgid ">> Times with seconds"
-msgstr ""
+msgstr ">> Tider med sekunder"
 
 msgid ">> While live TV is running"
-msgstr ""
+msgstr ">> Mens live TV kører"
 
 msgid ">> Without hidden libraries"
-msgstr ""
+msgstr ">> Uden skjulte biblioteker"
 
 msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
-msgstr ""
+msgstr "Her oprettes en ny dreamplex.log ved hver start. /tmp ligger i hukommelsen og er tom efter en genstart."
 
 msgid "A new file is started when this size is reached."
-msgstr ""
+msgstr "En ny fil påbegyndes, når denne størrelse er nået."
 
 msgid "A small text above each line, e.g. Remaining."
-msgstr ""
+msgstr "En lille tekst over hver linje, f.eks. Resterende."
 
 msgid "Abort"
 msgstr "Afbryd"
@@ -418,10 +421,10 @@ msgid "About"
 msgstr "Om"
 
 msgid "Activate to be able to use with any app with remote function for Plex."
-msgstr ""
+msgstr "Tillader fjernstyring fra alle apps, der kan fjernstyre Plex."
 
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 msgid "Add"
 msgstr "Tilføj"
@@ -430,22 +433,22 @@ msgid "Add Entry"
 msgstr "Tilføj punkt"
 
 msgid "Add User"
-msgstr ""
+msgstr "Tilføj bruger"
 
 msgid "Adding new mapping was not completed"
 msgstr "Tilføjelse af ny sti ikke komplet"
 
 msgid "Adding new user was not completed"
-msgstr ""
+msgstr "Den nye bruger blev ikke tilføjet"
 
 msgid "Albums"
-msgstr ""
+msgstr "Album"
 
 msgid "All"
 msgstr "Alle"
 
 msgid "All Artists"
-msgstr ""
+msgstr "Alle kunstnere"
 
 msgid "All Movies"
 msgstr "Alle Film"
@@ -457,19 +460,19 @@ msgid "All episodes"
 msgstr "Alle episoder"
 
 msgid "Always show the whole picture"
-msgstr ""
+msgstr "Vis altid hele billedet"
 
 msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
-msgstr ""
+msgstr "Viser næste titel ved rulleteksterne eller til sidst. Kun hvis titlerne afspilles efter hinanden."
 
 msgid "Arrange the libraries"
-msgstr ""
+msgstr "Tilpas bibliotekerne"
 
 msgid "Artists"
-msgstr ""
+msgstr "Kunstnere"
 
 msgid "Ask for pin?"
-msgstr ""
+msgstr "Spørg efter PIN-kode?"
 
 msgid "Aspect Ratio:"
 msgstr "Billedformat:"
@@ -490,66 +493,66 @@ msgstr ""
 "Bemærk venligst at ændringer af lydsporet kun virker hvis du bruger transcoding!"
 
 msgid "Audio tracks"
-msgstr ""
+msgstr "Lydspor"
 
 msgid "Audio:"
 msgstr "Lyd:"
 
 msgid "Authors"
-msgstr ""
+msgstr "Forfattere"
 
 msgid "Back"
-msgstr ""
+msgstr "Tilbage"
 
 msgid "Backdrop"
-msgstr ""
+msgstr "Baggrund"
 
 #, python-format
 msgid "Backdrop %d of %d"
-msgstr ""
+msgstr "Baggrund %d af %d"
 
 msgid "Backdrop videos"
-msgstr ""
+msgstr "Baggrundsvideoer"
 
 msgid "Backdrop videos cannot be made without it."
-msgstr ""
+msgstr "Uden dette kan der ikke laves baggrundsvideoer."
 
 msgid "Backdrop videos cannot be shown without it."
-msgstr ""
+msgstr "Uden dette kan baggrundsvideoer ikke vises."
 
 msgid "Backdrops"
 msgstr "Baggrunde"
 
 #, python-format
 msgid "Backdrops with %dx%d: %d"
-msgstr ""
+msgstr "Baggrunde med %dx%d: %d"
 
 msgid "Background"
 msgstr "Baggrund"
 
 msgid "Background picture"
-msgstr ""
+msgstr "Baggrundsbillede"
 
 msgid "Banners"
-msgstr ""
+msgstr "Bannere"
 
 msgid "Behind the scenes"
-msgstr ""
+msgstr "Bag kulisserne"
 
 msgid "Bitrate:"
-msgstr ""
+msgstr "Bitrate:"
 
 msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
-msgstr ""
+msgstr "Sorte bjælker i stedet for et strakt eller beskåret billede, mens afspilleren er åben, uanset indstillingen for TV."
 
 msgid "By Actor"
-msgstr ""
+msgstr "Efter Skuespiller"
 
 msgid "By Age Rating"
-msgstr ""
+msgstr "Efter Aldersgrænse"
 
 msgid "By Album"
-msgstr ""
+msgstr "Efter Album"
 
 msgid "By Collection"
 msgstr "Efter Samling"
@@ -567,13 +570,13 @@ msgid "By Director"
 msgstr "Efter Instruktør"
 
 msgid "By Edition"
-msgstr ""
+msgstr "Efter Udgave"
 
 msgid "By First Letter"
 msgstr "Efter første bogstav"
 
 msgid "By Folder"
-msgstr "Efter Folder"
+msgstr "Efter mappe"
 
 msgid "By Genre"
 msgstr "Efter Genre"
@@ -588,28 +591,28 @@ msgid "By Starring Actor"
 msgstr "Efter Hovedskuespiller"
 
 msgid "By Studio"
-msgstr ""
+msgstr "Efter Studie"
 
 msgid "By Year"
 msgstr "Efter År"
 
 msgid "Calculate and show them for tv shows."
-msgstr ""
+msgstr "Tæller dem for serier og viser antallet."
 
 msgid "Can not start renderer because there is still a syncer running."
-msgstr ""
+msgstr "Rendering kan ikke starte, fordi en synkronisering stadig kører."
 
 msgid "Can not start syncer because there is still a renderer running."
-msgstr ""
+msgstr "Synkronisering kan ikke starte, fordi en rendering stadig kører."
 
 msgid "Cancel"
 msgstr "Fortryd"
 
 msgid "Cancelled!"
-msgstr ""
+msgstr "Afbrudt!"
 
 msgid "Cast"
-msgstr ""
+msgstr "Medvirkende"
 
 msgid "Cast:"
 msgstr "Medvirkende:"
@@ -619,56 +622,58 @@ msgid "Cast: %s"
 msgstr "Medvirkende: %s"
 
 msgid "Change the port to your needs."
-msgstr ""
+msgstr "Tilpas porten efter behov."
 
 #, python-format
 msgid "Chapter %d"
-msgstr ""
+msgstr "Kapitel %d"
 
 msgid "Chapters"
-msgstr ""
+msgstr "Kapitler"
 
 msgid "Choose the audio track"
-msgstr ""
+msgstr "Vælg lydspor"
 
 msgid "Choose the subtitles"
-msgstr ""
+msgstr "Vælg undertekster"
 
 msgid "Close"
 msgstr "Luk"
 
 msgid "Close DreamPlex"
-msgstr ""
+msgstr "Luk DreamPlex"
 
 msgid "Collections"
 msgstr "Samlinger"
 
 msgid "Confirmed User from Plex was configured!"
-msgstr ""
+msgstr "Brugeren er bekræftet af Plex og sat op!"
 
 msgid "Connection"
-msgstr ""
+msgstr "Forbindelse"
 
 msgid "Connection Settings"
 msgstr "Forbindelses Indstillinger"
 
 msgid "Continue Watching"
-msgstr ""
+msgstr "Fortsæt med at se"
 
 msgid "Continue watching"
-msgstr ""
+msgstr "Fortsæt med at se"
 
 msgid "Contributors"
-msgstr ""
+msgstr "Bidragydere"
 
 msgid "Converted streams (HLS)"
-msgstr ""
+msgstr "Konverterede streams (HLS)"
 
 #, python-format
 msgid ""
 "Could not reach plex.tv:\n"
 "%s"
 msgstr ""
+"Kunne ikke få forbindelse til plex.tv:\n"
+"%s"
 
 #, python-format
 msgid ""
@@ -677,36 +682,40 @@ msgid ""
 "\n"
 "Tip: use an IP connection with an Access Token instead."
 msgstr ""
+"Kunne ikke få forbindelse til plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: brug i stedet en IP-forbindelse med et Access Token."
 
 msgid "Current User:"
-msgstr ""
+msgstr "Nuværende bruger:"
 
 msgid "Currently Enabled"
-msgstr ""
+msgstr "Aktiveret i øjeblikket"
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "Date"
-msgstr ""
+msgstr "Dato"
 
 msgid "Date added"
-msgstr ""
+msgstr "Tilføjet den"
 
 msgid "Date and time"
-msgstr ""
+msgstr "Dato og klokkeslæt"
 
 msgid "Date of release, newest first"
-msgstr ""
+msgstr "Udgivelsesdato, nyeste først"
 
 msgid "Date of release, oldest first"
-msgstr ""
+msgstr "Udgivelsesdato, ældste først"
 
 msgid "Debug Settings"
-msgstr ""
+msgstr "Debug-indstillinger"
 
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 msgid "Delete"
 msgstr "Slet"
@@ -715,25 +724,25 @@ msgid "Delete Entry"
 msgstr "Slet punkt"
 
 msgid "Delete User"
-msgstr ""
+msgstr "Slet bruger"
 
 msgid "Delete stored pictures"
-msgstr ""
+msgstr "Slet gemte billeder"
 
 msgid "Deleted scene"
-msgstr ""
+msgstr "Slettet scene"
 
 msgid "Description and cast"
-msgstr ""
+msgstr "Beskrivelse og medvirkende"
 
 msgid "Details with covers"
-msgstr ""
+msgstr "Detaljer med covers"
 
 msgid "Direct Local"
-msgstr ""
+msgstr "Direkte lokal"
 
 msgid "Director"
-msgstr ""
+msgstr "Instruktør"
 
 msgid "Director:"
 msgstr "Instruktør:"
@@ -743,26 +752,26 @@ msgid "Director: %s"
 msgstr "Instruktør: %s"
 
 msgid "Directory:"
-msgstr ""
+msgstr "Mappe:"
 
 msgid "Discover"
 msgstr "Opdag"
 
 msgid "Display Settings"
-msgstr ""
+msgstr "Displayindstillinger"
 
 msgid "Done"
-msgstr ""
+msgstr "Fremskridt"
 
 msgid "DreamPlex"
-msgstr ""
+msgstr "DreamPlex"
 
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
-msgstr ""
+msgstr "DreamPlex FHD-Blue-Mod. af stein17"
 
 #, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
-msgstr ""
+msgstr "DreamPlex kan ikke skrive til %s. Vælg en anden mappe i indstillingerne."
 
 #, python-format
 msgid ""
@@ -772,6 +781,11 @@ msgid ""
 "\n"
 "Do that now?"
 msgstr ""
+"DreamPlex skal åbnes igen for disse indstillinger:\n"
+"\n"
+"%s\n"
+"\n"
+"Gør det nu?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Mediesynkronisering færdig!\n"
@@ -780,31 +794,31 @@ msgid "DreamPlex: Rendering finished!\n"
 msgstr "DreamPlex: Rendering færdig!\n"
 
 msgid "Duration"
-msgstr ""
+msgstr "Varighed"
 
 msgid "Edit User"
-msgstr ""
+msgstr "Rediger bruger"
 
 msgid "Enable only if needed. Slows down rapidly."
-msgstr ""
+msgstr "Aktiver kun ved behov. Gør plugin'et meget langsommere."
 
 msgid "Ends at"
-msgstr ""
+msgstr "Slutter"
 
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Skriv navnet på din boks, f.eks. stue."
 
 msgid "Enter the pin here:"
-msgstr ""
+msgstr "Indtast PIN-koden her:"
 
 msgid "Enter the username here:"
-msgstr ""
+msgstr "Indtast brugernavnet her:"
 
 msgid "Enter this server automatically on startup."
 msgstr "Start op på denne server."
 
 msgid "Episodes"
-msgstr ""
+msgstr "Episoder"
 
 #, python-format
 msgid ""
@@ -823,209 +837,209 @@ msgid "Error: "
 msgstr "Fejl: "
 
 msgid "Everything is fine."
-msgstr ""
+msgstr "Alt er i orden."
 
 msgid "Extras"
-msgstr ""
+msgstr "Ekstra"
 
 msgid "Extras and trailers"
-msgstr ""
+msgstr "Ekstra og forfilm"
 
 msgid "Featurette"
-msgstr ""
+msgstr "Kort reportage"
 
 msgid "Fetching complete library data. This could take a while ..."
-msgstr ""
+msgstr "Henter alle biblioteksdata. Det kan tage et stykke tid ..."
 
 msgid "File:"
 msgstr "Fil:"
 
 msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
-msgstr ""
+msgstr "Udfyldes automatisk efter login. Du kan også indsætte et token, der er udstedt et andet sted. Lad feltet være tomt for at logge ind på ny med brugernavnet og adgangskoden ovenfor."
 
 msgid "Films have no picture without it."
-msgstr ""
+msgstr "Uden dette har film intet billede."
 
 msgid "Films that the server converts do not play without it."
-msgstr ""
+msgstr "Uden dette kan film, som serveren konverterer, ikke afspilles."
 
 #, python-format
 msgid "Finished: %d new pictures, %d failed."
-msgstr ""
+msgstr "Færdig: %d nye billeder, %d mislykkedes."
 
 #, python-format
 msgid "Finished: %d new videos, %d failed."
-msgstr ""
+msgstr "Færdig: %d nye videoer, %d mislykkedes."
 
 msgid "Finishes at:"
-msgstr ""
+msgstr "Slutter:"
 
 msgid "Folder for pictures"
-msgstr ""
+msgstr "Mappe til billeder"
 
 msgid "Folder for settings"
-msgstr ""
+msgstr "Mappe til indstillinger"
 
 msgid "Folder for the cache"
-msgstr ""
+msgstr "Mappe til cache"
 
 msgid "Folder for the logs of enigma2"
-msgstr ""
+msgstr "Mappe til logfiler fra enigma2"
 
 #, python-format
 msgid "Folder on the server, e.g. %s"
-msgstr ""
+msgstr "Mappe på serveren, f.eks. %s"
 
 msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
-msgstr ""
+msgstr "Til programmer som lcd4linux: plakaten for den titel, der afspilles, er /tmp/dreamplex.jpg."
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
-msgstr ""
+msgstr "Til TV og modtagere uden DTS. Serveren konverterer kun lyden og lader billedet være, som det er. Med ServiceApp og exteplayer3 klarer modtageren det selv."
 
 msgid "Framerate:"
-msgstr ""
+msgstr "Billedhastighed:"
 
 msgid "Free"
-msgstr ""
+msgstr "Ledig"
 
 msgid "Free space for pictures"
-msgstr ""
+msgstr "Ledig plads til billeder"
 
 msgid "General Settings"
 msgstr "Generelle Indstillinger"
 
 msgid "Genre:"
-msgstr ""
+msgstr "Genre:"
 
 msgid "Go to a time"
-msgstr ""
+msgstr "Gå til et tidspunkt"
 
 msgid "H.264 (compatible)"
-msgstr ""
+msgstr "H.264 (kompatibel)"
 
 msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
-msgstr ""
+msgstr "H.264 virker overalt. HEVC/H.265 halverer bitraten, men serveren skal have Plex Pass og hardwarekodning slået til ('Enable HEVC video encoding' i transcoder-indstillingerne, ikke med AMD). Kan serveren ikke det, bruger den H.264 uden at give besked."
 
 msgid "HEVC/H.265 (experimental)"
-msgstr ""
+msgstr "HEVC/H.265 (eksperimentel)"
 
 #, python-format
 msgid "HTTP redirect error: %s"
-msgstr ""
+msgstr "Fejl ved HTTP-omdirigering: %s"
 
 #, python-format
 msgid "HTTP response error: %s"
-msgstr ""
+msgstr "Fejl i HTTP-svar: %s"
 
 msgid "Hide the lyrics"
-msgstr ""
+msgstr "Skjul sangteksten"
 
 msgid "Home Users"
-msgstr ""
+msgstr "Home-brugere"
 
 msgid "IP"
-msgstr ""
+msgstr "IP"
 
 msgid "IP / plex.tv"
-msgstr ""
+msgstr "IP / plex.tv"
 
 msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
-msgstr ""
+msgstr "Hvis en server ikke kan nås udefra. Langsomt, serveren skal gøre billedet mindre. Kun for servere fra plex.tv."
 
 msgid "If server summarize is off you can here add additional information for better overview."
-msgstr ""
+msgstr "Hvis serverne ikke er samlet, kan du her vise yderligere oplysninger for bedre overblik."
 
 msgid "Image"
-msgstr ""
+msgstr "Image"
 
 msgid "In lists only time and date are shown, the others need a title that is playing."
-msgstr ""
+msgstr "I lister vises kun klokkeslæt og dato, de andre kræver en titel, der afspilles."
 
 msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr ""
+msgstr "I menuen for en server: det, du er begyndt på, og det, der er nyt. Til menuer til venstre og til skins Carousel og Glass."
 
 msgid "Info:"
-msgstr ""
+msgstr "Info:"
 
 msgid "InfoBar"
-msgstr ""
+msgstr "Infobjælke"
 
 msgid "Initiate Library refresh"
 msgstr "Start Biblioteks opdatering"
 
 msgid "Install"
-msgstr ""
+msgstr "Installer"
 
 msgid "Install from the feed"
-msgstr ""
+msgstr "Installer fra feed"
 
 msgid "Install it from the feed now?"
-msgstr ""
+msgstr "Installer det fra feedet nu?"
 
 #, python-format
 msgid "Install the package %s from the feed."
-msgstr ""
+msgstr "Installer pakken %s fra feedet."
 
 msgid "Interview"
-msgstr ""
+msgstr "Interview"
 
 msgid "Invalid Location"
 msgstr "Ugyldig lokation"
 
 #, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
-msgstr ""
+msgstr "Den er valgt som afspiller, men ikke installeret. Installer pakken %s fra feedet, eller vælg en anden afspiller i indstillingerne."
 
 msgid "It is not on the watchlist any more."
-msgstr ""
+msgstr "Titlen er ikke længere på huskelisten."
 
 msgid "It is on the watchlist now."
-msgstr ""
+msgstr "Titlen er nu på huskelisten."
 
 msgid "Keys 0 to 9: next entry with this letter"
-msgstr ""
+msgstr "Tast 0 til 9: næste punkt med dette bogstav"
 
 msgid "Large picture with covers"
-msgstr ""
+msgstr "Stort billede med covers"
 
 msgid "Larger text leaves less room for the picture."
-msgstr ""
+msgstr "Større tekst giver mindre plads til billedet."
 
 msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
-msgstr ""
+msgstr "Lad brugernavn eller adgangskode være tomt for at logge ind med en kode: tryk på blå, og indtast koden på plex.tv/link."
 
 msgid "Length"
-msgstr ""
+msgstr "Længde"
 
 msgid "Library for backdrop videos"
-msgstr ""
+msgstr "Bibliotek til baggrundsvideoer"
 
 msgid "List"
-msgstr ""
+msgstr "Liste"
 
 msgid "Lists of the libraries"
-msgstr ""
+msgstr "Bibliotekernes lister"
 
 msgid "Live TV"
-msgstr ""
+msgstr "Live TV"
 
 msgid "Load the pictures and details of this title"
-msgstr ""
+msgstr "Hent billeder og detaljer for denne titel"
 
 msgid "Loading..."
-msgstr ""
+msgstr "Indlæser..."
 
 msgid "Log file"
-msgstr ""
+msgstr "Logfil"
 
 msgid "MENU: copy the entry"
-msgstr ""
+msgstr "MENU: kopier punktet"
 
 msgid "Main Menu"
 msgstr "Hovedmenu"
 
 msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr ""
+msgstr "Hovedmenu og servermenu, i stedet for sådan som skinnet viser dem."
 
 #, python-format
 msgid ""
@@ -1034,6 +1048,10 @@ msgid ""
 "Remote path: %s\n"
 "Local path: %s"
 msgstr ""
+"Stien blev tilføjet.\n"
+"\n"
+"Fjernsti: %s\n"
+"Lokal sti: %s"
 
 msgid "Mappings"
 msgstr "Stier"
@@ -1048,40 +1066,40 @@ msgid "Media Functions"
 msgstr "Medie Funktioner"
 
 msgid "Media sync"
-msgstr ""
+msgstr "Mediesynkronisering"
 
 msgid "Medias:"
 msgstr "Medier:"
 
 msgid "Menu of the title"
-msgstr ""
+msgstr "Titlens menu"
 
 msgid "Menus in 3D, side by side"
-msgstr ""
+msgstr "Menuer i 3D, side om side"
 
 msgid "Menus in 3D, top and bottom"
-msgstr ""
+msgstr "Menuer i 3D, over og under"
 
 msgid "Menus normal"
-msgstr ""
+msgstr "Menuer normalt"
 
 msgid "Mixed"
 msgstr "Blandet"
 
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
-msgstr ""
+msgstr "Overvåger afspilningen og slår undertekster til automatisk ved behov. Du skal først slå undertekster til med tasten 'Text'."
 
 msgid "More filters..."
-msgstr ""
+msgstr "Flere filtre..."
 
 msgid "Move down"
-msgstr ""
+msgstr "Flyt ned"
 
 msgid "Move up"
-msgstr ""
+msgstr "Flyt op"
 
 msgid "Movies"
 msgstr "Film"
@@ -1091,41 +1109,41 @@ msgstr "Musik"
 
 #, python-format
 msgid "My rating: %s"
-msgstr ""
+msgstr "Min bedømmelse: %s"
 
 msgid "Name"
 msgstr "Navn"
 
 msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
-msgstr ""
+msgstr "Navn                                         IP/plex.tv                                            Port/Email                                        Aktiv"
 
 msgid "Name:"
-msgstr ""
+msgstr "Navn:"
 
 msgid "Needed if secure connections are set to required in the settings of the server."
-msgstr ""
+msgstr "Nødvendigt, hvis serveren kræver sikre forbindelser i sine indstillinger."
 
 msgid "Needs the HLS plugin of GStreamer, System check looks for it."
-msgstr ""
+msgstr "Kræver HLS-plugin'et til GStreamer, Systemtjek leder efter det."
 
 msgid "New"
 msgstr "Nyt"
 
 msgid "New code"
-msgstr ""
+msgstr "Ny kode"
 
 msgid "Next page"
-msgstr ""
+msgstr "Næste side"
 
 msgid "Next page or entry"
-msgstr ""
+msgstr "Næste side eller punkt"
 
 #, python-format
 msgid "Next title in %d s: OK now, EXIT no"
-msgstr ""
+msgstr "Næste titel om %d s: OK nu, EXIT nej"
 
 msgid "No accessToken! Check plex.tv connection and plexPass status."
-msgstr ""
+msgstr "Intet Access Token! Tjek forbindelsen til plex.tv og status for Plex Pass."
 
 msgid "No data in this section!"
 msgstr "Ingen data i denne sektion"
@@ -1140,168 +1158,170 @@ msgstr ""
 "Tryk på exit for at vende tilbage."
 
 msgid "No rating"
-msgstr ""
+msgstr "Ingen bedømmelse"
 
 msgid "No server answered the search."
-msgstr ""
+msgstr "Ingen server svarede på søgningen."
 
 #, python-format
 msgid "No subtitles found: %s"
-msgstr ""
+msgstr "Ingen undertekster fundet: %s"
 
 msgid "No update for additional information in media views to speed up."
-msgstr ""
+msgstr "Henter ikke yderligere oplysninger i listerne, så det går hurtigere."
 
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 msgid "Not all files could be deleted."
-msgstr ""
+msgstr "Ikke alle filer kunne slettes."
 
 msgid "Nothing"
-msgstr ""
+msgstr "Intet"
 
 msgid "Nothing is on the watchlist."
-msgstr ""
+msgstr "Huskelisten er tom."
 
 msgid "Nothing to do here."
-msgstr ""
+msgstr "Der er intet at gøre her."
 
 msgid "Nothing was found."
-msgstr ""
+msgstr "Intet blev fundet."
 
 msgid "OK: skip the credits"
-msgstr ""
+msgstr "OK: spring rulleteksterne over"
 
 msgid "OK: skip the intro"
-msgstr ""
+msgstr "OK: spring introen over"
 
 msgid "Ok"
-msgstr ""
+msgstr "OK"
 
 msgid "On Deck"
 msgstr "Igangværende"
 
 msgid "One of plugin browser, extensions and main menu always stays on."
-msgstr ""
+msgstr "Plugin-liste, udvidelser eller hovedmenu: en af dem er altid slået til."
 
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
-msgstr ""
+msgstr "Plugin-liste, udvidelser eller hovedmenu: en af dem skal være slået til, ellers kan DreamPlex ikke åbnes mere."
 
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
-msgstr ""
+msgstr "Kun %s er ledig. Slet gemte billeder, eller vælg en anden mappe."
 
 msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr ""
+msgstr "Kun hvis serveren har fundet stedet, det kræver Plex Pass."
 
 msgid "Open"
-msgstr ""
+msgstr "Åbn"
 
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
-msgstr ""
+msgstr "Åbn plex.tv/link på din telefon eller pc, log ind, og indtast denne kode:"
 
 msgid "Open the selected entry"
-msgstr ""
+msgstr "Åbn det valgte punkt"
 
 msgid "Open the title in the banner"
-msgstr ""
+msgstr "Åbn titlen i banneret"
 
 msgid "Opens a library with the view, the filter and the title that were used last."
-msgstr ""
+msgstr "Åbner et bibliotek med den visning, det filter og den titel, der sidst blev brugt."
 
 msgid "Order of the menu - OK shows or hides"
-msgstr ""
+msgstr "Menuens rækkefølge - OK viser eller skjuler"
 
 msgid "Other functions of the colour keys"
-msgstr ""
+msgstr "Farvetasternes andre funktioner"
 
 msgid "Other view"
-msgstr ""
+msgstr "Anden visning"
 
 msgid "Own folder"
-msgstr ""
+msgstr "Egen mappe"
 
 msgid "Pages:"
 msgstr "Sider:"
 
 msgid "Partly watched"
-msgstr ""
+msgstr "Delvist set"
 
 msgid "Path Settings"
 msgstr "Sti Indstillinger"
 
 msgid "Path selector"
-msgstr ""
+msgstr "Vælg mappe"
 
 msgid "Picture as set for TV"
-msgstr ""
+msgstr "Billede som indstillet for TV"
 
 msgid "Picture output of GStreamer"
-msgstr ""
+msgstr "Billedoutput fra GStreamer"
 
 msgid "Pictures"
 msgstr "Billeder"
 
 msgid "Pincode for changing settings"
-msgstr ""
+msgstr "PIN-kode til ændring af indstillinger"
 
 msgid "Pincode for switching back from any home user."
-msgstr ""
+msgstr "PIN-kode til at skifte tilbage fra en Home-bruger."
 
 msgid "Play"
-msgstr ""
+msgstr "Afspil"
 
 msgid "Play from the beginning"
-msgstr ""
+msgstr "Afspil fra begyndelsen"
 
 msgid "Play this list in random order"
-msgstr ""
+msgstr "Afspil listen i tilfældig orden"
 
 msgid "Play with another player"
-msgstr ""
+msgstr "Afspil med en anden afspiller"
 
 msgid "Playback Settings"
 msgstr "Afspilnings Indstillinger"
 
 msgid "Played"
-msgstr ""
+msgstr "Afspillet"
 
 msgid "Player"
-msgstr ""
+msgstr "Afspiller"
 
 msgid "Player Settings"
-msgstr ""
+msgstr "Afspillerindstillinger"
 
 msgid "Playlists"
 msgstr "Afspilningslister"
 
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
-msgstr ""
+msgstr "Afspiller streams med den valgte afspiller. For en enkelt titel kan den vælges i menuen."
 
 msgid "Plays tv show themes automatically."
-msgstr ""
+msgstr "Afspiller automatisk seriernes temaer."
 
 msgid "Please choose a title with a file first."
-msgstr ""
+msgstr "Vælg først en titel med en fil."
 
 msgid "Please enter the pincode!"
-msgstr ""
+msgstr "Indtast PIN-koden!"
 
 msgid "Please enter your search string: "
 msgstr "Indtast venligst din søge streng: "
 
 #, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
-msgstr ""
+msgstr "Kør først mediesynkronisering i menuen for en server. Den henter billederne i den nødvendige størrelse, %dx%d."
 
 msgid "Plex Settings"
-msgstr ""
+msgstr "Plex-indstillinger"
 
 msgid ""
 "Plexserver seems to be offline. Please check your settings or connection!\n"
 " Retry?"
 msgstr ""
+"Plex-serveren ser ud til at være offline. Tjek dine indstillinger eller forbindelsen!\n"
+" Prøv igen?"
 
 #, python-format
 msgid ""
@@ -1310,38 +1330,42 @@ msgid ""
 "Please note:\n"
 "If you press yes it will wait %s seconds for the server to start up, according to your settings."
 msgstr ""
+"Plex-serveren ser ud til at være offline. Start den med Wake on Lan?\n"
+"\n"
+"Bemærk:\n"
+"Hvis du vælger ja, ventes der %s sekunder på, at serveren starter, som angivet i dine indstillinger."
 
 msgid "Port / e-mail"
-msgstr ""
+msgstr "Port / e-mail"
 
 msgid "Poster"
-msgstr ""
+msgstr "Plakat"
 
 msgid "Poster wall"
-msgstr ""
+msgstr "Plakatvæg"
 
 msgid "Posters"
-msgstr ""
+msgstr "Plakater"
 
 msgid "Press OK to choose the folder."
-msgstr ""
+msgstr "Tryk på OK for at vælge mappen."
 
 msgid "Previous page"
-msgstr ""
+msgstr "Forrige side"
 
 msgid "Previous page or entry"
-msgstr ""
+msgstr "Forrige side eller punkt"
 
 msgid "Problem"
-msgstr ""
+msgstr "Problem"
 
 #, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
-msgstr ""
+msgstr "Problemer: %d. OK viser, hvad der skal gøres, grøn installerer det, der mangler."
 
 #, python-format
 msgid "Problems: %d. OK shows what to do."
-msgstr ""
+msgstr "Problemer: %d. OK viser, hvad der skal gøres."
 
 msgid ""
 "Process aborted.\n"
@@ -1351,34 +1375,34 @@ msgstr ""
 "Tryk på exit for at lukke."
 
 msgid "Programs for backdrop videos"
-msgstr ""
+msgstr "Programmer til baggrundsvideoer"
 
 msgid "Project page and help"
-msgstr ""
+msgstr "Projektside og hjælp"
 
 msgid "Python library for pictures"
-msgstr ""
+msgstr "Python-bibliotek til billeder"
 
 msgid "Random"
-msgstr ""
+msgstr "Tilfældig"
 
 msgid "Rate"
-msgstr ""
+msgstr "Bedøm"
 
 msgid "Rating"
 msgstr "Bedømmelse"
 
 msgid "Rating, subtitles, watchlist"
-msgstr ""
+msgstr "Bedømmelse, undertekster, huskeliste"
 
 msgid "Really close without saving settings?"
-msgstr ""
+msgstr "Vil du virkelig lukke uden at gemme indstillingerne?"
 
 msgid "Really delete this Server Entry?"
 msgstr "Vil du virkelig slette denne Server tilføjelse?"
 
 msgid "Receiver"
-msgstr ""
+msgstr "Modtager"
 
 msgid "Recently Added"
 msgstr "Tilføjet for nyligt"
@@ -1399,62 +1423,62 @@ msgid "Recently Viewed Shows"
 msgstr "For nyligt sete serier"
 
 msgid "Recently watched"
-msgstr ""
+msgstr "Set for nyligt"
 
 msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
-msgstr ""
+msgstr "Genkendes på filnavnet, f.eks. 3D.HSBS. TV'et skal selv sættes til 3D."
 
 msgid "Reconnecting to background task ..."
-msgstr ""
+msgstr "Genopretter forbindelsen til baggrundsopgaven ..."
 
 msgid "Remaining"
-msgstr ""
+msgstr "Resterende"
 
 msgid "Remote Settings"
 msgstr "Fjernbetjeningsindstillinger"
 
 msgid "Remote control"
-msgstr ""
+msgstr "Fjernstyring"
 
 msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
-msgstr ""
+msgstr "Omdøber automatisk filnavn.eng.srt til filnavn.srt, så enigma2 kan læse filen."
 
 msgid "Resolution:"
-msgstr ""
+msgstr "Opløsning:"
 
 #, python-format
 msgid "Resume at %s"
-msgstr ""
+msgstr "Genoptag ved %s"
 
 msgid "Runtime:"
 msgstr "Spilletid:"
 
 msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
-msgstr ""
+msgstr "Samme bitrates som H.264, men et større billede på hvert trin, fordi HEVC kræver klart mindre bitrate for samme kvalitet. 1440p og 2160p belaster serveren meget og kan kun betale sig, hvis kilden har den opløsning."
 
 msgid "Save"
 msgstr "Gem"
 
 msgid "Save plex server answers in cache to speed up a bit."
-msgstr ""
+msgstr "Gemmer Plex-serverens svar i cache, så det går lidt hurtigere."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
-msgstr ""
+msgstr "Scan QR-koden med din telefon, eller åbn plex.tv/link, log ind, og indtast denne kode:"
 
 msgid "Scene"
-msgstr ""
+msgstr "Scene"
 
 msgid "Scroll the description down"
-msgstr ""
+msgstr "Rul beskrivelsen ned"
 
 msgid "Scroll the description up"
-msgstr ""
+msgstr "Rul beskrivelsen op"
 
 msgid "Search Albums..."
-msgstr ""
+msgstr "Søg i Album..."
 
 msgid "Search Artists..."
-msgstr ""
+msgstr "Søg i Kunstnere..."
 
 msgid "Search Episodes..."
 msgstr "Søg i Episoder..."
@@ -1463,35 +1487,35 @@ msgid "Search Shows..."
 msgstr "Søg i Serier..."
 
 msgid "Search Tracks..."
-msgstr ""
+msgstr "Søg i Numre..."
 
 msgid "Search a trailer on YouTube"
-msgstr ""
+msgstr "Søg efter forfilm på YouTube"
 
 msgid "Search everywhere"
-msgstr ""
+msgstr "Søg overalt"
 
 msgid "Search in another language"
-msgstr ""
+msgstr "Søg på et andet sprog"
 
 msgid "Search string that should be removed from srt file."
-msgstr ""
+msgstr "Tekst, der skal fjernes fra srt-filens navn."
 
 msgid "Search subtitles online"
-msgstr ""
+msgstr "Søg undertekster online"
 
 msgid "Search..."
 msgstr "Søg..."
 
 #, python-format
 msgid "Searching on YouTube: %s"
-msgstr ""
+msgstr "Søger på YouTube: %s"
 
 msgid "Season"
 msgstr "Sæson"
 
 msgid "Seasons"
-msgstr ""
+msgstr "Sæsoner"
 
 msgid "Seasons:"
 msgstr "Sæsoner:"
@@ -1503,26 +1527,26 @@ msgid "Select media to play"
 msgstr "Vælg medie til afspilning"
 
 msgid "Select plex folder"
-msgstr ""
+msgstr "Vælg Plex-mappe"
 
 msgid "Select server"
 msgstr "Vælg server"
 
 msgid "Select your type how the box is reachable."
-msgstr ""
+msgstr "Vælg, hvordan serveren kan nås."
 
 msgid "Series"
 msgstr "Serier"
 
 msgid "Server"
-msgstr ""
+msgstr "Server"
 
 #, python-format
 msgid "Server %s"
-msgstr ""
+msgstr "Server %s"
 
 msgid "Server Config"
-msgstr ""
+msgstr "Serveropsætning"
 
 msgid "Server List:"
 msgstr "Server liste:"
@@ -1531,95 +1555,101 @@ msgid "Server Menu"
 msgstr "Server menu"
 
 msgid "Server Menu (internet)"
-msgstr ""
+msgstr "Server menu (internet)"
 
 msgid "Server Menu (local network)"
-msgstr ""
+msgstr "Server menu (lokalt netværk)"
 
 msgid "Server Settings"
-msgstr ""
+msgstr "Serverindstillinger"
 
 msgid "Server Syncer"
-msgstr ""
+msgstr "Serversynkronisering"
 
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
-msgstr ""
+msgstr "ServiceApp bruges først efter en genstart af GUI. Genstart nu?"
 
 msgid "Settings"
 msgstr "Indstillinger"
 
 msgid "Short film"
-msgstr ""
+msgstr "Kortfilm"
 
 msgid "Show additional filter in an additional menu step e.g. OnDeck"
-msgstr ""
+msgstr "Viser yderligere filtre i et ekstra menutrin, f.eks. Igangværende"
 
 msgid "Show only one letter"
-msgstr ""
+msgstr "Vis kun ét bogstav"
 
 msgid "Show the lyrics"
-msgstr ""
+msgstr "Vis sangteksten"
 
 msgid "Shows"
 msgstr "Serier"
 
 msgid "Shows live TV while you go through your libraries."
-msgstr ""
+msgstr "Viser live TV, mens du gennemser dine biblioteker."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Viser cover, sang, kunstner og album. Uden dette forbliver skærmen sort."
 
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
-msgstr ""
+msgstr "Viser listen over brugere, når denne server åbnes. Uden et valg åbnes den ikke."
 
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
-msgstr ""
+msgstr "Viser den valgte titel og det, der afspilles, på store displays med plakat. Ved Fra bestemmer displayets skin."
 
 msgid "Shows them when a film was played to its end and no other title follows."
-msgstr ""
+msgstr "Vises, når en film er afspillet til slutningen, og ingen anden titel følger."
 
 msgid "Sign in to plex.tv"
-msgstr ""
+msgstr "Log ind på plex.tv"
 
 #, python-format
 msgid "Signed in to plex.tv as %s."
-msgstr ""
+msgstr "Logget ind på plex.tv som %s."
 
 msgid "Similar"
-msgstr ""
+msgstr "Lignende"
 
 msgid "Similar titles"
-msgstr ""
+msgstr "Lignende titler"
 
 msgid "Simply a name for better overview"
-msgstr ""
+msgstr "Blot et navn for bedre overblik"
 
 msgid "Small shows 39 titles, normal 18, large 12."
-msgstr ""
+msgstr "Lille viser 39 titler, normal 18, stor 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Uden det har nogle billeder på listerne forkert størrelse."
 
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Noget gik galt ved åbning af mappings XML!"
 
 msgid "Something went wrong while opening users xml!"
-msgstr ""
+msgstr "Noget gik galt ved åbning af users XML!"
 
 msgid "Sorted by..."
-msgstr ""
+msgstr "Sorteret efter..."
 
 msgid "Specify the type of additional data."
-msgstr ""
+msgstr "Angiv typen af yderligere data."
 
 msgid "Specify what the exit button in the player should do."
-msgstr ""
+msgstr "Angiv, hvad EXIT-tasten skal gøre i afspilleren."
 
 msgid "Specify what view type should start automatically."
-msgstr ""
+msgstr "Angiv, hvilken visning der skal startes med."
 
 msgid "Speed: double, without sound"
-msgstr ""
+msgstr "Hastighed: dobbelt, uden lyd"
 
 msgid "Speed: half, without sound"
-msgstr ""
+msgstr "Hastighed: halv, uden lyd"
 
 msgid "Speed: normal"
-msgstr ""
+msgstr "Hastighed: normal"
 
 msgid "Start Rendering"
 msgstr "Start rendering"
@@ -1628,25 +1658,25 @@ msgid "Start Sync"
 msgstr "Start synkronisering"
 
 msgid "Start with filtermode in any media view."
-msgstr ""
+msgstr "Starter alle medievisninger i filtreringstilstand."
 
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
-msgstr ""
+msgstr "Starter efter denne tid uden tastetryk, første tastetryk afslutter den. Ikke under afspilning."
 
 msgid "State"
 msgstr "Tilstand"
 
 msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr ""
+msgstr "Stopper live TV. Nødvendigt for temaer og baggrundsvideoer."
 
 msgid "Storage"
-msgstr ""
+msgstr "Lagerplads"
 
 msgid "Stored files"
-msgstr ""
+msgstr "Gemte filer"
 
 msgid "Streamed"
-msgstr ""
+msgstr "Streamet"
 
 msgid "Studio:"
 msgstr "Studie:"
@@ -1656,34 +1686,37 @@ msgid ""
 "\n"
 "Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
 msgstr ""
+"Undertekstfunktioner\n"
+"\n"
+"Bemærk venligst at ændringer af undertekster her kun virker, hvis du bruger Direkte lokal eller transcoding!"
 
 msgid "Subtitle Settings"
-msgstr ""
+msgstr "Undertekstindstillinger"
 
 msgid "Subtitles"
-msgstr ""
+msgstr "Undertekster"
 
 #, python-format
 msgid "Subtitles found: %s"
-msgstr ""
+msgstr "Undertekster fundet: %s"
 
 msgid "Subtitles:"
 msgstr "Undertekster:"
 
 msgid "Successfully removed images!"
-msgstr ""
+msgstr "Billederne blev slettet!"
 
 msgid "Summarize sections in an additional menu step."
-msgstr ""
+msgstr "Samler sektioner i et ekstra menutrin."
 
 msgid "Summarize servers in an additional menu step. (plex.tv only)"
-msgstr ""
+msgstr "Samler servere i et ekstra menutrin. (kun plex.tv)"
 
 msgid "Switch User"
-msgstr ""
+msgstr "Skift bruger"
 
 msgid "Switches to the first audio track in this language when a title starts."
-msgstr ""
+msgstr "Skifter til det første lydspor på dette sprog, når en titel starter."
 
 msgid "Sync Media"
 msgstr "Synkroniser medie"
@@ -1699,38 +1732,38 @@ msgstr ""
 "Fortsæt i baggrunden?"
 
 msgid "Sync this content."
-msgstr ""
+msgstr "Synkroniser dette indhold."
 
 msgid "System"
-msgstr ""
+msgstr "System"
 
 msgid "System - System check"
-msgstr ""
+msgstr "System - Systemtjek"
 
 msgid "System Server"
-msgstr ""
+msgstr "System - Server"
 
 msgid "System Settings"
-msgstr ""
+msgstr "System - Indstillinger"
 
 msgid "System check"
-msgstr ""
+msgstr "Systemtjek"
 
 msgid "TV Shows"
 msgstr "TV Serier"
 
 msgid "Tab on the left"
-msgstr ""
+msgstr "Fane til venstre"
 
 msgid "Tab on the right"
-msgstr ""
+msgstr "Fane til højre"
 
 msgid "Target: "
 msgstr "Mål: "
 
 #, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
-msgstr ""
+msgstr "DreamPlex-skinnet '%s' kan ikke bruges, standardskinnet vises i stedet."
 
 #, python-format
 msgid ""
@@ -1740,27 +1773,34 @@ msgid ""
 "\n"
 "Restart it now?"
 msgstr ""
+"GUI skal genstartes for disse indstillinger:\n"
+"\n"
+"%s\n"
+"\n"
+"Genstart nu?"
 
 #, python-format
 msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
 msgstr ""
+"Svaret fra plex.tv kan ikke læses:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
-msgstr ""
+msgstr "Appen har sendt en titel fra en server, der ikke findes i indstillingerne for DreamPlex."
 
 msgid "The background picture is wide and fills more of the display when it is large."
-msgstr ""
+msgstr "Baggrundsbilledet er bredt og fylder mere af displayet, når det er stort."
 
 msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
-msgstr ""
+msgstr "Banneret udelader de biblioteker, der er udelukket fra startskærmen i Plex-serverens indstillinger."
 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
-msgstr ""
+msgstr "Modtagerens ur går forkert, så sikre forbindelser mislykkes. Skift til en kanal med tidssignal, eller opsæt en tidsserver."
 
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
-msgstr ""
+msgstr "Filen fra seneste start er en af dem. Den hedder dreamplex_former.log."
 
 #, python-format
 msgid ""
@@ -1769,51 +1809,60 @@ msgid ""
 "%s\n"
 "Please check the mappings of this server. The title comes as a stream now."
 msgstr ""
+"Filen blev ikke fundet på modtagerens netværksdrev:\n"
+"\n"
+"%s\n"
+"Tjek stierne for denne server. Titlen kommer nu som stream."
 
 msgid ""
 "The file was not found on the receiver.\n"
 "\n"
 "Please check if the network drive is mounted."
 msgstr ""
+"Filen blev ikke fundet på modtageren.\n"
+"\n"
+"Tjek, om netværksdrevet er tilsluttet."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
-msgstr ""
+msgstr "Baggrunden får de farver, som serveren har fundet i titlens billede."
 
 #, python-format
 msgid "The local token of %s is stored."
-msgstr ""
+msgstr "Det lokale token for %s er gemt."
 
 msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
-msgstr ""
+msgstr "Menu-tasten skjuler biblioteker der og ændrer deres rækkefølge. Det er ingen beskyttelse: søgning og 'Igangværende' finder stadig deres titler."
 
 msgid "The new skin is used when the plugin is opened the next time."
-msgstr ""
+msgstr "Det nye skin bruges, næste gang plugin'et åbnes."
 
 msgid "The pin was wrong! Aborting user switch."
-msgstr ""
+msgstr "PIN-koden var forkert! Brugerskift afbrydes."
 
 msgid "The pin was wrong! Returning ..."
-msgstr ""
+msgstr "PIN-koden var forkert! Går tilbage ..."
 
 msgid "The server answers and refuses access. Open its settings and sign in again."
-msgstr ""
+msgstr "Serveren svarer, men afviser adgang. Åbn dens indstillinger, og log ind igen."
 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
-msgstr ""
+msgstr "Serveren svarer ikke. Er den tændt, og er adresse og port rigtige?"
 
 msgid "The server has not got the subtitles."
-msgstr ""
+msgstr "Serveren har ikke fået underteksterne."
 
 msgid "The subtitles are there and chosen for this title."
-msgstr ""
+msgstr "Underteksterne er klar og valgt til denne titel."
 
 msgid "The user was not found!"
-msgstr ""
+msgstr "Brugeren blev ikke fundet!"
 
 msgid ""
 "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
 "Install it from the feed and restart the interface."
 msgstr ""
+"Videoen kan ikke vises: pakken gstreamer1.0-plugin-dvbmediasink mangler på denne modtager.\n"
+"Installer den fra feedet, og genstart GUI."
 
 #, python-format
 msgid ""
@@ -1822,30 +1871,34 @@ msgid ""
 "System > System check installs the package %s.\n"
 "Press Exit to close."
 msgstr ""
+"Videoerne kan ikke laves, disse programmer mangler: %s\n"
+"\n"
+"System > Systemtjek installerer pakken %s.\n"
+"Tryk på exit for at lukke."
 
 msgid "Then it stands still."
-msgstr ""
+msgstr "Derefter står den stille."
 
 msgid "There are no lyrics for this song."
-msgstr ""
+msgstr "Der er ingen sangtekst til denne sang."
 
 msgid "There is no playlist on this server."
-msgstr ""
+msgstr "Der er ingen afspilningsliste på denne server."
 
 msgid "There is no video at the end."
-msgstr ""
+msgstr "Der er ingen video til sidst."
 
 msgid "There is none yet. Add one at System > Server, blue searches for it."
-msgstr ""
+msgstr "Der er ingen endnu. Tilføj en under System > Server, blå søger efter den."
 
 msgid "There is nothing here."
-msgstr ""
+msgstr "Her er intet."
 
 msgid "There is nothing to delete."
-msgstr ""
+msgstr "Der er intet at slette."
 
 msgid "They cannot be searched without it."
-msgstr ""
+msgstr "Uden dette kan der ikke søges efter dem."
 
 #, python-format
 msgid "This Box can't decode %s streams!"
@@ -1856,16 +1909,21 @@ msgid ""
 "This file cannot be read:\n"
 "%s"
 msgstr ""
+"Denne fil kan ikke læses:\n"
+"%s"
 
 msgid ""
 "This file was partially played.\n"
 "\n"
 "Do you want to resume?"
 msgstr ""
+"Denne fil er delvist afspillet.\n"
+"\n"
+"Vil du genoptage?"
 
 #, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
-msgstr ""
+msgstr "Henter billederne til alle titler på den valgte server, også baggrundene i %dx%d."
 
 #, python-format
 msgid ""
@@ -1874,37 +1932,41 @@ msgid ""
 "Remote path: %s\n"
 "Local path: %s"
 msgstr ""
+"Denne sti findes allerede.\n"
+"\n"
+"Fjernsti: %s\n"
+"Lokal sti: %s"
 
 msgid "This picture cannot be shown."
-msgstr ""
+msgstr "Dette billede kan ikke vises."
 
 msgid "This player can not do that."
-msgstr ""
+msgstr "Det kan denne afspiller ikke."
 
 msgid "This title is on the watchlist, but not on this server."
-msgstr ""
+msgstr "Denne titel er på huskelisten, men ikke på denne server."
 
 msgid "Time"
-msgstr ""
+msgstr "Klokkeslæt"
 
 msgid "Toggle state to on/off to show this server in the list or not."
-msgstr ""
+msgstr "Bestemmer, om denne server vises i listen."
 
 msgid "Total:"
-msgstr ""
+msgstr "I alt:"
 
 msgid "Trailer"
-msgstr ""
+msgstr "Forfilm"
 
 msgid "Trailers of YouTube"
-msgstr ""
+msgstr "Forfilm fra YouTube"
 
 #, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
-msgstr ""
+msgstr "Forfilm fra YouTube kræver pakken %s. Systemtjek installerer den fra feedet."
 
 msgid "Transcoded"
-msgstr ""
+msgstr "Transcodet"
 
 msgid "Tv Shows"
 msgstr "TV Serier"
@@ -1914,12 +1976,16 @@ msgid ""
 "Unable to connect to %s\n"
 "Reason: %s"
 msgstr ""
+"Ingen forbindelse til %s\n"
+"Årsag: %s"
 
 #, python-format
 msgid ""
 "Unable to look up host: %s\n"
 "Check host name is correct"
 msgstr ""
+"Kan ikke finde værten: %s\n"
+"Tjek, at værtsnavnet er rigtigt"
 
 msgid "Unseen:"
 msgstr "Uset:"
@@ -1928,81 +1994,81 @@ msgid "Unwatched"
 msgstr "Usete"
 
 msgid "Use Home Users?"
-msgstr ""
+msgstr "Brug Home-brugere?"
 
 msgid "Use Pinprotection for switch back to plex.tv user?"
-msgstr ""
+msgstr "Kræv PIN-kode for at skifte tilbage til plex.tv-brugeren?"
 
 msgid "Use this if you have m1v videos as backdrops"
 msgstr "Brug dette hvis du har m1v videoer som backdrops"
 
 msgid "Use this if you secured your plex server in the settings."
-msgstr ""
+msgstr "Brug dette, hvis din Plex-server kræver login."
 
 msgid "Use this only if you do have enough space on your hdd drive or flash."
-msgstr ""
+msgstr "Brug kun dette, hvis der er nok plads på harddisken eller i flash."
 
 msgid "Use this to start the plugin direct in the main menu."
-msgstr ""
+msgstr "Viser plugin'et direkte i hovedmenuen."
 
 msgid "User Interface Settings"
-msgstr ""
+msgstr "Indstillinger for brugerflade"
 
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 msgid "Video Codec:"
-msgstr ""
+msgstr "Video Codec:"
 
 #, python-format
 msgid "View '%s'"
-msgstr ""
+msgstr "Visning '%s'"
 
 msgid "View Settings"
-msgstr ""
+msgstr "Visningsindstillinger"
 
 msgid "Waiting for plex.tv ..."
-msgstr ""
+msgstr "Venter på plex.tv ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Wake On Lan Indstillinger"
 
 #, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
-msgstr ""
+msgstr "Wake on Lan kræver serverens MAC-adresse, dette er ikke en: %s"
 
 msgid "Warning:"
 msgstr "Advarsel:"
 
 msgid "Watched"
-msgstr ""
+msgstr "Sete"
 
 msgid "Watchlist"
-msgstr ""
+msgstr "Huskeliste"
 
 msgid "Watchlist: put on it or take off"
-msgstr ""
+msgstr "Huskeliste: tilføj eller fjern"
 
 msgid "What do you want to delete? It is loaded again when it is needed."
-msgstr ""
+msgstr "Hvad vil du slette? Det hentes igen, når der er brug for det."
 
 msgid "What happens with a title that does not fit."
-msgstr ""
+msgstr "Hvad der sker med en titel, der ikke er plads til."
 
 msgid "What stands beside this colour"
-msgstr ""
+msgstr "Hvad der står ud for denne farve"
 
 msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr ""
+msgstr "Hvad video-tasten viser for en titel: forfilm fra serveren (kræver Plex Pass) eller en søgning på YouTube (kræver pakken yt-dlp, Systemtjek installerer den)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
-msgstr ""
+msgstr "Når en server åbnes: de 50 nyeste film og serier i hvert bibliotek, højst en gang i timen."
 
 msgid "Where the picture is, and how much room it gets."
-msgstr ""
+msgstr "Hvor billedet er, og hvor meget plads det får."
 
 msgid "Without live TV behind the menus the screen always gets black."
-msgstr ""
+msgstr "Uden live TV bag menuerne bliver skærmen altid sort."
 
 msgid "Without this option we just print to console."
 msgstr "Uden denne funktion skriver vi til console."
@@ -2011,13 +2077,13 @@ msgid "Writer:"
 msgstr "Forfatter:"
 
 msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
-msgstr ""
+msgstr "X-Plex-Token til login på denne server. Går forud for lokal autorisation og plex.tv Token."
 
 msgid "Year:"
 msgstr "År:"
 
 msgid "YouTube does not answer."
-msgstr ""
+msgstr "YouTube svarer ikke."
 
 #, python-format
 msgid ""
@@ -2028,37 +2094,37 @@ msgstr ""
 "%s"
 
 msgid "ask"
-msgstr ""
+msgstr "spørg"
 
 msgid "automatically"
-msgstr ""
+msgstr "automatisk"
 
 msgid "beside the title"
-msgstr ""
+msgstr "ved siden af titlen"
 
 msgid "black with logo and clock"
-msgstr ""
+msgstr "sort med logo og ur"
 
 msgid "blue"
-msgstr ""
+msgstr "blå"
 
 msgid "centered"
-msgstr ""
+msgstr "centreret"
 
 msgid "cyan"
-msgstr ""
+msgstr "cyan"
 
 msgid "delete Media"
-msgstr ""
+msgstr "slet medie"
 
 msgid "enabled"
-msgstr ""
+msgstr "aktiveret"
 
 msgid "exteplayer3 only for DTS and TrueHD"
-msgstr ""
+msgstr "exteplayer3 kun til DTS og TrueHD"
 
 msgid "extra large"
-msgstr ""
+msgstr "ekstra stor"
 
 msgid "fastScroll 'Off'"
 msgstr "fastScroll 'Fra'"
@@ -2067,101 +2133,101 @@ msgid "fastScroll 'On'"
 msgstr "fastScroll 'Til'"
 
 msgid "for the deaf"
-msgstr ""
+msgstr "for hørehæmmede"
 
 msgid "for the user:"
 msgstr "for brugeren:"
 
 msgid "forced"
-msgstr ""
+msgstr "tvungne"
 
 msgid "get local auth Token"
 msgstr "hent lokal Token"
 
 msgid "green"
-msgstr ""
+msgstr "grøn"
 
 msgid "green to red"
-msgstr ""
+msgstr "grøn til rød"
 
 msgid "grey"
-msgstr ""
+msgstr "grå"
 
 msgid "hidden"
-msgstr ""
+msgstr "skjult"
 
 msgid "hide the menus, live TV is seen"
-msgstr ""
+msgstr "skjul menuerne, live TV ses"
 
 msgid "internet"
-msgstr ""
+msgstr "internet"
 
 msgid "large"
-msgstr ""
+msgstr "stor"
 
 msgid "large, times on the right"
-msgstr ""
+msgstr "stor, tider til højre"
 
 msgid "large, title and times below"
-msgstr ""
+msgstr "stor, titel og tider nedenunder"
 
 msgid "let it scroll"
-msgstr ""
+msgstr "lad den rulle"
 
 msgid "like the bar"
-msgstr ""
+msgstr "som linjen"
 
 msgid "local network"
-msgstr ""
+msgstr "lokalt netværk"
 
 msgid "magenta"
-msgstr ""
+msgstr "magenta"
 
 msgid "no"
-msgstr ""
+msgstr "nej"
 
 msgid "no Data"
 msgstr "ingen Data"
 
 msgid "no frame"
-msgstr ""
+msgstr "ingen ramme"
 
 msgid "no limit"
-msgstr ""
+msgstr "ingen grænse"
 
 msgid "no picture"
-msgstr ""
+msgstr "intet billede"
 
 msgid "normal"
-msgstr ""
+msgstr "normal"
 
 msgid "not on this server"
-msgstr ""
+msgstr "ikke på denne server"
 
 msgid "not reachable"
-msgstr ""
+msgstr "kan ikke nås"
 
 msgid "not written"
-msgstr ""
+msgstr "skrives ikke"
 
 msgid "nothing"
-msgstr ""
+msgstr "intet"
 
 msgid "off"
-msgstr ""
+msgstr "fra"
 
 msgid "on"
-msgstr ""
+msgstr "til"
 
 msgid "orange"
-msgstr ""
+msgstr "orange"
 
 msgid "page by page"
-msgstr ""
+msgstr "side for side"
 
 #, python-format
 msgid "playback mode '%s'"
-msgstr ""
+msgstr "afspilning '%s'"
 
 msgid "playmode 'multi'"
 msgstr "afspilning 'multi'"
@@ -2173,19 +2239,19 @@ msgid "plex client for enigma2"
 msgstr "plex klient for enigma2"
 
 msgid "plex.tv"
-msgstr ""
+msgstr "plex.tv"
 
 msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
-msgstr ""
+msgstr "plex.tv accepterer ikke længere dit login. Åbn serverens indstillinger, og log ind igen."
 
 msgid "plex.tv is not reachable. Check the internet connection."
-msgstr ""
+msgstr "plex.tv kan ikke nås. Tjek internetforbindelsen."
 
 msgid "plex.tv username or password missing in the server settings"
-msgstr ""
+msgstr "Brugernavn eller adgangskode til plex.tv mangler i serverindstillingerne"
 
 msgid "press 'Audio' or 'Radio'"
-msgstr ""
+msgstr "tryk 'Audio' eller 'Radio'"
 
 msgid "press 'Info'"
 msgstr "tryk 'Info'"
@@ -2194,10 +2260,10 @@ msgid "press 'Text'"
 msgstr "tryk 'Text'"
 
 msgid "red"
-msgstr ""
+msgstr "rød"
 
 msgid "refresh Library"
-msgstr ""
+msgstr "opdater bibliotek"
 
 msgid "resume 'Off'"
 msgstr "genoptag 'Fra'"
@@ -2206,19 +2272,19 @@ msgid "resume 'On'"
 msgstr "genoptag 'Til'"
 
 msgid "right"
-msgstr ""
+msgstr "højre"
 
 msgid "search library while playing"
-msgstr ""
+msgstr "gennemse biblioteket under afspilning"
 
 msgid "server"
-msgstr ""
+msgstr "server"
 
 msgid "set 'Seen'"
-msgstr ""
+msgstr "marker som 'Set'"
 
 msgid "set 'Unseen'"
-msgstr ""
+msgstr "marker som 'Uset'"
 
 msgid "show 'Description'"
 msgstr "vis 'Beskrivelse'"
@@ -2227,37 +2293,37 @@ msgid "show 'Details'"
 msgstr "vis 'Detaljer'"
 
 msgid "sign-in refused"
-msgstr ""
+msgstr "login afvist"
 
 msgid "signed in"
-msgstr ""
+msgstr "logget ind"
 
 msgid "small"
-msgstr ""
+msgstr "lille"
 
 msgid "smaller text"
-msgstr ""
+msgstr "mindre tekst"
 
 msgid "stop playback, return to library"
-msgstr ""
+msgstr "stop afspilning, tilbage til bibliotek"
 
 msgid "turn filter mode off"
 msgstr "afbryd filtrerings tilstand"
 
 msgid "use for Mapping"
-msgstr ""
+msgstr "brug til sti"
 
 msgid "user"
-msgstr ""
+msgstr "bruger"
 
 msgid "very large"
-msgstr ""
+msgstr "meget stor"
 
 msgid "white"
-msgstr ""
+msgstr "hvid"
 
 msgid "yellow"
-msgstr ""
+msgstr "gul"
 
 msgid "yes"
-msgstr ""
+msgstr "ja"

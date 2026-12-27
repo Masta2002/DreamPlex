@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:07+0100\n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -218,6 +218,9 @@ msgid "> Config Folder Path"
 msgstr ""
 
 msgid "> Countdown to the next title"
+msgstr ""
+
+msgid "> Cover while music is playing"
 msgstr ""
 
 msgid "> Debug Mode"
@@ -1558,6 +1561,9 @@ msgstr ""
 msgid "Shows live TV while you go through your libraries."
 msgstr ""
 
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr ""
+
 msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
 msgstr ""
 
@@ -1584,6 +1590,9 @@ msgid "Simply a name for better overview"
 msgstr ""
 
 msgid "Small shows 39 titles, normal 18, large 12."
+msgstr ""
+
+msgid "Some pictures in the lists have the wrong size without it."
 msgstr ""
 
 msgid "Something went wrong while opening mappings xml!"
