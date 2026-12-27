@@ -24,6 +24,7 @@ from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Label import Label
 from Components.MenuList import MenuList
+from Components.Pixmap import Pixmap
 from Screens.Console import Console
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
@@ -32,10 +33,12 @@ from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 from . import _
 from .DP_KeyStrip import ShowsKeys
 from .DP_SystemInfo import systemInfo
+from .DP_ViewFactory import getGuiElements
 from .DPH_Common import isServiceAppInstalled, runInThread
+from .DPH_ScreenHelper import DPH_PlexScreen
 
 
-class DPS_SystemCheck(ShowsKeys, Screen):
+class DPS_SystemCheck(ShowsKeys, Screen, DPH_PlexScreen):
 	"""
 	Looks for what keeps DreamPlex from working. OK on a row says what to do
 	and installs a missing package, green installs all of them.
@@ -46,6 +49,7 @@ class DPS_SystemCheck(ShowsKeys, Screen):
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.initKeys()
+		self.guiElements = getGuiElements()
 
 		self["actions"] = ActionMap(["ColorActions", "SetupActions"],
 		{
@@ -56,6 +60,8 @@ class DPS_SystemCheck(ShowsKeys, Screen):
 		}, -1)
 
 		self["header"] = Label()
+		self["btn_green"] = Pixmap()
+		self["btn_greenText"] = Label(_("Install"))
 		self["content"] = MenuList([])
 		self.packages = []  # all that are missing
 		self.wanted = []  # those that are installed now
@@ -64,11 +70,13 @@ class DPS_SystemCheck(ShowsKeys, Screen):
 
 	def finishLayout(self):
 		self.setTitle(_("System - System check"))
+		self.setColorFunctionIcons()
 		self.startChecks()
 
 	def startChecks(self):
 		self["header"].setText(_("Loading..."))
 		self.packages = []
+		self.showGreen()
 		servers, folders = systemInfo.getServers(), systemInfo.getFolders()
 		player = config.plugins.dreamplex.playerService.value
 		runInThread(lambda: systemInfo.getChecks(servers, folders, player), self.onChecks, screen=self)
@@ -86,8 +94,16 @@ class DPS_SystemCheck(ShowsKeys, Screen):
 			else:
 				text = _("Everything is fine.")
 			self["header"].setText(text)
+			self.showGreen()
 			rows = problems + [x for x in checks if x[1]]
 			self["content"].setList([(f"{_('OK') if isFine else _('Problem')}  -  {name}", isFine, hint, package) for name, isFine, hint, package in rows])
+
+	def showGreen(self):
+		for name in ("btn_green", "btn_greenText"):
+			if self.packages:
+				self[name].show()
+			else:
+				self[name].hide()
 
 	def showHint(self):
 		current = self["content"].getCurrent()

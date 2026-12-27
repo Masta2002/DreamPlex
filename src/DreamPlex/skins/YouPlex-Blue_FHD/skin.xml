@@ -116,6 +116,8 @@
 		</widget>
                 <widget name="header" position="680,159" size="1160,38" font="youvix-r;32" foregroundColor="#003499cc" backgroundColor="#30000000" halign="left" valign="center" transparent="1" zPosition="3"/>
                 <widget name="content" valign="center" foregroundColorSelected="#00ffffff" position="680,210" size="1160,700" font="youvix-r;28" itemHeight="50" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/selectionbars/SelectionBar_H50x1160.svg" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" enableWrapAround="1" scrollbarMode="showOnDemand" zPosition="1"/>
+        <widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green.svg" position="80,1031" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+        <widget name="btn_greenText" position="120,1033" size="268,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1"/>
     <widget name="keys" position="1200,1030" size="640,30" zPosition="15" alphatest="blend" />
     </screen>
         <screen name="DPS_Server" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">

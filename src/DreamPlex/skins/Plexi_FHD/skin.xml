@@ -124,6 +124,8 @@
     <widget name="header" zPosition="3" position="40,80" size="1840,50" transparent="1" backgroundColor="background" font="PlexiLight; 32" />
     <!-- content -->
     <widget name="content" valign="center" zPosition="3" position="40,150" size="1840,870" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" font="Regular; 32" />
+    <widget name="btn_green" zPosition="15" position="50,1031" size="30,40" alphatest="blend" />
+    <widget name="btn_greenText" position="86,1023" zPosition="15" size="253,57" font="PlexiLight; 21" halign="left" valign="center" backgroundColor="background" transparent="1" />
     <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_Server -->

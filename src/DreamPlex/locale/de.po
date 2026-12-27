@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:58+0100\n"
+"POT-Creation-Date: 2026-12-27 03:04+0100\n"
 "PO-Revision-Date: 2014-10-07 22:19+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -961,6 +961,9 @@ msgstr "Infoleiste"
 
 msgid "Initiate Library refresh"
 msgstr "Bibliothek aktualisieren"
+
+msgid "Install"
+msgstr "Installieren"
 
 msgid "Install from the feed"
 msgstr "Aus dem Feed installieren"

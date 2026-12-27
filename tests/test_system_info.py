@@ -128,7 +128,7 @@ class TestTheScreens(_Case):
 
 	def test_problems_come_first_and_ok_says_what_to_do(self):
 		screen = check.DPS_SystemCheck.__new__(check.DPS_SystemCheck)
-		widgets = {"header": _Label(), "content": _List()}
+		widgets = {"header": _Label(), "content": _List(), "btn_green": mock.Mock(), "btn_greenText": mock.Mock()}
 		screen.session = mock.Mock()
 		with mock.patch.object(check.DPS_SystemCheck, "__getitem__", lambda self, name: widgets[name], create=True):
 			screen.onChecks([("Clock", True, "a", ""), ("Folder", False, "do this", "")], None)
@@ -162,7 +162,7 @@ class TestTheInstallation(unittest.TestCase):
 
 	def setUp(self):
 		self.screen = check.DPS_SystemCheck.__new__(check.DPS_SystemCheck)
-		self.screen.__dict__["widgets"] = {"header": _Label(), "content": _List()}
+		self.screen.__dict__["widgets"] = {"header": _Label(), "content": _List(), "btn_green": mock.Mock(), "btn_greenText": mock.Mock()}
 		patch = mock.patch.object(check.DPS_SystemCheck, "__getitem__", lambda screen, name: screen.widgets[name], create=True)
 		patch.start()
 		self.addCleanup(patch.stop)
@@ -173,6 +173,7 @@ class TestTheInstallation(unittest.TestCase):
 	def test_green_installs_all_and_ok_one(self):
 		self.screen.onChecks([("Fine", True, "", "a"), ("Tools", False, "Needs b", "b"), ("Server", False, "None", ""), ("Library", False, "Needs c", "c")], None)
 		self.assertEqual(self.screen.packages, ["b", "c"])
+		self.assertEqual(self.screen.widgets["btn_green"].method_calls, [mock.call.show()])
 		self.screen.installAll()
 		self.screen.install(True)
 		self.assertEqual(self.session.openWithCallback.call_args[0][-1], ["opkg update", "opkg install b c"])
