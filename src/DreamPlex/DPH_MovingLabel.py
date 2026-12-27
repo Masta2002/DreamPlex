@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -22,71 +21,34 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 
-#noinspection PyUnresolvedReferences
-from enigma import eTimer
-from Components.Label import MultiColorLabel
 from skin import parseColor
+from Components.Label import MultiColorLabel
+
+from . import _
 from .__common__ import printl2 as printl
 from .DPH_Singleton import Singleton
-from .__init__ import _  # _ is translation
 
 
-class DPH_HorizontalMenu(object):
+class DPH_HorizontalMenu:
 	highlightedColor = "#e69405"
 	normalColor = "#ffffff"
 
-	#===============================================================================
-	#
-	#===============================================================================
 	def setHorMenuElements(self, depth):
-		printl("", self, "S")
 		self.depth = depth
-
-		self.setRangeList()
 
 		highlighted = parseColor(self.highlightedColor)
 		normal = parseColor(self.normalColor)
 
-		for i in self.rangeList:
-			self[str(i)] = MultiColorLabel()
-			self[str(i)].foreColors = [highlighted, normal]
-			self[str(i)].show()
+		for i in range(-depth, depth + 1):
+			name = self.getName(i)
+			self[name] = MultiColorLabel()
+			self[name].foreColors = [highlighted, normal]
+			self[name].show()
 
-		printl("", self, "C")
+	def getName(self, position):
+		return f"{position:+d}" if position else "0"
 
-	#===============================================================================
-	#
-	#===============================================================================
-	def setRangeList(self):
-		printl("", self, "S")
-
-		rangeList = []
-		for i in range(1, (self.depth + 1)):
-			rangeList.append(f"-{i}")
-			rangeList.append(f"+{i}")
-
-		rangeList.append("0")
-
-		self.rangeList = rangeList
-
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
-	def translateNames(self):
-		printl("", self, "S")
-
-		for i in self.rangeList:
-			self.translatePositionToName(int(i), str(i))
-
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def refreshOrientationHorMenu(self, value=None):
-		printl("", self, "S")
 		printl(f"value: {value}", self, "D")
 
 		if value == 1:
@@ -94,64 +56,17 @@ class DPH_HorizontalMenu(object):
 		elif value == -1:
 			self["menu"].selectPrevious()
 
-		currentIndex = self["menu"].index
 		content = self["menu"].list
 		count = len(content)
-
-		try:
-			self[self.translatePositionToName(0)].setText(content[currentIndex][0])
-
-			for i in range(1, (self.depth + 1)):
-				targetIndex = currentIndex + i
-				if targetIndex < count:
-					self[self.translatePositionToName(+i)].setText(content[targetIndex][0])
-				else:
-					firstResult = targetIndex - count
-					printl(f"firstResult: {firstResult}", self, "D")
-					if firstResult >= count:
-						firstResult = currentIndex
-
-					self[self.translatePositionToName(+i)].setText(content[firstResult][0])
-
-				targetIndex = currentIndex - i
-				if targetIndex >= 0:
-					self[self.translatePositionToName(-i)].setText(content[targetIndex][0])
-				else:
-					secondResult = count + targetIndex
-					printl(f"secondResult: {secondResult}", self, "D")
-					self[self.translatePositionToName(-i)].setText(content[secondResult][0])
-		except Exception:
-			self[self.translatePositionToName(0)].setText(_("no Data"))
-			count = 1
-		self[self.translatePositionToName(0)].setForegroundColorNum(0)
+		for i in range(-self.depth, self.depth + 1) if count else ():
+			self[self.getName(i)].setText(content[(self["menu"].index + i) % count][0])
+		if not count:
+			self["0"].setText(_("no Data"))
+		self["0"].setForegroundColorNum(0)
 
 		self.hideUnusedElementsFromMenu(count)
 
-		printl("", self, "C")
-		return True
-
-	_translatePositionToName = {}
-	#===============================================================================
-	#
-	#===============================================================================
-
-	def translatePositionToName(self, name, value=None):
-		#printl("", self, "S")
-
-		if value is None:
-			printl("", self, "C")
-			return self._translatePositionToName[name]
-		else:
-			self._translatePositionToName[name] = value
-
-		#printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def initMenu(self):
-		printl("", self, "S")
-
 		tree = Singleton().getSkinParamsInstance()
 
 		for menuScreen in tree.findall('menuScreen'):
@@ -164,44 +79,11 @@ class DPH_HorizontalMenu(object):
 					self.highlightedColor = str(menuScreen.get('highlighted'))
 					self.normalColor = str(menuScreen.get('normal'))
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def hideUnusedElementsFromMenu(self, count):
-		printl("", self, "S")
-
-		if count == 1:
-			self["-2"].hide()
-			self["-1"].hide()
-			self["+1"].hide()
-			self["+2"].hide()
-
-		elif count == 2:
-			self["-2"].hide()
-			self["-1"].hide()
-			self["+1"].show()
-			self["+2"].hide()
-
-		elif count == 3:
-			self["-2"].hide()
-			self["-1"].show()
-			self["+1"].show()
-			self["+2"].hide()
-
-		elif count == 4:
-			pass
-			#self["-2"].hide()
-
-		elif count >= 5:
-			self["-2"].show()
-			self["-1"].show()
-			self["+1"].show()
-			self["+2"].show()
-
-		else:
-			# this should not happen
-			raise Exception
-
-		printl("", self, "C")
+		"""A short menu stands there once, not with an entry at both ends."""
+		for i in range(1, self.depth + 1):
+			for name, wanted in ((f"-{i}", 2 * i < count), (f"+{i}", 2 * i <= count)):
+				if wanted:
+					self[name].show()
+				else:
+					self[name].hide()

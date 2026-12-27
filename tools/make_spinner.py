@@ -12,9 +12,8 @@ Run on the dev machine (needs Pillow); the PNGs are committed to the repo.
 Twelve frames sweeping a "comet" arc: the colour fades from opaque at the
 head to transparent at the tail, so there are no round end-caps that read as
 stray dots. One accent colour (the skin's amber #f0a30a); sizes match the
-skin.xml widgets (72 px HD, 108 px FHD). Drawn 4x and downsampled.
+skin.xml widgets (108 px). Drawn 4x and downsampled.
 """
-import math
 import os
 
 from PIL import Image, ImageDraw
@@ -28,10 +27,7 @@ SUPERSAMPLE = 4
 
 # skin folder -> spinner pixel size (matches the <widget name="busy"> size)
 TARGETS = {
-    "default": 72,
-    "BlueMod": 72,
     "default_FHD": 108,
-    "BlueMod_FHD": 108,
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))

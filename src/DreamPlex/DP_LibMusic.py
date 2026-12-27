@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,42 +20,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
 from .DP_LibMain import DP_LibMain
-
-from .__common__ import printl2 as printl
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DP_LibMusic(DP_LibMain):
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def __init__(self, session, initalEntryData):
-		printl("", self, "S")
-
-		libraryName = "music"
-		DP_LibMain.__init__(self, session, libraryName)
-
-		self.initalEntryData = initalEntryData
-		printl(f"initalEntryData: {self.initalEntryData}")
-
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
-	def loadLibrary(self, entryData=None, forceUpdate=False):
-		printl("", self, "S")
-
-		if entryData is None:
-			entryData = self.initalEntryData
-
-		printl("", self, "C")
-		return self.loadLibraryData(entryData, forceUpdate)
+	libraryName = "music"
+	defaultView = "defaultMusicView"

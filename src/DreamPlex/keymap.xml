@@ -48,6 +48,8 @@
 	<map context="DPS_Settings">
 		<key id="KEY_CHANNELUP" mapto="bouquet_up" flags="m" />
 		<key id="KEY_CHANNELDOWN" mapto="bouquet_down" flags="m" />
+		<key id="KEY_PREVIOUS" mapto="previousGroup" flags="m" />
+		<key id="KEY_NEXT" mapto="nextGroup" flags="m" />
 	</map>
 
 	<map context="DP_View">
@@ -134,6 +136,10 @@
 		</device>
 		<key id="KEY_BLUE" mapto="seekManual" flags="m" />
 		<key id="KEY_RED" mapto="seekManual" flags="m" />
+		<key id="KEY_0" mapto="seekManual" flags="m" />
+		<key id="KEY_2" mapto="chapterNext" flags="m" />
+		<key id="KEY_5" mapto="chapters" flags="m" />
+		<key id="KEY_8" mapto="chapterPrevious" flags="m" />
         <key id="KEY_PREVIOUS" mapto="playPrevious" flags="m" />
         <key id="KEY_NEXT" mapto="playNext" flags="m" />
         <key id="KEY_TV" mapto="keyTv" flags="m" />
@@ -178,6 +184,10 @@
 		</device>
 		<key id="KEY_LEFT" mapto="left" flags="m" />
 		<key id="KEY_RIGHT" mapto="right" flags="m" />
+		<key id="KEY_OK" mapto="ok" flags="m" />
+		<key id="KEY_ENTER" mapto="ok" flags="m" />
+		<key id="KEY_PREVIOUS" mapto="previousGroup" flags="m" />
+		<key id="KEY_NEXT" mapto="nextGroup" flags="m" />
         <key id="KEY_EXIT" mapto="cancel" flags="m" />
         <key id="KEY_ESC" mapto="cancel" flags="m" />
     </map>

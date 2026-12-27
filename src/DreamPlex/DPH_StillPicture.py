@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,403 +20,94 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-import sys
+from ctypes import c_char_p, CDLL
 
-#noinspection PyUnresolvedReferences
-from enigma import eWidget, eServiceReference, iPlayableService, eTimer
+from enigma import eWidget
+
 from Components.Renderer.Renderer import Renderer
-from Components.ServiceEventTracker import ServiceEventTracker, InfoBarBase
-from Components.config import config
 
 from .__common__ import printl2 as printl
 
-#===============================================================================
-#
-#===============================================================================
 
+class Showiframe:
+	"""The pictures of a mpeg1 video on the video layer, by libshowiframe."""
 
-class Showiframe(object):
+	LIBRARY = "libshowiframe.so.0"
+	NAMES = (("showSinglePic", "finishShowSinglePic"), ("_Z13showSinglePicPKc", "_Z19finishShowSinglePicv"))
 
-	boxInformation = None
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self):
-		printl("", self, "S")
-
+		self.show = None
+		self.finish = None
 		try:
-			self.load()
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "E")
+			library = CDLL(self.LIBRARY)
+			names = next(x for x in self.NAMES if hasattr(library, x[0]))
+			self.show = getattr(library, names[0])
+			self.show.argtypes = [c_char_p]
+			self.finish = getattr(library, names[1])
+		except (OSError, StopIteration, AttributeError) as ex:
+			printl(f"no backdrop videos on this receiver: {ex!r}", self, "W")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def load(self):
-		printl("", self, "S")
-
-		# we append here to have ctype.so also for sh4 boxes
-		libsFolder = "/usr/libs"  # config.plugins.dreamplex.pluginfolderpath.value + "libs"
-		libname = "libshowiframe.so.0"
-		sys.path.append(libsFolder)
-
-		import _ctypes
-		self.ctypes = _ctypes
-
-		printl(f"libname: {libname}", self, "D")
-		self.finishShowSinglePic = None
-
-		libsi = f"{libsFolder}/{libname}"
-		printl(f"LIB_PATH={libsi}", self, "I")
-		self.showiframe = self.ctypes.dlopen(libsi)
-		printl(f"showiframe{self.showiframe}", self, "D")
-
-		try:
-			self.showSinglePic = self.ctypes.dlsym(self.showiframe, "showSinglePic")
-			self.finishShowSinglePic = self.ctypes.dlsym(self.showiframe, "finishShowSinglePic")
-		except Exception as ex:
-			printl(f"Exception({type(ex)}): {ex}", self, "W")
-			printl("self.ctypes.dlsym - FAILED!!! trying next ...", self, "W")
-			try:
-				self.showSinglePic = self.ctypes.dlsym(self.showiframe, "_Z13showSinglePicPKc")
-				self.finishShowSinglePic = self.ctypes.dlsym(self.showiframe, "_Z19finishShowSinglePicv")
-			except Exception as ex2:
-				printl(f"Exception({type(ex2)}): {ex2}", self, "E")
-				printl("self.ctypes.dlsym - FAILED AGAIN !!!", self, "E")
-
-				printl("", self, "C")
-				return False
-
-		printl("", self, "C")
-		return True
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showStillpicture(self, pic):
-		printl("", self, "S")
+		if self.show is not None:
+			self.show(pic if isinstance(pic, bytes) else pic.encode())
 
-		if self.ctypes is not None:
-			self.ctypes.call_function(self.showSinglePic, (pic, ))
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishStillPicture(self):
-		printl("", self, "S")
-
-		if self.ctypes is not None and self.finishShowSinglePic is not None:
-			self.ctypes.call_function(self.finishShowSinglePic, ())
-
-		printl("", self, "C")
-
-#===========================================================================
-#
-#===========================================================================
+		if self.finish is not None:
+			self.finish()
 
 
 class eStillPicture(eWidget):
-
-	#===========================================================================
-	#
-	#===========================================================================
-	#noinspection PyUnresolvedReferences
 	def __init__(self, parent):
-		printl("", self, "S")
-
 		eWidget.__init__(self, parent)
 		self.setTransparent(True)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setText(self):
-		printl("", self, "S")
-
 		pass
 
-		printl("", self, "C")
 
-#===========================================================================
-#
-#===========================================================================
-
-
-class StillPicture(Renderer, InfoBarBase):
+class StillPicture(Renderer):
 	GUI_WIDGET = eStillPicture
 
 	element = False
-
 	stillpicture = ""
-	stillpictureDefault = ""
-	isLoop = False
-	session = None
-	poll_timer = None
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session):
-		printl("", self, "S")
-
 		Renderer.__init__(self)
-
 		self.showiframe = Showiframe()
-		self.session = session
-		self.poll_timer = eTimer()
-		self.poll_timer.callback.append(self.poll)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def addEventTracker(self):
-		printl("", self, "S")
-
-		if self.session is not None and self.session.nav is not None:
-			self.session.nav.event.append(self.event)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def removeEventTracker(self):
-		printl("", self, "S")
-
-		if self.session is not None and self.session.nav is not None:
-			self.session.nav.event.remove(self.event)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def event(self, myType):
-		printl("", self, "S")
-
-		if myType == iPlayableService.evEOF:
-			self.__evEOF()
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def poll(self):
-		printl("", self, "S")
-
-		if self.session is not None and self.session.nav is not None:
-			service = self.session.nav.getCurrentService()
-			seek = service and service.seek()
-			if seek is not None:
-				seek.getPlayPosition()
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def pollStart(self):
-		printl("", self, "S")
-
-		self.addEventTracker()
-		self.poll_timer.start(500)
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def pollStop(self):
-		printl("", self, "S")
-
-		self.removeEventTracker()
-		self.poll_timer.stop()
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def __evEOF(self):
-		printl("", self, "S")
-
-		if self.session is not None and self.session.nav is not None:
-			service = self.session.nav.getCurrentService()
-
-			# FIXME check sh4
-			nosh = True  # platform != 'sh4'
-			if nosh and service and service.seek():
-				service.seek().seekTo(0)
-			else:
-				self.session.nav.playService(eServiceReference(4097, 0, self.getStillpicture()), forceRestart=True)
-		else:
-			printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def elementExists(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.element
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def getStillpicture(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.stillpicture
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def getStillpictureDefault(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
-		return self.stillpictureDefault
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def setStillPicture(self, value, default=False, refresh=True, isLoop=False):
-		printl("", self, "S")
-
-		if default is True:
-			self.stillpictureDefault = f"{config.plugins.dreamplex.mediafolderpath.value}/bootlogo.m1v"
-
+	def setStillPicture(self, value):
 		if self.stillpicture != value:
 			self.stillpicture = value
-			self.isLoop = isLoop
-			if refresh is True:
-				self.changed()
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def setStillPictureToDefault(self):
-		printl("", self, "S")
-
-		if self.stillpicture != self.stillpictureDefault:
-			self.stillpicture = self.stillpictureDefault
 			self.changed()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def postWidgetCreate(self, instance):
-		printl("", self, "S")
+		self.element = self.skinAttributes is not None
 
-		self.sequence = None
-
-		if self.skinAttributes is not None:
-			self.element = True
-			for (attrib, value) in self.skinAttributes:
-				if attrib == "text":
-					self.setStillPicture(value, True, False)
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def showStillPicture(self):
-		printl("", self, "S")
-
-		if self.elementExists():
+		if self.elementExists() and self.getStillpicture():
 			try:
-				if self.isLoop is False:
-					self.showiframe.showStillpicture(self.getStillpicture())
-				elif self.isLoop is True:
-					if self.session is not None and self.session.nav is not None:
-						printl(f"loop: {self.getStillpicture()}", self)
-						ServiceEventTracker.setActiveInfoBar(self, None, None)
-						self.session.nav.playService(eServiceReference(4097, 0, self.getStillpicture()))
-						self.pollStart()
-					else:
-						printl("ARGGHHHH!!! self.session is not None and self.session.nav is not None", self, "E")
+				self.showiframe.showStillpicture(self.getStillpicture())
 			except Exception as ex:
 				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishStillPicture(self):
-		printl("", self, "S")
-
 		if self.elementExists():
 			try:
-				if self.isLoop is False:
-					self.showiframe.finishStillPicture()
-				elif self.isLoop is True:
-					self.pollStop()
-					if self.session is not None and self.session.nav is not None:
-						self.session.nav.stopService()
-						ServiceEventTracker.popActiveInfoBar()
-					else:
-						printl("ARGGHHHH!!! self.session is not None and self.session.nav is None", self, "E")
+				self.showiframe.finishStillPicture()
 			except Exception as ex:
 				printl(f"Exception({type(ex)}): {ex}", self, "E")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onShow(self):
-		printl("", self, "S")
-
 		self.showStillPicture()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onHide(self):
-		printl("", self, "S")
+		"""It stays, so that nothing flickers from one title to the next."""
 
-		# We could close the still picutre here, but keep it open for a neatless expereience
-		pass
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def changed(self):
-		printl("", self, "S")
-
+	def changed(self, *args):
 		self.showStillPicture()
-
-		printl("", self, "C")

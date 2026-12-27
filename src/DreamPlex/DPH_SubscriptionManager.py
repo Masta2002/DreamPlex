@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,379 +20,113 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-import re
-import threading
-try:
-	from http.client import HTTPConnection, HTTPSConnection
-except:
-	from httplib import HTTPConnection, HTTPSConnection
+from http.client import HTTPConnection, HTTPException, HTTPSConnection
+from re import search
 
-import traceback
-import string
-
-from .__common__ import printl2 as printl, getUUID, timeToMillis, getPlexHeaders, getXMLHeader
-
-#===========================================================================
-#
-#===========================================================================
+from .__common__ import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
 
 
 class SubscriptionManager:
-	def __init__(self):
+	"""Tells the apps what the player does. Everything here runs on the main loop."""
+
+	CONTROLLABLE = "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
+	SILENCE = 30  # seconds without a sign of an app until it is forgotten
+
+	def __init__(self, session=None):
+		self.session = session
 		self.subscribers = {}
-		self.info = {}
-		self.lastkey = ""
-		self.volume = 0
-		self.guid = ""
-		self.server = ""
-		self.protocol = "http"
-		self.port = ""
-		self.playerprops = {}
-		self.sentstopped = True
-		self.progressFromEnigma2 = 0
-		self.playerStateFromEnigma2 = "stopped"
-		self.durationFromEnigma2 = 0
-		self.players = None
-		self.session = None
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def getVolume(self):
-
-		self.volume = self.session.current_dialog.getVolume()
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def msg(self, players):
-		msg = getXMLHeader()
-		self.updatePlayerState()
-		msg += '<MediaContainer commandID="INSERTCOMMANDID"'
+		"""@param players: what DP_Player.getPlayer() says, {} without a player"""
+		dialog = self.session.current_dialog
+		getState = getattr(dialog, "getPlayerState", None)
+		state = (getState() or {}) if players and getState is not None else {}
+		kind = next((x.get("type") for x in players.values()), None)
+		location = f"fullScreen{kind.capitalize()}" if kind else "navigation"
 
-		if players:
-			self.getVolume()
-			maintype = "music"
-			for p in players.values():
-				maintype = p.get('type')
-			self.mainlocation = f"fullScreen{maintype[0:1].upper()}{maintype[1:].lower()}"
-		else:
-			self.mainlocation = "navigation"
-		msg += ' location="%s">' % self.mainlocation
+		text = f'{getXMLHeader()}<MediaContainer commandID="INSERTCOMMANDID" location="{location}">'
+		for name in ("music", "photo"):
+			text += f"<Timeline seekRange='0-0' state='stopped' time='0' type='{name}'></Timeline>"
+		text += "\r\n" + self.getTimelineXML(location, state, dialog.getVolume() if state else 0)
+		return f"{text}\r\n</MediaContainer>"
 
-		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='music'></Timeline>"
-		msg += "<Timeline seekRange='0-0' state='stopped' time='0' type='photo'></Timeline>"
-		msg += self.getTimelineXML(self.getVideoPlayerId(players), "video")
-		msg += "\r\n</MediaContainer>"
-		return msg
+	def getTimelineXML(self, location, state, volume):
+		values = {"location": location, "state": state.get("state", "stopped"), "time": state.get("progress", 0), "type": "video"}
+		if state:
+			protocol, address, port, machineIdentifier = state["server"]
+			key = state["lastKey"]
+			number = search(r"(\d+)$", key)
+			values.update({
+				"duration": state["duration"],
+				"seekRange": f"0-{state['duration']}",
+				"controllable": self.CONTROLLABLE,
+				"machineIdentifier": machineIdentifier or getUUID(),
+				"protocol": protocol,
+				"address": address,
+				"port": port,
+				"guid": "11111",
+				"containerKey": key,
+				"key": key,
+				"volume": volume,
+				"shuffle": 0
+			})
+			if number:
+				values["ratingKey"] = number.group()
+		return f"<Timeline {' '.join(f'{x}="{y}"' for x, y in values.items())}/>"
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def updatePlayerState(self):
-		try:
-			e2params = self.session.current_dialog.getPlayerState()
-			if e2params:
-				self.progressFromEnigma2 = e2params['progress']
-				self.playerStateFromEnigma2 = e2params["state"]
-				self.durationFromEnigma2 = e2params["duration"]
-				self.lastkey = e2params["lastKey"]
-		except:
-			pass
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getTimelineXML(self, playerid, ptype):
-		if playerid > 0:
-			state = self.playerStateFromEnigma2
-			time = self.progressFromEnigma2
-		else:
-			state = "stopped"
-			time = 0
-
-		ret = "\r\n" + '<Timeline location="%s" state="%s" time="%s" type="%s"' % (self.mainlocation, state, time, ptype)
-
-		if playerid > 0:
-			ret += ' duration="%s"' % self.durationFromEnigma2
-			ret += ' seekRange="0-%s"' % self.progressFromEnigma2
-			ret += ' controllable="%s"' % self.controllable()
-			ret += ' machineIdentifier="%s"' % getUUID()  # serv.get('uuid', "")
-			ret += ' protocol="%s"' % self.protocol
-			ret += ' address="%s"' % self.server
-			ret += ' port="%s"' % self.port
-			ret += ' guid="%s"' % 11111  # info['guid']
-			ret += ' containerKey="%s"' % (self.lastkey or "/library/metadata/900000")
-			ret += ' key="%s"' % (self.lastkey or "/library/metadata/900000")
-			m = re.search(r'(\d+)$', self.lastkey)
-			if m:
-				ret += ' ratingKey="%s"' % m.group()
-			ret += ' volume="%s"' % 100
-			ret += ' shuffle="%s"' % 0
-
-		ret += '/>'
-		return ret
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateCommandID(self, uuid, commandID):
-		if commandID and self.subscribers.get(uuid, False):
+		if commandID and uuid in self.subscribers:
 			self.subscribers[uuid].commandID = int(commandID)
+			self.subscribers[uuid].age = 0  # it is still there
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def notify(self, players, event=False):
-		self.cleanup()
-
-		# fetch the message, subscribers or not, since the server
-		# will need the info anyway
-		msg = self.msg(players)
-
+	def notify(self, players):
+		self.subscribers = {x: y for x, y in self.subscribers.items() if y.age <= self.SILENCE}
 		if self.subscribers:
-			with threading.RLock():
-				for sub in self.subscribers.values():
-					pass
-					sub.send_update(msg, len(players) == 0)
+			text = self.msg(players)
+			for subscriber in self.subscribers.values():
+				subscriber.tell(text, not players)
 
-		return True
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def controllable(self):
-		return "playPause,play,stop,skipPrevious,skipNext,volume,stepBack,stepForward,seekTo"
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def addSubscriber(self, protocol, host, port, uuid, commandID):
-		sub = Subscriber(protocol, host, port, uuid, commandID)
-		with threading.RLock():
-			self.subscribers[sub.uuid] = sub
-		return sub
+		self.subscribers[uuid or host] = Subscriber(protocol, host, port, uuid, commandID)
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def getSubscribersList(self):
-		return self.subscribers
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def removeSubscriber(self, uuid):
-		with threading.RLock():
-			for sub in self.subscribers.values():
-				if sub.uuid == uuid or sub.host == uuid:
-					sub.cleanup()
-					del self.subscribers[sub.uuid]
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def cleanup(self):
-		with threading.RLock():
-			for sub in self.subscribers.values():
-				if sub.age > 30:
-					sub.cleanup()
-					del self.subscribers[sub.uuid]
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getPlayerProperties(self, playerid):
-		info = {}
-		try:
-			# get info from the player
-			props = {}  # jsonrpc("Player.GetProperties", {"playerid": playerid, "properties": ["time", "totaltime", "speed", "shuffled"]})
-			info['time'] = timeToMillis(props['time'])
-			info['duration'] = timeToMillis(props['totaltime'])
-			info['state'] = ("paused", "playing")[int(props['speed'])]
-			info['shuffle'] = ("0", "1")[props.get('shuffled', False)]
-		except:
-			info['time'] = 0
-			info['duration'] = 0
-			info['state'] = "stopped"
-			info['shuffle'] = False
-		# get the volume from the application
-		info['volume'] = self.volume
-		info['guid'] = self.guid
-
-		return info
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getVideoPlayerId(self, players):
-		return players.get("video", {}).get('playerid', 0)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getAudioPlayerId(self, players):
-		return players.get("music", {}).get('playerid', 0)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getPhotoPlayerId(self, players):
-		return players.get("photo", {}).get('playerid', 0)
-
-#===========================================================================
-#
-#===========================================================================
+	def removeSubscriber(self, name):
+		"""@param name: what the app calls itself, or its address"""
+		self.subscribers = {x: y for x, y in self.subscribers.items() if name not in (x, y.host)}
 
 
 class Subscriber:
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, protocol, host, port, uuid, commandID):
 		self.protocol = protocol or "http"
 		self.host = host
 		self.port = port or 32400
 		self.uuid = uuid or host
-		self.commandID = int(commandID) or 0
-		self.navlocationsent = False
+		self.commandID = int(commandID)
+		self.knowsTheEnd = False
 		self.age = 0
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def __eq__(self, other):
-		return self.uuid == other.uuid
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def tostr(self):
-		return "uuid=%s,commandID=%i" % (self.uuid, self.commandID)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def cleanup(self):
-		requests.closeConnection(self.protocol, self.host, self.port)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def send_update(self, msg, is_nav):
+	def tell(self, text, isOver):
 		self.age += 1
-		if not is_nav:
-			self.navlocationsent = False
-		elif self.navlocationsent:
-			return True
-		else:
-			self.navlocationsent = True
-		msg = re.sub(r"INSERTCOMMANDID", str(self.commandID), msg)
-		printl(f"sending xml to subscriber {self.tostr()}: {msg}", self, "D")
-		requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol)
-		# if not requests.post(self.host, self.port, "/:/timeline", msg, getPlexHeaders(), self.protocol):
-		# 	printl("removing subcriber ...", self, "D")
-		# 	subMgr.removeSubscriber(self.uuid)
-
-#===========================================================================
-#
-#===========================================================================
+		isNews = not (isOver and self.knowsTheEnd)
+		self.knowsTheEnd = isOver
+		if isNews:
+			text = text.replace("INSERTCOMMANDID", str(self.commandID))
+			printl(f"sending xml to subscriber {self.uuid}: {text}", self, "D")
+			# a phone that is asleep does not answer, and this is the main loop
+			fireAndForget(lambda: requests.post(self.host, self.port, "/:/timeline", text.encode("utf-8"), getPlexHeaders(), self.protocol))
 
 
 class RequestMgr:
-	def __init__(self):
-		self.conns = {}
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getConnection(self, protocol, host, port):
-		conn = self.conns.get(protocol + host + str(port), False)
-		if not conn:
-			if protocol == "https":
-				conn = HTTPSConnection(host, port)
-			else:
-				conn = HTTPConnection(host, port)
-		return conn
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def closeConnection(self, protocol, host, port):
-		conn = self.conns.get(protocol + host + str(port), False)
-		if conn:
-			conn.close()
-			self.conns.pop(protocol + host + str(port), None)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def dumpConnections(self):
-		for conn in self.conns.values():
-			conn.close()
-		self.conns = {}
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def post(self, host, port, path, body, header={}, protocol="http"):
-		conn = None
+	def post(self, host, port, path, body, header, protocol="http"):
+		connection = (HTTPSConnection if protocol == "https" else HTTPConnection)(host, port, timeout=5)
 		try:
-			conn = self.getConnection(protocol, host, port)
-			header['Connection'] = "keep-alive"
-			conn.request("POST", path, body, header)
-			data = conn.getresponse()
-
-			if int(data.status) >= 400:
-				print(f"HTTP response error: {data.status}")
-				# this should return false, but I'm hacking it since iOS returns 404 no matter what
-				return data or True
-			elif int(data.status) == 200:
-				print("got 200 OK")
-				print(f"data: {data.read()}")
-			else:
-				return data.read() or True
-		except:
-			print(f"Unable to connect to {host}\nReason:")
-			traceback.print_exc()
-			self.conns.pop(protocol + host + str(port), None)
-			if conn:
-				conn.close()
-			return False
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getwithparams(self, host, port, path, params, header={}, protocol="http"):
-		newpath = f"{path}?"
-		pairs = []
-		for key in params:
-			pairs.append(f"{key}={params[key]}")
-		newpath += string.join(pairs, '&')
-		return self.get(host, port, newpath, header, protocol)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def get(self, host, port, path, header={}, protocol="http"):
-		try:
-			conn = self.getConnection(protocol, host, port)
-			header['Connection'] = "keep-alive"
-			conn.request("GET", path, headers=header)
-			data = conn.getresponse()
-			if int(data.status) >= 400:
-				print(f"HTTP response error: {data.status}")
-				return False
-			else:
-				return data.read() or True
-		except:
-			print(f"Unable to connect to {host}\nReason: {traceback.print_exc()}")
-			self.conns.pop(protocol + host + str(port), None)
-			conn.close()
-			return False
+			connection.request("POST", path, body, header)
+			answer = connection.getresponse()
+			if answer.status >= 400:  # the apps for iOS answer 404 no matter what
+				printl(f"HTTP response error: {answer.status}", self, "D")
+		except (OSError, HTTPException) as e:
+			printl(f"unable to connect to {host}: {e}", self, "W")
+		finally:
+			connection.close()
 
 
 requests = RequestMgr()

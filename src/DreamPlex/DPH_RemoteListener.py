@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,192 +20,81 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-from enigma import ePythonMessagePump
-
-from http.server import HTTPServer
+from collections import deque
+from http.server import ThreadingHTTPServer
 from threading import Thread
+
+from enigma import ePythonMessagePump
 
 from Components.config import config
 
+from .__common__ import getMyIp, printl2 as printl
 from .DPH_PlexGdm import PlexGdm
 from .DPH_RemoteHandler import RemoteHandler
-from .DP_Syncer import ThreadQueue
 from .DPH_SubscriptionManager import SubscriptionManager
 
-from .__common__ import printl2 as printl, getMyIp
 
-#===============================================================================
-#
-#===============================================================================
+class HttpDaemon:
+	"""Answers the apps that use the receiver as a player."""
 
-
-class HttpDeamon(Thread):
-
-	session = None
 	httpd = None
-	deamonState = None
+	client = None
+	isRunning = False
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def __init__(self):
-		self.playerData = ThreadQueue()
-		self.playerDataPump = ePythonMessagePump()
-		self.subMgr = SubscriptionManager()
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getPlayerDataPump(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
-		return self.playerDataPump
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getPlayerDataQueue(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
-		return self.playerData
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def setSession(self, session):
+	def __init__(self, session):
 		self.session = session
-		self.subMgr.session = session
-		self.start()
+		self.commands = deque()  # filled on the left and read on the right: the oldest first
+		self.pump = ePythonMessagePump()  # wakes the main loop, the command waits in the queue
+		self.subMgr = SubscriptionManager(session)
 
-	#===========================================================================
-	#PROPERTIES
-	#===========================================================================
-	PlayerDataPump = property(getPlayerDataPump)
-	PlayerData = property(getPlayerDataQueue)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def notifySubscribers(self, players):
-		self.subMgr.notify(players)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def addSubscriber(self, protocol, host, port, uuid, commandID):
-		self.subMgr.addSubscriber(protocol, host, port, uuid, commandID)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getSubscribersList(self):
-		return self.subMgr.getSubscribersList()
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def removeSubscriber(self, uuid):
-		self.subMgr.removeSubscriber(uuid)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def updateCommandID(self, uuid, commandID):
-		self.subMgr.updateCommandID(uuid, commandID)
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def prepareDeamon(self):
-		printl("", self, "S")
-
-		Thread.__init__(self)
-
-		self.HandlerClass = RemoteHandler
-		self.ServerClass = HTTPServer
-		self.protocol = "HTTP/1.0"
-		self.myIp = getMyIp()
-
-		if not self.myIp:
-			self.deamonState = False
-			self.registered = False
-			return
+	def start(self):
+		"""@return: False if there is no network yet, then it can be tried again"""
+		if not getMyIp():
+			return False
 
 		try:
-			# this starts updatemechanism to show up as player in devices like ios
 			self.client = PlexGdm()
 			self.client.setClientDetails()
-			self.client.start_registration()
-		except:
-			self.deamonState = False
+			self.client.start_registration(daemon=True)
+			self.isRunning = True
+		except Exception as e:
+			printl(f"the search of the apps can not be answered: {e}", self, "W")
+			return True
+
+		# daemon: nobody stops it when the setting was turned off meanwhile, and
+		# enigma2 waited for it at its own end
+		Thread(target=self.run, daemon=True).start()
+		return True
+
+	def stop(self):
+		if self.client is not None:
+			self.client.stop_all()
+
+		if self.httpd is not None:
+			self.httpd.shutdown()
+
+	def run(self):
+		class Handler(RemoteHandler):
+			protocol_version = "HTTP/1.0"
+			session = self.session
+			subMgr = self.subMgr
+			playerCallback = self.addCommand
+
+		address = "", config.plugins.dreamplex.remotePort.value
+		try:
+			self.httpd = self.openPort(address, Handler)
+		except OSError as e:  # another program has the port
+			printl(f"no remote control by apps, port {address[1]}: {e}", self, "W")
+			self.isRunning = False
 			return
 
-		if self.client.check_client_registration():
-			self.registered = True
-			printl("Successfully registered", self, "D")
-		else:
-			self.registered = False
-			printl("Unsuccessfully registered", self, "D")
+		printl(f"Serving HTTP on port {address[1]}", self, "D")
+		with self.httpd:
+			self.httpd.serve_forever()
 
-		self.deamonState = True
+	def openPort(self, address, handler):
+		return ThreadingHTTPServer(address, handler)  # an app that waits does not hold up the others
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getDeamonState(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
-		return self.registered, self.deamonState
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def stopRemoteDeamon(self):
-		printl("", self, "S")
-
-		self.client.stop_all()
-
-		self.httpd.shutdown()
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	#def runHttp(session, playerCallback, HandlerClass = MyHandler,ServerClass = HTTPServer, protocol="HTTP/1.0"):
-	def run(self):
-		printl("", __name__, "S")
-		server_address = ("", config.plugins.dreamplex.remotePort.value)
-
-		self.HandlerClass.protocol_version = self.protocol
-		self.HandlerClass.session = self.session
-		self.HandlerClass.playerCallback = self.nowDoIt
-		self.httpd = self.ServerClass(server_address, self.HandlerClass)
-
-		sa = self.httpd.socket.getsockname()
-
-		self.remoteListenerInformation = f"Serving HTTP on {sa[0]} port {sa[1]}"
-
-		printl(self.remoteListenerInformation, __name__, "D")
-		self.httpd.serve_forever()
-
-		printl("", __name__, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def nowDoIt(self, data):
-		printl("", __name__, "S")
-
-		self.playerData.push((data,))
-		self.playerDataPump.send(0)
-
-		printl("", __name__, "C")
+	def addCommand(self, data):
+		self.commands.appendleft(data)
+		self.pump.send(0)

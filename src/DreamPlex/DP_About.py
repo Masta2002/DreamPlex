@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,108 +20,73 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
 from Components.ActionMap import ActionMap
-from Components.Label import Label
 from Components.config import config
-
+from Components.Label import Label
 from Screens.Screen import Screen
 
-from .__common__ import printl2 as printl, getVersion, getSkinAuthors
-from .__init__ import _  # _ is translation
-from .plugin import getHttpDeamonInformation
+try:
+	from Components.QRCode import QRCode
+except ImportError:  # only openATV has it
+	QRCode = None
 
-#===============================================================================
-#
-#===============================================================================
+from .__common__ import getVersion, getSkinAuthors, getSkinResolution, runInThread
+from .DP_SystemInfo import systemInfo
+from . import _  # _ is translation
 
 
 class DPS_About(Screen):
+	"""
+	For skinners: "leftText" (plugin and receiver, about 12 lines), "rightText"
+	(servers and storage, about 14 lines) and, only if the image can draw it,
+	"qrcode" (QRCode, a square of at least 150 pixels, conditional="qrcode").
+	"""
 
-	#===========================================================================
-	#
-	#===========================================================================
+	REPOSITORY = "https://github.com/oe-alliance/DreamPlex"
+
 	def __init__(self, session):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
 
 		self["leftText"] = Label()
 		self["rightText"] = Label()
+		if QRCode:
+			self["qrcode"] = QRCode(self.REPOSITORY)
 
 		self["setupActions"] = ActionMap(["SetupActions", "ColorActions"],
 		{
-			"cancel": self.keyCancel,
+			"cancel": self.close,
+			"ok": self.close,
 		}, -2)
 
 		self.onLayoutFinish.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		self.setTitle(_("About"))
-
 		self["leftText"].setText(self.getLeftText())
-		self["rightText"].setText(self.getRightText())
+		self["rightText"].setText(_("Loading..."))
+		servers, folders = systemInfo.getServers(), systemInfo.getFolders()
+		runInThread(lambda: self.getRightText(servers, folders), self.onRightText, screen=self)
 
-		printl("", self, "C")
+	def onRightText(self, text, error):
+		self["rightText"].setText(_("Error: ") + str(error) if error else text)
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def keyCancel(self):
-		printl("", self, "S")
+	def getBlock(self, title, lines):
+		return "\n".join([title] + [f"  {name}: {value}" for name, value in lines])
 
-		self.close()
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getLeftText(self):
-		printl("", self, "S")
-
+		plugin = [
+			(_("Version"), getVersion()),
+			("Skin", f"{config.plugins.dreamplex.skin.value} {getSkinResolution()} ({getSkinAuthors()})"),
+			(_("Authors"), "DonDavici, jbleyel"),
+			(_("Contributors"), "wezhunter, andyblac, rossi2000")
+		]
 		if config.plugins.dreamplex.remoteAgent.value:
-			state, information = getHttpDeamonInformation()
+			from .DP_Remote import isRemoteRunning  # only for those who use it
+			plugin.append((_("Remote control"), _("on") if isRemoteRunning() else _("off")))
+		return self.getBlock("DreamPlex", plugin) + "\n\n" + self.getBlock(_("Receiver"), systemInfo.getReceiver())
 
-		content = ""
-		content += "Information\n\n"
-		content += "DreamPlex - a plex client for Enigma2 \n"
-		content += f"Version: \t{getVersion()}\n\n"
-		content += "Author: \t DonDavici and jbleyel\n"
-		content += "\n"
-		content += f"Skin: \t{getSkinAuthors()}\n"
-		content += "\n"
-		content += "Contributors: \t wezhunter\n"
-		content += "\t andyblac \n"
-		content += "\t rossi2000 \n"
-		content += "\t jbleyel \n"
-		content += "\n\nIf you like my work you can buy me a beer :-) \n\ndondavici@gmail.com"
-
-		if config.plugins.dreamplex.remoteAgent.value:
-			content += f"\n\nRemotePlayer: {information}"
-
-		printl("", self, "C")
-		return content
-
-		#===========================================================================
-	#
-	#===========================================================================
-	def getRightText(self):
-		printl("", self, "S")
-
-		content = "Visit the DreamPlex Wiki!"
-		content += "\n\n https://github.com/DonDavici/DreamPlex/wiki"
-		content += "\n\n\nFind the git repository here!"
-		content += "\n\n   https://github.com/oe-alliance/DreamPlex"
-
-		printl("", self, "C")
-		return content
+	def getRightText(self, servers, folders):
+		blocks = [self.getBlock(_("Server %s") % x["name"], systemInfo.getServerLines(x)) for x in servers]
+		blocks.append(self.getBlock(_("Storage"), systemInfo.getStorage(folders)))
+		blocks.append(_("Project page and help") + f"\n  {self.REPOSITORY}")
+		return "\n\n".join(blocks)

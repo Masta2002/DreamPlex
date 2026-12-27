@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 PlexGDM.py - Version 0.2
 
@@ -25,52 +24,24 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
 MA 02110-1301, USA.
-
-Example usage
-if __name__ == '__main__':
-	client = PlexGdm(debug=3)
-	client.setClientDetails("Test-Name", "Test Client", "3003", "Test-App", "1.2.3")
-	client.start_all()
-	while not client.discovery_complete:
-		print "Waiting for results"
-		time.sleep(1)
-	time.sleep(20)
-	print client.getServerList()
-	if client.check_client_registration():
-		print "Successfully registered"
-	else:
-		print "Unsuccessfully registered"
-	client.stop_all()
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-import socket
-import struct
-import threading
-import time
-from urllib.request import urlopen
+from socket import AF_INET, inet_aton, IP_ADD_MEMBERSHIP, IP_MULTICAST_TTL, IPPROTO_IP, IPPROTO_UDP, SO_REUSEADDR, SOCK_DGRAM, socket, SOL_SOCKET
+from threading import Event, Thread
+from time import sleep
 
 from Components.config import config
 
-from .__common__ import printl2 as printl, getUUID, getBoxInformation, getVersion, getMyIp
-
-#===============================================================================
-#
-#===============================================================================
+from .__common__ import getBoxInformation, getMyIp, getUUID, getVersion, printl2 as printl
 
 
-class PlexGdm(object):
-	#===========================================================================
-	#
-	#===========================================================================
-	def __init__(self, debug=False):
-		printl("", self, "S")
+class PlexGdm:
+	# line of the answer of a server: what it is called here
+	FIELDS = {"Name": "serverName", "Port": "port"}
 
+	def __init__(self):
 		self.discover_message = 'M-SEARCH * HTTP/1.0'
 		self.client_header = '* HTTP/1.0'
 		self.client_data = None
-		self.client_id = None
 
 		self._multicast_address = '239.0.0.250'
 		self.discover_group = (self._multicast_address, 32414)
@@ -84,295 +55,117 @@ class PlexGdm(object):
 		self._registration_is_running = False
 
 		self.discovery_complete = False
-		self.client_registered = False
-		self.debug = debug
+		self.discoveryStopped = Event()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setClientDetails(self):
-		printl("", self, "S")
+		self.client_data = "".join(f"{x}: {y}\n" for x, y in (
+			("Content-Type", "plex/media-player"),
+			("Resource-Identifier", getUUID()),
+			("Name", config.plugins.dreamplex.boxName.value),
+			("Port", config.plugins.dreamplex.remotePort.value),
+			("Product", f"{getBoxInformation()[1]} ({getMyIp()})"),
+			("Version", getVersion()),
+			("Protocol", "plex"),
+			("Protocol-Version", "1"),
+			("Protocol-Capabilities", "playback, navigation"),
+			("Device-Class", "stb")
+		))
 
-		gBoxType = getBoxInformation()
-		self.client_id = str(getUUID())
-
-		self.client_data = "Content-Type: plex/media-player\n"
-		self.client_data += f"Resource-Identifier: {self.client_id}\n"
-		self.client_data += f"Name: {config.plugins.dreamplex.boxName.value}\n"
-		self.client_data += f"Port: {config.plugins.dreamplex.remotePort.value}\n"
-		self.client_data += "Product: %s\n" % gBoxType[1] + " (" + str(getMyIp()) + ")"
-		self.client_data += f"Version: {getVersion()}\n"
-		self.client_data += "Protocol: plex\n"
-		self.client_data += "Protocol-Version: 1\n"
-		self.client_data += "Protocol-Capabilities: playback, navigation\n"
-		self.client_data += "Device-Class: stb\n"
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def getClientDetails(self):
-		printl("", self, "S")
-
-		if not self.client_data:
-			printl("Client data has not been initialised.  Please use PlexGDM.setClientDetails()", self, "D")
-
-		printl("", self, "C")
-		return self.client_data
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def client_update(self):
-		printl("", self, "S")
-
-		update_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-
-		#Set socket reuse, may not work on all OSs.
-		try:
-			update_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-		except:
-			pass
-
-		#Attempt to bind to the socket to recieve and send data.  If we can;t do this, then we cannot send registration
-		try:
-			update_sock.bind(('0.0.0.0', self.client_update_port))
-		except:
-			printl(f"Error: Unable to bind to port [{self.client_update_port}] - client will not be registered", self, "D")
-
-			printl("", self, "C")
-			return
-
-		update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 255)
-		update_sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, socket.inet_aton(self._multicast_address) + socket.inet_aton('0.0.0.0'))
-		update_sock.setblocking(0)
-		printl(f"Sending registration data: HELLO {self.client_header}\n{self.client_data}", self, "D")
-
-		#Send initial client registration
-		try:
-			sendstr = f"HELLO {self.client_header}\n{self.client_data}"
-			sendstr = sendstr.encode()
-			update_sock.sendto(sendstr, self.client_register_group)
-		except:
-			printl("Error: Unable to send registeration message", self, "D")
-
-		#Now, listen for client discovery reguests and respond.
-		while self._registration_is_running:
+		with socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) as update_sock:
 			try:
-				data, addr = update_sock.recvfrom(1024)
-				if self.debug:
-					printl(f"Recieved UDP packet from [{addr}] containing [{data.strip()}]", self, "D")
-			except socket.error:
-				pass
-			else:
-				if "M-SEARCH * HTTP/1." in data:
-					#printl("Detected client discovery request from %s.  Replying" % addr, self, "D")
-					try:
-						sendstr = f"HTTP/1.0 200 OK\n{self.client_data}"
-						sendstr = sendstr.encode()
-						update_sock.sendto(sendstr, addr)
-					except:
-						printl("Error: Unable to send client update message", self, "D")
+				update_sock.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
+				update_sock.bind(('0.0.0.0', self.client_update_port))
+				update_sock.setsockopt(IPPROTO_IP, IP_MULTICAST_TTL, 255)
+				update_sock.setsockopt(IPPROTO_IP, IP_ADD_MEMBERSHIP, inet_aton(self._multicast_address) + inet_aton('0.0.0.0'))
+			except OSError as e:
+				printl(f"Error: Unable to listen on port [{self.client_update_port}] - client will not be registered: {e}", self, "W")
+				return
 
-					if self.debug:
-						printl(f"Sending registration data: HTTP/1.0 200 OK\n{self.client_data}", self, "D")
-					self.client_registered = True
-			time.sleep(0.5)
+			update_sock.settimeout(0.5)  # how long stop_registration() waits at most
+			self.sendTo(update_sock, f"HELLO {self.client_header}\n{self.client_data}", self.client_register_group)
 
-		printl("Client Update loop stopped", self, "D")
+			# now, listen for client discovery requests and respond
+			while self._registration_is_running:
+				try:
+					data, addr = update_sock.recvfrom(1024)
+				except TimeoutError:
+					continue
+				except OSError as e:
+					printl(f"Error: Unable to receive: {e}", self, "D")
+					sleep(0.5)
+					continue
 
-		#When we are finished, then send a final goodbye message to deregister cleanly.
-		printl(f"Sending registration data: BYE {self.client_header}\n{self.client_data}", self, "D")
+				if b"M-SEARCH * HTTP/1." in data:
+					self.sendTo(update_sock, f"HTTP/1.0 200 OK\n{self.client_data}", addr)
+
+			printl("Client Update loop stopped", self, "D")
+
+			# when we are finished, then send a final goodbye message to deregister cleanly
+			self.sendTo(update_sock, f"BYE {self.client_header}\n{self.client_data}", self.client_register_group)
+
+	def sendTo(self, sock, text, address):
+		printl(f"Sending registration data to {address}: {text}", self, "D")
 		try:
-			sendstr = f"BYE {self.client_header}\n{self.client_data}"
-			sendstr = sendstr.encode()
-			update_sock.sendto(sendstr, self.client_register_group)
-		except:
-			printl("Error: Unable to send client update message", self, "D")
+			sock.sendto(text.encode(), address)
+		except OSError as e:
+			printl(f"Error: Unable to send registration data: {e}", self, "W")
 
-		self.client_registered = False
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def check_client_registration(self):
-		printl("", self, "S")
-
-		if self.client_registered and self.discovery_complete:
-
-			if not self.server_list:
-				printl("Server list is empty. Unable to check", self, "D")
-
-				printl("", self, "C")
-				return False
-
-			try:
-				media_server = self.server_list[0]['server']
-				media_port = self.server_list[0]['port']
-
-				printl(f"Checking server [{media_server}] on port [{media_port}]", self, "D")
-				f = urlopen(f"http://{media_server}:{media_port}/clients")
-				client_result = f.read()
-				if self.client_id in client_result:
-					printl("Client registration successful", self, "D")
-					printl("Client data is: %s" % client_result, self, "D")
-
-					printl("", self, "C")
-					return True
-				else:
-					printl("Client registration not found", self, "D")
-					printl("Client data is: %s" % client_result, self, "D")
-
-			except:
-				printl("Unable to check status", self, "D")
-
-		printl("", self, "C")
-		return False
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getServerList(self):
-		printl("", self, "S")
-
-		printl("", self, "C")
 		return self.server_list
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def discover(self):
-		printl("", self, "S")
-
-		#noinspection PyArgumentEqualDefault
-		sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-
-		# Set a timeout so the socket does not block indefinitely
-		sock.settimeout(0.6)
-
-		# Set the time-to-live for messages to 1 for local network
-		ttl = struct.pack('b', 1)
-		sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, ttl)
-
-		returnData = []
+		answers = []
 		try:
-			# Send data to the multicast group
-			printl(f"Sending discovery messages: {self.discover_message}", self, "D")
-			discover_message = self.discover_message.encode()
-			# print("discover_group")
-			# print(self.discover_group)
-			sock.sendto(discover_message, self.discover_group)
+			with socket(AF_INET, SOCK_DGRAM) as sock:
+				# Set a timeout so the socket does not block indefinitely
+				sock.settimeout(0.6)
 
-			# Look for responses from all recipients
-			while True:
-				try:
-					data, server = sock.recvfrom(1024)
-					printl(f"Received data from {server}", self, "D")
-					printl(f"Data received is:\n {data}", self, "D")
-					data = data.decode()
-					returnData.append({'from': server,
-					                   'data': data})
-				except socket.timeout:
-					break
-		finally:
-			sock.close()
+				# Set the time-to-live for messages to 1 for local network
+				sock.setsockopt(IPPROTO_IP, IP_MULTICAST_TTL, 1)
 
-		self.discovery_complete = True
+				printl(f"Sending discovery messages: {self.discover_message}", self, "D")
+				sock.sendto(self.discover_message.encode(), self.discover_group)
 
-		discovered_servers = []
+				# Look for responses from all recipients
+				while not self.discoveryStopped.is_set():
+					try:
+						data, server = sock.recvfrom(1024)
+					except TimeoutError:
+						break
+					printl(f"Received data from {server}: {data}", self, "D")
+					answers.append((server[0], data.decode("utf-8", "replace")))
+		except OSError as e:  # no network
+			printl(f"Unable to look for servers: {e}", self, "W")
+			return
 
-		if returnData:
+		self.server_list = [self.getServer(address, text) for address, text in answers if "200 OK" in text]
+		self.discovery_complete = True  # last: who waits for it reads the list next
+		printl(f"Servers discovered: {[x.get('serverName') for x in self.server_list]}", self, "D")
 
-			for response in returnData:
-				update = {'server': response.get('from')[0]}
+	def getServer(self, address, text):
+		server = {"server": address}
+		for line in text.split('\n'):
+			name, separator, value = line.partition(':')
+			if name.strip() in self.FIELDS:
+				server[self.FIELDS[name.strip()]] = value.strip()
+		return server
 
-				#Check if we had a positive HTTP response
-				if "200 OK" in response.get('data'):
-
-					for each in response.get('data').split('\n'):
-
-						update['discovery'] = "auto"
-						update['owned'] = '1'
-						update['master'] = 1
-						update['role'] = 'master'
-						update['class'] = None
-
-						if "Content-Type:" in each:
-							update['content-type'] = each.split(':')[1].strip()
-						elif "Resource-Identifier:" in each:
-							update['uuid'] = each.split(':')[1].strip()
-						elif "Name:" in each:
-							update['serverName'] = each.split(':')[1].strip()
-						elif "Port:" in each:
-							update['port'] = each.split(':')[1].strip()
-						elif "Updated-At:" in each:
-							update['updated'] = each.split(':')[1].strip()
-						elif "Version:" in each:
-							update['version'] = each.split(':')[1].strip()
-						elif "Server-Class:" in each:
-							update['class'] = each.split(':')[1].strip()
-
-				discovered_servers.append(update)
-
-		self.server_list = discovered_servers
-
-		if not self.server_list:
-			printl("No servers have been discovered", self, "D")
-		else:
-			printl(f"Number of servers Discovered: {len(self.server_list)}", self, "D")
-			for items in self.server_list:
-				printl(f"Server Discovered: {items['serverName']}", self, "D")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def setInterval(self, interval):
-		printl("", self, "S")
-
-		self.discovery_interval = interval
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_all(self):
-		printl("", self, "S")
-
 		self.stop_discovery()
 		self.stop_registration()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_discovery(self):
-		printl("", self, "S")
-
 		if self._discovery_is_running:
 			printl("Discovery shutting down", self, "D")
 			self._discovery_is_running = False
+			self.discoveryStopped.set()
 			self.discover_t.join()
 			del self.discover_t
 		else:
 			printl("Discovery not running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def stop_registration(self):
-		printl("", self, "S")
-
 		if self._registration_is_running:
 			printl("Registration shutting down", self, "D")
 			self._registration_is_running = False
@@ -381,68 +174,26 @@ class PlexGdm(object):
 		else:
 			printl("Registration not running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def run_discovery_loop(self):
-		printl("", self, "S")
-
-		#Run initial discovery
 		self.discover()
+		while not self.discoveryStopped.wait(self.discovery_interval):
+			self.discover()
 
-		discovery_count = 0
-		while self._discovery_is_running:
-			discovery_count += 1
-			if discovery_count > self.discovery_interval:
-				self.discover()
-				discovery_count = 0
-			time.sleep(1)
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def start_discovery(self, daemon=False):
-		printl("", self, "S")
-
 		if not self._discovery_is_running:
 			printl("Discovery starting up", self, "D")
 			self._discovery_is_running = True
-			self.discover_t = threading.Thread(target=self.run_discovery_loop)
-			self.discover_t.setDaemon(daemon)
+			self.discoveryStopped.clear()
+			self.discover_t = Thread(target=self.run_discovery_loop, daemon=daemon)
 			self.discover_t.start()
 		else:
 			printl("Discovery already running", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def start_registration(self, daemon=False):
-		printl("", self, "S")
-
 		if not self._registration_is_running:
 			printl("Registration starting up", self, "D")
 			self._registration_is_running = True
-			self.register_t = threading.Thread(target=self.client_update)
-			self.register_t.setDaemon(daemon)
+			self.register_t = Thread(target=self.client_update, daemon=daemon)
 			self.register_t.start()
 		else:
 			printl("Registration already running", self, "D")
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def start_all(self, daemon=False):
-		printl("", self, "S")
-
-		self.start_discovery(daemon)
-		self.start_registration(daemon)
-
-		printl("", self, "C")

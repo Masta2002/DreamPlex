@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,139 +20,110 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-import sys
-import os
-import binascii
-import datetime
-import shutil
-import math
-import time
-import uuid
-import glob
-import threading
+from binascii import unhexlify
 from collections import deque
+from datetime import datetime
+from glob import escape, glob
+from ipaddress import ip_address
+from os import makedirs, remove, replace, unlink
+from os.path import exists, getsize, isdir, isfile, join
+from re import compile as reCompile, IGNORECASE, sub
+from shutil import copyfileobj
+from socket import AF_INET, SOCK_DGRAM, socket
+from ssl import CERT_NONE, create_default_context
+from sys import _getframe
+from threading import Lock, RLock, Thread
+from time import gmtime, monotonic, strftime
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+from uuid import uuid4
+from xml.etree import ElementTree as etree
 
-from enigma import addFont, loadPNG, loadJPG, getDesktop
-from skin import loadSkin
+from enigma import addFont, getDesktop, loadJPG, loadPNG, loadSVG
+
 from Components.config import config
-from Components.AVSwitch import AVSwitch
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 try:
 	from twisted.internet import reactor
 except ImportError:
 	reactor = None
 
-from . import __version__
+from . import DP_Config, __version__  # noqa: F401 (DP_Config creates the settings the log asks for)
 from .DPH_Singleton import Singleton
 
-from xml.etree import ElementTree as etree
-
-#===============================================================================
 # CONSTANTS
-#===============================================================================
-boxResoltion = None
 skinAuthors = ""
 skinResolution = "HD"
-skinCompatibility = "v2"
-skinDebugMode = False
 skinHighlightedColor = "#e69405"
+skinSelectedColor = "#e69405"
 skinNormalColor = "#ffffff"
-skinFolder = None
 g_boxData = None
 screens = []
 liveTv = None
-g_uuid = None
 STARTING_MESSAGE = ">>>>>>>>>>"
 CLOSING_MESSAGE = "<<<<<<<<<<"
-#===============================================================================
-#
-#===============================================================================
+
+SECRET_PATTERNS = (
+	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
+	reCompile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
+	reCompile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", IGNORECASE),  # of the Home users
+	reCompile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
+	reCompile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
+)
 
 
-def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
+def maskSecrets(text):
+	"""Tokens and passwords never reach the log: users post it in forums."""
+	text = str(text)
+	for pattern in SECRET_PATTERNS:
+		text = pattern.sub(r"\1********", text)
+	return text
+
+
+sslContexts = {}
+
+
+def getSslContext(host):
+	"""plex.tv gets the account data, so its certificate is checked. A server in
+	the local network has no certificate that fits its address."""
+	name = host.partition(":")[0].lower()
+	verified = f".{name}".endswith((".plex.tv", ".plex.direct"))
+	if verified not in sslContexts:  # reading the list of authorities takes time on a receiver
+		context = create_default_context()
+		if not verified:
+			context.check_hostname = False
+			context.verify_mode = CERT_NONE
+		sslContexts[verified] = context
+	return sslContexts[verified]
+
+
+def printl2(string, parent=None, dmode="D", obfuscate=False):
 	"""
-	@param string:
-	@param parent:
-	@param dmode: default = "U" undefined
-							"E" shows error
-							"W" shows warning
-							"I" shows important information to have better overview if something really happening or not
-							"D" shows additional debug information for better debugging
-							"S" shows started functions/classes etc.
-							"C" shows closing functions/classes etc.
-	@return: none
+	@param string: hand big objects over as they are, their text is made only if the log is on
+	@param parent: the object it is about, or a text
+	@param dmode: E error, W warning, I important information, D for debugging, S start and C end of something
 	"""
 
-	debugMode = config.plugins.dreamplex.debugMode.value
+	if config.plugins.dreamplex.debugMode.value:
 
-	if debugMode:
-
-		offset = string.find("X-Plex-Token")
-		if not string.find("X-Plex-Token") == -1:
-			steps = 8
-			start = offset + 13
-			end = start + steps
-			new_string = f"{string[0:start]}********{string[end:]}"
-			string = new_string
+		string = maskSecrets(string)
 
 		if obfuscate is True:
-			string = string[:-steps]
-			for i in range(steps):
-				string += "*"
+			# only the name stays readable, also with a short password
+			head, sep, value = string.partition(": ")
+			string = f"{head}{sep}********" if sep else "********"
 
 		if parent is None:
-			out = str(string)
+			out = string
+		elif isinstance(parent, str):
+			out = f"{parent} -> {string}"
 		else:
-			classname = str(parent.__class__).rsplit(".", 1)
-			if len(classname) == 2:
-				classname = classname[1]
-				classname = classname.rstrip("\'>")
-				classname += "::"
-				out = f"{classname}{sys._getframe(1).f_code.co_name} -> {string}"
-			else:
-				out = f"{parent} -> {string}"
+			out = f"{type(parent).__name__}::{_getframe(1).f_code.co_name} -> {string}"
+		out += {"S": STARTING_MESSAGE, "C": CLOSING_MESSAGE}.get(dmode, "")
 
-		if dmode == "E":
-			print(f"[DreamPlex] E  {out}")
-			writeToLog(dmode, out)
-
-		elif dmode == "W":
-			print(f"[DreamPlex] W  {out}")
-			writeToLog(dmode, out)
-
-		elif dmode == "I":
-			print(f"[DreamPlex] I  {out}")
-			writeToLog(dmode, out)
-
-		elif dmode == "D":
-			print(f"[DreamPlex] D  {out}")
-			writeToLog(dmode, out)
-
-		elif dmode == "S":
-			print(f"[DreamPlex] S  {out}{STARTING_MESSAGE}")
-			writeToLog(dmode, out + STARTING_MESSAGE)
-
-		elif dmode == "C":
-			print(f"[DreamPlex] C  {out}{CLOSING_MESSAGE}")
-			writeToLog(dmode, out + CLOSING_MESSAGE)
-
-		elif dmode == "U":
-			print(f"[DreamPlex] U  specify me!!!!!  {out}")
-			writeToLog(dmode, out)
-
-		elif dmode == "X":
-			print(f"[DreamPlex] D  {out}")
-			writeToLog(dmode, out)
-
-		else:
-			print(f"[DreamPlex] OLD CHARACTER CHANGE ME !!!!!  {out}")
-
-#===============================================================================
-#
-#===============================================================================
+		print(f"[DreamPlex] {dmode}  {out}")
+		logFile.write(dmode, out)
 
 
 def isScreenClosed(screen):
@@ -163,10 +133,6 @@ def isScreenClosed(screen):
 	what its class defines and no more.
 	"""
 	return getattr(screen, "session", None) is None
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def runInThread(work, onDone, screen=None):
@@ -186,7 +152,6 @@ def runInThread(work, onDone, screen=None):
 	@param screen: the screen that asks. EXIT works while the answer is on its
 		way, and onDone is not called for a screen that was closed meanwhile
 	"""
-	printl2("", "__common__::runInThread", "S")
 
 	def deliver(result, error):
 		if screen is not None and isScreenClosed(screen):
@@ -201,7 +166,6 @@ def runInThread(work, onDone, screen=None):
 		except Exception as e:
 			deliver(None, e)
 
-		printl2("", "__common__::runInThread", "C")
 		return
 
 	def worker():
@@ -213,15 +177,46 @@ def runInThread(work, onDone, screen=None):
 		# hop back onto the main loop before touching any GUI state
 		reactor.callFromThread(deliver, result, error)
 
-	thread = threading.Thread(target=worker)
+	thread = Thread(target=worker)
 	thread.daemon = True
 	thread.start()
 
-	printl2("", "__common__::runInThread", "C")
 
-#===============================================================================
-#
-#===============================================================================
+def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread=True):
+	"""
+	Load a picture in a worker thread. The file appears under its name only
+	when it is complete: half a cover used to stay in the cache for good.
+
+	@param onDone: callable(target, error) executed on the main loop
+	@param inThread: False for a caller that is in a worker thread itself, onDone is called there
+	"""
+	def work():
+		part = f"{target}.{uuid4().hex[:8]}.part"
+		try:
+			with urlopen(Request(url, headers=headers or {}), timeout=20, context=getSslContext(urlparse(url).netloc)) as response, open(part, "wb") as localFile:
+				copyfileobj(response, localFile)
+			if not getsize(part):
+				raise ValueError("empty answer")
+			replace(part, target)
+		finally:
+			if exists(part):
+				remove(part)
+		return target
+
+	def deliver(result, error):
+		if error is not None:
+			printl2(f"download failed: {error}", "__common__::downloadToFile", "W")
+		if onDone is not None:
+			onDone(target, error)
+
+	if inThread:
+		runInThread(work, deliver, screen)
+	else:
+		try:
+			result, error = work(), None
+		except Exception as e:
+			result, error = None, e
+		deliver(result, error)
 
 
 def callOnMainLoop(function, *args):
@@ -233,10 +228,6 @@ def callOnMainLoop(function, *args):
 		function(*args)
 	else:
 		reactor.callFromThread(function, *args)
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def fireAndForget(work):
@@ -251,12 +242,8 @@ def fireAndForget(work):
 
 	runInThread(work, onDone)
 
-#===============================================================================
-#
-#===============================================================================
 
-
-class SessionReports(object):
+class SessionReports:
 	"""The reports that tell the server how a playback is going - playing,
 	paused, stopped, tear the transcode down - sent one at a time, in the
 	order they were handed in.
@@ -285,7 +272,7 @@ class SessionReports(object):
 	CLOSED_KEPT = 8  # playbacks whose late progress is still refused
 
 	def __init__(self):
-		self._lock = threading.Lock()
+		self._lock = Lock()
 		self._queue = deque()
 		self._working = False
 		self._waiting = {}  # playback -> its progress entry still in the queue
@@ -342,7 +329,7 @@ class SessionReports(object):
 			return
 
 		self._working = True
-		thread = threading.Thread(target=self._work)
+		thread = Thread(target=self._work)
 		thread.daemon = True
 		try:
 			thread.start()
@@ -371,149 +358,118 @@ class SessionReports(object):
 
 sessionReports = SessionReports()
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getVersion():
 	return __version__
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getSkinAuthors():
 	return skinAuthors
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def getSkinHighlightedColor():
 	return skinHighlightedColor
 
-#===============================================================================
-#
-#===============================================================================
+
+def getSkinSelectedColor():
+	"""Behind the selected line of a list, for skins that show it other than what is highlighted."""
+	return skinSelectedColor
 
 
 def getSkinNormalColor():
 	return skinNormalColor
 
-#===============================================================================
-#
-#===============================================================================
-
-
-def getSkinCompatibility():
-	return skinCompatibility
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def getSkinDebugMode():
-	return skinDebugMode
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getSkinResolution():
 	return skinResolution
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def revokeCacheFiles():
-	printl2("", "__common__::revokeCacheFiles", "S")
-	cachePath = config.plugins.dreamplex.cachefolderpath.value
-
-	try:
-		os.chdir(cachePath)
-		files = glob.glob('*.cache')
-		for filename in files:
-			os.unlink(filename)
-
-		printl2("", "__common__::revokeCacheFiles", "C")
-
-	except Exception as ex:
-		printl2(f"Exception({type(ex)}): {ex}", "__common__::revokeCacheFiles", "E")
-
-		printl2("", "__common__::revokeCacheFiles", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def writeToLog(dmode, out):
-	"""
-	singleton handler for the log file
-
-	@param dmode: E, W, S, H, A, C, I
-	@param out: message string
-	@return: none
-	"""
-	if config.plugins.dreamplex.writeDebugFile.value:
+	for filename in glob(join(escape(config.plugins.dreamplex.cachefolderpath.value), "*.cache")):
 		try:
-			instance = Singleton()
-			if instance.getLogFileInstance() == "":
-				openLogFile()
-				gLogFile = instance.getLogFileInstance()
-				gLogFile.truncate()
-			else:
-				gLogFile = instance.getLogFileInstance()
-
-			now = datetime.datetime.now()
-			gLogFile.write("%02d:%02d:%02d.%07d " % (now.hour, now.minute, now.second, now.microsecond) + " >>> " + str(
-				dmode) + " <<<  " + str(out) + "\n")
-			gLogFile.flush()
-
-		except Exception as ex:
-			config.plugins.dreamplex.writeDebugFile.value = False
-			config.plugins.dreamplex.debugMode.save()
-
-			printl2(f"Exception({type(ex)}): {ex}", "__common__::writeToLog", "E")
-
-#===============================================================================
-#
-#===============================================================================
+			unlink(filename)
+		except OSError as e:
+			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
 
 
-def openLogFile():
+class LogFile:
 	"""
-	singleton instance for logfile
+	dreamplex.log in the folder of the settings. Each start and each time the
+	maximum size is reached begins a new one, the last ones stay as
+	dreamplex_former.log, dreamplex_former2.log and so on.
 	"""
-	#printl2("", "openLogFile", "S")
 
-	logDir = config.plugins.dreamplex.logfolderpath.value
+	MOST_KEPT = 10
 
-	try:
-		if os.path.exists(f"{logDir}dreamplex_former.log"):
-			os.remove(f"{logDir}dreamplex_former.log")
+	def __init__(self):
+		self.lock = RLock()  # the threads write as well
+		self.handle = None
+		self.size = 0
+		self.day = None
 
-		if os.path.exists(f"{logDir}dreamplex.log"):
-			shutil.copy2(f"{logDir}dreamplex.log", f"{logDir}dreamplex_former.log")
+	def getFolder(self):
+		place = config.plugins.dreamplex.logPlace.value
+		if place == "enigma2":
+			crash = getattr(config, "crash", None)
+			folder = crash.debug_path.value if hasattr(crash, "debug_path") else "/home/root/logs/"
+		elif place == "own":
+			folder = config.plugins.dreamplex.logfolderpath.value
+		else:
+			folder = place
+		return folder
 
-		instance = Singleton()
-		instance.getLogFileInstance(open(f"{logDir}dreamplex.log", "w"))
+	def getPath(self, age):
+		name = f"dreamplex_former{age if age > 1 else ''}.log" if age else "dreamplex.log"
+		return join(self.getFolder(), name)
 
-	except Exception as ex:
-		printl2(f"Exception({type(ex)}): {ex}", "openLogFile", "E")
+	def start(self):
+		self.close()
+		keep = int(config.plugins.dreamplex.logKeep.value)
+		for age in range(max(keep, 1), self.MOST_KEPT + 1):
+			if exists(self.getPath(age)):
+				remove(self.getPath(age))
+		for age in range(keep, 0, -1):
+			if exists(self.getPath(age - 1)):
+				replace(self.getPath(age - 1), self.getPath(age))
+		self.handle = open(self.getPath(0), "w", encoding="utf-8", errors="replace")
+		self.size = 0
+		self.day = None
 
-	#printl2("", "openLogFile", "C")
+	def close(self):
+		if self.handle is not None:
+			self.handle.close()
+			self.handle = None
 
-#===============================================================================
-#
-#===============================================================================
+	def write(self, dmode, out):
+		"""
+		@param dmode: see printl2()
+		@param out: message string
+		"""
+		if config.plugins.dreamplex.writeDebugFile.value:
+			with self.lock:
+				try:
+					limit = int(config.plugins.dreamplex.logMaxSize.value) * 1024 * 1024
+					# the folder can be another one since the last line
+					if self.handle is None or 0 < limit <= self.size or self.handle.name != self.getPath(0):
+						self.start()
+					now = datetime.now()
+					line = f"{now:%H:%M:%S.%f}  >>> {dmode} <<<  {out}\n"
+					if now.date() != self.day:
+						self.day = now.date()
+						line = f"===== {self.day} =====\n{line}"
+					self.handle.write(line)
+					self.handle.flush()
+					self.size += len(line)
+
+				except Exception as ex:
+					# not saved: the folder may be there again after the next start
+					config.plugins.dreamplex.writeDebugFile.value = False
+					self.handle = None
+
+					printl2(f"Exception({type(ex)}): {ex}", "LogFile::write", "E")
+
+
+logFile = LogFile()
 
 
 def testPlexConnectivity(ip, port):
@@ -524,11 +480,8 @@ def testPlexConnectivity(ip, port):
 	@param port: e.g. 32400
 	@return: bool
 	"""
-	printl2("", "__common__::testPlexConnectivity", "S")
 
-	import socket
-
-	sock = socket.socket()
+	sock = socket()
 
 	printl2(f"IP => {ip}", "__common__::testPlexConnectivity", "I")
 	printl2(f"PORT => {port}", "__common__::testPlexConnectivity", "I")
@@ -538,19 +491,14 @@ def testPlexConnectivity(ip, port):
 		sock.connect((ip, port))
 		sock.close()
 
-		printl2("", "__common__::testPlexConnectivity", "C")
 		return True
-	except (socket.error, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
+	except (OSError, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
 		printl2(f"Strange error creating socket: {e}", "__common__::testPlexConnectivity", "E")
 		sock.close()
 
-		printl2("", "__common__::testPlexConnectivity", "C")
 		return False
 
 
-#===============================================================================
-#
-#===============================================================================
 def registerPlexFonts():
 	"""
 	registers fonts for skins
@@ -558,7 +506,6 @@ def registerPlexFonts():
 	@param: none
 	@return none
 	"""
-	printl2("", "__common__::registerPlexFonts", "S")
 
 	printl2("adding fonts", "__common__::registerPlexFonts", "D")
 
@@ -577,34 +524,14 @@ def registerPlexFonts():
 		addFont(path, name, size, False)
 		printl2(f"added => {name}", "__common__::registerPlexFonts", "D")
 
-	printl2("", "__common__::registerPlexFonts", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getBoxResolution():
-	printl2("", "__common__::getBoxResolution", "S")
-	global boxResoltion
+	"""Asked each time: openATV can change its skin, and with it the size, without a restart."""
+	width = getDesktop(0).size().width()
+	resolution = "WQHD" if width >= 2560 else "FHD" if width >= 1920 else "HD"
+	printl2(f"resolution => {resolution}", "__common__::getBoxResolution", "D")
 
-	if boxResoltion is None:
-		screenwidth = getDesktop(0).size().width()
-		printl2(f"screenwidth => {screenwidth}", "__common__::getBoxResolution", "D")
-
-		if screenwidth and screenwidth == 1920:
-			boxResoltion = "FHD"
-		else:
-			boxResoltion = "HD"
-
-	printl2(f"boxResoltion => {boxResoltion}", "__common__::getBoxResolution", "D")
-
-	printl2("", "__common__::getBoxResolution", "C")
-	return boxResoltion
-
-#===============================================================================
-#
-#===============================================================================
+	return resolution
 
 
 def boxSupportsHdr(root=""):
@@ -629,7 +556,7 @@ def _readProc(path, binary=False):
 	try:
 		with open(path, "rb" if binary else "r") as handle:
 			return handle.read()
-	except (IOError, OSError):
+	except OSError:
 		return None
 
 
@@ -643,14 +570,14 @@ def _boxCanOutputHdr(root):
 	modes = _readProc(f"{root}/proc/stb/video/videomode_choices")
 	if modes is not None and "2160p" not in modes:
 		return False
-	if os.path.exists(f"{root}/proc/stb/hdmi/hlg_support_choices"):
+	if exists(f"{root}/proc/stb/hdmi/hlg_support_choices"):
 		return True
-	if os.path.exists(f"{root}/sys/class/amhdmitx/amhdmitx0/config"):
+	if exists(f"{root}/sys/class/amhdmitx/amhdmitx0/config"):
 		return True
 	choices = _readProc(f"{root}/proc/stb/video/hdmi_hdrtype_choices")
 	if choices is not None:
 		return "hdr10" in choices.lower() or "hlg" in choices.lower()
-	return os.path.exists(f"{root}/proc/stb/video/hdmi_hdrtype")
+	return exists(f"{root}/proc/stb/video/hdmi_hdrtype")
 
 
 def _userTurnedHdrOff(root):
@@ -676,7 +603,7 @@ def _tvTakesHdr(root):
 	return None
 
 
-_HEX_TEXT = bytearray(b"0123456789abcdefABCDEF \t\r\n")  # ints on py2 and py3 alike
+_HEX_TEXT = bytearray(b"0123456789abcdefABCDEF \t\r\n")
 
 
 def edidTakesHdr(raw):
@@ -687,8 +614,8 @@ def edidTakesHdr(raw):
 	text = bytes(edid).strip()
 	if text and all(c in _HEX_TEXT for c in bytearray(text)):
 		try:
-			edid = bytearray(binascii.unhexlify(b"".join(text.split())))
-		except (TypeError, ValueError, binascii.Error):
+			edid = bytearray(unhexlify(b"".join(text.split())))
+		except (TypeError, ValueError):  # binascii.Error is a ValueError
 			return None
 	if len(edid) < 128 or edid[:8] != bytearray(b"\x00\xff\xff\xff\xff\xff\xff\x00"):
 		return None
@@ -731,11 +658,15 @@ def gstVideoSinkMissing(root=""):
 	looked = False
 	for libdir in ("/usr/lib", "/usr/lib64"):
 		plugins = f"{root}{libdir}/gstreamer-1.0"
-		if os.path.isdir(plugins):
-			if os.path.exists(f"{plugins}/libgstdvbvideosink.so"):
+		if isdir(plugins):
+			if exists(f"{plugins}/libgstdvbvideosink.so"):
 				return False
 			looked = True
 	return looked
+
+
+def isServiceAppInstalled():
+	return isdir(resolveFilename(SCOPE_PLUGINS, "SystemPlugins/ServiceApp"))
 
 
 def isMissingVideoSinkError(message, root=""):
@@ -745,86 +676,22 @@ def isMissingVideoSinkError(message, root=""):
 	what is missing is the sink."""
 	return (message or "").startswith("GStreamer plugin ") and gstVideoSinkMissing(root)
 
-#===============================================================================
-#
-#===============================================================================
-
 
 def loadSkinParams():
-	printl2("", "__common__::loadSkinParams", "S")
-
 	global skinAuthors
-	global skinCompatibility
 	global skinResolution
-	global skinDebugMode
 	global skinHighlightedColor
+	global skinSelectedColor
 	global skinNormalColor
 
 	tree = Singleton().getSkinParamsInstance()
 
 	for skinParams in tree.findall('skinParams'):
-		skinCompatibility = str(skinParams.get('compatibility'))
 		skinAuthors = str(skinParams.get('skinner'))
 		skinResolution = str(skinParams.get('resolution'))
-		skinDebugMode = str(skinParams.get('debugMode'))
 		skinHighlightedColor = str(skinParams.get('highlighted'))
+		skinSelectedColor = skinParams.get('selected', skinHighlightedColor)
 		skinNormalColor = str(skinParams.get('normal'))
-
-	printl2("", "__common__::loadSkinParams", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def loadPlexSkin():
-	"""
-	loads the corresponding skin.xml file
-
-	@param: none
-	@return none
-	"""
-	printl2("", "__common__::loadPlexSkin", "S")
-
-	currentSkin = f"{getSkinFolder()}/skin.xml"
-
-	loadSkin(currentSkin)
-
-	printl2("", "__common__::loadPlexSkin", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def checkPlexEnvironment():
-	"""
-	checks needed file structure for plex
-
-	@param: none
-	@return none
-	"""
-	printl2("", "__common__::checkPlexEnvironment", "S")
-
-	playerTempFolder = config.plugins.dreamplex.playerTempPath.value
-	logFolder = config.plugins.dreamplex.logfolderpath.value
-	mediaFolder = config.plugins.dreamplex.mediafolderpath.value
-	configFolder = config.plugins.dreamplex.configfolderpath.value
-	cacheFolder = config.plugins.dreamplex.cachefolderpath.value
-	homeUsersFolder = config.plugins.dreamplex.configfolderpath.value
-
-	checkDirectory(playerTempFolder)
-	checkDirectory(logFolder)
-	checkDirectory(mediaFolder)
-	checkDirectory(configFolder)
-	checkDirectory(cacheFolder)
-	checkDirectory(homeUsersFolder)
-
-	printl2("", "__common__::checkPlexEnvironment", "C")
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def checkDirectory(directory):
@@ -834,12 +701,11 @@ def checkDirectory(directory):
 	@param directory: e.g. /media/hdd/
 	@return: none
 	"""
-	printl2("", "__common__::checkDirectory", "S")
 	printl2(f"checking ... {directory}", "__common__::checkDirectory", "D")
 
 	try:
-		if not os.path.exists(directory):
-			os.makedirs(directory)
+		if not exists(directory):
+			makedirs(directory)
 			printl2("directory not found ... added", "__common__::checkDirectory", "D")
 		else:
 			printl2("directory found ... nothing to do", "__common__::checkDirectory", "D")
@@ -847,83 +713,40 @@ def checkDirectory(directory):
 	except Exception as ex:
 		printl2(f"Exception({type(ex)}): {ex}", "__common__::checkDirectory", "E")
 
-	printl2("", "__common__::checkDirectory", "C")
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def getServerFromURL(url):  # CHECKED
-	"""
-	Simply split the URL up and get the server portion, sans port
-
-	@param url: with or without protocol
-	@return: the server URL
-	"""
-	printl2("", "__common__::getServerFromURL", "S")
-
-	if url[0:4] == "http" or url[0:4] == "plex":
-
-		printl2("", "__common__::getServerFromURL", "C")
-		return url.split('/')[2]
-	else:
-
-		printl2("", "__common__::getServerFromURL", "C")
-		return url.split('/')[0]
-
-#===============================================================================
-#
-#===============================================================================
-
 
 def getBoxInformation():
 	"""
 	@return: manu, model, arch, version
 	"""
-	printl2("", "__common__::getBoxtype", "S")
 
 	if g_boxData is None:
 		setBoxInformation()
 
-	printl2("", "__common__::getBoxtype", "C")
 	return g_boxData
-
-#===============================================================================
-#
-#===============================================================================
 
 
 def getUUID():
-	printl2("", "__common__::getUUID", "S")
-	global g_uuid
-
-	if g_uuid is None:
-		g_uuid = str(uuid.uuid4())
-
-	printl2("", "__common__::getUUID", "C")
-	return str(g_uuid)
-
-#===============================================================================
-#
-#===============================================================================
+	"""
+	What plex.tv and the servers know this receiver by. It stays the same, a
+	new one at each start left a new device in the account every time.
+	"""
+	identifier = config.plugins.dreamplex.clientIdentifier
+	if not identifier.value:
+		identifier.value = str(uuid4())
+		identifier.save()
+	return identifier.value
 
 
 def newPlaybackId():
 	"""Fresh id for ONE playback, used as X-Plex-Session-Identifier.
 
-	getUUID() identifies the box for as long as the plugin runs; this one
-	has to change with every media started, because the server keys the
-	session it shows in its dashboard on it.
+	getUUID() identifies the box; this one has to change with every media
+	started, because the server keys the session in its dashboard on it.
 	"""
-	return str(uuid.uuid4())
-
-#===============================================================================
-#
-#===============================================================================
+	return str(uuid4())
 
 
-class PlaybackClock(object):
+class PlaybackClock:
 	"""Wall-clock estimate of the play position.
 
 	enigma2 has no position to offer for a transcoded HLS stream -
@@ -935,7 +758,7 @@ class PlaybackClock(object):
 	"""
 
 	def __init__(self, timeSource=None):
-		self._time = timeSource or time.time
+		self._time = timeSource or monotonic  # the clock of the box jumps when a channel or NTP sets it
 		self._base = 0
 		self._mark = None  # wall time the clock started running, None = paused
 
@@ -945,7 +768,7 @@ class PlaybackClock(object):
 
 	def pause(self):
 		if self._mark is not None:
-			self._base = self.tell()
+			self._base = self.getPosition()
 			self._mark = None
 
 	def resume(self):
@@ -960,22 +783,19 @@ class PlaybackClock(object):
 
 	def add(self, seconds):
 		"""Follow a relative jump (skip keys); clamped at zero."""
-		self.syncTo(self.tell() + int(seconds))
+		self._base = max(0, self.getPosition() + int(seconds))
+		if self._mark is not None:
+			self._mark = self._time()
+
+	def getPosition(self):
+		# not rounded: each pause and jump would lose up to a second
+		return self._base if self._mark is None else self._base + self._time() - self._mark
 
 	def tell(self):
-		if self._mark is None:
-			return int(self._base)
-
-		return int(self._base + (self._time() - self._mark))
-
-#===============================================================================
-#
-#===============================================================================
+		return int(self.getPosition())
 
 
 def setBoxInformation():
-	printl2("", "__common__::_setBoxtype", "C")
-
 	try:
 		from Components.SystemInfo import BoxInfo
 		manu = BoxInfo.getItem("displaybrand", "unknown")
@@ -992,182 +812,42 @@ def setBoxInformation():
 	global g_boxData
 	g_boxData = (manu, model, arch, oe)
 
-	printl2("", "__common__::_setBoxtype", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def setSkinFolder(currentSkinFolder):
-	printl2("", "__common__::setSkinFolder", "S")
-
-	global skinFolder
-	skinFolder = currentSkinFolder
-
-	printl2("", "__common__::setSkinFolder", "C")
-
-#===========================================================================
-# there is no / at the end
-#===========================================================================
-
-
-def getSkinFolder():
-	printl2("", "__common__::getSkinFolder", "S")
-
-	printl2("", "__common__::getSkinFolder", "C")
-	return skinFolder
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def prettyFormatTime(msec):
-	printl2("", "__common__::prettyFormatTime", "S")
-
-	seconds = msec / 1000
-	hours = seconds // (60 * 60)
-	seconds %= (60 * 60)
-	minutes = seconds // 60
-	seconds %= 60
-	hrstr = "hour"
-	minstr = "min"
-	secstr = "sec"
-
-	if hours != 1:
-		hrstr += "s"
-
-	if minutes != 1:
-		minstr += "s"
-
-	if seconds != 1:
-		secstr += "s"
-
-	if hours > 0:
-		printl2("", "__common__::prettyFormatTime", "C")
-		return "%i %s %02i %s %02i %s" % (hours, hrstr, minutes, minstr, seconds, secstr)
-
-	elif minutes > 0:
-		printl2("", "__common__::prettyFormatTime", "C")
-		return "%i %s %02i %s" % (minutes, minstr, seconds, secstr)
-
-	else:
-		printl2("", "__common__::prettyFormatTime", "C")
-		return "%i %s" % (seconds, secstr)
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def formatTime(msec):
-	printl2("", "__common__::formatTime", "S")
-
-	seconds = msec / 1000
-	hours = seconds // (60 * 60)
-	seconds %= (60 * 60)
-	minutes = seconds // 60
-	seconds %= 60
-
-	if hours > 0:
-		printl2("", "__common__::formatTime", "C")
-		return "%i:%02i:%02i" % (hours, minutes, seconds)
-
-	elif minutes > 0:
-		printl2("", "__common__::formatTime", "C")
-		return "%i:%02i" % (minutes, seconds)
-
-	else:
-		printl2("", "__common__::formatTime", "C")
-		return "%i" % seconds
-
-#===============================================================================
-#
-#===============================================================================
-
-
-def getScale():
-	printl2("", "__common__::getScale", "S")
-
-	printl2("", "__common__::getScale", "C")
-	return AVSwitch().getFramebufferScale()
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def checkXmlFile(location):
-	printl2("", "__common__::checkXmlFile", "S")
-
-	if not os.path.isfile(location):
-
+	"""An empty list, so that there is something to add to."""
+	if not isfile(location):
 		try:
-			printl2("xml file not found, generating ...", "__common__::checkXmlFile", "D")
-			with open(location, "a") as writefile:
+			with open(location, "w", encoding="utf-8") as writefile:
 				writefile.write("<xml></xml>")
-				printl2("writing xml file done", "__common__::checkXmlFile", "D")
-
-		except IOError:
-			printl2("io error writing xml", "__common__::checkXmlFile", "D")
-
-		except Exception as e:
-			printl2(f"unknow error writing xml: {e}", "__common__::checkXmlFile", "D")
-
-	else:
-		printl2("found xml file, nothing to do", "__common__::checkXmlFile", "D")
-
-	printl2("", "__common__::checkXmlFile", "C")
-
-#===========================================================================
-#
-#===========================================================================
+		except OSError as e:
+			printl2(f"{location} can not be written: {e}", "__common__::checkXmlFile", "E")
 
 
 def getXmlContent(location):
-	printl2("", "__common__::getXmlContent", "S")
-
 	checkXmlFile(location)
-
-	xml = open(location).read()
-	printl2(f"xml: {xml}", "__common__::getXmlContent", "D")
 
 	tree = None
 
 	try:
-		tree = etree.fromstring(xml)
-	except Exception as e:
-		printl2(f"something weng wrong during xml parsing{e}", __name__, "E")
+		# the old versions wrote the & of a name or a path as it was
+		with open(location, encoding="utf-8", errors="replace") as xmlFile:
+			tree = etree.fromstring(sub(r"&(?!#?\w+;)", "&amp;", xmlFile.read()))
+	except (OSError, etree.ParseError) as e:
+		printl2(f"{location} can not be read: {e}", __name__, "E")
 
-	printl2("", "__common__::getXmlContent", "C")
 	return tree
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def writeXmlContent(content, location):
-	printl2("", "__common__::writeXmlContent", "S")
-
 	indented = indentXml(content)
 	xmlString = etree.tostring(indented)
-	fobj = open(location, "wb")
-	fobj.write(xmlString)
-	fobj.close()
-	printl2(f"xmlString: {xmlString}", "__common__::getXmlContent", "C")
-
-	printl2("", "__common__::getXmlContent", "C")
-
-#===========================================================================
-#
-#===========================================================================
+	# a full disk or a power cut while it is written must not cost the old one
+	with open(f"{location}.part", "wb") as xmlFile:
+		xmlFile.write(xmlString)
+	replace(f"{location}.part", location)
 
 
 def indentXml(elem, level=0, more_sibs=False):
-	printl2("", "__common__::indentXml", "S")
-
 	i = "\n"
 	if level:
 		i += (level - 1) * '  '
@@ -1177,10 +857,8 @@ def indentXml(elem, level=0, more_sibs=False):
 			elem.text = f"{i}  "
 			if level:
 				elem.text += '  '
-		count = 0
-		for kid in elem:
+		for count, kid in enumerate(elem):
 			indentXml(kid, level + 1, count < num_kids - 1)
-			count += 1
 		if not elem.tail or not elem.tail.strip():
 			elem.tail = i
 			if more_sibs:
@@ -1191,54 +869,47 @@ def indentXml(elem, level=0, more_sibs=False):
 			if more_sibs:
 				elem.tail += '  '
 
-	printl2("", "__common__::indentXml", "C")
 	return elem
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def durationToTime(duration):
-	printl2("", "__common__::durationToTime", "S")
-
-	m, s = divmod(int(duration) / 1000, 60)
+	m, s = divmod(int(duration) // 1000, 60)
 	h, m = divmod(m, 60)
 
-	printl2("", "__common__::durationToTime", "C")
-	return "%d:%02d:%02d" % (h, m, s)
+	return f"{h}:{m:02d}:{s:02d}"
 
-#===========================================================================
-#
-#===========================================================================
+
+def getIpText(blocks):
+	return ".".join(str(x) for x in blocks)
+
+
+def isAtHome(address):
+	"""
+	@param address: of a server, with or without scheme and port. plex.tv names
+	them after their address: 192-168-1-2.<hash>.plex.direct
+	@return: True in the local network, False behind the internet, None for a name nobody has looked up
+	"""
+	host = urlparse(address if "://" in address else f"//{address}").hostname or ""
+	if host.endswith(".plex.direct"):
+		host = host.split(".")[0].replace("-", "." if host.count("-") == 3 else ":")
+	try:
+		return ip_address(host).is_private
+	except ValueError:
+		return None
 
 
 def convertSize(size):
-	printl2("", "__common__::convertSize", "S")
-
 	try:
 		size = int(size)
 	except (TypeError, ValueError):
 		size = 0
 
 	if size <= 0:
-		printl2("", "__common__::convertSize", "C")
 		return '0 B'
 
-	# the exponent is computed on bytes, so the table must start at bytes -
-	# otherwise every unit is shifted one step up (GB shown as TB)
-	size_name = ("B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB")
-	i = int(math.floor(math.log(size, 1024)))
-	i = min(i, len(size_name) - 1)
-	p = math.pow(1024, i)
-	s = round(size / p, 2)
-
-	printl2("", "__common__::convertSize", "C")
-	return f"{s} {size_name[i]}"
-
-#===========================================================================
-#
-#===========================================================================
+	units = ("B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB")
+	exponent = min((size.bit_length() - 1) // 10, len(units) - 1)
+	return f"{round(size / 1024 ** exponent, 2)} {units[exponent]}"
 
 
 def buildMediaChoiceName(items):
@@ -1247,17 +918,13 @@ def buildMediaChoiceName(items):
 	items is one entry of the parts list from getMediaOptionsToPlay():
 	(key, file, container, size, duration[, videoResolution, videoCodec, mediaIndex, videoRange])
 	videoRange is "" for SDR, else the HDR kind ("HLG", "HDR10", ...).
-
-	Always returns a native str: on Python 2 the enigma2 listbox renders a
-	unicode label (any non-ascii file name) as "<not a string>".
 	"""
-	printl2("", "__common__::buildMediaChoiceName", "S")
 
 	if items[1] is not None:
 		name = items[1].split('/')[-1]
 	else:
 		size = convertSize(int(items[3]))
-		duration = time.strftime('%H:%M:%S', time.gmtime(int(items[4])))
+		duration = strftime('%H:%M:%S', gmtime(int(items[4] or 0) // 1000))
 		# this is the case when there is no information of the real file name
 		name = f"{items[0]} ({items[2]} / {size} / {duration})"
 
@@ -1271,19 +938,11 @@ def buildMediaChoiceName(items):
 	if len(items) > 8 and items[8]:
 		versionBits.append(f"{items[8]}")
 	if versionBits:
-		try:
-			if items[3]:
-				versionBits.append(convertSize(int(items[3])))
-		except Exception:
-			pass
+		if items[3]:
+			versionBits.append(convertSize(items[3]))
 		name = f"[{' / '.join(versionBits)}]  {name}"
 
-	printl2("", "__common__::buildMediaChoiceName", "C")
-	return encodeThat(name)
-
-#===========================================================================
-#
-#===========================================================================
+	return name
 
 
 def getRatingValue(details):
@@ -1303,259 +962,107 @@ def getRatingValue(details):
 			return value
 	return 0.0
 
-#===========================================================================
-#
-#===========================================================================
-
 
 def loadPicture(filename):
-	printl2("", "__common__::loadPicture", "S")
 	ptr = None
 	if filename is None:
-		printl2("", "__common__::loadPicture", "C")
 		return ptr
 
-	if filename[-4:] == ".png":
+	if filename.endswith(".png"):
 		ptr = loadPNG(filename)
-	elif filename[-4:] == ".jpg":
+	elif filename.endswith(".jpg"):
 		ptr = loadJPG(filename)
 		if not ptr:
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
+	elif filename.endswith(".svg"):
+		ptr = loadSVG(filename)
 	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
-	printl2("", "__common__::loadPicture", "C")
 	return ptr
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def isValidSize(size):
-	printl2("", "__common__::isValidSize", "S")
-	valid = False
-	result = size / 16
-	if size % 16 == 0:
-		valid = True
-
-	printl2("", "__common__::isValidSize", "C")
-	return valid, result
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def saveLiveTv(currentService):
-	printl2("", "__common__::saveLiveTv", "S")
-
 	global liveTv
 
 	liveTv = currentService
 
-	printl2("", "__common__::saveLiveTv", "C")
-
-#===========================================================================
-#
-#===========================================================================
-
 
 def getLiveTv():
-	printl2("", "__common__::restoreLiveTv", "S")
+	printl2(f"liveTv: {liveTv}", "__common__::getLiveTv", "D")
 
-	printl2(f"liveTv: {liveTv}", "__common__::restoreLiveTv", "D")
-
-	printl2("", "__common__::restoreLiveTv", "C")
 	return liveTv
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def addNewScreen(screen):
-	printl2("", "__common__::addNewScreen", "S")
-
+	# those closed since then are of no use to closePlugin()
+	screens[:] = [x for x in screens if not isScreenClosed(x)]
 	screens.append(screen)
-
-	printl2("", "__common__::addNewScreen", "C")
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def closePlugin(session):
-	printl2("", "__common__::closePlugin", "S")
-
-	for screen in screens:
-		try:
-			screen.close()
-		except Exception:
-			# TODO check for memory usage if we are really free after close
-			# this could take place if the screen was closed already manually
-			pass
-		finally:
-			session.nav.playService(getLiveTv())
-
-	printl2("", "__common__::closePlugin", "C")
-
-#===========================================================================
-#
-#===========================================================================
+	for screen in screens[:]:
+		if not isScreenClosed(screen):
+			try:
+				screen.close()
+			except Exception:
+				continue
+		screens.remove(screen)  # else every opening of the plugin kept its screens in memory
+	session.nav.playService(getLiveTv())
 
 
-def getPlexHeader(g_sessionID, asDict=True):
-	printl2("", "__common__::getPlexHeader", "S")
+def headerText(text):
+	"""The headers of a request only take latin-1: a name in Greek or Cyrillic
+	letters made every request fail. The bytes of UTF-8 pass."""
+	return text.encode("utf-8", "replace").decode("latin-1")
 
+
+def getPlexHeader(g_sessionID):
 	boxData = getBoxInformation()
-	boxName = config.plugins.dreamplex.boxName.value
 
-	# why do we use ios!!!!! instead of enigma
-	# Unable to find client profile for device; platform=Enigma, platformVersion=oe20, device=Dreambox, model=500hd
-	# ERROR - [TranscodeUniversalRequest] Unable to find a matching profile
-
-	if asDict:
-		plexHeader = {'X-Plex-Platform': "iOS",
-					'X-Plex-Platform-Version': boxData[3],
-					'X-Plex-Provides': "player",
-					'X-Plex-Product': "DreamPlex",
-					'X-Plex-Version': getVersion(),
-					'X-Plex-Device': boxData[0],
-					'X-Plex-Device-Name': boxName,
-					'X-Plex-Model': boxData[1],
-					'X-Plex-Client-Identifier': g_sessionID,
-					'X-Plex-Client-Platform': "iOS"}
-	else:
-		plexHeader = []
-		plexHeader.append('X-Plex-Platform:iOS')  # + boxData[2]) # arch
-		plexHeader.append(f"X-Plex-Platform-Version:{boxData[3]}")  # version
-		plexHeader.append('X-Plex-Provides:player')
-		plexHeader.append('X-Plex-Product:DreamPlex')
-		plexHeader.append(f"X-Plex-Version:{getVersion()}")
-		plexHeader.append(f"X-Plex-Device:{boxData[0]}")  # manu
-		plexHeader.append(f"X-Plex-Device-Name:{boxName}")
-		plexHeader.append(f"X-Plex-Model:{boxData[1]}")  # model
-		plexHeader.append(f"X-Plex-Client-Identifier:{g_sessionID}")
-		plexHeader.append("X-Plex-Client-Platform:iOS")
-
-	printl2("", "__common__::getPlexHeader", "C")
-	return plexHeader
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def getUserAgentHeader(asDict=True):
-	printl2("", "__common__::getUserAgentHeader", "S")
-
-	if asDict:
-		#Create the standard header structure and load with a User Agent to ensure we get back a response.
-		header = {'User-Agent': 'Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)', }
-	else:
-		header = []
-		header.append('User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US;rv:1.9.2.3) Gecko/20100401 Firefox/3.6.3 ( .NET CLR 3.5.30729)')
-
-	printl2("", "__common__::getUserAgentHeader", "C")
-	return header
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def encodeThat(stringToEncode):
-	#printl2("", "__common__::encodeThat", "S")
-	return stringToEncode
-
-#===========================================================================
-#
-#===========================================================================
+	# the servers have no client profile for platform=Enigma, the transcoder
+	# answered "Unable to find a matching profile": that is why it says iOS
+	return {'X-Plex-Platform': "iOS",
+			'X-Plex-Platform-Version': boxData[3],
+			'X-Plex-Provides': "player",
+			'X-Plex-Product': "DreamPlex",
+			'X-Plex-Version': getVersion(),
+			'X-Plex-Device': boxData[0],
+			'X-Plex-Device-Name': headerText(config.plugins.dreamplex.boxName.value),
+			'X-Plex-Model': boxData[1],
+			'X-Plex-Client-Identifier': g_sessionID,
+			'X-Plex-Client-Platform': "iOS"}
 
 
 def getMyIp():
-	#printl2("", "__common__::getMyIp", "S")
-	import socket
 
 	try:
-		s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-		s.connect(('google.com', 0))
-		myIp = s.getsockname()[0]
+		with socket(AF_INET, SOCK_DGRAM) as s:
+			# sends nothing, only picks the way out. An address, as a name has
+			# to be looked up, and that fails at home without the internet
+			s.connect(("192.0.2.1", 9))
 
-		#printl2("", "__common__::getMyIp", "S")
-		return str(myIp)
-	except Exception:
-		#printl2("", "__common__::getMyIp", "S")
+			return str(s.getsockname()[0])
+	except OSError:
 		return False
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def timeToMillis(time):
-	return (time['hours'] * 3600 + time['minutes'] * 60 + time['seconds']) * 1000 + time['milliseconds']
-
-#===========================================================================
-#
-#===========================================================================
-
-
-def millisToTime(t):
-	millis = int(t)
-	seconds = millis / 1000
-	minutes = seconds / 60
-	hours = minutes / 60
-	seconds %= 60
-	minutes %= 60
-	millis %= 1000
-	return {'hours': hours, 'minutes': minutes, 'seconds': seconds, 'milliseconds': millis}
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getXMLHeader():
-	#printl("", "getXMLHeader", "S")
-
-	#printl("", "getXMLHeader", "C")
 	return '<?xml version="1.0" encoding="utf-8"?>' + "\r\n"
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getOKMsg():
-	#printl("", "getOKMsg", "S")
-
-	#printl("", "getOKMsg", "C")
 	return getXMLHeader() + '<Response code="200" status="OK" />'
-
-#===========================================================================
-#
-#===========================================================================
 
 
 def getPlexHeaders():
-	#printl("", "getPlexHeaders", "S")
-
-	plexHeader = {
+	return {
 		"Content-type": "application/x-www-form-urlencoded",
 		"X-Plex-Version": getVersion(),
 		"X-Plex-Client-Identifier": getUUID(),
 		"X-Plex-Provides": "player",
 		"X-Plex-Product": "DreamPlex",
-		"X-Plex-Device-Name": config.plugins.dreamplex.boxName.value,
+		"X-Plex-Device-Name": headerText(config.plugins.dreamplex.boxName.value),
 		"X-Plex-Platform": "Enigma2",
 		"X-Plex-Model": "Enigma2",
 		"X-Plex-Device": "stb",
 	}
-
-	# if settings['myplex_user']:
-	# plexHeader["X-Plex-Username"] = settings['myplex_user']
-
-	#printl("", "getPlexHeaders", "C")
-	return plexHeader

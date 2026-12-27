@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,46 +20,28 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
-from Screens.Screen import Screen
-from Components.Pixmap import Pixmap
 from Components.ActionMap import ActionMap
-
 from Components.FileList import FileList
 from Components.Label import Label
+from Components.Pixmap import Pixmap
+from Screens.Screen import Screen
 
+from . import _
 from .DP_ViewFactory import getGuiElements
 from .DPH_ScreenHelper import DPH_PlexScreen
 
-from .__common__ import printl2 as printl
-from .__init__ import _  # _ is translation
-
-#===========================================================================
-#
-#===========================================================================
-
 
 class DPS_PathSelector(Screen, DPH_PlexScreen):
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def __init__(self, session, initDir, myType):
-		printl("", self, "S")
-
 		Screen.__init__(self, session)
-		DPH_PlexScreen.__init__(self)
 
 		self.guiElements = getGuiElements()
 
 		self.myType = myType
 		inhibitDirs = ["/bin", "/boot", "/dev", "/etc", "/lib", "/proc", "/sbin", "/sys", "/usr", "/var"]
-		inhibitMounts = []
-		self["filelist"] = FileList(initDir, showFiles=False, inhibitMounts=inhibitMounts, inhibitDirs=inhibitDirs)
-		self["target"] = Label()
-		self["target"].setText(initDir)
+		self["filelist"] = FileList(initDir, showFiles=False, inhibitMounts=[], inhibitDirs=inhibitDirs)
+		self.target = initDir  # what is shown is what the green key takes
+		self["target"] = Label(initDir)
 		self["actions"] = ActionMap(["WizardActions", "DirectionActions", "ColorActions", "EPGSelectActions"],
 		{
 			"back": self.cancel,
@@ -84,14 +65,7 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 
 		self.onLayoutFinish.append(self.finishLayout)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def finishLayout(self):
-		printl("", self, "S")
-
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()
 
@@ -101,96 +75,36 @@ class DPS_PathSelector(Screen, DPH_PlexScreen):
 
 		self["targetText"].setText(_("Target: "))
 
-		self.setTitle(_("Pathselector"))
+		self.setTitle(_("Path selector"))
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def cancel(self):
-		printl("", self, "S")
+		self.close(None, self.myType)
 
-		self.close(self["filelist"].getSelection()[0], self.myType)
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def green(self):
-		printl("", self, "S")
+		self.close(self.target, self.myType)
 
-		self.close(self["filelist"].getSelection()[0], self.myType)
-
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def up(self):
-		printl("", self, "S")
-
 		self["filelist"].up()
 		self.updateTarget()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def down(self):
-		printl("", self, "S")
-
 		self["filelist"].down()
 		self.updateTarget()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def left(self):
-		printl("", self, "S")
-
 		self["filelist"].pageUp()
 		self.updateTarget()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def right(self):
-		printl("", self, "S")
-
 		self["filelist"].pageDown()
 		self.updateTarget()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def ok(self):
-		printl("", self, "S")
-
 		if self["filelist"].canDescent():
 			self["filelist"].descent()
 			self.updateTarget()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def updateTarget(self):
-		printl("", self, "S")
-
-		currFolder = self["filelist"].getSelection()[0]
-		if currFolder is not None:
-			self["target"].setText(currFolder)
-		else:
-			self["target"].setText(_("Invalid Location"))
-
-		printl("", self, "C")
+		selection = self["filelist"].getSelection()  # None in an empty list
+		self.target = selection[0] if selection else None
+		self["target"].setText(_("Invalid Location") if self.target is None else self.target)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,68 +20,39 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-import re
-import traceback
-
-from time import sleep
-from urllib.parse import urlparse, parse_qs
-
 from http.server import BaseHTTPRequestHandler
+from queue import SimpleQueue
+from time import sleep
+from traceback import print_exc
+from urllib.parse import parse_qs, urlparse
+from xml.sax.saxutils import escape
 
 from Components.config import config
 
-from .DPH_Singleton import Singleton
-from .DP_PlexLibrary import PlexLibrary
-from .DPH_SubscriptionManager import SubscriptionManager
-
-from .__common__ import printl2 as printl, getUUID, getVersion, getMyIp, getPlexHeaders, getOKMsg, getXMLHeader
-
-#===============================================================================
-#
-#===============================================================================
+from .__common__ import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
 
 
 class RemoteHandler(BaseHTTPRequestHandler):
-	"""
-	Serves a HEAD request
-	"""
+	"""What an app asks the receiver. Runs in a thread of its own for each request."""
+
+	# these need nothing but their name
+	COMMANDS = {f"player/playback/{x}": x for x in ("pause", "play", "stop", "skipNext", "skipPrevious", "stepForward", "stepBack")}
+	NUMBERS = ("commandID", "volume", "offset")
+
 	session = None
 	playerCallback = None
-	progress = None
-	currentCommandId = 0
+	subMgr = None  # the one of the daemon
 	protocol_version = 'HTTP/1.1'
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_HEAD(self):
-		printl("", self, "S")
-
 		printl("Serving HEAD request...", self, "D")
 		self.answer_request()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_GET(self):
-		printl("", self, "S")
-
 		printl("Serving GET request...", self, "D")
 		self.answer_request()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def do_OPTIONS(self):
-		printl("", self, "S")
-
 		printl("Serving OPTIONS request...", self, "D")
 		self.send_response(200)
 		self.send_header('Content-Length', '0')
@@ -90,21 +60,16 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header('Connection', 'close')
 		self.setAccessControlHeaders()
 		self.end_headers()
-		self.wfile.close()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def response(self, body, headers={}, code=200):
-		printl("", self, "S")
+	def response(self, body, headers=None, code=200):
+		if isinstance(body, str):
+			body = body.encode("utf-8")
 
 		try:
 			self.send_response(code)
 
-			for key in headers:
-				self.send_header(key, headers[key])
+			for key, value in (headers or {}).items():
+				self.send_header(key, value)
 
 			self.send_header('Content-Length', len(body))
 			self.send_header('Connection', "close")
@@ -113,288 +78,149 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 			self.end_headers()
 			self.wfile.write(body)
-			self.wfile.close()
-		except:
-			pass
+		except OSError as e:
+			printl(f"the app is gone: {e}", self, "D")
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def answer_request(self):
-		printl("", self, "S")
-
 		try:
-			request_path = self.path[1:]
-			request_path = re.sub(r"\?.*", "", request_path)
+			path = self.path[1:].partition("?")[0]
+			printl(f"request path is: [{path}]", self, "D")
 
-			printl("request path is: [%s]" % request_path, self, "D")
-
-			# first we get all params form url
 			params = self.getParams()
+			if not self.areNumbers(params):
+				self.response("", code=400)
+				return
 
-			data = {"command": "updateCommandId", "uuid": self.headers.get('X-Plex-Client-Identifier', self.client_address[0]), "commandID": params.get('commandID', False)}
-			self.playerCallback(data)
-			self.resetCallback()
+			uuid = self.headers.get("X-Plex-Client-Identifier") or self.client_address[0]
+			commandID = params.get("commandID", 0)
+			self.playerCallback({"command": "updateCommandId", "uuid": uuid, "commandID": commandID})
 
-			if request_path == "player/timeline/subscribe":
-				self.response(getOKMsg(), getPlexHeaders())
+			if path == "resources":
+				self.response(f"{getXMLHeader()}{self.getResourceXml()}", getPlexHeaders())
 
-				protocol = params.get('protocol', False)
-				host = self.client_address[0]
-				port = params.get('port', False)
-				uuid = self.headers.get('X-Plex-Client-Identifier', "")
-				commandID = params.get('commandID', 0)
-
-				printl(f"host: {host}", self, "D")
-				printl(f"protocol: {protocol}", self, "D")
-				printl(f"port: {port}", self, "D")
-				printl(f"uuid: {uuid}", self, "D")
-				printl(f"commandID: {commandID}", self, "D")
-
-				data = {"command": "addSubscriber", "protocol": protocol, "host": host, "port": port, "uuid": uuid, "commandID": commandID}
-				#subMgr.addSubscriber(protocol, host, port, uuid, commandID)
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif "player/timeline/unsubscribe" in request_path:
-				self.response(getOKMsg(), getPlexHeaders())
-				uuid = self.headers.get('X-Plex-Client-Identifier', False) or self.client_address[0]
-				data = {"command": "removeSubscriber", "uuid": uuid}
-				#subMgr.removeSubscriber(uuid)
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "resources":
-				responseContent = getXMLHeader()
-				responseContent += str(self.getResourceXml())
-				self.response(responseContent, getPlexHeaders())
-
-			elif request_path == "player/timeline/poll":
-				commandID = params.get('commandID', 0)
-				self.subMgr = SubscriptionManager()
-				try:
-					e2params = self.session.current_dialog.getPlayerState()
-					if e2params:
-						self.subMgr.progressFromEnigma2 = e2params['progress']
-						self.subMgr.playerStateFromEnigma2 = e2params["state"]
-						self.subMgr.durationFromEnigma2 = e2params["duration"]
-						self.subMgr.lastkey = e2params["lastKey"]
-
-					self.answerPoll(commandID)
+			elif path == "player/timeline/poll":
+				if params.get("wait", "0") == "1":
 					sleep(1)
-				except:
-					print("no params")
-					self.answerPoll(commandID)
-					sleep(1)
-
-			elif request_path == "player/playback/setParameters":
-				volume = params["volume"]
-				data = {"command": "setVolume", "volume": volume}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/pause":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "pause"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/play":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "play"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stop":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stop"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/skipNext":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "skipNext"}
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/skipPrevious":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "skipPrevious"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stepForward":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stepForward"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/stepBack":
-				self.response(getOKMsg(), getPlexHeaders())
-				data = {"command": "stepBack"}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/seekTo":
-				self.response(getOKMsg(), getPlexHeaders())
-				offset = params["offset"]
-				data = {"command": "seekTo", "offset": offset}
-
-				self.playerCallback(data)
-				self.resetCallback()
-
-			elif request_path == "player/playback/playMedia":
-				self.response(getOKMsg(), getPlexHeaders())
-
-				self.currentAddress = params.get('address', self.client_address[0])
-				self.currentKey = params['key']
-				self.currentPort = params['port']
-				self.currentProtocol = params.get('protocol', "http")
-				self.currentCompleteAddress = f"{self.currentAddress}:{self.currentPort}"
-
-				if "offset" in params:
-					offset = int(params["offset"])
-				else:
-					offset = 0
-
-				machineIdentifier = params["machineIdentifier"]
-				printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
-
-				played = False
-				reason = None
-
-				for serverConfig in config.plugins.dreamplex.Entries:
-					printl(f"current machineIdentifier: {serverConfig.machineIdentifier.value}", self, "D")
-
-					if machineIdentifier in serverConfig.machineIdentifier.value:
-
-						printl("we have a match ...", self, "D")
-						self.g_serverConfig = serverConfig
-
-						self.plexInstance = PlexLibrary(self.session, self.g_serverConfig, self.currentCompleteAddress, machineIdentifier)
-						self.plexInstance.signIn()
-						plexTvError = self.plexInstance.lastError
-
-						listViewList, mediaContainer = self.plexInstance.getMixedContentFromSection(f"{self.currentProtocol}://{self.currentAddress}:{self.currentPort}{self.currentKey}", fromRemotePlayer=True)
-
-						if not listViewList:
-							# the player can not be opened with nothing to play
-							printl("nothing to play ...", self, "W")
-							reason = plexTvError or self.plexInstance.getLastErrorMessage()
-							continue
-
-						# the player takes its library from here
-						Singleton().getPlexInstance(self.plexInstance)
-
-						autoPlayMode = False
-
-						if offset > 0:
-							forceResume = True
-						else:
-							forceResume = False
-
-						resumeMode = False  # this is always false because the ios and android app ask itself if we want to resume :-) no need to ask second time
-
-						playbackMode = self.g_serverConfig.playbackType.value
-						currentIndex = 0
-						libraryName = "Mixed"
-						splittedData = self.currentKey.split("/")
-						subtitleData = self.plexInstance.getSelectedSubtitleDataById(self.currentCompleteAddress, splittedData[-1])
-
-						data = {"command": "playMedia", "currentKey": self.currentKey, "listViewList": listViewList, "mediaContainer": mediaContainer, "autoPlayMode": autoPlayMode, "forceResume": forceResume, "resumeMode": resumeMode, "playbackMode": playbackMode, "currentIndex": currentIndex, "libraryName": libraryName, "subtitleData": subtitleData}
-
-						self.playerCallback(data)
-						self.resetCallback()
-						played = True
-
-					else:
-						printl("no match ...", self, "D")
-
-				if reason is not None and not played:
-					self.playerCallback({"command": "showError", "message": reason})
-					self.resetCallback()
+				self.answerPoll(commandID)
 
 			else:
 				self.response(getOKMsg(), getPlexHeaders())
-		except:
-				traceback.print_exc()
-				self.wfile.close()
 
-				printl("", self, "C")
-				return
+				if path == "player/timeline/subscribe":
+					self.playerCallback({"command": "addSubscriber", "protocol": params.get("protocol"), "host": self.client_address[0], "port": params.get("port"), "uuid": uuid, "commandID": commandID})
+
+				elif path == "player/timeline/unsubscribe":
+					self.playerCallback({"command": "removeSubscriber", "uuid": uuid})
+
+				elif path == "player/playback/setParameters":
+					if "volume" in params:
+						self.playerCallback({"command": "setVolume", "volume": params["volume"]})
+
+				elif path in self.COMMANDS:
+					self.playerCallback({"command": self.COMMANDS[path]})
+
+				elif path == "player/playback/seekTo":
+					self.playerCallback({"command": "seekTo", "offset": params["offset"]})
+
+				elif path == "player/playback/playMedia":
+					self.playMedia(params)
+		except Exception:
+			print_exc()
+
+	def playMedia(self, params):
+		"""The servers of the settings are asked for the title, the same one may be there twice, by address and by plex.tv."""
+		machineIdentifier = params["machineIdentifier"]
+		printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
+
+		reason = data = None
+		for serverConfig in config.plugins.dreamplex.Entries:
+			if data is None and machineIdentifier in serverConfig.machineIdentifier.value:
+				data, reason = self.readTitle(serverConfig, params)
+
+		if data is not None:
+			self.playerCallback(data)
+		elif reason is not None:
+			self.playerCallback({"command": "showError", "message": reason})
+
+	def readTitle(self, serverConfig, params):
+		"""@return: command for the player or None, reason"""
+		from .DP_PlexLibrary import PlexLibrary  # most of the time nobody sends a title
+
+		key = params["key"]
+		address = f"{params.get('address', self.client_address[0])}:{params['port']}"
+		plexInstance = PlexLibrary(serverConfig, address, params["machineIdentifier"])
+		plexInstance.signIn()
+		plexTvError = plexInstance.lastError
+
+		if serverConfig.connectionType.value == "2":
+			url = f"{params.get('protocol', 'http')}://{address}{key}"
+		else:
+			# the app may know the server by another address: the one of the settings has the token
+			address = plexInstance.g_currentServer
+			url = plexInstance.getContentUrl(address, key)
+
+		listViewList = plexInstance.getMixedContentFromSection(url, fromRemotePlayer=True)[0]
+		if not listViewList:  # the player can not be opened with nothing to play
+			printl("nothing to play ...", self, "W")
+			return None, plexTvError or plexInstance.getLastErrorMessage()
+
+		return {
+			"command": "playMedia",
+			"plexInstance": plexInstance,
+			"currentKey": key,
+			"listViewList": listViewList,
+			"currentIndex": 0,
+			"libraryName": "Mixed",
+			"autoPlayMode": False,
+			"resumeMode": False,  # the app has asked whether to resume
+			"startOffset": int(float(params.get("offset", 0))),
+			"playbackMode": serverConfig.playbackType.value,
+			"subtitleData": plexInstance.getSelectedSubtitleDataById(address, key.split("/")[-1])
+		}, None
+
+	def areNumbers(self, params):
+		"""These are used on the main loop, where nonsense would take enigma2 down."""
 		try:
-			self.wfile.close()
-		except:
-			pass
+			for name in self.NUMBERS:
+				if name in params:
+					int(float(params[name]) if name == "offset" else params[name])
+			isRight = True
+		except (OverflowError, ValueError):
+			printl(f"not a number: {params}", self, "W")
+			isRight = False
+		return isRight
 
-		printl("", self, "C")
+	def log_message(self, format, *args):
+		printl(format % args, self, "D")  # http.server writes to the log of enigma2
 
-	#===========================================================================
-	#
-	#===========================================================================
-	def resetCallback(self):
-		# we do this due to the fact that the messagepump is triggered mor often than we want to via playercallback for this reason we set to idle so that for example playMedia command is not called more than once
-		data = {"command": "idle"}
-		self.playerCallback(data)
+	def getTimeline(self):
+		"""The player and its service may only be asked on the main loop."""
+		answers = SimpleQueue()
 
-	#===========================================================================
-	#
-	#===========================================================================
+		def ask():
+			try:
+				answers.put(self.subMgr.msg(self.getPlayers()))
+			except Exception as e:  # the screen on top may change at any time
+				printl(f"no state of the player: {e}", self, "W")
+				answers.put(self.subMgr.msg({}))
+
+		callOnMainLoop(ask)
+		return answers.get(timeout=5)
+
 	def answerPoll(self, commandID):
-		self.response(re.sub(r"INSERTCOMMANDID", str(commandID), self.subMgr.msg(self.getPlayers())), {
+		self.response(self.getTimeline().replace("INSERTCOMMANDID", str(commandID)), {
 			'Access-Control-Expose-Headers': 'X-Plex-Client-Identifier',
 			'Content-Type': 'text/xml'
 			})
 
-	#===========================================================================
-	#
-	#===========================================================================
 	def address_string(self):
-		printl("", self, "S")
+		return self.client_address[0]
 
-		host, port = self.client_address[:2]
-		#return socket.getfqdn(host)
-
-		printl("", self, "C")
-		return host
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getResourceXml(self):
-		printl("", self, "S")
+		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
+		return f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
-		xml = f"<MediaContainer><Player protocolCapabilities='playback, navigation' product='{getMyIp()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{config.plugins.dreamplex.boxName.value}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
-
-		printl("", self, "C")
-		return xml
-
-	#===========================================================================
-	#
-	#===========================================================================
-	def setXmlHeader(self, xml):
-		printl("", self, "S")
-
-		self.send_header('Content-type', 'text/xml; charset="utf-8"')
-		self.send_header('Content-Length', str(len(xml)))
-
-		printl("", self, "S")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def setAccessControlHeaders(self):
-		printl("", self, "S")
-
 		self.send_header('X-Plex-Client-Identifier', getUUID())
 		self.send_header('Access-Control-Max-Age', '1209600')
 		self.send_header('Access-Control-Allow-Credentials', 'true')
@@ -402,32 +228,9 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
 		self.send_header("Access-Control-Allow-Headers", "x-plex-client-identifier,x-plex-device,x-plex-device-name,x-plex-platform,x-plex-platform-version,x-plex-product,x-plex-target-client-identifier,x-plex-username,x-plex-version")
 
-		printl("", self, "S")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getParams(self):
-		printl("", self, "S")
+		return {key: values[0] for key, values in parse_qs(urlparse(self.path).query).items()}
 
-		params = {}
-		paramarrays = parse_qs(urlparse(self.path).query)
-
-		for key in paramarrays:
-			params[key] = paramarrays[key][0]
-
-		printl("", self, "C")
-		return params
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def getPlayers(self):
-		ret = {}
-
-		try:
-			ret = self.session.current_dialog.getPlayer()
-		except:
-			pass
-
-		return ret
+		getter = getattr(self.session.current_dialog, "getPlayer", None)
+		return (getter() or {}) if getter is not None else {}

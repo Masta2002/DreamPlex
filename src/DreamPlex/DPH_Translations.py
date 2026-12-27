@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,45 +20,38 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#=================================
-#IMPORT
-#=================================
-from .__init__ import _  # _ is translation
-
-#===============================================================================
-# fictive setting for translation of returned strings from PlexServer
-#===============================================================================
+from . import _  # _ is translation
 
 
-def _StringsForTransalation():
-	a = _("All")
-	a = _("All Movies")
-	a = _("All Filmy")
-	a = _("All Shows")
-	a = _("All episodes")
-	a = _("By Genre")
-	a = _("By Folder")
-	a = _("By First Letter")
-	a = _("By Resolution")
-	a = _("By Rating")
-	a = _("By Country")
-	a = _("By Director")
-	a = _("By Decade")
-	a = _("By Year")
-	a = _("By Collection")
-	a = _("By Content Rating")
-	a = _("By Starring Actor")
-	a = _("Recently Aired")
-	a = _("Recently Added")
-	a = _("Recently Released")
-	a = _("Recently Viewed")
-	a = _("Recently Viewed Episodes")
-	a = _("Recently Viewed Shows")
-	a = _("Unwatched")
-	a = _("On Deck")
-	a = _("Search...")
-	a = _("Search Shows...")
-	a = _("Search Episodes...")
-	a = _("Movies")
-	a = _("Shows")
-	a = _("Series")
+def stringsForTranslation():
+	"""Never called: the names that a server sends, for the catalogues."""
+	_("All")
+	_("All Movies")
+	_("All Shows")
+	_("All episodes")
+	_("By Genre")
+	_("By Folder")
+	_("By First Letter")
+	_("By Resolution")
+	_("By Rating")
+	_("By Country")
+	_("By Director")
+	_("By Decade")
+	_("By Year")
+	_("By Collection")
+	_("By Content Rating")
+	_("By Starring Actor")
+	_("Recently Aired")
+	_("Recently Added")
+	_("Recently Released")
+	_("Recently Viewed")
+	_("Recently Viewed Episodes")
+	_("Recently Viewed Shows")
+	_("Unwatched")
+	_("On Deck")
+	_("Search...")
+	_("Search Shows...")
+	_("Search Episodes...")
+	_("Movies")
+	_("Shows")
+	_("Series")

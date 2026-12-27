@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 DreamPlex Plugin by DonDavici, 2012
 and jbleyel 2021
@@ -21,47 +20,38 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-#===============================================================================
-# IMPORT
-#===============================================================================
-from enigma import eSize, getDesktop, eTimer
+from os.path import join
+from xml.etree.ElementTree import SubElement
 
-from Components.config import config
-from Components.ActionMap import HelpableActionMap
-from Components.VideoWindow import VideoWindow
-from Components.Label import Label
-from Components.Label import MultiColorLabel
-from Components.config import NumericalTextInput
-
-from Screens.Screen import Screen
+from enigma import eListboxPythonMultiContent, eSize, eTimer, getDesktop, gFont, RT_HALIGN_LEFT, RT_VALIGN_CENTER
 
 from skin import parseColor
+from Components.ActionMap import HelpableActionMap
+from Components.config import config, NumericalTextInput
+from Components.Label import Label, MultiColorLabel
+from Components.MenuList import MenuList
+from Components.VideoWindow import VideoWindow
+from Screens.Screen import Screen
 
-from .DPH_Singleton import Singleton
+from . import _
+from .__common__ import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
 from .DP_ViewFactory import translateValues
-
-from .__common__ import printl2 as printl, addNewScreen, closePlugin, getSkinResolution, getSkinHighlightedColor, getSkinNormalColor
-
-#===============================================================================
-#
-#===============================================================================
+from .DPH_Singleton import Singleton
 
 
-class DPH_ScreenHelper(object):
+class DPH_ScreenHelper:
 	width = "195"
 	height = "268"
+	miniTv = False  # also for a skin whose params do not know the screen
 
 	# rotating "busy" spinner (see startBusy/stopBusy). Skins ship a
 	# MultiPixmap named "busy" with this many frames; keep the two in sync.
 	BUSY_FRAMES = 12
 	BUSY_INTERVAL_MS = 90
-	#===============================================================================
-	#
-	#===============================================================================
+	busyTimer = None
+	busyFrame = 0
 
 	def __init__(self, forceMiniTv=False):
-		printl("", self, "S")
-
 		self.stopLiveTvOnStartup = config.plugins.dreamplex.stopLiveTvOnStartup.value
 
 		# we use this e.g in DP_View to use miniTv for backdrops via libiframe
@@ -73,37 +63,24 @@ class DPH_ScreenHelper(object):
 		else:
 			self["miniTv"] = Label()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def initMiniTv(self, width=None, height=None):
 		"""
-		the widht and height is in params files a param section on its own
+		the width and height is in params files a param section on its own
 		but for the views the settings located there for this reason
 		we have both ways.
 		"""
-		printl("", self, "S")
 
 		if not self.stopLiveTvOnStartup or self.forceMiniTv:
 			if width is None or height is None:
 				width, height = self.getMiniTvParams()
-			desk = getDesktop(0)
-			print(str(self["miniTv"].instance))
-			self["miniTv"].instance.setFBSize(desk.size())
-			self["miniTv"].instance.resize(eSize(int(width), int(height)))
+			instance = self["miniTv"].instance
+			if instance is not None:  # a skin may do without
+				instance.setFBSize(getDesktop(0).size())
+				instance.resize(eSize(int(width), int(height)))
 		else:
 			self["miniTv"].hide()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def getMiniTvParams(self):
-		printl("", self, "S")
-
 		width = 400
 		height = 225
 		printl(f"screenName: {self.screenName}", self, "D")
@@ -113,15 +90,9 @@ class DPH_ScreenHelper(object):
 			width = self.width
 
 		printl(f"width: {width} - height: {height}", self, "D")
-		printl("", self, "C")
 		return int(width), int(height)
 
-	#===============================================================================
-	#
-	#===============================================================================
 	def initScreen(self, screenName):
-		printl("", self, "S")
-
 		tree = Singleton().getSkinParamsInstance()
 
 		self.screenName = screenName
@@ -140,204 +111,159 @@ class DPH_ScreenHelper(object):
 						self.width = screen.get('width')
 						self.height = screen.get('height')
 
-		printl("", self, "C")
-
-	#===============================================================================
 	# busy spinner - a rotating MultiPixmap shown while a background request is
 	# in flight. Now that the network I/O runs off the main loop the GUI stays
 	# alive, so the user needs a hint that something is loading. Degrades to a
 	# no-op when the active skin does not ship the "busy" widget (external
 	# skins), so a text hint on the existing labels stays the universal
 	# fallback.
-	#===============================================================================
-	def getBusyWidget(self):
-		try:
-			if "busy" not in self:
-				return None
-			widget = self["busy"]
-			# widget declared in code but absent from this skin -> no instance
-			if getattr(widget, "instance", "n/a") is None:
-				return None
-			return widget
-		except Exception:
-			return None
-
-	def getBusyTextWidget(self):
-		# optional caption under the spinner; the screen sets its text, the
-		# helper only shows/hides it alongside the spinner
-		try:
-			if "busyText" not in self:
-				return None
-			widget = self["busyText"]
-			if getattr(widget, "instance", "n/a") is None:
-				return None
-			return widget
-		except Exception:
-			return None
+	def getBusyWidget(self, name="busy"):
+		"""@param name: "busyText" is the caption, the screen sets its text"""
+		widget = self[name] if name in self else None
+		return widget if getattr(widget, "instance", None) is not None else None
 
 	def startBusy(self):
-		printl("", self, "S")
-
 		widget = self.getBusyWidget()
 		if widget is None:
 			printl("no busy widget in this skin", self, "D")
-			printl("", self, "C")
 			return
 
-		self._busyFrame = 0
+		if self.busyTimer is None:
+			self.busyTimer = eTimer()
+			self.busyTimer.callback.append(self.showNextBusyFrame)
 
-		if getattr(self, "_busyTimer", None) is None:
-			self._busyTimer = eTimer()
-			self._busyTimer.callback.append(self._busyTick)
-
-		try:
-			widget.setPixmapNum(0)
-			widget.show()
-		except Exception as e:
-			printl(f"could not show busy widget: {e}", self, "W")
-
-		caption = self.getBusyTextWidget()
+		self.busyFrame = 0
+		widget.setPixmapNum(0)
+		widget.show()
+		caption = self.getBusyWidget("busyText")
 		if caption is not None:
-			try:
-				caption.show()
-			except Exception:
-				pass
+			caption.show()
 
-		self._busyTimer.start(self.BUSY_INTERVAL_MS)
+		self.busyTimer.start(self.BUSY_INTERVAL_MS)
 
-		printl("", self, "C")
-
-	def _busyTick(self):
-		widget = self.getBusyWidget()
-		if widget is None:
-			return
-
-		self._busyFrame = (getattr(self, "_busyFrame", 0) + 1) % self.BUSY_FRAMES
-		try:
-			widget.setPixmapNum(self._busyFrame)
-		except Exception:
-			pass
-
-	def stopBusy(self):
-		printl("", self, "S")
-
-		timer = getattr(self, "_busyTimer", None)
-		if timer is not None:
-			try:
-				timer.stop()
-			except Exception:
-				pass
-
+	def showNextBusyFrame(self):
 		widget = self.getBusyWidget()
 		if widget is not None:
-			try:
+			self.busyFrame = (self.busyFrame + 1) % self.BUSY_FRAMES
+			widget.setPixmapNum(self.busyFrame)
+
+	def stopBusy(self):
+		if self.busyTimer is not None:
+			self.busyTimer.stop()
+		for name in ("busy", "busyText"):
+			widget = self.getBusyWidget(name)
+			if widget is not None:
 				widget.hide()
-			except Exception:
-				pass
-
-		caption = self.getBusyTextWidget()
-		if caption is not None:
-			try:
-				caption.hide()
-			except Exception:
-				pass
-
-		printl("", self, "C")
-
-#===============================================================================
-#
-#===============================================================================
 
 
-class DPH_PlexScreen(object):
-
-	#===============================================================================
-	#
-	#===============================================================================
-	def __init__(self):
-
-		self.skinResolution = getSkinResolution()
-
-	#===============================================================================
-	#
-	#===============================================================================
+class DPH_PlexScreen:
 	def setColorFunctionIcons(self):
-		# first we set the pics for buttons if existing
-		try:
-			self["btn_red"].instance.setPixmapFromFile(self.guiElements["key_red"])
-
-		except:
-			pass
-
-		try:
-			self["btn_green"].instance.setPixmapFromFile(self.guiElements["key_green"])
-		except:
-			pass
-
-		try:
-			self["btn_yellow"].instance.setPixmapFromFile(self.guiElements["key_yellow"])
-		except:
-			pass
-
-		try:
-			self["btn_blue"].instance.setPixmapFromFile(self.guiElements["key_blue"])
-		except:
-			pass
-
-#===============================================================================
-#
-#===============================================================================
+		for color in ("red", "green", "yellow", "blue"):
+			try:
+				self[f"btn_{color}"].instance.setPixmapFromFile(self.guiElements[f"key_{color}"])
+			except (AttributeError, KeyError):  # not on this screen or not in this skin
+				pass
 
 
-class DPH_MultiColorFunctions(object):
+class DPH_SettingsGroups:
+	"""
+	Settings in groups: the first page lists the groups, OK opens one, EXIT
+	goes back, "<" and ">" go to the group before and after it.
 
-	#===============================================================================
-	#
-	#===============================================================================
+	For a ConfigListScreen. createSetup() fills self.cfglist with all rows as
+	one long list, each group below a heading, which is a row with the item
+	config.plugins.dreamplex.about. showSettings() then shows what is open.
+	"""
+
+	group = None  # the text of the heading, None is the list of the groups
+
+	def getGroups(self):
+		groups = []
+		for row in self.cfglist:
+			if row[1] is config.plugins.dreamplex.about:
+				groups.append((row, []))
+			else:
+				# ">" and ">>" were there for the long list
+				name = row[0].strip()
+				groups[-1][1].append((("    " if name.startswith(">>") else "") + name.lstrip("> "), *row[1:]))
+		return groups
+
+	def showSettings(self):
+		groups = self.getGroups()
+		rows = next((x[1] for x in groups if x[0][0] == self.group), None)
+		if rows is None:
+			self.group = None
+			rows = [x[0] for x in groups]
+		self["config"].list = rows
+		self["config"].l.setList(rows)
+		title = self.settingsTitle
+		if self.group is not None:
+			# the keys "<" and ">" lead to the others
+			place = [x[0][0] for x in groups].index(self.group) + 1
+			title = f"{self.group}   < {place}/{len(groups)} >"
+		self.setTitle(title)
+
+	def showGroup(self, group, index=0):
+		self.group = group
+		self.createSetup()
+		self["config"].setCurrentIndex(index)
+
+	def openGroup(self):
+		"""OK on a heading. False on any other row."""
+		current = self["config"].getCurrent()
+		isHeading = bool(current) and current[1] is config.plugins.dreamplex.about
+		if isHeading:
+			self.showGroup(current[0])
+		return isHeading
+
+	def closeGroup(self):
+		"""EXIT in a group. False if none is open."""
+		isOpen = self.group is not None
+		if isOpen:
+			names = [x[0][0] for x in self.getGroups()]
+			self.showGroup(None, names.index(self.group) if self.group in names else 0)
+		return isOpen
+
+	def moveGroup(self, step):
+		if self.group is not None:
+			names = [x[0][0] for x in self.getGroups()]
+			self.showGroup(names[(names.index(self.group) + step) % len(names)])
+
+	# in the list of the groups there is nothing to change. What follows a
+	# change is up to the on_change of the screen
+	def keyLeft(self):
+		if self.group is not None:
+			super().keyLeft()
+
+	def keyRight(self):
+		if self.group is not None:
+			super().keyRight()
+
+	def updateHelp(self):
+		current = self["config"].getCurrent()
+		self["help"].setText(current[2] if current else "")
+
+	def previousGroup(self):
+		self.moveGroup(-1)
+
+	def nextGroup(self):
+		self.moveGroup(1)
+
+
+class DPH_MultiColorFunctions:
 	def __init__(self):
-		printl("", self, "S")
+		self.colorFunctionContainer = {"red": {}, "green": {}, "yellow": {}, "blue": {}}
 
-		self.colorFunctionContainer = {}
-		self.colorFunctionContainer["red"] = {}
-		self.colorFunctionContainer["green"] = {}
-		self.colorFunctionContainer["yellow"] = {}
-		self.colorFunctionContainer["blue"] = {}
-
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def setColorFunction(self, color, level, functionList):
-		#printl("", self, "S")
-
 		self.colorFunctionContainer[color][level] = functionList
 
-		#printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def getColorFunction(self, color, level):
-		printl("", self, "S")
+		functionList = self.colorFunctionContainer[color].get(level)
+		return functionList[1] if functionList else False
 
-		# we put this into try because if there is no function registered it will come a gs
-		try:
-			return self.colorFunctionContainer[color][level][1]
-		except:
-			return False
-
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def alterColorFunctionNames(self, level):
-		printl("", self, "S")
-		colorList = ["red", "green", "yellow", "blue"]
-
-		for color in colorList:
-			functionList = self.colorFunctionContainer[color][level]
+		for color, functions in self.colorFunctionContainer.items():
+			functionList = functions[level]
 
 			if functionList is not None:
 				# if it is not already visible we change this now
@@ -345,19 +271,12 @@ class DPH_MultiColorFunctions(object):
 					self[f"btn_{color}Text"].show()
 					self[f"btn_{color}"].show()
 
-				self[f"btn_{color}Text"].setText(self.colorFunctionContainer[color][level][0])
-			else:
-				if self[f"btn_{color}Text"].getVisible() == 1:
-					self[f"btn_{color}Text"].hide()
-					self[f"btn_{color}"].hide()
+				self[f"btn_{color}Text"].setText(functionList[0])
+			elif self[f"btn_{color}Text"].getVisible() == 1:
+				self[f"btn_{color}Text"].hide()
+				self[f"btn_{color}"].hide()
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def setMultiLevelElements(self, levels):
-		printl("", self, "S")
 		self.levels = levels
 
 		dp_highlighted = parseColor(getSkinHighlightedColor())
@@ -368,14 +287,7 @@ class DPH_MultiColorFunctions(object):
 			self[f"L{i}"].foreColors = [dp_highlighted, dp_normal]
 			self[f"L{i}"].setText(str(i))
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def setLevelActive(self, currentLevel):
-		printl("", self, "S")
-
 		self.currentFunctionLevel = currentLevel
 		printl(f"currentFunctionLevel: {self.currentFunctionLevel}", self, "D")
 
@@ -385,65 +297,30 @@ class DPH_MultiColorFunctions(object):
 			else:
 				self[f"L{i}"].setForegroundColorNum(1)
 
-		printl("", self, "C")
-
-#===============================================================================
-#
-#===============================================================================
-
 
 class DPH_Screen(Screen):
 
-	#===============================================================================
-	#
-	#===============================================================================
-	def __init__(self, session):
-		printl("", self, "S")
+	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
+	def __init__(self, session):
 		Screen.__init__(self, session)
 
 		self["globalActions"] = HelpableActionMap(self, "DP_PluginCloser",
 			{
-			    "stop": (self.closePlugin, ""),
+				"stop": (self.closePlugin, ""),
 			}, -2)
 
 		self.onLayoutFinish.append(self.addNewScreen)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def addNewScreen(self):
-		printl("", self, "S")
-
 		addNewScreen(self)
 
-		printl("", self, "C")
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def closePlugin(self):
-		printl("", self, "S")
-
 		closePlugin(self.session)
-
-		printl("", self, "C")
-
-#===============================================================================
-#
-#===============================================================================
 
 
 class DPH_Filter(NumericalTextInput):
-
-	#===============================================================================
-	#
-	#===============================================================================
 	def __init__(self):
-		printl("", self, "S")
-
 		NumericalTextInput.__init__(self)
 
 		self["number_key_popup"] = Label()
@@ -464,116 +341,39 @@ class DPH_Filter(NumericalTextInput):
 			}, -2)
 
 		# for number key input
-		self.setUseableChars(u' 1234567890abcdefghijklmnopqrstuvwxyz')
+		self.setUseableChars(' 1234567890abcdefghijklmnopqrstuvwxyz')
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey1(self):
-		printl("", self, "S")
-
 		self.onNumberKey(1)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey2(self):
-		printl("", self, "S")
-
 		self.onNumberKey(2)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey3(self):
-		printl("", self, "S")
-
 		self.onNumberKey(3)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey4(self):
-		printl("", self, "S")
-
 		self.onNumberKey(4)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey5(self):
-		printl("", self, "S")
-
 		self.onNumberKey(5)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey6(self):
-		printl("", self, "S")
-
 		self.onNumberKey(6)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey7(self):
-		printl("", self, "S")
-
 		self.onNumberKey(7)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey8(self):
-		printl("", self, "S")
-
 		self.onNumberKey(8)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey9(self):
-		printl("", self, "S")
-
 		self.onNumberKey(9)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onKey0(self):
-		printl("", self, "S")
-
 		self.onNumberKey(0)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onNumberKey(self, number):
-		printl("", self, "S")
-
 		printl(str(number), self, "I")
 
 		key = self.getKey(number)
@@ -583,67 +383,37 @@ class DPH_Filter(NumericalTextInput):
 				self.onNumberKeyLastChar = keyvalue[0].upper()
 				self.onNumberKeyPopup(self.onNumberKeyLastChar, True)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def onNumberKeyPopup(self, value, visible):
-		printl("", self, "S")
-
 		if visible:
 			self["number_key_popup"].setText(value)
 			self["number_key_popup"].show()
 		else:
 			self["number_key_popup"].hide()
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def timeout(self):
 		"""
 		onNumberKeyTimeout
 		"""
-		printl("", self, "S")
 
 		printl(self.onNumberKeyLastChar, self, "I")
-#		if self.onNumberKeyLastChar != ' ':
-#			pass
-			# filter
-#		else:
-#			pass
-			# reset filter
-
 		self.filter()
 
 		self.onNumberKeyPopup(self.onNumberKeyLastChar, False)
 		NumericalTextInput.timeout(self)
 
-		printl("", self, "C")
-
-	#===========================================================================
-	#
-	#===========================================================================
 	def filter(self):
-		printl("", self, "S")
-
 		if self.onNumberKeyLastChar == " ":
 			self["menu"].setList(self.beforeFilterListViewList)
 
 			# we also have to reset the variable because this one is passed to player
 			self.listViewList = self.beforeFilterListViewList
-			# a new list starts at the top: the receiver's listbox keeps the old
-			# index, cut down to the new length, which landed on an arbitrary row -
-			# the last one, once RED had left the cursor deep in the whole list
+			# a new list starts at the top, the listbox would keep the old index
 			self["menu"].setIndex(0)
 		else:
 			# [:1], not [0]: an empty name would raise
-			matching = [x for x in self.beforeFilterListViewList if x[0][:1] == self.onNumberKeyLastChar]
+			matching = [x for x in self.beforeFilterListViewList if x[0][:1].upper() == self.onNumberKeyLastChar]
 
-			# a letter no entry starts with used to leave the menu empty; keep
-			# the list that was there instead
+			# with a letter no entry starts with the list stays
 			if matching:
 				self.listViewList = matching
 				self["menu"].setList(self.listViewList)
@@ -651,4 +421,80 @@ class DPH_Filter(NumericalTextInput):
 
 		self.refreshMenu()
 
-		printl("", self, "C")
+
+class DPH_RowList(MenuList):
+	"""A list with columns, in the size of the screen. A row begins with the
+	element it shows; a column is its left edge, its width and its text."""
+
+	ROW_HEIGHT = 26
+
+	def __init__(self, menuList, enableWrapAround=True):
+		MenuList.__init__(self, menuList, enableWrapAround, eListboxPythonMultiContent)
+		self.scale = getDesktop(0).size().width() / 1280
+		self.l.setFont(0, gFont("Regular", int(20 * self.scale)))
+		self.l.setItemHeight(int(self.ROW_HEIGHT * self.scale))
+
+	def getRow(self, element, *columns):
+		row = [element]
+		for left, width, text in columns:
+			row.append((eListboxPythonMultiContent.TYPE_TEXT, int(left * self.scale), 0, int(width * self.scale), int(self.ROW_HEIGHT * self.scale), 0, RT_HALIGN_LEFT | RT_VALIGN_CENTER, str(text)))
+		return row
+
+
+class DPH_StoredRows(DPH_RowList):
+	"""Rows that belong to one server, from a file in the folder of the settings: <server id="0"><user .../></server>"""
+
+	FILE = ROW = ""  # name of the file, name of the elements
+
+	def __init__(self, menuList, serverID, tree, enableWrapAround=True):
+		self.serverID = serverID
+		self.tree = tree
+		DPH_RowList.__init__(self, menuList, enableWrapAround)
+		self.location = self.getLocation()
+
+	@classmethod
+	def getLocation(cls):
+		return join(config.plugins.dreamplex.configfolderpath.value, cls.FILE)
+
+	def getColumns(self, element):
+		"""@return: see getRow()"""
+		raise NotImplementedError
+
+	def buildList(self):
+		server = self.getServer(self.tree)
+		self.list = [self.getRow(x, *self.getColumns(x)) for x in (server.findall(self.ROW) if server is not None else ())]
+		self.l.setList(self.list)
+		self.moveToIndex(0)
+
+	def reload(self):
+		tree = getXmlContent(self.location)
+		if tree is not None:  # else the list stays as it is
+			self.tree = tree
+			self.buildList()
+
+	def getServer(self, tree):
+		return next((x for x in tree.findall("server") if str(x.get("id")) == str(self.serverID)), None)
+
+	def change(self, rowId, values=None):
+		"""
+		Raises OSError if the file cannot be read or written.
+
+		@param rowId: the row to delete or to replace. None: a new one with the next number
+		@param values: dict of a new row
+		"""
+		tree = getXmlContent(self.location)
+		if tree is None:
+			raise OSError(_("This file cannot be read:\n%s") % self.location)
+
+		server = self.getServer(tree)
+		if server is None:
+			server = SubElement(tree, "server", {"id": str(self.serverID)})
+		rows = server.findall(self.ROW)
+		for row in rows:
+			if row.get("id") == str(rowId):
+				server.remove(row)
+		if values is not None:
+			if rowId is None:
+				rowId = max((int(x.get("id")) for x in rows), default=0) + 1
+			SubElement(server, self.ROW, {"id": str(rowId), **values})
+		writeXmlContent(tree, self.location)

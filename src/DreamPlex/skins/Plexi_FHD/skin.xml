@@ -1,0 +1,579 @@
+<skin>
+  <colors>
+    <color name="background" value="#00000000" />
+    <color name="background10" value="#10000000" />
+    <color name="background20" value="#20000000" />
+    <color name="background30" value="#30000000" />
+    <color name="background40" value="#40000000" />
+    <color name="background-pig" value="#ff000000" />
+    <color name="bernstein" value="#00e8860e" />
+    <color name="black" value="#00000000" />
+    <color name="foreground" value="#00ffffff" />
+    <color name="green" value="#0000ff00" />
+    <color name="grey" value="#00e2e2e2" />
+    <color name="scrollbarborder" value="#00002b66" />
+    <color name="scrollbarcolor" value="#0000a2f3" />
+    <color name="selectedBG" value="#00000000" />
+    <color name="selectedFG" value="#0065c4ff" />
+    <color name="white" value="#00ffffff" />
+    <color name="transparent" value="#ff000000" />
+  </colors>
+
+  <!--clockpanel -->
+  <screen name="clockpanel">
+  <!-- clock -->
+  <widget source="global.CurrentTime" render="Label" position="1335,8" size="100,42" zPosition="4" font="PlexiLight; 30" halign="center" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center">
+    <convert type="ClockToText">Default</convert>
+  </widget>
+  <widget source="global.CurrentTime" render="Label" position="1500,8" size="420,42" zPosition="4" font="PlexiLight; 30" halign="center" foregroundColor="grey" backgroundColor="background" transparent="1">
+    <convert type="ClockToText">Format:%A, %d. %B %Y</convert>
+  </widget>
+</screen>
+  <!--Titlepanel -->
+  <screen name="Title">
+  <!-- Title -->
+   <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+  </screen>
+  <!--DPS_MainMenu -->
+  <screen name="DPS_MainMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="Title" render="Label" position="62,40" size="600,70" zPosition="4" font="PlexiLight; 46" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <eLabel position="62,112" size="596,1" zPosition="1" backgroundColor="grey" />
+    <eLabel position="1480,30" size="410,96" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="global.CurrentTime" render="Label" position="1500,40" size="170,80" zPosition="4" font="PlexiLight; 54" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1680,46" size="200,34" zPosition="4" font="PlexiLight; 22" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1680,78" size="200,34" zPosition="4" font="PlexiLight; 22" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <eLabel position="1480,146" size="410,330" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/dreamplex.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">serverEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_system.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">settingsEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/systemcheck.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">systemEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_shows.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">LiveTv</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_info.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">aboutEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Listbox" position="46,130" size="628,900" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" enableWrapAround="1">
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 60), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 32)], "itemHeight": 60, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
+    <eLabel position="1480,496" size="410,260" zPosition="-1" backgroundColor="#38000000" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/logo.png" position="1573,514" size="225,225" zPosition="1" alphatest="blend" />
+  </screen>
+  <!-- DPS_About -->
+  <screen name="DPS_About" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="1" size="1920,1080" transparent="0" />
+      <!-- left content -->
+    <widget name="leftText" zPosition="3" position="70,110" size="750,540" transparent="1" font="PlexiLight;32" backgroundColor="background" foregroundColor="foreground" />
+    <!-- right content -->
+    <widget name="rightText" zPosition="3" position="1000,110" size="750,800" transparent="1" font="PlexiLight;32" backgroundColor="background" foregroundColor="foreground" />
+    <widget name="qrcode" zPosition="3" position="70,670" size="240,240" conditional="qrcode" />
+  <!-- clock -->
+  <panel name="clockpanel" />
+  <!-- title -->
+  <panel name="Title" />
+  </screen>
+  <!-- DPS_Settings -->
+  <screen name="DPS_Settings" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- settings -->
+    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="PlexiLight; 32" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="50,730" size="1,1" conditional="HelpWindow" />
+    <!-- hintbox -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
+    <widget source="help" render="Label" position="55,900" size="1840,120" font="PlexiLight; 30" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
+    <widget name="btn_green" zPosition="15" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_greenText" position="550,1038" zPosition="15" size="360,40" font="PlexiLight; 27" halign="left" valign="center" backgroundColor="background" transparent="1" />
+  </screen>
+  <!-- DPS_SystemCheck -->
+  <screen name="DPS_SystemCheck" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <eLabel text="System check" transparent="1" zPosition="4" valign="center" position="3,8" size="235,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- header -->
+    <widget name="header" zPosition="3" position="40,80" size="1840,50" transparent="1" backgroundColor="background" font="PlexiLight; 32" />
+    <!-- content -->
+    <widget name="content" valign="center" zPosition="3" position="40,150" size="1840,870" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" font="Regular; 32" />
+  </screen>
+  <!-- DPS_Server -->
+  <screen name="DPS_Server" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- header -->
+    <widget name="header" zPosition="3" position="40,80" size="1820,50" foregroundColor="foreground" backgroundColor="background" transparent="1" font="PlexiLight; 32" />
+    <!-- column header -->
+    <eLabel backgroundColor="background" font="PlexiLight; 32" halign="left" position="40,140" size="200,50" text="Name" transparent="1" valign="bottom" zPosition="1" />
+    <eLabel backgroundColor="background" font="PlexiLight; 32" halign="left" position="470,140" size="200,50" text="IP / plex.tv" transparent="1" valign="bottom" zPosition="1" />
+    <eLabel backgroundColor="background" font="PlexiLight; 32" halign="left" position="900,140" size="200,50" text="Port / e-mail" transparent="1" valign="bottom" zPosition="1" />
+    <eLabel backgroundColor="background" font="PlexiLight; 32" halign="left" position="1330,140" size="200,50" text="Active" transparent="1" valign="bottom" zPosition="1" />
+    <!-- menu -->
+    <widget source="entryList" render="Listbox" position="40,200" size="1820,810" zPosition="10" transparent="1" scrollbarMode="showOnDemand" foregroundColor="grey" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
+      <convert type="TemplatedMultiContent">
+				{
+				"template": [ MultiContentEntryText(pos = (0, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 0),
+							  MultiContentEntryText(pos = (450, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 1),
+							  MultiContentEntryText(pos = (900, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 2),
+							  MultiContentEntryText(pos = (1350, 0), size = (450, 40), flags = RT_HALIGN_LEFT, text = 3)
+				],
+				"fonts": [gFont("PlexiLight", 30)],
+				"itemHeight": 40 }
+			</convert>
+    </widget>
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- functions -->
+ <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="1310,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="1350,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!-- DPS_ServerConfig -->
+  <screen name="DPS_ServerConfig" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- settings -->
+    <widget name="config" zPosition="3" position="50,80" size="1840,800" transparent="1" font="PlexiLight; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <widget name="HelpWindow" position="50,730" size="1,1" conditional="HelpWindow" />
+    <!-- hintbox -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/hintbox.png" position="40,890" zPosition="1" size="1860,130" transparent="0" />
+    <widget source="help" render="Label" position="55,900" size="1840,120" font="PlexiLight; 30" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
+    <!-- functions -->
+    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="1310,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="1350,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!-- DPS_Mappings -->
+  <screen name="DPS_Mappings" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- content -->
+    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" font="PlexiLight; 30" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- functions -->
+    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!-- DPS_PathSelector -->
+  <screen name="DPS_PathSelector" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- content -->
+    <widget name="targetText" zPosition="10" position="100,80" transparent="1" size="880,50" font="PlexiLight; 32" backgroundColor="background" halign="left" />
+    <widget name="target" zPosition="10" position="100,80" transparent="1" size="880,50" valign="center" font="PlexiLight; 32" backgroundColor="background" />
+    <widget name="filelist" foregroundColor="foreground" foregroundColorSelected="foreground" zPosition="10" position="100,150" size="1720,800" font="PlexiLight; 30" itemHeight="40" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
+    <!-- functions -->
+    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!-- DPS_Users -->
+  <screen name="DPS_Users" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- content -->
+    <widget name="content" valign="center" zPosition="3" position="50,80" size="1840,900" transparent="1" itemHeight="40" scrollbarMode="showOnDemand" foregroundColor="grey" backgroundColor="background" foregroundColorSelected="foreground" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_settings.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png" font="PlexiLight; 30" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- functions -->
+    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_yellow" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_yellowText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!-- DPS_Syncer -->
+  <screen name="DPS_Syncer" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
+    <!-- background -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/background2.png" position="0,0" zPosition="-2" size="1920,1080" transparent="0" />
+    <!-- title -->
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="36,8" size="1284,42" font="PlexiLight; 30" foregroundColor="grey" backgroundColor="background" halign="left" />
+    <!-- clock -->
+    <panel name="clockpanel" />
+    <!-- settings -->
+    <widget name="output" zPosition="99" position="950,80" size="920,640" font="PlexiLight; 30" backgroundColor="background" foregroundColor="foreground" transparent="1" />
+    <widget name="progress" zPosition="99" position="950,750" size="920,260" font="PlexiLight; 30" backgroundColor="background" foregroundColor="foreground" transparent="1" />
+    <!-- mini-tv -->
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/frame-fs8.png" position="0,0" zPosition="11" size="1920,1080" alphatest="blend" transparent="1" />
+    <widget name="miniTv" position="54,130" size="818,460" zPosition="10" backgroundColor="background-pig" />
+    <!-- functions -->
+    <widget name="btn_red" zPosition="6" position="110,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_green" zPosition="6" position="510,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_blue" zPosition="6" position="910,1038" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="150,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_greenText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="550,1038" size="360,40" transparent="1" zPosition="1" />
+    <widget name="btn_blueText" backgroundColor="background" font="PlexiLight; 27" halign="left" valign="center" position="950,1038" size="360,40" transparent="1" zPosition="1" />
+  </screen>
+  <!--DPS_ServerMenu -->
+  <screen name="DPS_ServerMenu" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <eLabel position="40,30" size="640,1020" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="Title" render="Label" position="62,40" size="600,70" zPosition="4" font="PlexiLight; 46" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <eLabel position="62,112" size="596,1" zPosition="1" backgroundColor="grey" />
+    <eLabel position="1480,30" size="410,96" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="global.CurrentTime" render="Label" position="1500,40" size="170,80" zPosition="4" font="PlexiLight; 54" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1680,46" size="200,34" zPosition="4" font="PlexiLight; 22" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1680,78" size="200,34" zPosition="4" font="PlexiLight; 22" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <eLabel position="1480,146" size="410,330" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_movies.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">movieEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_shows.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">showEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_music.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">musicEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/menu_photos.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">pictureEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/dreamplex.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">mixedEntry</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/dreamplex.png" zPosition="3" position="1557,183" size="256,256" alphatest="blend">
+      <convert type="MenuEntryCompare">serverFilter</convert>
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="menu" render="Listbox" position="46,130" size="628,795" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (22, 0), size = (596, 53), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("PlexiLight", 29)], "itemHeight": 53, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
+    <widget name="text_HomeUserLabel" position="62,948" size="200,34" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="text_HomeUser" position="267,948" size="230,34" zPosition="5" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="btn_green" position="62,990" size="30,40" zPosition="5" alphatest="blend" />
+    <widget name="btn_greenText" position="102,990" size="390,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="heroBack" position="720,690" size="1170,360" zPosition="0" backgroundColor="#38000000" />
+    <widget name="heroFrame" position="730,700" size="232,342" zPosition="1" backgroundColor="#129bb0" />
+    <widget name="heroPoster" position="736,706" size="220,330" zPosition="2" alphatest="blend" />
+    <widget name="heroKind" position="986,706" size="280,34" zPosition="5" font="PlexiLight; 20" halign="center" valign="center" foregroundColor="foreground" backgroundColor="#129bb0" />
+    <widget name="heroProgress" position="1610,719" size="260,8" zPosition="5" borderWidth="1" borderColor="grey" foregroundColor="foreground" backgroundColor="background" />
+    <widget name="heroTitle" position="986,748" size="884,46" zPosition="5" font="PlexiLight; 32" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="heroMeta" position="986,796" size="884,36" zPosition="5" font="PlexiLight; 23" foregroundColor="bernstein" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="heroSummary" position="986,838" size="884,150" zPosition="5" font="PlexiLight; 23" foregroundColor="grey" backgroundColor="background" transparent="1" />
+    <widget name="heroKey" position="986,998" size="260,34" zPosition="5" font="PlexiLight; 22" halign="center" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="#00224fcf" />
+  </screen>
+  <!-- DPS_ViewList -->
+  <screen name="DPS_ViewList" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
+    <eLabel position="0,0" size="1920,1080" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="Title" render="Label" position="62,24" size="1200,70" zPosition="4" font="PlexiLight; 50" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <widget source="global.CurrentTime" render="Label" position="1690,14" size="190,84" zPosition="4" font="PlexiLight; 60" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,22" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,56" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <widget source="listview" render="Listbox" position="46,120" size="628,850" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (52, 0), size = (566, 50), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), MultiContentEntryPixmapAlphaTest(pos = (16, 13), size = (24, 24), png = 3) ], "fonts": [gFont("PlexiLight", 28)], "itemHeight": 50, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
+    <widget name="totalLabel" position="62,992" size="130,40" zPosition="7" font="PlexiLight; 24" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="total" position="196,992" size="80,40" zPosition="7" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="paginationLabel" position="420,992" size="130,40" zPosition="7" font="PlexiLight; 24" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />
+    <widget name="pagination" position="558,992" size="100,40" zPosition="7" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="poster" position="712,230" size="400,600" zPosition="50" alphatest="blend" transparent="1" />
+    <widget name="threeD" position="712,230" size="54,36" zPosition="51" font="PlexiLight; 26" halign="center" valign="center" foregroundColor="#00ffffff" backgroundColor="#00c04000" />
+    <widget name="casePic" position="712,1176" size="240,292" zPosition="49" alphatest="blend" />
+    <widget name="title" position="1140,180" size="750,56" zPosition="5" font="PlexiLight; 38" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="tag" position="1140,236" size="590,34" zPosition="5" font="PlexiLight; 23" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" position="1749,240" size="141,29" zPosition="8" alphatest="blend" transparent="1" />
+    <widget name="rating_stars" position="1749,240" size="141,29" zPosition="9" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
+    <widget name="resolution" position="1140,293" size="102,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-1080-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-720-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-sd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-4k-fs8.png" />
+    <widget name="sound" position="1266,293" size="80,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dts-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-ac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-stereo-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-mp3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-eac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-aac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-opus-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-truehd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dtshd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-flac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-pcm-fs8.png" />
+    <widget name="aspect" position="1370,288" size="64,48" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-4_3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-16_9-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.35-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.20-fs8.png" />
+    <widget name="codec" position="1458,288" size="100,48" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-vc1-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-h.264-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-mpeg4-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-mpeg2-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-hevc-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-av1-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-vp9-fs8.png" />
+    <widget name="rated" position="1582,280" size="64,64" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg13-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-r-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-nc-17-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-0-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-not-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-6-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-12-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-16-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-18-fs8.png" />
+    <widget name="infoLabel" position="720,128" size="200,36" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="info" position="925,128" size="420,36" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="yearLabel" position="1140,346" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="year" position="1285,346" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="genreLabel" position="1140,380" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="genre" position="1285,380" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="writerLabel" position="1140,414" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="writer" position="1285,414" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="directorLabel" position="1140,448" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="director" position="1285,448" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="grandparentTitle" position="1140,448" size="750,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="castLabel" position="1140,482" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="cast" position="1285,482" size="605,68" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="childCountLabel" position="1140,482" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="childCount" position="1285,482" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="leafCountLabel" position="1140,516" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="leafCount" position="1285,516" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="subtitlesLabel" position="1140,550" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="subtitles" position="1285,550" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="viewedLeafCountLabel" position="1140,550" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="viewedLeafCount" position="1285,550" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioLabel" position="1140,584" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audio" position="1285,584" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="unviewedLeafCountLabel" position="1140,584" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="unviewedLeafCount" position="1285,584" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="studioLabel" position="1140,618" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="studio" position="1285,618" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="durationLabel" position="1140,652" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="duration" position="1285,652" size="605,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="shortDescription" position="1140,700" size="750,310" zPosition="10" font="PlexiLight; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoCodecLabel" position="1140,700" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="1335,700" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="bitrateLabel" position="1140,734" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="1335,734" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoFrameRateLabel" position="1140,768" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="1335,768" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioChannelsLabel" position="1140,802" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="1335,802" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="aspectRatioLabel" position="1140,836" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="1335,836" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoResolutionLabel" position="1140,870" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="1335,870" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioCodecLabel" position="1140,904" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="1335,904" size="555,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="fileLabel" position="1140,938" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="1335,938" size="555,72" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
+    <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
+    <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
+    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="PlexiLight;70" foregroundColor="bernstein" transparent="1" />
+    <widget name="L1" position="1792,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L2" position="1814,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+  </screen>
+  <!-- DPS_ViewBackdrop -->
+  <screen name="DPS_ViewBackdrop" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="background-pig">
+    <eLabel position="0,0" size="1920,1080" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="Title" render="Label" position="62,24" size="1200,70" zPosition="4" font="PlexiLight; 50" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <widget source="global.CurrentTime" render="Label" position="1690,14" size="190,84" zPosition="4" font="PlexiLight; 60" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,22" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,56" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <widget source="listview" render="Listbox" position="46,120" size="628,850" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/focus_list.svg" >
+      <convert type="TemplatedMultiContent">
+        {"template": [ MultiContentEntryText(pos = (52, 0), size = (566, 50), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), MultiContentEntryPixmapAlphaTest(pos = (16, 13), size = (24, 24), png = 3) ], "fonts": [gFont("PlexiLight", 28)], "itemHeight": 50, "scrollbarMode": "showNever"}
+      </convert>
+    </widget>
+    <widget name="totalLabel" position="62,992" size="130,40" zPosition="7" font="PlexiLight; 24" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="total" position="196,992" size="80,40" zPosition="7" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="paginationLabel" position="420,992" size="130,40" zPosition="7" font="PlexiLight; 24" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" />
+    <widget name="pagination" position="558,992" size="100,40" zPosition="7" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" />
+    <widget name="poster" position="712,180" size="290,435" zPosition="50" alphatest="blend" transparent="1" />
+    <widget name="threeD" position="712,180" size="54,36" zPosition="51" font="PlexiLight; 26" halign="center" valign="center" foregroundColor="#00ffffff" backgroundColor="#00c04000" />
+    <widget name="casePic" position="712,1176" size="240,292" zPosition="49" alphatest="blend" />
+    <widget name="title" position="1030,180" size="860,56" zPosition="5" font="PlexiLight; 38" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="tag" position="1030,236" size="700,34" zPosition="5" font="PlexiLight; 23" foregroundColor="grey" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_dark.svg" position="1749,240" size="141,29" zPosition="8" alphatest="blend" transparent="1" />
+    <widget name="rating_stars" position="1749,240" size="141,29" zPosition="9" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/five_stars_bright.svg" />
+    <widget name="resolution" position="1030,293" size="102,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-1080-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-720-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-sd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/resolution-4k-fs8.png" />
+    <widget name="sound" position="1156,293" size="80,38" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dts-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-ac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-stereo-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-mp3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-eac3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-aac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-opus-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-truehd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-dtshd-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-flac-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/audio-pcm-fs8.png" />
+    <widget name="aspect" position="1260,288" size="64,48" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-4_3-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-16_9-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.35-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/aspect-2.20-fs8.png" />
+    <widget name="codec" position="1348,288" size="100,48" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-vc1-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-h.264-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-mpeg4-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-mpeg2-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-hevc-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-av1-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/codec-vp9-fs8.png" />
+    <widget name="rated" position="1472,280" size="64,64" zPosition="49" transparent="1" alphatest="blend" pixmaps="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg13-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-pg-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-r-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-nc-17-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-0-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/rated-not-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-6-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-12-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-16-fs8.png,/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/icons/fsk-18-fs8.png" />
+    <widget name="infoLabel" position="720,128" size="200,36" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="info" position="925,128" size="420,36" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="yearLabel" position="1030,346" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="year" position="1175,346" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="genreLabel" position="1030,380" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="genre" position="1175,380" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="writerLabel" position="1030,414" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="writer" position="1175,414" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="directorLabel" position="1030,448" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="director" position="1175,448" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="grandparentTitle" position="1030,448" size="860,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="castLabel" position="1030,482" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="cast" position="1175,482" size="715,68" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="childCountLabel" position="1030,482" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="childCount" position="1175,482" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="leafCountLabel" position="1030,516" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="leafCount" position="1175,516" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="subtitlesLabel" position="1030,550" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="subtitles" position="1175,550" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="viewedLeafCountLabel" position="1030,550" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="viewedLeafCount" position="1175,550" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioLabel" position="1030,584" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audio" position="1175,584" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="unviewedLeafCountLabel" position="1030,584" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="unviewedLeafCount" position="1175,584" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="studioLabel" position="1030,618" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="studio" position="1175,618" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="durationLabel" position="1030,652" size="140,34" zPosition="5" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="duration" position="1175,652" size="715,34" zPosition="5" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="shortDescription" position="712,716" size="1178,294" zPosition="10" font="PlexiLight; 25" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoCodecLabel" position="712,716" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoCodec" position="907,716" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="bitrateLabel" position="712,750" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="bitrate" position="907,750" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoFrameRateLabel" position="712,784" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoFrameRate" position="907,784" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioChannelsLabel" position="712,818" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioChannels" position="907,818" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="aspectRatioLabel" position="712,852" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="aspectRatio" position="907,852" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="videoResolutionLabel" position="712,886" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="videoResolution" position="907,886" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="audioCodecLabel" position="712,920" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="audioCodec" position="907,920" size="983,34" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="fileLabel" position="712,954" size="190,34" zPosition="9" font="PlexiLight; 22" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="left" noWrap="1" />
+    <widget name="file" position="907,954" size="983,56" zPosition="9" font="PlexiLight; 22" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" />
+    <widget name="backdrop" position="0,0" size="1920,1080" zPosition="-3" backgroundColor="background40" />
+    <widget name="stillPicture" position="0,0" size="1920,1080" zPosition="-30" backgroundColor="background-pig" />
+    <widget name="miniTv" position="0,0" size="1920,1080" zPosition="-4" backgroundColor="background-pig" />
+    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="PlexiLight;70" foregroundColor="bernstein" transparent="1" />
+    <widget name="L1" position="1792,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L2" position="1814,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L3" position="1836,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="L4" position="1858,132" size="22,26" zPosition="10" font="PlexiLight; 18" foregroundColor="grey" backgroundColor="background" transparent="1" halign="center" />
+    <widget name="btn_red" position="720,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_redText" position="758,1030" size="197,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_green" position="995,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_greenText" position="1033,1030" size="162,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_yellow" position="1235,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_yellowText" position="1273,1030" size="187,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+    <widget name="btn_blue" position="1500,1030" size="30,40" zPosition="6" alphatest="blend" />
+    <widget name="btn_blueText" position="1538,1030" size="335,40" zPosition="6" font="PlexiLight; 23" foregroundColor="foreground" backgroundColor="background" transparent="1" halign="left" valign="center" noWrap="1" />
+  </screen>
+  <!-- DPS_VideoPlayer -->
+  <screen name="DPS_VideoPlayer" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <eLabel position="30,770" size="1860,280" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="global.CurrentTime" render="Label" position="1690,14" size="190,84" zPosition="4" font="PlexiLight; 60" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,22" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,56" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <eLabel position="30,770" size="6,280" zPosition="1" backgroundColor="#00e8860e" />
+    <eLabel position="280,965" size="1570,2" zPosition="3" backgroundColor="#0050606a" />
+    <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="PlexiLight; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <widget source="session.CurrentService" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="280,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="945,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Length</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="1610,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Remaining</convert>
+    </widget>
+    <widget name="poster" position="54,776" size="195,268" zPosition="49" alphatest="blend" transparent="1" />
+    <widget name="endingTime" position="1470,786" size="380,50" zPosition="5" font="PlexiLight; 28" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" noWrap="1" />
+    <widget name="shortDescription" position="280,840" size="1570,114" zPosition="5" font="PlexiLight; 26" foregroundColor="grey" backgroundColor="background" transparent="1" />
+    <widget name="bufferslider" position="280,1034" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/progress.svg" />
+  </screen>
+  <!-- DPS_MusicPlayer -->
+  <screen name="DPS_MusicPlayer" position="0,0" size="1920,1080" title=" " flags="wfNoBorder" backgroundColor="transparent">
+    <eLabel position="30,770" size="1860,280" zPosition="-1" backgroundColor="#38000000" />
+    <widget source="global.CurrentTime" render="Label" position="1690,14" size="190,84" zPosition="4" font="PlexiLight; 60" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,22" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%A</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1400,56" size="270,34" zPosition="4" font="PlexiLight; 23" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ClockToText">Format:%d. %B</convert>
+    </widget>
+    <eLabel position="30,770" size="6,280" zPosition="1" backgroundColor="#00e8860e" />
+    <eLabel position="280,965" size="1570,2" zPosition="3" backgroundColor="#0050606a" />
+    <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="PlexiLight; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
+    <widget source="session.CurrentService" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="280,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="945,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Length</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="1610,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+      <convert type="ServicePosition">Remaining</convert>
+    </widget>
+    <widget name="poster" position="54,776" size="195,268" zPosition="49" alphatest="blend" transparent="1" />
+    <widget name="endingTime" position="1470,786" size="380,50" zPosition="5" font="PlexiLight; 28" foregroundColor="bernstein" backgroundColor="background" transparent="1" halign="right" valign="center" noWrap="1" />
+    <widget name="shortDescription" position="280,840" size="1570,114" zPosition="5" font="PlexiLight; 26" foregroundColor="grey" backgroundColor="background" transparent="1" />
+    <widget name="bufferslider" position="280,1034" size="500,8" zPosition="10" transparent="1" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/progress.svg" />
+  </screen>
+
+</skin>
