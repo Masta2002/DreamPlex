@@ -147,15 +147,16 @@ class TestTheScreens(_Case):
 		skin = mock.Mock(value="default")
 		with mock.patch.object(config.plugins.dreamplex, "skin", skin, create=True), mock.patch.object(about, "getSkinResolution", lambda: "FHD"), mock.patch.object(about, "getSkinAuthors", lambda: "someone"):
 			left = screen.getLeftText()
-		self.pms.add_xml("/identity", '<MediaContainer version="1.43.6"/>')
+		self.pms.add_xml("/identity", '<MediaContainer version="1.43.6-abc"/>')
 		self.pms.add_xml("/library/sections", "<MediaContainer/>")
 		right = screen.getRightText([self.server()], self.folders)
 		self.assertIn("default FHD (someone)", left)
 		self.assertIn("1.26.9", left)
-		for text in ("Home", "1.43.6", "local network", "signed in", screen.REPOSITORY):
+		for text in ("  Home: Plex 1.43.6\n", "local network, signed in", screen.REPOSITORY):
 			self.assertIn(text, right)
 		self.assertNotIn(TOKEN, right)
 		self.assertLessEqual(len(left.split("\n")), 13)
+		self.assertLessEqual(len(screen.getRightText([self.server()] * 4, self.folders).split("\n")), 18)  # the smallest place of a skin
 
 
 class TestTheInstallation(unittest.TestCase):

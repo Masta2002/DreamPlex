@@ -131,18 +131,23 @@ class SystemInfo:
 			error = str(e)
 		return isReachable, isSignedIn, error
 
-	def getServerLines(self, server):
+	def getServerText(self, server):
+		"""@return: two lines: name, kind and version, then where it is and whether it lets us in"""
+		program = "Plex"
 		if server["host"] is None:
 			isReachable, isSignedIn, error = self.askPlexTv(server["token"])
-			lines = [(_("Connection"), "plex.tv")]
+			place = "plex.tv"
 		else:
 			version, isSignedIn, error = self.askServer(server)
 			isReachable = bool(version)
-			lines = [(_("Version"), version)] if version else []
+			if version:  # that of Plex has the number of the build at the end, the others bring their name
+				program = version if server.get("settings") else f"Plex {version.partition('-')[0]}"
+			elif server.get("settings"):
+				program = libraries.NAMES[server["settings"].serverKind.value]
 			# a name says nothing about where the server is
-			lines.append((_("Connection"), {True: _("local network"), False: _("internet")}.get(isAtHome(server["host"]), server["host"])))
+			place = {True: _("local network"), False: _("internet")}.get(isAtHome(server["host"]), server["host"])
 		state = _("signed in") if isSignedIn else _("sign-in refused") if isReachable else _("not reachable")
-		return lines + [(_("State"), state)]
+		return f"  {server['name']}: {program}\n      {place}, {state}"
 
 	def getStorage(self, folders):
 		files = StoredFiles(folders["media"], folders["cache"]).getFiles()
