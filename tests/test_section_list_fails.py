@@ -4,11 +4,10 @@
 getAllSections() gave ([], {}) when there was nothing to list: the pair the
 view loaders give, which is not what its callers take. A pair counts as true,
 so the server menu put it on the screen as if it were a list of two rows, the
-first of them an empty list. The images from 7.2 on rebuild it as rows, and the
-listbox reads the first field of a row without asking whether there is one.
-Seen on an SF8008 on 2026-12-17: entering a server that answers 401 took the
-whole of enigma2 down on OpenATV 7.6.0, and so did a plex.tv that does not
-answer on 7.6.0 and 8.0.1. 6.4 hands the pair over as it is, and the screen
+first of them an empty list. The images from 7.2 on hand it to the listbox as
+it is, and the listbox reads the first field of a row without asking whether
+there is one. Seen on an SF8008 with OpenATV 7.6.0 on 2026-12-17: entering a
+server that answers 401 took the whole of enigma2 down. With 6.4 the screen
 stayed empty, without a word.
 
 Behind the message the menu is empty, and the remote still works on it: the
@@ -99,7 +98,7 @@ class _Menu(server_menu.DPS_ServerMenu):
 
 	def __init__(self, plex, horizontal):
 		self.widgets, self.session, self.closed = {"menu": _List()}, _Session(), False
-		self.plexInstance = plex
+		self.plexInstance, self.g_serverConfig = plex, plex.g_serverConfig
 		self.g_horizontal_menu = horizontal
 		if horizontal:
 			self.setHorMenuElements(depth=2)
@@ -120,6 +119,9 @@ class _Menu(server_menu.DPS_ServerMenu):
 
 	stopBusy = startBusy
 
+	def setTitle(self, title):
+		pass
+
 	def close(self, *args):
 		self.closed = True
 
@@ -137,7 +139,7 @@ class _Menu(server_menu.DPS_ServerMenu):
 		return [row[0] for row in self["menu"].list]
 
 
-def _run_at_once(work, onDone):
+def _run_at_once(work, onDone, screen=None):
 	"""runInThread() without the thread. Only what fails in work() is handed
 	over as an error: what fails on the screen fails the test."""
 	try:

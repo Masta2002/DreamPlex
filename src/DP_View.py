@@ -284,6 +284,13 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 
 		self["rated"] = MultiPixmap()
 
+		# rotating busy spinner + caption, shown while the library loads in
+		# the background (see startBusy/stopBusy in DPH_ScreenHelper)
+		self["busy"] = MultiPixmap()
+		self["busy"].hide()
+		self["busyText"] = Label()
+		self["busyText"].hide()
+
 		self["title"] = Label()
 		self["grandparentTitle"] = Label()
 
@@ -425,6 +432,9 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		else:
 			# we need this as dummy
 			self["stillPicture"] = Label()
+
+		# stop the busy spinner timer if the screen is closed mid-load
+		self.onClose.append(self.stopBusy)
 
 		# on layout finish we have to do some stuff
 		self.onLayoutFinish.append(self.setPara)
@@ -576,7 +586,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 				count, options, extraServer = mediaOptions
 				self.selectMedia(count, options, extraServer)
 
-			runInThread(work, onDone)
+			runInThread(work, onDone, screen=self)
 
 		elif self.serverConfig.loadExtraData.value == "2":
 			try:
@@ -712,7 +722,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 			# callback gets the row's dict, not its index: by the time the answer
 			# arrives a letter filter may have changed which row sits there.
 			runInThread(lambda: plexInstance.getMoviesFromSection(url),
-					lambda result, error: self.applyRefreshedViewState(entryData, result, error))
+					lambda result, error: self.applyRefreshedViewState(entryData, result, error), screen=self)
 
 		except Exception as e:
 			printl("could not refresh entry view state: " + str(e), self, "W")
@@ -1821,7 +1831,22 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		forceUpdate = self.forceUpdate
 		self.forceUpdate = False
 
-		runInThread(lambda: self.loadLibrary(entryData, forceUpdate), self.onLibraryLoaded)
+		# tell the user we are working. With a spinner (skins that ship it)
+		# the caption goes under the spinner; without one, fall back to a hint
+		# on the item counter so external skins still say something
+		if self.getBusyWidget() is None:
+			try:
+				self["total"].setText(_("Loading..."))
+			except Exception:
+				pass
+		else:
+			try:
+				self["busyText"].setText(_("Loading..."))
+			except Exception:
+				pass
+		self.startBusy()
+
+		runInThread(lambda: self.loadLibrary(entryData, forceUpdate), self.onLibraryLoaded, screen=self)
 
 		printl("", self, "C")
 
@@ -1830,6 +1855,10 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 	#===========================================================================
 	def onLibraryLoaded(self, libraryDataArr, error):
 		printl("", self, "S")
+
+		# the background request is done: drop the busy spinner (updateList
+		# below overwrites the "Loading..." hint with the real counter)
+		self.stopBusy()
 
 		if error is not None:
 			printl("error while loading library: " + str(error), self, "E")
@@ -2610,7 +2639,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 					printl("delete failed: " + str(error), self, "E")
 				self.getViewListData()
 
-			runInThread(lambda url=self.deleteUrl: Singleton().getPlexInstance().doRequest(url), onDeleted)
+			runInThread(lambda url=self.deleteUrl: Singleton().getPlexInstance().doRequest(url), onDeleted, screen=self)
 		else:
 			self.session.open(MessageBox, _("Deleting aborted!"), MessageBox.TYPE_INFO)
 
@@ -3401,7 +3430,7 @@ class DP_View(DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter)
 		printl("", self, "S")
 
 		# rating is 0-10; the ProgressBar range is 0-100. Multiply before the
-		# int() so e.g. 5.5 shows 2.75 stars instead of being truncated to 5.
+		# int() so e.g. 5.5 shows 2.75 stars instead of being truncated to 5.0.
 		popularity = getRatingValue(self.details)
 		self["rating_stars"].setValue(int(popularity * 10))
 		self["rating_stars"].show()

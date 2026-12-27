@@ -455,6 +455,7 @@ class TestRatingValue(unittest.TestCase):
 
 	def test_falls_back_past_zero_critic_rating(self):
 		from src.__common__ import getRatingValue
+		# a "0.0" critic score must not win over a real audience score
 		self.assertEqual(getRatingValue({"rating": "0.0", "audienceRating": "6.4"}), 6.4)
 
 	def test_user_rating_is_last_resort(self):

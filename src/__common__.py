@@ -69,7 +69,7 @@ except ImportError:
 #===============================================================================
 # CONSTANTS
 #===============================================================================
-version = "2.3.0"
+version = "2.3.28"
 boxResoltion = None
 skinAuthors = ""
 skinResolution = "HD"
@@ -172,7 +172,20 @@ def printl2(string, parent=None, dmode="U", obfuscate=False, steps=4):
 #===============================================================================
 
 
-def runInThread(work, onDone):
+def isScreenClosed(screen):
+	"""
+	True once enigma2 has closed a screen: Screen.doClose() takes its session
+	away, destroys its elements and empties its __dict__, so it is left with
+	what its class defines and no more.
+	"""
+	return getattr(screen, "session", None) is None
+
+#===============================================================================
+#
+#===============================================================================
+
+
+def runInThread(work, onDone, screen=None):
 	"""
 	Run a blocking call (network I/O) in a worker thread and deliver the
 	result back on the enigma2 main loop.
@@ -186,15 +199,23 @@ def runInThread(work, onDone):
 
 	@param work: callable executed in the worker thread
 	@param onDone: callable(result, error) executed on the main loop
+	@param screen: the screen that asks. EXIT works while the answer is on its
+		way, and onDone is not called for a screen that was closed meanwhile
 	"""
 	printl2("", "__common__::runInThread", "S")
+
+	def deliver(result, error):
+		if screen is not None and isScreenClosed(screen):
+			printl2("the screen was closed meanwhile, its answer is dropped (error: " + str(error) + ")", "__common__::runInThread", "D")
+			return
+		onDone(result, error)
 
 	if reactor is None:
 		# no reactor (offline tests): stay synchronous
 		try:
-			onDone(work(), None)
+			deliver(work(), None)
 		except Exception as e:
-			onDone(None, e)
+			deliver(None, e)
 
 		printl2("", "__common__::runInThread", "C")
 		return
@@ -206,13 +227,28 @@ def runInThread(work, onDone):
 			result, error = None, e
 
 		# hop back onto the main loop before touching any GUI state
-		reactor.callFromThread(onDone, result, error)
+		reactor.callFromThread(deliver, result, error)
 
 	thread = threading.Thread(target=worker)
 	thread.daemon = True
 	thread.start()
 
 	printl2("", "__common__::runInThread", "C")
+
+#===============================================================================
+#
+#===============================================================================
+
+
+def callOnMainLoop(function, *args):
+	"""
+	From a worker thread: have this done on the enigma2 main loop. It is done
+	before the onDone of the runInThread() that the thread belongs to.
+	"""
+	if reactor is None:  # no reactor (offline tests), no other thread
+		function(*args)
+	else:
+		reactor.callFromThread(function, *args)
 
 #===============================================================================
 #
@@ -520,7 +556,7 @@ def testPlexConnectivity(ip, port):
 
 		printl2("", "__common__::testPlexConnectivity", "C")
 		return True
-	except (socket.error, OverflowError) as e:  # OverflowError: a port past 65535, and the settings take up to 65555
+	except (socket.error, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
 		printl2("Strange error creating socket: %s" % e, "__common__::testPlexConnectivity", "E")
 		sock.close()
 

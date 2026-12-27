@@ -50,6 +50,7 @@ except:
 	from urlparse import urljoin
 
 from base64 import b64encode
+from threading import Lock
 from Components.config import config
 from random import seed
 from Tools.Directories import fileExists, copyfile
@@ -57,7 +58,7 @@ from Tools.Directories import fileExists, copyfile
 from Screens.Screen import Screen
 
 from .__plugin__ import getPlugin, Plugin
-from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, encodeThat, getUUID, newPlaybackId, revokeCacheFiles, boxSupportsHdr
+from .__common__ import printl2 as printl, getXmlContent, getPlexHeader, encodeThat, getUUID, newPlaybackId, revokeCacheFiles, boxSupportsHdr, callOnMainLoop
 from . import _, defaultPluginFolderPath  # _ is translation
 
 #===============================================================================
@@ -187,6 +188,10 @@ class PlexLibrary(Screen):
 	lastHeaderForServer = None
 	lastResponse = None
 	lastError = None
+	# there is a plex.tv account and no token yet, see signIn()
+	needsSignIn = False
+	# the requests to the server go with the token of the account
+	headerIsOfAccount = False
 	fallback = ""
 	http = "http"
 
@@ -203,10 +208,14 @@ class PlexLibrary(Screen):
 		Screen.__init__(self, session)
 
 		self.g_error = False
+		self.signInLock = Lock()
 		printl("running on " + str(sys.version_info), self, "I")
 
 		# per-address cache of section uuid -> numeric section id
 		self.g_sectionKeyMaps = {}
+
+		# from the same answer: section uuid -> what its server stamps it with
+		self.g_sectionStamps = {}
 
 		# version (mediaIndex) chosen in the playback dialog, consumed by
 		# transcode() so the universal transcoder serves the right file
@@ -419,9 +428,16 @@ class PlexLibrary(Screen):
 		entryData = None
 
 		self.sectionCacheLoaded = False
+		self.changedSections = []
 		if config.plugins.dreamplex.useCache.value:
 			# load section cache
 			self.loadSectionCache()
+
+			# with plex.tv the stamps of a section are those of its server, and
+			# they come in a list that is kept: it is asked for again each
+			# time, as the list of a server that is asked directly is
+			self.g_sectionKeyMaps = {}
+			self.g_sectionStamps = {}
 
 		# an error of an earlier request is not the reason if this one has none
 		self.lastError = None
@@ -479,13 +495,6 @@ class PlexLibrary(Screen):
 						if str(entryData['serverName']) != serverFilterActive:
 							continue
 
-					# set the source for the section data
-					source = "plex"
-					if config.plugins.dreamplex.useCache.value:
-						source = self.updateSectionCache(entryData)
-
-					entryData["source"] = source
-
 					# add specific data to entryData if needed
 					if self.serverConfig_connectionType == "2":  # plex.tv
 						entryData["address"] = entryData['address'] + ":" + entryData['port']
@@ -505,6 +514,15 @@ class PlexLibrary(Screen):
 					else:
 						entryData["path"] = "/library/sections/" + entryData.get('key')
 						entryData["address"] = str(self.g_host + ":" + self.serverConfig_port)
+
+					# set the source for the section data: below the lines above,
+					# with plex.tv the stamps are asked of the server of the
+					# section, and that takes its address and its token
+					source = "plex"
+					if config.plugins.dreamplex.useCache.value:
+						source = self.updateSectionCache(entryData)
+
+					entryData["source"] = source
 
 					if not self.g_useFilterSections and entryData.get('type') != 'artist':
 						entryData["path"] += '/all'
@@ -606,6 +624,35 @@ class PlexLibrary(Screen):
 	#=============================================================================
 	#
 	#=============================================================================
+	def loadSectionsOfServer(self, address):
+		"""
+		The server's own /library/sections: the numeric id of each section and
+		what the server stamps it with, by uuid. One request per server; a
+		server that does not answer leaves both empty.
+		"""
+		printl("", self, "S")
+
+		if address not in self.g_sectionKeyMaps:
+			mapping = {}
+			stamps = {}
+			tree = self.getXmlTreeFromUrl("%s://%s/library/sections" % (self.http, address))
+			if tree is not None:
+				for directory in tree.findall("Directory"):
+					uuid = directory.get("uuid")
+					key = directory.get("key")
+					if uuid and key:
+						mapping[uuid] = key
+					if uuid:
+						stamps[uuid] = self.getStampsOfSection(directory)
+			self.g_sectionKeyMaps[address] = mapping
+			self.g_sectionStamps[address] = stamps
+			printl("section key map for %s: %s" % (address, str(mapping)), self, "D")
+
+		printl("", self, "C")
+
+	#=============================================================================
+	#
+	#=============================================================================
 	def resolveSectionPath(self, entryData):
 		"""
 		Old plex.tv answers carried path="/library/sections/<numeric id>".
@@ -623,18 +670,7 @@ class PlexLibrary(Screen):
 			return path
 
 		address = str(entryData["address"])
-
-		if address not in self.g_sectionKeyMaps:
-			mapping = {}
-			tree = self.getXmlTreeFromUrl("%s://%s/library/sections" % (self.http, address))
-			if tree is not None:
-				for directory in tree.findall("Directory"):
-					uuid = directory.get("uuid")
-					key = directory.get("key")
-					if uuid and key:
-						mapping[uuid] = key
-			self.g_sectionKeyMaps[address] = mapping
-			printl("section key map for %s: %s" % (address, str(mapping)), self, "D")
+		self.loadSectionsOfServer(address)
 
 		numericKey = self.g_sectionKeyMaps[address].get(entryData.get("uuid"))
 
@@ -1266,26 +1302,41 @@ class PlexLibrary(Screen):
 		self.g_myplex_password = self.g_serverConfig.myplexPassword.value
 		self.g_myplex_url = self.g_serverConfig.myplexUrl.value
 
-		if self.serverConfig_myplexToken == "":
-			printl("serverconfig: " + str(self.g_serverConfig), self, "D")
-			self.serverConfig_myplexToken = self.getNewMyPlexToken()
-
-			if self.serverConfig_myplexToken is False:
-				self.g_error = True
-
-			else:
-				self.g_serverConfig.myplexTokenUsername.value = self.g_myplex_username
-				self.g_serverConfig.myplexTokenUsername.save()
-				self.g_serverConfig.myplexToken.value = self.serverConfig_myplexToken
-				self.g_serverConfig.myplexToken.save()
-
-		else:
-			self.serverConfig_myplexToken = self.g_serverConfig.myplexToken.value
+		# signing in takes as long as plex.tv takes, and this is the main loop:
+		# the first request does it, see signIn()
+		self.needsSignIn = self.serverConfig_myplexToken == ""
 
 		printl("plex.tvUrl: " + str(self.g_myplex_url), self, "D")
 		printl("plex.tv_username: " + str(self.g_myplex_username), self, "D", True, 10)
 		printl("plex.tv_password: " + str(self.g_myplex_password), self, "D", True, 6)
 		printl("plex.tv_token: " + str(self.serverConfig_myplexToken), self, "D", True, 6)
+
+		printl("", self, "C")
+
+	#===========================================================================
+	#
+	#===========================================================================
+	def signIn(self, again=False):
+		"""
+		Sign in to plex.tv if there is no token yet. The requests do it by
+		themselves. Never on the main loop: it takes 20 seconds or more if plex.tv
+		does not answer.
+		@param again: also if plex.tv did not answer the last time
+		"""
+		printl("", self, "S")
+
+		with self.signInLock:
+			if self.needsSignIn and (again or not self.g_error):
+				self.serverConfig_myplexToken = self.getNewMyPlexToken()
+				self.g_error = self.serverConfig_myplexToken is False
+
+				# asking again is no use if plex.tv said no
+				self.needsSignIn = self.g_error and self.lastResponse is None
+
+				# not if it is the one of a Home user by now
+				if self.headerIsOfAccount:
+					self.setAccessTokenHeader(str(self.g_currentServer), self.serverConfig_myplexToken)
+					self.headerIsOfAccount = True
 
 		printl("", self, "C")
 
@@ -1298,13 +1349,22 @@ class PlexLibrary(Screen):
 		self.g_serverDict = {}
 
 		accessToken = None
+		headerIsOfAccount = False
 
 		if self.serverConfig_connectionType == "2":  # plex.tv
 			printl("Adding plex.tv as server location", self, "D")
 
 			if resolvedMyPlexAddress is not None:  # this is the case if we come from remote player
 				response = self.getSharedServerForPlexUser()
-				servers = response.findall("Server")
+				if response is False:
+					# out of reach. The token that a screen got for this
+					# address will do: the table is shared, and what is stored
+					# below would erase it. With none we go on without, as the
+					# server may not ask for one at home
+					accessToken = self.get_rawTokenForServer(str(resolvedMyPlexAddress))
+					servers = []
+				else:
+					servers = response.findall("Server")
 				for server in servers:
 					serverMachineIdentifier = server.get("machineIdentifier")
 					if machineIdentifier == serverMachineIdentifier:
@@ -1353,9 +1413,11 @@ class PlexLibrary(Screen):
 					# this is the normal owner token
 					#self.g_myplex_accessTokenDict[str(self.g_currentServer)] = self.serverConfig_myplexToken
 					accessToken = self.serverConfig_myplexToken
+					headerIsOfAccount = True
 
 		# now we genereate and store all headers that are needed
 		self.setAccessTokenHeader(address=str(self.g_currentServer), accessToken=accessToken)
+		self.headerIsOfAccount = headerIsOfAccount
 
 		printl("DreamPlex -> serverList is " + str(self.g_serverDict), self, "D")
 		printl("", self, "C")
@@ -1374,6 +1436,8 @@ class PlexLibrary(Screen):
 	#===========================================================================
 	def setAccessTokenHeader(self, address, accessToken, serverVersion=None):
 		printl("", self, "S")
+
+		self.headerIsOfAccount = False
 
 		#if address not in self.g_myplex_accessTokenDict:
 		self.g_myplex_accessTokenDict[address] = {}
@@ -1444,9 +1508,31 @@ class PlexLibrary(Screen):
 	def saveSectionCache(self):
 		printl("", self, "S")
 
+		# the new stamp of a section is saved here, on entering the server and
+		# before any of its lists is asked for: a list saved under the stamp
+		# before would be read from then on as if it were of this one
+		for myUuid in self.changedSections:
+			self.forgetSectionLists(myUuid)
+
 		fd = open(self.sectionCache, "wb")
 		pickle.dump(self.g_sectionCache, fd, 2)  # pickle.HIGHEST_PROTOCOL
 		fd.close()
+
+		printl("", self, "C")
+
+	#=============================================================================
+	#
+	#=============================================================================
+	def forgetSectionLists(self, myUuid):
+		printl("", self, "S")
+
+		folder = config.plugins.dreamplex.cachefolderpath.value
+		try:
+			for name in os.listdir(folder):
+				if name.startswith(str(myUuid) + "_") and name.endswith(".cache"):
+					os.remove(os.path.join(folder, name))
+		except Exception as e:
+			printl("could not remove the saved lists of " + str(myUuid) + ": " + str(e), self, "D")
 
 		printl("", self, "C")
 
@@ -1458,40 +1544,96 @@ class PlexLibrary(Screen):
 
 		myUuid = entryData.get('uuid', 'Unknown')
 		updatedAt = entryData.get('updatedAt', 'Unknown')
+		stamp = self.getSectionStamp(entryData)
 		printl("uuid: " + str(myUuid), self, "D")
 		printl("updatedAt: " + str(updatedAt), self, "D")
+		printl("stamp: " + str(stamp), self, "D")
 		source = "plex"
 
+		# 'updatedAt' is saved as it always was: it is all that a version up to
+		# 2.3.28 reads, with int(). Such a version saved no 'stamp', so its
+		# sections count as changed the first time: their lists can be old
 		try:
 			if not self.sectionCacheLoaded:
 				printl("adding data to section cache  ...", self, "D")
-				self.g_sectionCache[myUuid] = {'updatedAt': updatedAt}
+				self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
 				self.g_sectionCache[myUuid]["source"] = "plex"
+				self.changedSections.append(myUuid)
 
-			elif self.sectionCacheLoaded and myUuid != "Unknown" and updatedAt != "Unknown":
+			elif self.sectionCacheLoaded and myUuid != "Unknown" and stamp is not None:
 				printl("searching in cache ...", self, "D")
 
 				# check if uuid is in dict
 				if myUuid in self.g_sectionCache:
-					if int(self.g_sectionCache[myUuid].get("updatedAt")) == int(updatedAt):
+					if self.g_sectionCache[myUuid].get("stamp") == stamp:
 						printl("unchanged data, using cache data ...", self, "D")
 						self.g_sectionCache[myUuid]["source"] = "cache"
 					else:
 						printl("updating existing uuid in cache ...", self, "D")
-						self.g_sectionCache[myUuid] = {'updatedAt': updatedAt}
+						self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
 						self.g_sectionCache[myUuid]["source"] = "plex"
+						self.changedSections.append(myUuid)
 				else:
 					printl("new uuid found, updating cache ...", self, "D")
-					self.g_sectionCache[myUuid] = {'updatedAt': updatedAt}
+					self.g_sectionCache[myUuid] = {'updatedAt': updatedAt, 'stamp': stamp}
 					self.g_sectionCache[myUuid]["source"] = "plex"
+					self.changedSections.append(myUuid)
 			else:
-				printl("uuid or updateAt are unknown", self, "D")
+				printl("uuid or stamp are unknown", self, "D")
+				# whether the section changed cannot be told: its lists are
+				# asked for this time. What is saved of it stays as it is
+				if myUuid in self.g_sectionCache:
+					self.g_sectionCache[myUuid]["source"] = "plex"
 		except Exception as e:
 			printl("something went wrong with section cache", self, "D")
 			printl("error: " + str(e), self, "D")
 
 		printl("", self, "C")
 		return source
+
+	#=============================================================================
+	#
+	#=============================================================================
+	def getStampsOfSection(self, section):
+		"""
+		What a server says of when a section changed, as one text, and None if
+		it says nothing. "updatedAt" alone does not tell: a server read in
+		2026-12 had sections with an "updatedAt" of the year before and titles
+		added that morning. It had moved "scannedAt", with each scan, and
+		"contentChangedAt". Whichever of the three moves, the section is taken
+		as changed: a scan that finds nothing new is one more request.
+		"""
+		stamps = [section.get(name) for name in ("updatedAt", "scannedAt", "contentChangedAt")]
+		if stamps == [None, None, None]:
+			return None
+
+		return "/".join([str(stamp) for stamp in stamps])
+
+	#=============================================================================
+	#
+	#=============================================================================
+	def getSectionStamp(self, entryData):
+		"""
+		The stamp a section is compared by, None if it is not known.
+
+		plex.tv gives a section one "updatedAt", its own, and on the day it
+		was read it had not moved with the titles of that morning either:
+		there the stamps are those of the server of the section. plex.tv's is
+		not one of them: read again the day after, it was the "scannedAt" of
+		the server, come some hours after the scan. Beside them it would ask
+		for the lists a second time, for a scan already asked for.
+		"""
+		printl("", self, "S")
+
+		if self.serverConfig_connectionType == "2":  # plex.tv
+			address = str(entryData.get("address"))
+			self.loadSectionsOfServer(address)
+			stamp = self.g_sectionStamps.get(address, {}).get(entryData.get("uuid"))
+		else:
+			stamp = self.getStampsOfSection(entryData)
+
+		printl("", self, "C")
+		return stamp
 
 	#=============================================================================
 	#
@@ -1517,10 +1659,10 @@ class PlexLibrary(Screen):
 	#===============================================================================
 	#
 	#===============================================================================
-	def getSharedServerForPlexUser(self):
+	def getSharedServerForPlexUser(self, token=None):
 		printl("", self, "S")
 
-		xmlResponse = self.getXmlTreeFromPlex('/pms/servers')
+		xmlResponse = self.getXmlTreeFromPlex('/pms/servers', token=token)
 
 		printl("", self, "C")
 		return xmlResponse
@@ -1550,11 +1692,15 @@ class PlexLibrary(Screen):
 	#===============================================================================
 	#
 	#===============================================================================
-	def getPlexUserTokenForLocalServerAuthentication(self, ipInConfig):
+	def getPlexUserTokenForLocalServerAuthentication(self, ipInConfig, token=None):
 		printl("", self, "S")
 
 		printl("ipInConfig = " + str(ipInConfig), self, "D")
-		xmlResponse = self.getSharedServerForPlexUser()
+		xmlResponse = self.getSharedServerForPlexUser(token)
+
+		if xmlResponse is False:  # plex.tv out of reach, see getXmlTreeFromPlex()
+			printl("", self, "C")
+			return False
 
 		servers = xmlResponse.findall('Server')
 
@@ -1615,13 +1761,16 @@ class PlexLibrary(Screen):
 	#============================================================================
 	def getNewMyPlexToken(self):
 		"""
-		Get a new plex.tv Token from plex.tv API
+		Get a new plex.tv Token from plex.tv API. Never on the main loop, see
+		signIn()
 		@input: nothing
-		@return: plex.tv token
+		@return: plex.tv token, or False. Then lastResponse is what plex.tv said,
+			and None if nobody answered: lastError tells why
 		"""
 		printl("", self, "S")
 
 		printl("Getting new token", self, "I")
+		self.lastResponse = None
 
 		# `(user or password) == ""` only caught an empty USERNAME: with a user
 		# set and no password it evaluated the username, so we went on to send
@@ -1650,7 +1799,7 @@ class PlexLibrary(Screen):
 			conn.request(url="/users/sign_in.xml", method="POST", headers=myplex_header)
 			data = conn.getresponse()
 			response = data.read()
-		except (ssl.SSLError, socket.error) as e:
+		except Exception as e:
 			self.lastError = _("Could not reach plex.tv:\n%s") % str(e)
 			printl("plex.tv sign_in failed: " + str(e), self, "W")
 			printl("", self, "C")
@@ -1677,17 +1826,32 @@ class PlexLibrary(Screen):
 		else:
 			self.serverConfig_myplexToken = token
 			self.serverConfig_myplexId = myId
-			self.g_serverConfig.myplexTokenUsername.value = self.g_myplex_username
-			self.g_serverConfig.myplexTokenUsername.save()
-			self.g_serverConfig.myplexToken.value = self.serverConfig_myplexToken
-			self.g_serverConfig.myplexToken.save()
-			self.g_serverConfig.myplexId.value = self.serverConfig_myplexId
-			self.g_serverConfig.myplexId.save()
+			callOnMainLoop(self.storeMyPlexToken, token, myId)
 
 		printl("token: " + token, self, "D", True, 8)
 		printl("id: " + str(myId), self, "D")
 		printl("", self, "C")
 		return token
+
+	#============================================================================
+	#
+	#============================================================================
+	def storeMyPlexToken(self, token, myId):
+		printl("", self, "S")
+
+		settings = self.g_serverConfig
+
+		# the settings can change while plex.tv answers, or go back to what they
+		# were: the token of one account is not stored with the user of another
+		if (settings.myplexUsername.value, settings.myplexPassword.value) == (self.g_myplex_username, self.g_myplex_password):
+			settings.myplexTokenUsername.value = self.g_myplex_username
+			settings.myplexTokenUsername.save()
+			settings.myplexToken.value = token
+			settings.myplexToken.save()
+			settings.myplexId.value = myId
+			settings.myplexId.save()
+
+		printl("", self, "C")
 
 	#============================================================================
 	#
@@ -1704,6 +1868,9 @@ class PlexLibrary(Screen):
 	def doRequest(self, url, myType="GET", extraHeaders=None):
 		printl("", self, "S")
 		printl("url: " + str(url), self, "D")
+
+		# whatever comes of it: the server may not ask for a token at home
+		self.signIn()
 
 		currentUrl = url
 		redirectsLeft = 3
@@ -2877,19 +3044,28 @@ class PlexLibrary(Screen):
 	#===============================================================================
 	#
 	#===============================================================================
-	def getXmlTreeFromPlex(self, url, requestType="GET"):
+	def getXmlTreeFromPlex(self, url, requestType="GET", token=None):
 		"""
 		Connect to the my.plexapp.com service and get an XML pages
 		A seperate function is required as interfacing into plex.tv
 		is slightly different than getting a standard URL
 		@input: url to get, whether we need a new token, whether to display on screen err
+		@param token: ask as the user of this token and not as the current one
 		@return: an xml page as string or false
 		"""
 		printl("", self, "S")
 		printl("url = " + PLEXTV_SERVER + url, self, "D")
-		#
+
+		if token is None:
+			self.signIn(again=True)
+
+			if self.needsSignIn:
+				# nobody answered, and there is nothing to ask without a token
+				printl("", self, "C")
+				return False
+
 		myplex_header = getPlexHeader(self.g_sessionID)
-		myplex_header['X-Plex-Token'] = str(self.serverConfig_myplexToken)
+		myplex_header['X-Plex-Token'] = str(self.serverConfig_myplexToken if token is None else token)
 
 		# talking to plex.tv over HTTPS can fail or be flaky: plex.tv is a
 		# round-robin of AWS IPs and some may be unreachable from a given

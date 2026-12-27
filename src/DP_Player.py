@@ -395,6 +395,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.setPoster()
 
+		# resolving the media options and building the player data are two
+		# network round trips; hint that we are working until setPlayerData
+		# replaces this with the real title
+		try:
+			self["mediaTitle"].setText(_("Loading..."))
+		except Exception:
+			pass
+
 		# asking the server for the media options is a network round trip:
 		# keep it off the enigma2 main loop so the GUI cannot freeze
 		def work():
@@ -407,7 +415,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			plex.setPlaybackType(str(self.playbackMode))
 			return plex.getMediaOptionsToPlay(self.media_id, server, False, myType=selection[1]['tagType'])
 
-		runInThread(work, self.onMediaOptionsReady)
+		runInThread(work, self.onMediaOptionsReady, screen=self)
 
 		printl("", self, "C")
 
@@ -510,7 +518,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		def work():
 			return Singleton().getPlexInstance().playLibraryMedia(self.media_id, mediaFileUrl, isExtraData=isExtraData)
 
-		runInThread(work, self.onPlayerDataReady)
+		runInThread(work, self.onPlayerDataReady, screen=self)
 
 		printl("", self, "C")
 

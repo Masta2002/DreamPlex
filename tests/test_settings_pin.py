@@ -5,8 +5,8 @@
 empty. EXIT on that question left the screen open, and left or right, which
 rebuild the list, then brought up every setting, to be read, changed and saved:
 the plex.tv token and the protection itself among them. OK with nothing typed
-ended in an exception instead. Both seen on a receiver (OpenATV 7.6.0,
-2026-12-17).
+ended in an exception instead. Both read in the code, on 2026-12-17; neither
+was seen on a receiver.
 
 What the images hand over is read from their own InputBox (6.4, 7.2 and 7.6):
 None on EXIT, the text as it is on OK.

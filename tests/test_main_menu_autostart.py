@@ -5,8 +5,8 @@ Seen on a receiver by the DreamFin fork, which shares this menu (2026-12-15):
 with a server whose "autostart" is on, going into System and back out with
 EXIT armed the automatic entry again. The next OK on the main menu then
 opened that server, whatever the cursor was on - System, About, another
-server. The code here was the same, and so was what a receiver did with this
-plugin (OpenATV 7.6.0, 2026-12-16).
+server. The code here was the same; it was not seen on a receiver with this
+plugin.
 
 DP_MainMenu cannot be imported offline (it pulls half of enigma2's Screens),
 so these tests compile the real methods out of the source and run them on a

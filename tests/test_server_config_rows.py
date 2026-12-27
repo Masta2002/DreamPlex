@@ -6,8 +6,8 @@ Lan, the name of a server reached by DNS, the quality of a transcoded playback.
 Left and right rebuilt the list; OK did not. Seen on a receiver by the DreamFin
 fork, which shares this screen (OpenATV 7.6.0, 2026-12-17): OK on "Use Wake on
 Lan" flipped the value and left the rows of the old one, until left or right
-was pressed. The code here was the same, and so was what a receiver did with
-this plugin (7.6.0, the same day).
+was pressed. The code here was the same; it was not seen on a receiver with
+this plugin.
 
 What the images do on OK, as that fork read it in their ConfigList: in 7.6.0 a
 yes/no is flipped and a choice is picked from a menu, and the one thing called
