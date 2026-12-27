@@ -30,7 +30,7 @@ from xml.sax.saxutils import escape
 from Components.config import config
 
 from . import _
-from .__common__ import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
+from .DPH_Common import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
 
 
 class RemoteHandler(BaseHTTPRequestHandler):

@@ -24,7 +24,7 @@ from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from re import search
 from xml.sax.saxutils import quoteattr
 
-from .__common__ import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
+from .DPH_Common import fireAndForget, getPlexHeaders, getUUID, getXMLHeader, printl2 as printl
 
 
 class SubscriptionManager:

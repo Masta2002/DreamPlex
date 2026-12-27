@@ -34,7 +34,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import printl2 as printl, runInThread
+from .DPH_Common import printl2 as printl, runInThread
 from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
 from .DP_NewTitles import newTitles

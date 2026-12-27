@@ -21,7 +21,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from . import _
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DPH_Singleton import Singleton
 
 # only shown with "show 'Details'"

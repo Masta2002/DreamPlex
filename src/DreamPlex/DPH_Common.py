@@ -155,7 +155,7 @@ def runInThread(work, onDone, screen=None):
 
 	def deliver(result, error):
 		if screen is not None and isScreenClosed(screen):
-			printl2(f"the screen was closed meanwhile, its answer is dropped (error: {error})", "__common__::runInThread", "D")
+			printl2(f"the screen was closed meanwhile, its answer is dropped (error: {error})", "DPH_Common::runInThread", "D")
 			return
 		onDone(result, error)
 
@@ -205,7 +205,7 @@ def downloadToFile(url, target, headers=None, onDone=None, screen=None, inThread
 
 	def deliver(result, error):
 		if error is not None:
-			printl2(f"download failed: {error}", "__common__::downloadToFile", "W")
+			printl2(f"download failed: {error}", "DPH_Common::downloadToFile", "W")
 		if onDone is not None:
 			onDone(target, error)
 
@@ -238,7 +238,7 @@ def fireAndForget(work):
 	"""
 	def onDone(result, error):
 		if error is not None:
-			printl2(f"background request failed: {error}", "__common__::fireAndForget", "W")
+			printl2(f"background request failed: {error}", "DPH_Common::fireAndForget", "W")
 
 	runInThread(work, onDone)
 
@@ -337,7 +337,7 @@ class SessionReports:
 			# no thread to be had: the queue keeps what it has, and the next
 			# report handed in tries again
 			self._working = False
-			printl2(f"no worker for the session reports: {e}", "__common__::SessionReports", "W")
+			printl2(f"no worker for the session reports: {e}", "DPH_Common::SessionReports", "W")
 
 	def _work(self):
 		while True:
@@ -353,7 +353,7 @@ class SessionReports:
 			try:
 				work()
 			except Exception as e:
-				printl2(f"session report failed: {e}", "__common__::SessionReports", "W")
+				printl2(f"session report failed: {e}", "DPH_Common::SessionReports", "W")
 
 
 sessionReports = SessionReports()
@@ -389,7 +389,7 @@ def revokeCacheFiles():
 		try:
 			unlink(filename)
 		except OSError as e:
-			printl2(f"{filename} can not be deleted: {e}", "__common__::revokeCacheFiles", "E")
+			printl2(f"{filename} can not be deleted: {e}", "DPH_Common::revokeCacheFiles", "E")
 
 
 class LogFile:
@@ -483,8 +483,8 @@ def testPlexConnectivity(ip, port):
 
 	sock = socket()
 
-	printl2(f"IP => {ip}", "__common__::testPlexConnectivity", "I")
-	printl2(f"PORT => {port}", "__common__::testPlexConnectivity", "I")
+	printl2(f"IP => {ip}", "DPH_Common::testPlexConnectivity", "I")
+	printl2(f"PORT => {port}", "DPH_Common::testPlexConnectivity", "I")
 
 	try:
 		sock.settimeout(5)
@@ -493,7 +493,7 @@ def testPlexConnectivity(ip, port):
 
 		return True
 	except (OSError, OverflowError) as e:  # OverflowError: a port past 65535, which the settings took up to 2.3.28 and is still loaded from there
-		printl2(f"Strange error creating socket: {e}", "__common__::testPlexConnectivity", "E")
+		printl2(f"Strange error creating socket: {e}", "DPH_Common::testPlexConnectivity", "E")
 		sock.close()
 
 		return False
@@ -507,29 +507,29 @@ def registerPlexFonts():
 	@return none
 	"""
 
-	printl2("adding fonts", "__common__::registerPlexFonts", "D")
+	printl2("adding fonts", "DPH_Common::registerPlexFonts", "D")
 
 	tree = Singleton().getSkinParamsInstance()
 
 	for font in tree.findall('font'):
 		path = str(font.get('path'))
-		printl2(f"path: {font.get('path')}", "__common__::registerPlexFonts", "D")
+		printl2(f"path: {font.get('path')}", "DPH_Common::registerPlexFonts", "D")
 
 		size = int(font.get('size'))
-		printl2(f"size: {font.get('size')}", "__common__::registerPlexFonts", "D")
+		printl2(f"size: {font.get('size')}", "DPH_Common::registerPlexFonts", "D")
 
 		name = str(font.get('name'))
-		printl2(f"name: {font.get('name')}", "__common__::registerPlexFonts", "D")
+		printl2(f"name: {font.get('name')}", "DPH_Common::registerPlexFonts", "D")
 
 		addFont(path, name, size, False)
-		printl2(f"added => {name}", "__common__::registerPlexFonts", "D")
+		printl2(f"added => {name}", "DPH_Common::registerPlexFonts", "D")
 
 
 def getBoxResolution():
 	"""Asked each time: openATV can change its skin, and with it the size, without a restart."""
 	width = getDesktop(0).size().width()
 	resolution = "WQHD" if width >= 2560 else "FHD" if width >= 1920 else "HD"
-	printl2(f"resolution => {resolution}", "__common__::getBoxResolution", "D")
+	printl2(f"resolution => {resolution}", "DPH_Common::getBoxResolution", "D")
 
 	return resolution
 
@@ -701,17 +701,17 @@ def checkDirectory(directory):
 	@param directory: e.g. /media/hdd/
 	@return: none
 	"""
-	printl2(f"checking ... {directory}", "__common__::checkDirectory", "D")
+	printl2(f"checking ... {directory}", "DPH_Common::checkDirectory", "D")
 
 	try:
 		if not exists(directory):
 			makedirs(directory)
-			printl2("directory not found ... added", "__common__::checkDirectory", "D")
+			printl2("directory not found ... added", "DPH_Common::checkDirectory", "D")
 		else:
-			printl2("directory found ... nothing to do", "__common__::checkDirectory", "D")
+			printl2("directory found ... nothing to do", "DPH_Common::checkDirectory", "D")
 
 	except Exception as ex:
-		printl2(f"Exception({type(ex)}): {ex}", "__common__::checkDirectory", "E")
+		printl2(f"Exception({type(ex)}): {ex}", "DPH_Common::checkDirectory", "E")
 
 
 def getBoxInformation():
@@ -820,7 +820,7 @@ def checkXmlFile(location):
 			with open(location, "w", encoding="utf-8") as writefile:
 				writefile.write("<xml></xml>")
 		except OSError as e:
-			printl2(f"{location} can not be written: {e}", "__common__::checkXmlFile", "E")
+			printl2(f"{location} can not be written: {e}", "DPH_Common::checkXmlFile", "E")
 
 
 def getXmlContent(location):
@@ -977,7 +977,7 @@ def loadPicture(filename):
 			ptr = loadPNG(filename)
 	elif filename.endswith(".svg"):
 		ptr = loadSVG(filename)
-	printl2(f"filename: {filename}", "__common__::loadPicture", "D")
+	printl2(f"filename: {filename}", "DPH_Common::loadPicture", "D")
 	return ptr
 
 
@@ -988,7 +988,7 @@ def saveLiveTv(currentService):
 
 
 def getLiveTv():
-	printl2(f"liveTv: {liveTv}", "__common__::getLiveTv", "D")
+	printl2(f"liveTv: {liveTv}", "DPH_Common::getLiveTv", "D")
 
 	return liveTv
 

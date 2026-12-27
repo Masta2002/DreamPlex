@@ -30,7 +30,7 @@ from Screens.Screen import Screen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from . import _
-from .__common__ import isServiceAppInstalled, runInThread
+from .DPH_Common import isServiceAppInstalled, runInThread
 from .DP_SystemInfo import systemInfo
 
 

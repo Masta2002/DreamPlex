@@ -15,7 +15,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex.__common__ import PlaybackClock
+from DreamPlex.DPH_Common import PlaybackClock
 
 
 class FakeTime(object):

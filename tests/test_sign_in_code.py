@@ -12,7 +12,7 @@ import helpers  # noqa: E402
 helpers.setup_environment()
 
 from DreamPlex import DP_SignIn  # noqa: E402
-from DreamPlex.__common__ import getUUID  # noqa: E402
+from DreamPlex.DPH_Common import getUUID  # noqa: E402
 
 PlexTvPin = DP_SignIn.PlexTvPin
 PIN = {"id": 5, "code": "ab3d", "expiresIn": 900}

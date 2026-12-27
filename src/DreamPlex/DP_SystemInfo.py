@@ -36,7 +36,7 @@ from Components.config import config
 from Components.SystemInfo import BoxInfo
 
 from . import _
-from .__common__ import convertSize, getIpText, getSslContext, gstVideoSinkMissing, isAtHome, logFile
+from .DPH_Common import convertSize, getIpText, getSslContext, gstVideoSinkMissing, isAtHome, logFile
 from .DP_CleanUp import StoredFiles
 from .DP_Players import players
 from .DP_YouTube import youTube

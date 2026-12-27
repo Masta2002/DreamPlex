@@ -34,7 +34,7 @@ from Components.VideoWindow import VideoWindow
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
+from .DPH_Common import addNewScreen, closePlugin, getSkinHighlightedColor, getSkinNormalColor, getXmlContent, printl2 as printl, writeXmlContent
 from .DP_ViewFactory import translateValues
 from .DPH_Singleton import Singleton
 

@@ -43,8 +43,8 @@ from xml.etree import ElementTree as etree
 from Components.config import config
 
 from . import _
-from .__common__ import boxSupportsHdr, callOnMainLoop, getIpText, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printl2 as printl
-from .__plugin__ import getPlugin, Plugin
+from .DPH_Common import boxSupportsHdr, callOnMainLoop, getIpText, getPlexHeader, getSslContext, getUUID, getXmlContent, newPlaybackId, printl2 as printl
+from .DP_MenuEntries import getPlugin, Plugin
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
 from .DPH_Relay import relays

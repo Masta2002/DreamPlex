@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""What a review of DP_PlexLibrary, __common__ and DPH_WOL found, one test each."""
+"""What a review of DP_PlexLibrary, DPH_Common and DPH_WOL found, one test each."""
 import io
 import os
 import shutil
@@ -18,7 +18,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import DreamPlex.__common__ as common  # noqa: E402
+import DreamPlex.DPH_Common as common  # noqa: E402
 import DreamPlex.DP_PlexLibrary as library  # noqa: E402
 import DreamPlex.DPH_WOL as wol  # noqa: E402
 

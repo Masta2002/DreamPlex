@@ -26,7 +26,7 @@ from enigma import getDesktop
 
 from Components.config import config
 
-from .__common__ import downloadToFile, printl2 as printl, runInThread
+from .DPH_Common import downloadToFile, printl2 as printl, runInThread
 from .DP_ViewFactory import getViews
 from .DP_Wall import DPS_BannerWall, DPS_PosterWall, pictureFiles
 

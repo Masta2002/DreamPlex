@@ -30,7 +30,7 @@ try:
 except ImportError:  # only openATV has it
 	QRCode = None
 
-from .__common__ import getVersion, getSkinAuthors, getSkinResolution, runInThread
+from .DPH_Common import getVersion, getSkinAuthors, getSkinResolution, runInThread
 from .DP_SystemInfo import systemInfo
 from . import _  # _ is translation
 

@@ -20,7 +20,7 @@ helpers.setup_environment()
 import DreamPlex.DP_Display as display
 import DreamPlex.DP_NewTitles as newTitles
 import DreamPlex.DP_Wall as wall
-import DreamPlex.__common__ as common
+import DreamPlex.DPH_Common as common
 from Components.config import config
 from DreamPlex.DP_MenuLeft import menuLeft
 

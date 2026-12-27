@@ -35,7 +35,7 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import ScreenSummary
 
 from . import _
-from .__common__ import isScreenClosed, printl2 as printl
+from .DPH_Common import isScreenClosed, printl2 as printl
 
 
 class DisplayBar:

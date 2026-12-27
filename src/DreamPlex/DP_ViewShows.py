@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License
 from Components.config import config
 
 from . import _
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DP_View import DP_View
 
 

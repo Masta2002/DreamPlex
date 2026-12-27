@@ -14,7 +14,7 @@ helpers.setup_environment()
 
 from Components.config import config
 
-from DreamPlex.__common__ import isAtHome
+from DreamPlex.DPH_Common import isAtHome
 from DreamPlex.DP_Memory import LibraryMemory
 from DreamPlex.DP_PlayerExtras import WholePicture
 

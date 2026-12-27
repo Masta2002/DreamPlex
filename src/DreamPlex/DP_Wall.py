@@ -32,7 +32,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _, ngettext
-from .__common__ import downloadToFile, durationToTime, fireAndForget, runInThread
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory

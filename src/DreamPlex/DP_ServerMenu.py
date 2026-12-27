@@ -36,8 +36,8 @@ from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .__common__ import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
-from .__plugin__ import Plugin
+from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
+from .DP_MenuEntries import Plugin
 from .DP_Hero import HeroBanner
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory

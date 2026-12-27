@@ -14,7 +14,7 @@ helpers.setup_environment()
 
 import DreamPlex.DP_Hero as hero
 import DreamPlex.DP_ServerMenu as server_menu
-import DreamPlex.__common__ as common
+import DreamPlex.DPH_Common as common
 from DreamPlex.DPH_Singleton import Singleton
 
 

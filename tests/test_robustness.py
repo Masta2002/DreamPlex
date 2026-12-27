@@ -309,7 +309,7 @@ class TestRunInThread(unittest.TestCase):
 	DreamFin fork."""
 
 	def setUp(self):
-		import DreamPlex.__common__ as common
+		import DreamPlex.DPH_Common as common
 		self.common = common
 		self.addCleanup(setattr, common, "reactor", common.reactor)
 
@@ -403,7 +403,7 @@ class TestMediaChoiceName(unittest.TestCase):
 	attribute values over as unicode)."""
 
 	def test_non_ascii_file_name_yields_native_str(self):
-		from DreamPlex.__common__ import buildMediaChoiceName
+		from DreamPlex.DPH_Common import buildMediaChoiceName
 		items = (u"/library/parts/1/file.mkv",
 				u"/data/Pel·lis/La película (2024)/La película 4K.mkv",
 				u"mkv", u"2600000000", u"7200", u"4k", u"hevc", 0)
@@ -418,7 +418,7 @@ class TestMediaChoiceName(unittest.TestCase):
 			self.assertEqual(name, expected)
 
 	def test_version_prefix_and_basename(self):
-		from DreamPlex.__common__ import buildMediaChoiceName
+		from DreamPlex.DPH_Common import buildMediaChoiceName
 		items = ("/library/parts/2/file.mkv", "/data/movies/Movie.1080p.mkv",
 				"mkv", "1073741824", "5400", "1080", "h264", 1)
 
@@ -426,7 +426,7 @@ class TestMediaChoiceName(unittest.TestCase):
 				"[1080 / h264 / 1.0 GB]  Movie.1080p.mkv")
 
 	def test_no_file_name_falls_back_to_key_and_stays_str(self):
-		from DreamPlex.__common__ import buildMediaChoiceName
+		from DreamPlex.DPH_Common import buildMediaChoiceName
 		items = (u"película", None, u"mkv", u"1048576", u"61000")
 
 		name = buildMediaChoiceName(items)
@@ -444,28 +444,28 @@ class TestRatingValue(unittest.TestCase):
 	current PMS reports "audienceRating" and only rarely a critic "rating"."""
 
 	def test_audience_rating_used_when_no_critic_rating(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		self.assertEqual(getRatingValue({"audienceRating": "5.5"}), 5.5)
 
 	def test_critic_rating_is_preferred(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		self.assertEqual(getRatingValue({"rating": "7.8", "audienceRating": "5.5"}), 7.8)
 
 	def test_falls_back_past_zero_critic_rating(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		# a "0.0" critic score must not win over a real audience score
 		self.assertEqual(getRatingValue({"rating": "0.0", "audienceRating": "6.4"}), 6.4)
 
 	def test_user_rating_is_last_resort(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		self.assertEqual(getRatingValue({"userRating": "9"}), 9.0)
 
 	def test_no_score_returns_zero(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		self.assertEqual(getRatingValue({"title": "x"}), 0.0)
 
 	def test_garbage_value_is_skipped(self):
-		from DreamPlex.__common__ import getRatingValue
+		from DreamPlex.DPH_Common import getRatingValue
 		self.assertEqual(getRatingValue({"rating": "N/A", "audienceRating": "7.2"}), 7.2)
 
 

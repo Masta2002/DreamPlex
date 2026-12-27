@@ -13,7 +13,7 @@ format, and the player passed that on - sending everyone to look at the codec.
 
 DP_Player cannot be imported offline (it pulls half of enigma2's Screens), so
 these tests compile its real handlers out of the source and run them on a
-stand-in for the screen, with the real check of __common__ looking at a box
+stand-in for the screen, with the real check of DPH_Common looking at a box
 built in a temp directory. They check what the user reads. The stand-in printl
 keeps the warnings, because the handlers catch Exception: a test must not pass
 because the code under test blew up quietly.
@@ -34,7 +34,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex.__common__ import isMissingVideoSinkError  # noqa: E402
+from DreamPlex.DPH_Common import isMissingVideoSinkError  # noqa: E402
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 PLAYER = os.path.join(SRC, "DP_Player.py")

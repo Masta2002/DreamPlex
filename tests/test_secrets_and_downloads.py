@@ -16,7 +16,7 @@ import helpers  # noqa: E402
 
 helpers.setup_environment()
 
-from DreamPlex.__common__ import downloadToFile, getSslContext, maskSecrets  # noqa: E402
+from DreamPlex.DPH_Common import downloadToFile, getSslContext, maskSecrets  # noqa: E402
 
 
 class TestMaskSecrets(unittest.TestCase):

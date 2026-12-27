@@ -27,7 +27,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 import DreamPlex.DP_ServerMenu as server_menu
-import DreamPlex.__plugin__ as plugins
+import DreamPlex.DP_MenuEntries as plugins
 from DreamPlex import _
 
 Plugin = server_menu.Plugin

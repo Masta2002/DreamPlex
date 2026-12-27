@@ -22,7 +22,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .__common__ import runInThread
+from .DPH_Common import runInThread
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras

@@ -16,7 +16,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 import DreamPlex.DP_Wall as wall
-import DreamPlex.__common__ as common
+import DreamPlex.DPH_Common as common
 from DreamPlex.DPH_Singleton import Singleton
 
 VIDEO = '<Video ratingKey="%s" key="/library/metadata/%s" type="%s" title="%s" thumb="/t/%s" art="/a/%s" %s><Media id="1" videoResolution="1080" audioCodec="ac3"><Part id="2" key="/p/%s.mkv" file="/%s.mkv"/></Media></Video>'

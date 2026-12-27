@@ -38,7 +38,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _
-from .__common__ import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
+from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
 from .DP_Config import initServerEntryConfig
 from .DP_Mappings import DPS_Mappings
 from .DP_PlexLibrary import PlexLibrary

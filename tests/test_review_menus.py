@@ -18,7 +18,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-import DreamPlex.__common__ as common  # noqa: E402
+import DreamPlex.DPH_Common as common  # noqa: E402
 import DreamPlex.DP_Config as plugin_config  # noqa: E402
 import DreamPlex.DP_Mappings as mappings  # noqa: E402
 import DreamPlex.DP_PathSelector as selector  # noqa: E402

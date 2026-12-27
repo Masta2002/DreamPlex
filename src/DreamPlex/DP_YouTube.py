@@ -27,7 +27,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .__common__ import durationToTime, printl2 as printl, runInThread
+from .DPH_Common import durationToTime, printl2 as printl, runInThread
 from .DP_Players import players
 
 

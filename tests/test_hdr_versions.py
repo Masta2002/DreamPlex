@@ -30,7 +30,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex.__common__ import boxSupportsHdr, buildMediaChoiceName, edidTakesHdr  # noqa: E402
+from DreamPlex.DPH_Common import boxSupportsHdr, buildMediaChoiceName, edidTakesHdr  # noqa: E402
 import DreamPlex.DP_PlexLibrary as plexlibrary  # noqa: E402
 
 

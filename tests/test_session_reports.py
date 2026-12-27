@@ -42,7 +42,7 @@ except ImportError:  # direct invocation from the tests directory
 
 helpers.setup_environment()
 
-from DreamPlex.__common__ import SessionReports, PlaybackClock  # noqa: E402
+from DreamPlex.DPH_Common import SessionReports, PlaybackClock  # noqa: E402
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 PLAYER = os.path.join(SRC, "DP_Player.py")

@@ -32,7 +32,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 from DreamPlex.DP_Memory import LibraryMemory
-import DreamPlex.__common__ as common
+import DreamPlex.DPH_Common as common
 
 SRC = os.path.join(helpers.REPO_ROOT, "src", "DreamPlex")
 
@@ -295,7 +295,7 @@ class TestWhoAsks(unittest.TestCase):
 		"""runInThread() can only drop an answer if it knows the screen."""
 		asked = []
 		for fileName in sorted(os.listdir(SRC)):
-			if not fileName.endswith(".py") or fileName == "__common__.py":
+			if not fileName.endswith(".py") or fileName == "DPH_Common.py":
 				continue
 			with open(os.path.join(SRC, fileName), "rb") as handle:
 				tree = ast.parse(handle.read(), filename=fileName)
@@ -309,7 +309,7 @@ class TestWhoAsks(unittest.TestCase):
 	def test_no_screen_that_asks_has_a_session_of_its_class(self):
 		"""It would never look closed; and one set to None, never open."""
 		for fileName in sorted(os.listdir(SRC)):
-			if not fileName.endswith(".py") or fileName == "__common__.py":
+			if not fileName.endswith(".py") or fileName == "DPH_Common.py":
 				continue
 			with open(os.path.join(SRC, fileName), "rb") as handle:
 				tree = ast.parse(handle.read(), filename=fileName)

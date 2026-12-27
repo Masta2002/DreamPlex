@@ -26,7 +26,7 @@ from Screens import Standby  # the module: inStandby changes while the box runs
 from Screens.MessageBox import MessageBox
 from Tools import Notifications
 
-from .__common__ import printl2 as printl
+from .DPH_Common import printl2 as printl
 from .DPH_RemoteListener import HttpDaemon
 from .DPH_Singleton import Singleton
 from .DPH_SubscriptionManager import SubscriptionManager

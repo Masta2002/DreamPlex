@@ -28,7 +28,7 @@ from enigma import ePythonMessagePump
 
 from Components.config import config
 
-from .__common__ import getMyIp, printl2 as printl
+from .DPH_Common import getMyIp, printl2 as printl
 from .DPH_PlexGdm import PlexGdm
 from .DPH_RemoteHandler import RemoteHandler
 from .DPH_SubscriptionManager import SubscriptionManager

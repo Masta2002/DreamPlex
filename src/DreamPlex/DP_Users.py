@@ -28,7 +28,7 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .__common__ import getXmlContent, printl2 as printl, runInThread
+from .DPH_Common import getXmlContent, printl2 as printl, runInThread
 from .DP_ViewFactory import getGuiElements
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_StoredRows
 

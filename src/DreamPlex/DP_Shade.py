@@ -22,7 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from os.path import join
 
-from .__common__ import loadPicture, printl2 as printl
+from .DPH_Common import loadPicture, printl2 as printl
 
 
 class Shade:

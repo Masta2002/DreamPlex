@@ -41,7 +41,7 @@ from Screens.Screen import Screen
 from Tools import Notifications
 
 from . import _
-from .__common__ import downloadToFile, getSkinResolution, printl2 as printl
+from .DPH_Common import downloadToFile, getSkinResolution, printl2 as printl
 from .DP_NewTitles import newTitles
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo

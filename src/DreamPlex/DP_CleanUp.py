@@ -25,7 +25,7 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .__common__ import convertSize, printl2 as printl, runInThread
+from .DPH_Common import convertSize, printl2 as printl, runInThread
 
 
 class StoredFiles:

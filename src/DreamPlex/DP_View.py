@@ -39,8 +39,8 @@ from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
 
 from . import _
-from .__common__ import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
-from .__plugin__ import Plugin
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
+from .DP_MenuEntries import Plugin
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
