@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License
 from os.path import join
 from re import compile as reCompile
 
-from enigma import loadSVG
+from enigma import ePoint, eSize, loadSVG
 
 from Components.Pixmap import Pixmap
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
@@ -82,14 +82,50 @@ class ShowsKeys:
 	"""
 	For skinners: "keys" (Pixmap, alphatest="blend"), a place in the bottom line
 	for the pictures of the keys, they stand at its right end.
+	The places of the coloured keys are filled without gaps: when one of them has
+	nothing to do, the next ones of its row or column take its place.
 	"""
 
 	footerKeys = ("ok", "exit")
 	keysOnScreen = None
+	buttonGroups = ()
 
 	def initKeys(self):
 		self["keys"] = Pixmap()
 		self.onLayoutFinish.append(self.showKeys)
+		self.onLayoutFinish.append(self.findButtons)
+
+	def getButton(self, color):
+		"""@return: picture and text of a key, widgets btn_ or drawn from the source key_"""
+		found = [self[x] for x in (f"btn_{color}", f"btn_{color}Text") if x in self]
+		if not found and f"key_{color}" in self:
+			source = self[f"key_{color}"]
+			found = [x for x in self.renderer if x.source is not source and getattr(x.source, "source", None) is source]
+			found += [x for x in self.renderer if x.source is source]
+		return found if len(found) == 2 and all(x.instance for x in found) else None
+
+	def findButtons(self):
+		"""Remember where the skin has the coloured keys, those with the text at the same side belong together."""
+		groups = {}
+		for color in ("red", "green", "yellow", "blue"):
+			button = self.getButton(color)
+			if button:
+				picture, text = button
+				(left, top), (textLeft, textTop) = picture.getPosition(), text.getPosition()
+				size = text.instance.size()
+				place = (top, left, textTop, textLeft, size.width(), size.height())
+				groups.setdefault(textLeft > left, []).append((place, color, picture, text))
+				picture.onVisibilityChange.append(self.joinButtons)
+		self.buttonGroups = [sorted(x, key=lambda x: x[0]) for x in groups.values()]
+		self.joinButtons()
+
+	def joinButtons(self, visible=None):
+		for group in self.buttonGroups:
+			shown = [x for x in group if x[2].getVisible()]
+			for (top, left, textTop, textLeft, width, height), (place, color, picture, text) in zip([x[0] for x in group], shown):
+				picture.instance.move(ePoint(left, top))
+				text.instance.move(ePoint(textLeft, textTop))
+				text.instance.resize(eSize(width, height))
 
 	def getFooterKeys(self):
 		"""@return: names of KeyStrip.ORDER, what does something now"""

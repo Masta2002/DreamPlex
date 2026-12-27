@@ -151,11 +151,16 @@ class _HelpableActions(_Actions):
 def real(screen):
 	"""The screen with its own __init__, and with widgets that need no enigma2."""
 	class Real(screen):
+		renderer = ()
+
 		def __setitem__(self, name, widget):
 			self.__dict__.setdefault("widgets", {})[name] = widget
 
 		def __getitem__(self, name):
 			return self.widgets[name]
+
+		def __contains__(self, name):
+			return name in self.__dict__.get("widgets", {})
 
 		def close(self, *answer):
 			self.answer = answer
