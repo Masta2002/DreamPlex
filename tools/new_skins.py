@@ -1238,13 +1238,14 @@ class Stream(Modern):
 		return ground.resize((1920, 1080), Image.BICUBIC)
 
 	def drawBars(self, folder, accent):
-		for name, (width, height), ground in (("focus_list", (560, 64), self.SURFACE), ("focus_server", (560, 56), self.SURFACE), ("focus_view", (572, 50), self.SURFACE), ("focus_drop", (572, 50), self.SURFACE), ("focus_settings", (1840, 40), self.GROUND)):
-			writePicture(join(folder, f"{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" fill="{ground}"/><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{height // 2 - 1}" fill="#f4f6f9"/>')
+		# left: the sign for seen is white, so it stays beside the bar
+		for name, (width, height), ground, left, radius in (("focus_list", (560, 64), self.SURFACE, 1, 31), ("focus_server", (560, 56), self.SURFACE, 1, 27), ("focus_view", (572, 50), self.SURFACE, 46, 16), ("focus_drop", (572, 50), self.SURFACE, 46, 16), ("focus_settings", (1840, 40), self.GROUND, 1, 4)):
+			writePicture(join(folder, f"{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" fill="{ground}"/><rect x="{left}" y="1" width="{width - left - 1}" height="{height - 2}" rx="{radius}" fill="#f4f6f9"/>')
 		for name, (width, height), clear in self.PANELS:
 			writePicture(join(folder, f"panel_{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" rx="34" fill="{self.SURFACE}" fill-opacity="{clear}"/>')
 		for name, size, ground in (("poster", self.LIST[0], self.GROUND), ("player", (195, 268), self.GROUND)):
 			self.drawCorners(join(folder, f"round_{name}.svg"), size, ground, 14)
-		self.drawFade(join(folder, "fade.svg"), self.LIST[2], ((0, 0, 700, 0), ((0, 1), (0.25, 0.75), (1, 0))), ((0, 260, 0, 712), ((0, 0), (0.6, 0.75), (1, 1))))
+		self.drawFade(join(folder, "fade.svg"), self.LIST[2], ((0, 0, 1040, 0), ((0, 1), (0.45, 0.84), (0.7, 0.55), (1, 0))), ((0, 260, 0, 712), ((0, 0), (0.6, 0.75), (1, 1))))
 		self.drawFade(join(folder, "side.svg"), (1640, 1080), ((0, 0, 1640, 0), ((0, 0.88), (0.4, 0.88), (0.75, 0.6), (1, 0))))
 		self.drawFade(join(folder, "low.svg"), (1920, 640), ((0, 0, 0, 640), ((0, 0), (0.35, 0.86), (1, 0.97))))
 		fillBar(join(folder, "way.svg"), (1570, 8), (74, 84, 98))

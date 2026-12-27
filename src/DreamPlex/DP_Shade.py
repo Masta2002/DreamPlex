@@ -22,7 +22,9 @@ You should have received a copy of the GNU General Public License
 """
 from os.path import join
 
-from .DPH_Common import loadPicture, printl2 as printl
+from enigma import loadSVG
+
+from .DPH_Common import printl2 as printl
 
 
 class Shade:
@@ -51,12 +53,13 @@ class Shade:
 		return colors
 
 	def getSvg(self, data, width, height):
-		"""Three layers: the left side, what is below the picture, and the corner on the right below."""
+		"""Four layers: the left side, what is below the picture, the corner on the right below, and the line with the clock above."""
 		topLeft, topRight, bottomLeft, bottomRight = self.getColors(data)
 		stops = {
 			"a": ((0, topLeft, 1), (0.38, topLeft, 1), (0.54, topRight, 0.6), (0.72, topRight, 0.12), (1, topRight, 0.12)),
 			"b": ((0, bottomLeft, 0), (0.3, bottomLeft, 0), (0.47, bottomLeft, 0.6), (0.62, bottomLeft, 1), (1, bottomLeft, 1)),
-			"c": ((0, bottomRight, 0.95), (1, bottomRight, 0))
+			"c": ((0, bottomRight, 0.95), (1, bottomRight, 0)),
+			"d": ((0, topRight, 0.85), (0.05, topRight, 0.7), (0.14, topRight, 0))
 		}
 		inside = {name: "".join(f'<stop offset="{place}" stop-color="{color}" stop-opacity="{clear}"/>' for place, color, clear in x) for name, x in stops.items()}
 		area = f'<rect width="{width}" height="{height}"'
@@ -65,7 +68,8 @@ class Shade:
 			f'<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{width}" y2="0">{inside["a"]}</linearGradient>'
 			f'<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{height}">{inside["b"]}</linearGradient>'
 			f'<radialGradient id="c" gradientUnits="userSpaceOnUse" cx="{width}" cy="{height}" r="{width * 6 // 10}">{inside["c"]}</radialGradient>'
-			f'</defs>{area} fill="url(#a)"/>{area} fill="url(#b)"/>{area} fill="url(#c)"/></svg>')
+			f'<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{height}">{inside["d"]}</linearGradient>'
+			f'</defs>{area} fill="url(#a)"/>{area} fill="url(#b)"/>{area} fill="url(#c)"/>{area} fill="url(#d)"/></svg>')
 
 	def load(self, data, width, height):
 		"""@return: the picture for a place of this size, half as large: the widget makes it fit"""
@@ -74,7 +78,7 @@ class Shade:
 		try:
 			with open(path, "w", encoding="utf-8") as handle:
 				handle.write(self.getSvg(data, width // 2, height // 2))
-			picture = loadPicture(path)
+			picture = loadSVG(path, 0)  # 0: not from the memory of enigma2, which takes two pictures of the same second for one
 		except OSError as e:
 			printl(f"no ground: {e}", self, "W")
 		return picture
