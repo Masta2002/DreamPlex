@@ -31,7 +31,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 from DreamPlex.DPH_Common import boxSupportsHdr, buildMediaChoiceName, edidTakesHdr  # noqa: E402
-import DreamPlex.DP_PlexLibrary as plexlibrary  # noqa: E402
+import DreamPlex.DP_MediaLibrary as medialibrary  # noqa: E402
 
 
 def _edid(extensions=(), declared=None):
@@ -255,15 +255,15 @@ class TestPlexVersions(unittest.TestCase):
 		self.mock = plexmock.MockPMS().start()
 		self.addCleanup(self.mock.stop)
 		self.mock.add_xml("/library/metadata/1005", helpers.fixture("metadata_hdr_versions.xml"))
-		self.addCleanup(setattr, plexlibrary, "boxSupportsHdr", plexlibrary.boxSupportsHdr)
+		self.addCleanup(setattr, medialibrary, "boxSupportsHdr", medialibrary.boxSupportsHdr)
 
 	def options(self, ratingKey="1005", hdr=None, loadExtraData=False):
 		if hdr is None:
 			def unexpected():
 				raise AssertionError("boxSupportsHdr() asked although nothing needs reordering")
-			plexlibrary.boxSupportsHdr = unexpected
+			medialibrary.boxSupportsHdr = unexpected
 		else:
-			plexlibrary.boxSupportsHdr = lambda: hdr
+			medialibrary.boxSupportsHdr = lambda: hdr
 		plex = helpers.make_plex_instance(mock=self.mock)
 		count, options, server = plex.getMediaOptionsToPlay(
 			ratingKey, "http://%s/library/sections/1/all" % self.mock.address,

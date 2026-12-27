@@ -19,6 +19,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 import DreamPlex.DPH_Common as common  # noqa: E402
+import DreamPlex.DP_MediaLibrary as medialibrary  # noqa: E402
 import DreamPlex.DP_PlexLibrary as library  # noqa: E402
 import DreamPlex.DPH_WOL as wol  # noqa: E402
 
@@ -124,7 +125,7 @@ class TestRequests(_WithServer):
 
 	def test_an_answer_that_is_not_http_has_a_reason(self):
 		plex = self.plex()
-		with mock.patch.object(library.HTTPConnection, "getresponse", side_effect=library_error()):
+		with mock.patch.object(medialibrary.HTTPConnection, "getresponse", side_effect=library_error()):
 			self.assertEqual(plex.getMoviesFromSection(self.url("/x")), ([], {}))
 		self.assertIn("cut short", plex.getLastErrorMessage())
 
@@ -253,7 +254,7 @@ class TestStreams(_WithServer):
 		plex = self.plex(playbackType="2", srtRenamingForDirectLocal=True, subtitlesLanguage="de")
 		plex.getMediaOptionsToPlay("7", self.url("/x"))
 		plex.mediaType({"key": "/k", "file": None}, self.server.address)
-		with mock.patch.object(library, "copyfile", shutil.copyfile):
+		with mock.patch.object(medialibrary, "copyfile", shutil.copyfile):
 			plex.playLibraryMedia("7", f"file:{folder}/a.m2ts")
 		self.assertTrue(os.path.exists(f"{folder}/a.srt"))
 
@@ -269,7 +270,7 @@ class TestStreams(_WithServer):
 			plex = self.plex(playbackType="2", srtRenamingForDirectLocal=True, subtitlesLanguage="de")
 			plex.getMediaOptionsToPlay("7", self.url("/x"))
 			plex.mediaType({"key": "/k", "file": None}, self.server.address)
-			with mock.patch.object(library, "copyfile", shutil.copyfile):
+			with mock.patch.object(medialibrary, "copyfile", shutil.copyfile):
 				plex.playLibraryMedia("7", f"file:{folder}/a.mkv")
 			with open(f"{folder}/a.srt") as subtitles:
 				self.assertEqual(subtitles.read(), after)
