@@ -54,8 +54,8 @@ class Shade:
 		"""Three layers: the left side, what is below the picture, and the corner on the right below."""
 		topLeft, topRight, bottomLeft, bottomRight = self.getColors(data)
 		stops = {
-			"a": ((0, topLeft, 1), (0.42, topLeft, 1), (0.56, topRight, 0.6), (0.72, topRight, 0.12), (1, topRight, 0.12)),
-			"b": ((0, bottomLeft, 0), (0.3, bottomLeft, 0), (0.48, bottomLeft, 0.6), (0.64, bottomLeft, 1), (1, bottomLeft, 1)),
+			"a": ((0, topLeft, 1), (0.38, topLeft, 1), (0.54, topRight, 0.6), (0.72, topRight, 0.12), (1, topRight, 0.12)),
+			"b": ((0, bottomLeft, 0), (0.3, bottomLeft, 0), (0.47, bottomLeft, 0.6), (0.62, bottomLeft, 1), (1, bottomLeft, 1)),
 			"c": ((0, bottomRight, 0.95), (1, bottomRight, 0))
 		}
 		inside = {name: "".join(f'<stop offset="{place}" stop-color="{color}" stop-opacity="{clear}"/>' for place, color, clear in x) for name, x in stops.items()}

@@ -564,7 +564,8 @@ class DPS_StageWall(DPS_CoverWall):
 
 	For skinners: as DPS_CoverWall with 8 places in one row, and "shade"
 	(Pixmap): the ground in the colours of the picture, clear where the picture
-	is. The picture belongs in the right 56 % and the upper 64 % of it.
+	is. The picture belongs in its upper right corner, 5/8 as wide and high. Both lie
+	behind title, clock and keys of the skin.
 	"""
 
 	FRAME = 3
@@ -584,9 +585,8 @@ class DPS_StageWall(DPS_CoverWall):
 		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="3" />
 		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="4" />
 		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{skinLook.highlight}" halign="center" valign="center" zPosition="5" />""")
-		return skinLook.build("DPS_StageWall", f"""<eLabel position="0,54" size="1280,630" backgroundColor="#000d1219" zPosition="-2" />
-		<widget name="backdrop" position="560,54" size="720,405" scale="1" zPosition="0" />
-		<widget name="shade" position="0,54" size="1280,630" alphatest="blend" scale="1" zPosition="1" />
+		return skinLook.build("DPS_StageWall", f"""<widget name="backdrop" position="480,0" size="800,450" scale="1" zPosition="-2" />
+		<widget name="shade" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
 		<widget name="status" position="27,452" size="1226,210" font="{font};26" foregroundColor="#00ffffff" {clear} halign="center" valign="center" zPosition="6" />
 		<widget name="frame" position="{27 - self.FRAME},{452 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00ffffff" zPosition="2" />{"".join(places)}
 		<widget name="title" position="27,82" size="800,54" font="{font};38" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
