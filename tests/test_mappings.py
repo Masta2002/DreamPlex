@@ -80,6 +80,14 @@ class TestTheFile(_Folder):
 		rows.deleteSelectedMapping("2")
 		self.assertEqual([x.get("remotePathPart") for x in common.getXmlContent(self.location).iter("mapping")], ["/a", "/c"])
 
+	def test_the_number_of_a_new_one(self):
+		# the highest of this server counts, a row written by hand may have none
+		rows = "".join('<mapping%s remotePathPart="/a" localPathPart="/b" />' % x for x in (' id="10"', ' id="9"', ' id="x"', ""))
+		self.write('<xml><server id="3">%s</server><server id="5"><mapping id="20" /></server></xml>' % rows)
+		for number in ("11", "12"):
+			_Mappings("3", None, self.location).addNewMapping("/new", "/x")
+			self.assertEqual([x.get("id") for x in common.getXmlContent(self.location).findall("server")[0]][-1], number)
+
 	def test_the_list_of_users_shows_neither_pin_nor_token(self):
 		rows = _Users("3", None, self.location)
 		rows.addNewUser("Tom & Jerry", "1234", "secret", "7")

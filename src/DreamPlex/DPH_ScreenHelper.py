@@ -473,6 +473,6 @@ class DPH_StoredRows(DPH_RowList):
 				server.remove(row)
 		if values is not None:
 			if rowId is None:
-				rowId = max((int(x.get("id")) for x in rows), default=0) + 1
+				rowId = max((int(x.get("id")) for x in rows if (x.get("id") or "").isdecimal()), default=0) + 1  # a file can be written by hand
 			SubElement(server, self.ROW, {"id": str(rowId), **values})
 		writeXmlContent(tree, self.location)
