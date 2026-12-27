@@ -391,8 +391,8 @@ msgstr ">> Carpeta propia"
 msgid ">> Picture on the display"
 msgstr ">> Imagen en la pantalla"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Reproducir Temas en Series"
+msgid "> Play Themes in TV Shows"
+msgstr "> Reproducir Temas en Series"
 
 #, python-format
 msgid ">> Size of line %d"

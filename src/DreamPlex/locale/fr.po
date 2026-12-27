@@ -394,8 +394,8 @@ msgstr ">> Dossier personnalisé"
 msgid ">> Picture on the display"
 msgstr ">> Image sur l'afficheur"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Jouer la bande sonore dans les séries TV"
+msgid "> Play Themes in TV Shows"
+msgstr "> Jouer la bande sonore dans les séries TV"
 
 #, python-format
 msgid ">> Size of line %d"

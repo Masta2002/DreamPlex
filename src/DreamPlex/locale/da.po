@@ -389,8 +389,8 @@ msgstr ">> Egen mappe"
 msgid ">> Picture on the display"
 msgstr ">> Billede på displayet"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Afspil temaer i TV Serier"
+msgid "> Play Themes in TV Shows"
+msgstr "> Afspil temaer i TV Serier"
 
 #, python-format
 msgid ">> Size of line %d"

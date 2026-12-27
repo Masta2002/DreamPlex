@@ -394,8 +394,8 @@ msgstr ">> Vlastní složka"
 msgid ">> Picture on the display"
 msgstr ">> Obrázek na displeji"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Přehrát  témata u TV seriálů"
+msgid "> Play Themes in TV Shows"
+msgstr "> Přehrát  témata u TV seriálů"
 
 #, python-format
 msgid ">> Size of line %d"

@@ -376,8 +376,8 @@ msgstr ">> Sopstvena fascikla"
 msgid ">> Picture on the display"
 msgstr ">> Slika na displeju"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Reprodukuj muzičku temu serija"
+msgid "> Play Themes in TV Shows"
+msgstr "> Reprodukuj muzičku temu serija"
 
 msgid ">> Size of line %d"
 msgstr ">> Veličina reda %d"

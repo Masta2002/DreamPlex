@@ -378,8 +378,8 @@ msgstr ">> Lastna mapa"
 msgid ">> Picture on the display"
 msgstr ">> Slika na prikazovalniku"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Predvajaj glasbo serij"
+msgid "> Play Themes in TV Shows"
+msgstr "> Predvajaj glasbo serij"
 
 msgid ">> Size of line %d"
 msgstr ">> Velikost vrstice %d"

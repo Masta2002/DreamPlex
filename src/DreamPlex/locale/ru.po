@@ -376,8 +376,8 @@ msgstr ">> Своя папка"
 msgid ">> Picture on the display"
 msgstr ">> Изображение на дисплее"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Воспроизводить темы сериалов"
+msgid "> Play Themes in TV Shows"
+msgstr "> Воспроизводить темы сериалов"
 
 msgid ">> Size of line %d"
 msgstr ">> Размер строки %d"

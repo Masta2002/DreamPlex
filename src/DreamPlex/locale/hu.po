@@ -374,8 +374,8 @@ msgstr ">> Saját mappa"
 msgid ">> Picture on the display"
 msgstr ">> Kép a kijelzőn"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Főcímzene lejátszása sorozatoknál"
+msgid "> Play Themes in TV Shows"
+msgstr "> Főcímzene lejátszása sorozatoknál"
 
 msgid ">> Size of line %d"
 msgstr ">> %d. sor mérete"

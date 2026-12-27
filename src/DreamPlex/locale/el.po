@@ -374,8 +374,8 @@ msgstr ">> Δικός σας φάκελος"
 msgid ">> Picture on the display"
 msgstr ">> Εικόνα στην οθόνη ενδείξεων"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Μουσική τίτλων στις σειρές"
+msgid "> Play Themes in TV Shows"
+msgstr "> Μουσική τίτλων στις σειρές"
 
 msgid ">> Size of line %d"
 msgstr ">> Μέγεθος γραμμής %d"

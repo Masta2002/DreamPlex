@@ -29,6 +29,7 @@ V 3.0
 * converted titles come with 1080p and 8 Mbps (it was 1024x768 with 2), for servers without an own setting
 * tested on openATV and OpenViX
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
+* the settings are sorted anew: the skin is with the user interface, servers and libraries have a group of their own
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)
 * the log says how long the server, a page and the start of a title took, with which player, and where an error came from
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder

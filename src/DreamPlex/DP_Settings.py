@@ -98,15 +98,16 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		# GENERAL SETTINGS
 		self.cfglist.append(getConfigListEntry(_("General Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Boxname"), config.plugins.dreamplex.boxName, _("Enter the name of your box, e.g. Livingroom.")))
-		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Plugin Browser"), config.plugins.dreamplex.showInPlugins, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Extensions (blue key)"), config.plugins.dreamplex.showInExtensions, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
+		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. The themes of TV shows, see the settings for the views, need this.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Save plex server answers in cache to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
 
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, ""))
+		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
 		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
 		if config.plugins.dreamplex.heroBanner.value:
@@ -118,18 +119,36 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			(_("> Colours of the picture: details with covers"), config.plugins.dreamplex.colorsCovers),
 			(_("> Colours of the picture: poster wall"), config.plugins.dreamplex.colorsPosters)):
 			self.cfglist.append(getConfigListEntry(text, entry, hint))
+
+		self.cfglist.append(getConfigListEntry(_("> Size of the covers in the poster wall"), config.plugins.dreamplex.coverSize, _("Small shows 39 titles, normal 18, large 12.")))
+		self.cfglist.append(getConfigListEntry(_("> Screen saver in the menus"), config.plugins.dreamplex.screenSaver, _("Starts after this time without a key, the first key ends it. Not while something is played.")))
+		if config.plugins.dreamplex.screenSaver.value != "0":
+			self.cfglist.append(getConfigListEntry(_(">> While live TV is running"), config.plugins.dreamplex.screenSaverMode, _("Without live TV behind the menus the screen always gets black.")))
+
+		# SERVERS AND LIBRARIES
+		self.cfglist.append(getConfigListEntry(_("Servers and Libraries"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Arrange the menu of a server"), config.plugins.dreamplex.arrangeLibraries, _("The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles.")))
-		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
-		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
 		self.cfglist.append(getConfigListEntry(_("> Summarize Sections"), config.plugins.dreamplex.summerizeSections, _("Summarize sections in an additional menu step.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Filter for Section"), config.plugins.dreamplex.showFilter, _("Show additional filter in an additional menu step e.g. OnDeck")))
+		self.cfglist.append(getConfigListEntry(_("> Summarize Servers"), config.plugins.dreamplex.summerizeServers, _("Summarize servers in an additional menu step. (plex.tv only)")))
+		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
+		if config.plugins.dreamplex.showDetailsInList.value:
+			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
+		self.cfglist.append(getConfigListEntry(_("> Way round over plex.tv (relay)"), config.plugins.dreamplex.useRelay, _("If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv.")))
+
+		# VIEW SETTINGS
+		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, ""))
+		self.cfglist.append(getConfigListEntry(_("> Remember the last use of a library"), config.plugins.dreamplex.rememberLibrary, _("Opens a library with the view, the filter and the title that were used last.")))
+		self.cfglist.append(getConfigListEntry(_("> Default View for Movies"), config.plugins.dreamplex.defaultMovieView, _("Specify what view type should start automatically.")))
+		self.cfglist.append(getConfigListEntry(_("> Default View for Shows"), config.plugins.dreamplex.defaultShowView, _("Specify what view type should start automatically.")))
+		self.cfglist.append(getConfigListEntry(_("> Default View for Music"), config.plugins.dreamplex.defaultMusicView, _("Specify what view type should start automatically.")))
+
+		self.cfglist.append(getConfigListEntry(_("> Default View for mixed content"), config.plugins.dreamplex.defaultMixedView, _("Specify what view type should start automatically.")))
+
 		self.cfglist.append(getConfigListEntry(_("> Show Seen/Unseen count in TvShows"), config.plugins.dreamplex.showUnSeenCounts, _("Calculate and show them for tv shows.")))
 		self.cfglist.append(getConfigListEntry(_("> Start with Filtermode"), config.plugins.dreamplex.startWithFilterMode, _("Start with filtermode in any media view.")))
-		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specify what the exit button in the player should do.")))
 
-		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops")))
-		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. Enables 'play themes', 'use backdrop videos'")))
-
+		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then.")))
 		# playing themes stops live tv for this reason we enable this only if live stops on startup is set
 		# also backdrops as video needs to turn off live tv
 		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
@@ -137,7 +156,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			if config.plugins.dreamplex.useBackdropVideos.value:
 				config.plugins.dreamplex.playTheme.value = False
 			else:
-				self.cfglist.append(getConfigListEntry(_(">> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
+				self.cfglist.append(getConfigListEntry(_("> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
 		else:
 			# if the live startup stops is not set we have to turn off playtheme automatically
 			config.plugins.dreamplex.playTheme.value = False
@@ -150,28 +169,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 				self.cfglist.append(getConfigListEntry(_("> Show live TV in views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Shows live TV while you go through your libraries.")))
 
-		self.cfglist.append(getConfigListEntry(_("> Show additional data for plex.tv sections"), config.plugins.dreamplex.showDetailsInList, _("If server summarize is off you can here add additional information for better overview.")))
-		if config.plugins.dreamplex.showDetailsInList.value:
-			self.cfglist.append(getConfigListEntry(_("> Detail type for additional data"), config.plugins.dreamplex.showDetailsInListDetailType, _("Specify the type of additional data.")))
-
-		self.cfglist.append(getConfigListEntry(_("> Screen saver in the menus"), config.plugins.dreamplex.screenSaver, _("Starts after this time without a key, the first key ends it. Not while something is played.")))
-		if config.plugins.dreamplex.screenSaver.value != "0":
-			self.cfglist.append(getConfigListEntry(_(">> While live TV is running"), config.plugins.dreamplex.screenSaverMode, _("Without live TV behind the menus the screen always gets black.")))
-
-		# DISPLAY SETTINGS
-		self.addDisplaySettings()
-
-		# VIEW SETTINGS
-		self.cfglist.append(getConfigListEntry(_("View Settings"), config.plugins.dreamplex.about, ""))
-		self.cfglist.append(getConfigListEntry(_("> Remember the last use of a library"), config.plugins.dreamplex.rememberLibrary, _("Opens a library with the view, the filter and the title that were used last.")))
-		self.cfglist.append(getConfigListEntry(_("> Default View for Movies"), config.plugins.dreamplex.defaultMovieView, _("Specify what view type should start automatically.")))
-		self.cfglist.append(getConfigListEntry(_("> Default View for Shows"), config.plugins.dreamplex.defaultShowView, _("Specify what view type should start automatically.")))
-		self.cfglist.append(getConfigListEntry(_("> Default View for Music"), config.plugins.dreamplex.defaultMusicView, _("Specify what view type should start automatically.")))
-
-		self.cfglist.append(getConfigListEntry(_("> Default View for mixed content"), config.plugins.dreamplex.defaultMixedView, _("Specify what view type should start automatically.")))
-
 		self.cfglist.append(getConfigListEntry(_("> Load pictures of new titles in the background"), config.plugins.dreamplex.newTitles, _("When a server is opened: the 50 newest films and shows of each library, at most once an hour.")))
-		self.cfglist.append(getConfigListEntry(_("> Size of the covers in the poster wall"), config.plugins.dreamplex.coverSize, _("Small shows 39 titles, normal 18, large 12.")))
 
 		# PLAYER SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Player Settings"), config.plugins.dreamplex.about, ""))
@@ -186,6 +184,10 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		if threeD.getModes():
 			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
+		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specify what the exit button in the player should do.")))
+
+		# DISPLAY SETTINGS
+		self.addDisplaySettings()
 
 		# PATH SETTINGS
 		self.cfglist.append(getConfigListEntry(_("Path Settings"), config.plugins.dreamplex.about, ""))

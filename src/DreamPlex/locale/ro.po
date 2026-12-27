@@ -376,8 +376,8 @@ msgstr ">> Dosar propriu"
 msgid ">> Picture on the display"
 msgstr ">> Imaginea de pe afișaj"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Redă coloana sonoră la seriale"
+msgid "> Play Themes in TV Shows"
+msgstr "> Redă coloana sonoră la seriale"
 
 msgid ">> Size of line %d"
 msgstr ">> Mărimea liniei %d"

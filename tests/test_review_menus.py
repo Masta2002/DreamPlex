@@ -409,6 +409,24 @@ class TestTheGroups(unittest.TestCase):
 	def names(self, widget):
 		return [x[0] for x in widget.list]
 
+	def test_each_setting_is_in_the_group_it_belongs_to(self):
+		names = [x for x in ("skin", "defaultMovieView", "defaultShowView", "defaultMusicView", "defaultMixedView") if x not in PLEX.dict()]
+		for name in names:  # they exist only while the plugin is open
+			setattr(PLEX, name, settings.ConfigSelection(choices=["x"]))
+			self.addCleanup(delattr, PLEX, name)
+		screen = _bare(settings.DPS_Settings)
+		screen.showSettings = lambda: None
+		screen.createSetup()
+		groups, place = [], {}
+		for row in screen.cfglist:
+			if row[1] is PLEX.about:
+				groups.append(row[0])
+			else:
+				self.assertNotIn(row[1], place, row[0])
+				place[row[1]] = groups[-1]
+		self.assertEqual(groups, [_(x) for x in ("General Settings", "User Interface Settings", "Servers and Libraries", "View Settings", "Player Settings", "Display Settings", "Path Settings", "Remote Settings", "Debug Settings")])
+		self.assertEqual([place[x] for x in (PLEX.skin, PLEX.useRelay, PLEX.useBackdropVideos, PLEX.exitFunction)], [groups[x] for x in (1, 2, 3, 4)])
+
 	def test_ok_opens_a_group_and_exit_goes_back(self):
 		screen, widget = self.screen()
 		self.assertEqual(self.names(widget), ["First", "Second"])

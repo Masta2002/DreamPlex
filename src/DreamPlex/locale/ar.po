@@ -382,8 +382,8 @@ msgstr ">> مجلد خاص"
 msgid ">> Picture on the display"
 msgstr ">> الصورة على شاشة العرض"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> تشغيل موسيقى المسلسلات"
+msgid "> Play Themes in TV Shows"
+msgstr "> تشغيل موسيقى المسلسلات"
 
 msgid ">> Size of line %d"
 msgstr ">> حجم السطر %d"

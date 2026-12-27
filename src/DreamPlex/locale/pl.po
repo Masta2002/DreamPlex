@@ -389,8 +389,8 @@ msgstr ">> Własny katalog"
 msgid ">> Picture on the display"
 msgstr ">> Obraz na wyświetlaczu"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Odtwarzaj muzykę tytułową seriali"
+msgid "> Play Themes in TV Shows"
+msgstr "> Odtwarzaj muzykę tytułową seriali"
 
 #, python-format
 msgid ">> Size of line %d"

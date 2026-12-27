@@ -390,8 +390,8 @@ msgstr ">> Eigenes Verzeichnis"
 msgid ">> Picture on the display"
 msgstr ">> Bild auf dem Display"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Titelmusik bei Serien abspielen"
+msgid "> Play Themes in TV Shows"
+msgstr "> Titelmusik bei Serien abspielen"
 
 #, python-format
 msgid ">> Size of line %d"
@@ -1667,8 +1667,8 @@ msgstr "Startet nach dieser Zeit ohne Tastendruck, die erste Taste beendet ihn. 
 msgid "State"
 msgstr "Status"
 
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Hält das Fernsehen an. Nötig für die Titelmusik und die Hintergrundvideos."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Hält das Fernsehen an. Die Titelmusik bei Serien (Einstellungen der Ansichten) braucht das."
 
 msgid "Storage"
 msgstr "Speicher"
@@ -2000,8 +2000,8 @@ msgstr "Home-Benutzer verwenden?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "PIN verlangen, um zum plex.tv-Benutzer zurückzuwechseln?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Verwenden, wenn m1v-Videos als Hintergründe vorhanden sind"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Verwenden, wenn es m1v-Videos als Hintergründe gibt. Titelmusik bei Serien, schnelles Blättern und Live-TV in den Ansichten sind dann aus."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Nötig, wenn der Plex-Server eine Anmeldung verlangt."
@@ -2328,3 +2328,6 @@ msgstr "Gelb"
 
 msgid "yes"
 msgstr "ja"
+
+msgid "Servers and Libraries"
+msgstr "Server und Bibliotheken"

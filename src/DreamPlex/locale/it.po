@@ -387,8 +387,8 @@ msgstr ">> Cartella personalizzata"
 msgid ">> Picture on the display"
 msgstr ">> Immagine sul display"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Riproduci le sigle delle serie TV"
+msgid "> Play Themes in TV Shows"
+msgstr "> Riproduci le sigle delle serie TV"
 
 #, python-format
 msgid ">> Size of line %d"

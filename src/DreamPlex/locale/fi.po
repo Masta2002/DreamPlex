@@ -387,8 +387,8 @@ msgstr ">> Oma kansio"
 msgid ">> Picture on the display"
 msgstr ">> Kuva näytöllä"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Toista sarjojen tunnusmusiikki"
+msgid "> Play Themes in TV Shows"
+msgstr "> Toista sarjojen tunnusmusiikki"
 
 #, python-format
 msgid ">> Size of line %d"

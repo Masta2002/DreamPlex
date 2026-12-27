@@ -374,8 +374,8 @@ msgstr ">> Pasta própria"
 msgid ">> Picture on the display"
 msgstr ">> Imagem no visor"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Reproduzir o tema musical nas séries"
+msgid "> Play Themes in TV Shows"
+msgstr "> Reproduzir o tema musical nas séries"
 
 msgid ">> Size of line %d"
 msgstr ">> Tamanho da linha %d"

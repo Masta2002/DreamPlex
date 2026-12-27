@@ -376,8 +376,8 @@ msgstr ">> Vlastný priečinok"
 msgid ">> Picture on the display"
 msgstr ">> Obrázok na displeji"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Prehrávať zvučky seriálov"
+msgid "> Play Themes in TV Shows"
+msgstr "> Prehrávať zvučky seriálov"
 
 msgid ">> Size of line %d"
 msgstr ">> Veľkosť riadka %d"

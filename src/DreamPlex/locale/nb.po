@@ -374,8 +374,8 @@ msgstr ">> Egen mappe"
 msgid ">> Picture on the display"
 msgstr ">> Bilde på displayet"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Spill temamusikk for serier"
+msgid "> Play Themes in TV Shows"
+msgstr "> Spill temamusikk for serier"
 
 msgid ">> Size of line %d"
 msgstr ">> Størrelse på linje %d"

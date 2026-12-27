@@ -374,8 +374,8 @@ msgstr ">> Özel klasör"
 msgid ">> Picture on the display"
 msgstr ">> Ön paneldeki resim"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Dizilerde tema müziğini çal"
+msgid "> Play Themes in TV Shows"
+msgstr "> Dizilerde tema müziğini çal"
 
 msgid ">> Size of line %d"
 msgstr ">> Satır %d boyutu"

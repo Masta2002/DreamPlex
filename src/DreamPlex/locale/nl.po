@@ -387,8 +387,8 @@ msgstr ">> Eigen map"
 msgid ">> Picture on the display"
 msgstr ">> Afbeelding op het display"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Titelmuziek bij series afspelen"
+msgid "> Play Themes in TV Shows"
+msgstr "> Titelmuziek bij series afspelen"
 
 #, python-format
 msgid ">> Size of line %d"
