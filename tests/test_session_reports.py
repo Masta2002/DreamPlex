@@ -59,7 +59,7 @@ WATCHED = "/:/scrobble"
 
 HANDLERS = (
 	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline", "buildTimelineUrl",
-	"getPlaybackPosition", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "setHeartbeat",
+	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative",
 )
 
@@ -408,6 +408,9 @@ class PlayerCase(unittest.TestCase):
 			"TIMELINE_INTERVAL_MS": 5000,
 			"END_OF_TITLE": 0.85,
 			"PTS": 90000,
+			"JUMP_SECONDS": 30,
+			"JUMP_DISTANCE": 15,
+			"monotonic": self.wall,
 		}
 		handlers, attributes = _compile_player(namespace)
 		members = dict(attributes)
@@ -743,6 +746,30 @@ class TestAFilePlayedDirectly(PlayerCase):
 		self.player.updateTimeline()
 
 		self.assertEqual(self.heard(), [("playing", "session-A", 1)])
+
+	def test_while_a_jump_is_on_its_way_the_old_place_is_not_reported(self):
+		# measured: the player needed 12 s for the jump to the resume point in
+		# what the server converts, and played the start of the film meanwhile
+		self.player.doSeek(2830 * 90000)
+		self.position = 5
+		for tick in range(2):
+			self.plays_for(5)
+			self.player.updateTimeline()
+		self.position = 2831  # there
+		self.player.updateTimeline()
+		self.plays_for(100)  # from here on the decoder is believed again
+		self.position = 5000
+		self.player.updateTimeline()
+
+		self.assertEqual([x[2] for x in self.heard()], [2835, 2840, 2831, 5000])
+
+	def test_a_jump_that_never_arrives_is_given_up(self):
+		self.player.doSeek(2830 * 90000)
+		self.position = 5
+		self.plays_for(31)
+		self.player.updateTimeline()
+
+		self.assertEqual(self.heard(), [("playing", "session-A", 36)])
 
 	def test_a_pause_is_reported_where_it_was_made_not_at_zero(self):
 		self.plays_for(54)

@@ -545,14 +545,14 @@
 		<eLabel text="Finishes at:" position="275,1010" size="150,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" halign="left" valign="center" transparent="1" zPosition="1"/>
 		<widget name="endingTime" position="425,1010" size="650,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" halign="left" valign="center" transparent="1" noWrap="1" zPosition="1"/>
         <ePixmap position="center,992" size="1367,15" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar_background.png" alphatest="blend" />
-		<widget source="session.CurrentService" render="PositionGauge" position="276,987" size="1367,20" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar.png:1367,0" transparent="1" zPosition="2">
+		<widget source="playbackTime" render="PositionGauge" position="276,987" size="1367,20" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar.png:1367,0" transparent="1" zPosition="2">
 			<convert type="ServicePosition">Gauge</convert>
 		</widget>
-        <widget source="session.CurrentService" render="Label" position="1422,1010" size="100,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" transparent="1" halign="right" valign="center">
+        <widget source="playbackTime" render="Label" position="1422,1010" size="100,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" transparent="1" halign="right" valign="center">
 			<convert type="ServicePosition">Position</convert>
 		</widget>
 		<eLabel text="/" font="youvix-r;26" position="1532,1014" size="25,38" foregroundColor="#003499cc" backgroundColor="#51010101" halign="left" transparent="1" zPosition="1"/>
-		<widget source="session.CurrentService" render="Label" position="1550,1010" size="100,38" font="youvix-r;26" foregroundColor="#003499cc" backgroundColor="#51010101" transparent="1" halign="left" valign="center">
+		<widget source="playbackTime" render="Label" position="1550,1010" size="100,38" font="youvix-r;26" foregroundColor="#003499cc" backgroundColor="#51010101" transparent="1" halign="left" valign="center">
 			<convert type="ServicePosition">Length</convert>
 		</widget>
     </screen>
@@ -569,14 +569,14 @@
 		</widget>
 		<widget source="mediaTitle" render="Label" position="325,915" size="650,38" font="youvix-r;28" foregroundColor="#00ffffff" backgroundColor="#51010101" transparent="1" halign="left" valign="center" noWrap="1" zPosition="4" />
         <ePixmap position="center,992" size="1367,15" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar_background.png" alphatest="blend" />
-		<widget source="session.CurrentService" render="PositionGauge" position="276,987" size="1367,20" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar.png:1367,0" transparent="1" zPosition="2">
+		<widget source="playbackTime" render="PositionGauge" position="276,987" size="1367,20" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/images/movieprogressbar.png:1367,0" transparent="1" zPosition="2">
 			<convert type="ServicePosition">Gauge</convert>
 		</widget>
-        <widget source="session.CurrentService" render="Label" position="1422,1010" size="100,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" transparent="1" halign="right" valign="center">
+        <widget source="playbackTime" render="Label" position="1422,1010" size="100,38" font="youvix-r;26" foregroundColor="#00ffffff" backgroundColor="#51010101" transparent="1" halign="right" valign="center">
 			<convert type="ServicePosition">Position</convert>
 		</widget>
 		<eLabel text="/" font="youvix-r;26" position="1532,1014" size="25,38" foregroundColor="#003499cc" backgroundColor="#51010101" halign="left" transparent="1" zPosition="1"/>
-		<widget source="session.CurrentService" render="Label" position="1550,1010" size="100,38" font="youvix-r;26" foregroundColor="#003499cc" backgroundColor="#51010101" transparent="1" halign="left" valign="center">
+		<widget source="playbackTime" render="Label" position="1550,1010" size="100,38" font="youvix-r;26" foregroundColor="#003499cc" backgroundColor="#51010101" transparent="1" halign="left" valign="center">
 			<convert type="ServicePosition">Length</convert>
 		</widget>
     </screen>

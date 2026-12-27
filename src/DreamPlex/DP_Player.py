@@ -24,7 +24,7 @@ You should have received a copy of the GNU General Public License
 from os import remove
 from os.path import join
 from shutil import copy2
-from time import localtime, strftime, time
+from time import localtime, monotonic, strftime, time
 
 from enigma import eDVBVolumecontrol, ePicLoad, eServiceReference, eTimer, iPlayableService, iServiceInformation
 
@@ -51,7 +51,7 @@ from Tools.Directories import fileExists
 from . import _
 from .__common__ import buildMediaChoiceName, downloadToFile, fireAndForget, isMissingVideoSinkError, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DP_Display import displayLayout, DPS_DisplayPlayer
-from .DP_PlayerExtras import PlayerExtras
+from .DP_PlayerExtras import PlaybackTime, PlayerExtras
 from .DP_Players import players
 from .DPH_ScreenHelper import DPH_ScreenHelper
 from .DPH_Singleton import Singleton
@@ -73,6 +73,11 @@ SUBTITLE_START_MS = 500
 SUBTITLE_ATTEMPTS = 40
 AUDIO_INTERVAL_MS = 1000
 AUDIO_ATTEMPTS = 20
+
+# a jump in what the server converts takes a while, the decoder goes on at the
+# old place until then
+JUMP_SECONDS = 30
+JUMP_DISTANCE = 15
 
 # an "end of file" before this part of the title is a broken connection
 END_OF_TITLE = 0.85
@@ -130,6 +135,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	reportsPlayback = None
 	reportedPaused = False
 	playbackClock = None
+	jumpEnd = 0  # until then a jump may be on its way
 	timelineWatcher = None
 	seekwatcherThread = None
 	missingVideoSinkNotified = False
@@ -205,6 +211,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self["poster"] = Pixmap()
 		self["shortDescription"] = Label()
 		self["mediaTitle"] = StaticText()
+		self["playbackTime"] = PlaybackTime(self)
 		self["endingTime"] = Label()
 
 		self.volumeHandler = eDVBVolumecontrol.getInstance()
@@ -536,6 +543,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# found the answer that was given for the title before
 		self.resume = resume
 		self.mhSeekHack = 0
+		self.jumpEnd = monotonic() + JUMP_SECONDS if resume else 0
 
 		self.session.nav.playService(self.sref)
 
@@ -1108,7 +1116,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		position = self.getPlayPosition()
 		seconds = position[1] // PTS if position is not None and position[0] == 0 else 0
 
-		if seconds > 0:
+		if seconds > 0 and not self.isJumping(seconds):
 			if self.playbackClock is not None:
 				self.playbackClock.syncTo(seconds)
 			result = seconds
@@ -1116,12 +1124,23 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			result = self.playbackClock.tell() if self.playbackClock is not None else None
 		return result
 
+	def isJumping(self, seconds):
+		"""
+		The decoder is still at the place before a jump, or at the start while
+		the jump to the resume point has not even run. Reported to the server
+		it would be the new resume point.
+		"""
+		if self.jumpEnd and (self.playbackClock is None or monotonic() > self.jumpEnd or abs(seconds - self.playbackClock.tell()) <= JUMP_DISTANCE):
+			self.jumpEnd = 0
+		return self.jumpEnd > 0
+
 	def doSeek(self, pts):
 		# keep the clock on the jump target, otherwise every resume or
 		# absolute seek in HLS would leave the estimate at the old spot
 		# - but not when enigma2 turns the jump down
 		if self.playbackClock is not None and pts is not None and pts >= 0 and self.getSeek() is not None:
 			self.playbackClock.syncTo(pts // PTS)
+			self.jumpEnd = monotonic() + JUMP_SECONDS
 
 		super().doSeek(pts)
 
@@ -1130,6 +1149,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# enigma2 turns it down too as long as the length is not known
 		if self.playbackClock is not None and pts is not None and seek is not None and seek.getLength()[1] >= 1:
 			self.playbackClock.add(int(pts / PTS))
+			self.jumpEnd = monotonic() + JUMP_SECONDS
 
 		super().doSeekRelative(pts)
 

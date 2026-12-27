@@ -544,16 +544,16 @@
     <eLabel position="30,770" size="6,280" zPosition="1" backgroundColor="#0040c4d8" />
     <eLabel position="280,965" size="1570,2" zPosition="3" backgroundColor="#0050606a" />
     <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="OpenSans; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
-    <widget source="session.CurrentService" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
+    <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="280,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="280,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="945,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="945,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Length</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="1610,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="1610,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Remaining</convert>
     </widget>
     <widget name="poster" position="54,776" size="195,268" zPosition="49" alphatest="blend" transparent="1" />
@@ -586,16 +586,16 @@
     <eLabel position="30,770" size="6,280" zPosition="1" backgroundColor="#0040c4d8" />
     <eLabel position="280,965" size="1570,2" zPosition="3" backgroundColor="#0050606a" />
     <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="OpenSans; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
-    <widget source="session.CurrentService" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
+    <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="280,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="280,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="945,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="945,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="center" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Length</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="1610,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+    <widget source="playbackTime" render="Label" position="1610,980" size="240,44" zPosition="4" font="OpenSans; 30" halign="right" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Remaining</convert>
     </widget>
     <widget name="poster" position="54,776" size="195,268" zPosition="49" alphatest="blend" transparent="1" />

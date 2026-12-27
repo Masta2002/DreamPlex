@@ -23,11 +23,12 @@ You should have received a copy of the GNU General Public License
 from bisect import bisect_right
 from os.path import join
 
-from enigma import eTimer
+from enigma import eTimer, iPlayableService
 
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Label import Label
+from Components.Sources.Source import Source
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
@@ -159,6 +160,45 @@ class WholePicture:
 		self.before = {}
 
 
+class PlaybackTime(Source):
+	"""
+	Stands in for session.CurrentService in front of the converter
+	ServicePosition. The service of the image says 0 as long as a pause lasts
+	and knows neither position nor length when the server converts the title.
+	The player knows both, and the chapters.
+	"""
+
+	MARK = 2  # type of an entry in a cut list
+	PTS = 90000  # of a second
+
+	def __init__(self, player):
+		Source.__init__(self)
+		self.player = player
+
+	def getService(self):
+		return self
+
+	service = property(getService)
+
+	def seek(self):
+		return self
+
+	def cueSheet(self):
+		return self
+
+	def getLength(self):
+		return 0, self.player.getMediaDuration() * self.PTS
+
+	def getPlayPosition(self):
+		return 0, (self.player.getPlaybackPosition() or 0) * self.PTS
+
+	def getCutList(self):
+		return [(x["start"] * self.PTS, self.MARK) for x in self.player.chapters]
+
+	def showNewTitle(self):
+		self.changed((self.CHANGED_SPECIFIC, iPlayableService.evCuesheetChanged))
+
+
 class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
@@ -254,6 +294,7 @@ class PlayerExtras(ShowsOnDisplay):
 		settings = config.plugins.dreamplex
 		countdown = int(settings.nextTitleCountdown.value) if self.autoPlayMode and self.nextPlaylistEntryAvailable() else 0
 		self.chapters = self.videoData.get("chapters", [])
+		self["playbackTime"].showNewTitle()
 		newTitles.stop()
 		data = self.getTitleData()
 		if self.lyrics is not None:

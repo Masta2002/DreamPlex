@@ -242,10 +242,10 @@ class Glass:
 		return "\n".join(body + self.getKeys())
 
 	def getPlayer(self):
-		gauge = """    <widget source="session.CurrentService" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
+		gauge = """    <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>"""
-		times = "\n".join(f"""    <widget source="session.CurrentService" render="Label" position="{x},980" size="240,44" zPosition="4" font="OpenSans; 30" halign="{align}" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
+		times = "\n".join(f"""    <widget source="playbackTime" render="Label" position="{x},980" size="240,44" zPosition="4" font="OpenSans; 30" halign="{align}" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">{kind}</convert>
     </widget>""" for x, align, kind in ((280, "left", "Position"), (945, "center", "Length"), (1610, "right", "Remaining")))
 		title = '    <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="OpenSans; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'

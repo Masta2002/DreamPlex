@@ -4,6 +4,8 @@
 import os
 import sys
 import unittest
+from glob import glob
+from os.path import join
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -11,7 +13,7 @@ import helpers  # noqa: E402
 
 helpers.setup_environment()
 
-from DreamPlex.DP_PlayerExtras import PlayerExtras, SkipPlan  # noqa: E402
+from DreamPlex.DP_PlayerExtras import PlaybackTime, PlayerExtras, SkipPlan  # noqa: E402
 from plexmock import MockPMS  # noqa: E402
 
 INTRO = {"type": "intro", "start": 60, "end": 120}
@@ -104,6 +106,24 @@ class TestTheChapters(unittest.TestCase):
 		player = Player(10)
 		player.skipTo(3000)
 		self.assertEqual(player.sought, [2998])
+
+
+class TestTheTimeOnTheScreen(unittest.TestCase):
+	def testOfThePlayerAndNotOfTheService(self):
+		service = PlaybackTime(Player(700)).service
+		self.assertEqual(service.seek().getPlayPosition(), (0, 700 * 90000))
+		self.assertEqual(service.seek().getLength(), (0, 3000 * 90000))
+		self.assertEqual(service.cueSheet().getCutList(), [(0, 2), (600 * 90000, 2), (1200 * 90000, 2)])
+
+	def testNotPlayingYet(self):
+		self.assertEqual(PlaybackTime(Player(None, 0)).seek().getPlayPosition(), (0, 0))
+
+	def testEverySkinAsksThePlayer(self):
+		for name in glob(join(helpers.REPO_ROOT, "src", "DreamPlex", "skins", "*", "skin.xml")):
+			with open(name, encoding="utf8") as f:
+				text = f.read()
+			self.assertNotIn("session.CurrentService", text, name)
+			self.assertIn('source="playbackTime"', text, name)
 
 
 class TestTheServer(unittest.TestCase):
