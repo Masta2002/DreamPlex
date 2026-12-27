@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   tag_and_release:
+    if: startsWith(github.repository_owner, 'oe-alliance')  # not in the forks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
