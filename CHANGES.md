@@ -22,7 +22,11 @@ V 3.0
 * the bottom line of all skins shows the other keys that can be used as pictures, colour keys without a function are not shown
 * screen saver in the menus: after 5 minutes without a key live TV is seen, or a black screen with logo and clock; time and kind can be set, or switched off
 * a server can be copied (menu key in the list of servers); "refresh library" loads the pictures again as well
+* backdrop videos are made with ffmpeg, which most images have already (it was mjpegtools), and fit to the chosen title
+* server menu: the red key (media sync) is shown; the sync says so when it can not write its pictures
 * system check: names missing packages and installs them from the feed
+* the cover, the song and the artist are shown while music is playing (can be switched off)
+* converted titles come with 1080p and 8 Mbps (it was 1024x768 with 2), for servers without an own setting
 * tested on openATV and OpenViX
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)

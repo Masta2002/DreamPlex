@@ -36,6 +36,7 @@ from Screens.Screen import Screen
 from . import _
 from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
+from .DP_MusicCover import DPS_MusicCover
 from .DP_NewTitles import newTitles
 from .DP_PlexExtras import PlexExtras
 from .DP_ThreeD import threeD
@@ -207,6 +208,7 @@ class PlayerExtras(ShowsOnDisplay):
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
 		self.chapters = []
+		self.musicCover = None  # screen of the cover, while a song is playing
 		self.lyrics = None  # screen with the words of the song, while they are wanted
 		self.hint = self.session.instantiateDialog(DPS_PlayerHint)
 		self.skipTimer = eTimer()
@@ -220,6 +222,8 @@ class PlayerExtras(ShowsOnDisplay):
 		if config.plugins.dreamplex.wholePicture.value:
 			self.wholePicture.start()
 		self["menuActions"] = ActionMap(["MenuActions"], {"menu": self.showPlayerMenu}, -5)
+		self.onExecBegin.append(self.uncoverMusicCover)
+		self.onExecEnd.append(self.coverMusicCover)
 		self.onClose.append(self.closeExtras)
 
 	def closeExtras(self):
@@ -228,6 +232,7 @@ class PlayerExtras(ShowsOnDisplay):
 		self.skipTimer.stop()
 		self.session.deleteDialog(self.hint)
 		self.hideLyrics()
+		self.hideMusicCover()
 
 	def showPlayerMenu(self):
 		"""Settings for the title that is playing, they end with the player."""
@@ -240,7 +245,7 @@ class PlayerExtras(ShowsOnDisplay):
 		if self.chapters:
 			choices.append((_("Chapters"), self.showChapters))
 		if self.getTitleData().get("type") == "track":
-			choices.append((_("Hide the lyrics"), self.hideLyrics) if self.lyrics is not None else (_("Show the lyrics"), self.showLyrics))
+			choices.append((_("Hide the lyrics"), self.endLyrics) if self.lyrics is not None else (_("Show the lyrics"), self.showLyrics))
 		if self.isSpeedPossible():
 			choices += [(text, lambda state=state: self.setSpeed(state)) for text, state in ((_("Speed: normal"), self.SEEK_STATE_PLAY), (_("Speed: double, without sound"), self.makeStateForward(2)), (_("Speed: half, without sound"), self.makeStateSlowMotion(2)))]
 		choices += [(_("Always show the whole picture"), lambda: setPicture(True)), (_("Picture as set for TV"), lambda: setPicture(False))]
@@ -269,6 +274,7 @@ class PlayerExtras(ShowsOnDisplay):
 	def showLyrics(self):
 		if self.lyrics is None:
 			self.lyrics = self.session.instantiateDialog(DPS_Lyrics, self.getExactPosition, self.getMediaDuration)
+		self.hideMusicCover()  # the lyrics have its place
 		self.lyrics.showText(_("Loading..."))
 		self.lyrics.show()
 		data = self.getTitleData()
@@ -293,6 +299,34 @@ class PlayerExtras(ShowsOnDisplay):
 			self.session.deleteDialog(self.lyrics)
 			self.lyrics = None
 
+	def endLyrics(self):
+		self.hideLyrics()
+		self.showMusicCover()
+
+	def showMusicCover(self):
+		data = self.getTitleData()
+		if data.get("type") != "track" or self.lyrics is not None or not config.plugins.dreamplex.musicCover.value:
+			self.hideMusicCover()
+		else:
+			if self.musicCover is None:
+				self.musicCover = self.session.instantiateDialog(DPS_MusicCover)
+				self.musicCover.show()
+			self.musicCover.showSong(data, self.plexInstance)
+
+	def uncoverMusicCover(self):
+		if self.musicCover is not None:
+			self.musicCover.show()
+
+	def coverMusicCover(self):
+		"""A menu opens, it would be below."""
+		if self.musicCover is not None:
+			self.musicCover.hide()
+
+	def hideMusicCover(self):
+		if self.musicCover is not None:
+			self.session.deleteDialog(self.musicCover)
+			self.musicCover = None
+
 	def startExtras(self):
 		"""a title begins, videoData is the one of this title"""
 		settings = config.plugins.dreamplex
@@ -306,6 +340,7 @@ class PlayerExtras(ShowsOnDisplay):
 				self.showLyrics()
 			else:
 				self.hideLyrics()
+		self.showMusicCover()
 		threeD.restore()  # the title before could have been one
 		mode = threeD.getMode(data)
 		if settings.threeD.value and mode != threeD.OFF:

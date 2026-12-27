@@ -51,6 +51,7 @@ config.plugins.dreamplex.fastScroll = ConfigYesNo()
 config.plugins.dreamplex.liveTvInViews = ConfigYesNo()
 config.plugins.dreamplex.rememberLibrary = ConfigYesNo(default=True)
 config.plugins.dreamplex.wholePicture = ConfigYesNo()
+config.plugins.dreamplex.musicCover = ConfigYesNo(default=True)
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
 config.plugins.dreamplex.menuLeft = ConfigYesNo()
 config.plugins.dreamplex.heroBanner = ConfigYesNo(default=True)
@@ -189,7 +190,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].segments = ConfigInteger(default=5, limits=(1, 10))
 
 	# universal transcoder settings
-	config.plugins.dreamplex.Entries[i].uniQuality = ConfigSelection(default="3", choices=[("0", "420x240, 320 kbps"), ("1", "576x320, 720 kbps"), ("2", "720x480, 1.5 Mbps"), ("3", "1024x768, 2 Mbps"), ("4", "1280x720, 3 Mbps"), ("5", "1280x720, 4 Mbps"), ("6", "1920x1080, 8 Mbps"), ("7", "1920x1080, 10 Mbps"), ("8", "1920x1080, 12 Mbps"), ("9", "1920x1080, 20 Mbps")])
+	config.plugins.dreamplex.Entries[i].uniQuality = ConfigSelection(default="6", choices=[("0", "420x240, 320 kbps"), ("1", "576x320, 720 kbps"), ("2", "720x480, 1.5 Mbps"), ("3", "1024x768, 2 Mbps"), ("4", "1280x720, 3 Mbps"), ("5", "1280x720, 4 Mbps"), ("6", "1920x1080, 8 Mbps"), ("7", "1920x1080, 10 Mbps"), ("8", "1920x1080, 12 Mbps"), ("9", "1920x1080, 20 Mbps")])
 	# codec the universal transcoder should encode to. h264 is what every
 	# server and decoder handles; hevc needs a Plex Pass server with hardware
 	# encoding enabled and is silently ignored (falling back to h264) when the
@@ -198,7 +199,7 @@ def initServerEntryConfig():
 	# hevc carries the same picture in clearly less bitrate, so its ladder
 	# spends that on resolution instead: every step shows what h264 shows one
 	# or two steps higher, and the top ones go beyond 1080p
-	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="3", choices=[("0", "568x320, 320 kbps"), ("1", "720x480, 720 kbps"), ("2", "1280x720, 1.5 Mbps"), ("3", "1280x720, 2 Mbps"), ("4", "1920x1080, 3 Mbps"), ("5", "1920x1080, 4 Mbps"), ("6", "2560x1440, 8 Mbps")])
+	config.plugins.dreamplex.Entries[i].uniQualityHevc = ConfigSelection(default="5", choices=[("0", "568x320, 320 kbps"), ("1", "720x480, 720 kbps"), ("2", "1280x720, 1.5 Mbps"), ("3", "1280x720, 2 Mbps"), ("4", "1920x1080, 3 Mbps"), ("5", "1920x1080, 4 Mbps"), ("6", "2560x1440, 8 Mbps")])
 
 	# WOL
 	config.plugins.dreamplex.Entries[i].wol = ConfigYesNo()

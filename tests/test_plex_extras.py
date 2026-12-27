@@ -18,6 +18,7 @@ import DreamPlex.DPH_Relay as relay
 import DreamPlex.DP_TitleMenu as title_menu
 import DreamPlex.DP_PlayerExtras as player_extras
 from Components.config import config
+import DreamPlex.DP_MusicCover as music_cover
 from DreamPlex.DP_Lyrics import DPS_Lyrics, LyricsText
 from DreamPlex.DP_PlexExtras import PlexExtras
 
@@ -250,6 +251,51 @@ class TestTheLyrics(_Case):
 			self.assertEqual(seen, [["", "", "a"], ["", "a", "b"], ["a", "b", ""]])
 			screen.setData(None)
 			self.assertEqual(screen["line4"].text, "There are no lyrics for this song.")
+
+
+class TestTheCoverOfASong(unittest.TestCase):
+
+	SONG = {"type": "track", "title": "Lied", "ratingKey": "101", "parentRatingKey": "1", "grandparentTitle": "Band", "parentTitle": "Album", "server": "x", "parentThumb": "http://x/photo?a=1&width=999&height=999"}
+
+	def newPlayer(self, data):
+		player = player_extras.PlayerExtras()
+		player.session, player.plexInstance, player.lyrics, player.musicCover = mock.Mock(), mock.Mock(), None, None
+		player.getTitleData = lambda: data
+		return player
+
+	def test_only_for_songs(self):
+		for data, isWanted, expected in ((self.SONG, True, True), (self.SONG, False, False), ({"type": "movie"}, True, False)):
+			player = self.newPlayer(data)
+			with mock.patch.object(player_extras.config.plugins.dreamplex.musicCover, "value", isWanted):
+				player.showMusicCover()
+			self.assertEqual(player.musicCover is not None, expected)
+
+	def test_the_lyrics_have_its_place(self):
+		player = self.newPlayer(self.SONG)
+		player.showMusicCover()
+		cover = player.musicCover
+		player.lyrics = mock.Mock()
+		player.showMusicCover()
+		self.assertIsNone(player.musicCover)
+		player.session.deleteDialog.assert_called_once_with(cover)
+		player.endLyrics()
+		self.assertIsNotNone(player.musicCover)
+
+	def test_what_is_shown(self):
+		screen = mock.MagicMock(COVER=400, factor=1.5, wanted=None)
+		parts = {x: mock.Mock() for x in ("cover", "song", "artist", "album")}
+		screen.__getitem__.side_effect = parts.__getitem__
+		plex = mock.Mock(**{"getServerName.return_value": "Home"})
+		with mock.patch.object(music_cover, "downloadToFile") as load:
+			music_cover.DPS_MusicCover.showSong(screen, self.SONG, plex)
+			music_cover.DPS_MusicCover.showSong(screen, dict(self.SONG, title="Next"), plex)
+		load.assert_called_once()  # the same album
+		self.assertEqual(load.call_args[0][0], "http://x/photo?a=1&width=600&height=600")
+		self.assertTrue(load.call_args[0][1].endswith("home_1_poster_600x600_v2.jpg"))
+		self.assertEqual([parts[x].setText.call_args[0][0] for x in ("song", "artist", "album")], ["Next", "Band", "Album"])
+		screen.picload.reset_mock()
+		music_cover.DPS_MusicCover.onCover(screen, "another", None)
+		screen.picload.startDecode.assert_not_called()
 
 
 class TestTheSpeed(unittest.TestCase):
