@@ -85,6 +85,7 @@
       <convert type="MenuEntryCompare">aboutEntry</convert>
       <convert type="ConditionalShowHide" />
     </widget>
+    <widget source="help" render="Label" position="1280,560" size="600,440" font="OpenSans; 28" halign="center" foregroundColor="grey" backgroundColor="background" zPosition="5" transparent="1" />
     <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_About -->

@@ -2484,3 +2484,33 @@ msgstr "Mit Name und Passwort aus diesen Einstellungen"
 
 msgid "%s (recommended)"
 msgstr "%s (empfohlen)"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Den ersten Server einrichten: Plex, Jellyfin oder Emby."
+
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "DreamPlex schließen und zurück zum Fernsehsender."
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Server, Einstellungen, Hintergrundvideos, gespeicherte Bilder und die Systemprüfung."
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Server hinzufügen, ändern oder entfernen, anmelden und Netzwerkordner zuordnen."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Oberfläche, Wiedergabe, Ordner und alles andere, was für alle Server gilt."
+
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Aus den gespeicherten Hintergrundbildern kurze, bewegte Hintergrundvideos machen. Die Bilder dafür lädt vorher der Medienabgleich im Menü eines Servers."
+
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Die auf dem Receiver gespeicherten Cover und Hintergrundbilder löschen, um Platz zu schaffen. Sie werden bei Bedarf neu geladen."
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Prüfen, ob Player, Programme, Ordner und Server bereit sind, und Fehlendes installieren."
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Version, Autoren und Angaben zum Receiver und zu den Servern."
+
+msgid "Open the libraries of this %s server."
+msgstr "Die Bibliotheken dieses %s-Servers öffnen."

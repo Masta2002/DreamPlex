@@ -85,6 +85,8 @@
     </widget>
     <eLabel position="1480,496" size="410,260" zPosition="-1" backgroundColor="#38000000" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plexi_FHD/images/logo.png" position="1573,514" size="225,225" zPosition="1" alphatest="blend" />
+    <widget source="help" render="Label" position="1496,790" size="378,235" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" zPosition="5" transparent="1" />
+    <eLabel position="1480,776" size="410,260" zPosition="-1" backgroundColor="#38000000" />
     <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_About -->

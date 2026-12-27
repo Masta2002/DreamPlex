@@ -89,6 +89,7 @@
   <!-- title -->
   <panel name="Title" />
 
+    <widget source="help" render="Label" position="55,935" size="1130,95" font="OpenSans; 28" foregroundColor="foreground" backgroundColor="background" zPosition="30" transparent="1" />
     <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />
 </screen>
   <!-- DPS_About -->

@@ -52,6 +52,7 @@
     </widget>
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlackDon_FHD/images/strip.png" position="0,170" size="1920,330" zPosition="1"  />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlackDon_FHD/images/logo.png" position="772,20" size="375,375" zPosition="3" alphatest="blend" />
+    <widget source="help" render="Label" position="1320,560" size="560,400" font="OpenSans; 28" foregroundColor="grey" backgroundColor="background" zPosition="5" transparent="1" />
     <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_About -->

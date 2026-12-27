@@ -80,6 +80,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 		self["title"] = StaticText()
 
 		self["menu"] = DPS_List()
+		self["help"] = StaticText()  # what the selected entry is for
 
 		self["actions"] = HelpableActionMap(self, "DP_MainMenuActions",
 			{
@@ -95,6 +96,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.session.nav.stopService()
 
 		self.screenSaver = ScreenSaver(self)
+		self["menu"].onSelectionChanged.append(self.updateHelp)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
 
@@ -255,6 +257,28 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 	def refreshMenu(self):
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
+		self.updateHelp()  # a new list does not tell what is selected
+
+	def updateHelp(self):
+		entry = self["menu"].getCurrent()
+		helpTexts = {
+			"DPS_ServerConfig": _("Set up the first server: Plex, Jellyfin or Emby."),
+			"LiveTv": _("Close DreamPlex and go back to the TV channel."),
+			Plugin.MENU_SYSTEM: _("Servers, settings, backdrop videos, stored pictures and the system check."),
+			"DPS_Server": _("Add, change or remove servers, sign in and assign network folders."),
+			"DPS_Settings": _("Interface, playback, folders and everything else that counts for all servers."),
+			"DPS_Syncer": _("Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."),
+			"CleanUp": _("Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."),
+			"DPS_SystemCheck": _("Check whether the players, the programs, the folders and the servers are ready, and install what is missing."),
+			"DPS_About": _("Version, authors and details about the receiver and the servers.")
+		}
+		if entry is None:
+			text = ""
+		elif entry[1] == Plugin.MENU_SERVER:
+			text = _("Open the libraries of this %s server.") % libraries.NAMES[entry[3].serverKind.value]
+		else:
+			text = helpTexts.get(entry[1], "")
+		self["help"].setText(text)
 
 	def getSettingsMenu(self):
 		self.nextExitIsQuit = False

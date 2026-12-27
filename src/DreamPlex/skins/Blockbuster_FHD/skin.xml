@@ -87,6 +87,7 @@
     <eLabel position="1006,128" size="2,464" zPosition="0" backgroundColor="#00b4b4b4" />
     <eLabel position="1824,128" size="2,464" zPosition="0" backgroundColor="#00b4b4b4" />
     <widget name="miniTv" position="1008,130" size="816,460" zPosition="1" backgroundColor="background-pig" />
+    <widget source="help" render="Label" position="1010,630" size="820,390" font="OpenSans; 28" foregroundColor="grey" backgroundColor="background" zPosition="5" transparent="1" />
     <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_About -->

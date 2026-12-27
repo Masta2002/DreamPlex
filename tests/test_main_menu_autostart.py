@@ -151,7 +151,7 @@ NAMESPACE = {
 
 # the methods of the real screen the remote reaches here; the rest of the
 # screen (skin, mini TV, the server check and its Wake On Lan) is stood in for
-REAL = ("okbuttonClick", "cancel", "getServerList", "getSettingsMenu", "checkSelectionOverride", "refreshMenu")
+REAL = ("okbuttonClick", "cancel", "getServerList", "getSettingsMenu", "checkSelectionOverride", "refreshMenu", "updateHelp")
 
 
 def _make_menu(servers, allowOverride=True):
@@ -177,7 +177,7 @@ def _make_menu(servers, allowOverride=True):
 
 	attributes.update(checkServerState=checkServerState, setTitle=setTitle, __getitem__=getitem, exit=exit)
 	screen = type("MainMenuStandIn", (object,), attributes)()
-	screen.widgets = {"menu": _Menu()}
+	screen.widgets = {"menu": _Menu(), "help": type("Help", (object,), {"setText": lambda self, text: None})()}
 	screen.session = _Session()
 	screen.entered = entered
 	screen.left = left

@@ -17,10 +17,15 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
+from os.path import join
+
 from enigma import getDesktop
 
+from skin import domScreens
 from Components.config import config
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
+from .DP_SkinLoader import skinLoader
 from .DP_SkinLook import skinLook
 
 
@@ -30,11 +35,29 @@ class MenuLeft:
 
 	For skinners: the screens are DPS_MainMenuLeft and DPS_ServerMenuLeft with
 	the elements of DPS_MainMenu and DPS_ServerMenu, "menu" is a list.
+	"help" (DPS_MainMenu only) explains the selected entry.
 	With the banner see DP_Hero for its elements.
 	"""
 
-	TV = (720, 405)  # size of the picture
-	TV_ABOVE_BANNER = (544, 306)
+	FOLDER = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex")
+	TV = (640, 360)  # size of the picture
+	TV_ABOVE_BANNER = (480, 270)
+	# the pictures of the entries, for a skin that has none of its own
+	SYMBOLS = {
+		"serverEntry": "dreamplex",
+		"jellyfinEntry": "server-jellyfin",
+		"embyEntry": "server-emby",
+		"systemEntry": "menu_system",
+		"settingsEntry": "menu_system",
+		"aboutEntry": "menu_info",
+		"LiveTv": "menu_tv",
+		"movieEntry": "menu_movies",
+		"showEntry": "menu_shows",
+		"musicEntry": "menu_music",
+		"pictureEntry": "menu_photos",
+		"mixedEntry": "dreamplex",
+		"serverFilter": "dreamplex"
+	}
 
 	def isWanted(self):
 		return config.plugins.dreamplex.menuLeft.value
@@ -67,23 +90,54 @@ class MenuLeft:
 		<widget name="heroSummary" position="670,520" size="580,100" font="{font};17" foregroundColor="{grey}" {look} />
 		<widget name="heroKey" position="670,629" size="200,26" font="{font};17" foregroundColor="#00ffffff" backgroundColor="#00224fcf" halign="center" valign="center" zPosition="3" />"""
 
+	def getSymbols(self, position, size):
+		"""The big picture of the selected entry, the same ones as in the menus of the skin."""
+		pictures = {entry: join(self.FOLDER, "skins", "default_FHD", "picons", f"{picture}.png") for entry, picture in self.SYMBOLS.items()}
+		if skinLoader.isLoaded():
+			for screen in [domScreens[x][0] for x in ("DPS_MainMenu", "DPS_ServerMenu") if x in domScreens]:
+				for widget in screen.iter("widget"):
+					entry = next((x.text for x in widget.iter("convert") if x.get("type") == "MenuEntryCompare"), None)
+					if entry and widget.get("pixmap"):
+						pictures[entry.strip()] = widget.get("pixmap")
+		return "".join(f"""
+		<widget source="menu" render="Pixmap" pixmap="{picture}" position="{position}" size="{size},{size}" alphatest="blend" scale="1" zPosition="2">
+			<convert type="MenuEntryCompare">{entry}</convert>
+			<convert type="ConditionalShowHide" />
+		</widget>""" for entry, picture in pictures.items())
+
+	def getRow(self):
+		"""One entry of the list: a piece of the bar that the other menu has."""
+		selected = skinLook.selected
+		dark = f"#00{bytes(int(x * 0.6) for x in bytes.fromhex(selected[-6:])).hex()}"
+		return f"""{{"template": [
+				MultiContentEntryLinearGradient(pos = (0, 0), size = (410, 48), startColor = "#0026292c", endColor = "#000c0e10", startColorSelected = "{selected}", endColorSelected = "{dark}"),
+				MultiContentEntryLinearGradient(pos = (0, 0), size = (410, 1), startColor = "#0044484c", endColor = "#0044484c", startColorSelected = "{skinLook.highlight}", endColorSelected = "{skinLook.highlight}"),
+				MultiContentEntryLinearGradient(pos = (0, 48), size = (410, 2), startColor = "#00000000", endColor = "#00000000", startColorSelected = "#00000000", endColorSelected = "#00000000"),
+				MultiContentEntryText(pos = (16, 0), size = (384, 48), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER | RT_BLEND, text = 0)
+			], "fonts": [gFont("{skinLook.font}", 26)], "itemHeight": 50}}"""
+
 	def getSkin(self, name, hasUser):
 		skinLook.read()
 		font, selected, grey, background = skinLook.font, skinLook.selected, skinLook.grey, skinLook.background
 		if self.hasBanner(hasUser):
-			listTop, top, (width, height) = 70, 70, self.TV_ABOVE_BANNER
-			more = self.getUser(385, 27, 500, (680, 960, 990)) + self.getBanner()
+			width, height = self.TV_ABOVE_BANNER
+			frame, left, top = "519,308", 520, 90
+			more = self.getUser(385, 27, 500, (680, 960, 990)) + self.getBanner() + self.getSymbols("1045,126", 200)
 		else:
-			listTop, top, (width, height) = 100, 110, self.TV
-			more = self.getUser(560, 35, 500, (690, 500, 530)) if hasUser else ""
+			width, height = self.TV
+			frame, left, top = "692,411", 526, 96
+			more = self.getSymbols("500,500", 150)
+			more += self.getUser(530, 35, 670, (860, 670, 700)) if hasUser else f"""
+		<widget source="help" render="Label" position="670,505" size="560,140" valign="center" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />"""
 		if hasUser:
 			more += f"""
 		<widget name="btn_red" position="30,664" size="20,27" alphatest="blend" scale="1" />
 		<widget name="btn_redText" position="60,664" size="380,27" font="{font};18" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />"""
-		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,{listTop}" size="410,550" font="{font};26" itemHeight="50" valign="center" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{selected}" scrollbarMode="showOnDemand" enableWrapAround="1">
-			<convert type="StringList" />
+		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,72" size="410,550" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{selected}" scrollbarMode="showOnDemand" enableWrapAround="1">
+			<convert type="TemplatedMultiContent">{self.getRow()}</convert>
 		</widget>
-		<widget name="miniTv" position="500,{top}" size="{width},{height}" backgroundColor="#ff000000" />{more}""")
+		<ePixmap pixmap="{join(self.FOLDER, "tv_frame.svg")}" position="500,72" size="{frame}" alphatest="blend" scale="1" zPosition="-1" />
+		<widget name="miniTv" position="{left},{top}" size="{width},{height}" backgroundColor="#ff000000" />{more}""")
 
 	def apply(self, screen, name, hasUser=False):
 		"""Before the elements of the screen are made, after the settings of the skin were read."""

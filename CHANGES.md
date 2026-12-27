@@ -10,6 +10,7 @@ V 3.0
 * servers of Jellyfin and Emby next to those of Plex: several of different kinds at the same time, each with its own entry in the main menu
 * Jellyfin and Emby: libraries, search, continue watching, watched marks, favourites, people, versions, tracks, converting at the server, sign in with name and password, an API key, Quick Connect (Jellyfin) or Emby Connect
 * sign in without the remote control: the receiver shows a page for the phone or the PC to enter name and password, only in the home network and only with the code from the screen
+* the main menu and the System menu explain the selected entry; the menus as a list on the left have the pictures of the entries and a frame around the TV, too
 * the free TV channels of Plex with what is on now and next, for everybody with an account (menu of a Plex server); encrypted ones are left out
 * main menu sorted anew: servers, live TV, System with everything else
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart

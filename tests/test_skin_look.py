@@ -54,7 +54,8 @@ def getScreens():
 		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),
 		"order": order.DPS_LibraryOrder.__new__(order.DPS_LibraryOrder).buildSkin(),
 		"photos": photos.DPS_Photos.__new__(photos.DPS_Photos).buildSkin(),
-		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True)
+		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True),
+		"menuMain": menu.menuLeft.getSkin("DPS_MainMenuLeft", False)
 	}
 
 
@@ -71,7 +72,7 @@ class TestEachSkin(unittest.TestCase):
 					self.assertNotIn("System check", xml)
 					hasPanel = any("TemplateBaseScreen" in x.get("name") for x in root.iter("panel"))
 					self.assertEqual(len([x for x in root.iter("widget") if x.get("source") == "Title"]), 0 if hasPanel else 1, kind)
-					if kind != "menu":
+					if not kind.startswith("menu"):
 						self.assertIn(pictures["key_red"], xml)
 					for element in root:
 						if element.get("position"):
