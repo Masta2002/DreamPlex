@@ -120,7 +120,7 @@
 	<!-- DPS_About -->
 	<screen name="DPS_About" position="0,0" size="1920,1080" title=" " backgroundColor="background" flags="wfNoBorder">
 	<!-- background -->
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/background2.png" position="0,0" zPosition="1" size="1920,1080" transparent="0" />
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/background2.png" position="0,0" zPosition="-1" size="1920,1080" transparent="0" />
   
 	<!-- mini-tv -->
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/images/frame-tv.png" position="1069,101" zPosition="11" size="610,375" alphatest="blend" transparent="1" />

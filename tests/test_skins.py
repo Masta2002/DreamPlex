@@ -39,6 +39,14 @@ class TestSkins(unittest.TestCase):
 			with open(path, encoding="utf-8") as handle:
 				self.assertNotRegex(handle.read(), r'fill="url[^>]*fill-opacity|fill-opacity[^>]*fill="url', path)
 
+	def testTheAboutTextIsInFrontOfTheBackground(self):
+		"""A ScrollLabel hands its zPosition on to the text in it and stays at 0 itself."""
+		for name, root in self.eachSkin():
+			screen = next(x for x in root.iter("screen") if x.get("name") == "DPS_About")
+			for picture in screen.iter("ePixmap"):
+				if picture.get("size") == "1920,1080":
+					self.assertLess(int(picture.get("zPosition", 0)), 0, name)
+
 	def testTheListsAreReadable(self):
 		"""Against the dark ground, and the letters of the selected row against its bar."""
 		dark = luminance("212121")
