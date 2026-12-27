@@ -143,7 +143,13 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 		menu = [(_("Search everywhere"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "search", "hasPromptTag": True})]
 		if self.createExtras().getAccountToken():
 			menu.append((_("Watchlist"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"address": address, "special": "watchlist"}))
-		return menu
+		return menu + self.getMenuOfAccount()
+
+	def getMenuOfAccount(self):
+		"""@return: what Plex gives to everybody with an account, also without a server"""
+		if not self.createExtras().getAccountToken():
+			return []
+		return [(_("Plex channels"), getPlugin("mixed", Plugin.MENU_MIXED), "mixedEntry", {"special": "channels"})]
 
 	def createExtras(self):
 		return PlexExtras(self)
@@ -196,8 +202,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 			# an empty list, not the ([], {}) of the view loaders: the server menu
 			# took that pair for a list of two rows, the first one an empty list,
 			# and the listbox took enigma2 down with it (seen on OpenATV 7.6.0)
+			isAnswered = usesPlexTv and tree is not False and not self.lastError
 			self.lastError = self.lastError or _("No data in this section!")
-			return []
+			return self.getMenuOfAccount() if isAnswered and myFilter is None else []
 
 		if summerizeServers and usesPlexTv and not serverFilterActive:
 			return self.getServersOfSections(entries, myFilter)

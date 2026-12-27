@@ -2418,3 +2418,9 @@ msgstr "Was die Video-Taste zu einem Titel zeigt: die Trailer des Servers (Plex 
 
 msgid "Select the folder of the server"
 msgstr "Ordner des Servers auswählen"
+
+msgid "Plex channels"
+msgstr "Plex-Sender"
+
+msgid "All channels"
+msgstr "Alle Sender"

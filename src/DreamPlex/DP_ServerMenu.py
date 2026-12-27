@@ -436,7 +436,11 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 		self.executeSelectedEntry(searchEntry)
 
 	def openSpecial(self, entryData, text=""):
-		"""Titles of all libraries of the server."""
+		"""Titles of all libraries of the server, and the TV channels of Plex."""
+		if entryData["special"] == "channels":
+			from .DP_PlexChannels import DPS_PlexChannels
+			self.session.open(DPS_PlexChannels, self.plexInstance)
+			return
 		from .DP_Wall import DPS_PosterWall
 		extras = self.plexInstance.createExtras()
 		if entryData["special"] == "search":

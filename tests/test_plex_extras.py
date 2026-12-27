@@ -169,7 +169,7 @@ class TestTheWatchlist(_Case):
 		def names():
 			return [x[0] for x in self.plex.getMenuOfServer("x")]
 
-		self.assertEqual(names(), ["Search everywhere", "Watchlist"])
+		self.assertEqual(names(), ["Search everywhere", "Watchlist", "Plex channels"])
 		self.plex.serverConfig_myplexToken = ""
 		self.assertEqual(names(), ["Search everywhere"])
 
