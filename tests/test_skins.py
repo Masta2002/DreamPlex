@@ -33,6 +33,12 @@ class TestSkins(unittest.TestCase):
 		for name in sorted(os.listdir(SKINS)):
 			yield name, parse(os.path.join(SKINS, name, "skin.xml")).getroot()
 
+	def testSeeThroughGradients(self):
+		"""enigma2 ignores "fill-opacity" on a gradient: the empty stars looked like the full ones."""
+		for path in glob(os.path.join(SKINS, "*", "**", "*.svg"), recursive=True):
+			with open(path, encoding="utf-8") as handle:
+				self.assertNotRegex(handle.read(), r'fill="url[^>]*fill-opacity|fill-opacity[^>]*fill="url', path)
+
 	def testTheListsAreReadable(self):
 		"""Against the dark ground, and the letters of the selected row against its bar."""
 		dark = luminance("212121")

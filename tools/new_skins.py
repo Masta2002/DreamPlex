@@ -998,7 +998,7 @@ class BlueLine(Glass):
 		for name, size in (("focus_list", (628, 60)), ("focus_view", (790, 52)), ("focus_settings", (1840, 40))):
 			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)"/>' % size, gradient("a", (0, 0, 0, size[1]), (0, "#ffd84a"), (1, "#f2ae00")))
 		for name, size, top, end, clear in (("head", (1920, 86), "#0f4a94", "#07295a", 1), ("keys", (1920, 64), "#1a5fb4", "#0f4488", 1), ("column", (700, 994), "#0a3673", "#051c40", 1), ("window", self.WINDOW, "#0d3f82", "#06214a", 1), ("veil", (1920, 1080), "#0b4596", "#041c42", 0.84), ("panel", (1172, 440), "#0a3673", "#051c40", 0.88), ("strip", (640, 84), "#0a3673", "#051c40", 0.7)):
-			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)" fill-opacity="%s"/>' % (*size, clear), gradient("a", (0, 0, 0, size[1]), (0, top), (1, end)))
+			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)" opacity="%s"/>' % (*size, clear), gradient("a", (0, 0, 0, size[1]), (0, top), (1, end)))
 		for name in sorted({x for x, y in ENTRIES_MAIN + ENTRIES_SERVER}):
 			self.drawSymbol(name, self.SYMBOL).save(join(folder, f"{name}.png"), optimize=True)
 

@@ -434,7 +434,7 @@
 		<widget name="title" transparent="1" zPosition="5" halign="left" position="300,670" size="940,42" font="OpenSans;30" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="shortDescription" transparent="1" zPosition="99" halign="left" position="300,715" size="940,255" font="OpenSans; 27" foregroundColor="foreground" backgroundColor="background" />
 		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_dark.svg" zPosition="83" position="990,978" size="180,36" alphatest="blend" transparent="1" />
-		<widget name="rating_stars" zPosition="84" position="990,978" size="180,36" alphatest="blend" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_bright.svg" />
+		<widget name="rating_stars" zPosition="84" position="990,978" size="180,36" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_bright.svg" />
 		<widget name="yearLabel" transparent="1" zPosition="4" halign="left" position="1260,670" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="year" transparent="1" zPosition="4" halign="left" position="1420,670" size="490,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="genreLabel" transparent="1" zPosition="4" halign="left" position="1260,705" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
@@ -541,7 +541,7 @@
 		<widget name="title" transparent="1" zPosition="5" halign="left" valign="bottom" noWrap="1" position="565,600" size="730,40" font="OpenSans;30" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="shortDescription" transparent="1" zPosition="10" halign="left" position="1305,675" size="600,350" font="OpenSans; 27" foregroundColor="foreground" backgroundColor="background" />
 		<ePixmap position="580,645" size="180,36" zPosition="85" transparent="1" alphatest="blend" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_dark.svg" />
-		<widget name="rating_stars" position="580,645" size="180,36" zPosition="86" alphatest="blend" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_bright.svg" />
+		<widget name="rating_stars" position="580,645" size="180,36" zPosition="86" transparent="1" orientation="orHorizontal" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/BlueMod_FHD/icons/five_stars_bright.svg" />
 		<widget name="yearLabel" transparent="1" zPosition="4" halign="left" position="783,640" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
 		<widget name="year" transparent="1" zPosition="4" halign="left" position="923,640" size="370,30" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" />
 		<widget name="genreLabel" transparent="1" zPosition="4" halign="left" position="783,675" size="170,30" font="OpenSans; 24" foregroundColor="bernstein" backgroundColor="background" />
