@@ -437,11 +437,12 @@ class TestTheBackdropVideo(unittest.TestCase):
 		shown = []
 		picture = stillPicture.StillPicture(None)
 		picture.showiframe = types.SimpleNamespace(showStillpicture=shown.append, finishStillPicture=lambda: shown.append("end"))
-		picture.skinAttributes = None
-		picture.postWidgetCreate(None)
-		picture.setStillPicture("a.m1v")
+		for attributes in (None, []):  # openATV, OpenViX
+			picture.skinAttributes = attributes
+			picture.postWidgetCreate(None)
+			picture.setStillPicture("a.m1v" if attributes is None else "a2.m1v")
 		self.assertEqual(shown, [], "a skin without the widget")
-		picture.skinAttributes = []
+		picture.skinAttributes = [("position", "0,0")]
 		picture.postWidgetCreate(None)
 		for name in ("b.m1v", "b.m1v", "c.m1v"):
 			picture.setStillPicture(name)

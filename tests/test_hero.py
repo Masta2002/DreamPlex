@@ -128,9 +128,10 @@ class TestTheBanner(unittest.TestCase):
 		self.assertFalse(self.screen["heroBack"].visible)
 
 	def test_a_skin_without_it(self):
-		self.screen["heroTitle"].skinAttributes = None
-		self.load([test_wall.video("1", "A")])
-		self.assertEqual(self.banner.entries, [])
+		for attributes in (None, []):  # openATV, OpenViX
+			self.screen["heroTitle"].skinAttributes = attributes
+			self.load([test_wall.video("1", "A")])
+			self.assertEqual(self.banner.entries, [])
 
 	def test_the_keys_of_the_menu(self):
 		self.load([test_wall.video("1", "A"), test_wall.video("2", "B")])

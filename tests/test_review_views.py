@@ -31,7 +31,7 @@ config = view.config
 class _Widget(object):
 	def __init__(self):
 		self.text, self.visible, self.position, self.instance = "", True, (10, 20), mock.Mock()
-		self.skinAttributes = []
+		self.skinAttributes = [("position", "10,20")]
 		self.pixmaps = [None] * 12
 
 	def setText(self, text):

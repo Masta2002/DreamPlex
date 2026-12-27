@@ -74,7 +74,7 @@ class HeroBanner:
 		skinLook.showWholeLines(self.screen["heroSummary"], 17)
 
 	def isInSkin(self):
-		return self.screen["heroTitle"].skinAttributes is not None  # an instance is there without it, too
+		return bool(self.screen["heroTitle"].skinAttributes)  # an instance is there without it, too. None (openATV) or empty (OpenViX)
 
 	def hide(self):
 		for name in self.TEXTS + ("heroFrame", "heroPoster", "heroProgress"):

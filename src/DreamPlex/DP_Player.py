@@ -447,7 +447,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.buildPosterData()
 
 	def showPoster(self):
-		if self["poster"].skinAttributes is not None:
+		if self["poster"].skinAttributes:
 			self.EXpicloadPoster.startDecode(self.whatPoster, 0, 0, False)
 			self.ptr = self.EXpicloadPoster.getData()
 			self.renderPoster()

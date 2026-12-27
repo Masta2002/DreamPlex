@@ -523,7 +523,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 			self.page = index // self.places
 			self.showPage()
 		place = index % self.places
-		if self["frame"].skinAttributes is not None:
+		if self["frame"].skinAttributes:
 			position = self[f"poster{place}"].instance.position()
 			size, poster = self["frame"].instance.size(), self[f"poster{place}"].instance.size()
 			self["frame"].instance.move(ePoint(position.x() - (size.width() - poster.width()) // 2, position.y() - (size.height() - poster.height()) // 2))
@@ -936,7 +936,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 			else:
 				self[f"tab{index}"].hide()
 		self["tabSelected"].setText(self.tabs[self.tab][0])
-		if self["tabSelected"].skinAttributes is not None:
+		if self["tabSelected"].skinAttributes:
 			self["tabSelected"].instance.move(self[f"tab{self.tab - self.firstTab}"].instance.position())
 
 	def loadTab(self):

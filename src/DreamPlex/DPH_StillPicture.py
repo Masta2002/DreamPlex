@@ -87,7 +87,7 @@ class StillPicture(Renderer):
 			self.changed()
 
 	def postWidgetCreate(self, instance):
-		self.element = self.skinAttributes is not None
+		self.element = bool(self.skinAttributes)
 
 	def showStillPicture(self):
 		if self.elementExists() and self.getStillpicture():
