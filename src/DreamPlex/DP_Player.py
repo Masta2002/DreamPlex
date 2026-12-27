@@ -231,6 +231,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			iPlayableService.evUser + 12: self.__evPluginError,
 			iPlayableService.evBuffering: self.__evUpdatedBufferInfo,
 			iPlayableService.evEOF: self.__evEOF,
+			iPlayableService.evStart: self.__evStart,
 			iPlayableService.evUpdatedInfo: self.__evUpdatedInfo,
 			iPlayableService.evVideoSizeChanged: self.__evVideoSizeChanged,
 		})
@@ -256,6 +257,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.setSeekState(self.SEEK_STATE_PLAY)
 
 			self.onLayoutFinish.append(self.resumePlayerData)
+
+	def __evStart(self):
+		"""OpenViX starts a title a moment after playService(), so play() found no service to ask for the position."""
+		if self.seek is None and self.loading is None and not self.isOver:
+			service = self.session.nav.getCurrentService()
+			self.seek = service and service.seek()
 
 	def __evUpdatedInfo(self):
 		self.logPicture()

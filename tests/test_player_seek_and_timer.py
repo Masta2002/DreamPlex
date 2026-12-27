@@ -194,5 +194,45 @@ class TestSeekWatcherDoesNotBlockTheMainLoop(unittest.TestCase):
 				"firing after the player is gone")
 
 
+class LateStartTest(unittest.TestCase):
+	"""OpenViX starts the service a moment after playService(): there was no position, no length and no speed."""
+
+	class Service:
+		def seek(self):
+			return "seek"
+
+	class Player:
+		seek = None
+		loading = None
+		isOver = False
+
+		def __init__(self, service):
+			self.session = self.nav = self
+			self.getCurrentService = lambda: service
+
+	def start(self, player):
+		names = {}
+		function = findFunction("__evStart")
+		exec(compile(ast.Module(body=[function], type_ignores=[]), PLAYER, "exec"), names)
+		names["__evStart"](player)
+		return player.seek
+
+	def testThePositionIsFoundWhenTheTitleStartsLater(self):
+		self.assertEqual("seek", self.start(self.Player(self.Service())))
+
+	def testNothingIsAskedBetweenTwoTitlesOrAfterTheEnd(self):
+		for name in ("loading", "isOver"):
+			player = self.Player(self.Service())
+			setattr(player, name, True)
+			self.assertIsNone(self.start(player), name)
+
+	def testNoServiceIsNoError(self):
+		self.assertIsNone(self.start(self.Player(None)))
+
+	def testTheEventIsConnected(self):
+		with open(PLAYER, encoding="utf-8") as handle:
+			self.assertIn("iPlayableService.evStart: self.__evStart", handle.read())
+
+
 if __name__ == "__main__":
 	unittest.main()
