@@ -47,6 +47,13 @@ class TestSkins(unittest.TestCase):
 				if picture.get("size") == "1920,1080":
 					self.assertLess(int(picture.get("zPosition", 0)), 0, name)
 
+	def testTheFolderIsNotOnItsName(self):
+		for name, root in self.eachSkin():
+			widgets = {x.get("name"): x for x in next(x for x in root.iter("screen") if x.get("name") == "DPS_PathSelector").iter("widget")}
+			places = [[int(y) for x in ("position", "size") for y in widgets[z].get(x).split(",")] for z in ("targetText", "target")]
+			self.assertLessEqual(places[0][0] + places[0][2], places[1][0], name)
+			self.assertIsNotNone(widgets["filelist"].get("selectionPixmap"), name)
+
 	def testTheListsAreReadable(self):
 		"""Against the dark ground, and the letters of the selected row against its bar."""
 		dark = luminance("212121")

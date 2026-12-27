@@ -232,9 +232,9 @@
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- content -->
-    <widget name="targetText" zPosition="10" position="100,80" transparent="1" size="880,50" font="OpenSans; 32" backgroundColor="background" halign="left" />
-    <widget name="target" zPosition="10" position="100,80" transparent="1" size="880,50" valign="center" font="OpenSans; 32" backgroundColor="background" />
-    <widget name="filelist" foregroundColor="foreground" foregroundColorSelected="foreground" zPosition="10" position="100,150" size="1720,800" font="OpenSans; 29" itemHeight="40" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
+    <widget name="targetText" zPosition="10" position="100,80" transparent="1" size="220,50" font="OpenSans; 32" backgroundColor="background" halign="left" valign="center" />
+    <widget name="target" zPosition="10" position="330,80" transparent="1" size="1490,50" valign="center" font="OpenSans; 32" backgroundColor="background" />
+    <widget name="filelist" foregroundColor="foreground" foregroundColorSelected="foreground" zPosition="10" position="100,150" size="1720,800" font="OpenSans; 29" itemHeight="40" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_settings.svg" scrollbarMode="showOnDemand" backgroundColor="background" transparent="1" />
     <!-- functions -->
     <widget name="btn_red" zPosition="6" position="50,1031" size="30,40" alphatest="blend" />
     <widget name="btn_green" zPosition="6" position="345,1031" size="30,40" alphatest="blend" />
