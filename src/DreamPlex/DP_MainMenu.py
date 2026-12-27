@@ -30,9 +30,9 @@ from Screens.MessageBox import MessageBox
 
 from . import _
 from .DP_KeyStrip import ShowsKeys
+from .DP_Libraries import libraries
 from .DP_MenuEntries import Plugin
 from .DP_MenuLeft import menuLeft
-from .DP_PlexLibrary import PlexLibrary
 from .DP_ScreenSaver import ScreenSaver
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
@@ -142,7 +142,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 					printl("found Plugin.MENU_SERVER", self, "D")
 
 					self.g_serverConfig = selection[3]
-					self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.g_serverConfig))
+					self.plexInstance = Singleton().getPlexInstance(libraries.create(self.g_serverConfig))
 
 					# check if server is reachable
 					self.checkServerState()
@@ -166,6 +166,10 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 					from .DP_Server import DPS_Server
 					self.session.open(DPS_Server)
 
+				elif selection[1] == "DPS_ServerConfig":
+					from .DP_Server import DPS_ServerConfig
+					self.session.openWithCallback(self.onServerAdded, DPS_ServerConfig, None)
+
 				elif selection[1] == "DPS_SystemCheck":
 					from .DP_SystemCheck import DPS_SystemCheck
 					self.session.open(DPS_SystemCheck)
@@ -184,6 +188,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 				elif selection[1] == "CleanUp":
 					from .DP_CleanUp import CleanUp
 					CleanUp(self).start()
+
+	def onServerAdded(self, *answer):
+		self.getServerList(False)
+		self["menu"].setList(self.mainMenuList)
+		self["menu"].setIndex(0)
+		self.refreshMenu()
 
 	def up(self):
 		if self.g_horizontal_menu:
@@ -249,11 +259,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 	def getSettingsMenu(self):
 		self.nextExitIsQuit = False
 		return [
-			(_("Settings"), "DPS_Settings", "settingsEntry"),
 			(_("Server"), "DPS_Server", "settingsEntry"),
-			(_("System check"), "DPS_SystemCheck", "settingsEntry"),
+			(_("Settings"), "DPS_Settings", "settingsEntry"),
 			(_("Backdrops"), "DPS_Syncer", "settingsEntry"),
-			(_("Delete stored pictures"), "CleanUp", "settingsEntry")
+			(_("Delete stored pictures"), "CleanUp", "settingsEntry"),
+			(_("System check"), "DPS_SystemCheck", "settingsEntry"),
+			(_("About"), "DPS_About", "aboutEntry")
 		]
 
 	def checkSelectionOverride(self):
@@ -264,16 +275,19 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 
 	def getServerList(self, allowOverride=True):
 		self.mainMenuList = []
-		for serverConfig in config.plugins.dreamplex.Entries:
-			if serverConfig.state.value:
-				entry = (serverConfig.name.value, Plugin.MENU_SERVER, "serverEntry", serverConfig)
-				self.mainMenuList.append(entry)
-				if serverConfig.autostart.value and allowOverride:
-					self.selectionOverride = entry
+		active = [x for x in config.plugins.dreamplex.Entries if x.state.value]
+		isMixed = len({x.serverKind.value for x in active}) > 1  # else it is known which one it is
+		for serverConfig in active:
+			kind, name = libraries.NAMES[serverConfig.serverKind.value], serverConfig.name.value
+			entry = (f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name, Plugin.MENU_SERVER, "serverEntry", serverConfig)
+			self.mainMenuList.append(entry)
+			if serverConfig.autostart.value and allowOverride:
+				self.selectionOverride = entry
 
-		self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
+		if not config.plugins.dreamplex.Entries:
+			self.mainMenuList.append((_("Add server"), "DPS_ServerConfig", "serverEntry"))
 		self.mainMenuList.append((_("Live TV"), "LiveTv", "LiveTv"))
-		self.mainMenuList.append((_("About"), "DPS_About", "aboutEntry"))
+		self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
 
 	def checkServerState(self):
 		self.g_wolon = self.g_serverConfig.wol.value

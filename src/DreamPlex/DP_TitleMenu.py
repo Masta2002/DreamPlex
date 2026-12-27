@@ -41,13 +41,14 @@ class TitleFunctions:
 		"""@return: list of (text, callable)"""
 		data = entry[1]
 		functions = []
+		extras = Singleton().getPlexInstance().createExtras()
 		if data.get("ratingKey") and data.get("tagType") != "Online":
-			functions.append((_("Rate"), lambda: self.askForRating(entry)))
+			if extras.CAN_RATE:
+				functions.append((_("Rate"), lambda: self.askForRating(entry)))
 			if data.get("tagType") == "Video":
 				functions.append((_("Search subtitles online"), lambda: self.searchSubtitles(entry)))
-		extras = Singleton().getPlexInstance().createExtras()
 		if extras.getAccountToken() and (extras.getGuid(data) or data.get("tagType") == "Online"):
-			functions.append((_("Watchlist: put on it or take off"), lambda: self.changeWatchlist(entry)))
+			functions.append((extras.getListTexts()[1], lambda: self.changeWatchlist(entry)))
 		return functions
 
 	def openTitleMenu(self, entry):
@@ -147,6 +148,8 @@ class TitleFunctions:
 	# watchlist
 
 	def changeWatchlist(self, entry):
+		texts = Singleton().getPlexInstance().createExtras().getListTexts()
+
 		def work(extras):
 			return extras.changeWatchlist(entry[1]["ratingKey"] if entry[1].get("tagType") == "Online" else extras.getGuid(entry[1]))
 
@@ -154,6 +157,6 @@ class TitleFunctions:
 			if isOnIt is None:
 				self.showResult(Singleton().getPlexInstance().getLastErrorMessage(), True)
 			else:
-				self.showResult(_("It is on the watchlist now.") if isOnIt else _("It is not on the watchlist any more."))
+				self.showResult(texts[2] if isOnIt else texts[3])
 
 		self.askExtras(work, onDone)

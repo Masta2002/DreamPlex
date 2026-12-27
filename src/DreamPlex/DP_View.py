@@ -1700,11 +1700,15 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		theme = self.details.get("theme")
 		if theme and theme != self.lastPlayedTheme and self.execing:
 			printl(f"theme: {theme}", self, "D")
-			url = Singleton().getPlexInstance().getThemeUrl(self.details)
+			self.lastPlayedTheme = theme
+			details, plexInstance = self.details, Singleton().getPlexInstance()
+			runInThread(lambda: plexInstance.getThemeUrl(details), lambda url, error: self.startTheme(url, details), screen=self)
+
+	def startTheme(self, url, details):
+		if url and details is self.details and self.execing:
 			self.session.nav.stopService()
 			self.session.nav.playService(eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}"))
 			self.themeMusicIsRunning = True
-			self.lastPlayedTheme = theme
 
 	def showPicture(self, name, loader, picture):
 		if picture is not None:

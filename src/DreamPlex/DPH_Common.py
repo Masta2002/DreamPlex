@@ -70,7 +70,7 @@ WORTH_A_LINE = 0.05  # seconds
 
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
-	reCompile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
+	reCompile(r"((?:token|password|api_?key|\bpw|secret)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
 	reCompile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", IGNORECASE),  # of the Home users
 	reCompile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
 	reCompile(r"(Basic )([A-Za-z0-9+/=]{4,})"),

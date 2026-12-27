@@ -442,7 +442,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 		if entryData["special"] == "search":
 			title, load = f"{_('Search everywhere')}: {text}", lambda: extras.search(entryData["address"], text)
 		else:
-			title, load = _("Watchlist"), lambda: extras.getWatchlist(entryData["address"])
+			title, load = extras.getListTexts()[0], lambda: extras.getWatchlist(entryData["address"])
 		self.session.open(DPS_PosterWall, "mixed", load, title, False)
 
 	# this function starts DP_Lib...

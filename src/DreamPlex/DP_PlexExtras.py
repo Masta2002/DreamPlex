@@ -32,6 +32,7 @@ class PlexExtras:
 	lists of a library. All of them wait for an answer: never on the main loop.
 	"""
 
+	CAN_RATE = True
 	DISCOVER = "https://discover.provider.plex.tv"  # holds the watchlist of the account
 	SEARCHED = ("movie", "show", "season", "episode", "artist", "album", "track", "collection")
 	SUBTITLE_TRIES, SUBTITLE_PAUSE = 10, 1.5  # the server fetches the file after it has answered
@@ -39,6 +40,10 @@ class PlexExtras:
 
 	def __init__(self, plexInstance):
 		self.plex = plexInstance
+
+	def getListTexts(self):
+		"""@return: name of the list, entry of the menu, what is shown after putting a title on it and taking it off"""
+		return _("Watchlist"), _("Watchlist: put on it or take off"), _("It is on the watchlist now."), _("It is not on the watchlist any more.")
 
 	def getUrl(self, server, path):
 		return f"{self.plex.http}://{server}{path}"

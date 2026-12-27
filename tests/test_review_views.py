@@ -415,6 +415,8 @@ class TestTheKeys(_View):
 		self.plex.getThemeUrl.return_value = "http://server/theme/1"
 		screen.refresh()
 		screen.playTheme()  # the timer
+		work, onDone = self.waiting.pop()
+		onDone(work(), None)
 		screen["listview"].setIndex(1)
 		screen.refresh()
 		screen.playTheme()

@@ -50,6 +50,7 @@ class _ServerConfig(object):
 		self.name = _Value(name)
 		self.autostart = _Value(autostart)
 		self.state = _Value(state)
+		self.serverKind = _Value("plex")
 
 
 class _Entries(list):
@@ -145,7 +146,7 @@ NAMESPACE = {
 	"config": _Config,
 	"Plugin": _Plugin,
 	"Singleton": _Singleton,
-	"PlexLibrary": _Backend,
+	"libraries": type("libraries", (), {"create": _Backend, "NAMES": {"plex": "Plex", "jellyfin": "Jellyfin"}}),
 }
 
 # the methods of the real screen the remote reaches here; the rest of the
@@ -220,7 +221,17 @@ class TestOpeningThePlugin(MainMenuTestCase):
 	def test_a_server_switched_off_is_not_entered(self):
 		screen = _make_menu([_ServerConfig("Cabin", True, state=False)])
 		self.assertEqual(screen.entered, [])
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["System", "Live TV", "About"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Live TV", "System"])
+
+	def test_without_a_server_one_can_be_added(self):
+		screen = _make_menu([])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Add server", "Live TV", "System"])
+
+	def test_the_kind_is_shown_if_there_are_several(self):
+		other = _ServerConfig("Cabin", False)
+		other.serverKind = _Value("jellyfin")
+		screen = _make_menu([_ServerConfig("Home", False), other])
+		self.assertEqual([entry[0] for entry in screen["menu"].list][:2], ["Home (Plex)", "Cabin (Jellyfin)"])
 
 	def test_a_menu_opened_without_the_automatic_entry_enters_nothing(self):
 		screen = _make_menu([_ServerConfig("Cabin", True)], allowOverride=False)
@@ -231,10 +242,10 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 	def _into_system_and_out(self, screen):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "System check", "Backdrops", "Delete stored pictures"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Server", "Settings", "Backdrops", "Delete stored pictures", "System check", "About"])
 		screen.cancel()
 		self.assertEqual(screen.left, [], "EXIT in the System menu closed the plugin")
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "System", "Live TV", "About"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Home", "Cabin", "Live TV", "System"])
 
 	def _menu(self):
 		screen = _make_menu([_ServerConfig("Home", False), _ServerConfig("Cabin", True)])
@@ -244,6 +255,8 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 	def test_ok_opens_what_the_cursor_is_on(self):
 		screen = self._menu()
 		self._into_system_and_out(screen)
+		screen["menu"].moveTo("System")
+		screen.okbuttonClick()
 		screen["menu"].moveTo("About")
 		screen.okbuttonClick()
 		self.assertEqual(screen.entered, [], "OK on About opened a server")
@@ -262,7 +275,7 @@ class TestBackFromTheSystemMenu(MainMenuTestCase):
 		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
 		self.assertEqual(screen.entered, [])
-		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Settings", "Server", "System check", "Backdrops", "Delete stored pictures"])
+		self.assertEqual([entry[0] for entry in screen["menu"].list], ["Server", "Settings", "Backdrops", "Delete stored pictures", "System check", "About"])
 
 	def test_the_menu_showing_up_again_enters_no_server(self):
 		# a screen opened from the main menu closes: onShown fires again

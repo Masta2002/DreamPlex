@@ -21,13 +21,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from base64 import b64encode
-from collections import Counter
 from http.client import HTTPSConnection
-from ntpath import split as splitWindowsPath
 from os import listdir, remove
 from os.path import join
 from pickle import dump, load
-from posixpath import split as splitPosixPath
 from socket import gethostbyname
 from sys import version_info
 from threading import Lock
@@ -167,17 +164,7 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 
 		printl(f"getServerSectionPaths_All: {sectionpaths}", self, "D")
 
-		# one folder that holds several of them stands for these
-		parents = []
-		for path in sectionpaths:
-			separator = self.getPathSeparator(path)
-			parent = (splitWindowsPath if separator == "\\" else splitPosixPath)(path[:-1])[0]
-			parents.append(parent if parent.endswith(separator) else parent + separator)
-		shared = [parent for parent, count in Counter(parents).items() if count > 1]
-		sectionpaths = sorted(shared + [path for path in sectionpaths if not path.startswith(tuple(shared))])
-
-		printl(f"getServerSectionPaths_Filter: {sectionpaths}", self, "D")
-		return sectionpaths
+		return self.joinPaths(sectionpaths)
 
 	def getAllSections(self, myFilter=None, serverFilterActive=False):
 		"""
@@ -1460,70 +1447,6 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 		stream as part of the session the timeline reports talk about.
 		"""
 		return self.appendToUrl(url, "X-Plex-Session-Identifier", self.g_playSessionID) if url else url
-
-	def getUniversalTranscoderSettings(self):
-		"""@return: videoQuality, resolution, kbps"""
-		if self.getTranscodeVideoCodec() == "hevc":
-			return self.getHevcTranscoderSettings()
-
-		ladder = (
-			("30", "420x240", "320"),
-			("40", "576x320", "720"),
-			("60", "720x480", "1500"),
-			("60", "1024x768", "2000"),
-			("75", "1280x720", "3000"),
-			("100", "1280x720", "4000"),
-			("60", "1920x1080", "8000"),
-			("75", "1920x1080", "10000"),
-			("90", "1920x1080", "12000"),
-			("100", "1920x1080", "20000"),
-		)
-		return ladder[int(self.g_serverConfig.uniQuality.value)]
-
-	def getHevcTranscoderSettings(self):
-		"""Quality ladder for hevc output: (resolution, kbps, videoQuality).
-
-		Same bitrates as the h264 ladder, but each step asks for a bigger
-		frame - hevc carries at 3 Mbps roughly what h264 needs 5 for, so the
-		efficiency is spent on resolution rather than on bandwidth, and the
-		last step goes past the 1080p ceiling of the h264 ladder.
-
-		It stops at 1440p on purpose. Measured against a 1.43 server: asking
-		2560x1440 of a 3840x2072 source really delivered 2558x1380, while
-		asking 3840x2160 came back downscaled to 1920x1036 - the server will
-		not encode 2160p, so offering it would only promise what it cannot
-		deliver.
-		"""
-		ladder = [
-			("568x320", "320", "30"),
-			("720x480", "720", "40"),
-			("1280x720", "1500", "60"),
-			("1280x720", "2000", "60"),
-			("1920x1080", "3000", "75"),
-			("1920x1080", "4000", "80"),
-			("2560x1440", "8000", "90"),
-		]
-
-		try:
-			quality = int(self.g_serverConfig.uniQualityHevc.value)
-		except (AttributeError, ValueError):
-			# a server entry written by an older version has no hevc ladder
-			quality = -1
-
-		if quality < 0 or quality >= len(ladder):
-			printl("no hevc quality setting, falling back to 1080p", self, "W")
-			quality = 4
-
-		videoResolution, maxVideoBitrate, videoQuality = ladder[quality]
-		printl(f"hevc quality {quality}: {videoResolution} @ {maxVideoBitrate} kbps", self, "I")
-
-		return videoQuality, videoResolution, maxVideoBitrate
-
-	def getTranscodeVideoCodec(self):
-		"""Output codec chosen for this server, h264 when unset."""
-		codec = getattr(self.g_serverConfig, "transcodeVideoCodec", None)
-
-		return codec.value if codec is not None else "h264"
 
 	def getTranscodeProfileExtra(self):
 		"""Client-profile directive asking the PMS to encode to HEVC.

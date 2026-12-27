@@ -69,7 +69,7 @@ class _List(object):
 
 
 def _screen(**settings):
-	names = ("createSetup", "addIpSettings", "addMyPlexSettings", "settingChanged")
+	names = ("createSetup", "addIpSettings", "addMyPlexSettings", "addMediaBrowserSettings", "hasQuickConnect", "isPlex", "adaptToKind", "settingChanged")
 	scope = _real(*names)
 
 	class _Screen(object):

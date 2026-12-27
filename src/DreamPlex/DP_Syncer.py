@@ -42,8 +42,8 @@ from Tools import Notifications
 
 from . import _
 from .DP_KeyStrip import ShowsKeys
+from .DP_Libraries import libraries
 from .DP_NewTitles import newTitles
-from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo
 from .DP_ViewFactory import getGuiElements
 from .DP_Wall import pictureFiles
@@ -163,7 +163,7 @@ class DPS_Syncer(ShowsKeys, Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		"""The one of the menu this screen was opened from, the settings have none."""
 		plexInstance = Singleton().getPlexInstance()
 		if not plexInstance or plexInstance.g_serverConfig is not self.serverConfig:
-			plexInstance = PlexLibrary(self.serverConfig)
+			plexInstance = libraries.create(self.serverConfig)
 		return plexInstance
 
 	def showLine(self, text):

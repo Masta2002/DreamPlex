@@ -142,6 +142,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
 	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].serverKind = ConfigSelection(default="plex", choices=[("plex", "Plex"), ("jellyfin", "Jellyfin"), ("emby", "Emby")])
 	config.plugins.dreamplex.Entries[i].connectionType = ConfigSelection(default="0", choices=[("0", _("IP")), ("1", _("DNS")), ("2", _("plex.tv"))])
 	config.plugins.dreamplex.Entries[i].ip = ConfigIP(default=defaultIp)
 	config.plugins.dreamplex.Entries[i].dns = ConfigText(default="my.dns.url", visible_width=50, fixed_size=False)
@@ -149,12 +150,19 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].playbackType = ConfigSelection(default="0", choices=[("0", _("Streamed")), ("1", _("Transcoded")), ("2", _("Direct Local"))])
 	config.plugins.dreamplex.Entries[i].localAuth = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].machineIdentifier = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", "Plex Pass"), ("2", "YouTube")])
+	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", _("Server")), ("2", "YouTube")])
 
 	config.plugins.dreamplex.Entries[i].libraryOrder = ConfigText(visible_width=50, fixed_size=False)  # see DP_LibraryOrder
 	config.plugins.dreamplex.Entries[i].srtRenamingForDirectLocal = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].subtitlesLanguage = ConfigText(default="de", visible_width=10, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].useForcedSubtitles = ConfigYesNo(default=True)
+
+	# Jellyfin and Emby. The token is only for the user and the server it was given for
+	config.plugins.dreamplex.Entries[i].userName = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userPassword = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userId = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userToken = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userTokenOwner = ConfigText(visible_width=50, fixed_size=False)
 
 	# plex.tv
 	config.plugins.dreamplex.Entries[i].myplexUrl = ConfigText(default="plex.tv", visible_width=50, fixed_size=False)

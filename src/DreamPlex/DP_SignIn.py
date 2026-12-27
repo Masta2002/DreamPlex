@@ -20,7 +20,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from json import loads
+from json import dumps, loads
 from time import time
 from urllib.request import Request, urlopen
 
@@ -86,6 +86,70 @@ class PlexTvPin:
 			return loads(response.read().decode("UTF-8"))
 
 
+	def getTitle(self):
+		return _("Sign in to plex.tv")
+
+	def getText(self, hasQRCode):
+		if hasQRCode:
+			return _("Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:")
+		return _("Open plex.tv/link on your phone or PC, sign in and enter this code:")
+
+	def getLink(self):
+		return self.LINK % self.code
+
+
+class QuickConnectPin:
+	"""The same for a Jellyfin server: whoever is signed in there already enters the code."""
+
+	HOST = "Jellyfin"
+	SECONDS = 600  # the server forgets the code then
+
+	def __init__(self, library):
+		self.library = library
+		self.secret = None
+		self.code = ""
+		self.validUntil = 0
+
+	def ask(self, path, method="GET", body=None):
+		library = self.library
+		library.lastError = None
+		headers = {"Content-Type": "application/json"} if body else None
+		answer = library.request(library.getContentUrl(None, path), method, headers, body)[1]
+		if answer is False:
+			raise OSError(library.lastError)
+		return library.read(answer)
+
+	def request(self):
+		try:
+			answer = self.ask("/QuickConnect/Initiate", method="POST")
+		except OSError as error:
+			if "401" in str(error):  # what the server says when it is switched off
+				raise OSError(_("Quick Connect is switched off at the server.")) from error
+			raise
+		self.secret, self.code = answer["Secret"], answer["Code"]
+		self.validUntil = time() + self.SECONDS
+		return self.code
+
+	def isExpired(self):
+		return time() > self.validUntil
+
+	def getAccount(self):
+		if not self.ask(f"/QuickConnect/Connect?secret={self.secret}").get("Authenticated"):
+			return None
+		self.library.userName = ""  # it is the one who has entered the code
+		account = self.ask("/Users/AuthenticateWithQuickConnect", method="POST", body=dumps({"Secret": self.secret}))
+		return {"username": self.library.userName} if self.library.takeAccount(account) else None
+
+	def getTitle(self):
+		return "Quick Connect"
+
+	def getText(self, hasQRCode):
+		return _("Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:")
+
+	def getLink(self):
+		return self.library.getContentUrl(None, "/web/#/quickconnect")
+
+
 class DPS_SignIn(Screen):
 	"""
 	For skinners: "Title", "key_red" and "key_green" (StaticText), "text" (what
@@ -115,16 +179,17 @@ class DPS_SignIn(Screen):
 
 	INTERVAL_MS = 3000
 
-	def __init__(self, session):
+	def __init__(self, session, createPin=PlexTvPin):
+		"""@param createPin: makes what has the code, a new one when it is too old"""
+		self.createPin = createPin
+		self.pin = createPin()
 		if QRCode:
 			self.skin = self.skinWithQRCode
 		Screen.__init__(self, session)
-		self.setTitle(_("Sign in to plex.tv"))
+		self.setTitle(self.pin.getTitle())
 		if QRCode:
 			self["qrcode"] = QRCode()
-			self["text"] = Label(_("Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"))
-		else:
-			self["text"] = Label(_("Open plex.tv/link on your phone or PC, sign in and enter this code:"))
+		self["text"] = Label(self.pin.getText(QRCode is not None))
 		self["code"] = Label("")
 		self["status"] = Label("")
 		self["key_red"] = StaticText(_("Close"))
@@ -134,7 +199,6 @@ class DPS_SignIn(Screen):
 			"red": self.keyCancel,
 			"green": self.requestCode
 		}, -1)
-		self.pin = None
 		self.timer = eTimer()
 		self.timer.callback.append(self.askForAccount)
 		self.onFirstExecBegin.append(self.requestCode)
@@ -143,20 +207,20 @@ class DPS_SignIn(Screen):
 	def showCode(self, code):
 		self["code"].setText(code)
 		if QRCode:
-			self["qrcode"].setText(PlexTvPin.LINK % code if code else "")
+			self["qrcode"].setText(self.pin.getLink() if code else "")
 
 	def requestCode(self):
 		self.timer.stop()
 		self.showCode("")
 		self["status"].setText(_("Loading..."))
-		self.pin = pin = PlexTvPin()
+		self.pin = pin = self.createPin()
 		runInThread(pin.request, lambda code, error: self.onCode(pin, error), screen=self)
 
 	def onCode(self, pin, error):
 		if pin is self.pin:  # else a newer one was asked for
 			if error is None:
 				self.showCode(pin.code)
-				self["status"].setText(_("Waiting for plex.tv ..."))
+				self["status"].setText(_("Waiting for %s ...") % pin.HOST)
 				self.timer.start(self.INTERVAL_MS, True)
 			else:
 				self.showError(error)
@@ -178,8 +242,8 @@ class DPS_SignIn(Screen):
 				self.timer.start(self.INTERVAL_MS, True)
 
 	def showError(self, error):
-		printl(f"plex.tv: {error}", self, "W")
-		self["status"].setText(_("Could not reach plex.tv:\n%s") % error)
+		printl(f"{self.pin.HOST}: {error}", self, "W")
+		self["status"].setText(_("Could not reach %s:\n%s") % (self.pin.HOST, error))
 
 	def keyCancel(self):
 		self.close(None)

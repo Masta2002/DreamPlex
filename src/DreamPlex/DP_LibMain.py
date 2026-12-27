@@ -118,7 +118,7 @@ class DP_LibMain(Screen):
 		return self.getLibraryData(source, url, nextViewMode, currentViewMode, uuid, forceUpdate, isWholeSection)
 
 	def getLibraryData(self, source, url, nextViewMode, currentViewMode, uuid, forceUpdate=False, isWholeSection=False):
-		if config.plugins.dreamplex.useCache.value:
+		if config.plugins.dreamplex.useCache.value and uuid is not None:  # else nothing says when it is out of date
 			regeneratePickleFile = False
 			self.pickleName = f"{config.plugins.dreamplex.cachefolderpath.value}{uuid}_{nextViewMode}_all.cache"
 			pickleFileExists = exists(self.pickleName)

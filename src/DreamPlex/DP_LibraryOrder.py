@@ -70,7 +70,7 @@ class LibraryOrder:
 
 	def getHiddenSections(self, serverConfig, rows):
 		"""@return: the numbers of the hidden libraries on the server"""
-		sections = [search(r"/sections/(\d+)", str(row[3].get("path"))) for row, isHidden in self.sort(serverConfig, rows) if isHidden and self.isLibrary(row)] if self.isWanted() else []
+		sections = [search(r"/sections/(\w+)", str(row[3].get("path"))) for row, isHidden in self.sort(serverConfig, rows) if isHidden and self.isLibrary(row)] if self.isWanted() else []
 		return {x[1] for x in sections if x}
 
 	def write(self, serverConfig, rows):

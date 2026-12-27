@@ -190,11 +190,12 @@ class TestTheServers(_Case):
 
 class TestTheSearch(_Case):
 
-	def search(self, answers, complete=True):
+	def search(self, answers, complete=True, others=()):
 		client = mock.Mock(discovery_complete=complete)
 		client.getServerList.return_value = answers
 		screen = _bare(server.DPS_Server, gdmTimer=mock.Mock())
-		with mock.patch.object(server, "PlexGdm", lambda: client):
+		atOnce = lambda work, onDone, screen=None: onDone(work(), None)  # noqa: E731
+		with mock.patch.object(server, "PlexGdm", lambda: client), mock.patch.object(server.mediaBrowserFinder, "search", lambda: list(others)), mock.patch.object(server, "runInThread", atOnce):
 			screen.keyBlue()
 			screen.keyBlue()  # the second one does not start another
 		self.assertEqual(client.start_discovery.call_count, 1)
@@ -208,10 +209,10 @@ class TestTheSearch(_Case):
 		client.stop_discovery.assert_called_once_with()
 
 	def test_the_servers_are_shown(self):
-		screen, client = self.search([{"serverName": "Home", "server": "192.0.2.7", "port": "32400"}])
+		screen, client = self.search([{"serverName": "Home", "server": "192.0.2.7", "port": "32400"}], others=[{"kind": "emby", "serverName": "Den", "server": "192.0.2.8", "port": 8096}])
 		screen.checkDiscovery()
 		self.assertIs(screen.session.opened[0][0], server.ChoiceBox)
-		self.assertEqual(screen.session.opened[0][2]["list"][0][0], "Home (192.0.2.7:32400)")
+		self.assertEqual([x[0] for x in screen.session.opened[0][2]["list"]], ["Plex: Home (192.0.2.7:32400)", "Emby: Den (192.0.2.8:8096)"])
 
 	def test_it_ends_with_the_screen(self):
 		screen, client = self.search([], complete=False)
@@ -229,7 +230,7 @@ class TestTheMainMenu(_Case):
 		screen.okbuttonClick()
 		main_menu._Config.plugins.dreamplex.Entries.append(main_menu._ServerConfig("Cabin", False))
 		screen.cancel()
-		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "System", "Live TV", "About"])
+		self.assertEqual([x[0] for x in screen["menu"].list], ["Home", "Cabin", "Live TV", "System"])
 		self.assertEqual(screen["menu"].getCurrent()[0], "System")
 
 	def test_back_from_the_system_menu_its_line_is_selected(self):
@@ -243,7 +244,7 @@ class TestTheMainMenu(_Case):
 	def test_what_is_chosen_next_ends_the_wait_for_a_server(self):
 		screen = main_menu._make_menu([main_menu._ServerConfig("Home", False)])
 		screen.wolTimer, screen.serverCheck = mock.Mock(), object()
-		screen["menu"].moveTo("About")
+		screen["menu"].moveTo("System")
 		screen.okbuttonClick()
 		self.assertTrue(screen.wolTimer.stop.called)
 		self.assertIsNone(screen.serverCheck)
