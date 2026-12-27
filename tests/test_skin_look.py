@@ -91,6 +91,32 @@ class TestEachSkin(unittest.TestCase):
 		useSkin(self, "Glass_FHD")
 		self.assertIn("#0040c4d8", getScreens()["wall"])
 
+	def test_the_menu_on_the_left_keeps_the_look_of_the_skin(self):
+		own = []
+		for name in sorted(os.listdir(SKINS)):
+			with self.subTest(name):
+				useSkin(self, name)
+				screens = {x.get("name"): (x, "") for x in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen")}
+				with mock.patch.dict(look.domScreens, screens):
+					for hasUser in (False, True):
+						screen = menu.menuLeft.getOwnScreen(hasUser)
+						if screen is None or menu.menuLeft.hasTv(screen):
+							continue
+						own.append(name)
+						root = ElementTree.fromstring(menu.menuLeft.getSkin("DPS_Left", hasUser))
+						names = [x.get("name") or x.get("source") for x in root.iter("widget") if x.get("render") != "Pixmap"]
+						self.assertEqual((names.count("menu"), names.count("miniTv"), names.count("help")), (1, 1, 0 if hasUser else 1))
+						self.assertEqual("heroTitle" in names and "btn_green" in names, hasUser)
+						lists = [next(x for x in y.iter("widget") if x.get("render") == "Listbox") for y in (screen, root)]
+						self.assertEqual(lists[0].attrib, lists[1].attrib)
+				self.doCleanups()
+		self.assertEqual(sorted({x.split("_")[0] for x in own}), ["BlackDon", "Blockbuster", "BlueLine", "Elegance", "Glass", "Modern", "Plexi", "Stream"])
+
+	def test_the_bar_has_the_colour_of_the_skin(self):
+		for selected, isGrey in (("#00af6f01", True), ("#00b00010", False), ("#001176ad", False)):
+			with mock.patch.object(look.skinLook, "selected", selected):
+				self.assertEqual(menu.menuLeft.getBar()[0] == "#0026292c", isGrey, selected)
+
 	def test_no_half_line(self):
 		size = mock.Mock()
 		size.width.return_value, size.height.return_value = 1220, 100
