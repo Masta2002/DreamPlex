@@ -416,11 +416,60 @@ class TestTheKeys(_View):
 
 	def test_info_is_for_this_title_only(self):
 		screen = self.open([row("1", "Alien", "ShowMovies", "Video")])
+		screen.fastScroll = True
 		seen = []
 		with mock.patch.object(screen, "handlePictures", lambda: seen.append(screen.showMedia)):
 			screen.onKeyInfo()
 			screen.refresh()
 		self.assertEqual(seen, [True, False])
+
+	def openPage(self, *rows, fast=False):
+		screen = self.open(list(rows))
+		screen.fastScroll = fast
+		screen.session.nav.getCurrentlyPlayingServiceReference.return_value = "live"
+		screen.onKeyInfo()
+		return screen, screen.session.openWithCallback
+
+	def test_info_opens_the_page_of_a_film(self):
+		screen, opened = self.openPage(row("1", "Alien", "ShowMovies", "Video"))
+		self.assertIs(opened.call_args[0][1], view.DPS_TitleDetails)
+		entry, modes = opened.call_args[0][2], opened.call_args[0][4]
+		self.assertEqual((entry[1]["ratingKey"], entry[3]), ("1", "unseen"))
+		self.assertIs(modes.entries, screen.listViewList)
+		self.assertEqual(modes.playbackMode, str(screen.playbackMode))
+
+	def test_info_loads_the_details_first_with_fast_scrolling(self):
+		screen, opened = self.openPage(row("1", "Alien", "ShowMovies", "Video"), row("2", "Bones", "ShowMovies", "Video"), fast=True)
+		self.assertEqual(opened.call_count, 0)
+		screen["listview"].setIndex(1)
+		screen.refresh()
+		screen.onKeyInfo()
+		self.assertEqual(opened.call_count, 0)  # another title, its details come first
+		screen.onKeyInfo()
+		self.assertEqual(opened.call_args[0][2][1]["ratingKey"], "2")
+
+	def test_info_has_no_page_for_a_folder_or_an_album(self):
+		for kind in ("Folder", "album"):
+			self.assertEqual(self.openPage(row("1", "Any", type=kind))[1].call_count, 0, kind)
+
+	def test_a_mark_made_on_the_page_is_in_the_list(self):
+		screen, opened = self.openPage(row("1", "Alien", "ShowMovies", "Video"))
+		entry, onClosed = opened.call_args[0][2], opened.call_args[0][0]
+		with mock.patch.object(screen, "applyRefreshedViewState") as apply:
+			onClosed(entry)
+			self.assertEqual(apply.call_count, 0)  # nothing changed, the saved lists stay
+			onClosed(entry[:3] + ("seen",) + entry[4:])
+		self.assertEqual(apply.call_args[0][1][0][0][3], "seen")
+
+	def test_a_title_played_on_the_page_ends_the_one_of_the_list(self):
+		screen, opened = self.openPage(row("1", "Alien", "ShowMovies", "Video"))
+		entry, onClosed = opened.call_args[0][2], opened.call_args[0][0]
+		screen.sessionData = "going on"
+		onClosed(entry)
+		self.assertEqual(screen.sessionData, "going on")
+		screen.session.nav.getCurrentlyPlayingServiceReference.return_value = None
+		onClosed(entry)
+		self.assertFalse(screen.sessionData)
 
 	def test_a_title_without_addresses_does_not_mark_the_one_before(self):
 		screen = self.open([row("1", "Alien")])

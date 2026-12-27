@@ -23,6 +23,7 @@ You should have received a copy of the GNU General Public License
 from os import remove, walk
 from os.path import exists, join
 from random import shuffle
+from types import SimpleNamespace
 from urllib.parse import quote_plus
 
 from enigma import ePicLoad, eServiceReference, eSize, eTimer, gFont
@@ -55,7 +56,7 @@ from .DP_Settings import DPS_Settings
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
-from .DP_Wall import similarTitles
+from .DP_Wall import DPS_TitleDetails, similarTitles
 from .DP_YouTube import YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSizedUrl, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper, ShowsServerName
@@ -87,6 +88,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 
 	onNumberKeyLastChar = "#"
 	showMedia = False
+	shownInFull = None  # the title that the info key has loaded everything of, with fast scrolling
 	isFolder = False
 	forceUpdate = False
 	lastTagType = None
@@ -208,7 +210,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 			"right": (self.onKeyRight, _("Next page")),
 			"up": (self.onKeyUp, None),
 			"down": (self.onKeyDown, None),
-			"info": (self.onKeyInfo, _("Load the pictures and details of this title")),
+			"info": (self.onKeyInfo, _("show 'Details'")),
 			"menu": (self.onKeyMenu, _("Menu of the title")),
 			"video": (self.onKeyVideo, _("Extras and trailers")),
 			"audio": (self.onKeyAudio, _("Choose the audio track")),
@@ -464,7 +466,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 		data = self.selection[1] if self.selection is not None else None
 		if data is not None:
 			keys += ["ok", "menu", "scroll"]
-			if self.fastScroll:  # else all is shown at once
+			if self.fastScroll or self.hasTitlePage(data):
 				keys.append("info")
 			if "ratingKey" in data and self.serverConfig.loadExtraData.value == "1":
 				keys.append("video")
@@ -472,11 +474,48 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 				keys += ["audio", "text"]
 		return keys
 
+	def hasTitlePage(self, data):
+		return "ratingKey" in data and (data.get("tagType") == "Video" or data.get("type") in ("show", "season"))
+
 	def onKeyInfo(self):
+		"""The page of the title. With fast scrolling the first press loads what the list left out."""
+		selection = self["listview"].getCurrent()
+		if selection is not None and self.pendingLoad is None:  # else it is still loading
+			if self.fastScroll and self.shownInFull is not selection[1]:
+				self.showInFull()
+			elif self.hasTitlePage(selection[1]):
+				self.openTitlePage(selection)
+
+	def showInFull(self):
 		# for this title only, the next one is shown fast again
 		self.showMedia = True
 		self.refresh()
 		self.showMedia = False
+		self.shownInFull = self.selection[1] if self.selection is not None else None
+
+	def openTitlePage(self, row):
+		if config.plugins.dreamplex.useBackdropVideos.value and self.loadedStillPictureLib:
+			self.stopBackdropVideo()
+		states = ((self.seenPic, "seen"), (self.startedPic, "started"))
+		entry = row[:3] + (next((name for picture, name in states if picture is not None and row[3] is picture), "unseen"),) + row[4:]
+		# what the colour keys of this list are set to counts there as well
+		modes = SimpleNamespace(entries=self.listViewList, autoPlayMode=self.autoPlayMode, resumeMode=self.resumeMode, playbackMode=str(self.playbackMode))
+		self.session.openWithCallback(lambda answer=None: self.onTitlePageClosed(row[1], entry, answer), DPS_TitleDetails, entry, self.libraryName, modes)
+
+	def onTitlePageClosed(self, data, entry, answer=None):
+		if self.session.nav.getCurrentlyPlayingServiceReference() is None:  # something was played there
+			self.sessionData = False
+			self.themeMusicIsRunning = False
+			if not config.plugins.dreamplex.stopLiveTvOnStartup.value and self.liveTvInViews:
+				self.restoreLiveTv()
+		if data.get("tagType") != "Video":  # episodes may have been watched
+			self.refreshEntryViewState()
+		elif answer is not None and answer is not entry:
+			self.applyRefreshedViewState(data, [[answer]], None)
+		if self.fastScroll:
+			self.showInFull()
+		else:
+			self.refresh()
 
 	def onKeyMenu(self):
 		if self["listview"].getCurrent() is not None:  # else it is still loading
@@ -1234,6 +1273,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 			self.leaveNow()
 
 	def refresh(self):
+		self.shownInFull = None
 		# the pictures of the title before are not wanted any more
 		if self.posterTimer is not None:
 			self.posterTimer.stop()

@@ -51,6 +51,7 @@ V 3.0
 * search with the virtual keyboard, Home users can be asked for at the start
 * plex.tv is only used with a valid certificate, no tokens in the log
 * poster wall as a view for movies and shows, title page with seasons, extras and similar titles
+* the info key opens the title page from the lists as well; with fast scrolling the first press loads the details, the second opens the page
 * collections, playlists, sorting, more filters, play a list in random order
 * photo libraries with slide show
 * external subtitles without transcoding, conversion of the sound only
