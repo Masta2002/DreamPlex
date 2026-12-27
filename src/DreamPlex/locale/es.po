@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2015-04-06 20:16+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -17,6 +17,9 @@ msgstr ""
 "X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
 "X-Poedit-SearchPath-0: /hdd/workspaces/DreamPlex/src\n"
 
+msgid " > API key (optional)"
+msgstr " > Clave API (opcional)"
+
 msgid " > Access Token (optional)"
 msgstr " > Token de acceso (opcional)"
 
@@ -26,11 +29,17 @@ msgstr " > Autoinicio"
 msgid " > Connection Type"
 msgstr " > Tipo de conexión"
 
+msgid " > Kind of server"
+msgstr " > Tipo de servidor"
+
 msgid " > Local Authentication"
 msgstr " > Autenticación local"
 
 msgid " > Name"
 msgstr " > Nombre"
+
+msgid " > Password"
+msgstr " > Contraseña"
 
 msgid " > Playback Type"
 msgstr " > Tipo de Reproducción"
@@ -55,6 +64,9 @@ msgstr " > Tráiler"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Usar Wake on Lan (WoL)"
+
+msgid " > User name"
+msgstr " > Nombre de usuario"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Preguntar por el usuario al iniciar"
@@ -138,6 +150,10 @@ msgstr[1] "%d temporadas"
 #, python-format
 msgid "%d seconds"
 msgstr "%d segundos"
+
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (recomendado)"
 
 #. TRANSLATORS: name of the show and number of its season
 #, python-format
@@ -249,14 +265,20 @@ msgstr "> Función de Exit en el Reproductor"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Cargar imágenes de títulos nuevos en segundo plano"
 
+msgid "> Main menu"
+msgstr "> Menú principal"
+
 msgid "> Media Folder Path"
 msgstr "> Ubicación de carpeta de medios"
 
-msgid "> Menus as a list on the left"
-msgstr "> Menús como lista a la izquierda"
+msgid "> Menu of a server"
+msgstr "> Menú de un servidor"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menús en 3D con películas 3D"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Reproducir Temas en Series"
 
 msgid "> Player Temp Path"
 msgstr "> Ubicación temporal del Reproductor"
@@ -302,6 +324,9 @@ msgstr "> Mostrar datos adicionales para las secciones plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Mostrar TV en Directo en las vistas en lugar de fondos"
+
+msgid "> Show whether the servers are online"
+msgstr "> Mostrar si los servidores están en línea"
 
 msgid "> Similar titles after a film"
 msgstr "> Títulos similares tras una película"
@@ -391,9 +416,6 @@ msgstr ">> Carpeta propia"
 msgid ">> Picture on the display"
 msgstr ">> Imagen en la pantalla"
 
-msgid "> Play Themes in TV Shows"
-msgstr "> Reproducir Temas en Series"
-
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Tamaño de la línea %d"
@@ -412,6 +434,9 @@ msgstr "Aquí se crea un nuevo dreamplex.log en cada inicio. /tmp está en la me
 
 msgid "A new file is started when this size is reached."
 msgstr "Al alcanzar este tamaño se empieza un fichero nuevo."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Un punto junto a cada servidor: verde = en línea, amarillo = en línea pero sin sesión iniciada, rojo = sin conexión, gris = comprobando. Se comprueba cada minuto mientras el menú principal o la lista de servidores está abierta."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Un texto pequeño sobre cada línea, p. ej. Restante."
@@ -437,6 +462,12 @@ msgstr "Añadir entrada"
 msgid "Add User"
 msgstr "Añadir Usuario"
 
+msgid "Add server"
+msgstr "Añadir servidor"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Añadir, cambiar o eliminar servidores, iniciar sesión y asignar carpetas de red."
+
 msgid "Adding new mapping was not completed"
 msgstr "No se completó al añadir el mapeo"
 
@@ -457,6 +488,9 @@ msgstr "Todas las Películas"
 
 msgid "All Shows"
 msgstr "Todas las Series"
+
+msgid "All channels"
+msgstr "Todos los canales"
 
 msgid "All episodes"
 msgstr "Todos los Episodios"
@@ -633,11 +667,17 @@ msgstr "Capítulo %d"
 msgid "Chapters"
 msgstr "Capítulos"
 
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Comprobar si los reproductores, los programas, las carpetas y los servidores están listos, e instalar lo que falta."
+
 msgid "Choose the audio track"
 msgstr "Elegir la pista de audio"
 
 msgid "Choose the subtitles"
 msgstr "Elegir los subtítulos"
+
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Cliente para Plex, Jellyfin y Emby"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -645,14 +685,17 @@ msgstr "Cerrar"
 msgid "Close DreamPlex"
 msgstr "Cerrar DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Cerrar DreamPlex y volver al canal de TV."
+
+msgid "Code on the television"
+msgstr "Código del televisor"
+
 msgid "Collections"
 msgstr "Colecciones"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "¡Usuario confirmado de Plex configurado!"
-
-msgid "Connection"
-msgstr "Conexión"
 
 msgid "Connection Settings"
 msgstr "Parámetros de conexión"
@@ -668,6 +711,14 @@ msgstr "Colaboradores"
 
 msgid "Converted streams (HLS)"
 msgstr "Streams convertidos (HLS)"
+
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"No se pudo acceder a %s:\n"
+"%s"
 
 #, python-format
 msgid ""
@@ -730,6 +781,9 @@ msgstr "Eliminar Usuario"
 
 msgid "Delete stored pictures"
 msgstr "Eliminar imágenes guardadas"
+
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Eliminar las carátulas y los fondos guardados en el receptor para liberar espacio. Se vuelven a cargar cuando se necesitan."
 
 msgid "Deleted scene"
 msgstr "Escena eliminada"
@@ -807,6 +861,12 @@ msgstr "Actívelo solo si es necesario. Ralentiza bastante."
 msgid "Ends at"
 msgstr "Termina a las"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Introducir nombre y contraseña en el móvil o el PC"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Introduzca el nombre y la contraseña de un usuario en los ajustes del servidor."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Introduzca el nombre del receptor, p. ej.: salón."
 
@@ -846,6 +906,12 @@ msgstr "Extras"
 
 msgid "Extras and trailers"
 msgstr "Extras y tráileres"
+
+msgid "Favourites"
+msgstr "Favoritos"
+
+msgid "Favourites: put on it or take off"
+msgstr "Favoritos: añadir o quitar"
 
 msgid "Featurette"
 msgstr "Reportaje"
@@ -898,6 +964,10 @@ msgstr "Para programas como lcd4linux: el póster del título en reproducción e
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Para televisores y receptores sin DTS. El servidor solo convierte el sonido y deja la imagen como está. Con ServiceApp y exteplayer3 lo hace el receptor."
 
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Encontrado en la red doméstica: %s"
+
 msgid "Framerate:"
 msgstr "Framerate:"
 
@@ -939,6 +1009,9 @@ msgstr "Ocultar la letra"
 msgid "Home Users"
 msgstr "Usuarios Home"
 
+msgid "How do you want to sign in?"
+msgstr "¿Cómo quiere iniciar sesión?"
+
 msgid "IP"
 msgstr "IP"
 
@@ -957,8 +1030,8 @@ msgstr "Imagen"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "En las listas solo se muestran la hora y la fecha; lo demás necesita un título en reproducción."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "En el menú de un servidor: lo que ha empezado a ver y lo nuevo. Para menús a la izquierda y para los skins Carousel y Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "En el menú de un servidor: lo que ha empezado a ver y lo nuevo. Para todos los estilos de menú; con «como en el skin», solo si el skin tiene sitio para ello."
 
 msgid "Info:"
 msgstr "Info:"
@@ -982,11 +1055,20 @@ msgstr "¿Instalarlo ahora desde el feed?"
 msgid "Install the package %s from the feed."
 msgstr "Instale el paquete %s desde el feed."
 
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "En lugar de la contraseña. El nombre de usuario indica qué marcas de visualizado valen."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Interfaz, reproducción, carpetas y todo lo demás que vale para todos los servidores."
+
 msgid "Interview"
 msgstr "Entrevista"
 
 msgid "Invalid Location"
 msgstr "Ubicación no válida"
+
+msgid "Is being checked ..."
+msgstr "Comprobando ..."
 
 #, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
@@ -995,8 +1077,17 @@ msgstr "Está elegido como reproductor, pero no instalado. Instale el paquete %s
 msgid "It is not on the watchlist any more."
 msgstr "Ya no está en la lista de pendientes."
 
+msgid "It is not one of the favourites any more."
+msgstr "Ya no está en los favoritos."
+
 msgid "It is on the watchlist now."
 msgstr "Ahora está en la lista de pendientes."
+
+msgid "It is one of the favourites now."
+msgstr "Ahora está en los favoritos."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Guarda las listas de un servidor Plex para ir algo más rápido."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Teclas 0 a 9: siguiente entrada con esta letra"
@@ -1025,9 +1116,6 @@ msgstr "Listas de las bibliotecas"
 msgid "Live TV"
 msgstr "TV en directo"
 
-msgid "Load the pictures and details of this title"
-msgstr "Cargar las imágenes y los detalles de este título"
-
 msgid "Loading..."
 msgstr "Cargando..."
 
@@ -1040,8 +1128,8 @@ msgstr "MENU: copiar la entrada"
 msgid "Main Menu"
 msgstr "Menú Principal"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Menú principal y menú del servidor, en lugar de como los muestra el skin."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Crear vídeos de fondo cortos y animados con los fondos guardados. Antes, la sincronización de medios en el menú de un servidor carga los fondos."
 
 #, python-format
 msgid ""
@@ -1166,6 +1254,10 @@ msgid "No server answered the search."
 msgstr "Ningún servidor respondió a la búsqueda."
 
 #, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Ningún servidor responde en %s. Compruebe la dirección y el puerto en estos ajustes."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "No se encontraron subtítulos: %s"
 
@@ -1196,6 +1288,12 @@ msgstr "OK: saltar los créditos"
 msgid "OK: skip the intro"
 msgstr "OK: saltar la intro"
 
+msgid "Offline."
+msgstr "Sin conexión."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Sin conexión. OK puede iniciar el servidor con Wake on LAN."
+
 msgid "Ok"
 msgstr "Ok"
 
@@ -1208,18 +1306,41 @@ msgstr "Lista de plugins, extensiones o menú principal: siempre queda activado 
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Lista de plugins, extensiones o menú principal: al menos uno debe quedar activado o ya no se podría abrir DreamPlex."
 
+msgid "Online, please sign in."
+msgstr "En línea, inicie sesión."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "En línea, sesión iniciada como %s."
+
+msgid "Online."
+msgstr "En línea."
+
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Solo hay %s libres. Elimine imágenes guardadas o elija otra carpeta."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Solo si el servidor la ha detectado; para ello necesita Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Solo si el servidor la ha detectado. Un servidor Plex necesita para ello un Plex Pass."
 
 msgid "Open"
 msgstr "Abrir"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Abra Jellyfin en el móvil o el PC, elija Quick Connect en el menú de su usuario e introduzca este código:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Abra emby.media/pin en el móvil o el PC, inicie sesión con su cuenta de Emby Connect e introduzca este código:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Abra plex.tv/link en el móvil o el PC, inicie sesión e introduzca este código:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Abra la dirección de abajo en el móvil o el PC en la red doméstica e introduzca este código:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Abrir las bibliotecas de este servidor %s."
 
 msgid "Open the selected entry"
 msgstr "Abrir la entrada seleccionada"
@@ -1247,6 +1368,9 @@ msgstr "Páginas:"
 
 msgid "Partly watched"
 msgstr "Visualizado en parte"
+
+msgid "Password"
+msgstr "Contraseña"
 
 msgid "Path Settings"
 msgstr "Parametros de Ubicaciones"
@@ -1315,27 +1439,8 @@ msgstr "Introduzca el texto de búsqueda: "
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Inicie primero la sincronización de medios en el menú de un servidor. Carga las imágenes en el tamaño necesario, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Ajustes de Plex"
-
-msgid ""
-"Plexserver seems to be offline. Please check your settings or connection!\n"
-" Retry?"
-msgstr ""
-"El servidor Plex parece estar fuera de línea. ¡Verifique la configuración o la conexión!\n"
-"¿Reintentar?"
-
-#, python-format
-msgid ""
-"Plexserver seems to be offline. Start with Wake on Lan settings?\n"
-"\n"
-"Please note:\n"
-"If you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr ""
-"El servidor Plex parece estar fuera de línea. ¿Iniciar con los ajustes de Wake on Lan?\n"
-"\n"
-"Nota:\n"
-"Si pulsa Sí, se esperarán %s segundos a que el servidor arranque, según su configuración."
+msgid "Plex channels"
+msgstr "Canales de Plex"
 
 msgid "Port / e-mail"
 msgstr "Puerto / e-mail"
@@ -1384,6 +1489,9 @@ msgstr "Página del proyecto y ayuda"
 
 msgid "Python library for pictures"
 msgstr "Biblioteca de Python para imágenes"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect está desactivado en el servidor."
 
 msgid "Random"
 msgstr "Aleatorio"
@@ -1461,9 +1569,6 @@ msgstr "Los mismos bitrates que en H.264 pero con más resolución en cada escal
 msgid "Save"
 msgstr "Guardar"
 
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Guarda en caché las respuestas del servidor Plex para ir más rápido."
-
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Escanee el código QR con el móvil o abra plex.tv/link, inicie sesión e introduzca este código:"
 
@@ -1528,11 +1633,11 @@ msgstr "Visualizado:"
 msgid "Select media to play"
 msgstr "Seleccione el medio a reproducir"
 
-msgid "Select plex folder"
-msgstr "Seleccione carpeta de Plex"
-
 msgid "Select server"
 msgstr "Seleccionar Servidor"
+
+msgid "Select the folder of the server"
+msgstr "Seleccionar la carpeta del servidor"
 
 msgid "Select your type how the box is reachable."
 msgstr "Seleccione cómo se conecta al receptor."
@@ -1542,10 +1647,6 @@ msgstr "Series"
 
 msgid "Server"
 msgstr "Servidor"
-
-#, python-format
-msgid "Server %s"
-msgstr "Servidor %s"
 
 msgid "Server Config"
 msgstr "Configuración del Servidor"
@@ -1568,8 +1669,17 @@ msgstr "Ajustes del Servidor"
 msgid "Server Syncer"
 msgstr "Sincronizador del Servidor"
 
+msgid "Servers and Libraries"
+msgstr "Servidores y bibliotecas"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Servidores, ajustes, vídeos de fondo, imágenes guardadas y la verificación del sistema."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp solo se usa tras reiniciar la interfaz. ¿Reiniciarla ahora?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Configurar el primer servidor: Plex, Jellyfin o Emby."
 
 msgid "Settings"
 msgstr "Ajustes"
@@ -1604,8 +1714,19 @@ msgstr "Muestra el título seleccionado y lo que se reproduce, en pantallas gran
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Aparecen cuando una película llega al final y no le sigue otro título."
 
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
 msgid "Sign in to plex.tv"
 msgstr "Iniciar sesión en plex.tv"
+
+#, python-format
+msgid "Sign in: %s"
+msgstr "Iniciar sesión: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Sesión iniciada como %s."
 
 #, python-format
 msgid "Signed in to plex.tv as %s."
@@ -1665,11 +1786,8 @@ msgstr "Iniciar en modo filtro en cualquier vista."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Se inicia tras este tiempo sin pulsar teclas; la primera tecla lo termina. No durante la reproducción."
 
-msgid "State"
-msgstr "Estado"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Detiene la TV en directo. Habilita 'sintonías' y 'vídeos de fondo'."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Detiene la TV en directo. Las sintonías de las series (ajustes de las vistas) lo necesitan."
 
 msgid "Storage"
 msgstr "Almacenamiento"
@@ -1782,6 +1900,10 @@ msgstr ""
 "¿Reiniciarla ahora?"
 
 #, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "La respuesta no es de %s. Compruebe la dirección y el tipo de servidor."
+
+#, python-format
 msgid ""
 "The answer of plex.tv can not be read:\n"
 "%s"
@@ -1800,6 +1922,9 @@ msgstr "El banner omite las bibliotecas excluidas de la pantalla de inicio en lo
 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "El reloj del receptor no está en hora y por eso fallan las conexiones seguras. Cambie a un canal con señal horaria o configure un servidor de hora."
+
+msgid "The code is wrong."
+msgstr "El código es incorrecto."
 
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "El fichero del último inicio es uno de ellos. Se llama dreamplex_former.log."
@@ -1838,6 +1963,10 @@ msgstr "La tecla de menú oculta allí bibliotecas y cambia su orden. No es una 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "El nuevo skin se usará la próxima vez que se abra el plugin."
 
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "Con %s (azul) no se necesita la contraseña."
+
 msgid "The pin was wrong! Aborting user switch."
 msgstr "¡El PIN es incorrecto! No se cambia de usuario."
 
@@ -1850,11 +1979,45 @@ msgstr "El servidor responde, pero deniega el acceso. Abra sus ajustes e inicie 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "El servidor no responde. ¿Está encendido y son correctos la dirección y el puerto?"
 
+msgid "The server does not take the API key."
+msgstr "El servidor no acepta la clave API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "El servidor no acepta el nombre o la contraseña del usuario."
+
 msgid "The server has not got the subtitles."
 msgstr "El servidor no ha obtenido los subtítulos."
 
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "El servidor no conoce a ningún usuario con el nombre %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Parece que el servidor está apagado. ¡Compruebe sus ajustes y la conexión!\n"
+"\n"
+"¿Intentarlo de nuevo?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Parece que el servidor está apagado. ¿Iniciarlo con Wake on LAN?\n"
+"\n"
+"Nota:\n"
+"Si pulsa sí, se esperará %s segundos a que arranque el servidor, según sus ajustes."
+
 msgid "The subtitles are there and chosen for this title."
 msgstr "Los subtítulos ya están disponibles y elegidos para este título."
+
+msgid "The user name is missing."
+msgstr "Falta el nombre de usuario."
 
 msgid "The user was not found!"
 msgstr "¡No se encontró el usuario!"
@@ -1880,6 +2043,9 @@ msgstr ""
 
 msgid "Then it stands still."
 msgstr "Después se queda quieto."
+
+msgid "There are no favourites yet."
+msgstr "Aún no hay favoritos."
 
 msgid "There are no lyrics for this song."
 msgstr "No hay letra para esta canción."
@@ -1939,11 +2105,17 @@ msgstr ""
 "Ruta en el servidor: %s\n"
 "Ruta en el receptor: %s"
 
+msgid "This page is no longer valid."
+msgstr "Esta página ya no es válida."
+
 msgid "This picture cannot be shown."
 msgstr "No se puede mostrar esta imagen."
 
 msgid "This player can not do that."
 msgstr "Este reproductor no puede hacer eso."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Este servidor no está vinculado con su cuenta de Emby Connect. Eso se hace en el servidor, en los ajustes del usuario."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Este título está en la lista de pendientes, pero no en este servidor."
@@ -1953,6 +2125,9 @@ msgstr "Hora"
 
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Active/desactive para mostrar o no este servidor en la lista."
+
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Demasiados códigos erróneos. La tecla verde crea uno nuevo."
 
 msgid "Total:"
 msgstr "Total:"
@@ -2001,8 +2176,8 @@ msgstr "¿Usar Usuarios Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "¿Proteger con PIN la vuelta al usuario de plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Use esto si tiene videos m1v como fondos"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Úselo si tiene vídeos m1v como fondos. Las sintonías de las series, el desplazamiento rápido y la TV en directo en las vistas quedan entonces desactivados."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Úselo si protegió su servidor Plex en los ajustes."
@@ -2016,8 +2191,14 @@ msgstr "Úselo para abrir el plugin directamente en el menú principal."
 msgid "User Interface Settings"
 msgstr "Parámetros del Interfaz"
 
+msgid "User name"
+msgstr "Nombre de usuario"
+
 msgid "Version"
 msgstr "Versión"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Versión, autores y datos del receptor y de los servidores."
 
 msgid "Video Codec:"
 msgstr "Codec de video:"
@@ -2029,8 +2210,9 @@ msgstr "Vistas '%s'"
 msgid "View Settings"
 msgstr "Ajustes de Vista"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Esperando a plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Esperando a %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Parámetros de Wake On Lan"
@@ -2060,14 +2242,29 @@ msgstr "Qué ocurre con un título que no cabe."
 msgid "What stands beside this colour"
 msgstr "Qué aparece junto a este color"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Qué muestra la tecla de vídeo para un título: los tráileres del servidor (necesita Plex Pass) o una búsqueda en YouTube (necesita el paquete yt-dlp, la verificación del sistema lo instala)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Lo que muestra la tecla de vídeo para un título: los tráileres del servidor (Plex necesita un Plex Pass) o una búsqueda en YouTube (necesita el paquete yt-dlp; la verificación del sistema lo instala)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Al abrir un servidor: las 50 películas y series más nuevas de cada biblioteca, como máximo una vez por hora."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Dónde está la imagen y cuánto espacio ocupa."
+
+msgid "Which kind of server do you want to add?"
+msgstr "¿Qué tipo de servidor quiere añadir?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Con un código en plex.tv/link (recomendado)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Con los colores, las imágenes y la fuente del skin. Todos menos «como en el skin» muestran la TV."
+
+msgid "With the name and the password from these settings"
+msgstr "Con el nombre y la contraseña de estos ajustes"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Con la ruta, si la hay, p. ej. mi.servidor.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Sin TV en directo tras los menús, la pantalla siempre se queda en negro."
@@ -2084,6 +2281,9 @@ msgstr "Token X-Plex para autenticarse en este servidor. Prevalece sobre la aute
 msgid "Year:"
 msgstr "Año:"
 
+msgid "You can close this page."
+msgstr "Puede cerrar esta página."
+
 msgid "YouTube does not answer."
 msgstr "YouTube no responde."
 
@@ -2095,11 +2295,17 @@ msgstr ""
 "¡Su receptor no puede decodificar este vídeo!\n"
 "%s"
 
+msgid "as in the skin"
+msgstr "como en el skin"
+
 msgid "ask"
 msgstr "preguntar"
 
 msgid "automatically"
 msgstr "automáticamente"
+
+msgid "bar"
+msgstr "barra"
 
 msgid "beside the title"
 msgstr "junto al título"
@@ -2179,11 +2385,23 @@ msgstr "desplazar"
 msgid "like the bar"
 msgstr "como la barra"
 
+msgid "list in the middle"
+msgstr "lista en el centro"
+
+msgid "list on the left"
+msgstr "lista a la izquierda"
+
+msgid "list on the right"
+msgstr "lista a la derecha"
+
 msgid "local network"
 msgstr "red local"
 
 msgid "magenta"
 msgstr "magenta"
+
+msgid "middle, scrolls through"
+msgstr "centro, se desplaza"
 
 msgid "no"
 msgstr "no"
@@ -2227,6 +2445,9 @@ msgstr "naranja"
 msgid "page by page"
 msgstr "por páginas"
 
+msgid "phone or PC"
+msgstr "móvil o PC"
+
 #, python-format
 msgid "playback mode '%s'"
 msgstr "Modo de reproducción '%s'"
@@ -2236,9 +2457,6 @@ msgstr "Modo de reproducción 'multi'"
 
 msgid "playmode 'single'"
 msgstr "Modo de reproducción 'single'"
-
-msgid "plex client for enigma2"
-msgstr "Un cliente Plex para Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"
@@ -2329,9 +2547,3 @@ msgstr "amarillo"
 
 msgid "yes"
 msgstr "sí"
-
-msgid "The server seems to be offline. Start it with Wake on LAN?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Parece que el servidor está apagado. ¿Iniciarlo con Wake on LAN?\n\nNota:\nSi pulsa sí, se esperará %s segundos a que arranque el servidor, según sus ajustes."
-
-msgid "The server seems to be offline. Please check its settings and the connection!\n\nTry again?"
-msgstr "Parece que el servidor está apagado. ¡Compruebe sus ajustes y la conexión!\n\n¿Intentarlo de nuevo?"

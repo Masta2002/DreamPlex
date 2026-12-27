@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid " > API key (optional)"
+msgstr " > API anahtarı (isteğe bağlı)"
 
 msgid " > Access Token (optional)"
 msgstr " > Erişim token'ı (isteğe bağlı)"
@@ -22,11 +25,17 @@ msgstr " > Otomatik başlat"
 msgid " > Connection Type"
 msgstr " > Bağlantı türü"
 
+msgid " > Kind of server"
+msgstr " > Sunucu türü"
+
 msgid " > Local Authentication"
 msgstr " > Yerel kimlik doğrulama"
 
 msgid " > Name"
 msgstr " > Ad"
+
+msgid " > Password"
+msgstr " > Şifre"
 
 msgid " > Playback Type"
 msgstr " > Oynatma türü"
@@ -51,6 +60,9 @@ msgstr " > Fragman"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Wake on LAN (WoL) kullan"
+
+msgid " > User name"
+msgstr " > Kullanıcı adı"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Başlangıçta kullanıcıyı sor"
@@ -115,37 +127,53 @@ msgstr " >> plex.tv token'ı"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv kullanıcı adı"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d bölüm"
 msgstr[1] "%d bölüm"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d dakika"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d sezon"
 msgstr[1] "%d sezon"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d saniye"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (önerilir)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Sezon %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s fragman"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: %d yeni resim"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: %d yeni resim, %d başarısız"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: plex.tv hesabı"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: sunucu bağlantısı"
 
@@ -233,14 +261,20 @@ msgstr "> Oynatıcıda EXIT tuşunun işlevi"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Yeni içeriklerin resimlerini arka planda yükle"
 
+msgid "> Main menu"
+msgstr "> Ana menü"
+
 msgid "> Media Folder Path"
 msgstr "> Medya klasörü"
 
-msgid "> Menus as a list on the left"
-msgstr "> Menüler solda liste olarak"
+msgid "> Menu of a server"
+msgstr "> Sunucu menüsü"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> 3D filmlerde menüler de 3D"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Dizilerde tema müziğini çal"
 
 msgid "> Player Temp Path"
 msgstr "> Oynatıcının geçici klasörü"
@@ -286,6 +320,9 @@ msgstr "> plex.tv kategorileri için ek bilgileri göster"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Görünümlerde arka plan resmi yerine canlı TV göster"
+
+msgid "> Show whether the servers are online"
+msgstr "> Sunucuların durumunu göster"
 
 msgid "> Similar titles after a film"
 msgstr "> Filmden sonra benzer içerikler"
@@ -365,6 +402,7 @@ msgstr ">> Sürelerin üstünde adları"
 msgid ">> Older log files to keep"
 msgstr ">> Saklanacak eski günlük dosyaları"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Sağda, satır %d"
 
@@ -374,9 +412,7 @@ msgstr ">> Özel klasör"
 msgid ">> Picture on the display"
 msgstr ">> Ön paneldeki resim"
 
-msgid "> Play Themes in TV Shows"
-msgstr "> Dizilerde tema müziğini çal"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Satır %d boyutu"
 
@@ -394,6 +430,9 @@ msgstr "Her başlangıçta burada yeni bir dreamplex.log oluşturulur. /tmp bell
 
 msgid "A new file is started when this size is reached."
 msgstr "Bu boyuta ulaşıldığında yeni bir dosya başlatılır."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Her sunucunun yanında bir nokta: yeşil = çevrimiçi, sarı = çevrimiçi ama oturum açılmamış, kırmızı = çevrimdışı, gri = denetleniyor. Ana menü veya sunucu listesi açık olduğu sürece her dakika denetlenir."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Her satırın üstünde küçük bir metin, örn. Kalan."
@@ -419,6 +458,12 @@ msgstr "Kayıt ekle"
 msgid "Add User"
 msgstr "Kullanıcı ekle"
 
+msgid "Add server"
+msgstr "Sunucu ekle"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Sunucu ekleyin, değiştirin veya kaldırın, oturum açın ve ağ klasörlerini atayın."
+
 msgid "Adding new mapping was not completed"
 msgstr "Yeni eşleme eklenemedi"
 
@@ -439,6 +484,9 @@ msgstr "Tüm filmler"
 
 msgid "All Shows"
 msgstr "Tüm diziler"
+
+msgid "All channels"
+msgstr "Tüm kanallar"
 
 msgid "All episodes"
 msgstr "Tüm bölümler"
@@ -467,8 +515,14 @@ msgstr "Ses kanalları:"
 msgid "Audio Codec:"
 msgstr "Ses codec'i:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Ses işlevleri\n\nBurada dili değiştirmek yalnızca dönüştürme etkinse geçerli olur!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Ses işlevleri\n"
+"\n"
+"Burada dili değiştirmek yalnızca dönüştürme etkinse geçerli olur!"
 
 msgid "Audio tracks"
 msgstr "Ses parçaları"
@@ -485,6 +539,7 @@ msgstr "Geri"
 msgid "Backdrop"
 msgstr "Arka plan"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Arka plan %d / %d"
 
@@ -500,6 +555,7 @@ msgstr "Bu olmadan arka plan videoları gösterilemez."
 msgid "Backdrops"
 msgstr "Arka planlar"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Arka plan resimleri (%dx%d): %d"
 
@@ -593,17 +649,22 @@ msgstr "Oyuncular"
 msgid "Cast:"
 msgstr "Oyuncular:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Oyuncular: %s"
 
 msgid "Change the port to your needs."
 msgstr "Portu gerekirse değiştirin."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Kısım %d"
 
 msgid "Chapters"
 msgstr "Kısımlar"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Oynatıcıların, programların, klasörlerin ve sunucuların hazır olup olmadığını denetleyin ve eksikleri yükleyin."
 
 msgid "Choose the audio track"
 msgstr "Ses parçasını seç"
@@ -611,20 +672,26 @@ msgstr "Ses parçasını seç"
 msgid "Choose the subtitles"
 msgstr "Altyazıyı seç"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Plex, Jellyfin ve Emby istemcisi"
+
 msgid "Close"
 msgstr "Kapat"
 
 msgid "Close DreamPlex"
 msgstr "DreamPlex'i kapat"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "DreamPlex'i kapatıp TV kanalına dönün."
+
+msgid "Code on the television"
+msgstr "Televizyondaki kod"
+
 msgid "Collections"
 msgstr "Koleksiyonlar"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Plex tarafından onaylanan kullanıcı ayarlandı!"
-
-msgid "Connection"
-msgstr "Bağlantı"
 
 msgid "Connection Settings"
 msgstr "Bağlantı ayarları"
@@ -641,11 +708,33 @@ msgstr "Katkıda bulunanlar"
 msgid "Converted streams (HLS)"
 msgstr "Dönüştürülmüş akışlar (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "plex.tv'ye ulaşılamadı:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"Ulaşılamadı: %s\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "plex.tv'ye ulaşılamadı:\n%s\n\nİpucu: Bunun yerine erişim token'ı ile IP bağlantısı kullanın."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv'ye ulaşılamadı:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv'ye ulaşılamadı:\n"
+"%s\n"
+"\n"
+"İpucu: Bunun yerine erişim token'ı ile IP bağlantısı kullanın."
 
 msgid "Current User:"
 msgstr "Geçerli kullanıcı:"
@@ -689,6 +778,9 @@ msgstr "Kullanıcıyı sil"
 msgid "Delete stored pictures"
 msgstr "Kayıtlı resimleri sil"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Yer açmak için alıcıda kayıtlı kapakları ve arka plan resimlerini silin. Gerektiğinde yeniden yüklenirler."
+
 msgid "Deleted scene"
 msgstr "Silinmiş sahne"
 
@@ -707,6 +799,7 @@ msgstr "Yönetmen"
 msgid "Director:"
 msgstr "Yönetmen:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Yönetmen: %s"
 
@@ -728,11 +821,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. (stein17)"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "DreamPlex şu klasöre yazamıyor: %s. Ayarlardan başka bir klasör seçin."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "Bu ayarlar için DreamPlex'in yeniden açılması gerekiyor:\n\n%s\n\nŞimdi yapılsın mı?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Bu ayarlar için DreamPlex'in yeniden açılması gerekiyor:\n"
+"\n"
+"%s\n"
+"\n"
+"Şimdi yapılsın mı?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Medya eşitleme tamamlandı!\n"
@@ -752,6 +857,12 @@ msgstr "Yalnızca gerekirse etkinleştirin. Belirgin şekilde yavaşlatır."
 msgid "Ends at"
 msgstr "Bitiş"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Ad ve şifreyi telefonda veya bilgisayarda gir"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Sunucu ayarlarında bir kullanıcının adını ve şifresini girin."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Cihazınızın adını girin, örn. Oturma odası."
 
@@ -767,8 +878,15 @@ msgstr "Başlangıçta bu sunucuyu otomatik aç."
 msgid "Episodes"
 msgstr "Bölümler"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Hata!\nHata mesajı: %s\nKapatmak için EXIT'e basın."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Hata!\n"
+"Hata mesajı: %s\n"
+"Kapatmak için EXIT'e basın."
 
 msgid "Error:"
 msgstr "Hata:"
@@ -784,6 +902,12 @@ msgstr "Ekstralar"
 
 msgid "Extras and trailers"
 msgstr "Ekstralar ve fragmanlar"
+
+msgid "Favourites"
+msgstr "Favoriler"
+
+msgid "Favourites: put on it or take off"
+msgstr "Favoriler: ekle veya çıkar"
 
 msgid "Featurette"
 msgstr "Tanıtım filmi"
@@ -803,9 +927,11 @@ msgstr "Bu olmadan filmlerde görüntü olmaz."
 msgid "Films that the server converts do not play without it."
 msgstr "Bu olmadan sunucunun dönüştürdüğü filmler oynatılamaz."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Tamamlandı: %d yeni resim, %d başarısız."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Tamamlandı: %d yeni video, %d başarısız."
 
@@ -824,6 +950,7 @@ msgstr "Önbellek klasörü"
 msgid "Folder for the logs of enigma2"
 msgstr "Enigma2 günlük klasörü"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Sunucudaki klasör, örn. %s"
 
@@ -832,6 +959,10 @@ msgstr "lcd4linux gibi programlar için: oynatılan içeriğin afişi /tmp/dream
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "DTS desteği olmayan televizyonlar ve alıcılar için. Sunucu yalnızca sesi dönüştürür, görüntüyü olduğu gibi bırakır. ServiceApp ve exteplayer3 ile bunu alıcı yapar."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Ev ağında bulundu: %s"
 
 msgid "Framerate:"
 msgstr "Kare hızı:"
@@ -860,9 +991,11 @@ msgstr "H.264 her yerde çalışır. HEVC/H.265 bit hızını yarıya indirir, a
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (deneysel)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "HTTP yönlendirme hatası: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "HTTP yanıt hatası: %s"
 
@@ -871,6 +1004,9 @@ msgstr "Şarkı sözlerini gizle"
 
 msgid "Home Users"
 msgstr "Home kullanıcıları"
+
+msgid "How do you want to sign in?"
+msgstr "Nasıl oturum açmak istiyorsunuz?"
 
 msgid "IP"
 msgstr "IP"
@@ -890,8 +1026,8 @@ msgstr "İmaj"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "Listelerde yalnızca saat ve tarih gösterilir, diğerleri için oynatılan bir içerik gerekir."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "Sunucu menüsünde: başladıklarınız ve yeni olanlar. Soldaki menüler ile Carousel ve Glass arayüzleri için."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "Sunucu menüsünde: başladıklarınız ve yeni olanlar. Tüm menü biçimleri için; “arayüzdeki gibi” seçiliyse yalnızca arayüzde bunun için yer varsa."
 
 msgid "Info:"
 msgstr "Bilgi:"
@@ -911,8 +1047,15 @@ msgstr "Paket kaynağından yükle"
 msgid "Install it from the feed now?"
 msgstr "Şimdi paket kaynağından yüklensin mi?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Şu paketi paket kaynağından yükleyin: %s."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "Şifre yerine. Kimin izlendi işaretlerinin geçerli olduğunu kullanıcı adı belirler."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Arayüz, oynatma, klasörler ve tüm sunucular için geçerli olan diğer her şey."
 
 msgid "Interview"
 msgstr "Röportaj"
@@ -920,14 +1063,27 @@ msgstr "Röportaj"
 msgid "Invalid Location"
 msgstr "Geçersiz konum"
 
+msgid "Is being checked ..."
+msgstr "Denetleniyor ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Oynatıcı olarak seçilmiş, ancak yüklü değil. Şu paketi paket kaynağından yükleyin: %s veya ayarlardan başka bir oynatıcı seçin."
 
 msgid "It is not on the watchlist any more."
 msgstr "Artık izleme listesinde değil."
 
+msgid "It is not one of the favourites any more."
+msgstr "Artık favorilerde değil."
+
 msgid "It is on the watchlist now."
 msgstr "Şimdi izleme listesinde."
+
+msgid "It is one of the favourites now."
+msgstr "Şimdi favorilerde."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Biraz hızlandırmak için Plex sunucusunun listelerini saklar."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "0-9 tuşları: bu harfle başlayan sonraki kayıt"
@@ -956,9 +1112,6 @@ msgstr "Kütüphane listeleri"
 msgid "Live TV"
 msgstr "Canlı TV"
 
-msgid "Load the pictures and details of this title"
-msgstr "Bu içeriğin resimlerini ve ayrıntılarını yükle"
-
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -971,11 +1124,20 @@ msgstr "MENÜ: kaydı kopyala"
 msgid "Main Menu"
 msgstr "Ana menü"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Ana menü ve sunucu menüsü, arayüzün gösterdiği biçim yerine."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Kayıtlı arka plan resimlerinden kısa, hareketli arka plan videoları oluşturun. Resimleri önce sunucu menüsündeki medya eşitleme yükler."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Eşleme başarıyla eklendi.\n\nUzak yol: %s\nYerel yol: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Eşleme başarıyla eklendi.\n"
+"\n"
+"Uzak yol: %s\n"
+"Yerel yol: %s"
 
 msgid "Mappings"
 msgstr "Eşlemeler"
@@ -1031,6 +1193,7 @@ msgstr "Filmler"
 msgid "Music"
 msgstr "Müzik"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Puanım: %s"
 
@@ -1061,6 +1224,7 @@ msgstr "Sonraki sayfa"
 msgid "Next page or entry"
 msgstr "Sonraki sayfa veya kayıt"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Sonraki içerik %d sn içinde: OK şimdi, EXIT hayır"
 
@@ -1070,8 +1234,14 @@ msgstr "Erişim token'ı yok! plex.tv bağlantısını ve Plex Pass durumunu kon
 msgid "No data in this section!"
 msgstr "Bu kategoride veri yok!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Ekstra bulunamadı ...\n\nGeri dönmek için EXIT'e basın."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Ekstra bulunamadı ...\n"
+"\n"
+"Geri dönmek için EXIT'e basın."
 
 msgid "No rating"
 msgstr "Puan yok"
@@ -1079,6 +1249,11 @@ msgstr "Puan yok"
 msgid "No server answered the search."
 msgstr "Hiçbir sunucu aramaya yanıt vermedi."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "%s adresinde hiçbir sunucu yanıt vermiyor. Lütfen bu ayarlardaki adresi ve portu kontrol edin."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Altyazı bulunamadı: %s"
 
@@ -1109,6 +1284,12 @@ msgstr "OK: jeneriği atla"
 msgid "OK: skip the intro"
 msgstr "OK: girişi atla"
 
+msgid "Offline."
+msgstr "Çevrimdışı."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Çevrimdışı. OK, sunucuyu Wake on LAN ile başlatabilir."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1121,17 +1302,41 @@ msgstr "Eklenti listesi, Uzantılar ve ana menüden biri her zaman açık kalır
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Eklenti listesi, Uzantılar ve ana menüden biri açık kalmalıdır, yoksa DreamPlex artık açılamaz."
 
+msgid "Online, please sign in."
+msgstr "Çevrimiçi, lütfen oturum açın."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Çevrimiçi, oturum açan: %s."
+
+msgid "Online."
+msgstr "Çevrimiçi."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Yalnızca %s boş. Kayıtlı resimleri silin veya başka bir klasör seçin."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Yalnızca sunucu bulduysa; bunun için Plex Pass gerekir."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Yalnızca sunucu bulduysa. Plex sunucusunda bunun için Plex Pass gerekir."
 
 msgid "Open"
 msgstr "Aç"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Telefonunuzda veya bilgisayarınızda Jellyfin'i açın, kullanıcınızın menüsünde Quick Connect seçeneğini seçin ve şu kodu girin:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Telefonunuzda veya bilgisayarınızda emby.media/pin adresini açın, Emby Connect hesabınızla oturum açın ve şu kodu girin:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Telefonunuzda veya bilgisayarınızda plex.tv/link adresini açın, oturum açın ve şu kodu girin:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Ev ağındaki telefonunuzda veya bilgisayarınızda alttaki adresi açın ve şu kodu girin:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Bu %s sunucusunun kütüphanelerini açın."
 
 msgid "Open the selected entry"
 msgstr "Seçili kaydı aç"
@@ -1159,6 +1364,9 @@ msgstr "Sayfalar:"
 
 msgid "Partly watched"
 msgstr "Kısmen izlendi"
+
+msgid "Password"
+msgstr "Şifre"
 
 msgid "Path Settings"
 msgstr "Klasör ayarları"
@@ -1223,17 +1431,12 @@ msgstr "Lütfen PIN kodunu girin!"
 msgid "Please enter your search string: "
 msgstr "Lütfen aranacak metni girin: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Lütfen önce bir sunucunun menüsünden medya eşitlemeyi çalıştırın. Resimleri gereken boyutta yükler: %dx%d."
 
-msgid "Plex Settings"
-msgstr "Plex ayarları"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Plex sunucusu çevrimdışı görünüyor. Lütfen ayarlarınızı veya bağlantınızı kontrol edin!\n Yeniden denensin mi?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Plex sunucusu çevrimdışı görünüyor. Wake on LAN ile başlatılsın mı?\n\nLütfen dikkat:\nEvet'e basarsanız, ayarlarınıza göre sunucunun açılması için %s saniye beklenir."
+msgid "Plex channels"
+msgstr "Plex kanalları"
 
 msgid "Port / e-mail"
 msgstr "Port / e-posta"
@@ -1259,14 +1462,20 @@ msgstr "Önceki sayfa veya kayıt"
 msgid "Problem"
 msgstr "Sorun"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Sorunlar: %d. OK ne yapılacağını gösterir, yeşil tuş eksikleri yükler."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Sorunlar: %d. OK ne yapılacağını gösterir."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "İşlem durduruldu.\nKapatmak için EXIT'e basın."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"İşlem durduruldu.\n"
+"Kapatmak için EXIT'e basın."
 
 msgid "Programs for backdrop videos"
 msgstr "Arka plan videoları için programlar"
@@ -1276,6 +1485,9 @@ msgstr "Proje sayfası ve yardım"
 
 msgid "Python library for pictures"
 msgstr "Resimler için Python kütüphanesi"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect sunucuda kapalı."
 
 msgid "Random"
 msgstr "Rastgele"
@@ -1340,6 +1552,7 @@ msgstr "Enigma2'nin okuyabilmesi için filename.eng.srt dosyasını otomatik ola
 msgid "Resolution:"
 msgstr "Çözünürlük:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Devam et: %s"
 
@@ -1351,9 +1564,6 @@ msgstr "H.264 ile aynı bit hızları, ancak her kademede daha büyük görünt�
 
 msgid "Save"
 msgstr "Kaydet"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Biraz hızlandırmak için Plex sunucusunun yanıtlarını önbelleğe kaydeder."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "QR kodunu telefonunuzla tarayın veya plex.tv/link adresini açın, oturum açın ve şu kodu girin:"
@@ -1400,6 +1610,7 @@ msgstr "Çevrimiçi altyazı ara"
 msgid "Search..."
 msgstr "Ara..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "YouTube'da aranıyor: %s"
 
@@ -1418,11 +1629,11 @@ msgstr "İzlenen:"
 msgid "Select media to play"
 msgstr "Oynatılacak medyayı seçin"
 
-msgid "Select plex folder"
-msgstr "Plex klasörünü seç"
-
 msgid "Select server"
 msgstr "Sunucu seç"
+
+msgid "Select the folder of the server"
+msgstr "Sunucunun klasörünü seç"
 
 msgid "Select your type how the box is reachable."
 msgstr "Sunucuya nasıl ulaşılacağını seçin."
@@ -1432,9 +1643,6 @@ msgstr "Diziler"
 
 msgid "Server"
 msgstr "Sunucu"
-
-msgid "Server %s"
-msgstr "Sunucu %s"
 
 msgid "Server Config"
 msgstr "Sunucu yapılandırması"
@@ -1457,8 +1665,17 @@ msgstr "Sunucu ayarları"
 msgid "Server Syncer"
 msgstr "Sunucu eşitleme"
 
+msgid "Servers and Libraries"
+msgstr "Sunucular ve kütüphaneler"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Sunucular, ayarlar, arka plan videoları, kayıtlı resimler ve sistem denetimi."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp ancak GUI yeniden başlatıldıktan sonra kullanılır. Şimdi yeniden başlatılsın mı?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "İlk sunucuyu kurun: Plex, Jellyfin veya Emby."
 
 msgid "Settings"
 msgstr "Ayarlar"
@@ -1493,9 +1710,21 @@ msgstr "Seçili içeriği ve oynatılanı gösterir, büyük ekranlarda afişle 
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Bir film sonuna kadar oynatıldığında ve ardından başka içerik gelmediğinde gösterilir."
 
+msgid "Sign in"
+msgstr "Oturum aç"
+
 msgid "Sign in to plex.tv"
 msgstr "plex.tv'de oturum aç"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Oturum aç: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Oturum açan kullanıcı: %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "plex.tv'de oturum açan kullanıcı: %s."
 
@@ -1553,11 +1782,8 @@ msgstr "Her medya görünümünü filtre moduyla başlatır."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Bu süre boyunca tuşa basılmazsa başlar, ilk tuş kapatır. Oynatma sırasında başlamaz."
 
-msgid "State"
-msgstr "Durum"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Canlı TV'yi durdurur. Tema müziği ve arka plan videoları için gereklidir."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Canlı TV'yi durdurur. Dizilerin tema müziği (görünüm ayarlarına bakın) için bu gereklidir."
 
 msgid "Storage"
 msgstr "Depolama"
@@ -1571,8 +1797,14 @@ msgstr "Akış"
 msgid "Studio:"
 msgstr "Stüdyo:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Altyazı işlevleri\n\nBurada altyazıyı değiştirmek yalnızca doğrudan yerel veya dönüştürme kullanıyorsanız geçerli olur!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Altyazı işlevleri\n"
+"\n"
+"Burada altyazıyı değiştirmek yalnızca doğrudan yerel veya dönüştürme kullanıyorsanız geçerli olur!"
 
 msgid "Subtitle Settings"
 msgstr "Altyazı ayarları"
@@ -1580,6 +1812,7 @@ msgstr "Altyazı ayarları"
 msgid "Subtitles"
 msgstr "Altyazılar"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Bulunan altyazılar: %s"
 
@@ -1607,8 +1840,12 @@ msgstr "Medyayı eşitle"
 msgid "Sync Settings"
 msgstr "Eşitleme ayarları"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Eşitleme veya video oluşturma hâlâ sürüyor!\nArka planda devam edilsin mi?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Eşitleme veya video oluşturma hâlâ sürüyor!\n"
+"Arka planda devam edilsin mi?"
 
 msgid "Sync this content."
 msgstr "Bu içeriği eşitler."
@@ -1640,14 +1877,35 @@ msgstr "Sağdaki sekme"
 msgid "Target: "
 msgstr "Hedef: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "'%s' adlı DreamPlex arayüzü kullanılamıyor, yerine varsayılan arayüz gösteriliyor."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Bu ayarlar için GUI'nin yeniden başlatılması gerekiyor:\n\n%s\n\nŞimdi yeniden başlatılsın mı?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Bu ayarlar için GUI'nin yeniden başlatılması gerekiyor:\n"
+"\n"
+"%s\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "plex.tv yanıtı okunamıyor:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Yanıt şunlardan birine ait değil: %s. Sunucunun adresini ve türünü kontrol edin."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"plex.tv yanıtı okunamıyor:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Uygulama, DreamPlex ayarlarında bulunmayan bir sunucudan içerik gönderdi."
@@ -1661,18 +1919,37 @@ msgstr "Öneri bandı, Plex sunucusunun ayarlarında ana ekrandan hariç tutulan
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Alıcının saati yanlış, bu yüzden güvenli bağlantılar başarısız oluyor. Saat sinyali olan bir kanala geçin veya bir zaman sunucusu ayarlayın."
 
+msgid "The code is wrong."
+msgstr "Kod yanlış."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Son başlatmanın dosyası da bunlara dahildir. Adı dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Dosya, alıcının ağ sürücülerinde bulunamadı:\n\n%s\nLütfen bu sunucunun eşlemelerini kontrol edin. İçerik şimdi akış olarak oynatılıyor."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Dosya, alıcının ağ sürücülerinde bulunamadı:\n"
+"\n"
+"%s\n"
+"Lütfen bu sunucunun eşlemelerini kontrol edin. İçerik şimdi akış olarak oynatılıyor."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Dosya alıcıda bulunamadı.\n\nLütfen ağ sürücüsünün bağlı olup olmadığını kontrol edin."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Dosya alıcıda bulunamadı.\n"
+"\n"
+"Lütfen ağ sürücüsünün bağlı olup olmadığını kontrol edin."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Zemin, sunucunun içeriğin resminde bulduğu renkleri alır."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "%s için yerel token kaydedildi."
 
@@ -1681,6 +1958,10 @@ msgstr "Menü tuşu orada kütüphaneleri gizler ve sıralarını değiştirir. 
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Yeni arayüz, eklenti bir sonraki açılışında kullanılır."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "%s (mavi) ile şifre gerekmez."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "PIN yanlıştı! Kullanıcı değiştirme iptal ediliyor."
@@ -1694,23 +1975,73 @@ msgstr "Sunucu yanıt veriyor ama erişimi reddediyor. Ayarlarını açın ve ye
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Sunucu yanıt vermiyor. Açık mı, adres ve port doğru mu?"
 
+msgid "The server does not take the API key."
+msgstr "Sunucu API anahtarını kabul etmiyor."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Sunucu, kullanıcının adını veya şifresini kabul etmiyor."
+
 msgid "The server has not got the subtitles."
 msgstr "Sunucu altyazıları alamadı."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Sunucuda %s adında bir kullanıcı yok."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Sunucu çevrimdışı görünüyor. Lütfen ayarlarını ve bağlantıyı kontrol edin!\n"
+"\n"
+"Yeniden denensin mi?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Sunucu çevrimdışı görünüyor. Wake on LAN ile başlatılsın mı?\n"
+"\n"
+"Lütfen dikkat:\n"
+"Evet derseniz ayarlarınıza göre sunucunun açılması için %s saniye beklenir."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Altyazılar hazır ve bu içerik için seçildi."
 
+msgid "The user name is missing."
+msgstr "Kullanıcı adı eksik."
+
 msgid "The user was not found!"
 msgstr "Kullanıcı bulunamadı!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Video gösterilemiyor: bu alıcıda gstreamer1.0-plugin-dvbmediasink paketi eksik.\nPaket kaynağından yükleyin ve kullanıcı arayüzünü yeniden başlatın."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Video gösterilemiyor: bu alıcıda gstreamer1.0-plugin-dvbmediasink paketi eksik.\n"
+"Paket kaynağından yükleyin ve kullanıcı arayüzünü yeniden başlatın."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Videolar oluşturulamıyor, şu programlar eksik: %s\n\nSistem > Sistem denetimi şu paketi yükler: %s.\nKapatmak için EXIT'e basın."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videolar oluşturulamıyor, şu programlar eksik: %s\n"
+"\n"
+"Sistem > Sistem denetimi şu paketi yükler: %s.\n"
+"Kapatmak için EXIT'e basın."
 
 msgid "Then it stands still."
 msgstr "Sonra sabit kalır."
+
+msgid "There are no favourites yet."
+msgstr "Henüz favori yok."
 
 msgid "There are no lyrics for this song."
 msgstr "Bu şarkının sözleri yok."
@@ -1733,26 +2064,54 @@ msgstr "Silinecek bir şey yok."
 msgid "They cannot be searched without it."
 msgstr "Bu olmadan arama yapılamaz."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Bu cihaz %s akışlarını çözemiyor!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Bu dosya okunamıyor:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Bu dosya okunamıyor:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Bu dosya kısmen oynatılmış.\n\nDevam etmek istiyor musunuz?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Bu dosya kısmen oynatılmış.\n"
+"\n"
+"Devam etmek istiyor musunuz?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Seçilen sunucudaki tüm içeriklerin resimlerini yükler, arka plan resimlerini %dx%d boyutunda da."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Bu eşleme zaten var.\n\nUzak yol: %s\nYerel yol: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Bu eşleme zaten var.\n"
+"\n"
+"Uzak yol: %s\n"
+"Yerel yol: %s"
+
+msgid "This page is no longer valid."
+msgstr "Bu sayfa artık geçerli değil."
 
 msgid "This picture cannot be shown."
 msgstr "Bu resim gösterilemiyor."
 
 msgid "This player can not do that."
 msgstr "Bu oynatıcı bunu yapamaz."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Bu sunucu Emby Connect hesabınıza bağlı değil. Bu işlem sunucuda, kullanıcının ayarlarında yapılır."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Bu içerik izleme listesinde, ama bu sunucuda değil."
@@ -1763,6 +2122,9 @@ msgstr "Saat"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Bu sunucunun listede gösterilip gösterilmeyeceğini belirler."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Çok fazla yanlış kod girildi. Yeşil tuş yeni bir kod oluşturur."
+
 msgid "Total:"
 msgstr "Toplam:"
 
@@ -1772,6 +2134,7 @@ msgstr "Fragman"
 msgid "Trailers of YouTube"
 msgstr "YouTube fragmanları"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "YouTube fragmanları için şu paket gerekir: %s. Sistem denetimi bunu paket kaynağından yükler."
 
@@ -1781,11 +2144,21 @@ msgstr "Dönüştürülmüş"
 msgid "Tv Shows"
 msgstr "Diziler"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Bağlanılamıyor: %s\nNeden: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Bağlanılamıyor: %s\n"
+"Neden: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Sunucu adı bulunamıyor: %s\nAdın doğru olup olmadığını kontrol edin"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Sunucu adı bulunamıyor: %s\n"
+"Adın doğru olup olmadığını kontrol edin"
 
 msgid "Unseen:"
 msgstr "İzlenmeyen:"
@@ -1799,8 +2172,8 @@ msgstr "Home kullanıcıları kullanılsın mı?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "plex.tv kullanıcısına geri dönmek için PIN koruması kullanılsın mı?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Arka plan olarak m1v videolarınız varsa bunu kullanın"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Arka plan olarak m1v videolarınız varsa bunu kullanın. O zaman dizilerin tema müziği, hızlı kaydırma ve görünümlerdeki canlı TV kapalıdır."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Plex sunucunuzu ayarlarında koruma altına aldıysanız bunu kullanın."
@@ -1814,24 +2187,33 @@ msgstr "Eklentiyi doğrudan ana menüden başlatmak için bunu kullanın."
 msgid "User Interface Settings"
 msgstr "Kullanıcı arayüzü ayarları"
 
+msgid "User name"
+msgstr "Kullanıcı adı"
+
 msgid "Version"
 msgstr "Sürüm"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Sürüm, geliştiriciler, alıcı ve sunucular hakkında bilgiler."
 
 msgid "Video Codec:"
 msgstr "Video codec'i:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Görünüm '%s'"
 
 msgid "View Settings"
 msgstr "Görünüm ayarları"
 
-msgid "Waiting for plex.tv ..."
-msgstr "plex.tv bekleniyor ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Bekleniyor: %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Wake on LAN ayarları"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Wake on LAN için sunucunun MAC adresi gerekir, bu bir MAC adresi değil: %s"
 
@@ -1856,14 +2238,29 @@ msgstr "Sığmayan bir başlığa ne olacağını belirler."
 msgid "What stands beside this colour"
 msgstr "Bu rengin yanında yazan işlev"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Video tuşunun bir içerik için ne göstereceği: sunucudaki fragmanlar (Plex Pass gerekir) veya YouTube araması (yt-dlp paketi gerekir, sistem denetimi yükler)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Video tuşunun bir içerik için ne göstereceği: sunucunun fragmanları (Plex için Plex Pass gerekir) veya YouTube'da arama (yt-dlp paketi gerekir, sistem denetimi bunu yükler)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Bir sunucu açıldığında: her kütüphanenin en yeni 50 filmi ve dizisi, en fazla saatte bir."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Resmin nerede duracağı ve ne kadar yer kaplayacağı."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Ne tür bir sunucu eklemek istiyorsunuz?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "plex.tv/link adresinde kodla (önerilir)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Arayüzün renkleri, resimleri ve yazı tipiyle. “arayüzdeki gibi” dışında hepsi canlı TV'yi gösterir."
+
+msgid "With the name and the password from these settings"
+msgstr "Bu ayarlardaki ad ve şifreyle"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Varsa yoluyla birlikte, örn. my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Menülerin arkasında canlı TV yoksa ekran her zaman kararır."
@@ -1880,17 +2277,31 @@ msgstr "Bu sunucuda kimlik doğrulamak için kullanılan X-Plex-Token. Yerel kim
 msgid "Year:"
 msgstr "Yıl:"
 
+msgid "You can close this page."
+msgstr "Bu sayfayı kapatabilirsiniz."
+
 msgid "YouTube does not answer."
 msgstr "YouTube yanıt vermiyor."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Bu cihaz bu video akışını çözemiyor!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Bu cihaz bu video akışını çözemiyor!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "arayüzdeki gibi"
 
 msgid "ask"
 msgstr "sor"
 
 msgid "automatically"
 msgstr "otomatik olarak"
+
+msgid "bar"
+msgstr "yatay"
 
 msgid "beside the title"
 msgstr "başlığın yanında"
@@ -1970,11 +2381,23 @@ msgstr "kaydır"
 msgid "like the bar"
 msgstr "çubuk gibi"
 
+msgid "list in the middle"
+msgstr "liste ortada"
+
+msgid "list on the left"
+msgstr "liste solda"
+
+msgid "list on the right"
+msgstr "liste sağda"
+
 msgid "local network"
 msgstr "yerel ağ"
 
 msgid "magenta"
 msgstr "macenta"
+
+msgid "middle, scrolls through"
+msgstr "ortada, kaydırmalı"
 
 msgid "no"
 msgstr "hayır"
@@ -2018,6 +2441,10 @@ msgstr "turuncu"
 msgid "page by page"
 msgstr "sayfa sayfa"
 
+msgid "phone or PC"
+msgstr "telefon veya PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "oynatma modu '%s'"
 
@@ -2026,9 +2453,6 @@ msgstr "oynatma modu 'tümü'"
 
 msgid "playmode 'single'"
 msgstr "oynatma modu 'tek'"
-
-msgid "plex client for enigma2"
-msgstr "Enigma2 için Plex istemcisi"
 
 msgid "plex.tv"
 msgstr "plex.tv"

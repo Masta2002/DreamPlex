@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid " > API key (optional)"
+msgstr " > Kľúč API (nepovinný)"
 
 msgid " > Access Token (optional)"
 msgstr " > Prístupový token (voliteľný)"
@@ -22,11 +25,17 @@ msgstr " > Automatické spustenie"
 msgid " > Connection Type"
 msgstr " > Typ pripojenia"
 
+msgid " > Kind of server"
+msgstr " > Druh servera"
+
 msgid " > Local Authentication"
 msgstr " > Lokálne prihlásenie"
 
 msgid " > Name"
 msgstr " > Názov"
+
+msgid " > Password"
+msgstr " > Heslo"
 
 msgid " > Playback Type"
 msgstr " > Typ prehrávania"
@@ -51,6 +60,9 @@ msgstr " > Trailer"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Použiť Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > Meno používateľa"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Pri spustení sa opýtať na používateľa"
@@ -115,39 +127,55 @@ msgstr " >> plex.tv token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv meno používateľa"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d epizóda"
 msgstr[1] "%d epizódy"
 msgstr[2] "%d epizód"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d min."
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d séria"
 msgstr[1] "%d série"
 msgstr[2] "%d sérií"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d s"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (odporúčané)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Séria %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s trailer"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: nové obrázky: %d"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: nové obrázky: %d, neúspešné: %d"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: účet na plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: pripojenie k serveru"
 
@@ -235,14 +263,20 @@ msgstr "> Funkcia tlačidla EXIT v prehrávači"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Načítať obrázky nových titulov na pozadí"
 
+msgid "> Main menu"
+msgstr "> Hlavné menu"
+
 msgid "> Media Folder Path"
 msgstr "> Priečinok médií"
 
-msgid "> Menus as a list on the left"
-msgstr "> Menu ako zoznam vľavo"
+msgid "> Menu of a server"
+msgstr "> Menu servera"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu v 3D pri 3D filmoch"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Prehrávať zvučky seriálov"
 
 msgid "> Player Temp Path"
 msgstr "> Dočasný priečinok prehrávača"
@@ -288,6 +322,9 @@ msgstr "> Zobraziť doplnkové údaje pri sekciách plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Zobraziť živé vysielanie namiesto pozadí"
+
+msgid "> Show whether the servers are online"
+msgstr "> Zobraziť, či sú servery online"
 
 msgid "> Similar titles after a film"
 msgstr "> Podobné tituly po filme"
@@ -367,6 +404,7 @@ msgstr ">> Popisy nad časmi"
 msgid ">> Older log files to keep"
 msgstr ">> Počet starších logov"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Vpravo, riadok %d"
 
@@ -376,9 +414,7 @@ msgstr ">> Vlastný priečinok"
 msgid ">> Picture on the display"
 msgstr ">> Obrázok na displeji"
 
-msgid "> Play Themes in TV Shows"
-msgstr "> Prehrávať zvučky seriálov"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Veľkosť riadka %d"
 
@@ -396,6 +432,9 @@ msgstr "Pri každom spustení sa tu vytvorí nový dreamplex.log. /tmp je v pam�
 
 msgid "A new file is started when this size is reached."
 msgstr "Po dosiahnutí tejto veľkosti sa začne nový súbor."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Bod pri každom serveri: zelený = online, žltý = online, ale neprihlásené, červený = offline, sivý = kontroluje sa. Kontroluje sa každú minútu, kým je otvorené hlavné menu alebo zoznam serverov."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Malý text nad každým riadkom, napr. Zostáva."
@@ -421,6 +460,12 @@ msgstr "Pridať položku"
 msgid "Add User"
 msgstr "Pridať používateľa"
 
+msgid "Add server"
+msgstr "Pridať server"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Pridať, zmeniť alebo odstrániť servery, prihlásiť sa a priradiť sieťové priečinky."
+
 msgid "Adding new mapping was not completed"
 msgstr "Pridanie nového mapovania nebolo dokončené"
 
@@ -441,6 +486,9 @@ msgstr "Všetky filmy"
 
 msgid "All Shows"
 msgstr "Všetky seriály"
+
+msgid "All channels"
+msgstr "Všetky kanály"
 
 msgid "All episodes"
 msgstr "Všetky epizódy"
@@ -469,8 +517,14 @@ msgstr "Zvukové kanály:"
 msgid "Audio Codec:"
 msgstr "Audiokodek:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Funkcie zvuku\n\nUpozornenie: zmena jazyka sa tu prejaví len pri zapnutom transkódovaní!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Funkcie zvuku\n"
+"\n"
+"Upozornenie: zmena jazyka sa tu prejaví len pri zapnutom transkódovaní!"
 
 msgid "Audio tracks"
 msgstr "Zvukové stopy"
@@ -487,6 +541,7 @@ msgstr "Späť"
 msgid "Backdrop"
 msgstr "Pozadie"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Pozadie %d z %d"
 
@@ -502,6 +557,7 @@ msgstr "Bez toho nemožno zobraziť videá na pozadí."
 msgid "Backdrops"
 msgstr "Pozadia"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Pozadia s %dx%d: %d"
 
@@ -595,17 +651,22 @@ msgstr "Obsadenie"
 msgid "Cast:"
 msgstr "Obsadenie:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Obsadenie: %s"
 
 msgid "Change the port to your needs."
 msgstr "Port zmeňte podľa potreby."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Kapitola %d"
 
 msgid "Chapters"
 msgstr "Kapitoly"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Skontrolovať, či sú prehrávače, programy, priečinky a servery pripravené, a nainštalovať, čo chýba."
 
 msgid "Choose the audio track"
 msgstr "Vybrať zvukovú stopu"
@@ -613,20 +674,26 @@ msgstr "Vybrať zvukovú stopu"
 msgid "Choose the subtitles"
 msgstr "Vybrať titulky"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Klient pre Plex, Jellyfin a Emby"
+
 msgid "Close"
 msgstr "Zatvoriť"
 
 msgid "Close DreamPlex"
 msgstr "Zatvoriť DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Zavrieť DreamPlex a vrátiť sa na TV kanál."
+
+msgid "Code on the television"
+msgstr "Kód z televízora"
+
 msgid "Collections"
 msgstr "Kolekcie"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Používateľ potvrdený službou Plex bol nastavený!"
-
-msgid "Connection"
-msgstr "Pripojenie"
 
 msgid "Connection Settings"
 msgstr "Nastavenia pripojenia"
@@ -643,11 +710,33 @@ msgstr "Prispievatelia"
 msgid "Converted streams (HLS)"
 msgstr "Konvertované streamy (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "plex.tv je nedostupný:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"%s nie je dostupný:\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "plex.tv je nedostupný:\n%s\n\nTip: použite radšej pripojenie cez IP s prístupovým tokenom."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv je nedostupný:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv je nedostupný:\n"
+"%s\n"
+"\n"
+"Tip: použite radšej pripojenie cez IP s prístupovým tokenom."
 
 msgid "Current User:"
 msgstr "Aktuálny používateľ:"
@@ -691,6 +780,9 @@ msgstr "Vymazať používateľa"
 msgid "Delete stored pictures"
 msgstr "Vymazať uložené obrázky"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Vymazať obaly a pozadia uložené v prijímači a uvoľniť miesto. V prípade potreby sa načítajú znova."
+
 msgid "Deleted scene"
 msgstr "Vystrihnutá scéna"
 
@@ -709,6 +801,7 @@ msgstr "Réžia"
 msgid "Director:"
 msgstr "Režisér:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Réžia: %s"
 
@@ -730,11 +823,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. od stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "DreamPlex nemôže zapisovať do %s. Vyberte v nastaveniach iný priečinok."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "Pre tieto nastavenia treba DreamPlex znova otvoriť:\n\n%s\n\nUrobiť to teraz?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Pre tieto nastavenia treba DreamPlex znova otvoriť:\n"
+"\n"
+"%s\n"
+"\n"
+"Urobiť to teraz?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Synchronizácia médií je dokončená!\n"
@@ -754,6 +859,12 @@ msgstr "Zapnite len v prípade potreby. Výrazne spomaľuje."
 msgid "Ends at"
 msgstr "Koniec o"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Zadať meno a heslo v telefóne alebo počítači"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Zadajte v nastaveniach servera meno a heslo používateľa."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Zadajte názov prijímača, napr. Obývačka."
 
@@ -769,8 +880,15 @@ msgstr "Pri spustení automaticky otvoriť tento server."
 msgid "Episodes"
 msgstr "Epizódy"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Chyba!\nChybové hlásenie: %s\nZatvoríte tlačidlom EXIT."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Chyba!\n"
+"Chybové hlásenie: %s\n"
+"Zatvoríte tlačidlom EXIT."
 
 msgid "Error:"
 msgstr "Chyba:"
@@ -786,6 +904,12 @@ msgstr "Bonusy"
 
 msgid "Extras and trailers"
 msgstr "Bonusy a trailery"
+
+msgid "Favourites"
+msgstr "Obľúbené"
+
+msgid "Favourites: put on it or take off"
+msgstr "Obľúbené: pridať alebo odstrániť"
 
 msgid "Featurette"
 msgstr "Krátky dokument"
@@ -805,9 +929,11 @@ msgstr "Bez toho nemajú filmy obraz."
 msgid "Films that the server converts do not play without it."
 msgstr "Bez toho sa neprehrajú filmy, ktoré server konvertuje."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Hotovo: nové obrázky: %d, neúspešné: %d."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Hotovo: nové videá: %d, neúspešné: %d."
 
@@ -826,6 +952,7 @@ msgstr "Priečinok cache"
 msgid "Folder for the logs of enigma2"
 msgstr "Priečinok logov Enigma2"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Priečinok na serveri, napr. %s"
 
@@ -834,6 +961,10 @@ msgstr "Pre programy ako lcd4linux: plagát prehrávaného titulu je v /tmp/drea
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Pre televízory a prijímače bez DTS. Server konvertuje len zvuk a obraz ponechá bez zmeny. So ServiceApp a exteplayer3 to robí prijímač."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Nájdené v domácej sieti: %s"
 
 msgid "Framerate:"
 msgstr "Počet snímok:"
@@ -862,9 +993,11 @@ msgstr "H.264 funguje všade. HEVC/H.265 znižuje bitrate na polovicu, ale serve
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (experimentálny)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "Chyba presmerovania HTTP: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "Chyba odpovede HTTP: %s"
 
@@ -873,6 +1006,9 @@ msgstr "Skryť text piesne"
 
 msgid "Home Users"
 msgstr "Používatelia Home"
+
+msgid "How do you want to sign in?"
+msgstr "Ako sa chcete prihlásiť?"
 
 msgid "IP"
 msgstr "IP"
@@ -892,8 +1028,8 @@ msgstr "Image"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "V zoznamoch sa zobrazuje len čas a dátum, ostatné potrebujú prehrávaný titul."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "V menu servera: čo ste začali pozerať a čo je nové. Pre menu vľavo a pre skiny Carousel a Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "V menu servera: čo ste začali pozerať a čo je nové. Pre všetky štýly menu, pri „podľa skinu“ len vtedy, keď má skin na to miesto."
 
 msgid "Info:"
 msgstr "Info:"
@@ -913,8 +1049,15 @@ msgstr "Inštalovať z feedu"
 msgid "Install it from the feed now?"
 msgstr "Nainštalovať teraz z feedu?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Nainštalujte balík %s z feedu."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "Namiesto hesla. Meno používateľa určuje, koho označenia videných platia."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Rozhranie, prehrávanie, priečinky a všetko ostatné, čo platí pre všetky servery."
 
 msgid "Interview"
 msgstr "Rozhovor"
@@ -922,14 +1065,27 @@ msgstr "Rozhovor"
 msgid "Invalid Location"
 msgstr "Neplatné umiestnenie"
 
+msgid "Is being checked ..."
+msgstr "Kontroluje sa ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Je vybraný ako prehrávač, ale nie je nainštalovaný. Nainštalujte balík %s z feedu alebo vyberte v nastaveniach iný prehrávač."
 
 msgid "It is not on the watchlist any more."
 msgstr "Titul už nie je v zozname na pozretie."
 
+msgid "It is not one of the favourites any more."
+msgstr "Titul už nie je v obľúbených."
+
 msgid "It is on the watchlist now."
 msgstr "Titul je teraz v zozname na pozretie."
+
+msgid "It is one of the favourites now."
+msgstr "Titul je teraz v obľúbených."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Uchováva zoznamy servera Plex, čo všetko trochu zrýchli."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Tlačidlá 0 až 9: ďalšia položka s týmto písmenom"
@@ -958,9 +1114,6 @@ msgstr "Zoznamy knižníc"
 msgid "Live TV"
 msgstr "Živé vysielanie"
 
-msgid "Load the pictures and details of this title"
-msgstr "Načítať obrázky a detaily tohto titulu"
-
 msgid "Loading..."
 msgstr "Načítava sa..."
 
@@ -973,11 +1126,20 @@ msgstr "MENU: kopírovať položku"
 msgid "Main Menu"
 msgstr "Hlavné menu"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Hlavné menu a menu servera namiesto spôsobu, akým ich zobrazuje skin."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Vytvoriť z uložených pozadí krátke pohyblivé videá na pozadí. Pozadia najprv načíta synchronizácia médií v menu servera."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Mapovanie bolo pridané.\n\nVzdialená cesta: %s\nLokálna cesta: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Mapovanie bolo pridané.\n"
+"\n"
+"Vzdialená cesta: %s\n"
+"Lokálna cesta: %s"
 
 msgid "Mappings"
 msgstr "Mapovania"
@@ -1033,6 +1195,7 @@ msgstr "Filmy"
 msgid "Music"
 msgstr "Hudba"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Moje hodnotenie: %s"
 
@@ -1063,6 +1226,7 @@ msgstr "Ďalšia strana"
 msgid "Next page or entry"
 msgstr "Ďalšia strana alebo položka"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Ďalší titul o %d s: OK hneď, EXIT nie"
 
@@ -1072,8 +1236,14 @@ msgstr "Chýba prístupový token! Skontrolujte pripojenie k plex.tv a stav Plex
 msgid "No data in this section!"
 msgstr "V tejto sekcii nie sú žiadne údaje!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Nenašli sa žiadne bonusy ...\n\nSpäť tlačidlom EXIT."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Nenašli sa žiadne bonusy ...\n"
+"\n"
+"Späť tlačidlom EXIT."
 
 msgid "No rating"
 msgstr "Bez hodnotenia"
@@ -1081,6 +1251,11 @@ msgstr "Bez hodnotenia"
 msgid "No server answered the search."
 msgstr "Na vyhľadávanie neodpovedal žiadny server."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Na adrese %s neodpovedá žiadny server. Skontrolujte adresu a port v týchto nastaveniach."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Titulky sa nenašli: %s"
 
@@ -1111,6 +1286,12 @@ msgstr "OK: preskočiť záverečné titulky"
 msgid "OK: skip the intro"
 msgstr "OK: preskočiť úvod"
 
+msgid "Offline."
+msgstr "Offline."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Offline. OK môže server spustiť cez Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1123,17 +1304,41 @@ msgstr "Zoznam pluginov, rozšírenia alebo hlavné menu: aspoň jedno z nich zo
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Zoznam pluginov, rozšírenia alebo hlavné menu: aspoň jedno z nich musí zostať zapnuté, inak by sa DreamPlex už nedal otvoriť."
 
+msgid "Online, please sign in."
+msgstr "Online, prihláste sa."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Online, prihlásené ako %s."
+
+msgid "Online."
+msgstr "Online."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Voľné je len %s. Vymažte uložené obrázky alebo vyberte iný priečinok."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Len ak to miesto server našiel, na to je potrebný Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Len ak to miesto server našiel. Server Plex na to potrebuje Plex Pass."
 
 msgid "Open"
 msgstr "Otvoriť"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Otvorte Jellyfin v telefóne alebo počítači, v menu svojho používateľa zvoľte Quick Connect a zadajte tento kód:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Otvorte emby.media/pin v telefóne alebo počítači, prihláste sa účtom Emby Connect a zadajte tento kód:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Otvorte plex.tv/link v telefóne alebo počítači, prihláste sa a zadajte tento kód:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Otvorte adresu uvedenú dole v telefóne alebo počítači v domácej sieti a zadajte tento kód:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Otvoriť knižnice tohto servera %s."
 
 msgid "Open the selected entry"
 msgstr "Otvoriť vybranú položku"
@@ -1161,6 +1366,9 @@ msgstr "Strany:"
 
 msgid "Partly watched"
 msgstr "Čiastočne videné"
+
+msgid "Password"
+msgstr "Heslo"
 
 msgid "Path Settings"
 msgstr "Nastavenia priečinkov"
@@ -1225,17 +1433,12 @@ msgstr "Zadajte PIN!"
 msgid "Please enter your search string: "
 msgstr "Zadajte hľadaný výraz: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Najprv spustite synchronizáciu médií v menu servera. Načíta obrázky v potrebnej veľkosti, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Nastavenia Plex"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Server Plex je zrejme nedostupný. Skontrolujte nastavenia alebo pripojenie!\n Skúsiť znova?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Server Plex je zrejme vypnutý. Spustiť ho cez Wake on LAN?\n\nUpozornenie:\nAk zvolíte áno, bude sa podľa nastavenia čakať %s sekúnd na spustenie servera."
+msgid "Plex channels"
+msgstr "Kanály Plex"
 
 msgid "Port / e-mail"
 msgstr "Port / e-mail"
@@ -1261,14 +1464,20 @@ msgstr "Predchádzajúca strana alebo položka"
 msgid "Problem"
 msgstr "Problém"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Problémy: %d. OK ukáže, čo treba urobiť, zelené tlačidlo nainštaluje, čo chýba."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Problémy: %d. OK ukáže, čo treba urobiť."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "Proces bol prerušený.\nZatvoríte tlačidlom EXIT."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Proces bol prerušený.\n"
+"Zatvoríte tlačidlom EXIT."
 
 msgid "Programs for backdrop videos"
 msgstr "Programy pre videá na pozadí"
@@ -1278,6 +1487,9 @@ msgstr "Stránka projektu a pomoc"
 
 msgid "Python library for pictures"
 msgstr "Knižnica Python pre obrázky"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect je na serveri vypnutý."
 
 msgid "Random"
 msgstr "Náhodne"
@@ -1342,6 +1554,7 @@ msgstr "Automaticky premenuje nazov.eng.srt na nazov.srt, aby ho Enigma2 dokáza
 msgid "Resolution:"
 msgstr "Rozlíšenie:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Pokračovať od %s"
 
@@ -1353,9 +1566,6 @@ msgstr "Rovnaký bitrate ako H.264, ale na každom stupni väčší obraz, preto
 
 msgid "Save"
 msgstr "Uložiť"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Ukladá odpovede servera Plex do vyrovnávacej pamäte, čo všetko trochu zrýchli."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Naskenujte QR kód telefónom alebo otvorte plex.tv/link, prihláste sa a zadajte tento kód:"
@@ -1402,6 +1612,7 @@ msgstr "Hľadať titulky online"
 msgid "Search..."
 msgstr "Hľadať..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Hľadá sa na YouTube: %s"
 
@@ -1420,11 +1631,11 @@ msgstr "Videné:"
 msgid "Select media to play"
 msgstr "Vyberte médium na prehratie"
 
-msgid "Select plex folder"
-msgstr "Vyberte priečinok Plex"
-
 msgid "Select server"
 msgstr "Vyberte server"
+
+msgid "Select the folder of the server"
+msgstr "Vyberte priečinok servera"
 
 msgid "Select your type how the box is reachable."
 msgstr "Vyberte, ako je server dostupný."
@@ -1434,9 +1645,6 @@ msgstr "Seriály"
 
 msgid "Server"
 msgstr "Server"
-
-msgid "Server %s"
-msgstr "Server %s"
 
 msgid "Server Config"
 msgstr "Konfigurácia servera"
@@ -1459,8 +1667,17 @@ msgstr "Nastavenia servera"
 msgid "Server Syncer"
 msgstr "Synchronizácia servera"
 
+msgid "Servers and Libraries"
+msgstr "Servery a knižnice"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Servery, nastavenia, videá na pozadí, uložené obrázky a kontrola systému."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp sa použije až po reštarte GUI. Reštartovať teraz?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Nastaviť prvý server: Plex, Jellyfin alebo Emby."
 
 msgid "Settings"
 msgstr "Nastavenia"
@@ -1495,9 +1712,21 @@ msgstr "Zobrazuje vybraný a prehrávaný titul, na veľkých displejoch aj s pl
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Zobrazia sa, keď sa film prehral do konca a nenasleduje ďalší titul."
 
+msgid "Sign in"
+msgstr "Prihlásiť sa"
+
 msgid "Sign in to plex.tv"
 msgstr "Prihlásiť sa na plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Prihlásiť sa: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Prihlásené ako %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Prihlásené na plex.tv ako %s."
 
@@ -1555,11 +1784,8 @@ msgstr "Spustí každý zoznam médií v režime filtra."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Spustí sa po tomto čase bez stlačenia tlačidla, prvé tlačidlo ho ukončí. Nie počas prehrávania."
 
-msgid "State"
-msgstr "Stav"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Zastaví živé vysielanie. Potrebné pre zvučky seriálov a videá na pozadí."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Zastaví živé vysielanie. Potrebujú to zvučky seriálov, pozri nastavenia zobrazení."
 
 msgid "Storage"
 msgstr "Úložisko"
@@ -1573,8 +1799,14 @@ msgstr "Streamované"
 msgid "Studio:"
 msgstr "Štúdio:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Funkcie titulkov\n\nUpozornenie: zmena titulkov sa tu prejaví len pri priamom lokálnom prehrávaní alebo transkódovaní!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Funkcie titulkov\n"
+"\n"
+"Upozornenie: zmena titulkov sa tu prejaví len pri priamom lokálnom prehrávaní alebo transkódovaní!"
 
 msgid "Subtitle Settings"
 msgstr "Nastavenia titulkov"
@@ -1582,6 +1814,7 @@ msgstr "Nastavenia titulkov"
 msgid "Subtitles"
 msgstr "Titulky"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Nájdené titulky: %s"
 
@@ -1609,8 +1842,12 @@ msgstr "Synchronizovať médiá"
 msgid "Sync Settings"
 msgstr "Nastavenia synchronizácie"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Synchronizácia alebo vytváranie videí ešte prebieha!\nPokračovať na pozadí?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Synchronizácia alebo vytváranie videí ešte prebieha!\n"
+"Pokračovať na pozadí?"
 
 msgid "Sync this content."
 msgstr "Synchronizovať tento obsah."
@@ -1642,14 +1879,35 @@ msgstr "Karta vpravo"
 msgid "Target: "
 msgstr "Cieľ: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "Skin DreamPlex '%s' nemožno použiť, namiesto neho sa zobrazí predvolený skin."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Pre tieto nastavenia treba reštartovať GUI:\n\n%s\n\nReštartovať teraz?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Pre tieto nastavenia treba reštartovať GUI:\n"
+"\n"
+"%s\n"
+"\n"
+"Reštartovať teraz?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "Odpoveď plex.tv nemožno prečítať:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Odpoveď nepochádza od %s, skontrolujte adresu a druh servera."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Odpoveď plex.tv nemožno prečítať:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Aplikácia poslala titul zo servera, ktorý nie je v nastaveniach DreamPlex."
@@ -1663,18 +1921,37 @@ msgstr "Banner vynechá knižnice, ktoré sú v nastaveniach servera Plex vylú�
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Hodiny prijímača idú nesprávne, preto zabezpečené pripojenia zlyhávajú. Prepnite na kanál s časovým signálom alebo nastavte časový server."
 
+msgid "The code is wrong."
+msgstr "Kód je nesprávny."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Patrí k nim aj súbor z posledného spustenia. Volá sa dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Súbor sa nenašiel na sieťových diskoch prijímača:\n\n%s\nSkontrolujte mapovania tohto servera. Titul sa teraz prehrá ako stream."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Súbor sa nenašiel na sieťových diskoch prijímača:\n"
+"\n"
+"%s\n"
+"Skontrolujte mapovania tohto servera. Titul sa teraz prehrá ako stream."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Súbor sa v prijímači nenašiel.\n\nSkontrolujte, či je sieťový disk pripojený."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Súbor sa v prijímači nenašiel.\n"
+"\n"
+"Skontrolujte, či je sieťový disk pripojený."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Pozadie prevezme farby, ktoré server našiel v obrázku titulu."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "Lokálny token pre %s je uložený."
 
@@ -1683,6 +1960,10 @@ msgstr "Tlačidlo MENU tam skrýva knižnice a mení ich poradie. Nie je to ochr
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Nový skin sa použije pri ďalšom otvorení pluginu."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "S %s (modré) heslo nie je potrebné."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "PIN bol nesprávny! Používateľ sa neprepne."
@@ -1696,23 +1977,73 @@ msgstr "Server odpovedá, ale odmieta prístup. Otvorte jeho nastavenia a znova 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Server neodpovedá. Je zapnutý a sú adresa a port správne?"
 
+msgid "The server does not take the API key."
+msgstr "Server neprijíma kľúč API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Server neprijíma meno alebo heslo používateľa."
+
 msgid "The server has not got the subtitles."
 msgstr "Server titulky nedostal."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Server nepozná používateľa s menom %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Server je zrejme offline. Skontrolujte jeho nastavenia a pripojenie!\n"
+"\n"
+"Skúsiť znova?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Server je zrejme offline. Spustiť ho cez Wake on LAN?\n"
+"\n"
+"Upozornenie:\n"
+"Pri voľbe Áno sa podľa vašich nastavení počká %s sekúnd na spustenie servera."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Titulky sú k dispozícii a vybrané pre tento titul."
 
+msgid "The user name is missing."
+msgstr "Chýba meno používateľa."
+
 msgid "The user was not found!"
 msgstr "Používateľ sa nenašiel!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Video nemožno zobraziť: v tomto prijímači chýba balík gstreamer1.0-plugin-dvbmediasink.\nNainštalujte ho z feedu a reštartujte GUI."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Video nemožno zobraziť: v tomto prijímači chýba balík gstreamer1.0-plugin-dvbmediasink.\n"
+"Nainštalujte ho z feedu a reštartujte GUI."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Videá nemožno vytvoriť, chýbajú tieto programy: %s\n\nSystém > Kontrola systému nainštaluje balík %s.\nZatvoríte tlačidlom EXIT."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videá nemožno vytvoriť, chýbajú tieto programy: %s\n"
+"\n"
+"Systém > Kontrola systému nainštaluje balík %s.\n"
+"Zatvoríte tlačidlom EXIT."
 
 msgid "Then it stands still."
 msgstr "Potom zostane stáť."
+
+msgid "There are no favourites yet."
+msgstr "Zatiaľ tu nie sú žiadne obľúbené."
 
 msgid "There are no lyrics for this song."
 msgstr "K tejto skladbe nie je text piesne."
@@ -1735,26 +2066,54 @@ msgstr "Nie je čo vymazať."
 msgid "They cannot be searched without it."
 msgstr "Bez toho ich nemožno vyhľadávať."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Tento prijímač nedokáže dekódovať streamy %s!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Tento súbor nemožno prečítať:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Tento súbor nemožno prečítať:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Tento súbor bol čiastočne prehraný.\n\nChcete pokračovať?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Tento súbor bol čiastočne prehraný.\n"
+"\n"
+"Chcete pokračovať?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Načíta obrázky všetkých titulov vybraného servera, pozadia aj v %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Toto mapovanie už existuje.\n\nVzdialená cesta: %s\nLokálna cesta: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Toto mapovanie už existuje.\n"
+"\n"
+"Vzdialená cesta: %s\n"
+"Lokálna cesta: %s"
+
+msgid "This page is no longer valid."
+msgstr "Táto stránka už nie je platná."
 
 msgid "This picture cannot be shown."
 msgstr "Tento obrázok nemožno zobraziť."
 
 msgid "This player can not do that."
 msgstr "Tento prehrávač to nedokáže."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Tento server nie je prepojený s vaším účtom Emby Connect. Prepojenie sa robí na serveri, v nastaveniach používateľa."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Tento titul je v zozname na pozretie, ale nie na tomto serveri."
@@ -1765,6 +2124,9 @@ msgstr "Čas"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Určuje, či sa tento server zobrazí v zozname."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Priveľa nesprávnych kódov. Zelené tlačidlo vytvorí nový."
+
 msgid "Total:"
 msgstr "Celkom:"
 
@@ -1774,6 +2136,7 @@ msgstr "Trailer"
 msgid "Trailers of YouTube"
 msgstr "Trailery z YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "Trailery z YouTube potrebujú balík %s. Kontrola systému ho nainštaluje z feedu."
 
@@ -1783,11 +2146,21 @@ msgstr "Transkódované"
 msgid "Tv Shows"
 msgstr "Seriály"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Nemožno sa pripojiť k %s\nDôvod: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Nemožno sa pripojiť k %s\n"
+"Dôvod: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Názov hostiteľa sa nenašiel: %s\nSkontrolujte, či je správny"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Názov hostiteľa sa nenašiel: %s\n"
+"Skontrolujte, či je správny"
 
 msgid "Unseen:"
 msgstr "Nevidené:"
@@ -1801,8 +2174,8 @@ msgstr "Použiť používateľov Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Vyžadovať PIN na prepnutie späť na používateľa plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Použite, ak máte ako pozadia videá m1v"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Použite, ak máte ako pozadia videá m1v. Zvučky seriálov, rýchle listovanie a živé vysielanie v zobrazeniach sú potom vypnuté."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Použite, ak je server Plex v nastaveniach zabezpečený."
@@ -1816,24 +2189,33 @@ msgstr "Umožní spustiť plugin priamo z hlavného menu."
 msgid "User Interface Settings"
 msgstr "Nastavenia rozhrania"
 
+msgid "User name"
+msgstr "Meno používateľa"
+
 msgid "Version"
 msgstr "Verzia"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Verzia, autori a údaje o prijímači a serveroch."
 
 msgid "Video Codec:"
 msgstr "Videokodek:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Zobrazenie '%s'"
 
 msgid "View Settings"
 msgstr "Nastavenia zobrazenia"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Čaká sa na plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Čaká sa na %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Nastavenia Wake on LAN"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Wake on LAN potrebuje MAC adresu servera, toto nie je MAC adresa: %s"
 
@@ -1858,14 +2240,29 @@ msgstr "Čo sa stane s titulom, ktorý sa nezmestí."
 msgid "What stands beside this colour"
 msgstr "Čo je vedľa tejto farby"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Čo zobrazí tlačidlo videa pri titule: trailery zo servera (vyžaduje Plex Pass) alebo vyhľadávanie na YouTube (vyžaduje balík yt-dlp, nainštaluje ho Kontrola systému)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Čo tlačidlo VIDEO pri titule zobrazí: trailery zo servera (Plex potrebuje Plex Pass) alebo vyhľadávanie na YouTube (potrebuje balík yt-dlp, nainštaluje ho Kontrola systému)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Pri otvorení servera: 50 najnovších filmov a seriálov z každej knižnice, najviac raz za hodinu."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Kde je obrázok a koľko miesta dostane."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Aký druh servera chcete pridať?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Kódom na plex.tv/link (odporúčané)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "S farbami, obrázkami a písmom skinu. Všetky okrem „podľa skinu“ zobrazujú aj živé vysielanie."
+
+msgid "With the name and the password from these settings"
+msgstr "Menom a heslom z týchto nastavení"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "S cestou, ak nejaká je, napr. moj.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Bez živého vysielania za menu obrazovka vždy sčernie."
@@ -1882,17 +2279,31 @@ msgstr "X-Plex-Token na prihlásenie k tomuto serveru. Má prednosť pred lokál
 msgid "Year:"
 msgstr "Rok:"
 
+msgid "You can close this page."
+msgstr "Túto stránku môžete zavrieť."
+
 msgid "YouTube does not answer."
 msgstr "YouTube neodpovedá."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Tento prijímač nedokáže dekódovať tento videostream!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Tento prijímač nedokáže dekódovať tento videostream!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "podľa skinu"
 
 msgid "ask"
 msgstr "opýtať sa"
 
 msgid "automatically"
 msgstr "automaticky"
+
+msgid "bar"
+msgstr "vodorovne"
 
 msgid "beside the title"
 msgstr "vedľa titulu"
@@ -1972,11 +2383,23 @@ msgstr "posúvať"
 msgid "like the bar"
 msgstr "ako ukazovateľ"
 
+msgid "list in the middle"
+msgstr "zoznam v strede"
+
+msgid "list on the left"
+msgstr "zoznam vľavo"
+
+msgid "list on the right"
+msgstr "zoznam vpravo"
+
 msgid "local network"
 msgstr "lokálna sieť"
 
 msgid "magenta"
 msgstr "purpurová"
+
+msgid "middle, scrolls through"
+msgstr "v strede, posúva sa"
 
 msgid "no"
 msgstr "nie"
@@ -2020,6 +2443,10 @@ msgstr "oranžová"
 msgid "page by page"
 msgstr "po stranách"
 
+msgid "phone or PC"
+msgstr "telefón alebo PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "režim prehrávania '%s'"
 
@@ -2028,9 +2455,6 @@ msgstr "prehrávanie 'všetko'"
 
 msgid "playmode 'single'"
 msgstr "prehrávanie 'jednotlivo'"
-
-msgid "plex client for enigma2"
-msgstr "klient Plex pre Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"
