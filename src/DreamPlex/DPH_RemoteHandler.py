@@ -29,6 +29,7 @@ from xml.sax.saxutils import escape
 
 from Components.config import config
 
+from . import _
 from .__common__ import callOnMainLoop, getOKMsg, getPlexHeaders, getUUID, getVersion, getXMLHeader, printl2 as printl
 
 
@@ -122,6 +123,13 @@ class RemoteHandler(BaseHTTPRequestHandler):
 				elif path == "player/playback/seekTo":
 					self.playerCallback({"command": "seekTo", "offset": params["offset"]})
 
+				elif path == "player/playback/setStreams":
+					if params.get("type", "video") == "video":
+						self.playerCallback({"command": "setStreams", "audioId": params.get("audioStreamID"), "subtitleId": params.get("subtitleStreamID")})
+
+				elif path == "player/playback/skipTo":
+					self.playerCallback({"command": "skipTo", "key": params.get("key"), "itemId": params.get("playQueueItemID")})
+
 				elif path == "player/playback/playMedia":
 					self.playMedia(params)
 		except Exception:
@@ -132,14 +140,15 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		machineIdentifier = params["machineIdentifier"]
 		printl(f"target machineIdentifier: {machineIdentifier}", self, "D")
 
-		reason = data = None
+		data = None
+		reason = _("The app has sent a title of a server that is not in the settings of DreamPlex.")
 		for serverConfig in config.plugins.dreamplex.Entries:
 			if data is None and machineIdentifier in serverConfig.machineIdentifier.value:
 				data, reason = self.readTitle(serverConfig, params)
 
 		if data is not None:
 			self.playerCallback(data)
-		elif reason is not None:
+		else:
 			self.playerCallback({"command": "showError", "message": reason})
 
 	def readTitle(self, serverConfig, params):
@@ -153,13 +162,16 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		plexTvError = plexInstance.lastError
 
 		if serverConfig.connectionType.value == "2":
-			url = f"{params.get('protocol', 'http')}://{address}{key}"
+			start = f"{params.get('protocol', 'http')}://{address}"
 		else:
 			# the app may know the server by another address: the one of the settings has the token
 			address = plexInstance.g_currentServer
-			url = plexInstance.getContentUrl(address, key)
+			start = plexInstance.getContentUrl(address, "")
 
-		listViewList = plexInstance.getMixedContentFromSection(url, fromRemotePlayer=True)[0]
+		listViewList, currentIndex = self.readQueue(plexInstance, start, params)
+		isQueue = bool(listViewList)
+		if not isQueue:
+			listViewList = plexInstance.getMixedContentFromSection(f"{start}{key}", fromRemotePlayer=True)[0]
 		if not listViewList:  # the player can not be opened with nothing to play
 			printl("nothing to play ...", self, "W")
 			return None, plexTvError or plexInstance.getLastErrorMessage()
@@ -169,14 +181,31 @@ class RemoteHandler(BaseHTTPRequestHandler):
 			"plexInstance": plexInstance,
 			"currentKey": key,
 			"listViewList": listViewList,
-			"currentIndex": 0,
+			"currentIndex": currentIndex,
 			"libraryName": "Mixed",
-			"autoPlayMode": False,
+			"autoPlayMode": isQueue,
 			"resumeMode": False,  # the app has asked whether to resume
 			"startOffset": int(float(params.get("offset", 0))),
 			"playbackMode": serverConfig.playbackType.value,
 			"subtitleData": plexInstance.getSelectedSubtitleDataById(address, key.split("/")[-1])
 		}, None
+
+	def readQueue(self, plexInstance, start, params):
+		"""
+		What the app wants to play one after the other, e.g. the next episodes.
+
+		@return: titles and the position of the one to start with, [] and 0 without a queue
+		"""
+		path = params.get("containerKey", "")
+		titles, position = [], None
+		if path.startswith("/playQueues/"):
+			titles, queue = plexInstance.getMixedContentFromSection(f"{start}{path}", fromRemotePlayer=True)
+			itemId = params.get("playQueueItemID") or queue.get("playQueueSelectedItemID")
+			matching = [x for x, title in enumerate(titles) if title[1].get("key") == params["key"]]
+			position = next((x for x in matching if titles[x][1].get("playQueueItemID") == itemId), matching[0] if matching else None)
+			for title in titles:
+				title[1]["queue"] = {"containerKey": path, "playQueueID": queue.get("playQueueID", ""), "playQueueVersion": queue.get("playQueueVersion", ""), "playQueueItemID": title[1].get("playQueueItemID", "")}
+		return ([], 0) if position is None else (titles, position)
 
 	def areNumbers(self, params):
 		"""These are used on the main loop, where nonsense would take enigma2 down."""
@@ -218,7 +247,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 
 	def getResourceXml(self):
 		title = escape(config.plugins.dreamplex.boxName.value, {"'": "&apos;"})
-		return f"<MediaContainer><Player protocolCapabilities='timeline,playback,navigation' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
+		return f"<MediaContainer><Player protocolCapabilities='timeline,playback,playqueues' product='DreamPlex' version='{getVersion()}' platformVersion='{getVersion()}' platform='Enigma2' machineIdentifier='{getUUID()}' title='{title}' protocolVersion='1' deviceClass='stb'/></MediaContainer>"
 
 	def setAccessControlHeaders(self):
 		self.send_header('X-Plex-Client-Identifier', getUUID())
@@ -226,11 +255,11 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		self.send_header('Access-Control-Allow-Credentials', 'true')
 		self.send_header('Access-Control-Allow-Origin', '*')
 		self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-		self.send_header("Access-Control-Allow-Headers", "x-plex-client-identifier,x-plex-device,x-plex-device-name,x-plex-platform,x-plex-platform-version,x-plex-product,x-plex-target-client-identifier,x-plex-username,x-plex-version")
+		self.send_header("Access-Control-Allow-Headers", "accept,x-plex-client-identifier,x-plex-device,x-plex-device-name,x-plex-device-screen-resolution,x-plex-platform,x-plex-platform-version,x-plex-product,x-plex-target-client-identifier,x-plex-username,x-plex-version")
 
 	def getParams(self):
 		return {key: values[0] for key, values in parse_qs(urlparse(self.path).query).items()}
 
 	def getPlayers(self):
-		getter = getattr(self.session.current_dialog, "getPlayer", None)
-		return (getter() or {}) if getter is not None else {}
+		player = self.subMgr.findPlayer(self.session)
+		return (player.getPlayer() or {}) if player is not None else {}

@@ -164,7 +164,7 @@ class TestThePlayer(review.PlayerCase):
 		self.player.media_id, self.player.loading = "9", object()
 		state = self.player.getPlayerState()
 		self.assertEqual((state["state"], state["progress"], state["lastKey"], state["server"][1:3]), ("buffering", 0, "/library/metadata/9", ("10.0.0.5", "32400")))
-		self.player.loading = None
+		self.player.loading, self.player.playbackData = None, {}
 		self.assertEqual((self.player.getPlayerState()["state"], self.player.getPlayerState()["progress"]), ("playing", 600000))
 		self.player.seekstate = self.player.SEEK_STATE_EOF
 		self.assertEqual(self.player.getPlayerState(), {})

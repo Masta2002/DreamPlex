@@ -530,6 +530,17 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.currentIndex = self.currentIndex - 1 if 0 < self.currentIndex <= self.listCount else self.listCount
 			self.playMedia()
 
+	def playTitleOfQueue(self, key, itemId):
+		"""An app wants another title of its list, that may have the same one twice."""
+		titles = [x[1] for x in self.listViewList or []]
+		index = next((x for x, title in enumerate(titles) if itemId and title.get("playQueueItemID") == itemId), None)
+		if index is None:
+			index = next((x for x, title in enumerate(titles) if key and title.get("key") == key), None)
+		if index is not None and index != self.currentIndex:
+			self.leaveTitle()
+			self.currentIndex = index
+			self.playMedia()
+
 	def play(self, resume=False):
 		if self.isOver:  # the receiver went into standby while a question was open
 			return
@@ -1217,8 +1228,50 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			"progress": 0 if isLoading else (self.getPlaybackPosition() or 0) * 1000,
 			"state": state,
 			"lastKey": f"/library/metadata/{self.media_id if isLoading else self.id}",
+			"queue": self.selection[1].get("queue"),
+			"streams": {} if isLoading else self.getStreams(),
 			"server": (library.http, host, port, library.machineIdentifier or library.g_serverConfig.machineIdentifier.value)
 		}
+
+	def getStreams(self):
+		"""@return: sound and subtitles by their numbers at the server, {} if they can not be changed"""
+		streams = {}
+		tracks = self.playbackData.get("tracks") or {}
+		if self.playbackType != "1" and tracks.get("2"):  # else the server has put one of them into the stream
+			sound = self.getServiceInterface("audioTracks")
+			position = sound.getCurrentTrack() if sound else -1
+			if 0 <= position < len(tracks["2"]):
+				streams["audioStreamID"] = tracks["2"][position].get("id")
+			chosen = getattr(self, "selected_subtitle", None)
+			isInside = chosen and chosen[0] == 2 and 0 <= chosen[1] < len(tracks["3"])
+			streams["subtitleStreamID"] = tracks["3"][chosen[1]].get("id") if isInside else 0
+		return streams
+
+	def setStreams(self, audioId=None, subtitleId=None):
+		"""An app wants another sound or other subtitles, "0" for none. None: as they are"""
+		if self.loading is None and self.getStreams():
+			tracks = self.playbackData["tracks"]
+			position = next((x for x, track in enumerate(tracks["2"]) if track.get("id") == audioId), None)
+			sound = self.getServiceInterface("audioTracks")
+			if position is not None and sound:
+				sound.selectTrack(position)
+				self.tellServer(self.plexInstance.setAudioById, audioId, tracks["2"][position])
+
+			position = next((x for x, track in enumerate(tracks["3"]) if track.get("id") == subtitleId), None)
+			if subtitleId == "0":
+				self.disableSubtitleNow()
+				if tracks["3"]:
+					self.tellServer(self.plexInstance.setSubtitleById, 0, tracks["3"][0])
+			elif position is not None:
+				subtitles = self.getServiceInterface("subtitle")
+				track = next((x for x in (subtitles.getSubtitleList() if subtitles else None) or [] if x[0] == 2 and x[1] == position), None)
+				if track is not None:
+					self.enableSubtitleNow(track)
+					self.tellServer(self.plexInstance.setSubtitleById, subtitleId, tracks["3"][position])
+
+	def tellServer(self, setStream, streamId, track):
+		server = self.server
+		fireAndForget(lambda: setStream(server, streamId, track["partid"]))
 
 	def getPlayer(self):
 		hasTitle = self.selection is not None and not self.isOver and self.seekstate != self.SEEK_STATE_EOF

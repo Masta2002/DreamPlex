@@ -176,20 +176,41 @@ class TestRemotePlayback(unittest.TestCase):
 
 	def test_no_server_of_ours(self):
 		self.add("0").machineIdentifier.value = "another"
-		self.assertEqual(self.play(), {})
+		self.says(self.play(), "not in the settings")
+
+	def playQueue(self, more):
+		"""@return: numbers of the titles, the one to start with, whether the next one follows"""
+		handler = _Remote(self.mock)
+		handler.path += more
+		handler.answer_request()
+		data = next(x for x in handler.commands if x["command"] == "playMedia")
+		return [x[1]["ratingKey"] for x in data["listViewList"]], data["currentIndex"], data["autoPlayMode"], data["listViewList"][data["currentIndex"]][1].get("queue")
+
+	def test_the_next_episodes_come_along(self):
+		titles = "".join('<Video ratingKey="%s" key="/library/metadata/%s" playQueueItemID="%s" type="episode" title="x"/>' % x for x in ((6, 6, 60), (7, 7, 70), (8, 8, 80), (7, 7, 90)))
+		self.mock.add_xml("/playQueues/3", '<MediaContainer playQueueID="3" playQueueVersion="1" playQueueSelectedItemID="90" size="4">%s</MediaContainer>' % titles)
+		self.mock.add_xml(KEY, VIDEO)
+		self.add("0")
+		titles, position, isPlayedOn, queue = self.playQueue("&containerKey=%2FplayQueues%2F3%3Fown%3D1%26window%3D200")
+		self.assertEqual((titles, position, isPlayedOn), (["6", "7", "8", "7"], 3, True))
+		self.assertEqual(queue, {"containerKey": "/playQueues/3?own=1&window=200", "playQueueID": "3", "playQueueVersion": "1", "playQueueItemID": "90"})
+		self.assertEqual(self.playQueue("&containerKey=%2FplayQueues%2F3&playQueueItemID=70")[1], 1)
+		# a queue that is gone, or no queue at all
+		for path in ("%2FplayQueues%2F4", "%2Flibrary%2Fmetadata%2F7"):
+			self.assertEqual(self.playQueue("&containerKey=" + path), (["7"], 0, False, None))
 
 
 class _Player(object):
 	"""Stands for DP_Player: it notes what it is told."""
 
-	currentIndex, more = 1, True
+	currentIndex, more, isOver, state = 1, True, False, {}
 
 	def __init__(self, session, *args, **kwargs):
 		self.session, self.args, self.did = session, args, []
 		self.startedByRemotePlayer = kwargs.get("startedByRemotePlayer", False)
 
 	def __getattr__(self, name):
-		if name in ("pauseService", "unPauseService", "playNextEntry", "playPreviousEntry", "doSeek", "doSeekRelative", "setVolume"):
+		if name in ("pauseService", "unPauseService", "playNextEntry", "playPreviousEntry", "doSeek", "doSeekRelative", "setVolume", "setStreams", "playTitleOfQueue"):
 			return lambda *args: self.did.append((name,) + args)
 		raise AttributeError(name)
 
@@ -203,7 +224,7 @@ class _Player(object):
 		return {"video": {"playerid": 1, "type": "video"}}
 
 	def getPlayerState(self):
-		return {"progress": "61000", "duration": "120000", "state": "playing", "lastKey": KEY, "server": ("http", "10.0.0.5", "32400", "home")}
+		return {"progress": "61000", "duration": "120000", "state": "playing", "lastKey": self.args[0][0] if self.args else KEY, "server": ("http", "10.0.0.5", "32400", "home"), **self.state}
 
 	def getVolume(self):
 		return 40
@@ -215,7 +236,7 @@ class _Session(object):
 	in_exec = True
 
 	def __init__(self):
-		self.current_dialog, self.closed, self.zapped, self.nav = object(), [], [], self
+		self.current_dialog, self.closed, self.zapped, self.nav, self.dialog_stack = object(), [], [], self, []
 
 	def openWithCallback(self, callback, screen, *args, **kwargs):
 		self.callback, self.current_dialog = callback, screen(self, *args, **kwargs)
@@ -271,7 +292,7 @@ class _WithTheMainLoop(unittest.TestCase):
 		self.library = object()
 		self.addCleanup(Singleton().getPlexInstance, Singleton().getPlexInstance())
 		Singleton().getPlexInstance(self.library)
-		self.scope = {"Singleton": Singleton, "Standby": _Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None, "eTimer": None, "HttpDaemon": None}
+		self.scope = {"Singleton": Singleton, "SubscriptionManager": subscriptions.SubscriptionManager, "Standby": _Standby, "MessageBox": MessageBox, "Notifications": Notifications, "printl": lambda *args: None, "eTimer": None, "HttpDaemon": None}
 		exec(compile(tree, path, "exec"), self.scope)
 		self.scope["startPlayback"].__globals__["globalvars"].session = self.session
 
@@ -311,10 +332,24 @@ class TestTheCommands(_WithTheMainLoop):
 	def test_the_player_does_what_the_app_says(self):
 		self.send("a")
 		player = self.session.current_dialog
-		for command, data in (("pause", {}), ("play", {}), ("skipNext", {}), ("skipPrevious", {}), ("stepForward", {}), ("stepBack", {}), ("seekTo", {"offset": "61500"}), ("setVolume", {"volume": "30"})):
+		for command, data in (("pause", {}), ("play", {}), ("skipNext", {}), ("skipPrevious", {}), ("stepForward", {}), ("stepBack", {}), ("seekTo", {"offset": "61500"}), ("setVolume", {"volume": "30"}),
+				("skipTo", {"key": "b", "itemId": "9"}), ("setStreams", {"audioId": "4", "subtitleId": None})):
 			self.tell(command, **data)
 		self.assertEqual(player.did, [("pauseService",), ("unPauseService",), ("playNextEntry",), ("playPreviousEntry",),
-			("doSeekRelative", 2700000), ("doSeekRelative", -1350000), ("doSeek", 5535000), ("setVolume", 30)])
+			("doSeekRelative", 2700000), ("doSeekRelative", -1350000), ("doSeek", 5535000), ("setVolume", 30), ("playTitleOfQueue", "b", "9"), ("setStreams", "4", None)])
+
+	def test_a_menu_over_the_player(self):
+		self.send("a")
+		player = self.session.current_dialog
+		self.session.dialog_stack, self.session.current_dialog = [(object(), True), (player, True)], object()
+		self.tell("pause")
+		self.assertEqual(player.did, [("pauseService",)])
+		self.tell("stop")
+		self.assertEqual(self.session.closed, [player])
+		player.isOver = True
+		self.tell("stop")
+		self.tell("play")
+		self.assertEqual((self.session.closed, len(player.did)), ([player], 1), "it only waits until it can close")
 
 	def test_not_over_the_ends_of_the_list(self):
 		self.send("a")
@@ -378,7 +413,7 @@ class TestTheAnswers(unittest.TestCase):
 
 	def setUp(self):
 		self.commands = []
-		self.session = types.SimpleNamespace(current_dialog=object())
+		self.session = types.SimpleNamespace(current_dialog=object(), dialog_stack=[])
 		self.subMgr = subscriptions.SubscriptionManager()
 		self.subMgr.session = self.session
 
@@ -428,6 +463,14 @@ class TestTheAnswers(unittest.TestCase):
 		self.assertEqual(tree.get("location"), "fullScreenVideo")
 		self.assertEqual([line.get(name) for name in ("state", "time", "duration", "seekRange", "volume", "ratingKey", "address", "port", "machineIdentifier")],
 			["playing", "61000", "120000", "0-120000", "40", "7", "10.0.0.5", "32400", "home"])
+		self.assertNotIn("audioStream", line.get("controllable"))
+
+	def test_the_queue_and_the_streams(self):
+		player = self.session.current_dialog = _Player(self.session)
+		player.state = {"queue": {"containerKey": "/playQueues/3?own=1&window=200", "playQueueItemID": "90"}, "streams": {"audioStreamID": "4", "subtitleStreamID": 0}}
+		line = self.video(self.ask("/player/timeline/poll?commandID=6"))
+		self.assertEqual([line.get(name) for name in ("containerKey", "key", "playQueueItemID", "audioStreamID", "subtitleStreamID")], ["/playQueues/3?own=1&window=200", KEY, "90", "4", "0"])
+		self.assertIn("audioStream,subtitleStream", line.get("controllable"))
 
 
 class TestTheSubscribers(unittest.TestCase):
@@ -437,7 +480,7 @@ class TestTheSubscribers(unittest.TestCase):
 		self.sent = []
 		subscriptions.requests.post = lambda host, port, path, body, *args: self.sent.append((host, body))
 		self.manager = subscriptions.SubscriptionManager()
-		self.manager.session = types.SimpleNamespace(current_dialog=_Player(None))
+		self.manager.session = types.SimpleNamespace(current_dialog=_Player(None), dialog_stack=[])
 		for name in ("a", "b"):
 			self.manager.addSubscriber("http", name, "1", name, "0")
 

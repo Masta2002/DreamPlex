@@ -21,6 +21,7 @@ HANDLERS = (
 	"nextPlaylistEntryAvailable", "leaveTitle", "endWinding", "playNextEntry", "playPreviousEntry", "doEofInternal", "onStandby", "stopWatchers", "leaveAfterStandby",
 	"startAudioWatcher", "audioTrackWatcher", "setAudioTrack", "getLanguageName", "startSubtitleWatcher", "startTimelineWatcher",
 	"setPoster", "showPoster", "onPosterLoaded", "renderPoster", "buildPosterData", "removeTempPoster", "getServiceTitle",
+	"playTitleOfQueue", "getStreams", "setStreams", "tellServer",
 )
 LANGUAGES = {"de": ("German", ""), "deu": ("German", ""), "ger": ("German", ""), "en": ("English", ""), "eng": ("English", "")}
 
@@ -102,6 +103,43 @@ class TestTheEndOfATitle(TitlesCase):
 	def testSkippingATitleKeepsItsPosition(self):
 		self.player.playNextEntry()
 		self.assertEqual(self.stopped(), [("stopped", "session-A", 600)])
+
+
+class TestTheApp(TitlesCase):
+	"""What an app asks for besides pause and stop."""
+
+	def testATitleOfTheQueue(self):
+		self.player.listViewList = [(x, {"key": x, "playQueueItemID": y}) for x, y in (("a", "1"), ("b", "2"), ("a", "3"))]
+		for key, itemId, expected in (("a", "3", [2]), ("a", "3", []), ("b", None, [1]), ("c", "9", []), (None, None, [])):
+			self.player.playTitleOfQueue(key, itemId)
+			self.assertEqual(self.played, expected, (key, itemId))
+			self.played.clear()
+
+	def testSoundAndSubtitles(self):
+		sound, told, shown = Tracks(["de", "en"], 1), [], []
+		interfaces = {"audioTracks": sound, "subtitle": type("Subtitles", (), {"getSubtitleList": staticmethod(lambda: [(2, 0, 1, 0, "de"), (2, 1, 1, 0, "en")])})}
+		self.player.getServiceInterface = interfaces.get
+		self.player.enableSubtitleNow = shown.append
+		self.player.disableSubtitleNow = lambda: shown.append(None)
+		self.player.tellServer = lambda setStream, streamId, track: told.append((setStream, streamId, track["partid"]))
+		library = self.player.plexInstance = type("Library", (), {"setAudioById": "sound", "setSubtitleById": "subtitles"})
+		self.player.playbackData = {"tracks": {"2": [{"id": "10", "partid": "1"}, {"id": "11", "partid": "1"}], "3": [{"id": "20", "partid": "1"}, {"id": "21", "partid": "1"}]}}
+		self.player.playbackType = "0"
+		self.assertEqual(self.player.getStreams(), {"audioStreamID": "11", "subtitleStreamID": 0})
+		self.player.selected_subtitle = (2, 1, 1, 0, "en")
+		self.assertEqual(self.player.getStreams()["subtitleStreamID"], "21")
+
+		self.player.setStreams("10")
+		self.player.setStreams(subtitleId="21")
+		self.player.setStreams(subtitleId="0")
+		self.player.setStreams("99", "98")
+		self.assertEqual((sound.selected, shown), ([0], [(2, 1, 1, 0, "en"), None]))
+		self.assertEqual(told, [(library.setAudioById, "10", "1"), (library.setSubtitleById, "21", "1"), (library.setSubtitleById, 0, "1")])
+
+		self.player.playbackType = "1"  # the server has put them into the stream
+		self.assertEqual(self.player.getStreams(), {})
+		self.player.setStreams("10")
+		self.assertEqual(sound.selected, [0])
 
 
 class TestTheClock(TitlesCase):

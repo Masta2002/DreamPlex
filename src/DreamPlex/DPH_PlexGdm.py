@@ -67,7 +67,7 @@ class PlexGdm:
 			("Version", getVersion()),
 			("Protocol", "plex"),
 			("Protocol-Version", "1"),
-			("Protocol-Capabilities", "playback, navigation"),
+			("Protocol-Capabilities", "timeline,playback,playqueues"),
 			("Device-Class", "stb")
 		))
 

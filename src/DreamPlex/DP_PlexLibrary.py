@@ -1475,7 +1475,7 @@ class PlexLibrary:
 				streams = [dict(x.items()) for x in part.iter("Stream")]
 
 				# the players count the tracks inside the file, a file next to it is none
-				self.g_tracks.setdefault(mediaIndex, {x: [y for y in streams if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")})
+				self.g_tracks.setdefault(mediaIndex, {x: [{**y, "partid": part.get("id")} for y in streams if y.get("streamType") == x and not y.get("key")] for x in ("2", "3")})
 
 				subtitles = [x for x in streams if x.get("streamType") == "3"]
 				files = [x for x in subtitles if x.get("key")]
@@ -1573,6 +1573,7 @@ class PlexLibrary:
 			"playUrl": playurl,
 			"serviceId": serviceId,
 			"options": options,
+			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
 			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
 			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
 			"server": self.server,

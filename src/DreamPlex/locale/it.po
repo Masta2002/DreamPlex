@@ -1,8 +1,9 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:28+0100\n"
+"POT-Creation-Date: 2026-12-27 01:39+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1650,6 +1651,9 @@ msgid ""
 msgstr ""
 "Impossibile leggere la risposta di plex.tv:\n"
 "%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "L'app ha inviato un titolo di un server che non è presente nelle impostazioni di DreamPlex."
 
 msgid "The background picture is wide and fills more of the display when it is large."
 msgstr "L'immagine di sfondo è larga e, se grande, riempie una parte maggiore del display."
