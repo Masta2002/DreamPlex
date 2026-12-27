@@ -11,6 +11,6 @@ setup(name='enigma2-plugin-extensions-dreamplex',
        description="Plex client for Enigma2",
        package_dir={pkg: 'DreamPlex'},
        packages=[pkg],
-       package_data={pkg: ['*.png', '*.svg', '*.xml', 'fonts/*.ttf', 'skins/*/params', 'skins/*/*.xml', 'skins/*/*/*.png', 'skins/*/*/*.svg', 'skins/*/*/*.jpg', 'skins/*/*/*/*.png', 'skins/*/*/*/*.jpg', 'locale/*/LC_MESSAGES/*.mo']},
+       package_data={pkg: ['*.png', '*.svg', '*.xml', 'fonts/*.ttf', 'fonts/OFL.txt', 'skins/*/params', 'skins/*/*.xml', 'skins/*/*/*.png', 'skins/*/*/*.svg', 'skins/*/*/*.jpg', 'skins/*/*/*/*.png', 'skins/*/*/*/*.jpg', 'locale/*/LC_MESSAGES/*.mo']},
        cmdclass=setup_translate.cmdclass,  # for translation
       )
