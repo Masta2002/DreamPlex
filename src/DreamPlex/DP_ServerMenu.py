@@ -127,6 +127,8 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			}, -2)
 		self.hero = HeroBanner(self)
 
+		self["btn_red"] = Pixmap()
+		self["btn_redText"] = Label(_("Media sync"))
 		self["btn_green"] = Pixmap()
 		self["btn_green"].hide()
 		self["btn_greenText"] = Label()

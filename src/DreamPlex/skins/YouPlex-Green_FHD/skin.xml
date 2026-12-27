@@ -361,6 +361,10 @@
         <widget name="0" position="680,440" size="1160,50" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8" />
         <widget name="+1" position="680,500" size="1160,50" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8" />
         <widget name="+2" position="680,560" size="1160,50" font="youvix-r;32" foregroundColor="#00ffffff" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8" />
+    <widget name="btn_red" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_red.svg" position="700,1027" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+    <widget name="btn_redText" position="742,1027" size="200,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
+    <widget name="btn_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/YouPlex-Blue_FHD/buttons/btn_green.svg" position="960,1027" size="35,35" alphatest="blend" transparent="1" zPosition="1"/>
+    <widget name="btn_greenText" position="1002,1027" size="220,35" font="youvix-r;24" foregroundColor="#00ffffff" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="1" />
     <widget name="keys" position="1200,1030" size="640,30" zPosition="15" alphatest="blend" />
     </screen>
 	    <screen name="DPS_ViewList" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#ffffffff" title=" ">

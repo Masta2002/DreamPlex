@@ -322,6 +322,8 @@
     <!-- tbd -->
     <widget name="text_HomeUserLabel" position="70,1034" zPosition="15" size="120,40" font="OpenSans; 27" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
     <widget name="text_HomeUser" position="170,1034" zPosition="15" size="320,40" font="OpenSans; 27" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
+    <widget name="btn_red" zPosition="15" position="920,1034" size="30,40" alphatest="blend" />
+    <widget name="btn_redText" position="960,1034" zPosition="15" size="270,40" font="OpenSans; 27" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
     <widget name="btn_green" zPosition="15" position="510,1034" size="30,40" alphatest="blend" />
     <widget name="btn_greenText" position="550,1034" zPosition="15" size="360,40" font="OpenSans; 27" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
     <widget name="keys" position="1240,1037" size="650,30" zPosition="15" alphatest="blend" />

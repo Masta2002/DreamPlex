@@ -131,8 +131,10 @@ def user(x, y):
 	return [
 		label("text_HomeUserLabel", (x, y, 200, 34), 24, "grey", 'valign="center"'),
 		label("text_HomeUser", (x + 205, y, 230, 34), 24, "foreground", 'valign="center"'),
-		element("btn_green", (x, y + 42, 30, 40), 'zPosition="5" alphatest="blend"'),
-		label("btn_greenText", (x + 40, y + 42, 390, 40), 24, "grey", 'valign="center"'),
+		element("btn_red", (x, y + 42, 30, 40), 'zPosition="5" alphatest="blend"'),
+		label("btn_redText", (x + 40, y + 42, 190, 40), 24, "grey", 'valign="center"'),
+		element("btn_green", (x + 230, y + 42, 30, 40), 'zPosition="5" alphatest="blend"'),
+		label("btn_greenText", (x + 270, y + 42, 215, 40), 24, "grey", 'valign="center"'),
 	]
 
 

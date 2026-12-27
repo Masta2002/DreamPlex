@@ -76,6 +76,10 @@ class MenuLeft:
 		else:
 			listTop, top, (width, height) = 100, 110, self.TV
 			more = self.getUser(560, 35, 500, (690, 500, 530)) if hasUser else ""
+		if hasUser:
+			more += f"""
+		<widget name="btn_red" position="30,664" size="20,27" alphatest="blend" scale="1" />
+		<widget name="btn_redText" position="60,664" size="380,27" font="{font};18" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />"""
 		return skinLook.build(name, f"""<widget source="menu" render="Listbox" position="30,{listTop}" size="410,550" font="{font};26" itemHeight="50" valign="center" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{selected}" scrollbarMode="showOnDemand" enableWrapAround="1">
 			<convert type="StringList" />
 		</widget>
