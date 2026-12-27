@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 03:04+0100\n"
+"POT-Creation-Date: 2026-12-27 04:12+0100\n"
 "PO-Revision-Date: 2015-04-06 20:16+0100\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -548,6 +548,9 @@ msgid "By Actor"
 msgstr ""
 
 msgid "By Age Rating"
+msgstr ""
+
+msgid "By Album"
 msgstr ""
 
 msgid "By Collection"
@@ -1464,11 +1467,20 @@ msgstr ""
 msgid "Scroll the description up"
 msgstr ""
 
+msgid "Search Albums..."
+msgstr ""
+
+msgid "Search Artists..."
+msgstr ""
+
 msgid "Search Episodes..."
 msgstr "Buscar Episodios..."
 
 msgid "Search Shows..."
 msgstr "Buscar Series..."
+
+msgid "Search Tracks..."
+msgstr ""
 
 msgid "Search a trailer on YouTube"
 msgstr ""

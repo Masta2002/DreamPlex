@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 03:04+0100\n"
+"POT-Creation-Date: 2026-12-27 04:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -545,6 +545,9 @@ msgstr "Per attore"
 
 msgid "By Age Rating"
 msgstr "Per fascia d'età"
+
+msgid "By Album"
+msgstr "Per album"
 
 msgid "By Collection"
 msgstr "Per raccolta"
@@ -1469,11 +1472,20 @@ msgstr "Scorri la descrizione in basso"
 msgid "Scroll the description up"
 msgstr "Scorri la descrizione in alto"
 
+msgid "Search Albums..."
+msgstr "Cerca album..."
+
+msgid "Search Artists..."
+msgstr "Cerca artisti..."
+
 msgid "Search Episodes..."
 msgstr "Cerca episodi..."
 
 msgid "Search Shows..."
 msgstr "Cerca serie TV..."
+
+msgid "Search Tracks..."
+msgstr "Cerca brani..."
 
 msgid "Search a trailer on YouTube"
 msgstr "Cerca un trailer su YouTube"
