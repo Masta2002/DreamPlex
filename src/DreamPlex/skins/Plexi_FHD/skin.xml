@@ -329,9 +329,9 @@
     <widget name="text_HomeUserLabel" position="62,948" size="200,34" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="267,948" size="230,34" zPosition="5" font="PlexiLight; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_red" position="62,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_redText" position="102,990" size="190,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
-    <widget name="btn_green" position="292,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="332,990" size="190,40" zPosition="5" font="PlexiLight; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="btn_redText" position="102,990" size="130,40" zPosition="5" font="PlexiLight; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_green" position="232,990" size="30,40" zPosition="5" alphatest="blend" />
+    <widget name="btn_greenText" position="272,990" size="250,40" zPosition="5" font="PlexiLight; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
     <widget name="heroBack" position="720,690" size="1170,360" zPosition="0" backgroundColor="#38000000" />
     <widget name="heroFrame" position="730,700" size="232,342" zPosition="1" backgroundColor="#129bb0" />
     <widget name="heroPoster" position="736,706" size="220,330" zPosition="2" alphatest="blend" />

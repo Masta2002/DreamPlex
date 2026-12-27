@@ -2520,3 +2520,33 @@ msgstr "Im Heimnetz gefunden: %s"
 
 msgid "No server answers at %s. Please check the address and the port in these settings."
 msgstr "Unter %s antwortet kein Server. Bitte die Adresse und den Port in diesen Einstellungen prüfen."
+
+msgid "as in the skin"
+msgstr "wie im Skin"
+
+msgid "list on the left"
+msgstr "Liste links"
+
+msgid "list in the middle"
+msgstr "Liste Mitte"
+
+msgid "list on the right"
+msgstr "Liste rechts"
+
+msgid "middle, scrolls through"
+msgstr "Mitte, scrollt durch"
+
+msgid "bar"
+msgstr "quer"
+
+msgid "> Main menu"
+msgstr "> Hauptmenü"
+
+msgid "> Menu of a server"
+msgstr "> Server-Menü"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Mit Farben, Bildern und Schrift des Skins. Außer bei „wie im Skin“ ist immer das Fernsehbild dabei."
+
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "Im Server-Menü: was du angefangen hast und was neu ist. Geht bei allen Menüarten, bei „wie im Skin“ nur, wenn der Skin Platz dafür hat."

@@ -22,7 +22,7 @@ import DreamPlex.DP_NewTitles as newTitles
 import DreamPlex.DP_Wall as wall
 import DreamPlex.DPH_Common as common
 from Components.config import config
-from DreamPlex.DP_MenuLeft import menuLeft
+from DreamPlex.DP_MenuStyle import menuStyle
 
 SIZES = {("poster", 122, 183), ("backdrop", 640, 360)}
 
@@ -125,22 +125,33 @@ class TestTheMenu(_Settings):
 			g_horizontal_menu, miniTv, onLayoutFinish = True, False, []
 
 		menu = Menu()
-		self.choose("menuLeft", False)
-		menuLeft.apply(menu, "DPS_MainMenuLeft")
-		self.assertTrue(menu.g_horizontal_menu)
-		self.choose("menuLeft", True)
-		menuLeft.apply(menu, "DPS_ServerMenuLeft", hasUser=True)
+		self.choose("mainMenuStyle", "skin")
+		menuStyle.apply(menu, "DPS_MainMenu")
+		self.assertFalse(hasattr(menu, "skin"))
+		self.choose("mainMenuStyle", "left")
+		self.choose("serverMenuStyle", "left")
+		menuStyle.apply(menu, "DPS_ServerMenu", hasUser=True)
 		self.assertEqual((menu.g_horizontal_menu, menu.miniTv, menu.skinName, menu.width, menu.height), (False, True, ["DPS_ServerMenuLeft"], 480, 270))
 		names = [x.get("name") or x.get("source") for x in ElementTree.fromstring(menu.skin).iter("widget") if x.get("render") != "Pixmap"]
-		self.assertEqual(len(menuLeft.SYMBOLS), menu.skin.count("MenuEntryCompare"))
-		self.assertEqual(names, ["Title", "global.CurrentTime", "menu", "miniTv", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText", "heroFrame", "heroPoster", "heroKind", "heroProgress", "heroTitle", "heroMeta", "heroSummary", "heroKey", "btn_red", "btn_redText", "keys"])
+		self.assertEqual(len(menuStyle.SYMBOLS), menu.skin.count("MenuEntryCompare"))
+		self.assertEqual(names, ["Title", "global.CurrentTime", "menu", "miniTv", "heroFrame", "heroPoster", "heroKind", "heroProgress", "heroTitle", "heroMeta", "heroSummary", "heroKey", "text_HomeUserLabel", "text_HomeUser", "btn_green", "btn_greenText", "btn_red", "btn_redText", "keys"])
 		self.choose("heroBanner", False)
-		menuLeft.apply(menu, "DPS_ServerMenuLeft", hasUser=True)
+		menuStyle.apply(menu, "DPS_ServerMenu", hasUser=True)
 		self.assertEqual((menu.width, menu.height), (640, 360))
 		self.assertNotIn("hero", menu.skin)
 		self.choose("heroBanner", True)
-		menuLeft.apply(menu, "DPS_MainMenuLeft")
+		menuStyle.apply(menu, "DPS_MainMenu")
 		self.assertNotIn("hero", menu.skin)
+
+	def test_the_styles_with_labels(self):
+		class Menu(object):
+			g_horizontal_menu = False
+
+		for style, name in (("scroll", "DPS_MainMenuScroll"), ("wide", "DPS_MainMenuWide")):
+			menu = Menu()
+			self.choose("mainMenuStyle", style)
+			menuStyle.apply(menu, "DPS_MainMenu")
+			self.assertEqual((menu.g_horizontal_menu, menu.skinName, menu.highlightedColor), (True, [name], menuStyle.selectedColor))
 
 
 class _Size(object):

@@ -457,17 +457,17 @@ class TestTheGroups(unittest.TestCase):
 			({"boxName": "y"}, None, None, 0, [(None,)]),  # nobody looks for the receiver
 			({"remoteAgent": True, "boxName": "x"}, ["Remote", "Name"], True, 2, []),
 			({"remoteAgent": True}, ["Remote"], False, 1, [(None,)]),
-			({"menuLeft": True}, ["List"], True, 1, [("restart",)]),
-			({"menuLeft": True}, ["List"], False, 1, [(None,)]),
+			({"mainMenuStyle": "wide"}, ["List"], True, 1, [("restart",)]),
+			({"mainMenuStyle": "wide"}, ["List"], False, 1, [(None,)]),
 		):
 			screen, widget = self.screen()
-			before = {x: getattr(PLEX, x).value for x in ("boxName", "remoteAgent", "menuLeft", "remotePort")}
-			before.update(remoteAgent=False, menuLeft=False)
+			before = {x: getattr(PLEX, x).value for x in ("boxName", "remoteAgent", "mainMenuStyle", "remotePort")}
+			before.update(remoteAgent=False, mainMenuStyle="skin")
 			for name, value in before.items():
 				self.addCleanup(setattr, getattr(PLEX, name), "value", getattr(PLEX, name).value)
 				getattr(PLEX, name).value = value
 			screen.valuesBefore = [(getattr(PLEX, x), y) for x, y in before.items()]
-			screen.cfglist = [("Group", PLEX.about, ""), ("> Name", PLEX.boxName, ""), ("> Remote", PLEX.remoteAgent, ""), (">> Port", PLEX.remotePort, ""), ("> List", PLEX.menuLeft, "")]
+			screen.cfglist = [("Group", PLEX.about, ""), ("> Name", PLEX.boxName, ""), ("> Remote", PLEX.remoteAgent, ""), (">> Port", PLEX.remotePort, ""), ("> List", PLEX.mainMenuStyle, "")]
 			for name, value in changes.items():
 				getattr(PLEX, name).value = value
 			with mock.patch.object(PLEX, "skin", mock.Mock(), create=True):  # made when the plugin is opened
@@ -480,13 +480,13 @@ class TestTheGroups(unittest.TestCase):
 
 	def test_one_place_to_open_the_plugin_stays(self):
 		places = (PLEX.showInPlugins, PLEX.showInExtensions, PLEX.showInMainMenu)
-		for place in places + (PLEX.menuLeft,):
+		for place in places + (PLEX.mainMenuStyle,):
 			self.addCleanup(setattr, place, "value", place.value)
 		screen, widget = self.screen()
 		for last in places:
 			for place in places:
 				place.value = False
-			screen.keepOneEntry(PLEX.menuLeft)  # has nothing to do with it
+			screen.keepOneEntry(PLEX.mainMenuStyle)  # has nothing to do with it
 			self.assertFalse(last.value)
 			screen.keepOneEntry(last)
 			self.assertEqual([x.value for x in places], [x is last for x in places])

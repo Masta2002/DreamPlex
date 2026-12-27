@@ -108,8 +108,10 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, ""))
 		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
-		self.cfglist.append(getConfigListEntry(_("> Menus as a list on the left"), config.plugins.dreamplex.menuLeft, _("Main menu and server menu, instead of the way the skin shows them.")))
-		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass.")))
+		styleHint = _("With the colours, pictures and font of the skin. All but the one of the skin show the TV.")
+		self.cfglist.append(getConfigListEntry(_("> Main menu"), config.plugins.dreamplex.mainMenuStyle, styleHint))
+		self.cfglist.append(getConfigListEntry(_("> Menu of a server"), config.plugins.dreamplex.serverMenuStyle, styleHint))
+		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it.")))
 		if config.plugins.dreamplex.heroBanner.value:
 			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))
 		hint = _("The ground takes the colours that the server has found in the picture of the title.")
@@ -314,7 +316,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		needGui = [plexConfig.showInPlugins, plexConfig.showInExtensions, plexConfig.showInMainMenu, plexConfig.remoteAgent]
 		if plexConfig.remoteAgent.value:
 			needGui += [plexConfig.remotePort, plexConfig.boxName]  # the apps find the receiver by them
-		needPlugin = [plexConfig.skin, plexConfig.menuLeft, plexConfig.displaySkin, plexConfig.stopLiveTvOnStartup]
+		needPlugin = [plexConfig.skin, plexConfig.mainMenuStyle, plexConfig.serverMenuStyle, plexConfig.displaySkin, plexConfig.stopLiveTvOnStartup]
 		changed = [item for item, value in self.valuesBefore if item.value != value]
 		return [x for x in needGui if x in changed], [x for x in needPlugin if x in changed]
 

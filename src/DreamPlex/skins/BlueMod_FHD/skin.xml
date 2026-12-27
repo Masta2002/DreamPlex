@@ -415,9 +415,9 @@
 		<widget name="text_HomeUserLabel" position="20,1033" zPosition="15" size="220,40" font="OpenSans;30" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
 		<widget name="text_HomeUser" position="250,1033" zPosition="15" size="390,40" font="OpenSans;30" halign="left" valign="center" foregroundColor="grey" backgroundColor="background" transparent="1" />
 		<widget name="btn_red" zPosition="6" position="910,1033" size="30,40" alphatest="blend" />
-		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="950,1033" size="245,40" transparent="1" zPosition="1" />
+		<widget name="btn_redText" backgroundColor="background" font="OpenSans; 23" halign="left" valign="center" position="950,1033" size="245,40" transparent="1" zPosition="1" noWrap="1" />
 		<widget name="btn_green" zPosition="6" position="645,1033" size="30,40" alphatest="blend" />
-		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 27" halign="left" valign="center" position="685,1033" size="215,40" transparent="1" zPosition="1" />
+		<widget name="btn_greenText" backgroundColor="background" font="OpenSans; 23" halign="left" valign="center" position="685,1033" size="215,40" transparent="1" zPosition="1" noWrap="1" />
     <widget name="keys" position="1198,1037" size="690,30" zPosition="15" alphatest="blend" />
 	</screen>
 

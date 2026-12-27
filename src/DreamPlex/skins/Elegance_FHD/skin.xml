@@ -294,9 +294,9 @@
     <widget name="text_HomeUserLabel" position="52,948" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="257,948" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_red" position="52,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_redText" position="92,990" size="190,40" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
-    <widget name="btn_green" position="282,990" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="322,990" size="190,40" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
+    <widget name="btn_redText" position="92,990" size="130,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_green" position="222,990" size="30,40" zPosition="5" alphatest="blend" />
+    <widget name="btn_greenText" position="262,990" size="250,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
     <widget source="menu" render="Pixmap" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Elegance_FHD/images/menu_movies.png" zPosition="3" position="1070,150" size="480,480" alphatest="blend">
       <convert type="MenuEntryCompare">movieEntry</convert>
       <convert type="ConditionalShowHide" />

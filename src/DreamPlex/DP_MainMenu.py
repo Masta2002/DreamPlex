@@ -32,7 +32,7 @@ from . import _
 from .DP_KeyStrip import ShowsKeys
 from .DP_Libraries import libraries
 from .DP_MenuEntries import Plugin
-from .DP_MenuLeft import menuLeft
+from .DP_MenuStyle import menuStyle
 from .DP_ScreenSaver import ScreenSaver
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
@@ -72,7 +72,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 
 		self.initScreen("main_menu")
 		self.initMenu()
-		menuLeft.apply(self, "DPS_MainMenuLeft")
+		menuStyle.apply(self, "DPS_MainMenu")
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)

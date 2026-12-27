@@ -14,12 +14,13 @@ import helpers  # noqa: E402
 helpers.setup_environment()
 
 import DreamPlex.DP_LibraryOrder as order  # noqa: E402
-import DreamPlex.DP_MenuLeft as menu  # noqa: E402
+import DreamPlex.DP_MenuStyle as menu  # noqa: E402
 import DreamPlex.DP_Photos as photos  # noqa: E402
 import DreamPlex.DP_SkinLook as look  # noqa: E402
 import DreamPlex.DP_Wall as wall  # noqa: E402
 
 SKINS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex", "skins")
+STYLES = ("left", "middle", "right", "scroll", "wide")
 
 
 def useSkin(case, name):
@@ -54,8 +55,7 @@ def getScreens():
 		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),
 		"order": order.DPS_LibraryOrder.__new__(order.DPS_LibraryOrder).buildSkin(),
 		"photos": photos.DPS_Photos.__new__(photos.DPS_Photos).buildSkin(),
-		"menu": menu.menuLeft.getSkin("DPS_ServerMenuLeft", True),
-		"menuMain": menu.menuLeft.getSkin("DPS_MainMenuLeft", False)
+		**{f"menu {x} {y}": menu.menuStyle.getSkin("DPS_Menu", y, x) for x in STYLES for y in (False, True)}
 	}
 
 
@@ -91,31 +91,55 @@ class TestEachSkin(unittest.TestCase):
 		useSkin(self, "Glass_FHD")
 		self.assertIn("#0040c4d8", getScreens()["wall"])
 
-	def test_the_menu_on_the_left_keeps_the_look_of_the_skin(self):
-		own = []
+	def test_each_style_of_the_menus_in_each_skin(self):
+		style = menu.menuStyle
+		moved = []
 		for name in sorted(os.listdir(SKINS)):
-			with self.subTest(name):
-				useSkin(self, name)
-				screens = {x.get("name"): (x, "") for x in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen")}
-				with mock.patch.dict(look.domScreens, screens):
+			template = useSkin(self, name)[0]
+			width, height = [int(x) for x in template.get("size").split(",")]
+			screens = {x.get("name"): (x, "") for x in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen")}
+			with mock.patch.dict(look.domScreens, screens):
+				for kind in STYLES:
 					for hasUser in (False, True):
-						screen = menu.menuLeft.getOwnScreen(hasUser)
-						if screen is None or menu.menuLeft.hasTv(screen):
+						own = style.getOwnScreen(hasUser)
+						if kind == "left" and own is not None and style.hasTv(own):
 							continue
-						own.append(name)
-						root = ElementTree.fromstring(menu.menuLeft.getSkin("DPS_Left", hasUser))
-						names = [x.get("name") or x.get("source") for x in root.iter("widget") if x.get("render") != "Pixmap"]
-						self.assertEqual((names.count("menu"), names.count("miniTv"), names.count("help")), (1, 1, 0 if hasUser else 1))
-						self.assertEqual("heroTitle" in names and "btn_green" in names, hasUser)
-						lists = [next(x for x in y.iter("widget") if x.get("render") == "Listbox") for y in (screen, root)]
-						self.assertEqual(lists[0].attrib, lists[1].attrib)
-				self.doCleanups()
-		self.assertEqual(sorted({x.split("_")[0] for x in own}), ["BlackDon", "Blockbuster", "BlueLine", "Elegance", "Glass", "Modern", "Plexi", "Stream"])
+						with self.subTest((name, kind, hasUser)):
+							root = ElementTree.fromstring(style.getSkin("DPS_Menu", hasUser, kind))
+							names = [x.get("name") or x.get("source") for x in root.iter("widget") if x.get("render") != "Pixmap"]
+							self.assertEqual((names.count("menu"), names.count("miniTv"), names.count("help")), (1, 1, 0 if hasUser else 1))
+							for x in ("heroTitle", "heroPoster", "btn_green", "btn_red", "text_HomeUser"):
+								self.assertEqual(names.count(x), 1 if hasUser else 0, x)
+							labels = [x for x in names if x in ("-2", "-1", "0", "+1", "+2")]
+							self.assertEqual(len(labels), 5 if kind in ("scroll", "wide") else 0)
+							tv = next(x for x in root.iter("widget") if x.get("name") == "miniTv")
+							self.assertEqual([int(x) for x in tv.get("size").split(",")], [round(x * height / 720) for x in style.tv])
+							for element in root:
+								if element.get("position") and "," in element.get("position"):
+									x, y = [int(value) for value in element.get("position").split(",")]
+									w, h = [int(value) for value in element.get("size").split(",")]
+									self.assertTrue(x >= 0 and y >= 0 and x + w <= width and y + h <= height, element.attrib)
+							if own is not None and kind in ("left", "middle", "right"):  # the list of the skin
+								moved.append(name.split("_")[0])
+								lists = [dict(next(x for x in y.iter("widget") if x.get("render") == "Listbox").attrib, position="") for y in (own, root)]
+								self.assertEqual(lists[0], lists[1])
+			self.doCleanups()
+		self.assertEqual(sorted(set(moved)), ["BlackDon", "Blockbuster", "BlueLine", "Carousel", "Elegance", "Glass", "Modern", "Plexi", "Stream"])
+
+	def test_the_colour_keys_of_the_server_menu_have_room(self):
+		for name in sorted(os.listdir(SKINS)):
+			for screen in ElementTree.parse(os.path.join(SKINS, name, "skin.xml")).iter("screen"):
+				widgets = {x.get("name"): x for x in screen.iter("widget")}
+				if screen.get("name") == "DPS_ServerMenu" and "btn_greenText" in widgets:
+					with self.subTest(name):
+						text = widgets["btn_greenText"]
+						size = int(text.get("font").split(";")[1])
+						self.assertGreaterEqual(int(text.get("size").split(",")[0]), 9 * size)  # "Benutzer wechseln" in Open Sans
 
 	def test_the_bar_has_the_colour_of_the_skin(self):
 		for selected, isGrey in (("#00af6f01", True), ("#00b00010", False), ("#001176ad", False)):
 			with mock.patch.object(look.skinLook, "selected", selected):
-				self.assertEqual(menu.menuLeft.getBar()[0] == "#0026292c", isGrey, selected)
+				self.assertEqual(menu.menuStyle.getBar()[0] == "#0026292c", isGrey, selected)
 
 	def test_a_menu_with_the_tv_starts_it(self):
 		for name in sorted(os.listdir(SKINS)):

@@ -41,7 +41,7 @@ from .DP_KeyStrip import ShowsKeys
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
 from .DP_MenuEntries import Plugin
-from .DP_MenuLeft import menuLeft
+from .DP_MenuStyle import menuStyle
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
 from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
@@ -103,7 +103,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 
 		self.initScreen("server_menu")
 		self.initMenu()
-		menuLeft.apply(self, "DPS_ServerMenuLeft", hasUser=True)
+		menuStyle.apply(self, "DPS_ServerMenu", hasUser=True)
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)

@@ -53,7 +53,10 @@ config.plugins.dreamplex.rememberLibrary = ConfigYesNo(default=True)
 config.plugins.dreamplex.wholePicture = ConfigYesNo()
 config.plugins.dreamplex.musicCover = ConfigYesNo(default=True)
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
-config.plugins.dreamplex.menuLeft = ConfigYesNo()
+config.plugins.dreamplex.menuLeft = ConfigYesNo()  # no longer set, it was the only style to choose
+menuStyles = [("skin", _("as in the skin")), ("left", _("list on the left")), ("middle", _("list in the middle")), ("right", _("list on the right")), ("scroll", _("middle, scrolls through")), ("wide", _("bar"))]
+config.plugins.dreamplex.mainMenuStyle = ConfigSelection(default="left" if config.plugins.dreamplex.menuLeft.value else "skin", choices=menuStyles)
+config.plugins.dreamplex.serverMenuStyle = ConfigSelection(default="left" if config.plugins.dreamplex.menuLeft.value else "skin", choices=menuStyles)
 config.plugins.dreamplex.heroBanner = ConfigYesNo(default=True)
 config.plugins.dreamplex.similarAtEnd = ConfigYesNo(default=True)
 config.plugins.dreamplex.screenSaver = ConfigSelection(default="5", choices=[("0", _("off")), ("1", _("1 minute"))] + [(str(x), _("%d minutes") % x) for x in (2, 5, 10, 15)])
