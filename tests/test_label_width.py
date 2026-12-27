@@ -39,7 +39,7 @@ def getMethod(name):
 	found = {
 		"gFont": Font, "eSize": Size,
 		"parseFont": lambda text, scale: Font(text.split(";")[0], int(text.split(";")[1]) * scale[1][0] // scale[1][1]),
-		"getTextBoundarySize": lambda instance, font, size, text, nowrap: Size(len(text) * font.pointSize // 2, font.pointSize)
+		"getTextBoundarySize": lambda instance, font, size, text: Size(len(text) * font.pointSize // 2, font.pointSize)
 	}
 	exec(textwrap.dedent("\t" * node.col_offset + ast.get_source_segment(source, node)), found)
 	return found[name]

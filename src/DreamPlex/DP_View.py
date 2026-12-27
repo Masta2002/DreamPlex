@@ -1847,7 +1847,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 					width = valueLeft - left
 				font = parseFont(attributes["font"], self.scale)
 				wanted = size = font.pointSize
-				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText(), True).width() > width:
+				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText()).width() > width:
 					size -= 1
 				if size < wanted:
 					label.instance.setFont(gFont(font.family, size))
