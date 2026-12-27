@@ -49,6 +49,15 @@ class TestTheProgram(unittest.TestCase):
 		self.run_with(answer("https://picture\nhttps://sound\n"))
 		self.assertEqual(module.youTube.getUrl("abc"), "https://picture&suburi=https://sound")
 
+	def test_the_scripts_of_you_tube_only_if_it_has_to_be(self):
+		run = self.run_with(answer("https://one"))
+		module.youTube.getUrl("abc")
+		self.assertIn(module.youTube.FAST, run.call_args[0][0])
+		self.assertIn("--force-ipv4", run.call_args[0][0])
+		run.side_effect = [answer("", "no", 1), answer("https://two")]
+		self.assertEqual(module.youTube.getUrl("abc"), "https://two")
+		self.assertNotIn(module.youTube.FAST, run.call_args[0][0])
+
 	def test_it_fails(self):
 		for result, text in ((answer("", "a\nERROR: gone\n", 1), "ERROR: gone"), (answer("", "", 2), "yt-dlp: 2"), (answer("\n"), "YouTube does not answer."), (module.TimeoutExpired("yt-dlp", 1), "YouTube does not answer.")):
 			self.run_with(result)

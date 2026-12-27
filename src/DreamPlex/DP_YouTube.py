@@ -40,9 +40,11 @@ class YouTube:
 	PROGRAM = "/usr/bin/yt-dlp"
 	PACKAGE = "python3-yt-dlp"
 	RESULTS = 10
-	TIMEOUT = 90
+	TIMEOUT = 150  # a slow receiver needs one and a half minutes for the scripts of YouTube
 	# H.264 and 1080p with up to 30 pictures, because older receivers can do no more; picture and sound in one is only 360p
 	FORMAT = "(bv[height<=1080][height>720][fps<=30][vcodec^=avc1][protocol^=http]/bv[height<=720][vcodec^=avc1][protocol^=http])+ba[acodec^=mp4a][audio_channels<=2]/best[acodec!=none]"
+
+	FAST = "youtube:player_client=visionos"  # needs no script of YouTube to be run, that takes a minute and more on a receiver
 
 	def isInstalled(self):
 		return exists(self.PROGRAM)
@@ -69,7 +71,13 @@ class YouTube:
 
 	def getUrl(self, videoId):
 		"""@return: what a player is given, the sound behind the picture if they are two streams"""
-		lines = self.ask("-f", self.FORMAT, "-g", f"https://www.youtube.com/watch?v={videoId}").split()
+		# the addresses are only good for the IP that asked for them, and the players go over IPv4 where there are both
+		words = "--force-ipv4", "-f", self.FORMAT, "-g", f"https://www.youtube.com/watch?v={videoId}"
+		try:
+			lines = self.ask("--extractor-args", self.FAST, *words).split()
+		except RuntimeError as error:
+			printl(f"the fast way does not work: {error}", self, "W")
+			lines = self.ask(*words).split()
 		if not lines:
 			raise RuntimeError(_("YouTube does not answer."))
 		return "&suburi=".join(lines[:2])
@@ -81,8 +89,10 @@ youTube = YouTube()
 class YouTubeTrailer:
 	"""Searches the trailer of a title, lets choose one and plays it."""
 
-	def __init__(self, session):
+	def __init__(self, session, onPlay=None):
+		"""@param onPlay: called right before the player opens, it needs the decoder"""
 		self.session = session
+		self.onPlay = onPlay
 		self.screen = None  # the message while it is busy
 
 	def open(self, data):
@@ -131,4 +141,6 @@ class YouTubeTrailer:
 		# gstplayer does not know the second address
 		service = eServiceReference(number if number == players.EXTEPLAYER3 else players.DEFAULT, 0, url)
 		service.setName(name)
+		if self.onPlay is not None:
+			self.onPlay()
 		self.session.open(DPS_YouTubePlayer, service)

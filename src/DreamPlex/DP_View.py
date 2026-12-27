@@ -506,7 +506,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		elif self.serverConfig.loadExtraData.value == "2":
 			selection = self["listview"].getCurrent()
 			if selection is not None and "ratingKey" in selection[1]:
-				YouTubeTrailer(self.session).open(selection[1])
+				YouTubeTrailer(self.session, self.stopBackdropVideo if self.loadedStillPictureLib else None).open(selection[1])
 
 	def selectMedia(self, count, options, server):
 		# if we have two or more extras then present a screen
