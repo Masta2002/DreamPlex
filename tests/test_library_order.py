@@ -103,7 +103,7 @@ class TestTheMenu(_Case):
 			pass
 
 		menu = Menu.__new__(Menu)
-		menu.update(menu=mock.Mock())
+		menu.update(menu=mock.Mock(), keys=mock.Mock(instance=None))
 		menu.g_serverConfig, menu.plexInstance, menu.session, menu.hero, menu.libraryRows = self.server, mock.Mock(), mock.Mock(), mock.Mock(), {}
 		patch = mock.patch.object(server_menu, "newTitles")
 		patch.start()
@@ -112,9 +112,11 @@ class TestTheMenu(_Case):
 
 	def test_the_key(self):
 		menu = self.open()
+		self.assertNotIn("menu", menu.getFooterKeys())
 		menu.onKeyMenu()  # nothing loaded yet
 		menu.session.openWithCallback.assert_not_called()
 		menu.showLibraries(ALL)
+		self.assertIn("menu", menu.getFooterKeys())
 		menu.onKeyMenu()
 		callback, screen, serverConfig, rows = menu.session.openWithCallback.call_args[0]
 		self.assertEqual((screen, rows), (module.DPS_LibraryOrder, ALL))

@@ -72,6 +72,7 @@ class _List(server_menu.DPS_List):
 
 class _Widget(object):
 	"""Any of the labels and pictures around the list."""
+	instance = None  # a skin without it
 	text = ""
 
 	def setText(self, text):

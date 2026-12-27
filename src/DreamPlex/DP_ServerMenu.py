@@ -86,8 +86,6 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 	# same here: an answer for a screen already closed finds this None
 	pendingLoad = None
 
-	footerKeys = ("digits", "ok", "menu", "exit")
-
 	def __init__(self, session, g_serverConfig):
 		DPH_Screen.__init__(self, session)
 		self.initKeys()
@@ -194,10 +192,15 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 	def onKeyBlue(self):
 		self.hero.open()
 
+	def canArrange(self):
+		return libraryOrder.isWanted() and any(libraryOrder.isLibrary(x) for x in self.libraryRows.get(self.menuStep, ()))
+
+	def getFooterKeys(self):
+		return ("digits", "ok", "menu", "exit") if self.canArrange() else ("digits", "ok", "exit")
+
 	def onKeyMenu(self):
-		rows = self.libraryRows.get(self.menuStep, ())
-		if self.pendingLoad is None and libraryOrder.isWanted() and any(libraryOrder.isLibrary(x) for x in rows):
-			self.session.openWithCallback(self.onArranged, DPS_LibraryOrder, self.g_serverConfig, rows)
+		if self.pendingLoad is None and self.canArrange():
+			self.session.openWithCallback(self.onArranged, DPS_LibraryOrder, self.g_serverConfig, self.libraryRows[self.menuStep])
 
 	def onArranged(self, isSaved=False):
 		if isSaved:
@@ -525,6 +528,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			self.exit()
 
 	def refreshMenu(self):
+		self.showKeys()
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
 

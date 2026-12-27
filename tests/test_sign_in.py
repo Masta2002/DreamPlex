@@ -223,6 +223,8 @@ class TestTheTokenIsStored(_Case):
 
 
 class _Widget(object):
+	instance = None  # a skin without it
+
 	text = ""
 
 	def setText(self, text):
@@ -253,7 +255,7 @@ class _Menu(server_menu.DPS_ServerMenu):
 
 	def __init__(self, plex):
 		self.filterKeys, self.libraryRows = {}, {}
-		self.session, self.widgets, self.titles = _Session(), {"menu": _Widget(), "text_HomeUser": _Widget()}, []
+		self.session, self.widgets, self.titles = _Session(), {"menu": _Widget(), "text_HomeUser": _Widget(), "keys": _Widget()}, []
 		self.plexInstance, self.g_serverConfig = plex, plex.g_serverConfig
 		self.widgets["menu"].list = []
 		self.getInitialData()
