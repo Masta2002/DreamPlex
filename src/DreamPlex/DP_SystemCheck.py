@@ -96,7 +96,7 @@ class DPS_SystemCheck(ShowsKeys, Screen, DPH_PlexScreen):
 			self["header"].setText(text)
 			self.showGreen()
 			rows = problems + [x for x in checks if x[1]]
-			self["content"].setList([(f"{_('OK') if isFine else _('Problem')}  -  {name}", isFine, hint, package) for name, isFine, hint, package in rows])
+			self["content"].setList([(f"{'OK' if isFine else _('Problem')}  -  {name}", isFine, hint, package) for name, isFine, hint, package in rows])
 
 	def showGreen(self):
 		for name in ("btn_green", "btn_greenText"):

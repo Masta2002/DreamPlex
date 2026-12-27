@@ -598,5 +598,24 @@ class TestThePhotos(unittest.TestCase):
 		self.assertEqual(os.listdir(self.folder), [])
 
 
+class TestRatingStars(unittest.TestCase):
+	"""OpenViX refuses the svg of a slider, the picture is set without the skin."""
+
+	def test_the_picture(self):
+		stars, seen = view.RatingStars(), []
+		stars.instance = mock.Mock()
+		stars.instance.size.return_value.width.return_value, stars.instance.size.return_value.height.return_value = 141, 29
+		with mock.patch.object(view.ProgressBar, "applySkin", lambda widget, desktop, parent: seen.append(list(widget.skinAttributes)) or True, create=True):
+			for picture, isOurs in (("/a/stars.svg", True), ("/a/stars.png", False)):
+				stars.instance.setPixmap.reset_mock()
+				stars.skinAttributes = [("pixmap", picture), ("size", "141,29")]
+				self.assertTrue(stars.applySkin(None, None))
+				self.assertEqual(seen.pop(), stars.skinAttributes[1:] if isOurs else stars.skinAttributes)
+				self.assertEqual(stars.instance.setPixmap.mock_calls, [mock.call((picture, 141, 29))] if isOurs else [])
+			stars.skinAttributes = None  # a skin without it
+			with mock.patch.object(view.ProgressBar, "applySkin", lambda *args: False, create=True):
+				self.assertFalse(stars.applySkin(None, None))
+
+
 if __name__ == "__main__":
 	unittest.main()

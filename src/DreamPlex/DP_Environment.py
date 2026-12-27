@@ -95,7 +95,7 @@ class Environment:
 	# skin
 
 	def initSkinChoices(self):
-		choices = ["default"]  # the first one is taken when the chosen skin is not there any more
+		choices = [("default", _("Default"))]  # the first one is taken when the chosen skin is not there any more
 		folder = config.plugins.dreamplex.skinfolderpath.value
 		if isdir(folder):
 			choices += sorted({self.getSkinName(x) for x in listdir(folder) if isdir(join(folder, x))} - {"default"})

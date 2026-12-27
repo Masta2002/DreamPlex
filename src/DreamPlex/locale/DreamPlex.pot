@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 04:12+0100\n"
+"POT-Creation-Date: 2026-12-27 05:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1162,9 +1162,6 @@ msgid "Nothing to do here."
 msgstr ""
 
 msgid "Nothing was found."
-msgstr ""
-
-msgid "OK"
 msgstr ""
 
 msgid "OK: skip the credits"

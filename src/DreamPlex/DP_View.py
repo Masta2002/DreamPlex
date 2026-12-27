@@ -37,6 +37,7 @@ from Components.Sources.List import List
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .DP_CleanUp import StoredFiles
@@ -58,6 +59,24 @@ from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
+
+
+class RatingStars(ProgressBar):
+	"""OpenViX drops the svg of a ProgressBar: it sets "alphatest" for each svg, and a slider has none."""
+
+	def applySkin(self, desktop, parent):
+		attributes = self.skinAttributes or []
+		picture = next((value for name, value in attributes if name == "pixmap" and value.endswith(".svg")), None)
+		if picture is None:
+			return ProgressBar.applySkin(self, desktop, parent)
+		self.skinAttributes = [x for x in attributes if x[0] != "pixmap"]
+		isApplied = ProgressBar.applySkin(self, desktop, parent)
+		self.skinAttributes = attributes
+		size = self.instance.size()
+		pixmap = LoadPixmap(picture, desktop, None, size.width(), size.height())
+		if pixmap is not None:
+			self.instance.setPixmap(pixmap)
+		return isApplied
 
 
 class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
@@ -329,7 +348,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 			self["backdrop"].hide()
 
 		self["poster"] = Pixmap()
-		self["rating_stars"] = ProgressBar()
+		self["rating_stars"] = RatingStars()
 
 		# media details
 		self["videoCodec"] = Label()

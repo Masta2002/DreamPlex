@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 04:12+0100\n"
+"POT-Creation-Date: 2026-12-27 05:07+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1184,9 +1184,6 @@ msgstr "Tu nie trzeba nic robić."
 
 msgid "Nothing was found."
 msgstr "Nic nie znaleziono."
-
-msgid "OK"
-msgstr "OK"
 
 msgid "OK: skip the credits"
 msgstr "OK: pomiń napisy końcowe"
