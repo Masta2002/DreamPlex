@@ -3,7 +3,9 @@
 import os
 import re
 import sys
+import tempfile
 import unittest
+from shutil import rmtree
 from unittest import mock
 from xml.etree import ElementTree
 
@@ -82,9 +84,15 @@ class TestSkinLoader(unittest.TestCase):
 		self.assertFalse((old - set(self.loader.screens)) & set(self.screens))
 
 	def testASkinForAnotherResolutionIsScaled(self):
-		self.load("default_FHD", "FHD", "WQHD")
+		folder = tempfile.mkdtemp()
+		self.addCleanup(rmtree, folder)
+		path = os.path.join(folder, "skin.xml")
+		with open(path, "w", encoding="utf-8") as handle:
+			handle.write('<skin><screen name="DPS_Server"/><screen name="DPS_About" resolution="1280,720"/></skin>')
+		self.loader.load(path, "FHD", "WQHD")
 		self.assertEqual(self.screens["DPS_Server"][0].get("resolution"), "1920,1080")
-		self.load("default_FHD")
+		self.assertEqual(self.screens["DPS_About"][0].get("resolution"), "1280,720")
+		self.loader.load(path, "FHD", "FHD")
 		self.assertIsNone(self.screens["DPS_Server"][0].get("resolution"))
 
 	def testTheTextsAreTranslated(self):

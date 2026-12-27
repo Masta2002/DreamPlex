@@ -160,13 +160,11 @@ class TestTheSkin(unittest.TestCase):
 
 	def testTheBoxChangedItsResolution(self):
 		"""openATV does that without a restart: the same skin again, in the new size"""
-		with mock.patch.object(DP_Environment.skinScaler, "getFiles", lambda files, resolution: (f"{files[0]}.{resolution}", files[1])):
-			self.choose("default")
-			count = len(self.loadedFiles)
-			self.resolution = "WQHD"
-			self.choose("default")
+		self.choose("default")
+		count = len(self.loadedFiles)
+		self.resolution = "WQHD"
+		self.choose("default")
 		self.assertEqual(len(self.loadedFiles), count + 1)
-		self.assertTrue(self.loadedFiles[-1].endswith(".WQHD"))
 
 	def testTheSkinsOfThePlugin(self):
 		"""no picture is missing in the skins of the package"""
@@ -174,7 +172,7 @@ class TestTheSkin(unittest.TestCase):
 			for fileName in ("skin.xml", "params"):
 				with open(os.path.join(SKINS, name, fileName), encoding="utf-8") as handle:
 					text = handle.read()
-				for path in set(re.findall(r'/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/([^",]+\.(?:png|jpg|ttf))', text)):
+				for path in set(re.findall(r'/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/([^",:]+\.(?:png|jpg|svg|ttf))', text)):
 					self.assertTrue(os.path.exists(os.path.join(SKINS, "..", path)), f"{name}/{fileName}: {path}")
 
 

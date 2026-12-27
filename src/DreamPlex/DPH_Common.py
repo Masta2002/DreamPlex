@@ -735,6 +735,21 @@ def loadSkinParams():
 		skinNormalColor = str(skinParams.get('normal'))
 
 
+def getSkinScale():
+	"""@return: how much larger the picture of the box is than the one the skin was made for"""
+	widths = {"HD": 1280, "FHD": 1920, "WQHD": 2560}
+	return widths[getBoxResolution()] / widths[skinResolution] if skinResolution in widths else 1
+
+
+def scaleSkinParams(params):
+	"""Sizes and places in the params of a skin. Those in its screens are scaled by enigma2, see DP_SkinLoader.py."""
+	scale = getSkinScale()
+	for element in params.iter() if scale != 1 else ():
+		for name, value in element.items():
+			if name.lower().endswith(("height", "width", "coord")) and value.lstrip("-").isdigit():
+				element.set(name, str(round(int(value) * scale)))
+
+
 def checkDirectory(directory):
 	"""
 	checks if dir exists. if not it is added
@@ -1013,7 +1028,7 @@ def loadPicture(filename):
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
 	elif filename.endswith(".svg"):
-		ptr = loadSVG(filename)
+		ptr = loadSVG(filename, 1, 0, 0, getSkinScale())
 	printl2(f"filename: {filename}", "DPH_Common::loadPicture", "D")
 	return ptr
 

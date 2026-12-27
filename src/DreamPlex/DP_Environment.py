@@ -31,9 +31,8 @@ from . import _, __version__
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
 from .DP_MenuEntries import Plugin, registerPlugin
 from .DP_SkinLoader import skinLoader
-from .DP_SkinScaler import skinScaler
 from .DP_ViewFactory import getAllViews, getMissingSetting
-from .DPH_Common import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
+from .DPH_Common import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts, scaleSkinParams
 from .DPH_Singleton import Singleton
 
 
@@ -119,7 +118,7 @@ class Environment:
 			folder = join(resolveFilename(SCOPE_SKIN), name[1:])
 			params = join(folder, "skin_dreamplex_params.xml")
 			return join(folder, "skin_dreamplex.xml"), params if isfile(params) else self.getSkinFiles("default")[1]
-		# without an own version for the resolution of the box the FHD one, skinScaler scales it
+		# without an own version for the resolution of the box the FHD one, enigma2 scales it
 		versions = [f"{name}_{getBoxResolution()}", f"{name}_FHD", name]
 		folders = [join(x, y) for y in versions for x in (config.plugins.dreamplex.skinfolderpath.value, skins)]
 		folder = next((x for x in folders if isdir(x)), join(skins, name))
@@ -155,15 +154,17 @@ class Environment:
 			if problem is not None:
 				printl(f"skin {name} cannot be used: {problem}", self, "W")
 				self.skinProblem = _("The DreamPlex skin '%s' cannot be used, the default skin is shown instead.") % name + f"\n\n{problem}"
-			files = skinScaler.getFiles(source if problem is None else self.getSkinFiles("default"), getBoxResolution())
+			files = source if problem is None else self.getSkinFiles("default")
 			self.useSkin(files)
 			skinLoader.load(files[0], getSkinResolution(), getBoxResolution())
 			registerPlexFonts()
 			self.loadedSkin = wanted if problem is None else None
 
 	def useSkin(self, files):
-		Singleton().getSkinParamsInstance(ElementTree.parse(files[1]))
+		params = ElementTree.parse(files[1])
+		Singleton().getSkinParamsInstance(params)
 		loadSkinParams()
+		scaleSkinParams(params)
 
 	def initViewChoices(self):
 		for name, viewType in (("defaultMovieView", "movies"), ("defaultShowView", "shows"), ("defaultMusicView", "music"), ("defaultMixedView", "mixed")):

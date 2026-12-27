@@ -43,7 +43,7 @@ V 3.0
 * the log says how long the server, a page and the start of a title took, with which player, and where an error came from
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
 * display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
-* every skin fits HD, FHD and WQHD: it is in the package once and scaled when it is loaded, simple pictures are SVG
+* every skin fits HD, FHD and WQHD: it is in the package once, enigma2 scales it, simple pictures are SVG
 * readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
 * player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)
