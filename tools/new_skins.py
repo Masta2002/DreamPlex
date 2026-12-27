@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the FHD versions of the skins Carousel, Glass, Plexi, Blockbuster and BlackDon from the default one.
+"""Makes the FHD versions of the skins Carousel, Glass, Plexi, Blockbuster, BlackDon, BlueLine and Elegance from the default one.
 
 Carousel: the two menus of the skin in the pull request of discovery81 (GPL),
 	a list on the left and a banner with suggestions; the rest is the default.
@@ -12,6 +12,10 @@ Blockbuster: after the skin of IamWar (R8.5, 2015, HD): wallpaper, the list in
 	the ones of the original were from films.
 BlackDon: after the skin of DonDavici (2013, HD): black and orange, film strip,
 	the picture of the title in a frame. The pictures are drawn here as well.
+BlueLine: the layout of Slyk Q by KiddaC (2019) with its faint backdrop, and the
+	blue ground with the yellow bar of skyNEW by Chabs. All pictures are drawn here.
+Elegance: after the skin of Typhoon (2018, HD): black with light blue, thin
+	lines, thin bars for the keys. All pictures are drawn here.
 
 Run it after a change of default_FHD, and make_skins.py after it.
 """
@@ -22,7 +26,7 @@ from re import DOTALL, compile as reCompile, sub
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from make_shapes import drawBar, fillBar
+from make_shapes import drawBar, fillBar, gradient, toHex, write as writePicture
 
 SKINS = join(dirname(dirname(__file__)), "src", "DreamPlex", "skins")
 BOX = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins"
@@ -244,6 +248,9 @@ class Glass:
 	def getPlayer(self):
 		gauge = """    <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="playbackTime" render="PositionGauge" position="280,958" size="1570,16" zPosition="5" transparent="1">
+      <convert type="ServicePosition">Gauge</convert>
     </widget>"""
 		times = "\n".join(f"""    <widget source="playbackTime" render="Label" position="{x},980" size="240,44" zPosition="4" font="OpenSans; 30" halign="{align}" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">{kind}</convert>
@@ -322,6 +329,24 @@ class Glass:
 	def drawBars(self, folder, accent):
 		for name, size in (("focus_list", (628, 60)), ("focus_settings", (1840, 40))):
 			drawBar(join(folder, f"{name}.svg"), size, accent, self.BAR)
+
+	def drawSymbol(self, name, color):
+		"""The symbol of the default skin in white, with a light in its colour behind it."""
+		source = Image.open(join(SKINS, "default_FHD", "picons", f"{name}.png")).convert("RGB")
+		red, green, blue = source.split()
+		mask = Image.new("L", (480, 480), 0)
+		shape = Image.eval(red, lambda x: 255 if x > 120 else max(0, (x - 60) * 4))
+		mask.paste(shape.crop((14, 14, 336, 336)), (79, 79))
+		glow = Image.new("L", (480, 480), 0)
+		ImageDraw.Draw(glow).ellipse((90, 90, 390, 390), fill=190)
+		glow = glow.filter(ImageFilter.GaussianBlur(38))
+		# own palette, the ones of Pillow leave rings: 192 steps of the light, 64 from there to white
+		symbol = Image.composite(mask.point(lambda x: 192 + x // 4), glow.point(lambda x: x * 191 // 255), mask.point(lambda x: 255 if x > 3 else 0))
+		palette = [color + (x * 255 // 191,) for x in range(192)]
+		palette += [tuple(under + (240 - under) * x // 63 for under in color) + (190 + 65 * x // 63,) for x in range(64)]
+		symbol = Image.frombytes("P", symbol.size, symbol.tobytes())
+		symbol.putpalette(b"".join(bytes(x) for x in palette), "RGBA")
+		return symbol
 
 	def drawPictures(self):
 		"""@return: names of the pictures that take the place of those of the default skin"""
@@ -540,24 +565,6 @@ class Blockbuster(Glass):
 			draw.line(points, fill=color, width=2)
 		light = small.filter(ImageFilter.GaussianBlur(9))
 		return Image.blend(light, small.filter(ImageFilter.GaussianBlur(1.2)), 0.3).resize((1477, 1080), Image.BICUBIC)
-
-	def drawSymbol(self, name, color):
-		"""The symbol of the default skin in white, with a light in its colour behind it."""
-		source = Image.open(join(SKINS, "default_FHD", "picons", f"{name}.png")).convert("RGB")
-		red, green, blue = source.split()
-		mask = Image.new("L", (480, 480), 0)
-		shape = Image.eval(red, lambda x: 255 if x > 120 else max(0, (x - 60) * 4))
-		mask.paste(shape.crop((14, 14, 336, 336)), (79, 79))
-		glow = Image.new("L", (480, 480), 0)
-		ImageDraw.Draw(glow).ellipse((90, 90, 390, 390), fill=190)
-		glow = glow.filter(ImageFilter.GaussianBlur(38))
-		# own palette, the ones of Pillow leave rings: 192 steps of the light, 64 from there to white
-		symbol = Image.composite(mask.point(lambda x: 192 + x // 4), glow.point(lambda x: x * 191 // 255), mask.point(lambda x: 255 if x > 3 else 0))
-		palette = [color + (x * 255 // 191,) for x in range(192)]
-		palette += [tuple(under + (240 - under) * x // 63 for under in color) + (190 + 65 * x // 63,) for x in range(64)]
-		symbol = Image.frombytes("P", symbol.size, symbol.tobytes())
-		symbol.putpalette(b"".join(bytes(x) for x in palette), "RGBA")
-		return symbol
 
 	def drawBars(self, folder, accent):
 		for name, size in (("focus_list", (520, 50)), ("focus_settings", (1840, 40)), ("focus_menu", (438, 100)), ("focus_server", (438, 64))):
@@ -842,9 +849,213 @@ class BlackDon(Glass):
 			drawn.save(join(folder, f"{name}.png"), optimize=True)
 
 
+class BlueLine(Glass):
+	NAME = "BlueLine_FHD"
+	PANEL, LINE, ACCENT, SELECTED = "#28062048", "#002c62a8", "#00ffc400", "#1b62b5"
+	TITLE, LABEL = "bernstein", "#008fc0f5"
+	TAG = LABEL
+	BAR = (10, 40, 84)
+	LIST = (358, 537), 14, (1920, 1080)
+	BACKDROP = (274, 411), 15, (1920, 1080)
+	WINDOW = 358, 202  # live TV beside the list, also the videos made of the backdrops
+	SYMBOL = (70, 150, 240)
+
+	def getClock(self):
+		return [clock("Default", (1770, 12, 126, 62), 44, "foreground", "right"), clock("Format:%A, %d. %B", (1330, 12, 420, 62), 24, self.LABEL, "right")]
+
+	def getHead(self, height):
+		title = '    <widget source="Title" render="Label" position="40,12" size="1100,62" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'
+		return [picture(f"{self.images}/head.svg", (0, 0, 1920, 86), "", 0), title] + self.getClock()
+
+	def getKeys(self):
+		keys = [picture(f"{self.images}/keys.svg", (0, 1016, 1920, 64), "", 0)]
+		for x, width, color in ((40, 430, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 460, "blue")):
+			keys += [element(f"btn_{color}", (x, 1029, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 40, 1029, width - 40, 40), 24, "foreground", 'halign="left" valign="center" noWrap="1"', 6)]
+		return keys + [label(f"L{x}", (1806 + x * 20, 1036, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+
+	def getMenu(self, entries, rows):
+		ground = picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)
+		symbols = [menuPicture(f"{self.images}/{name}.png", kind, (1070, 176, 480, 480)) for name, kind in entries]
+		return [ground] + self.getHead(0) + [picture(f"{self.images}/column.svg", (0, 86, 700, 994), "", -2)] + rows + symbols
+
+	def getMenus(self):
+		selection = f"{self.images}/focus_list.svg"
+		main = self.getMenu(ENTRIES_MAIN, [listbox("menu", (36, 126, 628, 900), 60, 33, row(628, 60), selection, 'enableWrapAround="1"')])
+		server = self.getMenu(ENTRIES_SERVER, [listbox("menu", (36, 126, 628, 795), 53, 29, row(628, 53), selection)] + user(52, 948))
+		server += [element("heroBack", (720, 690, 1170, 360), f'zPosition="0" backgroundColor="{self.PANEL}"')] + getHero(736, 706, 1134, self.ACCENT)
+		return main, server
+
+	def getLines(self, box, step):
+		"""A thin line below each row of the list."""
+		x, y, width, height = box
+		return [area((x, y + z - 1, width, 1), self.LINE, 1) for z in range(step, height + 1, step)]
+
+	def getBlock(self, old, rows, poster, title, text, facts, symbols, counts):
+		"""
+		What both views have.
+		@param rows: the box of the list and the height of a row
+		@param title: left, top, width, below it the tag and the stars
+		@param facts: the left edges of the columns, the top, the width of each, the height of a line, how many are in one
+		@param symbols: left, top and the gap between them, for resolution, sound, codec, aspect, rated
+		@param counts: left, top, width of the line with total and page
+		"""
+		icons = f"{DEFAULT}/icons"
+		(left, top, wide, high), step = rows
+		body = [listbox("listview", (left, top, wide, high), step, 28, f"MultiContentEntryText(pos = (54, 0), size = ({wide - 70}, {step}), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0), MultiContentEntryPixmapAlphaTest(pos = (16, {(step - 24) // 2}), size = (24, 24), png = 3)", f"{self.images}/focus_view.svg")]
+		body.append(element("poster", poster, 'zPosition="50" alphatest="blend" transparent="1"'))
+		body.append(element("threeD", (poster[0], poster[1], 54, 36), 'zPosition="51" font="OpenSans; 26" halign="center" valign="center" foregroundColor="#00ffffff" backgroundColor="#00c04000"'))
+		body.append(element("casePic", (poster[0], 1176, 240, 292), 'zPosition="49" alphatest="blend"'))
+		x, y, width = title
+		body.append(label("title", (x, y, width, 54), 36, self.TITLE, 'halign="left" valign="center" noWrap="1"'))
+		body.append(label("tag", (x, y + 54, width - 160, 32), 22, self.TAG, 'halign="left" valign="center" noWrap="1"'))
+		body.append(picture(f"{icons}/five_stars_dark.svg", (x + width - 141, y + 56, 141, 29), 'alphatest="blend" transparent="1"', 8))
+		body.append(element("rating_stars", (x + width - 141, y + 56, 141, 29), f'zPosition="9" transparent="1" orientation="orHorizontal" pixmap="{icons}/five_stars_bright.svg"'))
+		place, line, gap = symbols
+		for name, broad, tall in (("resolution", 102, 38), ("sound", 80, 38), ("codec", 100, 48), ("aspect", 64, 48), ("rated", 64, 64)):
+			pixmaps = reCompile(rf'<widget name="{name}"[^>]*pixmaps="([^"]*)"').search(old)[1]
+			body.append(element(name, (place, line + (64 - tall) // 2, broad, tall), f'zPosition="49" transparent="1" alphatest="blend" pixmaps="{pixmaps}"'))
+			place += broad + gap
+		# those of a film and those of a show share the lines, one of them is hidden
+		columns, first, broad, tall, count = facts
+		size = tall * 2 // 3
+		lines = (("year",), ("genre",), ("writer",), ("director", "grandparentTitle"), ("cast", "childCount"), ("duration",), ("studio",), ("subtitles", "viewedLeafCount"), ("audio", "unviewedLeafCount"), ("leafCount",), ("info",))
+		for index, names in enumerate(lines):
+			place, line = columns[index // count], first + index % count * tall
+			for name in names:
+				if name == "grandparentTitle":
+					body.append(label(name, (place, line, broad, tall), size, "bernstein", 'halign="left" noWrap="1"'))
+				else:
+					body.append(label(f"{name}Label", (place, line, 140, tall), size, self.LABEL, 'halign="left" noWrap="1"'))
+					body.append(label(name, (place + 146, line, broad - 146, tall), size, "foreground", 'halign="left" noWrap="1"'))
+		body.append(label("shortDescription", text, 24, "foreground", 'halign="left"', 10))
+		half = text[2] // 2
+		for index, name in enumerate(("videoCodec", "bitrate", "videoFrameRate", "audioChannels", "aspectRatio", "videoResolution", "audioCodec", "file")):
+			place, line = text[0] + index // 4 * half, text[1] + index % 4 * 38
+			body.append(label(f"{name}Label", (place, line, 170, 34), 20, self.LABEL, 'halign="left" noWrap="1"', 9))
+			body.append(label(name, (place + 172, line, half - 180, 34), 20, "foreground", 'halign="left" noWrap="1"', 9))
+		x, y, width = counts
+		for name, begin, broad, align in (("totalLabel", 0, 110, "left"), ("total", 114, 80, "left"), ("paginationLabel", width - 220, 110, "right"), ("pagination", width - 100, 100, "left")):
+			body.append(label(name, (x + begin, y, broad, 34), 22, self.LABEL if name.endswith("Label") else "foreground", f'halign="{align}" valign="center"', 7))
+		body.append('    <widget name="number_key_popup" position="center,center" size="75,80" zPosition="51" font="OpenSans;70" foregroundColor="bernstein" transparent="1" />')
+		return body + self.getKeys()
+
+	def getPictures(self, window=None, backdrop=(0, 0, 1920, 1080)):
+		"""@param window: the box for the live picture, if it is not the one of the backdrop"""
+		x, y, width, height = window or backdrop
+		return [element("backdrop", backdrop, 'zPosition="-3" backgroundColor="background40"')] + [f'    <widget name="{name}" position="{x},{y}" size="{width},{height}" zPosition="{layer}" backgroundColor="background-pig" />' for name, layer in (("stillPicture", -30), ("miniTv", 3 if window else -4))]
+
+	def getViews(self, old):
+		window = (31, 111) + self.WINDOW
+		channel = """    <widget source="session.CurrentService" render="Label" position="30,318" size="360,36" zPosition="4" font="OpenSans; 22" halign="center" valign="center" noWrap="1" foregroundColor="grey" backgroundColor="background" transparent="1">
+      <convert type="ServiceName">Name</convert>
+    </widget>"""
+		large = [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -5), picture(f"{self.images}/veil.svg", (0, 0, 1920, 1080), layer=-2)] + self.getHead(0)
+		large += [picture(f"{self.images}/window.svg", window, "", 1), channel] + frame((29, 109, 362, 206), self.LINE) + frame((29, 365, 362, 541), self.LINE)
+		rows = (430, 250, 790, 728)
+		large += self.getLines(rows, 52) + self.getBlock(old, (rows, 52), (31, 367, 358, 537), (430, 96, 790), (1270, 700, 620, 290), ((1270,), 190, 620, 44, 11), (1270, 100, 40), (430, 204, 790)) + self.getPictures(window)
+		small = [picture(f"{self.images}/column.svg", (0, 86, 700, 930), "", -1)] + self.getHead(0)
+		rows = (24, 144, 652, 850)
+		small += self.getLines(rows, 50) + [picture(f"{self.images}/panel.svg", (724, 560, 1172, 440), layer=-1), picture(f"{self.images}/strip.svg", (1256, 94, 640, 84), layer=-1)]
+		small += frame((740, 575, 278, 415), self.ACCENT)
+		small += self.getBlock(old, (rows, 50), (742, 577, 274, 411), (1040, 568, 836), (1040, 850, 836, 146), ((1040, 1466), 658, 410, 32, 6), (1316, 104, 28), (36, 100, 628)) + self.getPictures()
+		return "\n".join(large), "\n".join(small)
+
+	def setSizes(self, view, poster, rows, backdrop):
+		view = Glass.setSizes(self, view, poster, rows, backdrop)
+		if poster == self.LIST[0]:
+			view = reCompile(r'backdropVideoHeight="\d+" backdropVideoWidth="\d+"').sub(f'backdropVideoHeight="{self.WINDOW[1]}" backdropVideoWidth="{self.WINDOW[0]}"', view)
+		return view
+
+	def finish(self, content):
+		"""Dark letters on the yellow bar."""
+		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="#00081c3c"') if "selectionPixmap" in x else x for x in content.split("\n"))
+		return content.replace("IamWar; based on default", "after Chabs and KiddaC; based on default")
+
+	def drawGround(self):
+		ground = Image.new("RGB", (192, 108))
+		for y in range(108):
+			for x in range(192):
+				light = max(0, 1 - ((x / 191 - 0.62) ** 2 * 1.4 + (y / 107 - 0.35) ** 2 * 2) ** 0.5)
+				ground.putpixel((x, y), tuple(int(low + (high - low) * light) for low, high in zip((4, 18, 44), (16, 92, 178))))
+		ground = ground.resize((1920, 1080), Image.BICUBIC)
+		ImageDraw.Draw(ground).rectangle((0, 0, 1919, 55), fill=(7, 34, 74))
+		return ground
+
+	def drawBars(self, folder, accent):
+		for name, size in (("focus_list", (628, 60)), ("focus_view", (790, 52)), ("focus_settings", (1840, 40))):
+			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)"/>' % size, gradient("a", (0, 0, 0, size[1]), (0, "#ffd84a"), (1, "#f2ae00")))
+		for name, size, top, end, clear in (("head", (1920, 86), "#0f4a94", "#07295a", 1), ("keys", (1920, 64), "#1a5fb4", "#0f4488", 1), ("column", (700, 994), "#0a3673", "#051c40", 1), ("window", self.WINDOW, "#0d3f82", "#06214a", 1), ("veil", (1920, 1080), "#0b4596", "#041c42", 0.84), ("panel", (1172, 440), "#0a3673", "#051c40", 0.88), ("strip", (640, 84), "#0a3673", "#051c40", 0.7)):
+			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)" fill-opacity="%s"/>' % (*size, clear), gradient("a", (0, 0, 0, size[1]), (0, top), (1, end)))
+		for name in sorted({x for x, y in ENTRIES_MAIN + ENTRIES_SERVER}):
+			self.drawSymbol(name, self.SYMBOL).save(join(folder, f"{name}.png"), optimize=True)
+
+
+class Elegance(BlueLine):
+	NAME = "Elegance_FHD"
+	PANEL, LINE, ACCENT, SELECTED = "#40000000", "#00303438", "#0000b6fc", "#005a7d"
+	TITLE, LABEL, TAG = "foreground", "bernstein", "#00a0a0a0"
+	BAR = (0, 0, 0)
+	LIST = (274, 411), 12, (1110, 624)
+	BACKDROP = (358, 537), 16, (1920, 1080)
+	SYMBOL = (0, 120, 170)
+
+	def getClock(self):
+		return [clock("Default", (1770, 14, 120, 54), 38, "foreground", "right"), clock("Format:%A, %d. %B", (1330, 14, 420, 54), 23, "grey", "right")]
+
+	def getHead(self, height):
+		title = '    <widget source="Title" render="Label" position="48,14" size="1100,54" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'
+		return [title, area((48, 74, 1842, 1), self.ACCENT, 1)] + self.getClock()
+
+	def getKeys(self):
+		keys = []
+		for x, width, color in ((48, 430, "red"), (490, 410, "green"), (920, 410, "yellow"), (1350, 460, "blue")):
+			keys += [element(f"btn_{color}", (x, 1031, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 24, 1031, width - 24, 40), 24, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
+		return keys + [label(f"L{x}", (1806 + x * 20, 1038, 20, 28), 18, "grey", 'halign="center"', 10) for x in (1, 2, 3, 4)]
+
+	def getMenu(self, entries, rows):
+		symbols = [menuPicture(f"{self.images}/{name}.png", kind, (1070, 150, 480, 480)) for name, kind in entries]
+		return [area((0, 0, 1920, 1080), "#00000000", -3)] + self.getHead(0) + [area((700, 110, 1, 930), self.LINE, 1)] + rows + symbols
+
+	def getViews(self, old):
+		rows, picture169 = (48, 142, 700, 600), (780, 90) + self.LIST[2]
+		large = [area((0, 0, 1920, 1080), "#00000000", -40)] + self.getHead(0) + self.getLines(rows, 50)
+		large += self.getBlock(old, (rows, 50), (810, 590, 274, 411), (1110, 722, 780), (48, 770, 700, 240), ((1110, 1510), 822, 380, 32, 6), (1400, 640, 20), (48, 98, 700)) + self.getPictures(None, picture169)
+		small = [picture(f"{self.images}/{name}.svg", box, layer=-1) for name, box in (("column", (0, 0, 728, 1080)), ("panel", (728, 495, 1192, 585)), ("strip", (728, 0, 1192, 168)))]
+		small.append('    <widget source="Title" render="Label" position="48,14" size="640,54" zPosition="4" font="OpenSans; 32" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />')
+		small.append(area((48, 74, 640, 1), self.ACCENT, 1))
+		small += self.getClock() + self.getBlock(old, ((16, 142, 690, 864), 54), (740, 470, 358, 537), (1120, 510, 770), (1120, 830, 770, 180), ((1120, 1512), 610, 378, 34, 6), (1290, 90, 24), (48, 98, 640)) + self.getPictures()
+		return "\n".join(large), "\n".join(small).replace("focus_view", "focus_drop")
+
+	def setSizes(self, view, poster, rows, backdrop):
+		return Glass.setSizes(self, view, poster, rows, backdrop)
+
+	def finish(self, content):
+		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="bernstein"') if "selectionPixmap" in x else x for x in content.split("\n"))
+		return content.replace(f"{DEFAULT}/buttons/", f"{self.images}/").replace("IamWar; based on default", "after Typhoon; based on default")
+
+	def drawGround(self):
+		ground = Image.new("RGB", (1920, 1080), (0, 0, 0))
+		ImageDraw.Draw(ground).rectangle((40, 60, 1879, 60), fill=(0, 182, 252))
+		return ground
+
+	def drawBars(self, folder, accent):
+		"""Only a thin line in front of the selected row, and thin bars for the keys."""
+		for name, size in (("focus_list", (628, 60)), ("focus_view", (700, 54)), ("focus_settings", (1840, 40))):
+			writePicture(join(folder, f"{name}.svg"), size, '<rect width="%d" height="%d" fill="url(#a)"/>' % size + f'<rect width="4" height="{size[1]}" fill="{toHex(accent)}"/>', gradient("a", (0, 0, size[0], 0), (0, "#06303f"), (1, "#000000")))
+		writePicture(join(folder, "focus_drop.svg"), (690, 54), f'<rect width="690" height="54" fill="#06303f"/><rect width="4" height="54" fill="{toHex(accent)}"/>')
+		for name, size, clear in (("column", (728, 1080), 0.68), ("panel", (1192, 585), 0.68), ("strip", (1192, 168), 0.5)):
+			writePicture(join(folder, f"{name}.svg"), size, f'<rect width="{size[0]}" height="{size[1]}" fill-opacity="{clear}"/>')
+		for name, color in (("red", "#e81600"), ("green", "#60e200"), ("yellow", "#e2dd00"), ("blue", "#0082e2")):
+			writePicture(join(folder, f"btn_{name}.svg"), (30, 40), f'<rect x="4" y="5" width="6" height="30" fill="{color}"/>')
+		for name in sorted({x for x, y in ENTRIES_MAIN + ENTRIES_SERVER}):
+			self.drawSymbol(name, self.SYMBOL).save(join(folder, f"{name}.png"), optimize=True)
+
+
 if __name__ == "__main__":
 	Carousel().make()
 	Glass().make()
 	Plexi().make()
 	Blockbuster().make()
 	BlackDon().make()
+	BlueLine().make()
+	Elegance().make()

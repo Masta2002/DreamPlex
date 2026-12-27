@@ -538,7 +538,7 @@
     <widget name="endingTime" zPosition="10" position="1420,803" transparent="1" size="500,42" valign="top" halign="right" font="OpenSans; 34" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
     <widget name="shortDescription" zPosition="99" halign="left" position="215,890" size="1710,170" font="OpenSans; 30" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/back_progress.png" position="210,850" size="1700,1" zPosition="3" transparent="1" />
-    <widget source="playbackTime" render="PositionGauge" position="210,850" size="1700,1" zPosition="3" transparent="1">
+    <widget source="playbackTime" render="PositionGauge" position="210,845" size="1700,12" zPosition="5" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
     </widget>
     <widget source="playbackTime" render="Progress" position="210,848" size="1700,6" backgroundColor="background40" zPosition="4" transparent="1">
@@ -566,7 +566,7 @@
     <widget name="endingTime" zPosition="10" position="1420,803" transparent="1" size="500,42" valign="top" halign="right" font="OpenSans; 34" foregroundColor="bernstein" backgroundColor="background40" noWrap="1" />
     <widget name="shortDescription" zPosition="99" halign="left" position="215,890" size="1710,170" font="OpenSans; 30" foregroundColor="foreground" backgroundColor="background40" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/back_progress.png" position="210,850" size="1700,1" zPosition="3" transparent="1" />
-    <widget source="playbackTime" render="PositionGauge" position="210,850" size="1700,1" zPosition="3" transparent="1">
+    <widget source="playbackTime" render="PositionGauge" position="210,845" size="1700,12" zPosition="5" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
     </widget>
     <widget source="playbackTime" render="Progress" position="210,848" size="1700,6" backgroundColor="background40" zPosition="4" transparent="1">

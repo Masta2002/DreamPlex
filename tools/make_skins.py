@@ -33,7 +33,7 @@ ICONS = (
 	("audio-pcm", "audio-aac", "audio-flac", "PCM"),
 	("aspect-2.20", "aspect-2.35", "aspect-2.35", "2.20"),
 )
-MADE = ("BlackDon", "Blockbuster", "Carousel", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
+MADE = ("BlackDon", "Blockbuster", "BlueLine", "Carousel", "Elegance", "Glass", "Plex_Experience", "Plexi", "YouPlex-Blue", "YouPlex-Green", "YouPlex-Purple", "YouPlex-Red")
 
 
 class SkinMaker:

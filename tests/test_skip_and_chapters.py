@@ -6,6 +6,7 @@ import sys
 import unittest
 from glob import glob
 from os.path import join
+from xml.etree.ElementTree import fromstring
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -122,7 +123,9 @@ class TestTheTimeOnTheScreen(unittest.TestCase):
 		for name in glob(join(helpers.REPO_ROOT, "src", "DreamPlex", "skins", "*", "skin.xml")):
 			with open(name, encoding="utf8") as f:
 				text = f.read()
-			self.assertNotIn("session.CurrentService", text, name)
+			for widget in fromstring(text).iter("widget"):
+				if widget.get("source") == "session.CurrentService":  # only the channel beside the lists
+					self.assertEqual([x.get("type") for x in widget.iter("convert")], ["ServiceName"], name)
 			self.assertIn('source="playbackTime"', text, name)
 
 

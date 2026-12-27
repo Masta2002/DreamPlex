@@ -12,6 +12,7 @@ V 3.0
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server
 * the skin Glass: clear panels above the picture, list on the left, large posters, also with the banner
 * the skins Plexi and BlackDon (after the ones by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
+* new skins BlueLine (after Slyk Q by KiddaC and skyNEW by Chabs) and Elegance (after the one by Typhoon)
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)
@@ -47,8 +48,9 @@ V 3.0
 * number of watched episodes in the lists of shows, the setting had no effect before
 * texts of the skins can be translated
 * pictures a third smaller, unused ones removed
+* fonts Roboto 3.016 and Open Sans 3.003 instead of the ones of 2011
 * new translations: Italian, Polish, Finnish, Dutch; German complete, Danish of 2015 restored
-* the player shows the right time in a pause and while the server converts, with chapter marks in the bar
+* the player shows the right time in a pause and while the server converts, chapter marks can be seen in the bar
 * a stop shortly after resuming a converted title no longer loses the resume point
 
 V 2.3.2 to 2.3.28 (2026-07-14 to 2026-12-21)

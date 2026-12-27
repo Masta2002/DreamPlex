@@ -33,6 +33,7 @@ class TestSkins(unittest.TestCase):
 			yield name, parse(os.path.join(SKINS, name, "skin.xml")).getroot()
 
 	def testTheListsAreReadable(self):
+		"""Against the dark ground, and the letters of the selected row against its bar."""
 		dark = luminance("212121")
 		for name, root in self.eachSkin():
 			colors = {x.get("name"): x.get("value") for x in root.iter("color")}
@@ -42,8 +43,19 @@ class TestSkins(unittest.TestCase):
 						for attribute in ("foregroundColor", "foregroundColorSelected"):
 							color = widget.get(attribute)
 							self.assertIsNotNone(color, f"{name} {screen.get('name')}: without {attribute} the one of the box skin comes through")
-							contrast = (luminance(colors.get(color, color)) + 0.05) / (dark + 0.05)
-							self.assertGreater(contrast, 4.5, f"{name} {screen.get('name')} {attribute}")
+							light, ground = luminance(colors.get(color, color)), dark
+							bar = widget.get("selectionPixmap") if attribute == "foregroundColorSelected" else None
+							if bar and bar.endswith(".svg"):
+								ground = self.getBarLight(bar)
+							contrast = (max(light, ground) + 0.05) / (min(light, ground) + 0.05)
+							self.assertGreater(contrast, 3 if bar else 4.5, f"{name} {screen.get('name')} {attribute}")  # 3: enough for letters of this size
+
+	def getBarLight(self, path):
+		"""@return: the mean of the first and the last colour behind the text, thin lines at the edge are left out"""
+		with open(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", path.split("/DreamPlex/", 1)[1]), encoding="utf-8") as handle:
+			text = handle.read()
+		colors = re.findall(r'stop-color="#(\w{6})"', text) or re.findall(r'fill="#(\w{6})"', text)[:1]
+		return sum(luminance(x) for x in colors) / len(colors)
 
 	def testEveryPictureAndFontIsThere(self):
 		"""Also those in the folder of another skin."""

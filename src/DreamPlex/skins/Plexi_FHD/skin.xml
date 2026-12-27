@@ -529,6 +529,9 @@
     <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
+    <widget source="playbackTime" render="PositionGauge" position="280,958" size="1570,16" zPosition="5" transparent="1">
+      <convert type="ServicePosition">Gauge</convert>
+    </widget>
     <widget source="playbackTime" render="Label" position="280,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
@@ -560,6 +563,9 @@
     <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="PlexiLight; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />
     <widget source="playbackTime" render="Progress" position="280,962" size="1570,8" zPosition="4" foregroundColor="bernstein" backgroundColor="background40" transparent="1">
       <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="playbackTime" render="PositionGauge" position="280,958" size="1570,16" zPosition="5" transparent="1">
+      <convert type="ServicePosition">Gauge</convert>
     </widget>
     <widget source="playbackTime" render="Label" position="280,980" size="240,44" zPosition="4" font="PlexiLight; 30" halign="left" valign="center" foregroundColor="foreground" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">Position</convert>
