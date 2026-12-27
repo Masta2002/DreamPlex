@@ -407,7 +407,7 @@ class TestTheSkins(unittest.TestCase):
 		return made.buildSkin()
 
 	def test_every_place_is_on_the_screen_and_none_on_another(self):
-		for screen in (wall.DPS_PosterWall, wall.DPS_CoverWall, wall.DPS_TitleDetails):
+		for screen in (wall.DPS_PosterWall, wall.DPS_CoverWall, wall.DPS_StageWall, wall.DPS_TitleDetails):
 			root = ElementTree.fromstring(self.getSkin(screen))
 			boxes = []
 			for widget in root:

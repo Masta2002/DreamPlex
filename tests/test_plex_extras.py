@@ -318,6 +318,26 @@ class TestTheCovers(_Case):
 			screen.press("blue")
 			self.assertEqual(screen.answer, ((1,),))
 
+	def test_the_ground_has_the_colours_of_the_picture(self):
+		from xml.etree import ElementTree
+		first = video("1", "A").replace("</Video>", '<UltraBlurColors topLeft="ff8040" topRight="102030" bottomRight="wrong" bottomLeft="000000"/></Video>')
+		self.assertIn("UltraBlur", first)
+		self.server.add_xml("/library/sections/1/all", container(first, video("2", "B")))
+		with mock.patch.object(wall, "eTimer"):
+			screen = self.open(wall.DPS_StageWall, "movies", lambda: self.load("/library/sections/1/all"))
+			self.assertEqual((screen.skinName, screen.places), (["DPS_StageWall"], 8))
+			colors = wall.shade.getColors(screen.entries[0][1])
+			self.assertEqual(colors, ["#542a15", "#102030", "#000000", "#0d1219"], "the brightest is made dark, the wrong one is the default")
+			ElementTree.fromstring(wall.shade.getSvg(screen.entries[0][1], 640, 315))
+			shown = []
+			screen.showShade = shown.append
+			screen.loadBackdrop()
+			screen.showBackdrop("backdrop", "picture")
+			self.assertTrue(screen["backdrop"].visible)
+			self.assertIs(shown[0], screen.entries[0][1])
+			screen.press("right")
+			self.assertTrue(screen["backdrop"].visible, "until the next one is there")
+
 
 if __name__ == "__main__":
 	unittest.main()

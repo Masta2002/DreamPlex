@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:39+0100\n"
+"POT-Creation-Date: 2026-12-27 02:07+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -930,6 +930,9 @@ msgid "It is not on the watchlist any more."
 msgstr ""
 
 msgid "It is on the watchlist now."
+msgstr ""
+
+msgid "Large picture with covers"
 msgstr ""
 
 msgid "Larger text leaves less room for the picture."

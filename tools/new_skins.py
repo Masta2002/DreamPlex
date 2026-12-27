@@ -18,6 +18,8 @@ Elegance: after the skin of Typhoon (2018, HD): black with light blue, thin
 	lines, thin bars for the keys. All pictures are drawn here.
 Modern: the look of the player skins "modern" and "modern_small" of E2iPlayer:
 	dark panels with round corners, blue, symbols of lines.
+Stream: like the apps for televisions: a floating column with a white bar for
+	what is selected, the picture in the upper right corner fades into the ground.
 
 Run it after a change of default_FHD, and make_skins.py after it.
 """
@@ -1175,6 +1177,99 @@ class Modern(BlueLine):
 		self.drawSigns(folder)
 
 
+class Stream(Modern):
+	NAME = "Stream_FHD"
+	PANEL, LINE, ACCENT, SELECTED = "#000d1219", "#00323c4a", "#00e5a00d", "#5b6675"
+	TITLE, LABEL, TAG = "foreground", "#009aa7b8", "#00b9c3d0"
+	BAR = (6, 11, 20)
+	GROUND, SURFACE = "#0d1626", "#060b14"
+	LIST = (240, 360), 16, (1280, 720)
+	BACKDROP = (240, 360), 16, (1920, 1080)
+	PANELS = ("list", (600, 1020), 1), ("drop", (600, 1020), 0.93), ("strip", (1, 1), 0)
+
+	def getClock(self):
+		return [clock("Default", (1740, 34, 140, 58), 38, "foreground", "right")]
+
+	def getHead(self, height):
+		title = '    <widget source="Title" render="Label" position="70,52" size="520,58" zPosition="4" font="OpenSans; 34" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'
+		return [self.getPanel("list", 30, 30), title] + self.getClock()
+
+	def getKeys(self):
+		keys = []
+		for x, width, color in ((670, 300, "red"), (970, 280, "green"), (1250, 300, "yellow"), (1550, 250, "blue")):
+			keys += [element(f"btn_{color}", (x, 1028, 30, 40), 'zPosition="6" alphatest="blend"'), label(f"btn_{color}Text", (x + 34, 1028, width - 38, 40), 21, "grey", 'halign="left" valign="center" noWrap="1"', 6)]
+		return keys + [label(f"L{x}", (1790 + x * 20, 1035, 20, 28), 18, self.LABEL, 'halign="center"', 10) for x in (1, 2, 3, 4)]
+
+	def getMenu(self, entries, rows):
+		symbols = [menuPicture(f"{self.images}/{name}.svg", kind, (1035, 150, 480, 480)) for name, kind in entries]
+		return [picture(f"{self.images}/background2.png", (0, 0, 1920, 1080), "", -3)] + self.getHead(0) + rows + symbols
+
+	def getMenus(self):
+		main = self.getMenu(ENTRIES_MAIN, [listbox("menu", (50, 130, 560, 896), 64, 32, row(560, 64, 34), f"{self.images}/focus_list.svg", 'enableWrapAround="1"')])
+		server = self.getMenu(ENTRIES_SERVER, [listbox("menu", (50, 130, 560, 784), 56, 29, row(560, 56, 34), f"{self.images}/focus_server.svg")] + user(74, 944))
+		return main, server + getHero(690, 690, 1190, self.ACCENT)
+
+	def getViews(self, old):
+		rows, counts, backdrop = (44, 168, 572, 800), (74, 120, 520), (640, 0) + self.LIST[2]
+		poster = (1632, 610) + self.LIST[0]
+		places = (680, 116, 800), (680, 300, 640, 270), (((680, 440), (1140, 470)), 764, 38, 6), (680, 214, 26)
+		large = [area((0, 0, 1920, 1080), f"#00{self.GROUND[1:]}", -40)] + self.getHead(0) + self.getPictures(None, backdrop) + [picture(f"{self.images}/fade.svg", backdrop, layer=-2)]
+		large += self.getBlock(old, (rows, 50), poster, *places, counts) + [self.getCorners("poster", poster, 51)]
+		small = [self.getPanel("drop", 30, 30)] + self.getHead(0)[1:] + self.getPictures() + [picture(f"{self.images}/low.svg", (0, 440, 1920, 640), layer=-2), picture(f"{self.images}/side.svg", (0, 0, 1640, 1080), layer=-2)]
+		small += self.getBlock(old, (rows, 50), poster, *places, counts) + [self.getCorners("poster", poster, 51)]
+		return "\n".join(large), "\n".join(small).replace("focus_view", "focus_drop")
+
+	def getPanel(self, name, x, y):
+		if name == "player":  # no box, the picture gets darker towards the lower edge
+			return picture(f"{self.images}/low.svg", (0, 440, 1920, 640), layer=-1)
+		return Modern.getPanel(self, name, x, y)
+
+	def finish(self, content):
+		content = "\n".join(x.replace('foregroundColorSelected="foreground"', 'foregroundColorSelected="#00101318" backgroundColorSelected="#00f4f6f9"') if "selectionPixmap" in x else x for x in content.split("\n"))
+		return content.replace("IamWar; based on default", "the look of the apps for televisions; based on default")
+
+	def drawGround(self):
+		"""Blue light from above on the left, green from the corner opposite."""
+		ground = Image.new("RGB", (192, 108))
+		for y in range(108):
+			for x in range(192):
+				left, right = max(0, 1 - ((x / 191) ** 2 + (y / 107) ** 2) ** 0.5 / 1.1), max(0, 1 - ((1 - x / 191) ** 2 + (1 - y / 107) ** 2) ** 0.5 / 0.9)
+				ground.putpixel((x, y), tuple(int(a + b * left + c * right) for a, b, c in zip((13, 22, 38), (14, 50, 104), (10, 58, 54))))
+		return ground.resize((1920, 1080), Image.BICUBIC)
+
+	def drawBars(self, folder, accent):
+		for name, (width, height), ground in (("focus_list", (560, 64), self.SURFACE), ("focus_server", (560, 56), self.SURFACE), ("focus_view", (572, 50), self.SURFACE), ("focus_drop", (572, 50), self.SURFACE), ("focus_settings", (1840, 40), self.GROUND)):
+			writePicture(join(folder, f"{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" fill="{ground}"/><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{height // 2 - 1}" fill="#f4f6f9"/>')
+		for name, (width, height), clear in self.PANELS:
+			writePicture(join(folder, f"panel_{name}.svg"), (width, height), f'<rect width="{width}" height="{height}" rx="34" fill="{self.SURFACE}" fill-opacity="{clear}"/>')
+		for name, size, ground in (("poster", self.LIST[0], self.GROUND), ("player", (195, 268), self.GROUND)):
+			self.drawCorners(join(folder, f"round_{name}.svg"), size, ground, 14)
+		self.drawFade(join(folder, "fade.svg"), self.LIST[2], ((0, 0, 700, 0), ((0, 1), (0.25, 0.75), (1, 0))), ((0, 260, 0, 712), ((0, 0), (0.6, 0.75), (1, 1))))
+		self.drawFade(join(folder, "side.svg"), (1640, 1080), ((0, 0, 1640, 0), ((0, 0.88), (0.4, 0.88), (0.75, 0.6), (1, 0))))
+		self.drawFade(join(folder, "low.svg"), (1920, 640), ((0, 0, 0, 640), ((0, 0), (0.35, 0.86), (1, 0.97))))
+		fillBar(join(folder, "way.svg"), (1570, 8), (74, 84, 98))
+		fillBar(join(folder, "progress_way.svg"), (1570, 8), accent)
+		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
+		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(255, 255, 255, 255))
+		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)
+		self.drawSigns(folder)
+		for name in {x for x, y in ENTRIES_MAIN + ENTRIES_SERVER}:  # the same symbols in gold
+			with open(join(folder, f"{name}.svg"), encoding="utf-8") as handle:
+				content = handle.read()
+			with open(join(folder, f"{name}.svg"), "w", encoding="utf-8", newline="\n") as handle:
+				handle.write(content.replace("#3b82f6", "#e5a00d").replace("#111317", self.GROUND))
+
+	def drawFade(self, path, size, *layers):
+		"""@param layers: the line of a gradient and its stops: place, how much of the ground covers the picture"""
+		defs = body = ""
+		for index, (line, stops) in enumerate(layers):
+			x1, y1, x2, y2 = line
+			colors = "".join(f'<stop offset="{place}" stop-color="{self.GROUND}" stop-opacity="{clear}"/>' for place, clear in stops)
+			defs += f'<linearGradient id="f{index}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{colors}</linearGradient>'
+			body += f'<rect width="{size[0]}" height="{size[1]}" fill="url(#f{index})"/>'
+		writePicture(path, size, body, f"<defs>{defs}</defs>")
+
+
 if __name__ == "__main__":
 	Carousel().make()
 	Glass().make()
@@ -1184,3 +1279,4 @@ if __name__ == "__main__":
 	BlueLine().make()
 	Elegance().make()
 	Modern().make()
+	Stream().make()

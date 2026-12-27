@@ -84,6 +84,7 @@ def getAllViews(libraryName):
 		views.append((_("Banners"), "DP_BannerWall", None))
 	if libraryName != "music":  # at the end, the settings hold the number of a view
 		views.append((_("Details with covers"), "DP_CoverWall", None))
+		views.append((_("Large picture with covers"), "DP_StageWall", None))
 	return views
 
 

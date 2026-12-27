@@ -731,6 +731,10 @@ class PlexLibrary:
 		entryData["thumb"] = self.getImage(entry, server, myType=thumb)
 		entryData["art"] = self.getImage(entry, server, myType=art)
 
+		colors = entry.find("UltraBlurColors")  # of the corners of its picture
+		if colors is not None:
+			entryData["colors"] = dict(colors.items())
+
 		# in some cases there are other images
 		for name in ("parentThumb", "banner"):
 			if name in entryData:

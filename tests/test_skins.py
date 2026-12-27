@@ -55,7 +55,7 @@ class TestSkins(unittest.TestCase):
 		"""@return: the mean of the first and the last colour behind the text, thin lines at the edge are left out"""
 		with open(os.path.join(helpers.REPO_ROOT, "src", "DreamPlex", path.split("/DreamPlex/", 1)[1]), encoding="utf-8") as handle:
 			text = handle.read()
-		colors = re.findall(r'stop-color="#(\w{6})"', text) or re.findall(r'fill="#(\w{6})"', text)[:1]
+		colors = re.findall(r'stop-color="#(\w{6})"', text) or re.findall(r'rx="\d+" fill="#(\w{6})"', text) or re.findall(r'fill="#(\w{6})"', text)[:1]
 		return sum(luminance(x) for x in colors) / len(colors)
 
 	def testEveryPictureAndFontIsThere(self):

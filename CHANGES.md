@@ -12,7 +12,8 @@ V 3.0
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server
 * the skin Glass: clear panels above the picture, list on the left, large posters, also with the banner
 * the skins Plexi and BlackDon (after the ones by DonDavici) and Blockbuster (after the one by IamWar) for the screens of today
-* new skins BlueLine (after Slyk Q by KiddaC and skyNEW by Chabs) and Elegance (after the one by Typhoon), Modern in the look of the player of E2iPlayer
+* new skins BlueLine (after Slyk Q by KiddaC and skyNEW by Chabs) and Elegance (after the one by Typhoon), Modern in the look of the player of E2iPlayer, Stream like the apps for televisions
+* view "Large picture with covers": one row of covers, above it the title in front of its picture and in the colours of it
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)

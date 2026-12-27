@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:39+0100\n"
+"POT-Creation-Date: 2026-12-27 02:07+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -935,6 +935,9 @@ msgstr "Nimike ei ole enää katselulistalla."
 
 msgid "It is on the watchlist now."
 msgstr "Nimike on nyt katselulistalla."
+
+msgid "Large picture with covers"
+msgstr "Suuri kuva ja kannet"
 
 msgid "Larger text leaves less room for the picture."
 msgstr "Suurempi teksti jättää kuvalle vähemmän tilaa."

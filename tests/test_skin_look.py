@@ -45,7 +45,10 @@ def getScreens():
 	made.columns, made.rows, made.width, made.height, made.areaHeight = made.getLayout()[1]
 	covers = wall.DPS_CoverWall.__new__(wall.DPS_CoverWall)
 	covers.columns, covers.rows, covers.width, covers.height, covers.areaHeight = covers.getLayout()[1]
+	stage = wall.DPS_StageWall.__new__(wall.DPS_StageWall)
+	stage.columns, stage.rows, stage.width, stage.height, stage.areaHeight = stage.getLayout()[1]
 	return {
+		"stage": stage.buildSkin(),
 		"wall": made.buildSkin(),
 		"covers": covers.buildSkin(),
 		"details": wall.DPS_TitleDetails.__new__(wall.DPS_TitleDetails).buildSkin(),

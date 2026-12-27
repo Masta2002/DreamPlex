@@ -70,8 +70,8 @@ class DP_LibMain(Screen):
 		elif module == "DP_ViewMixed":
 			from .DP_ViewMixed import DPS_ViewMixed as view
 		else:
-			from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall
-			view = {"DP_BannerWall": DPS_BannerWall, "DP_CoverWall": DPS_CoverWall}.get(module, DPS_PosterWall)
+			from .DP_Wall import DPS_BannerWall, DPS_CoverWall, DPS_PosterWall, DPS_StageWall
+			view = {"DP_BannerWall": DPS_BannerWall, "DP_CoverWall": DPS_CoverWall, "DP_StageWall": DPS_StageWall}.get(module, DPS_PosterWall)
 			more = self.initialEntryData.get("title")
 		self.session.openWithCallback(self.onViewClosed, view, self.libraryName, self.loadLibrary, more)
 

@@ -38,6 +38,7 @@ from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
+from .DP_Shade import shade
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
@@ -554,6 +555,73 @@ class DPS_CoverWall(DPS_PosterWall):
 	def showBackdrop(self, name, picture):
 		self[name].instance.setPixmap(picture)
 		self[name].show()
+
+
+class DPS_StageWall(DPS_CoverWall):
+	"""
+	One row of covers, above it the selected title in front of its picture,
+	like the apps for televisions.
+
+	For skinners: as DPS_CoverWall with 8 places in one row, and "shade"
+	(Pixmap): the ground in the colours of the picture, clear where the picture
+	is. The picture belongs in the right 56 % and the upper 64 % of it.
+	"""
+
+	FRAME = 3
+
+	@classmethod
+	def getLayout(cls):
+		return "DPS_StageWall", (8, 1, 140, 210, 210)
+
+	def buildSkin(self):
+		skinLook.read()
+		font, grey, background = skinLook.font, skinLook.grey, skinLook.background
+		clear = f'backgroundColor="{background}" transparent="1"'
+		places = []
+		for index in range(self.columns):
+			x, y = 27 + index * (self.width + self.GAP), 452
+			places.append(f"""
+		<widget name="name{index}" position="{x},{y}" size="{self.width},{self.height}" font="{font};18" backgroundColor="#00303030" foregroundColor="#00ffffff" halign="center" valign="center" zPosition="3" />
+		<widget name="poster{index}" position="{x},{y}" size="{self.width},{self.height}" scale="1" zPosition="4" />
+		<widget name="state{index}" position="{x + self.width - 28},{y}" size="28,28" font="Regular;20" backgroundColor="#00000000" foregroundColor="{skinLook.highlight}" halign="center" valign="center" zPosition="5" />""")
+		return skinLook.build("DPS_StageWall", f"""<eLabel position="0,54" size="1280,630" backgroundColor="#000d1219" zPosition="-2" />
+		<widget name="backdrop" position="560,54" size="720,405" scale="1" zPosition="0" />
+		<widget name="shade" position="0,54" size="1280,630" alphatest="blend" scale="1" zPosition="1" />
+		<widget name="status" position="27,452" size="1226,210" font="{font};26" foregroundColor="#00ffffff" {clear} halign="center" valign="center" zPosition="6" />
+		<widget name="frame" position="{27 - self.FRAME},{452 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="#00ffffff" zPosition="2" />{"".join(places)}
+		<widget name="title" position="27,82" size="800,54" font="{font};38" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
+		<widget name="info" position="27,140" size="800,32" font="Regular;20" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
+		<widget name="summary" position="27,184" size="620,170" font="{font};20" foregroundColor="#00e4e8ee" {clear} zPosition="3" />
+		<widget name="people" position="27,362" size="620,54" font="{font};18" foregroundColor="{grey}" {clear} zPosition="3" />
+		<widget name="position" position="1110,416" size="143,30" font="{font};22" foregroundColor="#00ffffff" {clear} halign="right" valign="center" zPosition="3" />""", ("red", "green", "yellow", "blue"))
+
+	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
+		DPS_CoverWall.__init__(self, session, libraryName, loadLibrary, title or _("Large picture with covers"), isLibrary)
+		self["shade"] = Pixmap()
+		self.onLayoutFinish.append(self.showShade)
+
+	def select(self, index):
+		"""The picture of the title before stays until the new one is there: a dark flash at each step looks bad."""
+		DPS_PosterWall.select(self, index)
+		self["people"].setText(titleTexts.getPeople(self.entries[index][1]))
+		self.backdrops.clear()
+		self.backdropTimer.start(self.DELAY, True)
+
+	def loadBackdrop(self):
+		DPS_CoverWall.loadBackdrop(self)
+		if self.entries and not self.entries[self.index][1].get("art"):
+			self["backdrop"].hide()
+			self.showShade()
+
+	def showBackdrop(self, name, picture):
+		self.showShade(self.entries[self.index][1])
+		DPS_CoverWall.showBackdrop(self, name, picture)
+
+	def showShade(self, data=None):
+		instance = self["shade"].instance
+		picture = shade.load(data or {}, instance.size().width(), instance.size().height()) if instance is not None else None
+		if picture is not None:
+			instance.setPixmap(picture)
 
 
 class DPS_TitleDetails(ShowsOnDisplay, Screen, PlaysTitles, TitleFunctions):
