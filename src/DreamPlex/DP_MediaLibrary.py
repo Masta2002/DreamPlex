@@ -147,6 +147,20 @@ class MediaLibrary:
 	def getPathSeparator(self, path):
 		return "\\" if "\\" in path else "/"
 
+	def getSectionTypes(self):
+		"""@return: the menu of the server if it is by kinds of media, not by libraries"""
+		fullList = [(name, menu, entryType, {}) for name, menu, entryType in (
+			(_("Movies"), Plugin.MENU_MOVIES, "movieEntry"),
+			(_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry"),
+			(_("Music"), Plugin.MENU_MUSIC, "musicEntry"),
+			(_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry")
+		)]
+		if self.isAddressKnown():
+			fullList += self.getMenuOfServer(self.g_currentServer)
+
+		printl(f"mainMenuList: {fullList}", self, "D")
+		return fullList
+
 	def getNameOfAll(self, sectionType):
 		return {"show": _("All Shows"), "episode": _("All Shows"), "artist": _("All Artists")}.get(sectionType, _("All Movies"))
 

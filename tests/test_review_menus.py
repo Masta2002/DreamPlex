@@ -178,6 +178,16 @@ class TestTheServers(_Case):
 			_bare(server.DPS_ServerConfig, current=entry, newmode=0).keyCancel()
 		self.assertEqual(taken, ["dns"])
 
+	def test_blue_signs_in_at_a_new_server_at_home(self):
+		"""The key had its name there and did nothing."""
+		entry = helpers.make_server_config(name="Home", host="192.0.2.7", port=32400, localAuth=False)
+		screen = _bare(server.DPS_ServerConfig, current=entry, newmode=1)
+		with mock.patch.object(server.DPS_ServerConfig, "askForWay") as ask:
+			screen.keyBlue()
+		self.assertTrue(ask.called)
+		screen.storeAccount({"token": "made up", "username": "Ann", "id": "7"})
+		self.assertTrue(entry.localAuth.value)
+
 	def test_the_hidden_keys_of_a_new_one(self):
 		"""It has no id yet: the folders and the users ended in an AttributeError."""
 		entry = helpers.make_server_config(playbackType="2", localAuth=False)

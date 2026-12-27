@@ -2574,3 +2574,6 @@ msgstr "> Status der Server anzeigen"
 
 msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
 msgstr "Ein Punkt bei jedem Server: grün = online, gelb = online, aber nicht angemeldet, rot = offline, grau = wird geprüft. Geprüft wird jede Minute, solange das Hauptmenü oder die Serverliste offen ist."
+
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Client für Plex, Jellyfin und Emby"

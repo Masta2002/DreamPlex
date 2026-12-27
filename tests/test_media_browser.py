@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Jellyfin and Emby: sign in, lists, playback and what the server hears, on a server that answers."""
+import os
+import re
 import unittest
 from tempfile import TemporaryDirectory
 from unittest import mock
@@ -157,6 +159,26 @@ class TestTheMenus(_Case):
 	def test_no_library_is_an_empty_list(self):
 		self.assertEqual(self.rows(), [])
 		self.assertTrue(self.library.lastError)
+
+	def test_the_menu_by_kinds_of_media(self):
+		"""The one that opens with the settings as they come."""
+		rows = self.library.getSectionTypes()
+		self.assertEqual([x[2] for x in rows], ["movieEntry", "showEntry", "musicEntry", "pictureEntry", "mixedEntry", "mixedEntry"])
+
+	def test_it_has_what_the_screens_ask_for(self):
+		"""Else a menu that Plex has does not open here."""
+		source = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
+		onlyPlex = {  # behind settings and questions that only Plex has
+			"getHomeUsersFromPlex", "getNewMyPlexToken", "getPlexUserTokenForLocalServerAuthentication", "getSharedServerForPlexUser", "getXmlTreeFromPlex", "getXmlTreeFromUrl",
+			"g_myplex_password", "g_myplex_username", "serverConfig_myplexToken", "setAccessTokenHeader", "switchHomeUser"
+		}
+		used = set()
+		for name in sorted(os.listdir(source)):
+			if name.endswith(".py") and not name.startswith(("DP_Plex", "DP_MediaBrowser", "DPH_Plex")):
+				with open(os.path.join(source, name), encoding="utf-8") as handle:
+					used |= {(x, name) for x in re.findall(r"\bplexInstance\.(\w+)", handle.read())}
+		self.assertGreater(len(used), 50)
+		self.assertEqual(sorted(x for x in used if x[0] not in onlyPlex and not hasattr(self.library, x[0])), [])
 
 	def test_every_filter_has_its_address(self):
 		data = next(x[3] for x in self.rows("movies") if x[3].get("isSectionRoot"))

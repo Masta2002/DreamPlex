@@ -83,9 +83,9 @@ def Plugins(**kwargs):
 	]
 	# with all of them off, also by hand in the file, nobody could open it any more
 	if settings.showInPlugins.value or not (settings.showInExtensions.value or settings.showInMainMenu.value):
-		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon="plugin.png", fnc=main))
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("Client for Plex, Jellyfin and Emby"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon="plugin.png", fnc=main))
 	if settings.showInExtensions.value:
-		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main))
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("Client for Plex, Jellyfin and Emby"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main))
 	if settings.showInMainMenu.value:
-		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("plex client for enigma2"), where=[PluginDescriptor.WHERE_MENU], fnc=menu))
+		descriptors.append(PluginDescriptor(name="DreamPlex", description=_("Client for Plex, Jellyfin and Emby"), where=[PluginDescriptor.WHERE_MENU], fnc=menu))
 	return descriptors

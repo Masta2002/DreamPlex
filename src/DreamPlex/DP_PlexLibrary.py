@@ -121,19 +121,6 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 		self.setServer(resolvedMyPlexAddress)
 
 # LIBRARY ACCESS
-	def getSectionTypes(self):
-		fullList = [(name, menu, entryType, {}) for name, menu, entryType in (
-			(_("Movies"), Plugin.MENU_MOVIES, "movieEntry"),
-			(_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry"),
-			(_("Music"), Plugin.MENU_MUSIC, "musicEntry"),
-			(_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry")
-		)]
-		if self.isAddressKnown():
-			fullList += self.getMenuOfServer(self.g_currentServer)
-
-		printl(f"mainMenuList: {fullList}", self, "D")
-		return fullList
-
 	def isAddressKnown(self):
 		"""Before the libraries are read. With plex.tv they say where they are."""
 		return self.serverConfig_connectionType != "2" and bool(self.g_currentServer)

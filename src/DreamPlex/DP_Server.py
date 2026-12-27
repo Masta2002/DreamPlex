@@ -809,7 +809,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		if not self.isPlex():  # all ways need the server
 			library = self.openLibrary()
 			self.ask(lambda: testPlexConnectivity(library.g_host, int(library.serverConfig_port)), lambda isOnline, error: self.onServerTested(library.g_currentServer, isOnline))
-		elif self.usesPlexTv():
+		else:
 			self.askForWay()
 
 	def onServerTested(self, address, isOnline):
@@ -820,7 +820,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self.session.open(MessageBox, _("No server answers at %s. Please check the address and the port in these settings.") % address, MessageBox.TYPE_ERROR)
 
 	def askForWay(self):
-		self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=_("How do you want to sign in?"), list=self.getWaysToSignIn())
+		self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=f"{_('Sign in')}\n{_('How do you want to sign in?')}", list=self.getWaysToSignIn())
 
 	def hasPlexTvPassword(self):
 		return bool(self.current.myplexUsername.value and self.current.myplexPassword.value)
@@ -887,6 +887,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			):
 				item.value = value
 				item.save()
+			if self.current.connectionType.value != "2":
+				self.current.localAuth.value = True  # the server at home takes the account too
 		return account is not None
 
 	def onTokenAsked(self, token, error):
