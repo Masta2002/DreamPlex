@@ -31,8 +31,8 @@ from Components.Sources.StaticText import StaticText
 from Screens.Screen import Screen
 
 from . import _
-from .DPH_Common import downloadToFile, isScreenClosed, runInThread
 from .DP_SkinLook import skinLook
+from .DPH_Common import downloadToFile, isScreenClosed, runInThread
 from .DPH_Singleton import Singleton
 
 

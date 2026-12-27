@@ -36,14 +36,14 @@ from Screens.MessageBox import MessageBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
-from .DP_MenuEntries import Plugin
 from .DP_Hero import HeroBanner
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
+from .DP_MenuEntries import Plugin
 from .DP_MenuLeft import menuLeft
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_ScreenHelper import DPH_Filter, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton

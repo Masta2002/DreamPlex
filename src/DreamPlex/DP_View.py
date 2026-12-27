@@ -39,12 +39,11 @@ from Screens.MessageBox import MessageBox
 from Tools.Directories import fileExists
 
 from . import _
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
-from .DP_MenuEntries import Plugin
 from .DP_Config import defaultSkinsFolderPath
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
+from .DP_MenuEntries import Plugin
 from .DP_Players import players
 from .DP_Server import DPS_Server
 from .DP_Settings import DPS_Settings
@@ -52,6 +51,7 @@ from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
 from .DP_YouTube import YouTubeTrailer
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture

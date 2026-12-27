@@ -27,9 +27,9 @@ from enigma import eSize, fontRenderClass, getDesktop, gFont
 
 from skin import domScreens
 
-from .DPH_Common import getSkinHighlightedColor, getSkinSelectedColor
 from .DP_SkinLoader import skinLoader
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import getSkinHighlightedColor, getSkinSelectedColor
 
 
 class SkinLook:

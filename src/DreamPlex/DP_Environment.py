@@ -28,12 +28,12 @@ from Components.config import config, ConfigSelection
 from Tools.Directories import resolveFilename, SCOPE_CURRENT_SKIN, SCOPE_PLUGINS, SCOPE_SKIN
 
 from . import _, __version__
-from .DPH_Common import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
-from .DP_MenuEntries import Plugin, registerPlugin
 from .DP_Config import defaultCacheFolderPath, defaultConfigFolderPath, defaultMediaFolderPath, defaultPlayerTempPath, initPlexServerConfig
+from .DP_MenuEntries import Plugin, registerPlugin
 from .DP_SkinLoader import skinLoader
 from .DP_SkinScaler import skinScaler
 from .DP_ViewFactory import getAllViews, getMissingSetting
+from .DPH_Common import checkDirectory, getBoxInformation, getBoxResolution, getSkinResolution, loadSkinParams, logFile, printl2 as printl, registerPlexFonts
 from .DPH_Singleton import Singleton
 
 

@@ -41,12 +41,12 @@ from Screens.Screen import Screen
 from Tools import Notifications
 
 from . import _
-from .DPH_Common import downloadToFile, getSkinResolution, printl2 as printl
 from .DP_NewTitles import newTitles
 from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo
 from .DP_ViewFactory import getGuiElements
 from .DP_Wall import pictureFiles
+from .DPH_Common import downloadToFile, getSkinResolution, printl2 as printl
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 

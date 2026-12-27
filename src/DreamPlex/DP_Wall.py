@@ -32,7 +32,6 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _, ngettext
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
@@ -43,6 +42,7 @@ from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
 from .DPH_Singleton import Singleton
 
 

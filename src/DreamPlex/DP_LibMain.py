@@ -27,10 +27,10 @@ from pickle import dump, load
 from Components.config import config
 from Screens.Screen import Screen
 
-from .DPH_Common import printl2 as printl
 from .DP_Memory import libraryMemory
 from .DP_View import DP_View
 from .DP_ViewFactory import getAllViews
+from .DPH_Common import printl2 as printl
 from .DPH_Singleton import Singleton
 
 

@@ -29,11 +29,11 @@ from Components.Sources.StaticText import StaticText
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DP_MenuEntries import Plugin
 from .DP_MenuLeft import menuLeft
 from .DP_PlexLibrary import PlexLibrary
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
+from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_ScreenHelper import DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton

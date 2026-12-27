@@ -25,9 +25,9 @@ from Components.Pixmap import Pixmap
 from Components.ProgressBar import ProgressBar
 
 from . import _
-from .DPH_Common import runInThread
 from .DP_SkinLook import skinLook
 from .DP_Wall import DPS_TitleDetails, PictureLoader, titleTexts
+from .DPH_Common import runInThread
 
 
 class HeroBanner:

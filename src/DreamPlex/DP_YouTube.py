@@ -27,8 +27,8 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .DPH_Common import durationToTime, printl2 as printl, runInThread
 from .DP_Players import players
+from .DPH_Common import durationToTime, printl2 as printl, runInThread
 
 
 class YouTube:

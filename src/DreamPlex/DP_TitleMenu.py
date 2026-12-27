@@ -22,10 +22,10 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 
 from . import _
-from .DPH_Common import runInThread
 from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_PlexExtras import PlexExtras
+from .DPH_Common import runInThread
 from .DPH_Singleton import Singleton
 
 

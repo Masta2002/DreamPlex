@@ -32,12 +32,12 @@ from Screens.Screen import Screen
 from Screens.Standby import QUIT_RESTART, TryQuitMainloop
 
 from . import _
-from .DPH_Common import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
 from .DP_Display import displayLayout
 from .DP_Memory import libraryMemory
 from .DP_PathSelector import DPS_PathSelector
 from .DP_ThreeD import threeD
 from .DP_ViewFactory import getGuiElements
+from .DPH_Common import checkDirectory, isServiceAppInstalled, logFile, printl2 as printl
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 
 
