@@ -1121,7 +1121,7 @@ class Modern(BlueLine):
 		body += [label("endingTime", (1474, 756, 380, 54), 27, self.LABEL, 'halign="right" valign="center" noWrap="1"'), label("shortDescription", (284, 818, 1570, 112), 25, "#00c8ced8")]
 		body.append(picture(f"{self.images}/way.svg", bar, layer=2))
 		x, y, width, height = bar
-		body.append(f"""    <widget source="playbackTime" render="Progress" position="{x},{y}" size="{width},{height}" zPosition="3" pixmap="{self.images}/progress_way.svg" borderWidth="0" transparent="1">
+		body.append(f"""    <widget source="playbackTime" render="Progress" position="{x},{y}" size="{width},{height}" zPosition="3" foregroundColor="{self.ACCENT}" borderWidth="0" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
     <widget source="playbackTime" render="PositionGauge" position="{x},{y - 8}" size="{width},24" zPosition="5" pointer="{self.images}/knob.png:12,0" transparent="1">
@@ -1173,7 +1173,6 @@ class Modern(BlueLine):
 		for name, size, ground in (("poster", self.LIST[0], self.GROUND), ("backdrop", self.LIST[2], self.GROUND), ("small", self.BACKDROP[0], self.SURFACE), ("player", (195, 268), self.SURFACE)):
 			self.drawCorners(join(folder, f"round_{name}.svg"), size, ground, 16)
 		fillBar(join(folder, "way.svg"), (1570, 8), (58, 64, 75))
-		fillBar(join(folder, "progress_way.svg"), (1570, 8), accent)
 		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
 		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(244, 246, 250, 255))
 		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)
@@ -1249,7 +1248,6 @@ class Stream(Modern):
 		self.drawFade(join(folder, "side.svg"), (1640, 1080), ((0, 0, 1640, 0), ((0, 0.88), (0.4, 0.88), (0.75, 0.6), (1, 0))))
 		self.drawFade(join(folder, "low.svg"), (1920, 640), ((0, 0, 0, 640), ((0, 0), (0.35, 0.86), (1, 0.97))))
 		fillBar(join(folder, "way.svg"), (1570, 8), (74, 84, 98))
-		fillBar(join(folder, "progress_way.svg"), (1570, 8), accent)
 		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
 		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(255, 255, 255, 255))
 		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)

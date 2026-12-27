@@ -31,6 +31,7 @@ from re import compile as reCompile, IGNORECASE, sub
 from shutil import copyfileobj
 from socket import AF_INET, SOCK_DGRAM, socket
 from ssl import CERT_NONE, create_default_context
+from struct import error as StructError, unpack
 from sys import _getframe
 from threading import Lock, RLock, Thread
 from time import gmtime, monotonic, strftime
@@ -1044,6 +1045,53 @@ def getMyIp():
 			return str(s.getsockname()[0])
 	except OSError:
 		return False
+
+
+class PictureFit:
+	"""
+	What ePicLoad.setPara() gets. Told to keep the shape it may end one pixel
+	short, and leaves that line as it was in the memory: coloured dots.
+	"""
+
+	ROUNDING = 2  # pixels nobody sees
+
+	def getShape(self, path):
+		"""@return: width and height of a JPEG or PNG, None if the file does not say it"""
+		shape = None
+		try:
+			with open(path, "rb") as handle:
+				start = handle.read(24)
+				if start.startswith(b"\x89PNG") and len(start) == 24:
+					shape = unpack(">II", start[16:])
+				elif start.startswith(b"\xff\xd8"):
+					handle.seek(2)
+					shape = self.getShapeOfJpeg(handle)
+		except (OSError, TypeError, StructError):
+			pass  # the decoder will say it
+		return shape if shape and min(shape) > 0 else None
+
+	def getShapeOfJpeg(self, handle):
+		while True:
+			marker, kind, length = unpack(">BBH", handle.read(4))
+			if marker != 0xFF or length < 2:
+				return None
+			if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):  # these are tables
+				height, width = unpack(">xHH", handle.read(5))
+				return width, height
+			handle.seek(length - 2, 1)
+
+	def getPara(self, path, width, height, background="#00000000"):
+		"""@return: fills the place if only the rounding is missing, else keeps the shape"""
+		shape = self.getShape(path)
+		missing = self.ROUNDING + 1
+		if shape is not None:
+			high = shape[1] * width / shape[0]
+			missing = height - high if high <= height else width - shape[0] * height / shape[1]
+		aspect = 0 if missing <= self.ROUNDING else 1
+		return width, height, aspect, aspect, False, 1, background
+
+
+pictureFit = PictureFit()
 
 
 def getXMLHeader():

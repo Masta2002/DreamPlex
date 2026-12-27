@@ -52,7 +52,7 @@ from . import _
 from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlaybackTime, PlayerExtras
 from .DP_Players import players
-from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, isMissingVideoSinkError, PlaybackClock, printl2 as printl, runInThread, sessionReports
+from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DPH_ScreenHelper import DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 
@@ -441,14 +441,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		"""
 
 		self.whatPoster = None  # each title has its own
-		instance = self["poster"].instance
-		if instance is not None:  # a skin may do without
-			self.EXpicloadPoster.setPara((instance.size().width(), instance.size().height(), 1, 1, 0, 1, "#002C2C39"))
-
 		self.buildPosterData()
 
 	def showPoster(self):
 		if self["poster"].skinAttributes:
+			size = self["poster"].instance.size()
+			self.EXpicloadPoster.setPara(pictureFit.getPara(self.whatPoster, size.width(), size.height(), "#002C2C39"))
 			self.EXpicloadPoster.startDecode(self.whatPoster, 0, 0, False)
 			self.ptr = self.EXpicloadPoster.getData()
 			self.renderPoster()

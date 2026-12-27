@@ -28,7 +28,7 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.Screen import Screen
 
-from .DPH_Common import downloadToFile
+from .DPH_Common import downloadToFile, pictureFit
 
 
 class DPS_MusicCover(Screen):
@@ -113,7 +113,7 @@ class DPS_MusicCover(Screen):
 	def onCover(self, target, error):
 		if error is None and target == self.wanted:  # else there is another song by now
 			size = int(self.COVER * self.factor)
-			self.picload.setPara((size, size, 1, 1, 0, 1, "#00000000"))
+			self.picload.setPara(pictureFit.getPara(target, size, size))
 			self.picload.startDecode(target, 0, 0, False)
 			picture = self.picload.getData()
 			if picture is not None:

@@ -33,7 +33,7 @@ from Screens.Screen import Screen
 from . import _
 from .DP_KeyStrip import ShowsKeys
 from .DP_SkinLook import skinLook
-from .DPH_Common import downloadToFile, isScreenClosed, runInThread
+from .DPH_Common import downloadToFile, isScreenClosed, pictureFit, runInThread
 from .DPH_Singleton import Singleton
 
 
@@ -231,7 +231,7 @@ class DPS_Photo(Screen):
 		"""One after the other: a second one would be refused, and the first one would not say when it is ready."""
 		if self.decoding is None and self.loaded == self.wanted:
 			size = self["picture"].instance.size()
-			self.picload.setPara((size.width(), size.height(), 1, 1, False, 1, "#00000000"))
+			self.picload.setPara(pictureFit.getPara(self.loaded, size.width(), size.height()))
 			self.decoding = self.loaded
 			if self.picload.startDecode(self.loaded) != 0:  # refused
 				self.onDecoded()

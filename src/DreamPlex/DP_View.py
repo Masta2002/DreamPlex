@@ -55,7 +55,7 @@ from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
 from .DP_Wall import similarTitles
 from .DP_YouTube import YouTubeTrailer
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, printl2 as printl, runInThread
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
 from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
@@ -423,19 +423,9 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		self.onClose.append(self.forgetSavedLists)
 
 		# on layout finish we have to do some stuff
-		self.onLayoutFinish.append(self.setPara)
 		self.onLayoutFinish.append(self.processGuiElements)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onFirstExecBegin.append(self.getViewListData)
-
-	def setPara(self):
-		"""
-		set params for poster and backdrop via ePicLoad object
-		"""
-
-		for name, loader in (("poster", self.EXpicloadPoster), ("backdrop", self.EXpicloadBackdrop)):
-			size = self[name].instance.size()
-			loader.setPara([size.width(), size.height(), 1, 1, 0, 1, "#002C2C39"])
 
 	def setListViewElementsCount(self):
 		self.itemsPerPage = int(self.viewParams["settings"]['itemsPerPage'])
@@ -1719,6 +1709,8 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 	def showPicture(self, name, loader, picture):
 		if picture is not None:
+			size = self[name].instance.size()
+			loader.setPara(pictureFit.getPara(picture, size.width(), size.height(), "#002C2C39"))
 			loader.startDecode(picture, 0, 0, False)
 			ptr = loader.getData()
 			if ptr is not None:

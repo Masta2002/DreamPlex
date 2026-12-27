@@ -46,7 +46,7 @@ from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, pictureFit, runInThread
 from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions
 from .DPH_Singleton import Singleton
 
@@ -182,7 +182,7 @@ class PictureLoader:
 		self.current = self.decoding.pop(0) if self.decoding else None
 		if self.current is not None:
 			target, width, height = self.current[3:]
-			self.picload.setPara((width, height, 1, 1, False, 1, "#00000000"))
+			self.picload.setPara(pictureFit.getPara(target, width, height))
 			if self.picload.startDecode(target) != 0:
 				self.decodeNext()
 

@@ -514,7 +514,7 @@
     <widget name="endingTime" position="1474,756" size="380,54" zPosition="5" font="OpenSans; 27" foregroundColor="#009aa7b8" backgroundColor="background" transparent="1" halign="right" valign="center" noWrap="1" />
     <widget name="shortDescription" position="284,818" size="1570,112" zPosition="5" font="OpenSans; 25" foregroundColor="#00c8ced8" backgroundColor="background" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/way.svg" position="284,964" size="1570,8" zPosition="2" alphatest="blend" />
-    <widget source="playbackTime" render="Progress" position="284,964" size="1570,8" zPosition="3" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/progress_way.svg" borderWidth="0" transparent="1">
+    <widget source="playbackTime" render="Progress" position="284,964" size="1570,8" zPosition="3" foregroundColor="#00e5a00d" borderWidth="0" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
     <widget source="playbackTime" render="PositionGauge" position="284,956" size="1570,24" zPosition="5" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/knob.png:12,0" transparent="1">
@@ -544,7 +544,7 @@
     <widget name="endingTime" position="1474,756" size="380,54" zPosition="5" font="OpenSans; 27" foregroundColor="#009aa7b8" backgroundColor="background" transparent="1" halign="right" valign="center" noWrap="1" />
     <widget name="shortDescription" position="284,818" size="1570,112" zPosition="5" font="OpenSans; 25" foregroundColor="#00c8ced8" backgroundColor="background" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/way.svg" position="284,964" size="1570,8" zPosition="2" alphatest="blend" />
-    <widget source="playbackTime" render="Progress" position="284,964" size="1570,8" zPosition="3" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/progress_way.svg" borderWidth="0" transparent="1">
+    <widget source="playbackTime" render="Progress" position="284,964" size="1570,8" zPosition="3" foregroundColor="#00e5a00d" borderWidth="0" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
     <widget source="playbackTime" render="PositionGauge" position="284,956" size="1570,24" zPosition="5" pointer="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Stream_FHD/images/knob.png:12,0" transparent="1">
