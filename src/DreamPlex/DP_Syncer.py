@@ -22,10 +22,10 @@ You should have received a copy of the GNU General Public License
 """
 from collections import deque
 from glob import glob
-from os import remove, replace
+from os import access, remove, replace, W_OK
 from os.path import exists, getsize, join
 from shutil import which
-from subprocess import PIPE, Popen, run
+from subprocess import run
 from threading import Thread
 from time import monotonic, sleep
 
@@ -290,7 +290,7 @@ class BackgroundMediaSyncer(Thread):
 		"""@return: how it went"""
 		missing = systemInfo.getMissingVideoTools()
 		if missing:
-			return _("The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close.") % (", ".join(missing), "mjpegtools")
+			return _("The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close.") % (", ".join(missing), "ffmpeg")
 
 		width, height = getVideoSize()
 		folder = config.plugins.dreamplex.mediafolderpath.value
@@ -317,28 +317,20 @@ class BackgroundMediaSyncer(Thread):
 		return _("Finished: %d new videos, %d failed.") % (made, failed)
 
 	def renderVideo(self, source, target, width, height):
-		"""Raises an error with the reason if there is no video at the end."""
-		from PIL import Image  # most users never make videos
-
-		picture, video = f"{target}.part.jpg", f"{target}.part"
+		"""One picture as a video. Raises an error with the reason if there is none at the end."""
+		video = f"{target}.part"
 		try:
-			# the programs know neither each kind of jpeg nor each size
-			with Image.open(source) as image:
-				image.convert("RGB").resize([(x + 15) // 16 * 16 for x in image.size]).save(picture, "JPEG", quality=95, subsampling=2)
-
-			reader = which("jpeg2yuv"), "-v", "0", "-f", "25", "-n1", "-I", "p", "-j", picture
-			writer = which("mpeg2enc"), "-v", "0", "-f", "12", "-x", str(width), "-y", str(height), "-a", "3", "-4", "1", "-2", "1", "-q", "1", "-H", "--level", "high", "-o", video
-			with Popen(reader, stdout=PIPE, stderr=PIPE) as frames:
-				result = run(writer, stdin=frames.stdout, capture_output=True)
-				frames.stdout.close()  # or it waits for a reader that has given up
-				problem = frames.stderr.read() + result.stderr
-			if frames.returncode or result.returncode or not exists(video) or not getsize(video):
-				raise RuntimeError(problem.decode("utf-8", "replace").strip() or _("There is no video at the end."))
+			for codec in ("mpeg2video", "mpeg1video"):  # the ffmpeg of openATV only writes the second one
+				command = which("ffmpeg"), "-v", "error", "-y", "-i", source, "-vf", f"scale={width}:{height},setsar=1", "-pix_fmt", "yuv420p", "-frames:v", "1", "-r", "25", "-c:v", codec, "-q:v", "1", "-f", codec, video
+				result = run(command, capture_output=True)
+				if not result.returncode and exists(video) and getsize(video):
+					break
+			else:
+				raise RuntimeError(result.stderr.decode("utf-8", "replace").strip() or _("There is no video at the end."))
 			replace(video, target)
 		finally:
-			for name in (picture, video):
-				if exists(name):
-					remove(name)
+			if exists(video):
+				remove(video)
 
 	def getSizes(self):
 		"""@return: set of (kind, width, height), all that the lists and the walls want"""
@@ -427,6 +419,9 @@ class BackgroundMediaSyncer(Thread):
 					new += 1
 				else:
 					bad += 1
+		folder = config.plugins.dreamplex.mediafolderpath.value
+		if bad and not access(folder, W_OK):  # it will not get better with the next title
+			raise RuntimeError(_("DreamPlex cannot write to %s. Choose another folder in the settings.") % folder)
 		if bad:
 			self.tell(_("%s: %d new pictures, %d failed") % (data.get("title", ""), new, bad))
 		elif new:

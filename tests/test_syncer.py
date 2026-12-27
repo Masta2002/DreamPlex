@@ -88,11 +88,10 @@ class TestSyncerDownload(unittest.TestCase):
 
 	def test_says_which_programs_for_the_videos_are_missing(self):
 		syncer = BackgroundMediaSyncer("render")
-		with mock.patch.object(DP_Syncer.systemInfo, "getMissingVideoTools", return_value=["mpeg2enc"]):
+		with mock.patch.object(DP_Syncer.systemInfo, "getMissingVideoTools", return_value=["ffmpeg"]):
 			syncer.run()
 		self.assertEqual([x[0] for x in syncer.messages], [THREAD_FINISHED])
-		self.assertIn("mpeg2enc", syncer.messages[0][1])
-		self.assertIn("mjpegtools", syncer.messages[0][1])
+		self.assertIn("ffmpeg", syncer.messages[0][1])
 
 	def test_downloads_the_bytes_to_the_file(self):
 		self.mock.add_raw("/photo/poster.jpg", "image/jpeg", b"BINARY-POSTER-DATA")

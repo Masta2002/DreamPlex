@@ -49,7 +49,8 @@ class Showiframe:
 
 	def showStillpicture(self, pic):
 		if self.show is not None:
-			self.show(pic if isinstance(pic, bytes) else pic.encode())
+			for x in range(2):  # the decoder shows a picture when the next one comes
+				self.show(pic if isinstance(pic, bytes) else pic.encode())
 
 	def finishStillPicture(self):
 		if self.finish is not None:

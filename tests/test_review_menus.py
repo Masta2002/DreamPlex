@@ -647,21 +647,32 @@ class TestTheSync(_Case):
 			self.assertEqual(len(asked), 1)
 
 	def test_nothing_is_left_of_a_video_that_failed(self):
-		try:
-			from PIL import Image
-		except ImportError:
-			self.skipTest("Pillow is not installed")
 		folder = tempfile.mkdtemp()
 		self.addCleanup(shutil.rmtree, folder)
 		source, target = os.path.join(folder, "a.jpg"), os.path.join(folder, "a.m1v")
-		Image.new("RGB", (192, 108)).save(source)
-		before = os.path.getsize(source)
-		program = (sys.executable, "-c", "import sys; sys.exit('no disk space')")
-		with mock.patch.object(syncer, "which", lambda name: None), mock.patch.object(syncer, "Popen", lambda command, **options: subprocess.Popen(program, **options)), \
-				mock.patch.object(syncer, "run", lambda command, **options: subprocess.run(program, **options)):
+		with open(source, "wb") as handle:
+			handle.write(b"picture")
+		with mock.patch.object(syncer, "which", lambda name: name), mock.patch.object(syncer, "run", lambda command, **options: subprocess.run((sys.executable, "-c", "import sys; sys.exit('no disk space')"), **options)):
 			with self.assertRaisesRegex(RuntimeError, "no disk space"):
 				syncer.BackgroundMediaSyncer("render").renderVideo(source, target, 1920, 1080)
-		self.assertEqual((os.listdir(folder), os.path.getsize(source)), (["a.jpg"], before))
+		self.assertEqual(os.listdir(folder), ["a.jpg"])
+
+	def test_a_video_with_the_codec_that_is_there(self):
+		folder = tempfile.mkdtemp()
+		self.addCleanup(shutil.rmtree, folder)
+		asked = []
+
+		def run(command, **options):
+			asked.append(command[command.index("-c:v") + 1])
+			isThere = asked[-1] == "mpeg1video"
+			if isThere:
+				with open(command[-1], "wb") as handle:
+					handle.write(b"video")
+			return mock.Mock(returncode=0 if isThere else 1, stderr=b"Unknown encoder")
+
+		with mock.patch.object(syncer, "which", lambda name: name), mock.patch.object(syncer, "run", run):
+			syncer.BackgroundMediaSyncer("render").renderVideo(os.path.join(folder, "a.jpg"), os.path.join(folder, "a.m1v"), 1920, 1080)
+		self.assertEqual((asked, os.listdir(folder)), (["mpeg2video", "mpeg1video"], ["a.m1v"]))
 
 	def test_the_buttons(self):
 		screen = _bare(syncer.DPS_Syncer, lineCount=0)

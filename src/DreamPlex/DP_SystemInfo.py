@@ -140,8 +140,8 @@ class SystemInfo:
 		return lines
 
 	def getMissingVideoTools(self):
-		"""The programs that make videos of the backdrops, all of them come with mjpegtools."""
-		return [x for x in ("jpeg2yuv", "mpeg2enc") if which(x) is None]
+		"""The program that makes videos of the backdrops."""
+		return [x for x in ("ffmpeg", ) if which(x) is None]
 
 	def getChecks(self, servers, folders, playerService):
 		"""@return: list of (name, True if it is fine, what to do about it, the package if one brings it)"""
@@ -158,8 +158,8 @@ class SystemInfo:
 		for name, isFine, effect, package in (
 			(_("Picture output of GStreamer"), not gstVideoSinkMissing(), _("Films have no picture without it."), "gstreamer1.0-plugin-dvbmediasink"),
 			(_("Converted streams (HLS)"), hasHls, _("Films that the server converts do not play without it."), "gstreamer1.0-plugins-bad-hls"),
-			(_("Python library for pictures"), find_spec("PIL") is not None, _("Backdrop videos cannot be made without it."), "python3-pillow"),
-			(_("Programs for backdrop videos"), not self.getMissingVideoTools(), _("Backdrop videos cannot be made without it."), "mjpegtools"),
+			(_("Python library for pictures"), find_spec("PIL") is not None, _("Some pictures in the lists have the wrong size without it."), "python3-pillow"),
+			(_("Programs for backdrop videos"), not self.getMissingVideoTools(), _("Backdrop videos cannot be made without it."), "ffmpeg"),
 			(_("Library for backdrop videos"), hasShowiframe, _("Backdrop videos cannot be shown without it."), "libshowiframe0")
 		):
 			checks.append((name, isFine, f"{effect} {install % package}", package))

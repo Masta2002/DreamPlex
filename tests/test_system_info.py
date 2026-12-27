@@ -105,7 +105,7 @@ class TestTheReceiver(_Case):
 	def test_the_packages(self):
 		with mock.patch.object(info, "which", return_value=None):
 			packages = {x[0]: x[3] for x in info.systemInfo.getChecks([], self.folders, "4097") if not x[1]}
-		self.assertEqual((packages["Programs for backdrop videos"], packages["Server"]), ("mjpegtools", ""))
+		self.assertEqual((packages["Programs for backdrop videos"], packages["Server"]), ("ffmpeg", ""))
 
 	def test_you_tube_only_if_it_is_chosen(self):
 		with mock.patch.object(info.youTube, "PROGRAM", "/gone/yt-dlp"):
