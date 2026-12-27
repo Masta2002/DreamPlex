@@ -10,5 +10,18 @@ class Label(object):
 		self.text = text
 
 
-class MultiColorLabel(Label):
-	pass
+class MultiColorLabel(object):
+	def __init__(self, *args, **kwargs):
+		self.visible, self.color = True, 0
+
+	def setText(self, text):
+		self.text = text
+
+	def setForegroundColorNum(self, number):
+		self.color = number
+
+	def show(self):
+		self.visible = True
+
+	def hide(self):
+		self.visible = False

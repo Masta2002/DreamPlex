@@ -152,6 +152,12 @@
 		<key id="KEY_EPG" mapto="titleInfo" flags="m" />
 	</map>
 
+	<map context="DPS_Wall">
+		<key id="KEY_INFO" mapto="info" flags="m" />
+		<key id="KEY_PLAY" mapto="play" flags="m" />
+		<key id="KEY_PLAYPAUSE" mapto="play" flags="m" />
+	</map>
+
 	<map context="DPS_TitleInfo">
 		<key id="KEY_INFO" mapto="close" flags="m" />
 		<key id="KEY_EPG" mapto="close" flags="m" />

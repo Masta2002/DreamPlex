@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:33+0100\n"
+"POT-Creation-Date: 2026-12-27 02:37+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -975,6 +975,9 @@ msgstr "De titel staat nu op de kijklijst."
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Toetsen 0 tot 9: volgend item met deze letter"
 
+msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
+msgstr "Toetsen 1 tot 3: andere functies van de kleurtoetsen, 4: lettertoetsen"
+
 msgid "Keys 2 to 9: next title with one of these letters"
 msgstr "Toetsen 2 tot 9: volgende titel met een van deze letters"
 
@@ -989,6 +992,9 @@ msgstr "Laat gebruikersnaam of wachtwoord leeg om je met een code aan te melden:
 
 msgid "Length"
 msgstr "Lengte"
+
+msgid "Letter keys off"
+msgstr "Lettertoetsen uit"
 
 msgid "Library for backdrop videos"
 msgstr "Bibliotheek voor achtergrondvideo's"

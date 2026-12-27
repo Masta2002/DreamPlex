@@ -17,6 +17,7 @@ V 3.0
 * the ground of a page in the colours of the picture, to be switched for each of the pages: large picture with covers, page of a title, details with covers, poster wall
 * after a film: similar titles (can be switched off); while a title is playing the info key shows its description and cast
 * the help key works in all menus and lists; number keys jump to a letter in the menus
+* poster wall, details and large picture with covers have the functions 1 to 4 of the colour keys, as the lists: the view changes everywhere with 2 and red
 * a server can be copied (menu key in the list of servers); "refresh library" loads the pictures again as well
 * system check: names missing packages and installs them from the feed
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works

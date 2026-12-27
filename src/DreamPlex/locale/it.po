@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:33+0100\n"
+"POT-Creation-Date: 2026-12-27 02:37+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -975,6 +975,9 @@ msgstr "Il titolo è ora nella watchlist."
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Tasti da 0 a 9: voce successiva con questa lettera"
 
+msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
+msgstr "Tasti da 1 a 3: altre funzioni dei tasti colorati, 4: tasti lettera"
+
 msgid "Keys 2 to 9: next title with one of these letters"
 msgstr "Tasti da 2 a 9: titolo successivo con una di queste lettere"
 
@@ -989,6 +992,9 @@ msgstr "Lascia vuoto il nome utente o la password per accedere con un codice: pr
 
 msgid "Length"
 msgstr "Durata"
+
+msgid "Letter keys off"
+msgstr "Tasti lettera off"
 
 msgid "Library for backdrop videos"
 msgstr "Libreria per i video di sfondo"

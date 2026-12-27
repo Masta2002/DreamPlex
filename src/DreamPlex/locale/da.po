@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:33+0100\n"
+"POT-Creation-Date: 2026-12-27 02:37+0100\n"
 "PO-Revision-Date: 2015-03-09 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -966,6 +966,9 @@ msgstr ""
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr ""
 
+msgid "Keys 1 to 3: other functions of the colour keys, 4: letter keys"
+msgstr ""
+
 msgid "Keys 2 to 9: next title with one of these letters"
 msgstr ""
 
@@ -979,6 +982,9 @@ msgid "Leave username or password empty to sign in with a code: press blue, then
 msgstr ""
 
 msgid "Length"
+msgstr ""
+
+msgid "Letter keys off"
 msgstr ""
 
 msgid "Library for backdrop videos"

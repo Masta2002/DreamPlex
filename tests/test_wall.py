@@ -228,13 +228,16 @@ class TestTheWall(_Case):
 
 	def test_the_letters(self):
 		screen = self.wall(*[video(str(index), title) for index, title in enumerate(("Alien", "Aliens", "Brazil", "Casablanca", "Dune", "Gravity"))])
+		screen.press("4")
 		for key, title in (("2", "Brazil"), ("2", "Casablanca"), ("2", "Alien"), ("4", "Gravity"), ("9", "Gravity"), ("3", "Dune")):
 			screen.press(key)
 			self.assertEqual(screen["title"].text, title)
+		screen.press("red", "2")
+		self.assertEqual((screen["title"].text, screen.currentFunctionLevel), ("Dune", "2"), "the keys choose a level again")
 
 	def test_a_library_with_nothing_in_it_and_every_key(self):
 		screen = self.wall()
-		screen.press("up", "down", "left", "right", "nextBouquet", "prevBouquet", "2", "ok", "green", "yellow")
+		screen.press("up", "down", "left", "right", "nextBouquet", "prevBouquet", "ok", "green", "yellow", "blue", "2", "green", "yellow", "blue", "3", "yellow", "blue", "4", "2", "blue", "1")
 		self.assertTrue(screen["status"].visible)
 		self.assertFalse(screen["frame"].visible)
 		screen.press("cancel")
@@ -245,9 +248,9 @@ class TestTheWall(_Case):
 		screen = self.open(wall.DPS_PosterWall, "movies", lambda: self.load("/library/sections/1/all"))
 		self.assertIn("401", screen["status"].text)
 
-	def test_green_goes_on_where_it_was_left(self):
+	def test_play_goes_on_where_it_was_left(self):
 		screen = self.wall(video("1", "New"), video("2", "Begun", more='viewOffset="60000"'))
-		for keys, resume in ((("green",), False), (("right", "green"), True)):
+		for keys, resume in ((("play",), False), (("right", "play"), True), (("green", "play"), False)):
 			screen.press(*keys)
 			callback, player, args, kwargs = screen.session.opened[-1]
 			self.assertIs(player, self.player)
@@ -255,7 +258,7 @@ class TestTheWall(_Case):
 
 	def test_after_the_player_the_mark_is_the_one_of_the_server(self):
 		screen = self.wall(video("1", "New"), video("2", "Other"))
-		screen.press("green")
+		screen.press("play")
 		self.server.add_xml("/library/metadata/1", container(video("1", "New", more='viewCount="1"')))
 		screen.session.opened[-1][0]((False,))
 		self.assertEqual((screen["state0"].text, screen["state0"].visible, screen["state1"].visible), (u"\u2713", True, False))
@@ -267,10 +270,51 @@ class TestTheWall(_Case):
 			self.assertEqual(self.server.requests[-1]["path"], path)
 			self.assertEqual(screen.entries[0][3], state)
 
-	def test_blue_is_the_next_view(self):
+	def test_red_is_the_next_view_as_in_the_lists(self):
 		screen = self.many(3)
-		screen.press("blue")
+		screen.press("2")
+		self.assertEqual(screen["key_red"].text, "Other view")
+		screen.press("red")
 		self.assertEqual(screen.answer, ((1,),))
+		with mock.patch.object(wall.DPS_PosterWall, "firstFunctionLevel", "2"):
+			screen = self.many(3)
+		screen.press("red")
+		self.assertEqual(screen.answer, ((1,),), "again and again")
+
+	def test_the_modes_of_the_lists(self):
+		screen = self.wall(video("1", "A", more='viewCount="1"'), video("2", "B", more='viewOffset="60000"'), video("3", "C"))
+		def names():
+			return [screen[f"key_{x}"].text for x in ("red", "green", "yellow", "blue")]
+		self.assertEqual(names(), ["playmode 'single'", "resume 'On'", "set 'Unseen'", "playback mode 'Streamed'"])
+		screen.press("right", "red", "green", "blue")
+		self.assertEqual(names(), ["playmode 'multi'", "resume 'Off'", "set 'Seen'", "playback mode 'Transcoded'"])
+		screen.press("ok")
+		entry, library, source = screen.session.opened[-1][2]
+		page = self.open(wall.DPS_TitleDetails, entry, library, source)
+		page.press("green")
+		args, kwargs = page.session.opened[-1][2:]
+		self.assertEqual(([x[0] for x in args[0]], args[1], args[3], args[5], kwargs["forceResume"]), (["B", "C"], 0, True, "1", False))
+
+	def test_a_collection_has_no_other_views(self):
+		self.server.add_xml("/library/sections/1/all", container(video("1", "Alien"), video("2", "Brazil")))
+		with mock.patch.object(wall.DPS_PosterWall, "firstFunctionLevel", "2"):
+			screen = self.open(wall.DPS_PosterWall, "movies", lambda: self.load("/library/sections/1/all"), "Bond", False)
+		self.assertEqual(screen.currentFunctionLevel, "1")
+		screen.press("2")
+		self.assertEqual([screen[f"key_{x}"].text for x in ("red", "yellow", "blue")], ["", "", "show 'Details'"])
+		screen.press("red", "4", "2")
+		self.assertEqual(screen["title"].text, "Brazil")
+
+	def test_new_pictures(self):
+		self.server.add_xml("/library/sections/1/all", container(video("1", "Alien"), video("2", "Brazil")))
+		asked = []
+		screen = self.open(wall.DPS_PosterWall, "movies", lambda **more: asked.append(more) or self.load("/library/sections/1/all"))
+		with mock.patch.object(wall, "StoredFiles") as files, mock.patch.object(wall, "runInThread", lambda work, onDone, screen: onDone(work(), None)):
+			screen.press("2", "yellow")
+			self.assertEqual(files().forgetTitles.call_args[0][1], ["1", "2"])
+			self.assertEqual((asked, len(screen.entries)), ([{}, {"forceUpdate": True}], 2))
+			screen.press("right", "3", "yellow")
+			self.assertEqual(files().forgetTitles.call_args[0][1], ["2"])
 
 	def test_a_collection_opens_another_wall(self):
 		self.server.add_xml("/library/sections/1/all", container('<Directory ratingKey="9" key="/library/collections/9/children" type="collection" title="Bond"/>'))

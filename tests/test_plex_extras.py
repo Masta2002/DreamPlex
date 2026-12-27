@@ -315,7 +315,7 @@ class TestTheCovers(_Case):
 			self.assertEqual(screen.backdrops.wanted, [("backdrop", "2", "backdrop")])
 			screen.showBackdrop("backdrop", "picture")
 			self.assertTrue(screen["backdrop"].visible)
-			screen.press("blue")
+			screen.press("2", "red")
 			self.assertEqual(screen.answer, ((1,),))
 
 	def test_the_ground_has_the_colours_of_the_picture(self):

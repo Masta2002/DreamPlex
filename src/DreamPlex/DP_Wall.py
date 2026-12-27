@@ -34,6 +34,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 from . import _, ngettext
+from .DP_CleanUp import StoredFiles
 from .DP_Display import ShowsOnDisplay
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
@@ -45,6 +46,7 @@ from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, runInThread
+from .DPH_ScreenHelper import DPH_MultiColorFunctions
 from .DPH_Singleton import Singleton
 
 
@@ -194,10 +196,19 @@ class PictureLoader:
 class PlaysTitles:
 	"""What the wall and the page of a title have in common: starting the player."""
 
+	autoPlayMode = False  # goes on with the next title of the wall
+	resumeMode = True
+	playbackMode = None  # as the server is set
+	wall = None  # the page of a title was opened from
+
 	def play(self, entries, index, libraryName, resume=False, extra=False, wantedPlayer=None):
 		from .DP_Player import DP_Player  # loads the whole info bar of enigma2, so only when something is played
 		serverConfig = Singleton().getPlexInstance().g_serverConfig
-		playbackMode = "1" if extra else serverConfig.playbackType.value
+		playbackMode = "1" if extra else self.playbackMode or serverConfig.playbackType.value
+		if self.wall is not None and self.autoPlayMode and not extra and len(entries) == 1:
+			titles = [x for x in self.wall.entries if x[1].get("tagType") == "Video"]
+			index = next((number for number, x in enumerate(titles) if x[1].get("ratingKey") == entries[0][1].get("ratingKey")), None)
+			entries, index = (entries, 0) if index is None else (entries + titles[index + 1:], 0)
 		self.session.openWithCallback(self.onPlayerClosed, DP_Player, entries, index, libraryName, not extra and len(entries) > 1, False, playbackMode, forceResume=resume, isExtraData=extra, wantedPlayer=wantedPlayer)
 
 	def onPlayerClosed(self, answer=None):
@@ -230,7 +241,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -241,7 +252,8 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 	"title", "info", "summary", "position", "status" (Label), "key_red" and
 	"key_green", "key_yellow", "key_blue" (StaticText); "ground" (Pixmap, the
 	whole page behind all others) gets the colours of the title, if that is
-	switched on. The names of the screen
+	switched on; "L1" ... "L4" (MultiColorLabel, which functions the colour keys
+	have). The names of the screen
 	are DPS_PosterWall and the one with the size, which counts first:
 	DPS_PosterWallSmall (13 x 3 places), DPS_PosterWallNormal (9 x 2),
 	DPS_PosterWallLarge (6 x 2); the banners are DPS_BannerWall (3 x 5).
@@ -249,6 +261,8 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 
 	ALLOW_SUSPEND = True  # OpenViX: else the power key does nothing in here
 
+	firstFunctionLevel = levelBefore = "1"  # of the next view, see DP_View
+	functions = None  # a closed screen has none
 	KIND = "poster"
 	# columns, rows, size of a place, height of the area with the places
 	SIZES = {"Small": (13, 3, 80, 120, 400), "Normal": (9, 2, 122, 183, 400), "Large": (6, 2, 164, 246, 520)}
@@ -282,7 +296,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 		<widget name="frame" position="{left - self.FRAME},{66 - self.FRAME}" size="{self.width + 2 * self.FRAME},{self.height + 2 * self.FRAME}" backgroundColor="{highlight}" zPosition="0" />{"".join(places)}
 		<widget name="title" position="30,{below}" size="1070,34" font="{font};27" foregroundColor="{highlight}" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
 		<widget name="position" position="1110,{below}" size="140,34" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />
-		<widget name="info" position="30,{below + 34}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />{summary}""", ("red", "green", "yellow", "blue"))
+		<widget name="info" position="30,{below + 34}" size="1220,30" font="Regular;20" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />{summary}{self.getLevels()}""", ("red", "green", "yellow", "blue"))
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		"""@param loadLibrary: callable without arguments, gives the list and its header"""
@@ -296,6 +310,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 		self.isLibrary = isLibrary  # else what a title of it holds, a collection
 		self.libraryName = libraryName
 		self.loadLibrary = loadLibrary
+		self.wall = self
 		self.setTitle(title or _("Poster wall"))
 		self.entries = []
 		self.index = 0
@@ -311,33 +326,130 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 		self.groundTimer = eTimer()
 		self.groundTimer.callback.append(self.showGround)
 		self.onClose.append(self.groundTimer.stop)
-		self["key_red"] = StaticText(_("Close"))
-		self["key_green"] = StaticText(_("Play"))
-		self["key_yellow"] = StaticText(_("Watched"))
-		self["key_blue"] = StaticText(_("Other view") if isLibrary else "")
-		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions"], {
+		for name in ("red", "green", "yellow", "blue"):
+			self[f"key_{name}"] = StaticText("")
+		self.setMultiLevelElements(levels=4)
+		# as in the lists: number of the level: colour: name and function
+		self.functions = {
+			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (self.getWatchedName, self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
+			"2": {"blue": (_("show 'Details'"), self.keyOk)},
+			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)},
+			"4": {"red": (_("Letter keys off"), lambda: self.showLevel(self.levelBefore))}
+		}
+		if isLibrary:  # what a title holds has one view and nothing to refresh
+			self.functions["2"].update({"red": (_("Other view"), self.keyView), "yellow": (_("refresh Library"), self.keyRefresh)})
+		self.playbackMode = str(Singleton().getPlexInstance().g_serverConfig.playbackType.value)
+		numbers = _("Keys 1 to 3: other functions of the colour keys, 4: letter keys")
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "NumberActions", "ChannelSelectBaseActions", "DPS_Wall"], {
 			"ok": (self.keyOk, _("Open the selected entry")),
 			"cancel": (self.keyCancel, _("Back")),
-			"red": (self.keyCancel, _("Back")),
-			"green": (self.keyPlay, _("Play")),
-			"yellow": (self.keyWatched, _("Watched")),
-			"blue": (self.keyView, _("Other view")),
+			**{x: (lambda color=x: self.keyColor(color), _("What stands beside this colour")) for x in ("red", "green", "yellow", "blue")},
 			"menu": (self.keyMenu, _("Menu of the title")),
+			"info": (self.keyOk, _("show 'Details'")),
+			"play": (self.keyPlay, _("Play")),
 			"left": (lambda: self.move(-1), None),
 			"right": (lambda: self.move(1), None),
 			"up": (lambda: self.move(-self.columns), None),
 			"down": (lambda: self.move(self.columns), None),
 			"nextBouquet": (lambda: self.move(-self.places), _("Previous page")),
 			"prevBouquet": (lambda: self.move(self.places), _("Next page")),
-			**{str(x): (lambda digit=x: self.jumpToLetter(digit), _("Keys 2 to 9: next title with one of these letters") if x == 2 else None) for x in range(2, 10)}
+			**{str(x): (lambda digit=x: self.keyDigit(digit), numbers if x == 2 else None) for x in range(1, 10)}
 		}, -1)
 		self.pictures = PictureLoader(self, self.showPicture)
+		self.onLayoutFinish.append(self.showFirstLevel)
 		self.onLayoutFinish.append(self.reload)
 		self.onLayoutFinish.append(self.showWholeSummary)  # enigma2 takes only methods there, no lambda
 		self.onClose.append(self.pictures.close)
 
 	def showWholeSummary(self):
 		skinLook.showWholeLines(self["summary"], 20)
+
+	def getLevels(self):
+		return "".join(f"""
+		<widget name="L{x}" position="{1196 + x * 14},690" size="14,27" font="{skinLook.font};17" backgroundColor="{skinLook.background}" transparent="1" halign="center" valign="center" zPosition="6" />""" for x in range(1, 5))
+
+	def showFirstLevel(self):
+		self.showLevel(self.firstFunctionLevel if self.isLibrary else "1")
+
+	def showLevel(self, level):
+		self.setLevelActive(level)
+		self.showKeyNames()
+
+	def showKeyNames(self):
+		for name in ("red", "green", "yellow", "blue"):
+			text = self.functions[self.currentFunctionLevel].get(name, ("", ))[0]
+			self[f"key_{name}"].setText(text() if callable(text) else text)
+
+	def keyColor(self, name):
+		function = self.functions[self.currentFunctionLevel].get(name)
+		if function is not None:
+			function[1]()
+			if self.functions is not None:
+				self.showKeyNames()
+
+	# the modes of the lists, the page of a title takes them over
+
+	def getPlayModeName(self):
+		return _("playmode 'multi'") if self.autoPlayMode else _("playmode 'single'")
+
+	def togglePlayMode(self):
+		self.autoPlayMode = not self.autoPlayMode
+
+	def getResumeModeName(self):
+		return _("resume 'On'") if self.resumeMode else _("resume 'Off'")
+
+	def toggleResumeMode(self):
+		self.resumeMode = not self.resumeMode
+
+	def getPlaybackModeName(self):
+		return _("playback mode '%s'") % {"0": _("Streamed"), "1": _("Transcoded"), "2": _("Direct Local")}[self.playbackMode]
+
+	def togglePlaybackMode(self):
+		self.playbackMode = str((int(self.playbackMode) + 1) % 3)
+
+	def getWatchedName(self):
+		return _("set 'Unseen'") if self.entries and self.entries[self.index][3] == "seen" else _("set 'Seen'")
+
+	def keyDigit(self, digit):
+		if self.currentFunctionLevel != "4":
+			if digit <= 4:
+				self.levelBefore = self.currentFunctionLevel
+				self.showLevel(str(digit))
+		elif digit > 1:
+			self.jumpToLetter(digit)
+
+	def keyRefresh(self):
+		"""The server looks for new files, the pictures are loaded again."""
+		if self.entries:
+			url = (self.entries[0][2] or {}).get("libraryRefreshURL")
+			if url:
+				fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+			prefix = Singleton().getPlexInstance().getServerName().lower()
+			ratingKeys = [x[1]["ratingKey"] for x in self.entries if "ratingKey" in x[1]]
+			self["status"].setText(_("Loading..."))
+			self["status"].show()
+
+			def work():
+				StoredFiles(config.plugins.dreamplex.mediafolderpath.value, config.plugins.dreamplex.cachefolderpath.value).forgetTitles(prefix, ratingKeys)
+				return self.loadLibrary(forceUpdate=True)
+
+			runInThread(work, self.onLibrary, screen=self)
+
+	def keyDeletePictures(self):
+		"""Of the selected title, they are loaded again at once."""
+		if self.entries:
+			prefix = Singleton().getPlexInstance().getServerName().lower()
+			StoredFiles(config.plugins.dreamplex.mediafolderpath.value, config.plugins.dreamplex.cachefolderpath.value).forgetTitles(prefix, [self.entries[self.index][1].get("ratingKey")])
+			self.page = -1
+			self.select(self.index)
+
+	def showServerSettings(self):
+		from .DP_Server import DPS_Server  # only for those who change something
+		self.session.open(DPS_Server)
+
+	def showGeneralSettings(self):
+		from .DP_Settings import DPS_Settings  # only for those who change something
+		self.session.open(DPS_Settings)
 
 	def getGround(self):
 		return """<widget name="ground" position="0,0" size="1280,720" alphatest="blend" scale="1" zPosition="-1" />
@@ -417,6 +529,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 		self["summary"].setText(data.get("summary") or data.get("parentSummary", ""))
 		self["position"].setText(f"{index + 1}/{len(self.entries)}")
 		self.showOnDisplay(data)
+		self.showKeyNames()  # watched or not
 		self.startGround()
 
 	def startGround(self):
@@ -461,7 +574,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 				tracks = [x for x in self.entries if x[1].get("type") == "track"]
 				self.play(tracks, tracks.index(entry), "music")
 			elif data.get("tagType") in ("Video", "Track") or data.get("type") in ("show", "season"):
-				self.session.openWithCallback(self.onDetailsClosed, DPS_TitleDetails, entry, self.libraryName)
+				self.session.openWithCallback(self.onDetailsClosed, DPS_TitleDetails, entry, self.libraryName, self)
 			elif data.get("tagType") == "Online":
 				self.showResult(_("This title is on the watchlist, but not on this server."))
 			else:  # a collection, a folder or music
@@ -477,6 +590,8 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 	def onDetailsClosed(self, entry=None):
 		if entry is not None and self.entries:
 			self.replace(entry)
+			if self.autoPlayMode:  # more than this one may have been played
+				self.reload()
 
 	def replace(self, entry):
 		self.entries[self.index] = entry
@@ -484,7 +599,7 @@ class DPS_PosterWall(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleF
 
 	def keyPlay(self):
 		if self.entries and self.entries[self.index][1].get("tagType") == "Video":
-			self.play([self.entries[self.index]], 0, self.libraryName, resume=self.entries[self.index][3] == "started")
+			self.play([self.entries[self.index]], 0, self.libraryName, resume=self.resumeMode and self.entries[self.index][3] == "started")
 		else:
 			self.keyOk()
 
@@ -552,7 +667,7 @@ class DPS_CoverWall(DPS_PosterWall):
 		<widget name="info" position="30,424" size="560,30" font="Regular;18" foregroundColor="#00ffffff" backgroundColor="{background}" transparent="1" valign="center" noWrap="1" />
 		<widget name="summary" position="30,458" size="560,150" font="{font};20" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
 		<widget name="people" position="30,616" size="1070,54" font="{font};18" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" />
-		<widget name="position" position="1110,616" size="140,30" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />""", ("red", "green", "yellow", "blue"))
+		<widget name="position" position="1110,616" size="140,30" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="right" valign="center" />{self.getLevels()}""", ("red", "green", "yellow", "blue"))
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		DPS_PosterWall.__init__(self, session, libraryName, loadLibrary, title or _("Details with covers"), isLibrary)
@@ -618,7 +733,7 @@ class DPS_StageWall(DPS_CoverWall):
 		<widget name="info" position="27,140" size="800,32" font="Regular;20" foregroundColor="#00ffffff" {clear} valign="center" noWrap="1" zPosition="3" />
 		<widget name="summary" position="27,184" size="620,170" font="{font};20" foregroundColor="#00e4e8ee" {clear} zPosition="3" />
 		<widget name="people" position="27,362" size="620,54" font="{font};18" foregroundColor="{grey}" {clear} zPosition="3" />
-		<widget name="position" position="1110,416" size="143,30" font="{font};22" foregroundColor="#00ffffff" {clear} halign="right" valign="center" zPosition="3" />""", ("red", "green", "yellow", "blue"))
+		<widget name="position" position="1110,416" size="143,30" font="{font};22" foregroundColor="#00ffffff" {clear} halign="right" valign="center" zPosition="3" />{self.getLevels()}""", ("red", "green", "yellow", "blue"))
 
 	def __init__(self, session, libraryName, loadLibrary, title="", isLibrary=True):
 		DPS_CoverWall.__init__(self, session, libraryName, loadLibrary, title or _("Large picture with covers"), isLibrary)
@@ -686,7 +801,10 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, Titl
 		<widget name="list" position="30,415" size="1220,245" font="{font};22" itemHeight="35" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" foregroundColorSelected="#00ffffff" backgroundColorSelected="{skinLook.selected}" scrollbarMode="showOnDemand" zPosition="1" />
 		<widget name="status" position="30,415" size="1220,245" font="{font};22" foregroundColor="{grey}" backgroundColor="{background}" transparent="1" halign="center" valign="center" zPosition="2" />""", ("red", "green", "yellow"))
 
-	def __init__(self, session, entry, libraryName):
+	def __init__(self, session, entry, libraryName, wall=None):
+		if wall is not None:
+			self.wall = wall
+			self.autoPlayMode, self.resumeMode, self.playbackMode = wall.autoPlayMode, wall.resumeMode, wall.playbackMode
 		self.skin = self.buildSkin()
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
@@ -933,7 +1051,7 @@ class DPS_TitleDetails(ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, Titl
 		if self.isShow or self.entry[1].get("tagType") != "Video":
 			self.keyOk()
 		else:
-			self.play([self.entry], 0, self.libraryName, resume=titleTexts.getNumber(self.entry[1], "viewOffset") > 0)
+			self.play([self.entry], 0, self.libraryName, resume=self.resumeMode and titleTexts.getNumber(self.entry[1], "viewOffset") > 0)
 
 	def keyWatched(self):
 		row = self.getSelected()
