@@ -256,6 +256,9 @@ class MediaBrowserPlayback:
 		if stream:
 			self.g_playSessionID = answer.get("PlaySessionId") or self.g_playSessionID
 			url = stream if "://" in stream else self.getContentUrl(None, stream.removeprefix(self.basePath))
+			# the list of the only version, not the list of versions: ServiceApp takes the address out of that one, and the
+			# subtitles for the player come back from the server with their path in another writing
+			url = url.replace("/master.m3u8?", "/main.m3u8?", 1)
 		else:
 			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}, it comes as it is", self, "W")
 		printl(f"address of the stream: {url}", self, "I")

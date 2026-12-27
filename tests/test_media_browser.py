@@ -272,7 +272,7 @@ class TestPlayback(_Case):
 		self.server.post(self.path("/Items/f1/PlaybackInfo"), self.convert)
 		data = self.play()
 		self.assertEqual((data["playbackType"], data["playSessionID"]), ("1", "ps1"))
-		self.assertIn(self.path("/videos/f1/master.m3u8"), data["playUrl"])
+		self.assertIn(self.path("/videos/f1/main.m3u8"), data["playUrl"])
 		self.assertEqual(data["playUrl"].count("tok1"), 1)
 		profile = self.asked["DeviceProfile"]["TranscodingProfiles"][0]
 		self.assertEqual((profile["AudioCodec"].split(",")[0], "hevc" in profile["VideoCodec"], self.asked["AudioStreamIndex"], self.asked["SubtitleStreamIndex"]), ("ac3", True, 2, -1))

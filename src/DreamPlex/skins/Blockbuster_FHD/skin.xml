@@ -329,9 +329,9 @@
     <widget name="text_HomeUserLabel" position="22,960" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="227,960" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_red" position="22,1002" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_redText" position="62,1002" size="130,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
-    <widget name="btn_green" position="192,1002" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="232,1002" size="250,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="62,1002" size="330,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_green" position="22,958" size="30,40" zPosition="5" alphatest="blend" />
+    <widget name="btn_greenText" position="62,958" size="330,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
     <widget name="heroBack" position="480,690" size="1410,360" zPosition="0" backgroundColor="#28000000" />
     <widget name="heroFrame" position="490,700" size="232,342" zPosition="1" backgroundColor="#00ff8f00" />
     <widget name="heroPoster" position="496,706" size="220,330" zPosition="2" alphatest="blend" />

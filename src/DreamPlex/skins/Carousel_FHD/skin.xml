@@ -331,9 +331,9 @@
     <widget name="text_HomeUserLabel" position="30,960" size="200,34" zPosition="5" font="OpenSans; 24" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" />
     <widget name="text_HomeUser" position="235,960" size="230,34" zPosition="5" font="OpenSans; 24" foregroundColor="foreground" backgroundColor="background" transparent="1" valign="center" />
     <widget name="btn_red" position="30,1002" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_redText" position="70,1002" size="130,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
-    <widget name="btn_green" position="200,1002" size="30,40" zPosition="5" alphatest="blend" />
-    <widget name="btn_greenText" position="240,1002" size="250,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_redText" position="70,1002" size="330,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
+    <widget name="btn_green" position="30,958" size="30,40" zPosition="5" alphatest="blend" />
+    <widget name="btn_greenText" position="70,958" size="330,40" zPosition="5" font="OpenSans; 22" foregroundColor="grey" backgroundColor="background" transparent="1" valign="center" noWrap="1" />
     <widget name="keys" position="1240,1044" size="650,28" zPosition="15" alphatest="blend" />
   </screen>
   <!-- DPS_ViewList -->
