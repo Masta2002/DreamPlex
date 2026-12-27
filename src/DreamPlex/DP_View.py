@@ -1862,6 +1862,9 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 					before["xCoord"], before["yCoord"] = self[element].getPosition()
 				self.alterGuiElementPosition(element, int(params["xCoord"]), int(params["yCoord"]))
 
+		if not self.fastScroll:  # the list is also set again after the playback, without a refresh
+			self.alterGuiElementVisibility("info", False)
+
 	def restoreElementsInViewStep(self):
 		"""
 		restores gui elements according to the self.viewChangeStorage dict and self.viewStep
