@@ -306,7 +306,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			if choice:
 				session.openWithCallback(onClosed, DPS_ServerConfig, None, kind=choice[1])
 
-		session.openWithCallback(onKind, ChoiceBox, title=_("Which kind of server do you want to add?"), list=[(name, kind) for kind, name in libraries.NAMES.items()])
+		session.openWithCallback(onKind, ChoiceBox, title=f"{_('Add server')}\n{_('Which kind of server do you want to add?')}", list=[(name, kind) for kind, name in libraries.NAMES.items()])
 
 	def __init__(self, session, entry, data=None, source=None, kind=None):
 		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy, kind the one that was asked for"""
