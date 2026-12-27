@@ -394,7 +394,8 @@ class DPH_LetterJump(DPH_Letters):
 	"""For the entries of "menu"."""
 
 	def jumpToLetter(self, digit):
-		index = self.findLetter(digit, [x[0] for x in self["menu"].list or []], self["menu"].getIndex() or 0)
+		names = [x[0].rpartition("\\C ")[2] for x in self["menu"].list or []]  # behind the point of a server
+		index = self.findLetter(digit, names, self["menu"].getIndex() or 0)
 		if index is not None:
 			self["menu"].setIndex(index)
 			self.refreshMenu()

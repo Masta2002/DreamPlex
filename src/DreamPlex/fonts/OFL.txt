@@ -1,6 +1,8 @@
 Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 
+OpenSans.ttf is modified: the black circle (U+25CF) is the one of Roboto.
+
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------

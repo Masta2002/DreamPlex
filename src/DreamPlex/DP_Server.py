@@ -45,6 +45,7 @@ from .DP_Config import copyServerEntryConfig, initServerEntryConfig
 from .DP_KeyStrip import ShowsKeys
 from .DP_Libraries import libraries
 from .DP_Mappings import DPS_Mappings
+from .DP_ServerStatus import serverStatus, ShowsServerStatus
 from .DP_SignIn import DPS_SignIn, EmbyConnectPin, QuickConnectPin
 from .DP_Users import DPS_Users
 from .DP_ViewFactory import getGuiElements
@@ -59,8 +60,8 @@ from .DPH_Singleton import Singleton
 GDM_MAX_ATTEMPTS = 10
 
 
-class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
-	"""For skinners: "entryList" has name, address, port or e-mail, active, the settings and the sign of the kind of server (png = 5)."""
+class DPS_Server(ShowsKeys, ShowsServerStatus, Screen, DPH_PlexScreen):
+	"""For skinners: "entryList" has name (with a coloured point: online or not), address, port or e-mail, active, the settings and the sign of the kind of server (png = 5)."""
 
 	ICONS = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins/default_FHD/icons")
 
@@ -106,6 +107,8 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 				"menu": self.keyMenu,
 				}, -1)
 
+		self["entryList"].onSelectionChanged.append(self.updateHeader)
+		self.initServerStatus()
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onClose.append(self.stopDiscovery)
 
@@ -113,7 +116,7 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()
 
-		self["header"].setText(f"{_('Server List:')}   {_('MENU: copy the entry')}")
+		self.updateHeader()
 
 		self["columnHeader"].setText(_("Name                                         IP/plex.tv                                            Port/Email                                        Active"))
 
@@ -143,12 +146,23 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 			active = _("yes") if serverConfig.state.value else _("no")
 
-			self.myEntryList.append((name, text1, text2, active, serverConfig, self.getPicture(serverConfig.serverKind.value)))
+			self.myEntryList.append((serverStatus.getName(serverConfig, name), text1, text2, active, serverConfig, self.getPicture(serverConfig.serverKind.value)))
 
 		return self.myEntryList
 
 	def updateList(self):
 		self["entryList"].setList(self.buildEntryList())
+		self.updateHeader()
+		serverStatus.check()  # a new one or other settings
+
+	def onServerStatus(self):
+		self["entryList"].updateList(self.buildEntryList())  # keeps the selected entry
+		self.updateHeader()
+
+	def updateHeader(self):
+		serverConfig = self.getSelectedServer()
+		status = serverStatus.getText(serverConfig) if serverConfig is not None else ""
+		self["header"].setText(f"{serverConfig.name.value}: {status}   {_('MENU: copy the entry')}" if status else f"{_('Server List:')}   {_('MENU: copy the entry')}")
 
 	def getSelectedServer(self):
 		entry = self["entryList"].getCurrent()  # None in an empty list

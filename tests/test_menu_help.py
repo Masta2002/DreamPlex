@@ -36,7 +36,8 @@ class TestTheHelp(unittest.TestCase):
 		for kind, name in (("plex", "Plex"), ("jellyfin", "Jellyfin"), ("emby", "Emby")):
 			server = mock.Mock()
 			server.serverKind.value = kind
-			self.assertIn(f"{name} server", self.getHelp(("Den", Plugin.MENU_SERVER, "", server)))
+			with mock.patch.object(mainmenu.serverStatus, "getText", return_value="Offline."):
+				self.assertRegex(self.getHelp(("Den", Plugin.MENU_SERVER, "", server)), f"{name} server.*\nOffline")
 		self.assertEqual(self.getHelp(None), "")
 
 	def test_every_skin_shows_it(self):

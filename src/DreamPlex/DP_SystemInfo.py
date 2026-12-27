@@ -74,23 +74,24 @@ class SystemInfo:
 			("GStreamer", getGStreamerVersionString().replace("GStreamer ", ""))
 		)
 
+	def getServer(self, entry):
+		kind = entry.connectionType.value
+		host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
+		isPlex = entry.serverKind.value == "plex"
+		return {
+			"settings": None if isPlex else entry,  # of a Jellyfin or an Emby server
+			"name": entry.name.value,
+			"host": host,  # None: plex.tv knows where it is
+			"port": int(entry.port.value),
+			"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
+			"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
+			"user": (entry.myplexCurrentHomeUser.value or entry.myplexTokenUsername.value) if isPlex else entry.userName.value,
+			"usesPlexTv": isPlex and (kind == "2" or entry.localAuth.value),
+			"usesYouTube": entry.loadExtraData.value == "2"
+		}
+
 	def getServers(self):
-		servers = []
-		for entry in config.plugins.dreamplex.Entries:
-			if entry.state.value:
-				kind = entry.connectionType.value
-				host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
-				isPlex = entry.serverKind.value == "plex"
-				servers.append({
-					"settings": None if isPlex else entry,  # of a Jellyfin or an Emby server
-					"name": entry.name.value,
-					"host": host,  # None: plex.tv knows where it is
-					"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
-					"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
-					"usesPlexTv": isPlex and (kind == "2" or entry.localAuth.value),
-					"usesYouTube": entry.loadExtraData.value == "2"
-				})
-		return servers
+		return [self.getServer(x) for x in config.plugins.dreamplex.Entries if x.state.value]
 
 	def getFolders(self):
 		plexConfig = config.plugins.dreamplex

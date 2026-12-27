@@ -146,6 +146,7 @@ NAMESPACE = {
 	"config": _Config,
 	"Plugin": _Plugin,
 	"Singleton": _Singleton,
+	"serverStatus": type("serverStatus", (), {"getName": lambda entry, name: name, "getText": lambda entry, canWake: ""}),
 	"libraries": type("libraries", (), {"create": _Backend, "NAMES": {"plex": "Plex", "jellyfin": "Jellyfin"}}),
 }
 

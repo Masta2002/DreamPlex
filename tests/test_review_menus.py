@@ -161,7 +161,8 @@ class TestTheServers(_Case):
 		entry = helpers.make_server_config(name="Cabin", port=32400)
 		entry.connectionType.value, entry.dns.value, entry.state.value = "1", "plex.example", False
 		rows = _bare(server.DPS_Server).buildEntryList()
-		self.assertEqual([x[:4] for x in rows], [("Home", "192.0.2.7", "32400", _("yes")), ("Cabin", "plex.example", "32400", _("no"))])
+		self.assertRegex(rows[0][0], r"\\c[0-9a-f]{8}\u25cf\\C Home$")
+		self.assertEqual([(x[0].rpartition(" ")[2], *x[1:4]) for x in rows], [("Home", "192.0.2.7", "32400", _("yes")), ("Cabin", "plex.example", "32400", _("no"))])
 
 	def test_the_keys_on_an_empty_list(self):
 		screen = _bare(server.DPS_Server)

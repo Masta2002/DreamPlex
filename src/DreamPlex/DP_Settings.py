@@ -111,6 +111,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		styleHint = _("With the colours, pictures and font of the skin. All but the one of the skin show the TV.")
 		self.cfglist.append(getConfigListEntry(_("> Main menu"), config.plugins.dreamplex.mainMenuStyle, styleHint))
 		self.cfglist.append(getConfigListEntry(_("> Menu of a server"), config.plugins.dreamplex.serverMenuStyle, styleHint))
+		self.cfglist.append(getConfigListEntry(_("> Show whether the servers are online"), config.plugins.dreamplex.serverStatus, _("A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open.")))
 		self.cfglist.append(getConfigListEntry(_("> Banner with suggestions"), config.plugins.dreamplex.heroBanner, _("In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it.")))
 		if config.plugins.dreamplex.heroBanner.value:
 			self.cfglist.append(getConfigListEntry(_(">> Without hidden libraries"), config.plugins.dreamplex.heroWithoutHidden, _("The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server.")))

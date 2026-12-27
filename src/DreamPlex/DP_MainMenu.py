@@ -35,6 +35,7 @@ from .DP_MenuEntries import Plugin
 from .DP_MenuStyle import menuStyle
 from .DP_ScreenSaver import ScreenSaver
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
+from .DP_ServerStatus import serverStatus, ShowsServerStatus
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_ScreenHelper import DPH_LetterJump, DPH_Screen, DPH_ScreenHelper
@@ -42,7 +43,7 @@ from .DPH_Singleton import Singleton
 from .DPH_WOL import wake_on_lan
 
 
-class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
+class DPS_MainMenu(ShowsKeys, ShowsServerStatus, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
 
 	WAKE_PACKETS = 3  # one can get lost
 
@@ -96,6 +97,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.session.nav.stopService()
 
 		self.screenSaver = ScreenSaver(self)
+		self.initServerStatus()
 		self["menu"].onSelectionChanged.append(self.updateHelp)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
@@ -254,6 +256,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.nextExitIsQuit = True
 			self.refreshMenu()
 
+	def onServerStatus(self):
+		if self.nextExitIsQuit:  # else the System menu is open
+			self.getServerList(False)
+			self["menu"].updateList(self.mainMenuList)  # keeps the selected entry
+			self.refreshMenu()
+
 	def refreshMenu(self):
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
@@ -275,7 +283,8 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 		if entry is None:
 			text = ""
 		elif entry[1] == Plugin.MENU_SERVER:
-			text = _("Open the libraries of this %s server.") % libraries.NAMES[entry[3].serverKind.value]
+			texts = _("Open the libraries of this %s server.") % libraries.NAMES[entry[3].serverKind.value], serverStatus.getText(entry[3], True)
+			text = "\n".join(x for x in texts if x)
 		else:
 			text = helpTexts.get(entry[1], "")
 		self["help"].setText(text)
@@ -305,7 +314,8 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			kind, name = libraries.NAMES[serverConfig.serverKind.value], serverConfig.name.value
 			# the skins choose the picture by this, "serverEntry" is the one of Plex
 			picture = {"plex": "serverEntry"}.get(serverConfig.serverKind.value, f"{serverConfig.serverKind.value}Entry")
-			entry = (f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name, Plugin.MENU_SERVER, picture, serverConfig)
+			text = f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name
+			entry = (serverStatus.getName(serverConfig, text), Plugin.MENU_SERVER, picture, serverConfig)
 			self.mainMenuList.append(entry)
 			if serverConfig.autostart.value and allowOverride:
 				self.selectionOverride = entry
