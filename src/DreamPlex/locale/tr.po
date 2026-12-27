@@ -1,0 +1,2121 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Erişim token'ı (isteğe bağlı)"
+
+msgid " > Autostart"
+msgstr " > Otomatik başlat"
+
+msgid " > Connection Type"
+msgstr " > Bağlantı türü"
+
+msgid " > Local Authentication"
+msgstr " > Yerel kimlik doğrulama"
+
+msgid " > Name"
+msgstr " > Ad"
+
+msgid " > Playback Type"
+msgstr " > Oynatma türü"
+
+msgid " > Secure connection (https)"
+msgstr " > Güvenli bağlantı (https)"
+
+msgid " > State"
+msgstr " > Durum"
+
+msgid " > Sync Movies Media"
+msgstr " > Filmleri eşitle"
+
+msgid " > Sync Music Media"
+msgstr " > Müzikleri eşitle"
+
+msgid " > Sync Shows Media"
+msgstr " > Dizileri eşitle"
+
+msgid " > Trailer"
+msgstr " > Fragman"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Wake on LAN (WoL) kullan"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Başlangıçta kullanıcıyı sor"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> DTS ve TrueHD sesi AC3'e dönüştür"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Doğrudan yerel modda altyazıları yeniden adlandır"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC adresi (12 karakter, ayırıcısız), yalnızca WoL için"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Segment boyutu (saniye)"
+
+msgid " >> Settings Pincode"
+msgstr " >> Ayarlar için PIN kodu"
+
+msgid " >> Target subtitle language"
+msgstr " >> Altyazı dili"
+
+msgid " >> Transcoding quality"
+msgstr " >> Dönüştürme kalitesi"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Dönüştürme video codec'i"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Ayarları PIN ile koru"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Evrensel dönüştürücüyü kullan"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Sunucu bekleme süresi (en çok 180 saniye), yalnızca WoL için"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv Home kullanıcıları"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv şifresi"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv PIN koruması"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv PIN kodu"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv token'ı"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv kullanıcı adı"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d bölüm"
+msgstr[1] "%d bölüm"
+
+msgid "%d minutes"
+msgstr "%d dakika"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d sezon"
+msgstr[1] "%d sezon"
+
+msgid "%d seconds"
+msgstr "%d saniye"
+
+msgid "%s - Season %s"
+msgstr "%s - Sezon %s"
+
+msgid "%s trailer"
+msgstr "%s fragman"
+
+msgid "%s: %d new pictures"
+msgstr "%s: %d yeni resim"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: %d yeni resim, %d başarısız"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: plex.tv hesabı"
+
+msgid "%s: connection to the server"
+msgstr "%s: sunucu bağlantısı"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 dakika"
+
+msgid "100 % is as large as it fits."
+msgstr "%100, sığabilecek en büyük boyuttur."
+
+msgid "<unknown>"
+msgstr "<bilinmiyor>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Uzaktan kumandayı etkinleştir"
+
+msgid "> Always show the whole picture"
+msgstr "> Resmin tamamını her zaman göster"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Sunucu menüsünü düzenle"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Ses parçası alıcının dilinde"
+
+msgid "> Banner with suggestions"
+msgstr "> Öneri bandı"
+
+msgid "> Boxname"
+msgstr "> Cihaz adı"
+
+msgid "> Cache Folder Path"
+msgstr "> Önbellek klasörü"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Resim renkleri: kapaklı ayrıntılar"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Resim renkleri: kapaklı büyük resim"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Resim renkleri: içerik sayfası"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Resim renkleri: afiş duvarı"
+
+msgid "> Config Folder Path"
+msgstr "> Yapılandırma klasörü"
+
+msgid "> Countdown to the next title"
+msgstr "> Sonraki içeriğe geri sayım"
+
+msgid "> Cover while music is playing"
+msgstr "> Müzik çalarken kapak"
+
+msgid "> Debug Mode"
+msgstr "> Hata ayıklama modu"
+
+msgid "> Default View for Movies"
+msgstr "> Filmler için varsayılan görünüm"
+
+msgid "> Default View for Music"
+msgstr "> Müzik için varsayılan görünüm"
+
+msgid "> Default View for Shows"
+msgstr "> Diziler için varsayılan görünüm"
+
+msgid "> Default View for mixed content"
+msgstr "> Karışık içerik için varsayılan görünüm"
+
+msgid "> Detail type for additional data"
+msgstr "> Ek bilgilerin türü"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> Alıcının ön panelinde DreamPlex"
+
+msgid "> Exit function in Player"
+msgstr "> Oynatıcıda EXIT tuşunun işlevi"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Yeni içeriklerin resimlerini arka planda yükle"
+
+msgid "> Media Folder Path"
+msgstr "> Medya klasörü"
+
+msgid "> Menus as a list on the left"
+msgstr "> Menüler solda liste olarak"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> 3D filmlerde menüler de 3D"
+
+msgid "> Player Temp Path"
+msgstr "> Oynatıcının geçici klasörü"
+
+msgid "> Player for streams"
+msgstr "> Akışlar için oynatıcı"
+
+msgid "> Remember the last use of a library"
+msgstr "> Kütüphanenin son kullanımını hatırla"
+
+msgid "> Remote Player Port"
+msgstr "> Uzaktan kumanda portu"
+
+msgid "> Screen saver in the menus"
+msgstr "> Menülerde ekran koruyucu"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Zorunlu altyazıları ara ve kullan"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Arka planları video olarak göster"
+
+msgid "> Show Filter for Section"
+msgstr "> Kategori filtresini göster"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Oynatıcı afişini harici LCD'de göster"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Eklentiyi ana menüde göster"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Eklentiyi Uzantılar'da göster (mavi tuş)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Eklentiyi eklenti listesinde göster"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Dizilerde izlenen/izlenmeyen sayısını göster"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> plex.tv kategorileri için ek bilgileri göster"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Görünümlerde arka plan resmi yerine canlı TV göster"
+
+msgid "> Similar titles after a film"
+msgstr "> Filmden sonra benzer içerikler"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Afiş duvarında kapak boyutu"
+
+msgid "> Skip the credits"
+msgstr "> Jeneriği atla"
+
+msgid "> Skip the intro"
+msgstr "> Girişi atla"
+
+msgid "> Start with Filtermode"
+msgstr "> Filtre moduyla başla"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Başlangıçta canlı TV'yi durdur"
+
+msgid "> Summarize Sections"
+msgstr "> Kategorileri birleştir"
+
+msgid "> Summarize Servers"
+msgstr "> Sunucuları birleştir"
+
+msgid "> Use Cache for Sections"
+msgstr "> Kategoriler için önbellek kullan"
+
+msgid "> Use Picture Cache"
+msgstr "> Resim önbelleğini kullan"
+
+msgid "> Use fastScroll as default"
+msgstr "> Varsayılan olarak hızlı kaydır"
+
+msgid "> Used Skin"
+msgstr "> Kullanılan arayüz"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> plex.tv üzerinden dolaylı bağlantı (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Hata ayıklama dosyası yaz"
+
+msgid ">> Alignment of the times"
+msgstr ">> Sürelerin hizalaması"
+
+msgid ">> Color of the progress bar"
+msgstr ">> İlerleme çubuğunun rengi"
+
+msgid ">> Font size on the display"
+msgstr ">> Ön paneldeki yazı boyutu"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> İlerleme çubuğunun çerçevesi"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Başlığın kaç kez kayacağı"
+
+msgid ">> Kind of picture"
+msgstr ">> Resim türü"
+
+msgid ">> Lines between the times"
+msgstr ">> Süreler arasındaki çizgiler"
+
+msgid ">> Log Folder Path"
+msgstr ">> Günlük klasörü"
+
+msgid ">> Long titles on the display"
+msgstr ">> Ön panelde uzun başlıklar"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Günlük dosyasının en büyük boyutu"
+
+msgid ">> Names above the times"
+msgstr ">> Sürelerin üstünde adları"
+
+msgid ">> Older log files to keep"
+msgstr ">> Saklanacak eski günlük dosyaları"
+
+msgid ">> On the right, line %d"
+msgstr ">> Sağda, satır %d"
+
+msgid ">> Own folder"
+msgstr ">> Özel klasör"
+
+msgid ">> Picture on the display"
+msgstr ">> Ön paneldeki resim"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Dizilerde tema müziğini çal"
+
+msgid ">> Size of line %d"
+msgstr ">> Satır %d boyutu"
+
+msgid ">> Times with seconds"
+msgstr ">> Süreler saniyeli"
+
+msgid ">> While live TV is running"
+msgstr ">> Canlı TV açıkken"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Gizli kütüphaneler hariç"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Her başlangıçta burada yeni bir dreamplex.log oluşturulur. /tmp bellektedir ve yeniden başlatmadan sonra boştur."
+
+msgid "A new file is started when this size is reached."
+msgstr "Bu boyuta ulaşıldığında yeni bir dosya başlatılır."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Her satırın üstünde küçük bir metin, örn. Kalan."
+
+msgid "Abort"
+msgstr "Durdur"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Plex için uzaktan kumanda işlevi olan her uygulamayla kullanabilmek için etkinleştirin."
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Add Entry"
+msgstr "Kayıt ekle"
+
+msgid "Add User"
+msgstr "Kullanıcı ekle"
+
+msgid "Adding new mapping was not completed"
+msgstr "Yeni eşleme eklenemedi"
+
+msgid "Adding new user was not completed"
+msgstr "Yeni kullanıcı eklenemedi"
+
+msgid "Albums"
+msgstr "Albümler"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "All Artists"
+msgstr "Tüm sanatçılar"
+
+msgid "All Movies"
+msgstr "Tüm filmler"
+
+msgid "All Shows"
+msgstr "Tüm diziler"
+
+msgid "All episodes"
+msgstr "Tüm bölümler"
+
+msgid "Always show the whole picture"
+msgstr "Resmin tamamını her zaman göster"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Jenerikte veya sonda sıradaki içeriği duyurur. Yalnızca içerikler art arda oynatılıyorsa."
+
+msgid "Arrange the libraries"
+msgstr "Kütüphaneleri düzenle"
+
+msgid "Artists"
+msgstr "Sanatçılar"
+
+msgid "Ask for pin?"
+msgstr "PIN sorulsun mu?"
+
+msgid "Aspect Ratio:"
+msgstr "En boy oranı:"
+
+msgid "Audio Channels:"
+msgstr "Ses kanalları:"
+
+msgid "Audio Codec:"
+msgstr "Ses codec'i:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Ses işlevleri\n\nBurada dili değiştirmek yalnızca dönüştürme etkinse geçerli olur!"
+
+msgid "Audio tracks"
+msgstr "Ses parçaları"
+
+msgid "Audio:"
+msgstr "Ses:"
+
+msgid "Authors"
+msgstr "Yazarlar"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Backdrop"
+msgstr "Arka plan"
+
+msgid "Backdrop %d of %d"
+msgstr "Arka plan %d / %d"
+
+msgid "Backdrop videos"
+msgstr "Arka plan videoları"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Bu olmadan arka plan videoları oluşturulamaz."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Bu olmadan arka plan videoları gösterilemez."
+
+msgid "Backdrops"
+msgstr "Arka planlar"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Arka plan resimleri (%dx%d): %d"
+
+msgid "Background"
+msgstr "Arka plan"
+
+msgid "Background picture"
+msgstr "Arka plan resmi"
+
+msgid "Banners"
+msgstr "Bannerlar"
+
+msgid "Behind the scenes"
+msgstr "Kamera arkası"
+
+msgid "Bitrate:"
+msgstr "Bit hızı:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Oynatıcı açıkken, TV için ne ayarlanmış olursa olsun, gerilmiş veya kesilmiş resim yerine siyah şeritler gösterilir."
+
+msgid "By Actor"
+msgstr "Oyuncuya göre"
+
+msgid "By Age Rating"
+msgstr "Yaş sınırına göre"
+
+msgid "By Album"
+msgstr "Albüme göre"
+
+msgid "By Collection"
+msgstr "Koleksiyona göre"
+
+msgid "By Content Rating"
+msgstr "Yaş sınırına göre"
+
+msgid "By Country"
+msgstr "Ülkeye göre"
+
+msgid "By Decade"
+msgstr "On yıla göre"
+
+msgid "By Director"
+msgstr "Yönetmene göre"
+
+msgid "By Edition"
+msgstr "Sürüme göre"
+
+msgid "By First Letter"
+msgstr "İlk harfe göre"
+
+msgid "By Folder"
+msgstr "Klasöre göre"
+
+msgid "By Genre"
+msgstr "Türe göre"
+
+msgid "By Rating"
+msgstr "Puana göre"
+
+msgid "By Resolution"
+msgstr "Çözünürlüğe göre"
+
+msgid "By Starring Actor"
+msgstr "Başrol oyuncusuna göre"
+
+msgid "By Studio"
+msgstr "Stüdyoya göre"
+
+msgid "By Year"
+msgstr "Yıla göre"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Diziler için hesaplar ve gösterir."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Bir eşitleme hâlâ sürdüğü için arka plan videoları oluşturulamıyor."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Arka plan videoları hâlâ oluşturulduğu için eşitleme başlatılamıyor."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Cancelled!"
+msgstr "İptal edildi!"
+
+msgid "Cast"
+msgstr "Oyuncular"
+
+msgid "Cast:"
+msgstr "Oyuncular:"
+
+msgid "Cast: %s"
+msgstr "Oyuncular: %s"
+
+msgid "Change the port to your needs."
+msgstr "Portu gerekirse değiştirin."
+
+msgid "Chapter %d"
+msgstr "Kısım %d"
+
+msgid "Chapters"
+msgstr "Kısımlar"
+
+msgid "Choose the audio track"
+msgstr "Ses parçasını seç"
+
+msgid "Choose the subtitles"
+msgstr "Altyazıyı seç"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Close DreamPlex"
+msgstr "DreamPlex'i kapat"
+
+msgid "Collections"
+msgstr "Koleksiyonlar"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Plex tarafından onaylanan kullanıcı ayarlandı!"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Connection Settings"
+msgstr "Bağlantı ayarları"
+
+msgid "Continue Watching"
+msgstr "İzlemeye devam et"
+
+msgid "Continue watching"
+msgstr "İzlemeye devam et"
+
+msgid "Contributors"
+msgstr "Katkıda bulunanlar"
+
+msgid "Converted streams (HLS)"
+msgstr "Dönüştürülmüş akışlar (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "plex.tv'ye ulaşılamadı:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "plex.tv'ye ulaşılamadı:\n%s\n\nİpucu: Bunun yerine erişim token'ı ile IP bağlantısı kullanın."
+
+msgid "Current User:"
+msgstr "Geçerli kullanıcı:"
+
+msgid "Currently Enabled"
+msgstr "Şu anda etkin"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Date added"
+msgstr "Eklenme tarihi"
+
+msgid "Date and time"
+msgstr "Tarih ve saat"
+
+msgid "Date of release, newest first"
+msgstr "Çıkış tarihi, önce en yeni"
+
+msgid "Date of release, oldest first"
+msgstr "Çıkış tarihi, önce en eski"
+
+msgid "Debug Settings"
+msgstr "Hata ayıklama ayarları"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete Entry"
+msgstr "Kaydı sil"
+
+msgid "Delete User"
+msgstr "Kullanıcıyı sil"
+
+msgid "Delete stored pictures"
+msgstr "Kayıtlı resimleri sil"
+
+msgid "Deleted scene"
+msgstr "Silinmiş sahne"
+
+msgid "Description and cast"
+msgstr "Açıklama ve oyuncular"
+
+msgid "Details with covers"
+msgstr "Kapaklı ayrıntılar"
+
+msgid "Direct Local"
+msgstr "Doğrudan yerel"
+
+msgid "Director"
+msgstr "Yönetmen"
+
+msgid "Director:"
+msgstr "Yönetmen:"
+
+msgid "Director: %s"
+msgstr "Yönetmen: %s"
+
+msgid "Directory:"
+msgstr "Klasör:"
+
+msgid "Discover"
+msgstr "Keşfet"
+
+msgid "Display Settings"
+msgstr "Ön panel ayarları"
+
+msgid "Done"
+msgstr "Tamamlanan"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. (stein17)"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex şu klasöre yazamıyor: %s. Ayarlardan başka bir klasör seçin."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "Bu ayarlar için DreamPlex'in yeniden açılması gerekiyor:\n\n%s\n\nŞimdi yapılsın mı?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Medya eşitleme tamamlandı!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Arka plan videoları tamamlandı!\n"
+
+msgid "Duration"
+msgstr "Süre"
+
+msgid "Edit User"
+msgstr "Kullanıcıyı düzenle"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Yalnızca gerekirse etkinleştirin. Belirgin şekilde yavaşlatır."
+
+msgid "Ends at"
+msgstr "Bitiş"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Cihazınızın adını girin, örn. Oturma odası."
+
+msgid "Enter the pin here:"
+msgstr "PIN kodunu buraya girin:"
+
+msgid "Enter the username here:"
+msgstr "Kullanıcı adını buraya girin:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Başlangıçta bu sunucuyu otomatik aç."
+
+msgid "Episodes"
+msgstr "Bölümler"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Hata!\nHata mesajı: %s\nKapatmak için EXIT'e basın."
+
+msgid "Error:"
+msgstr "Hata:"
+
+msgid "Error: "
+msgstr "Hata: "
+
+msgid "Everything is fine."
+msgstr "Her şey yolunda."
+
+msgid "Extras"
+msgstr "Ekstralar"
+
+msgid "Extras and trailers"
+msgstr "Ekstralar ve fragmanlar"
+
+msgid "Featurette"
+msgstr "Tanıtım filmi"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Tüm kütüphane verileri alınıyor. Bu biraz sürebilir ..."
+
+msgid "File:"
+msgstr "Dosya:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Başarılı oturum açma sonrasında otomatik doldurulur. Başka yerde oluşturulmuş bir token da buraya yapıştırılabilir. Boş bırakılırsa yukarıdaki kullanıcı adı ve şifreyle yeniden oturum açılır."
+
+msgid "Films have no picture without it."
+msgstr "Bu olmadan filmlerde görüntü olmaz."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Bu olmadan sunucunun dönüştürdüğü filmler oynatılamaz."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Tamamlandı: %d yeni resim, %d başarısız."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Tamamlandı: %d yeni video, %d başarısız."
+
+msgid "Finishes at:"
+msgstr "Bitiş:"
+
+msgid "Folder for pictures"
+msgstr "Resim klasörü"
+
+msgid "Folder for settings"
+msgstr "Ayar klasörü"
+
+msgid "Folder for the cache"
+msgstr "Önbellek klasörü"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Enigma2 günlük klasörü"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Sunucudaki klasör, örn. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "lcd4linux gibi programlar için: oynatılan içeriğin afişi /tmp/dreamplex.jpg dosyasıdır."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "DTS desteği olmayan televizyonlar ve alıcılar için. Sunucu yalnızca sesi dönüştürür, görüntüyü olduğu gibi bırakır. ServiceApp ve exteplayer3 ile bunu alıcı yapar."
+
+msgid "Framerate:"
+msgstr "Kare hızı:"
+
+msgid "Free"
+msgstr "Boş"
+
+msgid "Free space for pictures"
+msgstr "Resimler için boş alan"
+
+msgid "General Settings"
+msgstr "Genel ayarlar"
+
+msgid "Genre:"
+msgstr "Tür:"
+
+msgid "Go to a time"
+msgstr "Belirli bir zamana git"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (uyumlu)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 her yerde çalışır. HEVC/H.265 bit hızını yarıya indirir, ancak sunucuda Plex Pass ve etkin donanım kodlaması gerekir (dönüştürücü ayarlarında 'Enable HEVC video encoding', AMD'de kullanılamaz). Sunucu bunu yapamazsa uyarı vermeden H.264 kullanır."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (deneysel)"
+
+msgid "HTTP redirect error: %s"
+msgstr "HTTP yönlendirme hatası: %s"
+
+msgid "HTTP response error: %s"
+msgstr "HTTP yanıt hatası: %s"
+
+msgid "Hide the lyrics"
+msgstr "Şarkı sözlerini gizle"
+
+msgid "Home Users"
+msgstr "Home kullanıcıları"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Bir sunucuya dışarıdan ulaşılamıyorsa. Yavaştır, sunucunun görüntüyü küçültmesi gerekir. Yalnızca plex.tv sunucuları için."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Sunucu birleştirme kapalıysa daha iyi bir genel bakış için buradan ek bilgiler eklenebilir."
+
+msgid "Image"
+msgstr "İmaj"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "Listelerde yalnızca saat ve tarih gösterilir, diğerleri için oynatılan bir içerik gerekir."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "Sunucu menüsünde: başladıklarınız ve yeni olanlar. Soldaki menüler ile Carousel ve Glass arayüzleri için."
+
+msgid "Info:"
+msgstr "Bilgi:"
+
+msgid "InfoBar"
+msgstr "Bilgi çubuğu"
+
+msgid "Initiate Library refresh"
+msgstr "Kütüphane yenilemeyi başlat"
+
+msgid "Install"
+msgstr "Yükle"
+
+msgid "Install from the feed"
+msgstr "Paket kaynağından yükle"
+
+msgid "Install it from the feed now?"
+msgstr "Şimdi paket kaynağından yüklensin mi?"
+
+msgid "Install the package %s from the feed."
+msgstr "Şu paketi paket kaynağından yükleyin: %s."
+
+msgid "Interview"
+msgstr "Röportaj"
+
+msgid "Invalid Location"
+msgstr "Geçersiz konum"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Oynatıcı olarak seçilmiş, ancak yüklü değil. Şu paketi paket kaynağından yükleyin: %s veya ayarlardan başka bir oynatıcı seçin."
+
+msgid "It is not on the watchlist any more."
+msgstr "Artık izleme listesinde değil."
+
+msgid "It is on the watchlist now."
+msgstr "Şimdi izleme listesinde."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "0-9 tuşları: bu harfle başlayan sonraki kayıt"
+
+msgid "Large picture with covers"
+msgstr "Kapaklı büyük resim"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Büyük yazı, resme daha az yer bırakır."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Kodla oturum açmak için kullanıcı adını veya şifreyi boş bırakın: mavi tuşa basın, ardından kodu plex.tv/link adresinde girin."
+
+msgid "Length"
+msgstr "Uzunluk"
+
+msgid "Library for backdrop videos"
+msgstr "Arka plan videoları için kütüphane"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Lists of the libraries"
+msgstr "Kütüphane listeleri"
+
+msgid "Live TV"
+msgstr "Canlı TV"
+
+msgid "Load the pictures and details of this title"
+msgstr "Bu içeriğin resimlerini ve ayrıntılarını yükle"
+
+msgid "Loading..."
+msgstr "Yükleniyor..."
+
+msgid "Log file"
+msgstr "Günlük dosyası"
+
+msgid "MENU: copy the entry"
+msgstr "MENÜ: kaydı kopyala"
+
+msgid "Main Menu"
+msgstr "Ana menü"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Ana menü ve sunucu menüsü, arayüzün gösterdiği biçim yerine."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Eşleme başarıyla eklendi.\n\nUzak yol: %s\nYerel yol: %s"
+
+msgid "Mappings"
+msgstr "Eşlemeler"
+
+msgid "Mark media unwatched"
+msgstr "İzlenmedi olarak işaretle"
+
+msgid "Mark media watched"
+msgstr "İzlendi olarak işaretle"
+
+msgid "Media Functions"
+msgstr "Medya işlevleri"
+
+msgid "Media sync"
+msgstr "Medya eşitleme"
+
+msgid "Medias:"
+msgstr "Medyalar:"
+
+msgid "Menu of the title"
+msgstr "İçerik menüsü"
+
+msgid "Menus in 3D, side by side"
+msgstr "Menüler 3D, yan yana"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Menüler 3D, alt alta"
+
+msgid "Menus normal"
+msgstr "Menüler normal"
+
+msgid "Mixed"
+msgstr "Karışık"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Oynatmayı izler ve gerekirse altyazıları otomatik açar. Önce altyazıları 'Text' tuşuyla etkinleştirmeniz gerekir."
+
+msgid "More filters..."
+msgstr "Diğer filtreler..."
+
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+msgid "Movies"
+msgstr "Filmler"
+
+msgid "Music"
+msgstr "Müzik"
+
+msgid "My rating: %s"
+msgstr "Puanım: %s"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Ad                                           IP/plex.tv                                            Port/E-posta                                      Etkin"
+
+msgid "Name:"
+msgstr "Ad:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Sunucu ayarlarında güvenli bağlantılar zorunlu tutulmuşsa gereklidir."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "GStreamer'ın HLS eklentisi gerekir, sistem denetimi bunu arar."
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "New code"
+msgstr "Yeni kod"
+
+msgid "Next page"
+msgstr "Sonraki sayfa"
+
+msgid "Next page or entry"
+msgstr "Sonraki sayfa veya kayıt"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Sonraki içerik %d sn içinde: OK şimdi, EXIT hayır"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Erişim token'ı yok! plex.tv bağlantısını ve Plex Pass durumunu kontrol edin."
+
+msgid "No data in this section!"
+msgstr "Bu kategoride veri yok!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Ekstra bulunamadı ...\n\nGeri dönmek için EXIT'e basın."
+
+msgid "No rating"
+msgstr "Puan yok"
+
+msgid "No server answered the search."
+msgstr "Hiçbir sunucu aramaya yanıt vermedi."
+
+msgid "No subtitles found: %s"
+msgstr "Altyazı bulunamadı: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Hızlandırmak için medya görünümlerinde ek bilgileri güncellemez."
+
+msgid "None"
+msgstr "Hiçbiri"
+
+msgid "Not all files could be deleted."
+msgstr "Bazı dosyalar silinemedi."
+
+msgid "Nothing"
+msgstr "Hiçbir şey"
+
+msgid "Nothing is on the watchlist."
+msgstr "İzleme listesi boş."
+
+msgid "Nothing to do here."
+msgstr "Burada yapılacak bir şey yok."
+
+msgid "Nothing was found."
+msgstr "Hiçbir şey bulunamadı."
+
+msgid "OK: skip the credits"
+msgstr "OK: jeneriği atla"
+
+msgid "OK: skip the intro"
+msgstr "OK: girişi atla"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Eklenti listesi, Uzantılar ve ana menüden biri her zaman açık kalır."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Eklenti listesi, Uzantılar ve ana menüden biri açık kalmalıdır, yoksa DreamPlex artık açılamaz."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Yalnızca %s boş. Kayıtlı resimleri silin veya başka bir klasör seçin."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Yalnızca sunucu bulduysa; bunun için Plex Pass gerekir."
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Telefonunuzda veya bilgisayarınızda plex.tv/link adresini açın, oturum açın ve şu kodu girin:"
+
+msgid "Open the selected entry"
+msgstr "Seçili kaydı aç"
+
+msgid "Open the title in the banner"
+msgstr "Öneri bandındaki içeriği aç"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Kütüphaneyi son kullanılan görünüm, filtre ve içerikle açar."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Menü sırası - OK gösterir veya gizler"
+
+msgid "Other functions of the colour keys"
+msgstr "Renkli tuşların diğer işlevleri"
+
+msgid "Other view"
+msgstr "Diğer görünüm"
+
+msgid "Own folder"
+msgstr "Özel klasör"
+
+msgid "Pages:"
+msgstr "Sayfalar:"
+
+msgid "Partly watched"
+msgstr "Kısmen izlendi"
+
+msgid "Path Settings"
+msgstr "Klasör ayarları"
+
+msgid "Path selector"
+msgstr "Klasör seçici"
+
+msgid "Picture as set for TV"
+msgstr "Resim TV ayarındaki gibi"
+
+msgid "Picture output of GStreamer"
+msgstr "GStreamer görüntü çıkışı"
+
+msgid "Pictures"
+msgstr "Resimler"
+
+msgid "Pincode for changing settings"
+msgstr "Ayarları değiştirmek için PIN kodu"
+
+msgid "Pincode for switching back from any home user."
+msgstr "Herhangi bir Home kullanıcısından geri dönmek için PIN kodu."
+
+msgid "Play"
+msgstr "Oynat"
+
+msgid "Play from the beginning"
+msgstr "Baştan oynat"
+
+msgid "Play this list in random order"
+msgstr "Bu listeyi rastgele sırayla oynat"
+
+msgid "Play with another player"
+msgstr "Başka oynatıcıyla oynat"
+
+msgid "Playback Settings"
+msgstr "Oynatma ayarları"
+
+msgid "Played"
+msgstr "Oynatılan"
+
+msgid "Player"
+msgstr "Oynatıcı"
+
+msgid "Player Settings"
+msgstr "Oynatıcı ayarları"
+
+msgid "Playlists"
+msgstr "Çalma listeleri"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Akışları seçilen oynatıcıyla oynatır. Tek bir içerik için menüden seçim yapılabilir."
+
+msgid "Plays tv show themes automatically."
+msgstr "Dizilerin tema müziğini otomatik çalar."
+
+msgid "Please choose a title with a file first."
+msgstr "Lütfen önce dosyası olan bir içerik seçin."
+
+msgid "Please enter the pincode!"
+msgstr "Lütfen PIN kodunu girin!"
+
+msgid "Please enter your search string: "
+msgstr "Lütfen aranacak metni girin: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Lütfen önce bir sunucunun menüsünden medya eşitlemeyi çalıştırın. Resimleri gereken boyutta yükler: %dx%d."
+
+msgid "Plex Settings"
+msgstr "Plex ayarları"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Plex sunucusu çevrimdışı görünüyor. Lütfen ayarlarınızı veya bağlantınızı kontrol edin!\n Yeniden denensin mi?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Plex sunucusu çevrimdışı görünüyor. Wake on LAN ile başlatılsın mı?\n\nLütfen dikkat:\nEvet'e basarsanız, ayarlarınıza göre sunucunun açılması için %s saniye beklenir."
+
+msgid "Port / e-mail"
+msgstr "Port / e-posta"
+
+msgid "Poster"
+msgstr "Afiş"
+
+msgid "Poster wall"
+msgstr "Afiş duvarı"
+
+msgid "Posters"
+msgstr "Afişler"
+
+msgid "Press OK to choose the folder."
+msgstr "Klasörü seçmek için OK'e basın."
+
+msgid "Previous page"
+msgstr "Önceki sayfa"
+
+msgid "Previous page or entry"
+msgstr "Önceki sayfa veya kayıt"
+
+msgid "Problem"
+msgstr "Sorun"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Sorunlar: %d. OK ne yapılacağını gösterir, yeşil tuş eksikleri yükler."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Sorunlar: %d. OK ne yapılacağını gösterir."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "İşlem durduruldu.\nKapatmak için EXIT'e basın."
+
+msgid "Programs for backdrop videos"
+msgstr "Arka plan videoları için programlar"
+
+msgid "Project page and help"
+msgstr "Proje sayfası ve yardım"
+
+msgid "Python library for pictures"
+msgstr "Resimler için Python kütüphanesi"
+
+msgid "Random"
+msgstr "Rastgele"
+
+msgid "Rate"
+msgstr "Puan ver"
+
+msgid "Rating"
+msgstr "Puan"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Puan, altyazılar, izleme listesi"
+
+msgid "Really close without saving settings?"
+msgstr "Ayarlar kaydedilmeden kapatılsın mı?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Bu sunucu kaydı gerçekten silinsin mi?"
+
+msgid "Receiver"
+msgstr "Alıcı"
+
+msgid "Recently Added"
+msgstr "Son eklenenler"
+
+msgid "Recently Aired"
+msgstr "Son yayınlananlar"
+
+msgid "Recently Released"
+msgstr "Son çıkanlar"
+
+msgid "Recently Viewed"
+msgstr "Son görüntülenenler"
+
+msgid "Recently Viewed Episodes"
+msgstr "Son görüntülenen bölümler"
+
+msgid "Recently Viewed Shows"
+msgstr "Son görüntülenen diziler"
+
+msgid "Recently watched"
+msgstr "Son izlenenler"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Dosya adından tanınır, örn. 3D.HSBS. TV'nin ayrıca 3D'ye geçirilmesi gerekir."
+
+msgid "Reconnecting to background task ..."
+msgstr "Arka plan görevine yeniden bağlanılıyor ..."
+
+msgid "Remaining"
+msgstr "Kalan"
+
+msgid "Remote Settings"
+msgstr "Uzaktan kumanda ayarları"
+
+msgid "Remote control"
+msgstr "Uzaktan kumanda"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Enigma2'nin okuyabilmesi için filename.eng.srt dosyasını otomatik olarak filename.srt olarak yeniden adlandırır."
+
+msgid "Resolution:"
+msgstr "Çözünürlük:"
+
+msgid "Resume at %s"
+msgstr "Devam et: %s"
+
+msgid "Runtime:"
+msgstr "Süre:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "H.264 ile aynı bit hızları, ancak her kademede daha büyük görüntü; çünkü HEVC aynı kalite için belirgin şekilde daha az bit hızı gerektirir. 1440p ve 2160p sunucuyu çok zorlar ve yalnızca kaynak bu çözünürlükteyse işe yarar."
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Biraz hızlandırmak için Plex sunucusunun yanıtlarını önbelleğe kaydeder."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "QR kodunu telefonunuzla tarayın veya plex.tv/link adresini açın, oturum açın ve şu kodu girin:"
+
+msgid "Scene"
+msgstr "Sahne"
+
+msgid "Scroll the description down"
+msgstr "Açıklamayı aşağı kaydır"
+
+msgid "Scroll the description up"
+msgstr "Açıklamayı yukarı kaydır"
+
+msgid "Search Albums..."
+msgstr "Albüm ara..."
+
+msgid "Search Artists..."
+msgstr "Sanatçı ara..."
+
+msgid "Search Episodes..."
+msgstr "Bölüm ara..."
+
+msgid "Search Shows..."
+msgstr "Dizi ara..."
+
+msgid "Search Tracks..."
+msgstr "Parça ara..."
+
+msgid "Search a trailer on YouTube"
+msgstr "YouTube'da fragman ara"
+
+msgid "Search everywhere"
+msgstr "Her yerde ara"
+
+msgid "Search in another language"
+msgstr "Başka bir dilde ara"
+
+msgid "Search string that should be removed from srt file."
+msgstr "srt dosyasının adından kaldırılacak metin."
+
+msgid "Search subtitles online"
+msgstr "Çevrimiçi altyazı ara"
+
+msgid "Search..."
+msgstr "Ara..."
+
+msgid "Searching on YouTube: %s"
+msgstr "YouTube'da aranıyor: %s"
+
+msgid "Season"
+msgstr "Sezon"
+
+msgid "Seasons"
+msgstr "Sezonlar"
+
+msgid "Seasons:"
+msgstr "Sezonlar:"
+
+msgid "Seen:"
+msgstr "İzlenen:"
+
+msgid "Select media to play"
+msgstr "Oynatılacak medyayı seçin"
+
+msgid "Select plex folder"
+msgstr "Plex klasörünü seç"
+
+msgid "Select server"
+msgstr "Sunucu seç"
+
+msgid "Select your type how the box is reachable."
+msgstr "Sunucuya nasıl ulaşılacağını seçin."
+
+msgid "Series"
+msgstr "Diziler"
+
+msgid "Server"
+msgstr "Sunucu"
+
+msgid "Server %s"
+msgstr "Sunucu %s"
+
+msgid "Server Config"
+msgstr "Sunucu yapılandırması"
+
+msgid "Server List:"
+msgstr "Sunucu listesi:"
+
+msgid "Server Menu"
+msgstr "Sunucu menüsü"
+
+msgid "Server Menu (internet)"
+msgstr "Sunucu menüsü (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Sunucu menüsü (yerel ağ)"
+
+msgid "Server Settings"
+msgstr "Sunucu ayarları"
+
+msgid "Server Syncer"
+msgstr "Sunucu eşitleme"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp ancak GUI yeniden başlatıldıktan sonra kullanılır. Şimdi yeniden başlatılsın mı?"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Short film"
+msgstr "Kısa film"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Ek filtreleri ayrı bir menü adımında gösterir, örn. On Deck"
+
+msgid "Show only one letter"
+msgstr "Yalnızca bir harfi göster"
+
+msgid "Show the lyrics"
+msgstr "Şarkı sözlerini göster"
+
+msgid "Shows"
+msgstr "Diziler"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Kütüphanelerinizde gezinirken canlı TV'yi gösterir."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Kapağı, şarkıyı, sanatçıyı ve albümü gösterir. Bu olmadan ekran siyah kalır."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Bu sunucu açılırken kullanıcı listesini gösterir. Seçim yapılmazsa sunucu açılmaz."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Seçili içeriği ve oynatılanı gösterir, büyük ekranlarda afişle birlikte. Kapalıyken bunu ön panelin arayüzü belirler."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Bir film sonuna kadar oynatıldığında ve ardından başka içerik gelmediğinde gösterilir."
+
+msgid "Sign in to plex.tv"
+msgstr "plex.tv'de oturum aç"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "plex.tv'de oturum açan kullanıcı: %s."
+
+msgid "Similar"
+msgstr "Benzer"
+
+msgid "Similar titles"
+msgstr "Benzer içerikler"
+
+msgid "Simply a name for better overview"
+msgstr "Daha iyi genel bakış için bir ad"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Küçük 39, normal 18, büyük 12 içerik gösterir."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Bu olmadan listelerdeki bazı resimlerin boyutu yanlış olur."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Eşlemelerin XML dosyası açılırken bir hata oluştu!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Kullanıcıların XML dosyası açılırken bir hata oluştu!"
+
+msgid "Sorted by..."
+msgstr "Sıralama..."
+
+msgid "Specify the type of additional data."
+msgstr "Ek bilgilerin türünü belirler."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Oynatıcıda EXIT tuşunun ne yapacağını belirler."
+
+msgid "Specify what view type should start automatically."
+msgstr "Hangi görünümün otomatik başlayacağını belirler."
+
+msgid "Speed: double, without sound"
+msgstr "Hız: iki kat, sessiz"
+
+msgid "Speed: half, without sound"
+msgstr "Hız: yarım, sessiz"
+
+msgid "Speed: normal"
+msgstr "Hız: normal"
+
+msgid "Start Rendering"
+msgstr "Videoları oluştur"
+
+msgid "Start Sync"
+msgstr "Eşitlemeyi başlat"
+
+msgid "Start with filtermode in any media view."
+msgstr "Her medya görünümünü filtre moduyla başlatır."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Bu süre boyunca tuşa basılmazsa başlar, ilk tuş kapatır. Oynatma sırasında başlamaz."
+
+msgid "State"
+msgstr "Durum"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Canlı TV'yi durdurur. Tema müziği ve arka plan videoları için gereklidir."
+
+msgid "Storage"
+msgstr "Depolama"
+
+msgid "Stored files"
+msgstr "Kayıtlı dosyalar"
+
+msgid "Streamed"
+msgstr "Akış"
+
+msgid "Studio:"
+msgstr "Stüdyo:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Altyazı işlevleri\n\nBurada altyazıyı değiştirmek yalnızca doğrudan yerel veya dönüştürme kullanıyorsanız geçerli olur!"
+
+msgid "Subtitle Settings"
+msgstr "Altyazı ayarları"
+
+msgid "Subtitles"
+msgstr "Altyazılar"
+
+msgid "Subtitles found: %s"
+msgstr "Bulunan altyazılar: %s"
+
+msgid "Subtitles:"
+msgstr "Altyazılar:"
+
+msgid "Successfully removed images!"
+msgstr "Resimler başarıyla silindi!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Kategorileri ayrı bir menü adımında birleştirir."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Sunucuları ayrı bir menü adımında birleştirir. (yalnızca plex.tv)"
+
+msgid "Switch User"
+msgstr "Kullanıcı değiştir"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "İçerik başladığında bu dildeki ilk ses parçasına geçer."
+
+msgid "Sync Media"
+msgstr "Medyayı eşitle"
+
+msgid "Sync Settings"
+msgstr "Eşitleme ayarları"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Eşitleme veya video oluşturma hâlâ sürüyor!\nArka planda devam edilsin mi?"
+
+msgid "Sync this content."
+msgstr "Bu içeriği eşitler."
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System - System check"
+msgstr "Sistem - Sistem denetimi"
+
+msgid "System Server"
+msgstr "Sistem - Sunucu"
+
+msgid "System Settings"
+msgstr "Sistem - Ayarlar"
+
+msgid "System check"
+msgstr "Sistem denetimi"
+
+msgid "TV Shows"
+msgstr "Diziler"
+
+msgid "Tab on the left"
+msgstr "Soldaki sekme"
+
+msgid "Tab on the right"
+msgstr "Sağdaki sekme"
+
+msgid "Target: "
+msgstr "Hedef: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "'%s' adlı DreamPlex arayüzü kullanılamıyor, yerine varsayılan arayüz gösteriliyor."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Bu ayarlar için GUI'nin yeniden başlatılması gerekiyor:\n\n%s\n\nŞimdi yeniden başlatılsın mı?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "plex.tv yanıtı okunamıyor:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Uygulama, DreamPlex ayarlarında bulunmayan bir sunucudan içerik gönderdi."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Arka plan resmi geniştir ve büyük olduğunda ön panelin daha fazlasını doldurur."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Öneri bandı, Plex sunucusunun ayarlarında ana ekrandan hariç tutulan kütüphaneleri göstermez."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Alıcının saati yanlış, bu yüzden güvenli bağlantılar başarısız oluyor. Saat sinyali olan bir kanala geçin veya bir zaman sunucusu ayarlayın."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Son başlatmanın dosyası da bunlara dahildir. Adı dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Dosya, alıcının ağ sürücülerinde bulunamadı:\n\n%s\nLütfen bu sunucunun eşlemelerini kontrol edin. İçerik şimdi akış olarak oynatılıyor."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Dosya alıcıda bulunamadı.\n\nLütfen ağ sürücüsünün bağlı olup olmadığını kontrol edin."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Zemin, sunucunun içeriğin resminde bulduğu renkleri alır."
+
+msgid "The local token of %s is stored."
+msgstr "%s için yerel token kaydedildi."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Menü tuşu orada kütüphaneleri gizler ve sıralarını değiştirir. Bu bir koruma değildir: arama ve 'On Deck' bunların içeriklerini yine de bulur."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Yeni arayüz, eklenti bir sonraki açılışında kullanılır."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "PIN yanlıştı! Kullanıcı değiştirme iptal ediliyor."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "PIN yanlıştı! Geri dönülüyor ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Sunucu yanıt veriyor ama erişimi reddediyor. Ayarlarını açın ve yeniden oturum açın."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Sunucu yanıt vermiyor. Açık mı, adres ve port doğru mu?"
+
+msgid "The server has not got the subtitles."
+msgstr "Sunucu altyazıları alamadı."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Altyazılar hazır ve bu içerik için seçildi."
+
+msgid "The user was not found!"
+msgstr "Kullanıcı bulunamadı!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Video gösterilemiyor: bu alıcıda gstreamer1.0-plugin-dvbmediasink paketi eksik.\nPaket kaynağından yükleyin ve kullanıcı arayüzünü yeniden başlatın."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Videolar oluşturulamıyor, şu programlar eksik: %s\n\nSistem > Sistem denetimi şu paketi yükler: %s.\nKapatmak için EXIT'e basın."
+
+msgid "Then it stands still."
+msgstr "Sonra sabit kalır."
+
+msgid "There are no lyrics for this song."
+msgstr "Bu şarkının sözleri yok."
+
+msgid "There is no playlist on this server."
+msgstr "Bu sunucuda çalma listesi yok."
+
+msgid "There is no video at the end."
+msgstr "Sonda video yok."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Henüz yok. Sistem > Sunucu altından bir tane ekleyin, mavi tuş sunucuyu arar."
+
+msgid "There is nothing here."
+msgstr "Burada hiçbir şey yok."
+
+msgid "There is nothing to delete."
+msgstr "Silinecek bir şey yok."
+
+msgid "They cannot be searched without it."
+msgstr "Bu olmadan arama yapılamaz."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Bu cihaz %s akışlarını çözemiyor!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Bu dosya okunamıyor:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Bu dosya kısmen oynatılmış.\n\nDevam etmek istiyor musunuz?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Seçilen sunucudaki tüm içeriklerin resimlerini yükler, arka plan resimlerini %dx%d boyutunda da."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Bu eşleme zaten var.\n\nUzak yol: %s\nYerel yol: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Bu resim gösterilemiyor."
+
+msgid "This player can not do that."
+msgstr "Bu oynatıcı bunu yapamaz."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Bu içerik izleme listesinde, ama bu sunucuda değil."
+
+msgid "Time"
+msgstr "Saat"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Bu sunucunun listede gösterilip gösterilmeyeceğini belirler."
+
+msgid "Total:"
+msgstr "Toplam:"
+
+msgid "Trailer"
+msgstr "Fragman"
+
+msgid "Trailers of YouTube"
+msgstr "YouTube fragmanları"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "YouTube fragmanları için şu paket gerekir: %s. Sistem denetimi bunu paket kaynağından yükler."
+
+msgid "Transcoded"
+msgstr "Dönüştürülmüş"
+
+msgid "Tv Shows"
+msgstr "Diziler"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Bağlanılamıyor: %s\nNeden: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Sunucu adı bulunamıyor: %s\nAdın doğru olup olmadığını kontrol edin"
+
+msgid "Unseen:"
+msgstr "İzlenmeyen:"
+
+msgid "Unwatched"
+msgstr "İzlenmedi"
+
+msgid "Use Home Users?"
+msgstr "Home kullanıcıları kullanılsın mı?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "plex.tv kullanıcısına geri dönmek için PIN koruması kullanılsın mı?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Arka plan olarak m1v videolarınız varsa bunu kullanın"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Plex sunucunuzu ayarlarında koruma altına aldıysanız bunu kullanın."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Bunu yalnızca sabit diskinizde veya flash bellekte yeterli alan varsa kullanın."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Eklentiyi doğrudan ana menüden başlatmak için bunu kullanın."
+
+msgid "User Interface Settings"
+msgstr "Kullanıcı arayüzü ayarları"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Video Codec:"
+msgstr "Video codec'i:"
+
+msgid "View '%s'"
+msgstr "Görünüm '%s'"
+
+msgid "View Settings"
+msgstr "Görünüm ayarları"
+
+msgid "Waiting for plex.tv ..."
+msgstr "plex.tv bekleniyor ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake on LAN ayarları"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN için sunucunun MAC adresi gerekir, bu bir MAC adresi değil: %s"
+
+msgid "Warning:"
+msgstr "Uyarı:"
+
+msgid "Watched"
+msgstr "İzlendi"
+
+msgid "Watchlist"
+msgstr "İzleme listesi"
+
+msgid "Watchlist: put on it or take off"
+msgstr "İzleme listesi: ekle veya çıkar"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Neyi silmek istiyorsunuz? Gerektiğinde yeniden yüklenir."
+
+msgid "What happens with a title that does not fit."
+msgstr "Sığmayan bir başlığa ne olacağını belirler."
+
+msgid "What stands beside this colour"
+msgstr "Bu rengin yanında yazan işlev"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Video tuşunun bir içerik için ne göstereceği: sunucudaki fragmanlar (Plex Pass gerekir) veya YouTube araması (yt-dlp paketi gerekir, sistem denetimi yükler)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Bir sunucu açıldığında: her kütüphanenin en yeni 50 filmi ve dizisi, en fazla saatte bir."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Resmin nerede duracağı ve ne kadar yer kaplayacağı."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Menülerin arkasında canlı TV yoksa ekran her zaman kararır."
+
+msgid "Without this option we just print to console."
+msgstr "Bu seçenek olmadan mesajlar yalnızca konsola yazılır."
+
+msgid "Writer:"
+msgstr "Yazar:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "Bu sunucuda kimlik doğrulamak için kullanılan X-Plex-Token. Yerel kimlik doğrulamanın ve plex.tv token'larının yerine geçer."
+
+msgid "Year:"
+msgstr "Yıl:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube yanıt vermiyor."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Bu cihaz bu video akışını çözemiyor!\n%s"
+
+msgid "ask"
+msgstr "sor"
+
+msgid "automatically"
+msgstr "otomatik olarak"
+
+msgid "beside the title"
+msgstr "başlığın yanında"
+
+msgid "black with logo and clock"
+msgstr "siyah, logo ve saatli"
+
+msgid "blue"
+msgstr "mavi"
+
+msgid "centered"
+msgstr "ortalı"
+
+msgid "cyan"
+msgstr "camgöbeği"
+
+msgid "delete Media"
+msgstr "Medyayı sil"
+
+msgid "enabled"
+msgstr "etkin"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 yalnızca DTS ve TrueHD için"
+
+msgid "extra large"
+msgstr "ekstra büyük"
+
+msgid "fastScroll 'Off'"
+msgstr "hızlı kaydırma 'Kapalı'"
+
+msgid "fastScroll 'On'"
+msgstr "hızlı kaydırma 'Açık'"
+
+msgid "for the deaf"
+msgstr "işitme engelliler için"
+
+msgid "for the user:"
+msgstr "kullanıcı için:"
+
+msgid "forced"
+msgstr "zorunlu"
+
+msgid "get local auth Token"
+msgstr "yerel token al"
+
+msgid "green"
+msgstr "yeşil"
+
+msgid "green to red"
+msgstr "yeşilden kırmızıya"
+
+msgid "grey"
+msgstr "gri"
+
+msgid "hidden"
+msgstr "gizli"
+
+msgid "hide the menus, live TV is seen"
+msgstr "menüleri gizle, canlı TV görünür"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "büyük"
+
+msgid "large, times on the right"
+msgstr "büyük, süreler sağda"
+
+msgid "large, title and times below"
+msgstr "büyük, başlık ve süreler altta"
+
+msgid "let it scroll"
+msgstr "kaydır"
+
+msgid "like the bar"
+msgstr "çubuk gibi"
+
+msgid "local network"
+msgstr "yerel ağ"
+
+msgid "magenta"
+msgstr "macenta"
+
+msgid "no"
+msgstr "hayır"
+
+msgid "no Data"
+msgstr "veri yok"
+
+msgid "no frame"
+msgstr "çerçeve yok"
+
+msgid "no limit"
+msgstr "sınır yok"
+
+msgid "no picture"
+msgstr "resim yok"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "not on this server"
+msgstr "bu sunucuda değil"
+
+msgid "not reachable"
+msgstr "ulaşılamıyor"
+
+msgid "not written"
+msgstr "yazılmıyor"
+
+msgid "nothing"
+msgstr "hiçbir şey"
+
+msgid "off"
+msgstr "kapalı"
+
+msgid "on"
+msgstr "açık"
+
+msgid "orange"
+msgstr "turuncu"
+
+msgid "page by page"
+msgstr "sayfa sayfa"
+
+msgid "playback mode '%s'"
+msgstr "oynatma modu '%s'"
+
+msgid "playmode 'multi'"
+msgstr "oynatma modu 'tümü'"
+
+msgid "playmode 'single'"
+msgstr "oynatma modu 'tek'"
+
+msgid "plex client for enigma2"
+msgstr "Enigma2 için Plex istemcisi"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv artık oturumu kabul etmiyor. Sunucu ayarlarını açın ve yeniden oturum açın."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv'ye ulaşılamıyor. İnternet bağlantısını kontrol edin."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "Sunucu ayarlarında plex.tv kullanıcı adı veya şifresi eksik"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "'Audio' veya 'Radio' tuşuna bas"
+
+msgid "press 'Info'"
+msgstr "'Info' tuşuna bas"
+
+msgid "press 'Text'"
+msgstr "'Text' tuşuna bas"
+
+msgid "red"
+msgstr "kırmızı"
+
+msgid "refresh Library"
+msgstr "Kütüphaneyi yenile"
+
+msgid "resume 'Off'"
+msgstr "devam etme 'Kapalı'"
+
+msgid "resume 'On'"
+msgstr "devam etme 'Açık'"
+
+msgid "right"
+msgstr "sağ"
+
+msgid "search library while playing"
+msgstr "oynatırken kütüphanede ara"
+
+msgid "server"
+msgstr "sunucu"
+
+msgid "set 'Seen'"
+msgstr "'İzlendi' yap"
+
+msgid "set 'Unseen'"
+msgstr "'İzlenmedi' yap"
+
+msgid "show 'Description'"
+msgstr "'Açıklama' göster"
+
+msgid "show 'Details'"
+msgstr "'Ayrıntılar' göster"
+
+msgid "sign-in refused"
+msgstr "oturum açma reddedildi"
+
+msgid "signed in"
+msgstr "oturum açıldı"
+
+msgid "small"
+msgstr "küçük"
+
+msgid "smaller text"
+msgstr "daha küçük yazı"
+
+msgid "stop playback, return to library"
+msgstr "oynatmayı durdur, kütüphaneye dön"
+
+msgid "turn filter mode off"
+msgstr "filtre modunu kapat"
+
+msgid "use for Mapping"
+msgstr "eşleme için kullan"
+
+msgid "user"
+msgstr "kullanıcı"
+
+msgid "very large"
+msgstr "çok büyük"
+
+msgid "white"
+msgstr "beyaz"
+
+msgid "yellow"
+msgstr "sarı"
+
+msgid "yes"
+msgstr "evet"

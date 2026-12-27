@@ -1,0 +1,2121 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Hozzáférési token (nem kötelező)"
+
+msgid " > Autostart"
+msgstr " > Automatikus indítás"
+
+msgid " > Connection Type"
+msgstr " > Kapcsolat típusa"
+
+msgid " > Local Authentication"
+msgstr " > Helyi hitelesítés"
+
+msgid " > Name"
+msgstr " > Név"
+
+msgid " > Playback Type"
+msgstr " > Lejátszás típusa"
+
+msgid " > Secure connection (https)"
+msgstr " > Biztonságos kapcsolat (https)"
+
+msgid " > State"
+msgstr " > Állapot"
+
+msgid " > Sync Movies Media"
+msgstr " > Filmek szinkronizálása"
+
+msgid " > Sync Music Media"
+msgstr " > Zenék szinkronizálása"
+
+msgid " > Sync Shows Media"
+msgstr " > Sorozatok szinkronizálása"
+
+msgid " > Trailer"
+msgstr " > Előzetes"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Wake on LAN (WoL) használata"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Felhasználó kiválasztása induláskor"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> DTS és TrueHD hang átalakítása AC3-ra"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Feliratok átnevezése közvetlen helyi módban"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC-cím (12 karakter, elválasztó nélkül), csak WoL-hoz"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Szegmens mérete másodpercben"
+
+msgid " >> Settings Pincode"
+msgstr " >> Beállítások PIN-kódja"
+
+msgid " >> Target subtitle language"
+msgstr " >> Feliratok nyelve"
+
+msgid " >> Transcoding quality"
+msgstr " >> Átkódolás minősége"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Átkódolás videokodekje"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Beállítások védelme PIN-kóddal"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Univerzális átkódoló használata"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Várakozás a szerverre (max. 180 másodperc), csak WoL-hoz"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv Home-felhasználók"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv jelszó"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv PIN-védelem"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv PIN-kód"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv felhasználónév"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d epizód"
+msgstr[1] "%d epizód"
+
+msgid "%d minutes"
+msgstr "%d perc"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d évad"
+msgstr[1] "%d évad"
+
+msgid "%d seconds"
+msgstr "%d másodperc"
+
+msgid "%s - Season %s"
+msgstr "%s - Évad: %s"
+
+msgid "%s trailer"
+msgstr "%s előzetes"
+
+msgid "%s: %d new pictures"
+msgstr "%s: %d új kép"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: %d új kép, %d sikertelen"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: plex.tv fiók"
+
+msgid "%s: connection to the server"
+msgstr "%s: kapcsolat a szerverrel"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 perc"
+
+msgid "100 % is as large as it fits."
+msgstr "100 %: a legnagyobb méret, amely elfér."
+
+msgid "<unknown>"
+msgstr "<ismeretlen>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Távvezérlés bekapcsolása"
+
+msgid "> Always show the whole picture"
+msgstr "> Mindig a teljes kép látszódjon"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Szerver menüjének rendezése"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Hangsáv a vevőkészülék nyelvén"
+
+msgid "> Banner with suggestions"
+msgstr "> Ajánlósáv"
+
+msgid "> Boxname"
+msgstr "> Készülék neve"
+
+msgid "> Cache Folder Path"
+msgstr "> Gyorsítótár mappája"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Kép színei: részletek borítókkal"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Kép színei: nagy kép borítókkal"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Kép színei: címoldal"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Kép színei: poszterfal"
+
+msgid "> Config Folder Path"
+msgstr "> Konfiguráció mappája"
+
+msgid "> Countdown to the next title"
+msgstr "> Visszaszámlálás a következő címig"
+
+msgid "> Cover while music is playing"
+msgstr "> Borító zenelejátszás közben"
+
+msgid "> Debug Mode"
+msgstr "> Hibakeresési mód"
+
+msgid "> Default View for Movies"
+msgstr "> Filmek alapértelmezett nézete"
+
+msgid "> Default View for Music"
+msgstr "> Zenék alapértelmezett nézete"
+
+msgid "> Default View for Shows"
+msgstr "> Sorozatok alapértelmezett nézete"
+
+msgid "> Default View for mixed content"
+msgstr "> Vegyes tartalom alapértelmezett nézete"
+
+msgid "> Detail type for additional data"
+msgstr "> További adatok típusa"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex a készülék kijelzőjén"
+
+msgid "> Exit function in Player"
+msgstr "> EXIT gomb funkciója a lejátszóban"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Új címek képeinek betöltése a háttérben"
+
+msgid "> Media Folder Path"
+msgstr "> Médiamappa"
+
+msgid "> Menus as a list on the left"
+msgstr "> Menük listaként a bal oldalon"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Menük 3D-ben 3D-s filmeknél"
+
+msgid "> Player Temp Path"
+msgstr "> Lejátszó ideiglenes mappája"
+
+msgid "> Player for streams"
+msgstr "> Lejátszó streamekhez"
+
+msgid "> Remember the last use of a library"
+msgstr "> Könyvtár utolsó nézetének megjegyzése"
+
+msgid "> Remote Player Port"
+msgstr "> Távvezérlés portja"
+
+msgid "> Screen saver in the menus"
+msgstr "> Képernyővédő a menükben"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Kényszerített feliratok keresése és használata"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Hátterek megjelenítése videóként"
+
+msgid "> Show Filter for Section"
+msgstr "> Szekciók szűrőjének megjelenítése"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Lejátszó poszterének megjelenítése külső LCD-n"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Bővítmény megjelenítése a főmenüben"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Megjelenítés a Bővítmények között (kék gomb)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Megjelenítés a bővítménykezelőben"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Megnézett/nem megnézett számláló a sorozatoknál"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> További adatok a plex.tv szekcióknál"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Élő TV a nézetekben a háttérképek helyett"
+
+msgid "> Similar titles after a film"
+msgstr "> Hasonló címek film után"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Borítók mérete a poszterfalon"
+
+msgid "> Skip the credits"
+msgstr "> Stáblista átugrása"
+
+msgid "> Skip the intro"
+msgstr "> Bevezető átugrása"
+
+msgid "> Start with Filtermode"
+msgstr "> Indítás szűrő módban"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Élő TV leállítása induláskor"
+
+msgid "> Summarize Sections"
+msgstr "> Szekciók összevonása"
+
+msgid "> Summarize Servers"
+msgstr "> Szerverek összevonása"
+
+msgid "> Use Cache for Sections"
+msgstr "> Gyorsítótár használata a szekciókhoz"
+
+msgid "> Use Picture Cache"
+msgstr "> Gyorsítótár használata a képekhez"
+
+msgid "> Use fastScroll as default"
+msgstr "> Gyorsgörgetés alapértelmezettként"
+
+msgid "> Used Skin"
+msgstr "> Használt kinézet"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Kerülőút a plex.tv-n át (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Hibakeresési fájl írása"
+
+msgid ">> Alignment of the times"
+msgstr ">> Idők igazítása"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Folyamatjelző színe"
+
+msgid ">> Font size on the display"
+msgstr ">> Betűméret a kijelzőn"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Folyamatjelző kerete"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Hányszor görögjön végig a cím"
+
+msgid ">> Kind of picture"
+msgstr ">> Kép fajtája"
+
+msgid ">> Lines between the times"
+msgstr ">> Vonalak az idők között"
+
+msgid ">> Log Folder Path"
+msgstr ">> Naplómappa"
+
+msgid ">> Long titles on the display"
+msgstr ">> Hosszú címek a kijelzőn"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Naplófájl legnagyobb mérete"
+
+msgid ">> Names above the times"
+msgstr ">> Feliratozás az idők fölött"
+
+msgid ">> Older log files to keep"
+msgstr ">> Megőrzött régebbi naplófájlok"
+
+msgid ">> On the right, line %d"
+msgstr ">> Jobb oldalon, %d. sor"
+
+msgid ">> Own folder"
+msgstr ">> Saját mappa"
+
+msgid ">> Picture on the display"
+msgstr ">> Kép a kijelzőn"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Főcímzene lejátszása sorozatoknál"
+
+msgid ">> Size of line %d"
+msgstr ">> %d. sor mérete"
+
+msgid ">> Times with seconds"
+msgstr ">> Idők másodpercekkel"
+
+msgid ">> While live TV is running"
+msgstr ">> Élő TV közben"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Rejtett könyvtárak nélkül"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Minden indításkor új dreamplex.log készül itt. A /tmp a memóriában van, és újraindítás után üres."
+
+msgid "A new file is started when this size is reached."
+msgstr "E méret elérésekor új fájl kezdődik."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Kis szöveg minden sor fölött, pl. Hátralévő."
+
+msgid "Abort"
+msgstr "Megszakítás"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Lehetővé teszi a távvezérlést bármely olyan alkalmazással, amely ezt a Plexhez támogatja."
+
+msgid "Active"
+msgstr "Aktív"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Add Entry"
+msgstr "Bejegyzés hozzáadása"
+
+msgid "Add User"
+msgstr "Felhasználó hozzáadása"
+
+msgid "Adding new mapping was not completed"
+msgstr "Az új hozzárendelés hozzáadása nem fejeződött be"
+
+msgid "Adding new user was not completed"
+msgstr "Az új felhasználó hozzáadása nem fejeződött be"
+
+msgid "Albums"
+msgstr "Albumok"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "All Artists"
+msgstr "Összes előadó"
+
+msgid "All Movies"
+msgstr "Összes film"
+
+msgid "All Shows"
+msgstr "Összes sorozat"
+
+msgid "All episodes"
+msgstr "Összes epizód"
+
+msgid "Always show the whole picture"
+msgstr "Mindig a teljes kép látszódjon"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "A stáblistánál vagy a végén jelzi a következő címet. Csak ha a címek egymás után játszódnak le."
+
+msgid "Arrange the libraries"
+msgstr "Könyvtárak rendezése"
+
+msgid "Artists"
+msgstr "Előadók"
+
+msgid "Ask for pin?"
+msgstr "PIN-kód kérése?"
+
+msgid "Aspect Ratio:"
+msgstr "Képarány:"
+
+msgid "Audio Channels:"
+msgstr "Hangcsatornák:"
+
+msgid "Audio Codec:"
+msgstr "Hangkodek:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Hangsávok\n\nA nyelv átváltása itt csak akkor érvényesül, ha az átkódolás be van kapcsolva!"
+
+msgid "Audio tracks"
+msgstr "Hangsávok"
+
+msgid "Audio:"
+msgstr "Hang:"
+
+msgid "Authors"
+msgstr "Írók"
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Backdrop"
+msgstr "Háttér"
+
+msgid "Backdrop %d of %d"
+msgstr "Háttérkép: %d / %d"
+
+msgid "Backdrop videos"
+msgstr "Háttérvideók"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Enélkül nem készíthetők háttérvideók."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Enélkül nem jeleníthetők meg háttérvideók."
+
+msgid "Backdrops"
+msgstr "Hátterek"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Háttérképek (%dx%d): %d"
+
+msgid "Background"
+msgstr "Háttér"
+
+msgid "Background picture"
+msgstr "Háttérkép"
+
+msgid "Banners"
+msgstr "Bannerek"
+
+msgid "Behind the scenes"
+msgstr "A kulisszák mögött"
+
+msgid "Bitrate:"
+msgstr "Bitráta:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Fekete sávok a nyújtott vagy levágott kép helyett, amíg a lejátszó nyitva van, függetlenül a TV-nézés beállításától."
+
+msgid "By Actor"
+msgstr "Színész szerint"
+
+msgid "By Age Rating"
+msgstr "Korhatár szerint"
+
+msgid "By Album"
+msgstr "Album szerint"
+
+msgid "By Collection"
+msgstr "Gyűjtemény szerint"
+
+msgid "By Content Rating"
+msgstr "Korhatár szerint"
+
+msgid "By Country"
+msgstr "Ország szerint"
+
+msgid "By Decade"
+msgstr "Évtized szerint"
+
+msgid "By Director"
+msgstr "Rendező szerint"
+
+msgid "By Edition"
+msgstr "Kiadás szerint"
+
+msgid "By First Letter"
+msgstr "Kezdőbetű szerint"
+
+msgid "By Folder"
+msgstr "Mappa szerint"
+
+msgid "By Genre"
+msgstr "Műfaj szerint"
+
+msgid "By Rating"
+msgstr "Értékelés szerint"
+
+msgid "By Resolution"
+msgstr "Felbontás szerint"
+
+msgid "By Starring Actor"
+msgstr "Főszereplő szerint"
+
+msgid "By Studio"
+msgstr "Stúdió szerint"
+
+msgid "By Year"
+msgstr "Év szerint"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Kiszámítja és megjeleníti a sorozatoknál."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "A háttérvideók készítése nem indítható, mert még fut egy szinkronizálás."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "A szinkronizálás nem indítható, mert még háttérvideók készülnek."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cancelled!"
+msgstr "Megszakítva!"
+
+msgid "Cast"
+msgstr "Szereplők"
+
+msgid "Cast:"
+msgstr "Szereplők:"
+
+msgid "Cast: %s"
+msgstr "Szereplők: %s"
+
+msgid "Change the port to your needs."
+msgstr "Szükség esetén módosítsa a portot."
+
+msgid "Chapter %d"
+msgstr "%d. fejezet"
+
+msgid "Chapters"
+msgstr "Fejezetek"
+
+msgid "Choose the audio track"
+msgstr "Hangsáv kiválasztása"
+
+msgid "Choose the subtitles"
+msgstr "Felirat kiválasztása"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Close DreamPlex"
+msgstr "DreamPlex bezárása"
+
+msgid "Collections"
+msgstr "Gyűjtemények"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "A Plex által megerősített felhasználó beállítva!"
+
+msgid "Connection"
+msgstr "Kapcsolat"
+
+msgid "Connection Settings"
+msgstr "Kapcsolat beállításai"
+
+msgid "Continue Watching"
+msgstr "Megtekintés folytatása"
+
+msgid "Continue watching"
+msgstr "Megtekintés folytatása"
+
+msgid "Contributors"
+msgstr "Közreműködők"
+
+msgid "Converted streams (HLS)"
+msgstr "Átkódolt streamek (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "A plex.tv nem érhető el:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "A plex.tv nem érhető el:\n%s\n\nTipp: használjon helyette IP-kapcsolatot hozzáférési tokennel."
+
+msgid "Current User:"
+msgstr "Jelenlegi felhasználó:"
+
+msgid "Currently Enabled"
+msgstr "Jelenleg bekapcsolva"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Date added"
+msgstr "Hozzáadás dátuma"
+
+msgid "Date and time"
+msgstr "Dátum és idő"
+
+msgid "Date of release, newest first"
+msgstr "Megjelenés dátuma, legújabb elöl"
+
+msgid "Date of release, oldest first"
+msgstr "Megjelenés dátuma, legrégebbi elöl"
+
+msgid "Debug Settings"
+msgstr "Hibakeresés beállításai"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Delete Entry"
+msgstr "Bejegyzés törlése"
+
+msgid "Delete User"
+msgstr "Felhasználó törlése"
+
+msgid "Delete stored pictures"
+msgstr "Tárolt képek törlése"
+
+msgid "Deleted scene"
+msgstr "Kimaradt jelenet"
+
+msgid "Description and cast"
+msgstr "Leírás és szereplők"
+
+msgid "Details with covers"
+msgstr "Részletek borítókkal"
+
+msgid "Direct Local"
+msgstr "Közvetlen helyi"
+
+msgid "Director"
+msgstr "Rendező"
+
+msgid "Director:"
+msgstr "Rendező:"
+
+msgid "Director: %s"
+msgstr "Rendező: %s"
+
+msgid "Directory:"
+msgstr "Mappa:"
+
+msgid "Discover"
+msgstr "Felfedezés"
+
+msgid "Display Settings"
+msgstr "Kijelző beállításai"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod., készítette: stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "A DreamPlex nem tud írni ide: %s. Válasszon másik mappát a beállításokban."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "Ezekhez a beállításokhoz újra meg kell nyitni a DreamPlexet:\n\n%s\n\nMegteszi most?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: A médiaszinkronizálás befejeződött!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: A háttérvideók elkészültek!\n"
+
+msgid "Duration"
+msgstr "Időtartam"
+
+msgid "Edit User"
+msgstr "Felhasználó szerkesztése"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Csak szükség esetén kapcsolja be. Jelentősen lassít."
+
+msgid "Ends at"
+msgstr "Vége"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Adja meg a készülék nevét, pl. Nappali."
+
+msgid "Enter the pin here:"
+msgstr "Adja meg a PIN-kódot:"
+
+msgid "Enter the username here:"
+msgstr "Adja meg a felhasználónevet:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Induláskor automatikusan megnyitja ezt a szervert."
+
+msgid "Episodes"
+msgstr "Epizódok"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Hiba!\nHibaüzenet: %s\nBezárás az EXIT gombbal."
+
+msgid "Error:"
+msgstr "Hiba:"
+
+msgid "Error: "
+msgstr "Hiba: "
+
+msgid "Everything is fine."
+msgstr "Minden rendben."
+
+msgid "Extras"
+msgstr "Extrák"
+
+msgid "Extras and trailers"
+msgstr "Extrák és előzetesek"
+
+msgid "Featurette"
+msgstr "Werkfilm"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "A teljes könyvtár adatainak lekérése. Ez eltarthat egy ideig ..."
+
+msgid "File:"
+msgstr "Fájl:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Sikeres bejelentkezés után automatikusan kitöltődik. Máshol kiállított token is beilleszthető ide. Ha üresen marad, új bejelentkezés történik a fenti felhasználónévvel és jelszóval."
+
+msgid "Films have no picture without it."
+msgstr "Enélkül a filmeknek nincs képük."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Enélkül a szerver által átkódolt filmek nem játszhatók le."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Kész: %d új kép, %d sikertelen."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Kész: %d új videó, %d sikertelen."
+
+msgid "Finishes at:"
+msgstr "Vége:"
+
+msgid "Folder for pictures"
+msgstr "Képek mappája"
+
+msgid "Folder for settings"
+msgstr "Beállítások mappája"
+
+msgid "Folder for the cache"
+msgstr "Gyorsítótár mappája"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Az enigma2 naplóinak mappája"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Mappa a szerveren, pl. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Az lcd4linuxhoz hasonló programoknak: az éppen lejátszott cím posztere a /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "DTS nélküli tévékhez és vevőkészülékekhez. A szerver csak a hangot alakítja át, a képet változatlanul hagyja. ServiceApp és exteplayer3 esetén ezt a vevőkészülék végzi."
+
+msgid "Framerate:"
+msgstr "Képkockasebesség:"
+
+msgid "Free"
+msgstr "Szabad"
+
+msgid "Free space for pictures"
+msgstr "Szabad hely a képeknek"
+
+msgid "General Settings"
+msgstr "Általános beállítások"
+
+msgid "Genre:"
+msgstr "Műfaj:"
+
+msgid "Go to a time"
+msgstr "Ugrás időpontra"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (kompatibilis)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "A H.264 mindenhol működik. A HEVC/H.265 felezi a bitrátát, de Plex Passos szerver kell hozzá, bekapcsolt hardveres kódolással ('Enable HEVC video encoding' az átkódoló beállításaiban, AMD-vel nem érhető el). Ha a szerver erre nem képes, jelzés nélkül H.264-re vált."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (kísérleti)"
+
+msgid "HTTP redirect error: %s"
+msgstr "HTTP-átirányítási hiba: %s"
+
+msgid "HTTP response error: %s"
+msgstr "HTTP-válaszhiba: %s"
+
+msgid "Hide the lyrics"
+msgstr "Dalszöveg elrejtése"
+
+msgid "Home Users"
+msgstr "Home-felhasználók"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Ha egy szerver kívülről nem érhető el. Lassú, a szervernek kisebbre kell vennie a képet. Csak plex.tv szerverekhez."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Ha a szerverek összevonása ki van kapcsolva, itt további adatok adhatók hozzá a jobb áttekintéshez."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "A listákban csak az idő és a dátum látszik, a többihez futó cím szükséges."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "A szerver menüjében: amit elkezdett, és ami új. A bal oldali menükhöz, valamint a Carousel és Glass kinézethez."
+
+msgid "Info:"
+msgstr "Infó:"
+
+msgid "InfoBar"
+msgstr "Infósáv"
+
+msgid "Initiate Library refresh"
+msgstr "Könyvtár frissítésének indítása"
+
+msgid "Install"
+msgstr "Telepítés"
+
+msgid "Install from the feed"
+msgstr "Telepítés a csomagtárból"
+
+msgid "Install it from the feed now?"
+msgstr "Telepíti most a csomagtárból?"
+
+msgid "Install the package %s from the feed."
+msgstr "Telepítse a csomagtárból ezt a csomagot: %s."
+
+msgid "Interview"
+msgstr "Interjú"
+
+msgid "Invalid Location"
+msgstr "Érvénytelen hely"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Ez a kiválasztott lejátszó, de nincs telepítve. Telepítse a csomagtárból ezt a csomagot: %s, vagy válasszon másik lejátszót a beállításokban."
+
+msgid "It is not on the watchlist any more."
+msgstr "Már nincs a figyelőlistán."
+
+msgid "It is on the watchlist now."
+msgstr "Felkerült a figyelőlistára."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "0-9 gombok: következő bejegyzés ezzel a betűvel"
+
+msgid "Large picture with covers"
+msgstr "Nagy kép borítókkal"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "A nagyobb szöveg kevesebb helyet hagy a képnek."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Kóddal való bejelentkezéshez hagyja üresen a felhasználónevet vagy a jelszót: nyomja meg a kék gombot, majd írja be a kódot a plex.tv/link oldalon."
+
+msgid "Length"
+msgstr "Hossz"
+
+msgid "Library for backdrop videos"
+msgstr "Háttérvideók könyvtára"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Lists of the libraries"
+msgstr "Könyvtárak listái"
+
+msgid "Live TV"
+msgstr "Élő TV"
+
+msgid "Load the pictures and details of this title"
+msgstr "A cím képeinek és adatainak betöltése"
+
+msgid "Loading..."
+msgstr "Betöltés..."
+
+msgid "Log file"
+msgstr "Naplófájl"
+
+msgid "MENU: copy the entry"
+msgstr "MENÜ: bejegyzés másolása"
+
+msgid "Main Menu"
+msgstr "Főmenü"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Főmenü és szervermenü, a kinézet szerinti megjelenítés helyett."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Hozzárendelés sikeresen hozzáadva.\n\nTávoli útvonal: %s\nHelyi útvonal: %s"
+
+msgid "Mappings"
+msgstr "Hozzárendelések"
+
+msgid "Mark media unwatched"
+msgstr "Megjelölés nem megnézettként"
+
+msgid "Mark media watched"
+msgstr "Megjelölés megnézettként"
+
+msgid "Media Functions"
+msgstr "Médiafunkciók"
+
+msgid "Media sync"
+msgstr "Médiaszinkron"
+
+msgid "Medias:"
+msgstr "Médiák:"
+
+msgid "Menu of the title"
+msgstr "Cím menüje"
+
+msgid "Menus in 3D, side by side"
+msgstr "Menük 3D-ben, egymás mellett"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Menük 3D-ben, egymás alatt"
+
+msgid "Menus normal"
+msgstr "Normál menük"
+
+msgid "Mixed"
+msgstr "Vegyes"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Figyeli a lejátszást, és szükség esetén automatikusan bekapcsolja a feliratot. Ehhez előbb be kell kapcsolni a feliratot a 'Text' gombbal."
+
+msgid "More filters..."
+msgstr "További szűrők..."
+
+msgid "Move down"
+msgstr "Mozgatás le"
+
+msgid "Move up"
+msgstr "Mozgatás fel"
+
+msgid "Movies"
+msgstr "Filmek"
+
+msgid "Music"
+msgstr "Zene"
+
+msgid "My rating: %s"
+msgstr "Értékelésem: %s"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Név                                          IP/plex.tv                                            Port/E-mail                                       Aktív"
+
+msgid "Name:"
+msgstr "Név:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Akkor szükséges, ha a szerver beállításaiban kötelező a biztonságos kapcsolat."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "A GStreamer HLS-bővítménye szükséges hozzá, a rendszerellenőrzés keresi meg."
+
+msgid "New"
+msgstr "Új"
+
+msgid "New code"
+msgstr "Új kód"
+
+msgid "Next page"
+msgstr "Következő oldal"
+
+msgid "Next page or entry"
+msgstr "Következő oldal vagy bejegyzés"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Következő cím %d mp múlva: OK most, EXIT nem"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Nincs hozzáférési token! Ellenőrizze a plex.tv kapcsolatot és a Plex Pass állapotát."
+
+msgid "No data in this section!"
+msgstr "Nincs adat ebben a szekcióban!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Nem találhatók extrák ...\n\nVissza az EXIT gombbal."
+
+msgid "No rating"
+msgstr "Nincs értékelés"
+
+msgid "No server answered the search."
+msgstr "Egyetlen szerver sem válaszolt a keresésre."
+
+msgid "No subtitles found: %s"
+msgstr "Nem található felirat: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "A gyorsabb működésért a nézetekben nem tölti be a további adatokat."
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Not all files could be deleted."
+msgstr "Nem sikerült minden fájlt törölni."
+
+msgid "Nothing"
+msgstr "Semmi"
+
+msgid "Nothing is on the watchlist."
+msgstr "A figyelőlista üres."
+
+msgid "Nothing to do here."
+msgstr "Itt nincs teendő."
+
+msgid "Nothing was found."
+msgstr "Nincs találat."
+
+msgid "OK: skip the credits"
+msgstr "OK: stáblista átugrása"
+
+msgid "OK: skip the intro"
+msgstr "OK: bevezető átugrása"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "A bővítménykezelő, a Bővítmények és a főmenü közül egy mindig bekapcsolva marad."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "A bővítménykezelő, a Bővítmények és a főmenü közül egynek bekapcsolva kell maradnia, különben a DreamPlex nem lenne megnyitható."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Csak %s szabad. Törölje a tárolt képeket, vagy válasszon másik mappát."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Csak ha a szerver megtalálta, ehhez Plex Pass szükséges."
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Nyissa meg a plex.tv/link oldalt telefonon vagy számítógépen, jelentkezzen be, és írja be ezt a kódot:"
+
+msgid "Open the selected entry"
+msgstr "Kijelölt bejegyzés megnyitása"
+
+msgid "Open the title in the banner"
+msgstr "Az ajánlósáv címének megnyitása"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "A könyvtárat a legutóbb használt nézettel, szűrővel és címmel nyitja meg."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Menü sorrendje - OK: megjelenítés vagy elrejtés"
+
+msgid "Other functions of the colour keys"
+msgstr "Színes gombok további funkciói"
+
+msgid "Other view"
+msgstr "Másik nézet"
+
+msgid "Own folder"
+msgstr "Saját mappa"
+
+msgid "Pages:"
+msgstr "Oldalak:"
+
+msgid "Partly watched"
+msgstr "Részben megnézett"
+
+msgid "Path Settings"
+msgstr "Mappák beállításai"
+
+msgid "Path selector"
+msgstr "Mappaválasztó"
+
+msgid "Picture as set for TV"
+msgstr "Kép a TV beállítása szerint"
+
+msgid "Picture output of GStreamer"
+msgstr "A GStreamer képkimenete"
+
+msgid "Pictures"
+msgstr "Képek"
+
+msgid "Pincode for changing settings"
+msgstr "PIN-kód a beállítások módosításához"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN-kód a Home-felhasználóról való visszaváltáshoz."
+
+msgid "Play"
+msgstr "Lejátszás"
+
+msgid "Play from the beginning"
+msgstr "Lejátszás az elejétől"
+
+msgid "Play this list in random order"
+msgstr "Lista lejátszása véletlen sorrendben"
+
+msgid "Play with another player"
+msgstr "Lejátszás másik lejátszóval"
+
+msgid "Playback Settings"
+msgstr "Lejátszás beállításai"
+
+msgid "Played"
+msgstr "Lejátszva"
+
+msgid "Player"
+msgstr "Lejátszó"
+
+msgid "Player Settings"
+msgstr "Lejátszó beállításai"
+
+msgid "Playlists"
+msgstr "Lejátszási listák"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "A streameket a kiválasztott lejátszóval játssza le. Egyes címekhez a menüben lehet választani."
+
+msgid "Plays tv show themes automatically."
+msgstr "Automatikusan lejátssza a sorozatok főcímzenéjét."
+
+msgid "Please choose a title with a file first."
+msgstr "Előbb válasszon egy fájllal rendelkező címet."
+
+msgid "Please enter the pincode!"
+msgstr "Adja meg a PIN-kódot!"
+
+msgid "Please enter your search string: "
+msgstr "Adja meg a keresett kifejezést: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Előbb futtassa a médiaszinkronizálást egy szerver menüjében. Ez a szükséges méretben (%dx%d) tölti be a képeket."
+
+msgid "Plex Settings"
+msgstr "Plex beállításai"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Úgy tűnik, a Plex-szerver nem érhető el. Ellenőrizze a beállításokat vagy a kapcsolatot!\n Újrapróbálja?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Úgy tűnik, a Plex-szerver nem érhető el. Elindítja Wake on LAN segítségével?\n\nMegjegyzés:\nHa az igent választja, a beállítás szerint %s másodpercig vár a szerver elindulására."
+
+msgid "Port / e-mail"
+msgstr "Port / e-mail"
+
+msgid "Poster"
+msgstr "Poszter"
+
+msgid "Poster wall"
+msgstr "Poszterfal"
+
+msgid "Posters"
+msgstr "Poszterek"
+
+msgid "Press OK to choose the folder."
+msgstr "A mappa kiválasztásához nyomja meg az OK gombot."
+
+msgid "Previous page"
+msgstr "Előző oldal"
+
+msgid "Previous page or entry"
+msgstr "Előző oldal vagy bejegyzés"
+
+msgid "Problem"
+msgstr "Probléma"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Problémák: %d. OK: teendők megjelenítése, zöld: a hiányzó elemek telepítése."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Problémák: %d. OK: teendők megjelenítése."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "A folyamat megszakadt.\nBezárás az EXIT gombbal."
+
+msgid "Programs for backdrop videos"
+msgstr "Programok a háttérvideókhoz"
+
+msgid "Project page and help"
+msgstr "A projekt oldala és súgó"
+
+msgid "Python library for pictures"
+msgstr "Python-könyvtár a képekhez"
+
+msgid "Random"
+msgstr "Véletlen"
+
+msgid "Rate"
+msgstr "Értékelés"
+
+msgid "Rating"
+msgstr "Értékelés"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Értékelés, feliratok, figyelőlista"
+
+msgid "Really close without saving settings?"
+msgstr "Valóban bezárja a beállítások mentése nélkül?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Valóban törli ezt a szerverbejegyzést?"
+
+msgid "Receiver"
+msgstr "Vevőkészülék"
+
+msgid "Recently Added"
+msgstr "Nemrég hozzáadott"
+
+msgid "Recently Aired"
+msgstr "Nemrég vetített"
+
+msgid "Recently Released"
+msgstr "Nemrég megjelent"
+
+msgid "Recently Viewed"
+msgstr "Nemrég megtekintett"
+
+msgid "Recently Viewed Episodes"
+msgstr "Nemrég megtekintett epizódok"
+
+msgid "Recently Viewed Shows"
+msgstr "Nemrég megtekintett sorozatok"
+
+msgid "Recently watched"
+msgstr "Nemrég megnézett"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "A fájlnévből ismeri fel, pl. 3D.HSBS. A tévét külön kell 3D-re kapcsolni."
+
+msgid "Reconnecting to background task ..."
+msgstr "Újracsatlakozás a háttérfolyamathoz ..."
+
+msgid "Remaining"
+msgstr "Hátralévő"
+
+msgid "Remote Settings"
+msgstr "Távvezérlés"
+
+msgid "Remote control"
+msgstr "Távvezérlés"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "A filename.eng.srt fájlt automatikusan filename.srt névre nevezi át, hogy az enigma2 be tudja olvasni."
+
+msgid "Resolution:"
+msgstr "Felbontás:"
+
+msgid "Resume at %s"
+msgstr "Folytatás innen: %s"
+
+msgid "Runtime:"
+msgstr "Játékidő:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Ugyanazok a bitráták, mint H.264 esetén, de minden fokozatban nagyobb képpel, mert a HEVC azonos minőséghez jóval kisebb bitrátát igényel. Az 1440p és a 2160p erősen terheli a szervert, és csak ilyen felbontású forrásnál éri meg."
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "A Plex-szerver válaszait gyorsítótárba menti, ez kissé gyorsít."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Olvassa be a QR-kódot a telefonjával, vagy nyissa meg a plex.tv/link oldalt, jelentkezzen be, és írja be ezt a kódot:"
+
+msgid "Scene"
+msgstr "Jelenet"
+
+msgid "Scroll the description down"
+msgstr "Leírás görgetése lefelé"
+
+msgid "Scroll the description up"
+msgstr "Leírás görgetése felfelé"
+
+msgid "Search Albums..."
+msgstr "Albumok keresése..."
+
+msgid "Search Artists..."
+msgstr "Előadók keresése..."
+
+msgid "Search Episodes..."
+msgstr "Epizódok keresése..."
+
+msgid "Search Shows..."
+msgstr "Sorozatok keresése..."
+
+msgid "Search Tracks..."
+msgstr "Számok keresése..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Előzetes keresése a YouTube-on"
+
+msgid "Search everywhere"
+msgstr "Keresés mindenhol"
+
+msgid "Search in another language"
+msgstr "Keresés másik nyelven"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Az srt-fájl nevéből eltávolítandó szöveg."
+
+msgid "Search subtitles online"
+msgstr "Feliratok keresése online"
+
+msgid "Search..."
+msgstr "Keresés..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Keresés a YouTube-on: %s"
+
+msgid "Season"
+msgstr "Évad"
+
+msgid "Seasons"
+msgstr "Évadok"
+
+msgid "Seasons:"
+msgstr "Évadok:"
+
+msgid "Seen:"
+msgstr "Megnézett:"
+
+msgid "Select media to play"
+msgstr "Válassza ki a lejátszandó médiát"
+
+msgid "Select plex folder"
+msgstr "Plex-mappa kiválasztása"
+
+msgid "Select server"
+msgstr "Szerver kiválasztása"
+
+msgid "Select your type how the box is reachable."
+msgstr "Válassza ki, hogyan érhető el a szerver."
+
+msgid "Series"
+msgstr "Sorozatok"
+
+msgid "Server"
+msgstr "Szerver"
+
+msgid "Server %s"
+msgstr "Szerver: %s"
+
+msgid "Server Config"
+msgstr "Szerver konfigurálása"
+
+msgid "Server List:"
+msgstr "Szerverlista:"
+
+msgid "Server Menu"
+msgstr "Szervermenü"
+
+msgid "Server Menu (internet)"
+msgstr "Szervermenü (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Szervermenü (helyi hálózat)"
+
+msgid "Server Settings"
+msgstr "Szerver beállításai"
+
+msgid "Server Syncer"
+msgstr "Szerverszinkron"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "A ServiceApp csak a GUI újraindítása után lesz használatban. Újraindítja most?"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Short film"
+msgstr "Rövidfilm"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "További szűrők megjelenítése külön menülépésben, pl. On Deck"
+
+msgid "Show only one letter"
+msgstr "Csak egy betű megjelenítése"
+
+msgid "Show the lyrics"
+msgstr "Dalszöveg megjelenítése"
+
+msgid "Shows"
+msgstr "Sorozatok"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Élő TV-t mutat, miközben a könyvtárakat böngészi."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Megjeleníti a borítót, a dalt, az előadót és az albumot. Enélkül a képernyő fekete marad."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "A szerver megnyitásakor megjeleníti a felhasználók listáját. Választás nélkül a szerver nem nyílik meg."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "A kijelölt és az éppen lejátszott címet mutatja, nagy kijelzőkön poszterrel. Kikapcsolva a kijelző kinézete határozza meg a tartalmat."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Akkor jelennek meg, ha egy film a végéig lejátszódott, és nem következik másik cím."
+
+msgid "Sign in to plex.tv"
+msgstr "Bejelentkezés a plex.tv-re"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Bejelentkezve a plex.tv-re mint %s."
+
+msgid "Similar"
+msgstr "Hasonló"
+
+msgid "Similar titles"
+msgstr "Hasonló címek"
+
+msgid "Simply a name for better overview"
+msgstr "Csak egy név a jobb áttekintéshez"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "A kicsi 39, a normál 18, a nagy 12 címet mutat."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Enélkül a listák egyes képei rossz méretűek."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Hiba történt a hozzárendelések XML-fájljának megnyitásakor!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Hiba történt a felhasználók XML-fájljának megnyitásakor!"
+
+msgid "Sorted by..."
+msgstr "Rendezés..."
+
+msgid "Specify the type of additional data."
+msgstr "Adja meg a további adatok típusát."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Adja meg, mit tegyen az EXIT gomb a lejátszóban."
+
+msgid "Specify what view type should start automatically."
+msgstr "Adja meg, melyik nézet induljon automatikusan."
+
+msgid "Speed: double, without sound"
+msgstr "Sebesség: dupla, hang nélkül"
+
+msgid "Speed: half, without sound"
+msgstr "Sebesség: fél, hang nélkül"
+
+msgid "Speed: normal"
+msgstr "Sebesség: normál"
+
+msgid "Start Rendering"
+msgstr "Videók készítése"
+
+msgid "Start Sync"
+msgstr "Szinkronizálás indítása"
+
+msgid "Start with filtermode in any media view."
+msgstr "Minden médianézetet szűrő módban indít."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Ennyi gombnyomás nélküli idő után indul, az első gomb leállítja. Lejátszás közben nem indul."
+
+msgid "State"
+msgstr "Állapot"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Leállítja az élő TV-t. A főcímzenéhez és a háttérvideókhoz szükséges."
+
+msgid "Storage"
+msgstr "Tárhely"
+
+msgid "Stored files"
+msgstr "Tárolt fájlok"
+
+msgid "Streamed"
+msgstr "Streamelt"
+
+msgid "Studio:"
+msgstr "Stúdió:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Feliratok\n\nA felirat átváltása itt csak akkor érvényesül, ha közvetlen helyi lejátszást vagy átkódolást használ!"
+
+msgid "Subtitle Settings"
+msgstr "Felirat beállításai"
+
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgid "Subtitles found: %s"
+msgstr "Talált feliratok: %s"
+
+msgid "Subtitles:"
+msgstr "Feliratok:"
+
+msgid "Successfully removed images!"
+msgstr "A képek sikeresen törölve!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "A szekciókat külön menülépésben vonja össze."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "A szervereket külön menülépésben vonja össze. (csak plex.tv)"
+
+msgid "Switch User"
+msgstr "Felhasználó váltása"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "A cím indításakor az első ilyen nyelvű hangsávra vált."
+
+msgid "Sync Media"
+msgstr "Szinkronizálás"
+
+msgid "Sync Settings"
+msgstr "Szinkronizálás beállításai"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "A szinkronizálás vagy a videók készítése még fut!\nFolytatja a háttérben?"
+
+msgid "Sync this content."
+msgstr "Ennek a tartalomnak a szinkronizálása."
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "System - System check"
+msgstr "Rendszer - Rendszerellenőrzés"
+
+msgid "System Server"
+msgstr "Rendszer - Szerver"
+
+msgid "System Settings"
+msgstr "Rendszer - Beállítások"
+
+msgid "System check"
+msgstr "Rendszerellenőrzés"
+
+msgid "TV Shows"
+msgstr "Sorozatok"
+
+msgid "Tab on the left"
+msgstr "Bal oldali lap"
+
+msgid "Tab on the right"
+msgstr "Jobb oldali lap"
+
+msgid "Target: "
+msgstr "Cél: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "A(z) '%s' DreamPlex-kinézet nem használható, helyette az alapértelmezett jelenik meg."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Ezekhez a beállításokhoz újra kell indítani a GUI-t:\n\n%s\n\nÚjraindítja most?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "A plex.tv válasza nem olvasható:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Az alkalmazás olyan szerver címét küldte, amely nem szerepel a DreamPlex beállításaiban."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "A háttérkép széles, és nagy méretben többet tölt ki a kijelzőből."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Az ajánlósáv kihagyja azokat a könyvtárakat, amelyeket a Plex-szerver beállításaiban kizártak a kezdőképernyőről."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "A vevőkészülék órája rosszul jár, ezért a biztonságos kapcsolatok nem jönnek létre. Kapcsoljon időjelet sugárzó csatornára, vagy állítson be időszervert."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Az utolsó indítás fájlja is ezek közé tartozik. A neve dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "A fájl nem található a vevőkészülék hálózati meghajtóin:\n\n%s\nEllenőrizze a szerver hozzárendeléseit. A cím most streamként indul."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "A fájl nem található a vevőkészüléken.\n\nEllenőrizze, hogy a hálózati meghajtó csatlakoztatva van-e."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "A háttér azokat a színeket kapja, amelyeket a szerver a cím képében talált."
+
+msgid "The local token of %s is stored."
+msgstr "%s helyi tokenje eltárolva."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "A menü gomb ott elrejti a könyvtárakat, és módosítja a sorrendjüket. Ez nem védelem: a keresés és az 'On Deck' továbbra is megtalálja a címeiket."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Az új kinézet a bővítmény következő megnyitásakor lép életbe."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "Hibás PIN-kód! A felhasználóváltás megszakítva."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "Hibás PIN-kód! Visszalépés ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "A szerver válaszol, de megtagadja a hozzáférést. Nyissa meg a beállításait, és jelentkezzen be újra."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "A szerver nem válaszol. Be van kapcsolva, és helyes a cím és a port?"
+
+msgid "The server has not got the subtitles."
+msgstr "A szerver nem kapta meg a feliratot."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "A felirat megérkezett, és ki van választva ehhez a címhez."
+
+msgid "The user was not found!"
+msgstr "A felhasználó nem található!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "A videó nem jeleníthető meg: a vevőkészülékről hiányzik a gstreamer1.0-plugin-dvbmediasink csomag.\nTelepítse a csomagtárból, és indítsa újra a kezelőfelületet."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "A videók nem készíthetők el, ezek a programok hiányoznak: %s\n\nA Rendszer > Rendszerellenőrzés telepíti ezt a csomagot: %s.\nBezárás az EXIT gombbal."
+
+msgid "Then it stands still."
+msgstr "Utána megáll."
+
+msgid "There are no lyrics for this song."
+msgstr "Ehhez a dalhoz nincs dalszöveg."
+
+msgid "There is no playlist on this server."
+msgstr "Ezen a szerveren nincs lejátszási lista."
+
+msgid "There is no video at the end."
+msgstr "A végén nincs videó."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Még nincs egy sem. Adjon hozzá egyet a Rendszer > Szerver menüben, a kék gomb megkeresi."
+
+msgid "There is nothing here."
+msgstr "Itt nincs semmi."
+
+msgid "There is nothing to delete."
+msgstr "Nincs mit törölni."
+
+msgid "They cannot be searched without it."
+msgstr "Enélkül nem lehet keresni őket."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Ez a készülék nem tudja dekódolni a(z) %s streameket!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Ez a fájl nem olvasható:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Ezt a fájlt már részben lejátszotta.\n\nFolytatja?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Betölti a kiválasztott szerver összes címének képeit, a háttérképeket %dx%d méretben is."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Ez a hozzárendelés már létezik.\n\nTávoli útvonal: %s\nHelyi útvonal: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Ez a kép nem jeleníthető meg."
+
+msgid "This player can not do that."
+msgstr "Ez a lejátszó erre nem képes."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Ez a cím a figyelőlistán van, de ezen a szerveren nincs meg."
+
+msgid "Time"
+msgstr "Idő"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Meghatározza, hogy a szerver megjelenjen-e a listában."
+
+msgid "Total:"
+msgstr "Összesen:"
+
+msgid "Trailer"
+msgstr "Előzetes"
+
+msgid "Trailers of YouTube"
+msgstr "YouTube-előzetesek"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "A YouTube-előzetesekhez ez a csomag szükséges: %s. A rendszerellenőrzés telepíti a csomagtárból."
+
+msgid "Transcoded"
+msgstr "Átkódolt"
+
+msgid "Tv Shows"
+msgstr "Sorozatok"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Nem lehet csatlakozni ehhez: %s\nOk: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "A kiszolgálónév nem található: %s\nEllenőrizze, hogy helyes-e a név"
+
+msgid "Unseen:"
+msgstr "Nem megnézett:"
+
+msgid "Unwatched"
+msgstr "Nem megnézett"
+
+msgid "Use Home Users?"
+msgstr "Home-felhasználók használata?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "PIN-védelem a plex.tv felhasználóra való visszaváltáshoz?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Akkor használja, ha m1v-videók vannak háttérként"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Akkor használja, ha a Plex-szervert a beállításaiban védetté tette."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Csak akkor használja, ha elég hely van a merevlemezen vagy a flash-memóriában."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "A bővítményt közvetlenül a főmenüből indíthatóvá teszi."
+
+msgid "User Interface Settings"
+msgstr "Kezelőfelület beállításai"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "Video Codec:"
+msgstr "Videokodek:"
+
+msgid "View '%s'"
+msgstr "Nézet: '%s'"
+
+msgid "View Settings"
+msgstr "Nézet beállításai"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Várakozás a plex.tv-re ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake on LAN beállításai"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "A Wake on LAN funkcióhoz a szerver MAC-címe szükséges, ez nem az: %s"
+
+msgid "Warning:"
+msgstr "Figyelmeztetés:"
+
+msgid "Watched"
+msgstr "Megnézett"
+
+msgid "Watchlist"
+msgstr "Figyelőlista"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Figyelőlista: hozzáadás vagy eltávolítás"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Mit szeretne törölni? Szükség esetén újra betöltődik."
+
+msgid "What happens with a title that does not fit."
+msgstr "Mi történjen azzal a címmel, amely nem fér ki."
+
+msgid "What stands beside this colour"
+msgstr "Ami e szín mellett áll"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Mit mutasson a videógomb egy címhez: a szerver előzeteseit (Plex Pass szükséges) vagy YouTube-keresést (a yt-dlp csomag szükséges, a rendszerellenőrzés telepíti)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Szerver megnyitásakor: minden könyvtár 50 legújabb filmje és sorozata, legfeljebb óránként egyszer."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Hol legyen a kép, és mennyi helyet kapjon."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Ha nincs élő TV a menük mögött, a képernyő mindig elsötétül."
+
+msgid "Without this option we just print to console."
+msgstr "E nélkül az üzenetek csak a konzolon jelennek meg."
+
+msgid "Writer:"
+msgstr "Író:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token a szerveren való hitelesítéshez. Felülbírálja a helyi hitelesítést és a plex.tv tokeneket."
+
+msgid "Year:"
+msgstr "Év:"
+
+msgid "YouTube does not answer."
+msgstr "A YouTube nem válaszol."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Ez a készülék nem tudja dekódolni ezt a videót!\n%s"
+
+msgid "ask"
+msgstr "kérdezzen rá"
+
+msgid "automatically"
+msgstr "automatikusan"
+
+msgid "beside the title"
+msgstr "a cím mellett"
+
+msgid "black with logo and clock"
+msgstr "fekete, logóval és órával"
+
+msgid "blue"
+msgstr "kék"
+
+msgid "centered"
+msgstr "középen"
+
+msgid "cyan"
+msgstr "cián"
+
+msgid "delete Media"
+msgstr "Média törlése"
+
+msgid "enabled"
+msgstr "bekapcsolva"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 csak DTS és TrueHD esetén"
+
+msgid "extra large"
+msgstr "extra nagy"
+
+msgid "fastScroll 'Off'"
+msgstr "gyorsgörgetés 'Ki'"
+
+msgid "fastScroll 'On'"
+msgstr "gyorsgörgetés 'Be'"
+
+msgid "for the deaf"
+msgstr "hallássérülteknek"
+
+msgid "for the user:"
+msgstr "a felhasználónak:"
+
+msgid "forced"
+msgstr "kényszerített"
+
+msgid "get local auth Token"
+msgstr "helyi token lekérése"
+
+msgid "green"
+msgstr "zöld"
+
+msgid "green to red"
+msgstr "zöldtől pirosig"
+
+msgid "grey"
+msgstr "szürke"
+
+msgid "hidden"
+msgstr "rejtett"
+
+msgid "hide the menus, live TV is seen"
+msgstr "menük elrejtése, az élő TV látszik"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "nagy"
+
+msgid "large, times on the right"
+msgstr "nagy, idők jobb oldalon"
+
+msgid "large, title and times below"
+msgstr "nagy, alatta cím és idők"
+
+msgid "let it scroll"
+msgstr "görögjön"
+
+msgid "like the bar"
+msgstr "mint a sáv"
+
+msgid "local network"
+msgstr "helyi hálózat"
+
+msgid "magenta"
+msgstr "bíbor"
+
+msgid "no"
+msgstr "nem"
+
+msgid "no Data"
+msgstr "nincs adat"
+
+msgid "no frame"
+msgstr "nincs keret"
+
+msgid "no limit"
+msgstr "nincs korlát"
+
+msgid "no picture"
+msgstr "nincs kép"
+
+msgid "normal"
+msgstr "normál"
+
+msgid "not on this server"
+msgstr "nincs ezen a szerveren"
+
+msgid "not reachable"
+msgstr "nem érhető el"
+
+msgid "not written"
+msgstr "nem íródik"
+
+msgid "nothing"
+msgstr "semmi"
+
+msgid "off"
+msgstr "ki"
+
+msgid "on"
+msgstr "be"
+
+msgid "orange"
+msgstr "narancs"
+
+msgid "page by page"
+msgstr "oldalanként"
+
+msgid "playback mode '%s'"
+msgstr "lejátszási mód: '%s'"
+
+msgid "playmode 'multi'"
+msgstr "lejátszás: 'összes'"
+
+msgid "playmode 'single'"
+msgstr "lejátszás: 'egy'"
+
+msgid "plex client for enigma2"
+msgstr "Plex-kliens enigma2-höz"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "A plex.tv már nem fogadja el a bejelentkezést. Nyissa meg a szerver beállításait, és jelentkezzen be újra."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "A plex.tv nem érhető el. Ellenőrizze az internetkapcsolatot."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "A szerver beállításaiból hiányzik a plex.tv felhasználónév vagy jelszó"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "nyomja meg: 'Audio' vagy 'Radio'"
+
+msgid "press 'Info'"
+msgstr "nyomja meg: 'Info'"
+
+msgid "press 'Text'"
+msgstr "nyomja meg: 'Text'"
+
+msgid "red"
+msgstr "piros"
+
+msgid "refresh Library"
+msgstr "Könyvtár frissítése"
+
+msgid "resume 'Off'"
+msgstr "folytatás 'Ki'"
+
+msgid "resume 'On'"
+msgstr "folytatás 'Be'"
+
+msgid "right"
+msgstr "jobbra"
+
+msgid "search library while playing"
+msgstr "keresés a könyvtárban lejátszás közben"
+
+msgid "server"
+msgstr "szerver"
+
+msgid "set 'Seen'"
+msgstr "legyen 'Megnézett'"
+
+msgid "set 'Unseen'"
+msgstr "legyen 'Nem megnézett'"
+
+msgid "show 'Description'"
+msgstr "'Leírás' mutatása"
+
+msgid "show 'Details'"
+msgstr "'Részletek' mutatása"
+
+msgid "sign-in refused"
+msgstr "bejelentkezés elutasítva"
+
+msgid "signed in"
+msgstr "bejelentkezve"
+
+msgid "small"
+msgstr "kicsi"
+
+msgid "smaller text"
+msgstr "kisebb szöveg"
+
+msgid "stop playback, return to library"
+msgstr "lejátszás leállítása, vissza a könyvtárhoz"
+
+msgid "turn filter mode off"
+msgstr "szűrő mód kikapcsolása"
+
+msgid "use for Mapping"
+msgstr "használat hozzárendeléshez"
+
+msgid "user"
+msgstr "felhasználó"
+
+msgid "very large"
+msgstr "nagyon nagy"
+
+msgid "white"
+msgstr "fehér"
+
+msgid "yellow"
+msgstr "sárga"
+
+msgid "yes"
+msgstr "igen"

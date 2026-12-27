@@ -1,0 +1,2123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Prístupový token (voliteľný)"
+
+msgid " > Autostart"
+msgstr " > Automatické spustenie"
+
+msgid " > Connection Type"
+msgstr " > Typ pripojenia"
+
+msgid " > Local Authentication"
+msgstr " > Lokálne prihlásenie"
+
+msgid " > Name"
+msgstr " > Názov"
+
+msgid " > Playback Type"
+msgstr " > Typ prehrávania"
+
+msgid " > Secure connection (https)"
+msgstr " > Zabezpečené pripojenie (https)"
+
+msgid " > State"
+msgstr " > Stav"
+
+msgid " > Sync Movies Media"
+msgstr " > Synchronizovať filmy"
+
+msgid " > Sync Music Media"
+msgstr " > Synchronizovať hudbu"
+
+msgid " > Sync Shows Media"
+msgstr " > Synchronizovať seriály"
+
+msgid " > Trailer"
+msgstr " > Trailer"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Použiť Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Pri spustení sa opýtať na používateľa"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Konvertovať zvuk DTS a TrueHD na AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Premenovať titulky v priamom lokálnom režime"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC adresa (12 znakov bez oddeľovačov), len pre WoL"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Veľkosť segmentu v sekundách"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN pre nastavenia"
+
+msgid " >> Target subtitle language"
+msgstr " >> Jazyk titulkov"
+
+msgid " >> Transcoding quality"
+msgstr " >> Kvalita transkódovania"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Videokodek transkódovania"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Chrániť nastavenia kódom PIN"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Použiť univerzálny transkodér"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Čakanie na server (max. 180 sekúnd), len pre WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv používatelia Home"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv heslo"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv ochrana kódom PIN"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv PIN"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv meno používateľa"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d epizóda"
+msgstr[1] "%d epizódy"
+msgstr[2] "%d epizód"
+
+msgid "%d minutes"
+msgstr "%d min."
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d séria"
+msgstr[1] "%d série"
+msgstr[2] "%d sérií"
+
+msgid "%d seconds"
+msgstr "%d s"
+
+msgid "%s - Season %s"
+msgstr "%s - Séria %s"
+
+msgid "%s trailer"
+msgstr "%s trailer"
+
+msgid "%s: %d new pictures"
+msgstr "%s: nové obrázky: %d"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: nové obrázky: %d, neúspešné: %d"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: účet na plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: pripojenie k serveru"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 minúta"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % je najväčšia veľkosť, ktorá sa zmestí."
+
+msgid "<unknown>"
+msgstr "<neznáme>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Zapnúť diaľkové ovládanie"
+
+msgid "> Always show the whole picture"
+msgstr "> Vždy zobraziť celý obraz"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Usporiadať menu servera"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Zvuková stopa v jazyku prijímača"
+
+msgid "> Banner with suggestions"
+msgstr "> Banner s odporúčaniami"
+
+msgid "> Boxname"
+msgstr "> Názov prijímača"
+
+msgid "> Cache Folder Path"
+msgstr "> Priečinok cache"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Farby obrázka: detaily s obalmi"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Farby obrázka: veľký obrázok s obalmi"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Farby obrázka: stránka titulu"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Farby obrázka: stena plagátov"
+
+msgid "> Config Folder Path"
+msgstr "> Priečinok konfigurácie"
+
+msgid "> Countdown to the next title"
+msgstr "> Odpočítavanie do ďalšieho titulu"
+
+msgid "> Cover while music is playing"
+msgstr "> Obal počas prehrávania hudby"
+
+msgid "> Debug Mode"
+msgstr "> Režim ladenia"
+
+msgid "> Default View for Movies"
+msgstr "> Predvolené zobrazenie filmov"
+
+msgid "> Default View for Music"
+msgstr "> Predvolené zobrazenie hudby"
+
+msgid "> Default View for Shows"
+msgstr "> Predvolené zobrazenie seriálov"
+
+msgid "> Default View for mixed content"
+msgstr "> Predvolené zobrazenie zmiešaného obsahu"
+
+msgid "> Detail type for additional data"
+msgstr "> Typ doplnkových údajov"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex na displeji prijímača"
+
+msgid "> Exit function in Player"
+msgstr "> Funkcia tlačidla EXIT v prehrávači"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Načítať obrázky nových titulov na pozadí"
+
+msgid "> Media Folder Path"
+msgstr "> Priečinok médií"
+
+msgid "> Menus as a list on the left"
+msgstr "> Menu ako zoznam vľavo"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Menu v 3D pri 3D filmoch"
+
+msgid "> Player Temp Path"
+msgstr "> Dočasný priečinok prehrávača"
+
+msgid "> Player for streams"
+msgstr "> Prehrávač pre streamy"
+
+msgid "> Remember the last use of a library"
+msgstr "> Zapamätať si posledné použitie knižnice"
+
+msgid "> Remote Player Port"
+msgstr "> Port diaľkového ovládania"
+
+msgid "> Screen saver in the menus"
+msgstr "> Šetrič obrazovky v menu"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Vyhľadať a použiť vynútené titulky"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Zobraziť pozadia ako videá"
+
+msgid "> Show Filter for Section"
+msgstr "> Zobraziť filter sekcií"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Zobraziť plagát prehrávača na externom LCD"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Zobraziť plugin v hlavnom menu"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Zobraziť plugin v rozšíreniach (modré tlačidlo)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Zobraziť plugin v zozname pluginov"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Zobraziť počet videných/nevidených pri seriáloch"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Zobraziť doplnkové údaje pri sekciách plex.tv"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Zobraziť živé vysielanie namiesto pozadí"
+
+msgid "> Similar titles after a film"
+msgstr "> Podobné tituly po filme"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Veľkosť obalov v stene plagátov"
+
+msgid "> Skip the credits"
+msgstr "> Preskočiť záverečné titulky"
+
+msgid "> Skip the intro"
+msgstr "> Preskočiť úvod"
+
+msgid "> Start with Filtermode"
+msgstr "> Spustiť s režimom filtra"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Zastaviť živé vysielanie pri spustení"
+
+msgid "> Summarize Sections"
+msgstr "> Zlúčiť sekcie"
+
+msgid "> Summarize Servers"
+msgstr "> Zlúčiť servery"
+
+msgid "> Use Cache for Sections"
+msgstr "> Použiť vyrovnávaciu pamäť pre sekcie"
+
+msgid "> Use Picture Cache"
+msgstr "> Použiť vyrovnávaciu pamäť pre obrázky"
+
+msgid "> Use fastScroll as default"
+msgstr "> Rýchle listovanie ako predvolené"
+
+msgid "> Used Skin"
+msgstr "> Použitý skin"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Okľuka cez plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Zapisovať súbor ladenia"
+
+msgid ">> Alignment of the times"
+msgstr ">> Zarovnanie časov"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Farba ukazovateľa priebehu"
+
+msgid ">> Font size on the display"
+msgstr ">> Veľkosť písma na displeji"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Rám ukazovateľa priebehu"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Koľkokrát sa titul posunie"
+
+msgid ">> Kind of picture"
+msgstr ">> Druh obrázka"
+
+msgid ">> Lines between the times"
+msgstr ">> Čiary medzi časmi"
+
+msgid ">> Log Folder Path"
+msgstr ">> Priečinok logov"
+
+msgid ">> Long titles on the display"
+msgstr ">> Dlhé tituly na displeji"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Maximálna veľkosť logu"
+
+msgid ">> Names above the times"
+msgstr ">> Popisy nad časmi"
+
+msgid ">> Older log files to keep"
+msgstr ">> Počet starších logov"
+
+msgid ">> On the right, line %d"
+msgstr ">> Vpravo, riadok %d"
+
+msgid ">> Own folder"
+msgstr ">> Vlastný priečinok"
+
+msgid ">> Picture on the display"
+msgstr ">> Obrázok na displeji"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Prehrávať zvučky seriálov"
+
+msgid ">> Size of line %d"
+msgstr ">> Veľkosť riadka %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Časy so sekundami"
+
+msgid ">> While live TV is running"
+msgstr ">> Počas živého vysielania"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Bez skrytých knižníc"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Pri každom spustení sa tu vytvorí nový dreamplex.log. /tmp je v pamäti a po reštarte je prázdny."
+
+msgid "A new file is started when this size is reached."
+msgstr "Po dosiahnutí tejto veľkosti sa začne nový súbor."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Malý text nad každým riadkom, napr. Zostáva."
+
+msgid "Abort"
+msgstr "Prerušiť"
+
+msgid "About"
+msgstr "O plugine"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Umožní ovládanie z ktorejkoľvek aplikácie s funkciou diaľkového ovládania pre Plex."
+
+msgid "Active"
+msgstr "Aktívne"
+
+msgid "Add"
+msgstr "Pridať"
+
+msgid "Add Entry"
+msgstr "Pridať položku"
+
+msgid "Add User"
+msgstr "Pridať používateľa"
+
+msgid "Adding new mapping was not completed"
+msgstr "Pridanie nového mapovania nebolo dokončené"
+
+msgid "Adding new user was not completed"
+msgstr "Pridanie nového používateľa nebolo dokončené"
+
+msgid "Albums"
+msgstr "Albumy"
+
+msgid "All"
+msgstr "Všetko"
+
+msgid "All Artists"
+msgstr "Všetci interpreti"
+
+msgid "All Movies"
+msgstr "Všetky filmy"
+
+msgid "All Shows"
+msgstr "Všetky seriály"
+
+msgid "All episodes"
+msgstr "Všetky epizódy"
+
+msgid "Always show the whole picture"
+msgstr "Vždy zobraziť celý obraz"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Oznámi ďalší titul pri záverečných titulkoch alebo na konci. Len ak sa tituly prehrávajú za sebou."
+
+msgid "Arrange the libraries"
+msgstr "Usporiadať knižnice"
+
+msgid "Artists"
+msgstr "Interpreti"
+
+msgid "Ask for pin?"
+msgstr "Pýtať sa na PIN?"
+
+msgid "Aspect Ratio:"
+msgstr "Pomer strán:"
+
+msgid "Audio Channels:"
+msgstr "Zvukové kanály:"
+
+msgid "Audio Codec:"
+msgstr "Audiokodek:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Funkcie zvuku\n\nUpozornenie: zmena jazyka sa tu prejaví len pri zapnutom transkódovaní!"
+
+msgid "Audio tracks"
+msgstr "Zvukové stopy"
+
+msgid "Audio:"
+msgstr "Zvuk:"
+
+msgid "Authors"
+msgstr "Autori"
+
+msgid "Back"
+msgstr "Späť"
+
+msgid "Backdrop"
+msgstr "Pozadie"
+
+msgid "Backdrop %d of %d"
+msgstr "Pozadie %d z %d"
+
+msgid "Backdrop videos"
+msgstr "Videá na pozadí"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Bez toho nemožno vytvárať videá na pozadí."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Bez toho nemožno zobraziť videá na pozadí."
+
+msgid "Backdrops"
+msgstr "Pozadia"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Pozadia s %dx%d: %d"
+
+msgid "Background"
+msgstr "Pozadie"
+
+msgid "Background picture"
+msgstr "Obrázok pozadia"
+
+msgid "Banners"
+msgstr "Bannery"
+
+msgid "Behind the scenes"
+msgstr "Zo zákulisia"
+
+msgid "Bitrate:"
+msgstr "Bitrate:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Čierne pruhy namiesto roztiahnutého alebo orezaného obrazu, kým je prehrávač otvorený, bez ohľadu na nastavenie pre TV."
+
+msgid "By Actor"
+msgstr "Podľa herca"
+
+msgid "By Age Rating"
+msgstr "Podľa vekovej hranice"
+
+msgid "By Album"
+msgstr "Podľa albumu"
+
+msgid "By Collection"
+msgstr "Podľa kolekcie"
+
+msgid "By Content Rating"
+msgstr "Podľa vekovej hranice"
+
+msgid "By Country"
+msgstr "Podľa krajiny"
+
+msgid "By Decade"
+msgstr "Podľa desaťročia"
+
+msgid "By Director"
+msgstr "Podľa režiséra"
+
+msgid "By Edition"
+msgstr "Podľa edície"
+
+msgid "By First Letter"
+msgstr "Podľa začiatočného písmena"
+
+msgid "By Folder"
+msgstr "Podľa priečinka"
+
+msgid "By Genre"
+msgstr "Podľa žánru"
+
+msgid "By Rating"
+msgstr "Podľa hodnotenia"
+
+msgid "By Resolution"
+msgstr "Podľa rozlíšenia"
+
+msgid "By Starring Actor"
+msgstr "Podľa hlavného herca"
+
+msgid "By Studio"
+msgstr "Podľa štúdia"
+
+msgid "By Year"
+msgstr "Podľa roku"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Spočíta ich a zobrazí pri seriáloch."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Videá na pozadí nemožno vytvárať, pretože ešte prebieha synchronizácia."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Synchronizáciu nemožno spustiť, pretože sa ešte vytvárajú videá na pozadí."
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Cancelled!"
+msgstr "Zrušené!"
+
+msgid "Cast"
+msgstr "Obsadenie"
+
+msgid "Cast:"
+msgstr "Obsadenie:"
+
+msgid "Cast: %s"
+msgstr "Obsadenie: %s"
+
+msgid "Change the port to your needs."
+msgstr "Port zmeňte podľa potreby."
+
+msgid "Chapter %d"
+msgstr "Kapitola %d"
+
+msgid "Chapters"
+msgstr "Kapitoly"
+
+msgid "Choose the audio track"
+msgstr "Vybrať zvukovú stopu"
+
+msgid "Choose the subtitles"
+msgstr "Vybrať titulky"
+
+msgid "Close"
+msgstr "Zatvoriť"
+
+msgid "Close DreamPlex"
+msgstr "Zatvoriť DreamPlex"
+
+msgid "Collections"
+msgstr "Kolekcie"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Používateľ potvrdený službou Plex bol nastavený!"
+
+msgid "Connection"
+msgstr "Pripojenie"
+
+msgid "Connection Settings"
+msgstr "Nastavenia pripojenia"
+
+msgid "Continue Watching"
+msgstr "Pokračovať v pozeraní"
+
+msgid "Continue watching"
+msgstr "Pokračovať v pozeraní"
+
+msgid "Contributors"
+msgstr "Prispievatelia"
+
+msgid "Converted streams (HLS)"
+msgstr "Konvertované streamy (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "plex.tv je nedostupný:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "plex.tv je nedostupný:\n%s\n\nTip: použite radšej pripojenie cez IP s prístupovým tokenom."
+
+msgid "Current User:"
+msgstr "Aktuálny používateľ:"
+
+msgid "Currently Enabled"
+msgstr "Momentálne zapnuté"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Date added"
+msgstr "Dátum pridania"
+
+msgid "Date and time"
+msgstr "Dátum a čas"
+
+msgid "Date of release, newest first"
+msgstr "Dátum vydania, od najnovších"
+
+msgid "Date of release, oldest first"
+msgstr "Dátum vydania, od najstarších"
+
+msgid "Debug Settings"
+msgstr "Nastavenia ladenia"
+
+msgid "Default"
+msgstr "Predvolené"
+
+msgid "Delete"
+msgstr "Vymazať"
+
+msgid "Delete Entry"
+msgstr "Vymazať položku"
+
+msgid "Delete User"
+msgstr "Vymazať používateľa"
+
+msgid "Delete stored pictures"
+msgstr "Vymazať uložené obrázky"
+
+msgid "Deleted scene"
+msgstr "Vystrihnutá scéna"
+
+msgid "Description and cast"
+msgstr "Popis a obsadenie"
+
+msgid "Details with covers"
+msgstr "Detaily s obalmi"
+
+msgid "Direct Local"
+msgstr "Priamo lokálne"
+
+msgid "Director"
+msgstr "Réžia"
+
+msgid "Director:"
+msgstr "Režisér:"
+
+msgid "Director: %s"
+msgstr "Réžia: %s"
+
+msgid "Directory:"
+msgstr "Priečinok:"
+
+msgid "Discover"
+msgstr "Vyhľadať"
+
+msgid "Display Settings"
+msgstr "Nastavenia displeja"
+
+msgid "Done"
+msgstr "Priebeh"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. od stein17"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex nemôže zapisovať do %s. Vyberte v nastaveniach iný priečinok."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "Pre tieto nastavenia treba DreamPlex znova otvoriť:\n\n%s\n\nUrobiť to teraz?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: Synchronizácia médií je dokončená!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: Videá na pozadí sú hotové!\n"
+
+msgid "Duration"
+msgstr "Trvanie"
+
+msgid "Edit User"
+msgstr "Upraviť používateľa"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Zapnite len v prípade potreby. Výrazne spomaľuje."
+
+msgid "Ends at"
+msgstr "Koniec o"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Zadajte názov prijímača, napr. Obývačka."
+
+msgid "Enter the pin here:"
+msgstr "Zadajte PIN:"
+
+msgid "Enter the username here:"
+msgstr "Zadajte meno používateľa:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Pri spustení automaticky otvoriť tento server."
+
+msgid "Episodes"
+msgstr "Epizódy"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Chyba!\nChybové hlásenie: %s\nZatvoríte tlačidlom EXIT."
+
+msgid "Error:"
+msgstr "Chyba:"
+
+msgid "Error: "
+msgstr "Chyba: "
+
+msgid "Everything is fine."
+msgstr "Všetko je v poriadku."
+
+msgid "Extras"
+msgstr "Bonusy"
+
+msgid "Extras and trailers"
+msgstr "Bonusy a trailery"
+
+msgid "Featurette"
+msgstr "Krátky dokument"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Načítavajú sa všetky údaje knižnice. Môže to chvíľu trvať ..."
+
+msgid "File:"
+msgstr "Súbor:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Vyplní sa automaticky po úspešnom prihlásení. Môžete sem vložiť aj token získaný inde. Ak pole necháte prázdne, prebehne nové prihlásenie s menom používateľa a heslom uvedeným vyššie."
+
+msgid "Films have no picture without it."
+msgstr "Bez toho nemajú filmy obraz."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Bez toho sa neprehrajú filmy, ktoré server konvertuje."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Hotovo: nové obrázky: %d, neúspešné: %d."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Hotovo: nové videá: %d, neúspešné: %d."
+
+msgid "Finishes at:"
+msgstr "Skončí o:"
+
+msgid "Folder for pictures"
+msgstr "Priečinok pre obrázky"
+
+msgid "Folder for settings"
+msgstr "Priečinok pre nastavenia"
+
+msgid "Folder for the cache"
+msgstr "Priečinok cache"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Priečinok logov Enigma2"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Priečinok na serveri, napr. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Pre programy ako lcd4linux: plagát prehrávaného titulu je v /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Pre televízory a prijímače bez DTS. Server konvertuje len zvuk a obraz ponechá bez zmeny. So ServiceApp a exteplayer3 to robí prijímač."
+
+msgid "Framerate:"
+msgstr "Počet snímok:"
+
+msgid "Free"
+msgstr "Voľné"
+
+msgid "Free space for pictures"
+msgstr "Voľné miesto pre obrázky"
+
+msgid "General Settings"
+msgstr "Všeobecné nastavenia"
+
+msgid "Genre:"
+msgstr "Žáner:"
+
+msgid "Go to a time"
+msgstr "Prejsť na čas"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (kompatibilný)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 funguje všade. HEVC/H.265 znižuje bitrate na polovicu, ale server musí mať Plex Pass a zapnuté hardvérové kódovanie ('Enable HEVC video encoding' v nastaveniach transkodéra, nedostupné na AMD). Ak to server nedokáže, bez upozornenia použije H.264."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (experimentálny)"
+
+msgid "HTTP redirect error: %s"
+msgstr "Chyba presmerovania HTTP: %s"
+
+msgid "HTTP response error: %s"
+msgstr "Chyba odpovede HTTP: %s"
+
+msgid "Hide the lyrics"
+msgstr "Skryť text piesne"
+
+msgid "Home Users"
+msgstr "Používatelia Home"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Ak server nie je dostupný zvonka. Pomalé, server musí obraz zmenšiť. Len pre servery plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Ak servery nie sú zlúčené, môžete tu pre lepší prehľad pridať doplnkové údaje."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "V zoznamoch sa zobrazuje len čas a dátum, ostatné potrebujú prehrávaný titul."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "V menu servera: čo ste začali pozerať a čo je nové. Pre menu vľavo a pre skiny Carousel a Glass."
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr "Infolišta"
+
+msgid "Initiate Library refresh"
+msgstr "Obnoviť knižnicu"
+
+msgid "Install"
+msgstr "Inštalovať"
+
+msgid "Install from the feed"
+msgstr "Inštalovať z feedu"
+
+msgid "Install it from the feed now?"
+msgstr "Nainštalovať teraz z feedu?"
+
+msgid "Install the package %s from the feed."
+msgstr "Nainštalujte balík %s z feedu."
+
+msgid "Interview"
+msgstr "Rozhovor"
+
+msgid "Invalid Location"
+msgstr "Neplatné umiestnenie"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Je vybraný ako prehrávač, ale nie je nainštalovaný. Nainštalujte balík %s z feedu alebo vyberte v nastaveniach iný prehrávač."
+
+msgid "It is not on the watchlist any more."
+msgstr "Titul už nie je v zozname na pozretie."
+
+msgid "It is on the watchlist now."
+msgstr "Titul je teraz v zozname na pozretie."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Tlačidlá 0 až 9: ďalšia položka s týmto písmenom"
+
+msgid "Large picture with covers"
+msgstr "Veľký obrázok s obalmi"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Väčší text necháva menej miesta pre obrázok."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Ak sa chcete prihlásiť kódom, nechajte meno používateľa alebo heslo prázdne: stlačte modré tlačidlo a zadajte kód na plex.tv/link."
+
+msgid "Length"
+msgstr "Dĺžka"
+
+msgid "Library for backdrop videos"
+msgstr "Knižnica pre videá na pozadí"
+
+msgid "List"
+msgstr "Zoznam"
+
+msgid "Lists of the libraries"
+msgstr "Zoznamy knižníc"
+
+msgid "Live TV"
+msgstr "Živé vysielanie"
+
+msgid "Load the pictures and details of this title"
+msgstr "Načítať obrázky a detaily tohto titulu"
+
+msgid "Loading..."
+msgstr "Načítava sa..."
+
+msgid "Log file"
+msgstr "Súbor logu"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: kopírovať položku"
+
+msgid "Main Menu"
+msgstr "Hlavné menu"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Hlavné menu a menu servera namiesto spôsobu, akým ich zobrazuje skin."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Mapovanie bolo pridané.\n\nVzdialená cesta: %s\nLokálna cesta: %s"
+
+msgid "Mappings"
+msgstr "Mapovania"
+
+msgid "Mark media unwatched"
+msgstr "Označiť ako nevidené"
+
+msgid "Mark media watched"
+msgstr "Označiť ako videné"
+
+msgid "Media Functions"
+msgstr "Funkcie médií"
+
+msgid "Media sync"
+msgstr "Synchronizácia médií"
+
+msgid "Medias:"
+msgstr "Médiá:"
+
+msgid "Menu of the title"
+msgstr "Menu titulu"
+
+msgid "Menus in 3D, side by side"
+msgstr "Menu v 3D, vedľa seba"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Menu v 3D, nad sebou"
+
+msgid "Menus normal"
+msgstr "Menu normálne"
+
+msgid "Mixed"
+msgstr "Zmiešané"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Sleduje prehrávanie a v prípade potreby automaticky zapne titulky. Najprv musíte titulky zapnúť tlačidlom 'Text'."
+
+msgid "More filters..."
+msgstr "Ďalšie filtre..."
+
+msgid "Move down"
+msgstr "Posunúť nadol"
+
+msgid "Move up"
+msgstr "Posunúť nahor"
+
+msgid "Movies"
+msgstr "Filmy"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "My rating: %s"
+msgstr "Moje hodnotenie: %s"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Názov                                        IP/plex.tv                                            Port/E-mail                                       Aktívne"
+
+msgid "Name:"
+msgstr "Názov:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Potrebné, ak sú v nastaveniach servera vyžadované zabezpečené pripojenia."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Vyžaduje plugin HLS pre GStreamer, vyhľadá ho Kontrola systému."
+
+msgid "New"
+msgstr "Nové"
+
+msgid "New code"
+msgstr "Nový kód"
+
+msgid "Next page"
+msgstr "Ďalšia strana"
+
+msgid "Next page or entry"
+msgstr "Ďalšia strana alebo položka"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Ďalší titul o %d s: OK hneď, EXIT nie"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Chýba prístupový token! Skontrolujte pripojenie k plex.tv a stav Plex Pass."
+
+msgid "No data in this section!"
+msgstr "V tejto sekcii nie sú žiadne údaje!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Nenašli sa žiadne bonusy ...\n\nSpäť tlačidlom EXIT."
+
+msgid "No rating"
+msgstr "Bez hodnotenia"
+
+msgid "No server answered the search."
+msgstr "Na vyhľadávanie neodpovedal žiadny server."
+
+msgid "No subtitles found: %s"
+msgstr "Titulky sa nenašli: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Doplnkové údaje sa v zoznamoch médií nenačítavajú, listovanie je tak rýchlejšie."
+
+msgid "None"
+msgstr "Žiadne"
+
+msgid "Not all files could be deleted."
+msgstr "Nie všetky súbory sa podarilo vymazať."
+
+msgid "Nothing"
+msgstr "Nič"
+
+msgid "Nothing is on the watchlist."
+msgstr "Zoznam na pozretie je prázdny."
+
+msgid "Nothing to do here."
+msgstr "Tu netreba nič robiť."
+
+msgid "Nothing was found."
+msgstr "Nič sa nenašlo."
+
+msgid "OK: skip the credits"
+msgstr "OK: preskočiť záverečné titulky"
+
+msgid "OK: skip the intro"
+msgstr "OK: preskočiť úvod"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Zoznam pluginov, rozšírenia alebo hlavné menu: aspoň jedno z nich zostáva vždy zapnuté."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Zoznam pluginov, rozšírenia alebo hlavné menu: aspoň jedno z nich musí zostať zapnuté, inak by sa DreamPlex už nedal otvoriť."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Voľné je len %s. Vymažte uložené obrázky alebo vyberte iný priečinok."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Len ak to miesto server našiel, na to je potrebný Plex Pass."
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Otvorte plex.tv/link v telefóne alebo počítači, prihláste sa a zadajte tento kód:"
+
+msgid "Open the selected entry"
+msgstr "Otvoriť vybranú položku"
+
+msgid "Open the title in the banner"
+msgstr "Otvoriť titul v banneri"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Otvorí knižnicu s naposledy použitým zobrazením, filtrom a titulom."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Poradie menu - OK zobrazí alebo skryje"
+
+msgid "Other functions of the colour keys"
+msgstr "Ďalšie funkcie farebných tlačidiel"
+
+msgid "Other view"
+msgstr "Iné zobrazenie"
+
+msgid "Own folder"
+msgstr "Vlastný priečinok"
+
+msgid "Pages:"
+msgstr "Strany:"
+
+msgid "Partly watched"
+msgstr "Čiastočne videné"
+
+msgid "Path Settings"
+msgstr "Nastavenia priečinkov"
+
+msgid "Path selector"
+msgstr "Výber priečinka"
+
+msgid "Picture as set for TV"
+msgstr "Obraz ako pri TV"
+
+msgid "Picture output of GStreamer"
+msgstr "Obrazový výstup GStreamer"
+
+msgid "Pictures"
+msgstr "Obrázky"
+
+msgid "Pincode for changing settings"
+msgstr "PIN na zmenu nastavení"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN na prepnutie späť z ktoréhokoľvek používateľa Home."
+
+msgid "Play"
+msgstr "Prehrať"
+
+msgid "Play from the beginning"
+msgstr "Prehrať od začiatku"
+
+msgid "Play this list in random order"
+msgstr "Prehrať tento zoznam v náhodnom poradí"
+
+msgid "Play with another player"
+msgstr "Prehrať v inom prehrávači"
+
+msgid "Playback Settings"
+msgstr "Nastavenia prehrávania"
+
+msgid "Played"
+msgstr "Prehrané"
+
+msgid "Player"
+msgstr "Prehrávač"
+
+msgid "Player Settings"
+msgstr "Nastavenia prehrávača"
+
+msgid "Playlists"
+msgstr "Playlisty"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Prehráva streamy vo vybranom prehrávači. Pre jednotlivý titul je výber v menu."
+
+msgid "Plays tv show themes automatically."
+msgstr "Automaticky prehráva zvučky seriálov."
+
+msgid "Please choose a title with a file first."
+msgstr "Najprv vyberte titul so súborom."
+
+msgid "Please enter the pincode!"
+msgstr "Zadajte PIN!"
+
+msgid "Please enter your search string: "
+msgstr "Zadajte hľadaný výraz: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Najprv spustite synchronizáciu médií v menu servera. Načíta obrázky v potrebnej veľkosti, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Nastavenia Plex"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Server Plex je zrejme nedostupný. Skontrolujte nastavenia alebo pripojenie!\n Skúsiť znova?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Server Plex je zrejme vypnutý. Spustiť ho cez Wake on LAN?\n\nUpozornenie:\nAk zvolíte áno, bude sa podľa nastavenia čakať %s sekúnd na spustenie servera."
+
+msgid "Port / e-mail"
+msgstr "Port / e-mail"
+
+msgid "Poster"
+msgstr "Plagát"
+
+msgid "Poster wall"
+msgstr "Stena plagátov"
+
+msgid "Posters"
+msgstr "Plagáty"
+
+msgid "Press OK to choose the folder."
+msgstr "Tlačidlom OK vyberte priečinok."
+
+msgid "Previous page"
+msgstr "Predchádzajúca strana"
+
+msgid "Previous page or entry"
+msgstr "Predchádzajúca strana alebo položka"
+
+msgid "Problem"
+msgstr "Problém"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Problémy: %d. OK ukáže, čo treba urobiť, zelené tlačidlo nainštaluje, čo chýba."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Problémy: %d. OK ukáže, čo treba urobiť."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "Proces bol prerušený.\nZatvoríte tlačidlom EXIT."
+
+msgid "Programs for backdrop videos"
+msgstr "Programy pre videá na pozadí"
+
+msgid "Project page and help"
+msgstr "Stránka projektu a pomoc"
+
+msgid "Python library for pictures"
+msgstr "Knižnica Python pre obrázky"
+
+msgid "Random"
+msgstr "Náhodne"
+
+msgid "Rate"
+msgstr "Ohodnotiť"
+
+msgid "Rating"
+msgstr "Hodnotenie"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Hodnotenie, titulky, zoznam na pozretie"
+
+msgid "Really close without saving settings?"
+msgstr "Naozaj zatvoriť bez uloženia nastavení?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Naozaj vymazať tento server?"
+
+msgid "Receiver"
+msgstr "Prijímač"
+
+msgid "Recently Added"
+msgstr "Naposledy pridané"
+
+msgid "Recently Aired"
+msgstr "Naposledy vysielané"
+
+msgid "Recently Released"
+msgstr "Naposledy vydané"
+
+msgid "Recently Viewed"
+msgstr "Naposledy pozerané"
+
+msgid "Recently Viewed Episodes"
+msgstr "Naposledy pozerané epizódy"
+
+msgid "Recently Viewed Shows"
+msgstr "Naposledy pozerané seriály"
+
+msgid "Recently watched"
+msgstr "Naposledy pozerané"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Rozpozná sa podľa názvu súboru, napr. 3D.HSBS. Televízor treba prepnúť na 3D samostatne."
+
+msgid "Reconnecting to background task ..."
+msgstr "Pripája sa k úlohe na pozadí ..."
+
+msgid "Remaining"
+msgstr "Zostáva"
+
+msgid "Remote Settings"
+msgstr "Nastavenia ovládania"
+
+msgid "Remote control"
+msgstr "Diaľkové ovládanie"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Automaticky premenuje nazov.eng.srt na nazov.srt, aby ho Enigma2 dokázala prečítať."
+
+msgid "Resolution:"
+msgstr "Rozlíšenie:"
+
+msgid "Resume at %s"
+msgstr "Pokračovať od %s"
+
+msgid "Runtime:"
+msgstr "Dĺžka:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Rovnaký bitrate ako H.264, ale na každom stupni väčší obraz, pretože HEVC potrebuje pri rovnakej kvalite výrazne nižší bitrate. 1440p a 2160p server veľmi zaťažujú a oplatia sa len pri zdroji s týmto rozlíšením."
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Ukladá odpovede servera Plex do vyrovnávacej pamäte, čo všetko trochu zrýchli."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Naskenujte QR kód telefónom alebo otvorte plex.tv/link, prihláste sa a zadajte tento kód:"
+
+msgid "Scene"
+msgstr "Scéna"
+
+msgid "Scroll the description down"
+msgstr "Posunúť popis nadol"
+
+msgid "Scroll the description up"
+msgstr "Posunúť popis nahor"
+
+msgid "Search Albums..."
+msgstr "Hľadať albumy..."
+
+msgid "Search Artists..."
+msgstr "Hľadať interpretov..."
+
+msgid "Search Episodes..."
+msgstr "Hľadať epizódy..."
+
+msgid "Search Shows..."
+msgstr "Hľadať seriály..."
+
+msgid "Search Tracks..."
+msgstr "Hľadať skladby..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Hľadať trailer na YouTube"
+
+msgid "Search everywhere"
+msgstr "Hľadať všade"
+
+msgid "Search in another language"
+msgstr "Hľadať v inom jazyku"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Text, ktorý sa má odstrániť z názvu súboru srt."
+
+msgid "Search subtitles online"
+msgstr "Hľadať titulky online"
+
+msgid "Search..."
+msgstr "Hľadať..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Hľadá sa na YouTube: %s"
+
+msgid "Season"
+msgstr "Séria"
+
+msgid "Seasons"
+msgstr "Série"
+
+msgid "Seasons:"
+msgstr "Série:"
+
+msgid "Seen:"
+msgstr "Videné:"
+
+msgid "Select media to play"
+msgstr "Vyberte médium na prehratie"
+
+msgid "Select plex folder"
+msgstr "Vyberte priečinok Plex"
+
+msgid "Select server"
+msgstr "Vyberte server"
+
+msgid "Select your type how the box is reachable."
+msgstr "Vyberte, ako je server dostupný."
+
+msgid "Series"
+msgstr "Seriály"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Server %s"
+msgstr "Server %s"
+
+msgid "Server Config"
+msgstr "Konfigurácia servera"
+
+msgid "Server List:"
+msgstr "Zoznam serverov:"
+
+msgid "Server Menu"
+msgstr "Menu servera"
+
+msgid "Server Menu (internet)"
+msgstr "Menu servera (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Menu servera (lokálna sieť)"
+
+msgid "Server Settings"
+msgstr "Nastavenia servera"
+
+msgid "Server Syncer"
+msgstr "Synchronizácia servera"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp sa použije až po reštarte GUI. Reštartovať teraz?"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Short film"
+msgstr "Krátky film"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Zobrazí ďalšie filtre v samostatnom kroku menu, napr. On Deck"
+
+msgid "Show only one letter"
+msgstr "Zobraziť len jedno písmeno"
+
+msgid "Show the lyrics"
+msgstr "Zobraziť text piesne"
+
+msgid "Shows"
+msgstr "Seriály"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Zobrazuje živé vysielanie, kým prechádzate knižnicami."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Zobrazuje obal, skladbu, interpreta a album. Bez toho zostane obrazovka čierna."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Pri otvorení tohto servera zobrazí zoznam používateľov. Bez výberu sa server neotvorí."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Zobrazuje vybraný a prehrávaný titul, na veľkých displejoch aj s plagátom. Pri vypnutí o obsahu rozhoduje skin displeja."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Zobrazia sa, keď sa film prehral do konca a nenasleduje ďalší titul."
+
+msgid "Sign in to plex.tv"
+msgstr "Prihlásiť sa na plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Prihlásené na plex.tv ako %s."
+
+msgid "Similar"
+msgstr "Podobné"
+
+msgid "Similar titles"
+msgstr "Podobné tituly"
+
+msgid "Simply a name for better overview"
+msgstr "Názov pre lepší prehľad"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Malá zobrazí 39 titulov, normálna 18, veľká 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Bez toho majú niektoré obrázky v zoznamoch nesprávnu veľkosť."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Pri otváraní súboru XML s mapovaniami nastala chyba!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Pri otváraní súboru XML s používateľmi nastala chyba!"
+
+msgid "Sorted by..."
+msgstr "Zoradené podľa..."
+
+msgid "Specify the type of additional data."
+msgstr "Určuje typ doplnkových údajov."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Určuje, čo robí tlačidlo EXIT v prehrávači."
+
+msgid "Specify what view type should start automatically."
+msgstr "Určuje, ktoré zobrazenie sa spustí automaticky."
+
+msgid "Speed: double, without sound"
+msgstr "Rýchlosť: dvojnásobná, bez zvuku"
+
+msgid "Speed: half, without sound"
+msgstr "Rýchlosť: polovičná, bez zvuku"
+
+msgid "Speed: normal"
+msgstr "Rýchlosť: normálna"
+
+msgid "Start Rendering"
+msgstr "Vytvoriť videá"
+
+msgid "Start Sync"
+msgstr "Synchronizovať"
+
+msgid "Start with filtermode in any media view."
+msgstr "Spustí každý zoznam médií v režime filtra."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Spustí sa po tomto čase bez stlačenia tlačidla, prvé tlačidlo ho ukončí. Nie počas prehrávania."
+
+msgid "State"
+msgstr "Stav"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Zastaví živé vysielanie. Potrebné pre zvučky seriálov a videá na pozadí."
+
+msgid "Storage"
+msgstr "Úložisko"
+
+msgid "Stored files"
+msgstr "Uložené súbory"
+
+msgid "Streamed"
+msgstr "Streamované"
+
+msgid "Studio:"
+msgstr "Štúdio:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Funkcie titulkov\n\nUpozornenie: zmena titulkov sa tu prejaví len pri priamom lokálnom prehrávaní alebo transkódovaní!"
+
+msgid "Subtitle Settings"
+msgstr "Nastavenia titulkov"
+
+msgid "Subtitles"
+msgstr "Titulky"
+
+msgid "Subtitles found: %s"
+msgstr "Nájdené titulky: %s"
+
+msgid "Subtitles:"
+msgstr "Titulky:"
+
+msgid "Successfully removed images!"
+msgstr "Obrázky boli vymazané!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Zlúči sekcie do samostatného kroku menu."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Zlúči servery do samostatného kroku menu. (len plex.tv)"
+
+msgid "Switch User"
+msgstr "Prepnúť používateľa"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Pri spustení titulu prepne na prvú zvukovú stopu v tomto jazyku."
+
+msgid "Sync Media"
+msgstr "Synchronizovať médiá"
+
+msgid "Sync Settings"
+msgstr "Nastavenia synchronizácie"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Synchronizácia alebo vytváranie videí ešte prebieha!\nPokračovať na pozadí?"
+
+msgid "Sync this content."
+msgstr "Synchronizovať tento obsah."
+
+msgid "System"
+msgstr "Systém"
+
+msgid "System - System check"
+msgstr "Systém - Kontrola systému"
+
+msgid "System Server"
+msgstr "Systém - Server"
+
+msgid "System Settings"
+msgstr "Systém - Nastavenia"
+
+msgid "System check"
+msgstr "Kontrola systému"
+
+msgid "TV Shows"
+msgstr "Seriály"
+
+msgid "Tab on the left"
+msgstr "Karta vľavo"
+
+msgid "Tab on the right"
+msgstr "Karta vpravo"
+
+msgid "Target: "
+msgstr "Cieľ: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "Skin DreamPlex '%s' nemožno použiť, namiesto neho sa zobrazí predvolený skin."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Pre tieto nastavenia treba reštartovať GUI:\n\n%s\n\nReštartovať teraz?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "Odpoveď plex.tv nemožno prečítať:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Aplikácia poslala titul zo servera, ktorý nie je v nastaveniach DreamPlex."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Obrázok pozadia je široký a pri veľkom zobrazení vyplní väčšiu časť displeja."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Banner vynechá knižnice, ktoré sú v nastaveniach servera Plex vylúčené z domovskej obrazovky."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Hodiny prijímača idú nesprávne, preto zabezpečené pripojenia zlyhávajú. Prepnite na kanál s časovým signálom alebo nastavte časový server."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Patrí k nim aj súbor z posledného spustenia. Volá sa dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Súbor sa nenašiel na sieťových diskoch prijímača:\n\n%s\nSkontrolujte mapovania tohto servera. Titul sa teraz prehrá ako stream."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Súbor sa v prijímači nenašiel.\n\nSkontrolujte, či je sieťový disk pripojený."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Pozadie prevezme farby, ktoré server našiel v obrázku titulu."
+
+msgid "The local token of %s is stored."
+msgstr "Lokálny token pre %s je uložený."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Tlačidlo MENU tam skrýva knižnice a mení ich poradie. Nie je to ochrana: vyhľadávanie a 'On Deck' ich tituly naďalej nájdu."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Nový skin sa použije pri ďalšom otvorení pluginu."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "PIN bol nesprávny! Používateľ sa neprepne."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "PIN bol nesprávny! Návrat ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Server odpovedá, ale odmieta prístup. Otvorte jeho nastavenia a znova sa prihláste."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Server neodpovedá. Je zapnutý a sú adresa a port správne?"
+
+msgid "The server has not got the subtitles."
+msgstr "Server titulky nedostal."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Titulky sú k dispozícii a vybrané pre tento titul."
+
+msgid "The user was not found!"
+msgstr "Používateľ sa nenašiel!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Video nemožno zobraziť: v tomto prijímači chýba balík gstreamer1.0-plugin-dvbmediasink.\nNainštalujte ho z feedu a reštartujte GUI."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Videá nemožno vytvoriť, chýbajú tieto programy: %s\n\nSystém > Kontrola systému nainštaluje balík %s.\nZatvoríte tlačidlom EXIT."
+
+msgid "Then it stands still."
+msgstr "Potom zostane stáť."
+
+msgid "There are no lyrics for this song."
+msgstr "K tejto skladbe nie je text piesne."
+
+msgid "There is no playlist on this server."
+msgstr "Na tomto serveri nie je žiadny playlist."
+
+msgid "There is no video at the end."
+msgstr "Na konci nie je žiadne video."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Zatiaľ žiadny nie je. Pridajte ho v Systém > Server, modré tlačidlo ho vyhľadá."
+
+msgid "There is nothing here."
+msgstr "Nič tu nie je."
+
+msgid "There is nothing to delete."
+msgstr "Nie je čo vymazať."
+
+msgid "They cannot be searched without it."
+msgstr "Bez toho ich nemožno vyhľadávať."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Tento prijímač nedokáže dekódovať streamy %s!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Tento súbor nemožno prečítať:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Tento súbor bol čiastočne prehraný.\n\nChcete pokračovať?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Načíta obrázky všetkých titulov vybraného servera, pozadia aj v %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Toto mapovanie už existuje.\n\nVzdialená cesta: %s\nLokálna cesta: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Tento obrázok nemožno zobraziť."
+
+msgid "This player can not do that."
+msgstr "Tento prehrávač to nedokáže."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Tento titul je v zozname na pozretie, ale nie na tomto serveri."
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Určuje, či sa tento server zobrazí v zozname."
+
+msgid "Total:"
+msgstr "Celkom:"
+
+msgid "Trailer"
+msgstr "Trailer"
+
+msgid "Trailers of YouTube"
+msgstr "Trailery z YouTube"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Trailery z YouTube potrebujú balík %s. Kontrola systému ho nainštaluje z feedu."
+
+msgid "Transcoded"
+msgstr "Transkódované"
+
+msgid "Tv Shows"
+msgstr "Seriály"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Nemožno sa pripojiť k %s\nDôvod: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Názov hostiteľa sa nenašiel: %s\nSkontrolujte, či je správny"
+
+msgid "Unseen:"
+msgstr "Nevidené:"
+
+msgid "Unwatched"
+msgstr "Nevidené"
+
+msgid "Use Home Users?"
+msgstr "Použiť používateľov Home?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Vyžadovať PIN na prepnutie späť na používateľa plex.tv?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Použite, ak máte ako pozadia videá m1v"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Použite, ak je server Plex v nastaveniach zabezpečený."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Použite, len ak máte dosť miesta na pevnom disku alebo vo flash pamäti."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Umožní spustiť plugin priamo z hlavného menu."
+
+msgid "User Interface Settings"
+msgstr "Nastavenia rozhrania"
+
+msgid "Version"
+msgstr "Verzia"
+
+msgid "Video Codec:"
+msgstr "Videokodek:"
+
+msgid "View '%s'"
+msgstr "Zobrazenie '%s'"
+
+msgid "View Settings"
+msgstr "Nastavenia zobrazenia"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Čaká sa na plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Nastavenia Wake on LAN"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Wake on LAN potrebuje MAC adresu servera, toto nie je MAC adresa: %s"
+
+msgid "Warning:"
+msgstr "Upozornenie:"
+
+msgid "Watched"
+msgstr "Videné"
+
+msgid "Watchlist"
+msgstr "Na pozretie"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Na pozretie: pridať alebo odstrániť"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Čo chcete vymazať? V prípade potreby sa to načíta znova."
+
+msgid "What happens with a title that does not fit."
+msgstr "Čo sa stane s titulom, ktorý sa nezmestí."
+
+msgid "What stands beside this colour"
+msgstr "Čo je vedľa tejto farby"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Čo zobrazí tlačidlo videa pri titule: trailery zo servera (vyžaduje Plex Pass) alebo vyhľadávanie na YouTube (vyžaduje balík yt-dlp, nainštaluje ho Kontrola systému)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Pri otvorení servera: 50 najnovších filmov a seriálov z každej knižnice, najviac raz za hodinu."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Kde je obrázok a koľko miesta dostane."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Bez živého vysielania za menu obrazovka vždy sčernie."
+
+msgid "Without this option we just print to console."
+msgstr "Bez tejto možnosti sa hlásenia vypisujú len do konzoly."
+
+msgid "Writer:"
+msgstr "Scenár:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token na prihlásenie k tomuto serveru. Má prednosť pred lokálnym prihlásením a tokenmi plex.tv."
+
+msgid "Year:"
+msgstr "Rok:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube neodpovedá."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Tento prijímač nedokáže dekódovať tento videostream!\n%s"
+
+msgid "ask"
+msgstr "opýtať sa"
+
+msgid "automatically"
+msgstr "automaticky"
+
+msgid "beside the title"
+msgstr "vedľa titulu"
+
+msgid "black with logo and clock"
+msgstr "čierna s logom a hodinami"
+
+msgid "blue"
+msgstr "modrá"
+
+msgid "centered"
+msgstr "na stred"
+
+msgid "cyan"
+msgstr "azúrová"
+
+msgid "delete Media"
+msgstr "vymazať médium"
+
+msgid "enabled"
+msgstr "zapnuté"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 len pre DTS a TrueHD"
+
+msgid "extra large"
+msgstr "extra veľké"
+
+msgid "fastScroll 'Off'"
+msgstr "rýchle listovanie 'Vyp.'"
+
+msgid "fastScroll 'On'"
+msgstr "rýchle listovanie 'Zap.'"
+
+msgid "for the deaf"
+msgstr "pre nepočujúcich"
+
+msgid "for the user:"
+msgstr "pre používateľa:"
+
+msgid "forced"
+msgstr "vynútené"
+
+msgid "get local auth Token"
+msgstr "získať lokálny token"
+
+msgid "green"
+msgstr "zelená"
+
+msgid "green to red"
+msgstr "zelená až červená"
+
+msgid "grey"
+msgstr "sivá"
+
+msgid "hidden"
+msgstr "skryté"
+
+msgid "hide the menus, live TV is seen"
+msgstr "skryť menu, vidno živé vysielanie"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "veľké"
+
+msgid "large, times on the right"
+msgstr "veľké, časy vpravo"
+
+msgid "large, title and times below"
+msgstr "veľké, titul a časy dole"
+
+msgid "let it scroll"
+msgstr "posúvať"
+
+msgid "like the bar"
+msgstr "ako ukazovateľ"
+
+msgid "local network"
+msgstr "lokálna sieť"
+
+msgid "magenta"
+msgstr "purpurová"
+
+msgid "no"
+msgstr "nie"
+
+msgid "no Data"
+msgstr "žiadne údaje"
+
+msgid "no frame"
+msgstr "bez rámu"
+
+msgid "no limit"
+msgstr "bez obmedzenia"
+
+msgid "no picture"
+msgstr "bez obrázka"
+
+msgid "normal"
+msgstr "normálne"
+
+msgid "not on this server"
+msgstr "nie je na tomto serveri"
+
+msgid "not reachable"
+msgstr "nedostupné"
+
+msgid "not written"
+msgstr "nezapisuje sa"
+
+msgid "nothing"
+msgstr "nič"
+
+msgid "off"
+msgstr "vypnuté"
+
+msgid "on"
+msgstr "zapnuté"
+
+msgid "orange"
+msgstr "oranžová"
+
+msgid "page by page"
+msgstr "po stranách"
+
+msgid "playback mode '%s'"
+msgstr "režim prehrávania '%s'"
+
+msgid "playmode 'multi'"
+msgstr "prehrávanie 'všetko'"
+
+msgid "playmode 'single'"
+msgstr "prehrávanie 'jednotlivo'"
+
+msgid "plex client for enigma2"
+msgstr "klient Plex pre Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv už neprijíma prihlásenie. Otvorte nastavenia servera a znova sa prihláste."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv je nedostupný. Skontrolujte internetové pripojenie."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "V nastaveniach servera chýba meno používateľa alebo heslo plex.tv"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "stlačte 'Audio' alebo 'Radio'"
+
+msgid "press 'Info'"
+msgstr "stlačte 'Info'"
+
+msgid "press 'Text'"
+msgstr "stlačte 'Text'"
+
+msgid "red"
+msgstr "červená"
+
+msgid "refresh Library"
+msgstr "obnoviť knižnicu"
+
+msgid "resume 'Off'"
+msgstr "pokračovať 'Vyp.'"
+
+msgid "resume 'On'"
+msgstr "pokračovať 'Zap.'"
+
+msgid "right"
+msgstr "vpravo"
+
+msgid "search library while playing"
+msgstr "prehľadávať knižnicu počas prehrávania"
+
+msgid "server"
+msgstr "server"
+
+msgid "set 'Seen'"
+msgstr "označiť 'Videné'"
+
+msgid "set 'Unseen'"
+msgstr "označiť 'Nevidené'"
+
+msgid "show 'Description'"
+msgstr "zobraziť 'Popis'"
+
+msgid "show 'Details'"
+msgstr "zobraziť 'Detaily'"
+
+msgid "sign-in refused"
+msgstr "prihlásenie odmietnuté"
+
+msgid "signed in"
+msgstr "prihlásené"
+
+msgid "small"
+msgstr "malé"
+
+msgid "smaller text"
+msgstr "menší text"
+
+msgid "stop playback, return to library"
+msgstr "zastaviť prehrávanie, späť do knižnice"
+
+msgid "turn filter mode off"
+msgstr "vypnúť režim filtra"
+
+msgid "use for Mapping"
+msgstr "použiť na mapovanie"
+
+msgid "user"
+msgstr "používateľ"
+
+msgid "very large"
+msgstr "veľmi veľké"
+
+msgid "white"
+msgstr "biela"
+
+msgid "yellow"
+msgstr "žltá"
+
+msgid "yes"
+msgstr "áno"

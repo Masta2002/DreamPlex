@@ -19,7 +19,7 @@ V 3.0
 * the help key works in all menus and lists; the number keys jump to a letter in the menus, lists and walls
 * poster wall, details and large picture with covers have the same functions of the colour keys as the lists
 * channel up and down change the functions of the colour keys (it was 1 to 3); rewind and forward turn the pages; the letter filter (it was 4) is in the menu of a list: "Show only one letter"
-* the bottom line of all skins shows the other keys that can be used as pictures, colour keys without a function are not shown
+* the bottom line of all skins shows the other keys that can be used as pictures, colour keys without a function are not shown, the others move up
 * screen saver in the menus: after 5 minutes without a key live TV is seen, or a black screen with logo and clock; time and kind can be set, or switched off
 * a server can be copied (menu key in the list of servers); "refresh library" loads the pictures again as well
 * backdrop videos are made with ffmpeg, which most images have already (it was mjpegtools), and fit to the chosen title
@@ -64,7 +64,7 @@ V 3.0
 * pictures a third smaller, unused ones removed
 * new signs for resolution, sound, codec, aspect ratio and rating, sharp in every size; HDR, HDR10+, HLG, Dolby Vision, Atmos, DTS:X and the ratings of TV shows are new
 * fonts Roboto 3.016 and Open Sans 3.003 instead of the ones of 2011
-* new translations: Italian, Polish, Finnish, Dutch; German complete, Danish of 2015 restored
+* new translations: Arabic, Croatian, Dutch, Finnish, Greek, Hungarian, Italian, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Turkish, Ukrainian; German complete, Danish of 2015 restored
 * the player shows the right time in a pause and while the server converts, chapter marks can be seen in the bar
 * a stop shortly after resuming a converted title no longer loses the resume point
 

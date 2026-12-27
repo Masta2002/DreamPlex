@@ -1,0 +1,2123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DreamPlex\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:28+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid " > Access Token (optional)"
+msgstr " > Access Token (nije obavezno)"
+
+msgid " > Autostart"
+msgstr " > Automatski start"
+
+msgid " > Connection Type"
+msgstr " > Tip veze"
+
+msgid " > Local Authentication"
+msgstr " > Lokalna prijava"
+
+msgid " > Name"
+msgstr " > Naziv"
+
+msgid " > Playback Type"
+msgstr " > Tip reprodukcije"
+
+msgid " > Secure connection (https)"
+msgstr " > Bezbedna veza (https)"
+
+msgid " > State"
+msgstr " > Stanje"
+
+msgid " > Sync Movies Media"
+msgstr " > Sinhronizuj filmove"
+
+msgid " > Sync Music Media"
+msgstr " > Sinhronizuj muziku"
+
+msgid " > Sync Shows Media"
+msgstr " > Sinhronizuj serije"
+
+msgid " > Trailer"
+msgstr " > Trejler"
+
+msgid " > Use Wake on Lan (WoL)"
+msgstr " > Koristi Wake on LAN (WoL)"
+
+msgid " >> Ask for the user at the start"
+msgstr " >> Pitaj za korisnika pri pokretanju"
+
+msgid " >> Convert DTS and TrueHD sound to AC3"
+msgstr " >> Konvertuj DTS i TrueHD zvuk u AC3"
+
+msgid " >> DNS"
+msgstr " >> DNS"
+
+msgid " >> Enable Subtitle renaming in direct local mode"
+msgstr " >> Preimenuj titlove u režimu Direktno lokalno"
+
+msgid " >> IP"
+msgstr " >> IP"
+
+msgid " >> Mac address (Size: 12 alphanumeric no separator) only for WoL"
+msgstr " >> MAC adresa (12 znakova bez razdvajanja), samo za WoL"
+
+msgid " >> Port"
+msgstr " >> Port"
+
+msgid " >> Segmentsize in seconds"
+msgstr " >> Veličina segmenta u sekundama"
+
+msgid " >> Settings Pincode"
+msgstr " >> PIN za postavke"
+
+msgid " >> Target subtitle language"
+msgstr " >> Jezik titlova"
+
+msgid " >> Transcoding quality"
+msgstr " >> Kvalitet konverzije"
+
+msgid " >> Transcoding video codec"
+msgstr " >> Video kodek konverzije"
+
+msgid " >> Use Settings Protection"
+msgstr " >> Zaštiti postavke PIN-om"
+
+msgid " >> Use universal Transcoder"
+msgstr " >> Koristi univerzalni transkoder"
+
+msgid " >> Wait for server delay (max 180 seconds) only for WoL"
+msgstr " >> Čekanje na server (najviše 180 sekundi), samo za WoL"
+
+msgid " >> plex.tv Home Users"
+msgstr " >> plex.tv Home korisnici"
+
+msgid " >> plex.tv Password"
+msgstr " >> plex.tv lozinka"
+
+msgid " >> plex.tv Pin Protection"
+msgstr " >> plex.tv zaštita PIN-om"
+
+msgid " >> plex.tv Pincode"
+msgstr " >> plex.tv PIN"
+
+msgid " >> plex.tv Token"
+msgstr " >> plex.tv token"
+
+msgid " >> plex.tv Username"
+msgstr " >> plex.tv korisničko ime"
+
+msgid "%d episode"
+msgid_plural "%d episodes"
+msgstr[0] "%d epizoda"
+msgstr[1] "%d epizode"
+msgstr[2] "%d epizoda"
+
+msgid "%d minutes"
+msgstr "%d min"
+
+msgid "%d season"
+msgid_plural "%d seasons"
+msgstr[0] "%d sezona"
+msgstr[1] "%d sezone"
+msgstr[2] "%d sezona"
+
+msgid "%d seconds"
+msgstr "%d s"
+
+msgid "%s - Season %s"
+msgstr "%s - Sezona %s"
+
+msgid "%s trailer"
+msgstr "%s trejler"
+
+msgid "%s: %d new pictures"
+msgstr "%s: nove slike: %d"
+
+msgid "%s: %d new pictures, %d failed"
+msgstr "%s: nove slike: %d, neuspešno: %d"
+
+msgid "%s: account at plex.tv"
+msgstr "%s: nalog na plex.tv"
+
+msgid "%s: connection to the server"
+msgstr "%s: veza sa serverom"
+
+msgid "/"
+msgstr "/"
+
+msgid "1 minute"
+msgstr "1 min"
+
+msgid "100 % is as large as it fits."
+msgstr "100 % je najveća veličina koja može da stane."
+
+msgid "<unknown>"
+msgstr "<nepoznato>"
+
+msgid ">"
+msgstr ">"
+
+msgid "> Activate Remote Player"
+msgstr "> Uključi daljinsko upravljanje"
+
+msgid "> Always show the whole picture"
+msgstr "> Uvek prikaži celu sliku"
+
+msgid "> Arrange the menu of a server"
+msgstr "> Uredi meni servera"
+
+msgid "> Audio track in the language of the receiver"
+msgstr "> Audio zapis na jeziku prijemnika"
+
+msgid "> Banner with suggestions"
+msgstr "> Baner sa predlozima"
+
+msgid "> Boxname"
+msgstr "> Naziv prijemnika"
+
+msgid "> Cache Folder Path"
+msgstr "> Fascikla keša"
+
+msgid "> Colours of the picture: details with covers"
+msgstr "> Boje slike: detalji sa omotima"
+
+msgid "> Colours of the picture: large picture with covers"
+msgstr "> Boje slike: velika slika sa omotima"
+
+msgid "> Colours of the picture: page of a title"
+msgstr "> Boje slike: stranica naslova"
+
+msgid "> Colours of the picture: poster wall"
+msgstr "> Boje slike: zid postera"
+
+msgid "> Config Folder Path"
+msgstr "> Fascikla konfiguracije"
+
+msgid "> Countdown to the next title"
+msgstr "> Odbrojavanje do sledećeg naslova"
+
+msgid "> Cover while music is playing"
+msgstr "> Omot tokom muzike"
+
+msgid "> Debug Mode"
+msgstr "> Debug režim"
+
+msgid "> Default View for Movies"
+msgstr "> Podrazumevani prikaz za filmove"
+
+msgid "> Default View for Music"
+msgstr "> Podrazumevani prikaz za muziku"
+
+msgid "> Default View for Shows"
+msgstr "> Podrazumevani prikaz za serije"
+
+msgid "> Default View for mixed content"
+msgstr "> Podrazumevani prikaz za mešoviti sadržaj"
+
+msgid "> Detail type for additional data"
+msgstr "> Vrsta dodatnih podataka"
+
+msgid "> DreamPlex on the display of the receiver"
+msgstr "> DreamPlex na displeju prijemnika"
+
+msgid "> Exit function in Player"
+msgstr "> Funkcija tastera EXIT u plejeru"
+
+msgid "> Load pictures of new titles in the background"
+msgstr "> Učitaj slike novih naslova u pozadini"
+
+msgid "> Media Folder Path"
+msgstr "> Fascikla medija"
+
+msgid "> Menus as a list on the left"
+msgstr "> Meniji kao lista na levoj strani"
+
+msgid "> Menus in 3D with 3D films"
+msgstr "> Meniji u 3D uz 3D filmove"
+
+msgid "> Player Temp Path"
+msgstr "> Privremena fascikla plejera"
+
+msgid "> Player for streams"
+msgstr "> Plejer za strimove"
+
+msgid "> Remember the last use of a library"
+msgstr "> Zapamti poslednji prikaz biblioteke"
+
+msgid "> Remote Player Port"
+msgstr "> Port daljinskog upravljanja"
+
+msgid "> Screen saver in the menus"
+msgstr "> Čuvar ekrana u menijima"
+
+msgid "> Search and use forced subtitles"
+msgstr "> Traži i koristi prinudne titlove"
+
+msgid "> Show Backdrops as Videos"
+msgstr "> Prikaži pozadine kao video"
+
+msgid "> Show Filter for Section"
+msgstr "> Prikaži filter za odeljke"
+
+msgid "> Show Player Poster on external LCD"
+msgstr "> Prikaži poster plejera na spoljnom LCD-u"
+
+msgid "> Show Plugin in Main Menu"
+msgstr "> Prikaži plugin u glavnom meniju"
+
+msgid "> Show Plugin in the Extensions (blue key)"
+msgstr "> Prikaži plugin u proširenjima (plavi taster)"
+
+msgid "> Show Plugin in the Plugin Browser"
+msgstr "> Prikaži plugin u pregledaču plugina"
+
+msgid "> Show Seen/Unseen count in TvShows"
+msgstr "> Prikaži broj gledanih/negledanih u serijama"
+
+msgid "> Show additional data for plex.tv sections"
+msgstr "> Prikaži dodatne podatke za plex.tv odeljke"
+
+msgid "> Show live TV in views instead of backdrops"
+msgstr "> Prikaži TV uživo umesto pozadina u listama"
+
+msgid "> Similar titles after a film"
+msgstr "> Slični naslovi posle filma"
+
+msgid "> Size of the covers in the poster wall"
+msgstr "> Veličina omota na zidu postera"
+
+msgid "> Skip the credits"
+msgstr "> Preskoči odjavnu špicu"
+
+msgid "> Skip the intro"
+msgstr "> Preskoči uvod"
+
+msgid "> Start with Filtermode"
+msgstr "> Pokreni u režimu filtera"
+
+msgid "> Stop Live TV on startup"
+msgstr "> Zaustavi TV uživo pri pokretanju"
+
+msgid "> Summarize Sections"
+msgstr "> Grupiši odeljke"
+
+msgid "> Summarize Servers"
+msgstr "> Grupiši servere"
+
+msgid "> Use Cache for Sections"
+msgstr "> Koristi keš za odeljke"
+
+msgid "> Use Picture Cache"
+msgstr "> Koristi keš za slike"
+
+msgid "> Use fastScroll as default"
+msgstr "> Brzo listanje kao podrazumevano"
+
+msgid "> Used Skin"
+msgstr "> Skin u upotrebi"
+
+msgid "> Way round over plex.tv (relay)"
+msgstr "> Zaobilazno preko plex.tv (relay)"
+
+msgid "> Write debugfile"
+msgstr "> Upisuj debug fajl"
+
+msgid ">> Alignment of the times"
+msgstr ">> Poravnanje vremena"
+
+msgid ">> Color of the progress bar"
+msgstr ">> Boja trake napretka"
+
+msgid ">> Font size on the display"
+msgstr ">> Veličina slova na displeju"
+
+msgid ">> Frame of the progress bar"
+msgstr ">> Okvir trake napretka"
+
+msgid ">> How often a title scrolls"
+msgstr ">> Koliko puta naslov prolazi"
+
+msgid ">> Kind of picture"
+msgstr ">> Vrsta slike"
+
+msgid ">> Lines between the times"
+msgstr ">> Linije između vremena"
+
+msgid ">> Log Folder Path"
+msgstr ">> Fascikla logova"
+
+msgid ">> Long titles on the display"
+msgstr ">> Dugi naslovi na displeju"
+
+msgid ">> Maximum size of the log file"
+msgstr ">> Najveća veličina log fajla"
+
+msgid ">> Names above the times"
+msgstr ">> Nazivi iznad vremena"
+
+msgid ">> Older log files to keep"
+msgstr ">> Broj starijih logova za čuvanje"
+
+msgid ">> On the right, line %d"
+msgstr ">> Desno, red %d"
+
+msgid ">> Own folder"
+msgstr ">> Sopstvena fascikla"
+
+msgid ">> Picture on the display"
+msgstr ">> Slika na displeju"
+
+msgid ">> Play Themes in TV Shows"
+msgstr ">> Reprodukuj muzičku temu serija"
+
+msgid ">> Size of line %d"
+msgstr ">> Veličina reda %d"
+
+msgid ">> Times with seconds"
+msgstr ">> Vremena sa sekundama"
+
+msgid ">> While live TV is running"
+msgstr ">> Dok radi TV uživo"
+
+msgid ">> Without hidden libraries"
+msgstr ">> Bez skrivenih biblioteka"
+
+msgid "A new dreamplex.log is started here at each start. /tmp is in the memory and empty after a restart."
+msgstr "Ovde se pri svakom pokretanju pravi novi dreamplex.log. /tmp je u radnoj memoriji i prazan je posle ponovnog pokretanja."
+
+msgid "A new file is started when this size is reached."
+msgstr "Kada se dostigne ova veličina, započinje se novi fajl."
+
+msgid "A small text above each line, e.g. Remaining."
+msgstr "Mali tekst iznad svakog reda, npr. Preostalo."
+
+msgid "Abort"
+msgstr "Prekini"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Activate to be able to use with any app with remote function for Plex."
+msgstr "Omogućava daljinsko upravljanje iz svake aplikacije koja to podržava za Plex."
+
+msgid "Active"
+msgstr "Aktivno"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Add Entry"
+msgstr "Dodaj stavku"
+
+msgid "Add User"
+msgstr "Dodaj korisnika"
+
+msgid "Adding new mapping was not completed"
+msgstr "Dodavanje novog mapiranja nije završeno"
+
+msgid "Adding new user was not completed"
+msgstr "Dodavanje novog korisnika nije završeno"
+
+msgid "Albums"
+msgstr "Albumi"
+
+msgid "All"
+msgstr "Sve"
+
+msgid "All Artists"
+msgstr "Svi izvođači"
+
+msgid "All Movies"
+msgstr "Svi filmovi"
+
+msgid "All Shows"
+msgstr "Sve serije"
+
+msgid "All episodes"
+msgstr "Sve epizode"
+
+msgid "Always show the whole picture"
+msgstr "Uvek prikaži celu sliku"
+
+msgid "Announces the next title at the credits or at the end. Only if the titles are played one after the other."
+msgstr "Najavljuje sledeći naslov tokom odjavne špice ili na kraju. Samo ako se naslovi reprodukuju jedan za drugim."
+
+msgid "Arrange the libraries"
+msgstr "Rasporedi biblioteke"
+
+msgid "Artists"
+msgstr "Izvođači"
+
+msgid "Ask for pin?"
+msgstr "Pitati za PIN?"
+
+msgid "Aspect Ratio:"
+msgstr "Odnos širina/visina:"
+
+msgid "Audio Channels:"
+msgstr "Audio kanali:"
+
+msgid "Audio Codec:"
+msgstr "Audio kodek:"
+
+msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
+msgstr "Audio zapisi\n\nPromena jezika ovde deluje samo ako je uključena konverzija!"
+
+msgid "Audio tracks"
+msgstr "Audio zapisi"
+
+msgid "Audio:"
+msgstr "Audio:"
+
+msgid "Authors"
+msgstr "Autori"
+
+msgid "Back"
+msgstr "Nazad"
+
+msgid "Backdrop"
+msgstr "Pozadina"
+
+msgid "Backdrop %d of %d"
+msgstr "Pozadina %d od %d"
+
+msgid "Backdrop videos"
+msgstr "Pozadinski video-snimci"
+
+msgid "Backdrop videos cannot be made without it."
+msgstr "Bez toga ne mogu da se naprave pozadinski video-snimci."
+
+msgid "Backdrop videos cannot be shown without it."
+msgstr "Bez toga ne mogu da se prikažu pozadinski video-snimci."
+
+msgid "Backdrops"
+msgstr "Pozadine"
+
+msgid "Backdrops with %dx%d: %d"
+msgstr "Pozadine %dx%d: %d"
+
+msgid "Background"
+msgstr "Pozadina"
+
+msgid "Background picture"
+msgstr "Pozadinska slika"
+
+msgid "Banners"
+msgstr "Baneri"
+
+msgid "Behind the scenes"
+msgstr "Iza kulisa"
+
+msgid "Bitrate:"
+msgstr "Bitrate:"
+
+msgid "Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV."
+msgstr "Crne trake umesto razvučene ili isečene slike dok je plejer otvoren, bez obzira na postavku za TV."
+
+msgid "By Actor"
+msgstr "Po glumcu"
+
+msgid "By Age Rating"
+msgstr "Po uzrasnoj oznaci"
+
+msgid "By Album"
+msgstr "Po albumu"
+
+msgid "By Collection"
+msgstr "Po kolekciji"
+
+msgid "By Content Rating"
+msgstr "Po uzrasnoj oznaci"
+
+msgid "By Country"
+msgstr "Po zemlji"
+
+msgid "By Decade"
+msgstr "Po deceniji"
+
+msgid "By Director"
+msgstr "Po režiseru"
+
+msgid "By Edition"
+msgstr "Po izdanju"
+
+msgid "By First Letter"
+msgstr "Po početnom slovu"
+
+msgid "By Folder"
+msgstr "Po fascikli"
+
+msgid "By Genre"
+msgstr "Po žanru"
+
+msgid "By Rating"
+msgstr "Po oceni"
+
+msgid "By Resolution"
+msgstr "Po rezoluciji"
+
+msgid "By Starring Actor"
+msgstr "Po glavnom glumcu"
+
+msgid "By Studio"
+msgstr "Po studiju"
+
+msgid "By Year"
+msgstr "Po godini"
+
+msgid "Calculate and show them for tv shows."
+msgstr "Broji ih i prikazuje kod serija."
+
+msgid "Can not start renderer because there is still a syncer running."
+msgstr "Pravljenje pozadinskih video-snimaka ne može da počne jer sinhronizacija još traje."
+
+msgid "Can not start syncer because there is still a renderer running."
+msgstr "Sinhronizacija ne može da počne jer pravljenje pozadinskih video-snimaka još traje."
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Cancelled!"
+msgstr "Prekinuto!"
+
+msgid "Cast"
+msgstr "Glumci"
+
+msgid "Cast:"
+msgstr "Glumci:"
+
+msgid "Cast: %s"
+msgstr "Glumci: %s"
+
+msgid "Change the port to your needs."
+msgstr "Po potrebi promenite port."
+
+msgid "Chapter %d"
+msgstr "Poglavlje %d"
+
+msgid "Chapters"
+msgstr "Poglavlja"
+
+msgid "Choose the audio track"
+msgstr "Izaberi audio zapis"
+
+msgid "Choose the subtitles"
+msgstr "Izaberi titlove"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Close DreamPlex"
+msgstr "Zatvori DreamPlex"
+
+msgid "Collections"
+msgstr "Kolekcije"
+
+msgid "Confirmed User from Plex was configured!"
+msgstr "Korisnik kog je potvrdio Plex je podešen!"
+
+msgid "Connection"
+msgstr "Veza"
+
+msgid "Connection Settings"
+msgstr "Postavke veze"
+
+msgid "Continue Watching"
+msgstr "Nastavi gledanje"
+
+msgid "Continue watching"
+msgstr "Nastavi gledanje"
+
+msgid "Contributors"
+msgstr "Saradnici"
+
+msgid "Converted streams (HLS)"
+msgstr "Konvertovani strimovi (HLS)"
+
+msgid "Could not reach plex.tv:\n%s"
+msgstr "plex.tv nije dostupan:\n%s"
+
+msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
+msgstr "plex.tv nije dostupan:\n%s\n\nSavet: umesto toga koristite IP vezu sa Access Tokenom."
+
+msgid "Current User:"
+msgstr "Trenutni korisnik:"
+
+msgid "Currently Enabled"
+msgstr "Trenutno uključeno"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date added"
+msgstr "Datum dodavanja"
+
+msgid "Date and time"
+msgstr "Datum i vreme"
+
+msgid "Date of release, newest first"
+msgstr "Datum izlaska, prvo najnovije"
+
+msgid "Date of release, oldest first"
+msgstr "Datum izlaska, prvo najstarije"
+
+msgid "Debug Settings"
+msgstr "Debug postavke"
+
+msgid "Default"
+msgstr "Podrazumevano"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Delete Entry"
+msgstr "Izbriši stavku"
+
+msgid "Delete User"
+msgstr "Izbriši korisnika"
+
+msgid "Delete stored pictures"
+msgstr "Izbriši sačuvane slike"
+
+msgid "Deleted scene"
+msgstr "Izbrisana scena"
+
+msgid "Description and cast"
+msgstr "Opis i glumci"
+
+msgid "Details with covers"
+msgstr "Detalji sa omotima"
+
+msgid "Direct Local"
+msgstr "Direktno lokalno"
+
+msgid "Director"
+msgstr "Režiser"
+
+msgid "Director:"
+msgstr "Režiser:"
+
+msgid "Director: %s"
+msgstr "Režiser: %s"
+
+msgid "Directory:"
+msgstr "Fascikla:"
+
+msgid "Discover"
+msgstr "Traži"
+
+msgid "Display Settings"
+msgstr "Postavke displeja"
+
+msgid "Done"
+msgstr "Napredak"
+
+msgid "DreamPlex"
+msgstr "DreamPlex"
+
+msgid "DreamPlex FHD-Blue-Mod. by stein17"
+msgstr "DreamPlex FHD-Blue-Mod. (stein17)"
+
+msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
+msgstr "DreamPlex ne može da upisuje u %s. Izaberite drugu fasciklu u postavkama."
+
+msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
+msgstr "Za ove postavke DreamPlex mora ponovo da se otvori:\n\n%s\n\nUraditi to sada?"
+
+msgid "DreamPlex: Mediasync finished!\n"
+msgstr "DreamPlex: sinhronizacija medija je završena!\n"
+
+msgid "DreamPlex: Rendering finished!\n"
+msgstr "DreamPlex: pozadinski video-snimci su gotovi!\n"
+
+msgid "Duration"
+msgstr "Trajanje"
+
+msgid "Edit User"
+msgstr "Uredi korisnika"
+
+msgid "Enable only if needed. Slows down rapidly."
+msgstr "Uključite samo ako je potrebno. Znatno usporava rad."
+
+msgid "Ends at"
+msgstr "Kraj u"
+
+msgid "Enter the name of your box, e.g. Livingroom."
+msgstr "Unesite naziv prijemnika, npr. Dnevna soba."
+
+msgid "Enter the pin here:"
+msgstr "Ovde unesite PIN:"
+
+msgid "Enter the username here:"
+msgstr "Ovde unesite korisničko ime:"
+
+msgid "Enter this server automatically on startup."
+msgstr "Automatski otvori ovaj server pri pokretanju."
+
+msgid "Episodes"
+msgstr "Epizode"
+
+msgid "Error!\nError-message:%s\nPress Exit to close."
+msgstr "Greška!\nPoruka: %s\nPritisnite EXIT za zatvaranje."
+
+msgid "Error:"
+msgstr "Greška:"
+
+msgid "Error: "
+msgstr "Greška: "
+
+msgid "Everything is fine."
+msgstr "Sve je u redu."
+
+msgid "Extras"
+msgstr "Dodaci"
+
+msgid "Extras and trailers"
+msgstr "Dodaci i trejleri"
+
+msgid "Featurette"
+msgstr "Kratak prilog"
+
+msgid "Fetching complete library data. This could take a while ..."
+msgstr "Preuzimaju se svi podaci biblioteka. To može da potraje ..."
+
+msgid "File:"
+msgstr "Fajl:"
+
+msgid "Filled in automatically after a successful login. You can also paste a token here to use one issued elsewhere - leave it empty to force a fresh login with the username and password above."
+msgstr "Popunjava se automatski posle uspešne prijave. Ovde možete da nalepite i token izdat na drugom mestu. Ostavite prazno za novu prijavu sa gornjim korisničkim imenom i lozinkom."
+
+msgid "Films have no picture without it."
+msgstr "Bez toga filmovi nemaju sliku."
+
+msgid "Films that the server converts do not play without it."
+msgstr "Bez toga se ne reprodukuju filmovi koje server konvertuje."
+
+msgid "Finished: %d new pictures, %d failed."
+msgstr "Gotovo: nove slike: %d, neuspešno: %d."
+
+msgid "Finished: %d new videos, %d failed."
+msgstr "Gotovo: novi video-snimci: %d, neuspešno: %d."
+
+msgid "Finishes at:"
+msgstr "Završava se u:"
+
+msgid "Folder for pictures"
+msgstr "Fascikla za slike"
+
+msgid "Folder for settings"
+msgstr "Fascikla za postavke"
+
+msgid "Folder for the cache"
+msgstr "Fascikla za keš"
+
+msgid "Folder for the logs of enigma2"
+msgstr "Fascikla za logove Enigma2"
+
+msgid "Folder on the server, e.g. %s"
+msgstr "Fascikla na serveru, npr. %s"
+
+msgid "For programs like lcd4linux: the poster of the title that is playing is /tmp/dreamplex.jpg."
+msgstr "Za programe kao što je lcd4linux: poster naslova koji se reprodukuje je /tmp/dreamplex.jpg."
+
+msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
+msgstr "Za televizore i prijemnike bez DTS-a. Server konvertuje samo zvuk, a sliku ostavlja kakva jeste. Uz ServiceApp i exteplayer3 to radi prijemnik."
+
+msgid "Framerate:"
+msgstr "Broj sličica:"
+
+msgid "Free"
+msgstr "Slobodno"
+
+msgid "Free space for pictures"
+msgstr "Slobodan prostor za slike"
+
+msgid "General Settings"
+msgstr "Opšte postavke"
+
+msgid "Genre:"
+msgstr "Žanr:"
+
+msgid "Go to a time"
+msgstr "Idi na vreme"
+
+msgid "H.264 (compatible)"
+msgstr "H.264 (kompatibilno)"
+
+msgid "H.264 works everywhere. HEVC/H.265 halves the bitrate but the server must be Plex Pass with hardware encoding enabled ('Enable HEVC video encoding' in Transcoder settings, not available on AMD) - if it cannot, the server silently falls back to H.264."
+msgstr "H.264 radi svuda. HEVC/H.265 prepolovljava bitrate, ali server mora da ima Plex Pass i uključeno hardversko kodiranje ('Enable HEVC video encoding' u postavkama transkodera, nije dostupno na AMD-u). Ako server to ne može, bez obaveštenja koristi H.264."
+
+msgid "HEVC/H.265 (experimental)"
+msgstr "HEVC/H.265 (eksperimentalno)"
+
+msgid "HTTP redirect error: %s"
+msgstr "Greška HTTP preusmeravanja: %s"
+
+msgid "HTTP response error: %s"
+msgstr "Greška HTTP odgovora: %s"
+
+msgid "Hide the lyrics"
+msgstr "Sakrij tekst pesme"
+
+msgid "Home Users"
+msgstr "Home korisnici"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP / plex.tv"
+msgstr "IP / plex.tv"
+
+msgid "If a server can not be reached from outside. Slow, the server has to make the picture smaller. Only for servers of plex.tv."
+msgstr "Ako server nije dostupan spolja. Sporo, server mora da smanji sliku. Samo za servere sa plex.tv."
+
+msgid "If server summarize is off you can here add additional information for better overview."
+msgstr "Ako grupisanje servera nije uključeno, ovde možete da dodate podatke za bolji pregled."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "In lists only time and date are shown, the others need a title that is playing."
+msgstr "U listama se prikazuju samo vreme i datum, za ostalo mora da se reprodukuje naslov."
+
+msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
+msgstr "U meniju servera: šta ste započeli i šta je novo. Za menije na levoj strani i za skinove Carousel i Glass."
+
+msgid "Info:"
+msgstr "Info:"
+
+msgid "InfoBar"
+msgstr "Info traka"
+
+msgid "Initiate Library refresh"
+msgstr "Osveži biblioteku"
+
+msgid "Install"
+msgstr "Instaliraj"
+
+msgid "Install from the feed"
+msgstr "Instaliraj iz feeda"
+
+msgid "Install it from the feed now?"
+msgstr "Instalirati sada iz feeda?"
+
+msgid "Install the package %s from the feed."
+msgstr "Instalirajte paket %s iz feeda."
+
+msgid "Interview"
+msgstr "Intervju"
+
+msgid "Invalid Location"
+msgstr "Neispravna lokacija"
+
+msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
+msgstr "Izabran je kao plejer, ali nije instaliran. Instalirajte paket %s iz feeda ili u postavkama izaberite drugi plejer."
+
+msgid "It is not on the watchlist any more."
+msgstr "Više nije na listi za gledanje."
+
+msgid "It is on the watchlist now."
+msgstr "Sada je na listi za gledanje."
+
+msgid "Keys 0 to 9: next entry with this letter"
+msgstr "Tasteri 0 do 9: sledeća stavka sa tim slovom"
+
+msgid "Large picture with covers"
+msgstr "Velika slika sa omotima"
+
+msgid "Larger text leaves less room for the picture."
+msgstr "Veći tekst ostavlja manje mesta za sliku."
+
+msgid "Leave username or password empty to sign in with a code: press blue, then enter the code at plex.tv/link."
+msgstr "Za prijavu kodom ostavite korisničko ime ili lozinku prazno: pritisnite plavi taster i unesite kod na plex.tv/link."
+
+msgid "Length"
+msgstr "Dužina"
+
+msgid "Library for backdrop videos"
+msgstr "Biblioteka za pozadinske video-snimke"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Lists of the libraries"
+msgstr "Liste biblioteka"
+
+msgid "Live TV"
+msgstr "TV uživo"
+
+msgid "Load the pictures and details of this title"
+msgstr "Učitaj slike i detalje ovog naslova"
+
+msgid "Loading..."
+msgstr "Učitavanje..."
+
+msgid "Log file"
+msgstr "Log fajl"
+
+msgid "MENU: copy the entry"
+msgstr "MENU: kopiraj stavku"
+
+msgid "Main Menu"
+msgstr "Glavni meni"
+
+msgid "Main menu and server menu, instead of the way the skin shows them."
+msgstr "Glavni meni i meni servera, umesto načina na koji ih prikazuje skin."
+
+msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Mapiranje je uspešno dodato.\n\nUdaljena putanja: %s\nLokalna putanja: %s"
+
+msgid "Mappings"
+msgstr "Mapiranja"
+
+msgid "Mark media unwatched"
+msgstr "Označi kao negledano"
+
+msgid "Mark media watched"
+msgstr "Označi kao gledano"
+
+msgid "Media Functions"
+msgstr "Funkcije medija"
+
+msgid "Media sync"
+msgstr "Sinhronizacija medija"
+
+msgid "Medias:"
+msgstr "Mediji:"
+
+msgid "Menu of the title"
+msgstr "Meni naslova"
+
+msgid "Menus in 3D, side by side"
+msgstr "Meniji u 3D, jedan pored drugog"
+
+msgid "Menus in 3D, top and bottom"
+msgstr "Meniji u 3D, jedan iznad drugog"
+
+msgid "Menus normal"
+msgstr "Meniji normalno"
+
+msgid "Mixed"
+msgstr "Mešovito"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Monitor playback to activate subtitles automatically if needed. You have to enable subtitles with the 'Text' button first."
+msgstr "Prati reprodukciju i po potrebi automatski uključuje titlove. Titlove prvo treba uključiti tasterom 'Text'."
+
+msgid "More filters..."
+msgstr "Još filtera..."
+
+msgid "Move down"
+msgstr "Pomeri nadole"
+
+msgid "Move up"
+msgstr "Pomeri nagore"
+
+msgid "Movies"
+msgstr "Filmovi"
+
+msgid "Music"
+msgstr "Muzika"
+
+msgid "My rating: %s"
+msgstr "Moja ocena: %s"
+
+msgid "Name"
+msgstr "Naziv"
+
+msgid "Name                                         IP/plex.tv                                            Port/Email                                        Active"
+msgstr "Naziv                                        IP/plex.tv                                            Port/E-pošta                                      Aktivno"
+
+msgid "Name:"
+msgstr "Naziv:"
+
+msgid "Needed if secure connections are set to required in the settings of the server."
+msgstr "Potrebno ako su u postavkama servera bezbedne veze obavezne."
+
+msgid "Needs the HLS plugin of GStreamer, System check looks for it."
+msgstr "Potreban je HLS plugin za GStreamer, provera sistema ga traži."
+
+msgid "New"
+msgstr "Novo"
+
+msgid "New code"
+msgstr "Novi kod"
+
+msgid "Next page"
+msgstr "Sledeća stranica"
+
+msgid "Next page or entry"
+msgstr "Sledeća stranica ili stavka"
+
+msgid "Next title in %d s: OK now, EXIT no"
+msgstr "Sledeći naslov za %d s: OK odmah, EXIT ne"
+
+msgid "No accessToken! Check plex.tv connection and plexPass status."
+msgstr "Nema Access Tokena! Proverite vezu sa plex.tv i Plex Pass."
+
+msgid "No data in this section!"
+msgstr "Nema podataka u ovom odeljku!"
+
+msgid "No extras found ...\n\nPress exit to return."
+msgstr "Nema dodataka ...\n\nPritisnite EXIT za povratak."
+
+msgid "No rating"
+msgstr "Bez ocene"
+
+msgid "No server answered the search."
+msgstr "Nijedan server nije odgovorio na pretragu."
+
+msgid "No subtitles found: %s"
+msgstr "Titlovi nisu pronađeni: %s"
+
+msgid "No update for additional information in media views to speed up."
+msgstr "Ne učitava dodatne podatke u listama, pa je listanje brže."
+
+msgid "None"
+msgstr "Nema"
+
+msgid "Not all files could be deleted."
+msgstr "Neki fajlovi nisu mogli da se izbrišu."
+
+msgid "Nothing"
+msgstr "Ništa"
+
+msgid "Nothing is on the watchlist."
+msgstr "Lista za gledanje je prazna."
+
+msgid "Nothing to do here."
+msgstr "Ovde nema šta da se uradi."
+
+msgid "Nothing was found."
+msgstr "Ništa nije pronađeno."
+
+msgid "OK: skip the credits"
+msgstr "OK: preskoči odjavnu špicu"
+
+msgid "OK: skip the intro"
+msgstr "OK: preskoči uvod"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "On Deck"
+msgstr "On Deck"
+
+msgid "One of plugin browser, extensions and main menu always stays on."
+msgstr "Pregledač plugina, proširenja ili glavni meni: bar jedno uvek ostaje uključeno."
+
+msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
+msgstr "Pregledač plugina, proširenja ili glavni meni: bar jedno mora da ostane uključeno, inače DreamPlex više ne bi mogao da se otvori."
+
+msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr "Slobodno je samo %s. Izbrišite sačuvane slike ili izaberite drugu fasciklu."
+
+msgid "Only if the server has found it, that needs a Plex Pass."
+msgstr "Samo ako je server pronašao to mesto, za to je potreban Plex Pass."
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
+msgstr "Otvorite plex.tv/link na telefonu ili računaru, prijavite se i unesite ovaj kod:"
+
+msgid "Open the selected entry"
+msgstr "Otvori izabranu stavku"
+
+msgid "Open the title in the banner"
+msgstr "Otvori naslov u baneru"
+
+msgid "Opens a library with the view, the filter and the title that were used last."
+msgstr "Otvara biblioteku sa prikazom, filterom i naslovom koji su poslednji korišćeni."
+
+msgid "Order of the menu - OK shows or hides"
+msgstr "Redosled menija - OK prikazuje ili skriva"
+
+msgid "Other functions of the colour keys"
+msgstr "Druge funkcije tastera u boji"
+
+msgid "Other view"
+msgstr "Drugi prikaz"
+
+msgid "Own folder"
+msgstr "Sopstvena fascikla"
+
+msgid "Pages:"
+msgstr "Stranice:"
+
+msgid "Partly watched"
+msgstr "Delimično gledano"
+
+msgid "Path Settings"
+msgstr "Postavke fascikli"
+
+msgid "Path selector"
+msgstr "Izbor fascikle"
+
+msgid "Picture as set for TV"
+msgstr "Slika kao kod TV-a"
+
+msgid "Picture output of GStreamer"
+msgstr "Izlaz slike za GStreamer"
+
+msgid "Pictures"
+msgstr "Slike"
+
+msgid "Pincode for changing settings"
+msgstr "PIN za promenu postavki"
+
+msgid "Pincode for switching back from any home user."
+msgstr "PIN za povratak sa bilo kog Home korisnika."
+
+msgid "Play"
+msgstr "Reprodukuj"
+
+msgid "Play from the beginning"
+msgstr "Reprodukuj od početka"
+
+msgid "Play this list in random order"
+msgstr "Reprodukuj ovu listu nasumično"
+
+msgid "Play with another player"
+msgstr "Reprodukuj drugim plejerom"
+
+msgid "Playback Settings"
+msgstr "Postavke reprodukcije"
+
+msgid "Played"
+msgstr "Proteklo"
+
+msgid "Player"
+msgstr "Plejer"
+
+msgid "Player Settings"
+msgstr "Postavke plejera"
+
+msgid "Playlists"
+msgstr "Plejliste"
+
+msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
+msgstr "Reprodukuje strimove izabranim plejerom. Za pojedinačni naslov izbor je u meniju."
+
+msgid "Plays tv show themes automatically."
+msgstr "Automatski reprodukuje muzičke teme serija."
+
+msgid "Please choose a title with a file first."
+msgstr "Prvo izaberite naslov sa fajlom."
+
+msgid "Please enter the pincode!"
+msgstr "Unesite PIN!"
+
+msgid "Please enter your search string: "
+msgstr "Unesite pojam za pretragu: "
+
+msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
+msgstr "Prvo pokrenite sinhronizaciju medija u meniju servera. Ona učitava slike u potrebnoj veličini, %dx%d."
+
+msgid "Plex Settings"
+msgstr "Plex postavke"
+
+msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
+msgstr "Izgleda da Plex server nije dostupan. Proverite postavke ili vezu!\n Pokušati ponovo?"
+
+msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr "Izgleda da Plex server nije dostupan. Pokrenuti ga preko Wake on LAN?\n\nNapomena:\nAko izaberete Da, čekaće se %s sekundi da se server pokrene, prema vašim postavkama."
+
+msgid "Port / e-mail"
+msgstr "Port / e-pošta"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Poster wall"
+msgstr "Zid postera"
+
+msgid "Posters"
+msgstr "Posteri"
+
+msgid "Press OK to choose the folder."
+msgstr "Pritisnite OK za izbor fascikle."
+
+msgid "Previous page"
+msgstr "Prethodna stranica"
+
+msgid "Previous page or entry"
+msgstr "Prethodna stranica ili stavka"
+
+msgid "Problem"
+msgstr "Problem"
+
+msgid "Problems: %d. OK shows what to do, green installs what is missing."
+msgstr "Problemi: %d. OK prikazuje šta treba uraditi, zeleni taster instalira ono što nedostaje."
+
+msgid "Problems: %d. OK shows what to do."
+msgstr "Problemi: %d. OK prikazuje šta treba uraditi."
+
+msgid "Process aborted.\nPress Exit to close."
+msgstr "Postupak je prekinut.\nPritisnite EXIT za zatvaranje."
+
+msgid "Programs for backdrop videos"
+msgstr "Programi za pozadinske video-snimke"
+
+msgid "Project page and help"
+msgstr "Stranica projekta i pomoć"
+
+msgid "Python library for pictures"
+msgstr "Python biblioteka za slike"
+
+msgid "Random"
+msgstr "Nasumično"
+
+msgid "Rate"
+msgstr "Oceni"
+
+msgid "Rating"
+msgstr "Ocena"
+
+msgid "Rating, subtitles, watchlist"
+msgstr "Ocena, titlovi, lista za gledanje"
+
+msgid "Really close without saving settings?"
+msgstr "Zaista zatvoriti bez čuvanja postavki?"
+
+msgid "Really delete this Server Entry?"
+msgstr "Zaista izbrisati ovaj server?"
+
+msgid "Receiver"
+msgstr "Prijemnik"
+
+msgid "Recently Added"
+msgstr "Nedavno dodato"
+
+msgid "Recently Aired"
+msgstr "Nedavno emitovano"
+
+msgid "Recently Released"
+msgstr "Nedavno objavljeno"
+
+msgid "Recently Viewed"
+msgstr "Nedavno gledano"
+
+msgid "Recently Viewed Episodes"
+msgstr "Nedavno gledane epizode"
+
+msgid "Recently Viewed Shows"
+msgstr "Nedavno gledane serije"
+
+msgid "Recently watched"
+msgstr "Nedavno gledano"
+
+msgid "Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself."
+msgstr "Prepoznaje se po nazivu fajla, npr. 3D.HSBS. Sam televizor treba prebaciti na 3D."
+
+msgid "Reconnecting to background task ..."
+msgstr "Ponovno povezivanje sa zadatkom u pozadini ..."
+
+msgid "Remaining"
+msgstr "Preostalo"
+
+msgid "Remote Settings"
+msgstr "Daljinsko upravljanje"
+
+msgid "Remote control"
+msgstr "Daljinsko upravljanje"
+
+msgid "Renames filename.eng.srt automatically to filename.srt so e2 is able to read them."
+msgstr "Automatski preimenuje nazivfajla.eng.srt u nazivfajla.srt kako bi Enigma2 mogla da ga čita."
+
+msgid "Resolution:"
+msgstr "Rezolucija:"
+
+msgid "Resume at %s"
+msgstr "Nastavi od %s"
+
+msgid "Runtime:"
+msgstr "Trajanje:"
+
+msgid "Same bitrates as H.264 but a bigger picture at every step, because HEVC needs clearly less bitrate for the same quality. 1440p and 2160p ask a lot from the server and only pay off with a source of that resolution."
+msgstr "Isti bitrate kao kod H.264, ali veća slika na svakom stepenu, jer HEVC za isti kvalitet traži znatno manji bitrate. 1440p i 2160p jako opterećuju server i isplate se samo ako izvor ima tu rezoluciju."
+
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Save plex server answers in cache to speed up a bit."
+msgstr "Čuva odgovore Plex servera u kešu radi nešto bržeg rada."
+
+msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
+msgstr "Skenirajte QR kod telefonom ili otvorite plex.tv/link, prijavite se i unesite ovaj kod:"
+
+msgid "Scene"
+msgstr "Scena"
+
+msgid "Scroll the description down"
+msgstr "Pomeri opis nadole"
+
+msgid "Scroll the description up"
+msgstr "Pomeri opis nagore"
+
+msgid "Search Albums..."
+msgstr "Traži albume..."
+
+msgid "Search Artists..."
+msgstr "Traži izvođače..."
+
+msgid "Search Episodes..."
+msgstr "Traži epizode..."
+
+msgid "Search Shows..."
+msgstr "Traži serije..."
+
+msgid "Search Tracks..."
+msgstr "Traži pesme..."
+
+msgid "Search a trailer on YouTube"
+msgstr "Traži trejler na YouTube-u"
+
+msgid "Search everywhere"
+msgstr "Traži svuda"
+
+msgid "Search in another language"
+msgstr "Traži na drugom jeziku"
+
+msgid "Search string that should be removed from srt file."
+msgstr "Tekst koji treba ukloniti iz naziva srt fajla."
+
+msgid "Search subtitles online"
+msgstr "Traži titlove na internetu"
+
+msgid "Search..."
+msgstr "Traži..."
+
+msgid "Searching on YouTube: %s"
+msgstr "Pretraga na YouTube-u: %s"
+
+msgid "Season"
+msgstr "Sezona"
+
+msgid "Seasons"
+msgstr "Sezone"
+
+msgid "Seasons:"
+msgstr "Sezone:"
+
+msgid "Seen:"
+msgstr "Gledano:"
+
+msgid "Select media to play"
+msgstr "Izaberi medij za reprodukciju"
+
+msgid "Select plex folder"
+msgstr "Izaberi Plex fasciklu"
+
+msgid "Select server"
+msgstr "Izaberi server"
+
+msgid "Select your type how the box is reachable."
+msgstr "Izaberite način na koji je server dostupan."
+
+msgid "Series"
+msgstr "Serije"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Server %s"
+msgstr "Server %s"
+
+msgid "Server Config"
+msgstr "Konfiguracija servera"
+
+msgid "Server List:"
+msgstr "Lista servera:"
+
+msgid "Server Menu"
+msgstr "Meni servera"
+
+msgid "Server Menu (internet)"
+msgstr "Meni servera (internet)"
+
+msgid "Server Menu (local network)"
+msgstr "Meni servera (lokalna mreža)"
+
+msgid "Server Settings"
+msgstr "Postavke servera"
+
+msgid "Server Syncer"
+msgstr "Sinhronizacija servera"
+
+msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
+msgstr "ServiceApp se koristi tek posle ponovnog pokretanja GUI-ja. Pokrenuti ga ponovo sada?"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "Short film"
+msgstr "Kratki film"
+
+msgid "Show additional filter in an additional menu step e.g. OnDeck"
+msgstr "Prikazuje dodatne filtere u posebnom koraku menija, npr. On Deck"
+
+msgid "Show only one letter"
+msgstr "Prikaži samo jedno slovo"
+
+msgid "Show the lyrics"
+msgstr "Prikaži tekst pesme"
+
+msgid "Shows"
+msgstr "Serije"
+
+msgid "Shows live TV while you go through your libraries."
+msgstr "Prikazuje TV uživo dok pregledate biblioteke."
+
+msgid "Shows the cover, the song, the artist and the album. Without it the screen stays black."
+msgstr "Prikazuje omot, pesmu, izvođača i album. Bez toga ekran ostaje crn."
+
+msgid "Shows the list of users when this server is opened. Without a choice it is not opened."
+msgstr "Prikazuje listu korisnika kada se otvori ovaj server. Bez izbora se ne otvara."
+
+msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
+msgstr "Prikazuje izabrani naslov i ono što se reprodukuje, na velikim displejima sa posterom. Ako je isključeno, odlučuje skin displeja."
+
+msgid "Shows them when a film was played to its end and no other title follows."
+msgstr "Prikazuje ih kada je film reprodukovan do kraja i ne sledi drugi naslov."
+
+msgid "Sign in to plex.tv"
+msgstr "Prijava na plex.tv"
+
+msgid "Signed in to plex.tv as %s."
+msgstr "Prijavljeni ste na plex.tv kao %s."
+
+msgid "Similar"
+msgstr "Slično"
+
+msgid "Similar titles"
+msgstr "Slični naslovi"
+
+msgid "Simply a name for better overview"
+msgstr "Naziv za bolji pregled"
+
+msgid "Small shows 39 titles, normal 18, large 12."
+msgstr "Mala prikazuje 39 naslova, normalna 18, velika 12."
+
+msgid "Some pictures in the lists have the wrong size without it."
+msgstr "Bez toga neke slike u listama imaju pogrešnu veličinu."
+
+msgid "Something went wrong while opening mappings xml!"
+msgstr "Greška pri otvaranju XML fajla mapiranja!"
+
+msgid "Something went wrong while opening users xml!"
+msgstr "Greška pri otvaranju XML fajla korisnika!"
+
+msgid "Sorted by..."
+msgstr "Sortirano po..."
+
+msgid "Specify the type of additional data."
+msgstr "Određuje vrstu dodatnih podataka."
+
+msgid "Specify what the exit button in the player should do."
+msgstr "Određuje šta radi taster EXIT u plejeru."
+
+msgid "Specify what view type should start automatically."
+msgstr "Određuje koji prikaz se automatski pokreće."
+
+msgid "Speed: double, without sound"
+msgstr "Brzina: dvostruka, bez zvuka"
+
+msgid "Speed: half, without sound"
+msgstr "Brzina: upola manja, bez zvuka"
+
+msgid "Speed: normal"
+msgstr "Brzina: normalna"
+
+msgid "Start Rendering"
+msgstr "Napravi video-snimke"
+
+msgid "Start Sync"
+msgstr "Sinhronizuj"
+
+msgid "Start with filtermode in any media view."
+msgstr "Pokreće svaku listu u režimu filtera."
+
+msgid "Starts after this time without a key, the first key ends it. Not while something is played."
+msgstr "Pokreće se posle ovog vremena bez pritiska tastera, prvi taster ga prekida. Ne tokom reprodukcije."
+
+msgid "State"
+msgstr "Stanje"
+
+msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
+msgstr "Zaustavlja TV uživo. Potrebno za muzičke teme i pozadinske video-snimke."
+
+msgid "Storage"
+msgstr "Skladište"
+
+msgid "Stored files"
+msgstr "Sačuvani fajlovi"
+
+msgid "Streamed"
+msgstr "Strim"
+
+msgid "Studio:"
+msgstr "Studio:"
+
+msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr "Titlovi\n\nPromena titlova ovde deluje samo uz režim Direktno lokalno ili Konvertovano!"
+
+msgid "Subtitle Settings"
+msgstr "Postavke titlova"
+
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgid "Subtitles found: %s"
+msgstr "Titlovi pronađeni: %s"
+
+msgid "Subtitles:"
+msgstr "Titlovi:"
+
+msgid "Successfully removed images!"
+msgstr "Slike su uspešno izbrisane!"
+
+msgid "Summarize sections in an additional menu step."
+msgstr "Grupiše odeljke u posebnom koraku menija."
+
+msgid "Summarize servers in an additional menu step. (plex.tv only)"
+msgstr "Grupiše servere u posebnom koraku menija. (samo plex.tv)"
+
+msgid "Switch User"
+msgstr "Promeni korisnika"
+
+msgid "Switches to the first audio track in this language when a title starts."
+msgstr "Pri pokretanju naslova prebacuje na prvi audio zapis na ovom jeziku."
+
+msgid "Sync Media"
+msgstr "Sinhronizuj medije"
+
+msgid "Sync Settings"
+msgstr "Postavke sinhronizacije"
+
+msgid "Sync or Renderer is still running!\nContinue in background?"
+msgstr "Sinhronizacija ili pravljenje video-snimaka još traje!\nNastaviti u pozadini?"
+
+msgid "Sync this content."
+msgstr "Sinhronizuj ovaj sadržaj."
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System - System check"
+msgstr "Sistem - Provera sistema"
+
+msgid "System Server"
+msgstr "Sistem - Server"
+
+msgid "System Settings"
+msgstr "Sistem - Postavke"
+
+msgid "System check"
+msgstr "Provera sistema"
+
+msgid "TV Shows"
+msgstr "Serije"
+
+msgid "Tab on the left"
+msgstr "Kartica levo"
+
+msgid "Tab on the right"
+msgstr "Kartica desno"
+
+msgid "Target: "
+msgstr "Cilj: "
+
+msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
+msgstr "DreamPlex skin '%s' ne može da se koristi, umesto njega se prikazuje podrazumevani skin."
+
+msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
+msgstr "Za ove postavke GUI mora ponovo da se pokrene:\n\n%s\n\nPokrenuti ga ponovo sada?"
+
+msgid "The answer of plex.tv can not be read:\n%s"
+msgstr "Odgovor sa plex.tv ne može da se pročita:\n%s"
+
+msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
+msgstr "Aplikacija je poslala naslov sa servera koji nije u postavkama DreamPlex-a."
+
+msgid "The background picture is wide and fills more of the display when it is large."
+msgstr "Pozadinska slika je široka i kada je velika, ispunjava veći deo displeja."
+
+msgid "The banner leaves out the libraries that are excluded from the home screen in the settings of the Plex server."
+msgstr "Baner izostavlja biblioteke koje su u postavkama Plex servera isključene sa početnog ekrana."
+
+msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
+msgstr "Sat prijemnika nije tačan, pa bezbedne veze ne uspevaju. Prebacite na kanal sa vremenskim signalom ili podesite vremenski server."
+
+msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
+msgstr "Fajl poslednjeg pokretanja je jedan od njih. Zove se dreamplex_former.log."
+
+msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
+msgstr "Fajl nije pronađen na mrežnim diskovima prijemnika:\n\n%s\nProverite mapiranja ovog servera. Naslov se sada reprodukuje kao strim."
+
+msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
+msgstr "Fajl nije pronađen na prijemniku.\n\nProverite da li je mrežni disk montiran."
+
+msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr "Pozadina dobija boje koje je server pronašao u slici naslova."
+
+msgid "The local token of %s is stored."
+msgstr "Lokalni token za %s je sačuvan."
+
+msgid "The menu key hides libraries there and changes their order. This is no protection: search and 'On Deck' still find their titles."
+msgstr "Taster MENU tamo skriva biblioteke i menja njihov redosled. To nije zaštita: pretraga i 'On Deck' i dalje pronalaze njihove naslove."
+
+msgid "The new skin is used when the plugin is opened the next time."
+msgstr "Novi skin će se koristiti pri sledećem otvaranju plugina."
+
+msgid "The pin was wrong! Aborting user switch."
+msgstr "PIN je pogrešan! Promena korisnika se prekida."
+
+msgid "The pin was wrong! Returning ..."
+msgstr "PIN je pogrešan! Povratak ..."
+
+msgid "The server answers and refuses access. Open its settings and sign in again."
+msgstr "Server odgovara, ali odbija pristup. Otvorite njegove postavke i ponovo se prijavite."
+
+msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr "Server ne odgovara. Da li je uključen i da li su adresa i port tačni?"
+
+msgid "The server has not got the subtitles."
+msgstr "Server nije dobio titlove."
+
+msgid "The subtitles are there and chosen for this title."
+msgstr "Titlovi su tu i izabrani za ovaj naslov."
+
+msgid "The user was not found!"
+msgstr "Korisnik nije pronađen!"
+
+msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
+msgstr "Video ne može da se prikaže: na ovom prijemniku nedostaje paket gstreamer1.0-plugin-dvbmediasink.\nInstalirajte ga iz feeda i ponovo pokrenite GUI."
+
+msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
+msgstr "Video-snimci ne mogu da se naprave, nedostaju ovi programi: %s\n\nSistem > Provera sistema instalira paket %s.\nPritisnite EXIT za zatvaranje."
+
+msgid "Then it stands still."
+msgstr "Posle toga miruje."
+
+msgid "There are no lyrics for this song."
+msgstr "Nema teksta za ovu pesmu."
+
+msgid "There is no playlist on this server."
+msgstr "Na ovom serveru nema plejlista."
+
+msgid "There is no video at the end."
+msgstr "Na kraju nema videa."
+
+msgid "There is none yet. Add one at System > Server, blue searches for it."
+msgstr "Još nema nijednog. Dodajte ga u Sistem > Server, plavi taster ga traži."
+
+msgid "There is nothing here."
+msgstr "Ovde nema ničega."
+
+msgid "There is nothing to delete."
+msgstr "Nema šta da se izbriše."
+
+msgid "They cannot be searched without it."
+msgstr "Bez toga nije moguće tražiti ih."
+
+msgid "This Box can't decode %s streams!"
+msgstr "Ovaj prijemnik ne može da dekodira %s strimove!"
+
+msgid "This file cannot be read:\n%s"
+msgstr "Ovaj fajl ne može da se pročita:\n%s"
+
+msgid "This file was partially played.\n\nDo you want to resume?"
+msgstr "Ovaj fajl je delimično reprodukovan.\n\nŽelite li da nastavite?"
+
+msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
+msgstr "Učitava slike svih naslova izabranog servera, a pozadine i u %dx%d."
+
+msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
+msgstr "Ovo mapiranje već postoji.\n\nUdaljena putanja: %s\nLokalna putanja: %s"
+
+msgid "This picture cannot be shown."
+msgstr "Ova slika ne može da se prikaže."
+
+msgid "This player can not do that."
+msgstr "Ovaj plejer to ne može."
+
+msgid "This title is on the watchlist, but not on this server."
+msgstr "Ovaj naslov je na listi za gledanje, ali nije na ovom serveru."
+
+msgid "Time"
+msgstr "Vreme"
+
+msgid "Toggle state to on/off to show this server in the list or not."
+msgstr "Određuje da li se ovaj server prikazuje u listi."
+
+msgid "Total:"
+msgstr "Ukupno:"
+
+msgid "Trailer"
+msgstr "Trejler"
+
+msgid "Trailers of YouTube"
+msgstr "Trejleri sa YouTube-a"
+
+msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
+msgstr "Za trejlere sa YouTube-a potreban je paket %s. Provera sistema ga instalira iz feeda."
+
+msgid "Transcoded"
+msgstr "Konvertovano"
+
+msgid "Tv Shows"
+msgstr "Serije"
+
+msgid "Unable to connect to %s\nReason: %s"
+msgstr "Povezivanje nije moguće: %s\nRazlog: %s"
+
+msgid "Unable to look up host: %s\nCheck host name is correct"
+msgstr "Server nije pronađen: %s\nProverite da li je naziv tačan"
+
+msgid "Unseen:"
+msgstr "Negledano:"
+
+msgid "Unwatched"
+msgstr "Negledano"
+
+msgid "Use Home Users?"
+msgstr "Koristiti Home korisnike?"
+
+msgid "Use Pinprotection for switch back to plex.tv user?"
+msgstr "Tražiti PIN za povratak na plex.tv korisnika?"
+
+msgid "Use this if you have m1v videos as backdrops"
+msgstr "Koristite ako imate m1v video-snimke kao pozadine"
+
+msgid "Use this if you secured your plex server in the settings."
+msgstr "Koristite ako ste zaštitili Plex server u njegovim postavkama."
+
+msgid "Use this only if you do have enough space on your hdd drive or flash."
+msgstr "Koristite samo ako imate dovoljno mesta na disku ili u fleš memoriji."
+
+msgid "Use this to start the plugin direct in the main menu."
+msgstr "Prikazuje plugin direktno u glavnom meniju."
+
+msgid "User Interface Settings"
+msgstr "Postavke interfejsa"
+
+msgid "Version"
+msgstr "Verzija"
+
+msgid "Video Codec:"
+msgstr "Video kodek:"
+
+msgid "View '%s'"
+msgstr "Prikaz '%s'"
+
+msgid "View Settings"
+msgstr "Postavke prikaza"
+
+msgid "Waiting for plex.tv ..."
+msgstr "Čekanje na plex.tv ..."
+
+msgid "Wake On Lan Settings"
+msgstr "Wake on LAN postavke"
+
+msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
+msgstr "Za Wake on LAN je potrebna MAC adresa servera, a ovo nije MAC adresa: %s"
+
+msgid "Warning:"
+msgstr "Upozorenje:"
+
+msgid "Watched"
+msgstr "Gledano"
+
+msgid "Watchlist"
+msgstr "Lista za gledanje"
+
+msgid "Watchlist: put on it or take off"
+msgstr "Lista za gledanje: dodaj ili ukloni"
+
+msgid "What do you want to delete? It is loaded again when it is needed."
+msgstr "Šta želite da izbrišete? Po potrebi se ponovo učitava."
+
+msgid "What happens with a title that does not fit."
+msgstr "Šta se dešava sa naslovom koji ne može da stane."
+
+msgid "What stands beside this colour"
+msgstr "Ono što piše pored ove boje"
+
+msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Šta taster Video prikazuje za naslov: trejlere sa servera (potreban je Plex Pass) ili pretragu na YouTube-u (potreban je paket yt-dlp, instalira ga provera sistema)."
+
+msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
+msgstr "Pri otvaranju servera: 50 najnovijih filmova i serija svake biblioteke, najviše jednom na sat."
+
+msgid "Where the picture is, and how much room it gets."
+msgstr "Gde je slika i koliko prostora dobija."
+
+msgid "Without live TV behind the menus the screen always gets black."
+msgstr "Bez TV-a uživo iza menija ekran uvek postaje crn."
+
+msgid "Without this option we just print to console."
+msgstr "Bez ove opcije ispis ide samo u konzolu."
+
+msgid "Writer:"
+msgstr "Scenarista:"
+
+msgid "X-Plex-Token used to authenticate against this server. Overrides local authentication and plex.tv tokens."
+msgstr "X-Plex-Token za prijavu na ovaj server. Ima prednost nad lokalnom prijavom i plex.tv tokenima."
+
+msgid "Year:"
+msgstr "Godina:"
+
+msgid "YouTube does not answer."
+msgstr "YouTube ne odgovara."
+
+msgid "Your Box can't decode this video stream!\n%s"
+msgstr "Ovaj prijemnik ne može da dekodira ovaj video strim!\n%s"
+
+msgid "ask"
+msgstr "pitaj"
+
+msgid "automatically"
+msgstr "automatski"
+
+msgid "beside the title"
+msgstr "pored naslova"
+
+msgid "black with logo and clock"
+msgstr "crno sa logotipom i satom"
+
+msgid "blue"
+msgstr "plava"
+
+msgid "centered"
+msgstr "u sredini"
+
+msgid "cyan"
+msgstr "cijan"
+
+msgid "delete Media"
+msgstr "izbriši medij"
+
+msgid "enabled"
+msgstr "uključeno"
+
+msgid "exteplayer3 only for DTS and TrueHD"
+msgstr "exteplayer3 samo za DTS i TrueHD"
+
+msgid "extra large"
+msgstr "najveća"
+
+msgid "fastScroll 'Off'"
+msgstr "brzo listanje 'Isklj'"
+
+msgid "fastScroll 'On'"
+msgstr "brzo listanje 'Uklj'"
+
+msgid "for the deaf"
+msgstr "za gluve"
+
+msgid "for the user:"
+msgstr "za korisnika:"
+
+msgid "forced"
+msgstr "prinudni"
+
+msgid "get local auth Token"
+msgstr "preuzmi lokalni token"
+
+msgid "green"
+msgstr "zelena"
+
+msgid "green to red"
+msgstr "zelena do crvene"
+
+msgid "grey"
+msgstr "siva"
+
+msgid "hidden"
+msgstr "skriveno"
+
+msgid "hide the menus, live TV is seen"
+msgstr "sakrij menije, vidi se TV uživo"
+
+msgid "internet"
+msgstr "internet"
+
+msgid "large"
+msgstr "velika"
+
+msgid "large, times on the right"
+msgstr "velika, vremena desno"
+
+msgid "large, title and times below"
+msgstr "velika, naslov i vremena ispod"
+
+msgid "let it scroll"
+msgstr "pusti da prolazi"
+
+msgid "like the bar"
+msgstr "kao traka"
+
+msgid "local network"
+msgstr "lokalna mreža"
+
+msgid "magenta"
+msgstr "magenta"
+
+msgid "no"
+msgstr "ne"
+
+msgid "no Data"
+msgstr "nema podataka"
+
+msgid "no frame"
+msgstr "bez okvira"
+
+msgid "no limit"
+msgstr "bez ograničenja"
+
+msgid "no picture"
+msgstr "bez slike"
+
+msgid "normal"
+msgstr "normalna"
+
+msgid "not on this server"
+msgstr "nije na ovom serveru"
+
+msgid "not reachable"
+msgstr "nije dostupan"
+
+msgid "not written"
+msgstr "ne upisuje se"
+
+msgid "nothing"
+msgstr "ništa"
+
+msgid "off"
+msgstr "isklj"
+
+msgid "on"
+msgstr "uklj"
+
+msgid "orange"
+msgstr "narandžasta"
+
+msgid "page by page"
+msgstr "stranicu po stranicu"
+
+msgid "playback mode '%s'"
+msgstr "režim reprodukcije '%s'"
+
+msgid "playmode 'multi'"
+msgstr "reprodukcija 'sve'"
+
+msgid "playmode 'single'"
+msgstr "reprodukcija 'jedan'"
+
+msgid "plex client for enigma2"
+msgstr "Plex klijent za Enigma2"
+
+msgid "plex.tv"
+msgstr "plex.tv"
+
+msgid "plex.tv does not accept the sign-in any more. Open the settings of the server and sign in again."
+msgstr "plex.tv više ne prihvata prijavu. Otvorite postavke servera i ponovo se prijavite."
+
+msgid "plex.tv is not reachable. Check the internet connection."
+msgstr "plex.tv nije dostupan. Proverite internet vezu."
+
+msgid "plex.tv username or password missing in the server settings"
+msgstr "U postavkama servera nedostaje plex.tv korisničko ime ili lozinka"
+
+msgid "press 'Audio' or 'Radio'"
+msgstr "pritisnite 'Audio' ili 'Radio'"
+
+msgid "press 'Info'"
+msgstr "pritisnite 'Info'"
+
+msgid "press 'Text'"
+msgstr "pritisnite 'Text'"
+
+msgid "red"
+msgstr "crvena"
+
+msgid "refresh Library"
+msgstr "osveži biblioteku"
+
+msgid "resume 'Off'"
+msgstr "nastavljanje 'Isklj'"
+
+msgid "resume 'On'"
+msgstr "nastavljanje 'Uklj'"
+
+msgid "right"
+msgstr "desno"
+
+msgid "search library while playing"
+msgstr "pregledaj biblioteku tokom reprodukcije"
+
+msgid "server"
+msgstr "server"
+
+msgid "set 'Seen'"
+msgstr "označi 'Gledano'"
+
+msgid "set 'Unseen'"
+msgstr "označi 'Negledano'"
+
+msgid "show 'Description'"
+msgstr "prikaži 'Opis'"
+
+msgid "show 'Details'"
+msgstr "prikaži 'Detalje'"
+
+msgid "sign-in refused"
+msgstr "prijava odbijena"
+
+msgid "signed in"
+msgstr "prijavljeno"
+
+msgid "small"
+msgstr "mala"
+
+msgid "smaller text"
+msgstr "manji tekst"
+
+msgid "stop playback, return to library"
+msgstr "zaustavi reprodukciju, povratak u biblioteku"
+
+msgid "turn filter mode off"
+msgstr "isključi režim filtera"
+
+msgid "use for Mapping"
+msgstr "koristi za mapiranje"
+
+msgid "user"
+msgstr "korisnik"
+
+msgid "very large"
+msgstr "vrlo velika"
+
+msgid "white"
+msgstr "bela"
+
+msgid "yellow"
+msgstr "žuta"
+
+msgid "yes"
+msgstr "da"

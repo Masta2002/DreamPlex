@@ -39,7 +39,7 @@ PO_DIR = os.path.join(ROOT, "src", "DreamPlex", "locale")
 HEADINGS = ("Subtitle Functions", "Audio Functions")
 
 # the languages that do translate these dialogs
-TRANSLATED = ("cs", "de", "es", "fi", "fr", "it", "nl", "pl")
+TRANSLATED = ("ar", "cs", "de", "el", "es", "fi", "fr", "hr", "hu", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk")
 
 # every catalogue has to be in exactly one of the two lists, so that a new
 # language cannot slip past this file unnoticed
