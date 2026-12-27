@@ -34,6 +34,7 @@ from . import _
 from .DP_KeyStrip import ShowsKeys
 from .DP_SkinLook import skinLook
 from .DPH_Common import downloadToFile, isScreenClosed, pictureFit, runInThread
+from .DPH_ScreenHelper import ShowsServerName
 from .DPH_Singleton import Singleton
 
 
@@ -56,7 +57,7 @@ class PhotoAlbum:
 		return self.plexInstance.get_hTokenForServer(self.server) or {}
 
 
-class DPS_Photos(ShowsKeys, Screen):
+class DPS_Photos(ShowsServerName, ShowsKeys, Screen):
 	"""
 	Albums and photos of a library.
 

@@ -46,7 +46,7 @@ from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getSizedUrl, pictureFit, runInThread
-from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions
+from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions, ShowsServerName
 from .DPH_Singleton import Singleton
 
 
@@ -245,7 +245,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -767,7 +767,7 @@ class DPS_StageWall(DPS_CoverWall):
 		DPS_CoverWall.showBackdrop(self, name, picture)
 
 
-class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
+class DPS_TitleDetails(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.

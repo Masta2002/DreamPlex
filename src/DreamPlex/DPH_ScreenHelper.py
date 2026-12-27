@@ -157,6 +157,27 @@ class DPH_ScreenHelper:
 				widget.hide()
 
 
+class ShowsServerName:
+	"""With several servers the title says which one it is. Has to stand before Screen in the list of classes."""
+
+	NAME_LENGTH = 20
+
+	def getServerTitle(self, title):
+		"""@return: "Server \u203a title", with only one server the title as it is"""
+		library = Singleton().getPlexInstance()  # "" before the first server
+		name = str(library.getServerName() or "").strip() if library else ""
+		if name and title.strip() and len([x for x in config.plugins.dreamplex.Entries if x.state.value]) > 1:
+			if len(name) > self.NAME_LENGTH:
+				name = f"{name[:self.NAME_LENGTH - 1].rstrip()}\u2026"
+			start = f"{name} \u203a "
+			if not title.startswith(start):  # one that was read from the screen has it already
+				title = f"{start}{title}"
+		return title
+
+	def setTitle(self, title, *args, **kwargs):
+		super().setTitle(self.getServerTitle(title), *args, **kwargs)
+
+
 class DPH_PlexScreen:
 	def setColorFunctionIcons(self):
 		for color in ("red", "green", "yellow", "blue"):

@@ -285,7 +285,7 @@
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/background.png" position="0,0" size="1920,1080" zPosition="-2" transparent="1" />
     <eLabel position="0,64" size="500,1016" zPosition="-1" backgroundColor="background20" />
     <panel name="clockpanel" />
-    <panel name="Title" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="20,8" size="900,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" noWrap="1" />
     <widget source="menu" render="Listbox" position="20,90" size="460,812" zPosition="6" scrollbarMode="showNever" transparent="1" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Carousel_FHD/images/focus_server.svg" >
       <convert type="TemplatedMultiContent">
         {"template": [ MultiContentEntryText(pos = (22, 0), size = (428, 58), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0) ], "fonts": [gFont("OpenSans", 27)], "itemHeight": 58, "scrollbarMode": "showNever"}
@@ -341,7 +341,7 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/background1.png" position="0,0" zPosition="-1" size="1920,1080" transparent="0" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="287,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="20,8" size="560,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" noWrap="1" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- backgrounds -->
@@ -350,10 +350,10 @@
     <widget name="stillPicture" backgroundColor="background-pig" zPosition="-3" position="51,127" size="822,462" />
     <widget name="miniTv" position="51,127" size="822,462" zPosition="43" backgroundColor="background-pig" />
     <!-- information -->
-    <widget name="totalLabel" transparent="1" zPosition="4" halign="right" position="300,8" size="190,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="total" transparent="1" zPosition="4" halign="left" position="500,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="650,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="pagination" transparent="1" zPosition="50" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="totalLabel" transparent="1" zPosition="4" halign="right" position="600,8" size="190,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="total" transparent="1" zPosition="4" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="900,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="pagination" transparent="1" zPosition="50" halign="left" position="1050,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
     <!-- content -->
     <widget source="listview" render="Listbox" zPosition="8" position="950,62" size="950,640" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
@@ -451,14 +451,14 @@
     <!-- background -->
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/background3-fs8.png" position="0,0" zPosition="-1" size="1920,1080" transparent="0" alphatest="blend" />
     <!-- title -->
-    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="3,8" size="287,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="center" />
+    <widget source="Title" render="Label" transparent="1" zPosition="4" valign="center" position="20,8" size="560,42" font="OpenSans; 30" foregroundColor="grey" backgroundColor="background" halign="left" noWrap="1" />
     <!-- clock -->
     <panel name="clockpanel" />
     <!-- information -->
-   <widget name="totalLabel" transparent="1" zPosition="4" halign="right" position="300,8" size="190,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="total" transparent="1" zPosition="4" halign="left" position="500,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="650,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
-    <widget name="pagination" transparent="1" zPosition="50" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+   <widget name="totalLabel" transparent="1" zPosition="4" halign="right" position="600,8" size="190,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="total" transparent="1" zPosition="4" halign="left" position="800,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="paginationLabel" transparent="1" zPosition="50" halign="right" position="900,8" size="140,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
+    <widget name="pagination" transparent="1" zPosition="50" halign="left" position="1050,8" size="70,42" font="OpenSans; 30" foregroundColor="bernstein" backgroundColor="background" />
        <widget source="listview" render="Listbox" zPosition="8" position="15,611" size="535,400" scrollbarMode="showNever" foregroundColor="grey" foregroundColorSelected="foreground" backgroundColor="background" transparent="1" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/focus_list.svg" backgroundPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/default_FHD/images/sel_bg.png">
       <convert type="TemplatedMultiContent">
 				{"template": [ MultiContentEntryText(pos = (40,0), size = (535,40), flags = RT_HALIGN_LEFT | RT_VALIGN_CENTER, text = 0),

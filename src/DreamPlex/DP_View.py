@@ -58,7 +58,7 @@ from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
 from .DP_Wall import similarTitles
 from .DP_YouTube import YouTubeTrailer
 from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSizedUrl, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
-from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
+from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper, ShowsServerName
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
 
@@ -81,7 +81,7 @@ class RatingStars(ProgressBar):
 		return isApplied
 
 
-class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
+class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 

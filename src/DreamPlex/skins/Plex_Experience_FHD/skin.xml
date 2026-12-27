@@ -144,7 +144,8 @@
                 {"template": [ MultiContentEntryText(pos = (10, 14), size = (600, 50), flags = RT_HALIGN_CENTER, text = 0) ], "fonts": [gFont("youvix-r",32)], "itemHeight": 75 }
             </convert>
 		</widget>
-				<widget name="-1" position="500,235" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
+				<widget source="Title" render="Label" position="500,90" size="920,60" font="youvix-r;32" foregroundColor="#CC7C19" backgroundColor="#30000000" transparent="1" halign="center" valign="center" noWrap="1" zPosition="11" />
+		<widget name="-1" position="500,235" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
 		<widget name="0" position="500,335" size="920,83" font="youvix-r;36" foregroundColor="#CC7C19" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
 		<widget name="+1" position="500,435" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
 		<widget name="+2" position="500,535" size="920,83" font="youvix-l;32" foregroundColor="#999900" backgroundColor="#30000000" halign="center" valign="center" transparent="1" zPosition="8"/>
@@ -179,6 +180,7 @@
 		<widget name="duration" position="1100,130" size="160,35" font="DefaultCaps;28" foregroundColor="#F0F3FC" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="castLabel" position="950,173" size="145,35" font="DefaultCaps;28" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="cast" position="1100,173" size="335,70" font="Default;26" noWrap="0" foregroundColor="#F0F3FC" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="top"/>
+		<widget source="Title" render="Label" position="118,81" size="560,35" font="DefaultCaps;28" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="11" />
 		<widget name="paginationLabel" position="692,81" size="100,35" font="DefaultCaps;28" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="pagination" position="815,81" size="80,35" font="DefaultCaps;28" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="title" position="950,173" size="485,70" font="DefaultCaps;28" foregroundColor="#B8C4D0" backgroundColor="#30000000" transparent="1" zPosition="12" halign="left" valign="center"/>
@@ -208,6 +210,7 @@
 		<widget name="poster" position="729,276" size="396,593" alphatest="blend" transparent="1" zPosition="-3"/>
 		<widget name="threeD" position="729,276" size="54,36" zPosition="-2" font="Default;26" foregroundColor="#00ffffff" backgroundColor="#00c04000" halign="center" valign="center" />
 		<widget name="shortDescription" position="1166,304" size="630,315" font="Default;28" foregroundColor="#F0F3FC" transparent="1" backgroundColor="#30000000" zPosition="99" halign="left"/>
+		<widget source="Title" render="Label" position="85,90" size="400,35" font="DefaultCaps;28" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" halign="left" valign="center" noWrap="1" zPosition="11" />
 		<widget name="paginationLabel" position="495,90" size="100,35" font="DefaultCaps;28" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 		<widget name="pagination" position="618,90" size="80,35" font="DefaultCaps;28" foregroundColor="#7C8794" backgroundColor="#30000000" transparent="1" zPosition="11" halign="left" valign="center"/>
 				<widget source="listview" render="Listbox" foregroundColorSelected="#00ffffff" position="75,150" size="623,852" foregroundColor="#a8a8a8" backgroundColor="#17000000" selectionPixmap="/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins/Plex_Experience_FHD/images/SelectionBar--744.png" transparent="1" scrollbarMode="showNever" zPosition="11">

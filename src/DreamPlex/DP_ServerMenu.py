@@ -46,7 +46,7 @@ from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
 from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_ScreenHelper import DPH_LetterJump, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
+from .DPH_ScreenHelper import DPH_LetterJump, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper, ShowsServerName
 from .DPH_Singleton import Singleton
 
 
@@ -62,7 +62,7 @@ class DPS_List(List):
 			self.setIndex((self.getIndex() + 1) % self.count())
 
 
-class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
+class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
 	userWasAsked = False
 	userIsRequired = False  # the server closes without a choice
 
@@ -528,6 +528,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			self.g_serverDataMenu = self.currentMenuDataDict[self.menuStep]
 			self["menu"].setList(self.g_serverDataMenu)
 			self["menu"].setIndex(self.currentIndexDict[self.menuStep])
+			self.setTitle(self.getMenuTitle(self.g_serverDataMenu))
 			self.refreshMenu()
 		else:
 			self.exit()
@@ -588,8 +589,13 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			self.finishInitialData()
 
 	def getMenuTitle(self, entries):
-		"""Says how the server is reached, if all entries are of the same kind."""
+		"""Where we are in the menu, or with one server how it is reached, if all entries are of the same kind."""
 		title = _("Server Menu")
+		if self.getServerTitle(title) != title:
+			step = self.menuStep - 1
+			rows = self.currentMenuDataDict.get(step) or []
+			row = self.currentIndexDict.get(step, 0)
+			return str(rows[row][0]) if row < len(rows) else title
 		addresses = {str(x[3]["contentUrl"]) for x in entries if len(x) > 3 and isinstance(x[3], dict) and x[3].get("contentUrl")}
 		places = {isAtHome(x) for x in addresses}
 		if places == {True}:

@@ -155,6 +155,9 @@ class _Screen(dict):
 
 	startBusy = stopBusy = getBusyWidget = setTitle = refreshMenu = setPoster = _nothing
 
+	def getServerTitle(self, title):
+		return title
+
 	def close(self, *args):
 		self.did.append("close")
 
