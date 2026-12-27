@@ -214,6 +214,13 @@ class TestLeaving(PlayerCase):
 
 
 class TestAPauseAndTheBuffer(PlayerCase):
+	def testTheSignOnTheDisplay(self):
+		said = []
+		self.player.onChangedEntry = [lambda *args: said.append(args)]
+		for text in (">", "||", "END", ">> 4x", "<< 8x", "/2"):
+			self.player.showStateOnDisplay((0, 0, 0, text))
+		self.assertEqual(said, [(">", "", 0), ("||", "", 1), ("END", "", 2), (">> 4x", "4x", 3), ("<< 8x", "8x", 4), ("/2", "/2", 5)])
+
 	def testAFullBufferDoesNotEndAPause(self):
 		self.player.pauseService()
 		self.player.bufferFull()

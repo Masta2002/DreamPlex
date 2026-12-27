@@ -168,6 +168,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# InfoBarSeek tells us every seek state it settles on: that, and not
 		# the pause key, is what the clock and the pause reports follow
 		self.onPlayStateChanged.append(self.onSeekStateChanged)
+		self.onPlayStateChanged.append(self.showStateOnDisplay)
 		printl(f"currentIndex: {currentIndex}", self, "D")
 
 		self.listViewList = listViewList
@@ -729,6 +730,13 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				# rather than left alone: bufferEmpty() stops this timer too,
 				# and the end of a pause has always set it going again
 				self.timelineWatcher.start(TIMELINE_INTERVAL_MS, False)
+
+	def showStateOnDisplay(self, state):
+		"""What the InfoBarPVRState of the image does for its own player: the sign for play or pause."""
+		text = state[3]
+		sign = {">": 0, "||": 1, "END": 2}.get(text, {">": 3, "<": 4}.get(text[:1], 5))
+		for x in self.onChangedEntry:
+			x(text, "" if sign < 3 else text.split()[-1], sign)
 
 	def setHeartbeat(self, isWanted):
 		"""A server ends the transcoding when nobody asks for more in a long pause."""
