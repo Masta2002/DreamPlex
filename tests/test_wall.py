@@ -422,6 +422,7 @@ class TestThePage(_Case):
 		screen.press("yellow")
 		self.assertEqual((self.server.requests[-1]["path"], self.server.requests[-1]["query"]["key"]), ("/:/scrobble", ["63"]))
 		self.assertTrue(screen["list"].rows[1].startswith(u"\u2713"))
+		self.assertEqual(screen["key_yellow"].text, "set 'Unseen'")
 
 	def film(self, more=""):
 		self.server.add_xml("/library/sections/1/all", container(video("1", "Alien", more=more)))
@@ -452,8 +453,12 @@ class TestThePage(_Case):
 
 	def test_the_wall_gets_the_entry_back(self):
 		screen = self.film()
+		self.assertEqual(screen["key_yellow"].text, "set 'Seen'")
 		screen.press("yellow", "cancel")
-		self.assertEqual(screen.answer[0][3], "seen")
+		self.assertEqual((screen.answer[0][3], screen["key_yellow"].text), ("seen", "set 'Unseen'"))
+		opened = self.open(wall.DPS_PosterWall, "movies", lambda: self.load("/library/sections/1/all"))
+		opened.onDetailsClosed(screen.answer[0])
+		self.assertEqual(opened["key_yellow"].text, "set 'Unseen'")
 
 
 class TestTheTexts(unittest.TestCase):

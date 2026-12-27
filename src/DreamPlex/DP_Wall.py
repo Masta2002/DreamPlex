@@ -233,6 +233,10 @@ class PlaysTitles:
 			entry = (entry[0], data, entry[2], fresh[3]) + entry[4:]
 		return entry
 
+	def getWatchedName(self, entry):
+		"""@return: what the key does"""
+		return _("set 'Unseen'") if entry and entry[3] == "seen" else _("set 'Seen'")
+
 	def setWatched(self, entry, isWatched):
 		url = entry[2]["watchedURL" if isWatched else "unwatchURL"]
 		fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
@@ -334,7 +338,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 		self.setMultiLevelElements(levels=3)
 		# as in the lists: number of the level: colour: name and function
 		self.functions = {
-			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (self.getWatchedName, self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
+			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (lambda: self.getWatchedName(self.entries[self.index] if self.entries else None), self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
 			"2": {"blue": (_("show 'Details'"), self.keyOk)},
 			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
 		}
@@ -420,9 +424,6 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 
 	def togglePlaybackMode(self):
 		self.playbackMode = str((int(self.playbackMode) + 1) % 3)
-
-	def getWatchedName(self):
-		return _("set 'Unseen'") if self.entries and self.entries[self.index][3] == "seen" else _("set 'Seen'")
 
 	def changeLevel(self, step):
 		self.showLevel(str((int(self.currentFunctionLevel) - 1 + step) % 3 + 1))
@@ -599,6 +600,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 	def replace(self, entry):
 		self.entries[self.index] = entry
 		self.showState(self.index % self.places, entry)
+		self.showKeyNames()
 
 	def keyPlay(self):
 		if self.entries and self.entries[self.index][1].get("tagType") == "Video":
@@ -837,7 +839,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 		self["list"] = MenuList([])
 		self["key_red"] = StaticText(_("Close"))
 		self["key_green"] = StaticText(_("Play"))
-		self["key_yellow"] = StaticText(_("Watched"))
+		self["key_yellow"] = StaticText(self.getWatchedName(entry))
 		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "DPS_Wall"], {
 			"ok": (self.keyOk, _("Open the selected entry")),
 			"menu": (self.keyMenu, _("Menu of the title")),
@@ -951,6 +953,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 		else:
 			self["status"].setText(str(error) if error is not None else _("There is nothing here."))
 			self["status"].show()
+			self["key_yellow"].setText(self.getWatchedName(self.entry))
 
 	# rows
 
@@ -1043,7 +1046,9 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 	def showSelected(self):
 		"""Of an episode its own texts, the page around it stays the one of the show."""
 		row = self.getSelected()
-		if row is not None and row[2] is not None and row[2][1].get("type") == "episode":
+		isEpisode = row is not None and row[2] is not None and row[2][1].get("type") == "episode"
+		self["key_yellow"].setText(self.getWatchedName(row[2] if isEpisode else self.entry))
+		if isEpisode:
 			data = row[2][1]
 			self["info"].setText(titleTexts.getInfo(data))
 			self["tagline"].setText(data.get("title", ""))
