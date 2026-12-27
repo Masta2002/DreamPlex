@@ -2365,8 +2365,8 @@ msgstr "Die Antwort ist keine von %s. Bitte Adresse und Art des Servers prüfen.
 msgid "Enter the name and the password of a user in the settings of the server."
 msgstr "Bitte in den Einstellungen des Servers den Namen und das Passwort eines Benutzers eintragen."
 
-msgid "The password is not needed with Quick Connect (blue)."
-msgstr "Mit Quick Connect (blau) wird das Passwort nicht gebraucht."
+msgid "The password is not needed with %s (blue)."
+msgstr "Mit %s (blau) wird das Passwort nicht gebraucht."
 
 msgid " > Kind of server"
 msgstr " > Art des Servers"
@@ -2427,3 +2427,60 @@ msgstr "Alle Sender"
 
 msgid "Which kind of server do you want to add?"
 msgstr "Welche Art von Server möchtest du hinzufügen?"
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Dieser Server ist nicht mit deinem Emby-Connect-Konto verknüpft. Das geht am Server in den Einstellungen des Benutzers."
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Öffne emby.media/pin auf dem Handy oder PC, melde dich mit deinem Emby-Connect-Konto an und gib diesen Code ein:"
+
+msgid "phone or PC"
+msgstr "Handy oder PC"
+
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Zu viele falsche Codes. Die grüne Taste macht einen neuen."
+
+msgid "Sign in: %s"
+msgstr "Anmelden: %s"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Öffne die Adresse unten auf dem Handy oder PC im Heimnetz und gib diesen Code ein:"
+
+msgid "This page is no longer valid."
+msgstr "Diese Seite gilt nicht mehr."
+
+msgid "The code is wrong."
+msgstr "Der Code ist falsch."
+
+msgid "The user name is missing."
+msgstr "Der Benutzername fehlt."
+
+msgid "You can close this page."
+msgstr "Du kannst diese Seite schließen."
+
+msgid "Code on the television"
+msgstr "Code vom Fernseher"
+
+msgid "User name"
+msgstr "Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Sign in"
+msgstr "Anmelden"
+
+msgid "How do you want to sign in?"
+msgstr "Wie möchtest du dich anmelden?"
+
+msgid "Enter name and password on the phone or PC"
+msgstr "Name und Passwort am Handy oder PC eingeben"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Mit einem Code auf plex.tv/link (empfohlen)"
+
+msgid "With the name and the password from these settings"
+msgstr "Mit Name und Passwort aus diesen Einstellungen"
+
+msgid "%s (recommended)"
+msgstr "%s (empfohlen)"

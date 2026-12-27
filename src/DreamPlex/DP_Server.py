@@ -45,7 +45,7 @@ from .DP_Config import copyServerEntryConfig, initServerEntryConfig
 from .DP_KeyStrip import ShowsKeys
 from .DP_Libraries import libraries
 from .DP_Mappings import DPS_Mappings
-from .DP_SignIn import DPS_SignIn, QuickConnectPin
+from .DP_SignIn import DPS_SignIn, EmbyConnectPin, QuickConnectPin
 from .DP_Users import DPS_Users
 from .DP_ViewFactory import getGuiElements
 from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
@@ -486,13 +486,14 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self.cfglist.append(getConfigListEntry(_(" >> Port"), self.current.port, ""))
 		else:
 			self.addIpSettings()
-		hint = _("The password is not needed with Quick Connect (blue).") if self.hasQuickConnect() else ""
+		hint = _("The password is not needed with %s (blue).") % self.getSignInWithCode()[0]
 		self.cfglist.append(getConfigListEntry(_(" > User name"), self.current.userName, hint))
 		self.cfglist.append(getConfigListEntry(_(" > Password"), self.current.userPassword, hint))
 		self.cfglist.append(getConfigListEntry(_(" > API key (optional)"), self.current.accessToken, _("Instead of the password. The user name says whose marks for watched count.")))
 
-	def hasQuickConnect(self):
-		return self.current.serverKind.value == "jellyfin"
+	def getSignInWithCode(self):
+		"""@return: name of the way to sign in without a password, and what does it"""
+		return ("Quick Connect", QuickConnectPin) if self.current.serverKind.value == "jellyfin" else ("Emby Connect", EmbyConnectPin)
 
 	def adaptToKind(self):
 		"""Another kind of server was chosen: what was not changed yet gets the values that are usual for it."""
@@ -556,13 +557,9 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		else:
 			self["btn_redText"].hide()
 			self["btn_red"].hide()
-			if self.hasQuickConnect():
-				self["btn_blueText"].setText("Quick Connect")
-				self["btn_blueText"].show()
-				self["btn_blue"].show()
-			else:
-				self["btn_blueText"].hide()
-				self["btn_blue"].hide()
+			self["btn_blueText"].setText(_("Sign in"))
+			self["btn_blueText"].show()
+			self["btn_blue"].show()
 
 	def settingChanged(self):
 		"""Rebuild the list: which rows it has depends on some of its values.
@@ -658,8 +655,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		signInUnanswered = plexInstance.g_error and plexInstance.getLastResponse() is None
 
 		if needsToken and not signInUnanswered:
-			if self.current.myplexUsername.value and self.current.myplexPassword.value:
-				self.keyBlue()
+			if self.hasPlexTvPassword():
+				self.askForPlexTvToken()
 			else:
 				self.session.openWithCallback(self.onSignedInAndSave, DPS_SignIn)
 		elif signInUnanswered or not answered:
@@ -757,16 +754,45 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			printl("still asking, leaving ...", self, "D")
 			return
 
-		if not self.isPlex():
-			if self.hasQuickConnect():
-				library = self.openLibrary()
-				self.session.openWithCallback(self.onQuickConnected, DPS_SignIn, lambda: QuickConnectPin(library))
-		elif not self.usesPlexTv():
-			pass  # there is no such key now
-		elif self.current.myplexUsername.value and self.current.myplexPassword.value:
-			self.ask(self.openLibrary().getNewMyPlexToken, self.onTokenAsked)
+		if not self.isPlex() or self.usesPlexTv():
+			self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=_("How do you want to sign in?"), list=self.getWaysToSignIn())
+
+	def hasPlexTvPassword(self):
+		return bool(self.current.myplexUsername.value and self.current.myplexPassword.value)
+
+	def askForPlexTvToken(self):
+		self.ask(self.openLibrary().getNewMyPlexToken, self.onTokenAsked)
+
+	def getWaysToSignIn(self):
+		"""@return: list of (text, method), the best one first"""
+		page = _("Enter name and password on the phone or PC")
+		if self.isPlex():
+			ways = [(_("With a code at plex.tv/link (recommended)"), lambda: self.session.openWithCallback(self.onSignedIn, DPS_SignIn)), (page, lambda: self.openPage(True))]
+			if self.hasPlexTvPassword():
+				ways.append((_("With the name and the password from these settings"), self.askForPlexTvToken))
 		else:
-			self.session.openWithCallback(self.onSignedIn, DPS_SignIn)
+			name, createPin = self.getSignInWithCode()
+			isBest = createPin is QuickConnectPin  # the one of Emby needs an account of its own
+			ways = [(_("%s (recommended)") % name if isBest else name, lambda: self.openSignIn(createPin)), (page, lambda: self.openPage(False))]
+			if not isBest:
+				ways.reverse()
+		return ways
+
+	def onWayChosen(self, choice=None):
+		if choice:
+			choice[1]()
+
+	def openSignIn(self, createPin):
+		library = self.openLibrary()
+		self.session.openWithCallback(self.onQuickConnected, DPS_SignIn, lambda: createPin(library))
+
+	def openPage(self, isPlexTv):
+		from .DP_WebSignIn import PlexTvWebSignIn, WebSignIn  # most of the time nobody signs in
+		library = self.openLibrary()
+		if isPlexTv:
+			self.session.openWithCallback(self.onSignedIn, DPS_SignIn, lambda: PlexTvWebSignIn(library, "plex.tv"))
+		else:
+			self.session.openWithCallback(self.onQuickConnected, DPS_SignIn, lambda: WebSignIn(library, self.current.name.value))
 
 	def onSignedInAndSave(self, account=None):
 		if self.storeAccount(account):
@@ -776,6 +802,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 	def onQuickConnected(self, account=None):
 		if account:
+			self.current.userPassword.value = ""  # an old one would be tried when the settings are saved
 			self.createSetup()
 			self.session.open(MessageBox, _("Signed in as %s.") % account["username"], MessageBox.TYPE_INFO, timeout=5)
 

@@ -146,9 +146,10 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 				else:
 					self.lastError = _("Enter the name and the password of a user in the settings of the server.")
 
-	def askForToken(self):
+	def askForToken(self, password=None):
+		"""@param password: None for the one of the settings"""
 		self.token = self.userId = ""
-		body = dumps({"Username": self.userName, "Pw": self.g_serverConfig.userPassword.value})
+		body = dumps({"Username": self.userName, "Pw": self.g_serverConfig.userPassword.value if password is None else password})
 		status, answer = self.request(self.getContentUrl(None, "/Users/AuthenticateByName"), "POST", {"Content-Type": "application/json"}, body)
 		if status in (400, 401, 403):
 			self.lastError = _("The server does not take the name or the password of the user.")

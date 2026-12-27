@@ -52,6 +52,9 @@ class _Session(object):
 		if screen is server.DPS_SignIn:
 			self.signIns.append(callback)
 			return
+		if screen is server.ChoiceBox:  # the last one is with the password, if there is one
+			callback(kwargs["list"][-1 if len(kwargs["list"]) == 3 else 0])
+			return
 		assert screen is server.MessageBox, screen
 		self.messages.append((text, callback))
 

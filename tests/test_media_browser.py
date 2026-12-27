@@ -322,6 +322,63 @@ class TestQuickConnect(_Case):
 			DP_SignIn.QuickConnectPin(self.library).request()
 
 
+class TestEmbyConnect(_Case):
+	KIND = "emby"
+
+	def setUp(self):
+		_Case.setUp(self)
+		self.isConfirmed, self.isExpired = False, False
+		self.servers = [{"SystemId": "other", "AccessKey": "wrong"}, {"SystemId": "SYS1", "AccessKey": "key1"}]
+		patch = mock.patch.object(DP_SignIn.EmbyConnectPin, "ADDRESS", f"http://127.0.0.1:{self.server.port}/service")
+		patch.start()
+		self.addCleanup(patch.stop)
+		self.server.post("/service/pin", {"Pin": "12345"})
+		self.server.get("/service/pin", lambda request: {"Pin": "12345", "IsConfirmed": self.isConfirmed, "IsExpired": self.isExpired})
+		self.server.post("/service/pin/authenticate", {"UserId": "c1", "AccessToken": "ctok"})
+		self.server.get("/service/servers", lambda request: self.servers)
+		self.server.get("/emby/System/Info/Public", {"Id": "sys1"})
+		self.server.get("/emby/Connect/Exchange", lambda request: {"LocalUserId": "u2", "AccessToken": "tok2"} if request["headers"].get("X-Emby-Token") == "key1" else 401)
+		self.server.get("/emby/Users/u2", lambda request: {"Id": "u2", "Name": "Bob"} if request["headers"].get("X-Emby-Token") == "tok2" else 401)
+		self.pin = DP_SignIn.EmbyConnectPin(self.library)
+		self.assertEqual(self.pin.request(), "12345")
+
+	def test_a_code_instead_of_a_password(self):
+		self.assertIsNone(self.pin.getAccount())
+		self.assertFalse(self.pin.isExpired())
+		self.isConfirmed = True
+		self.assertEqual(self.pin.getAccount(), {"username": "Bob"})
+		self.assertEqual((self.settings.userName.value, self.settings.userToken.value, libraries.create(self.settings).token), ("Bob", "tok2", "tok2"))
+		created, confirmed = self.server.asked("/service/pin")[0], self.server.asked("/service/pin/authenticate")[0]
+		self.assertEqual((confirmed["body"]["pin"], confirmed["body"]["deviceId"]), ("12345", created["body"]["deviceId"]))
+		self.assertTrue(created["headers"]["X-Application"].startswith("DreamPlex/"))
+		servers = self.server.asked("/service/servers")[0]
+		self.assertEqual((servers["query"]["userId"], servers["headers"]["X-Connect-Usertoken"]), ("c1", "ctok"))
+
+	def test_a_code_that_is_too_old(self):
+		self.isExpired = True
+		self.assertIsNone(self.pin.getAccount())
+		self.assertTrue(self.pin.isExpired())
+		self.pin.request()
+		self.server.get("/service/pin", 404)
+		self.assertIsNone(self.pin.getAccount())
+		self.assertTrue(self.pin.isExpired())
+
+	def test_a_server_that_is_not_linked_yet(self):
+		self.isConfirmed, linked, self.servers = True, self.servers, self.servers[:1]
+		with self.assertRaisesRegex(DP_SignIn.SignInError, "not linked"):
+			self.pin.getAccount()
+		self.servers = linked  # done meanwhile, the code is not used a second time
+		self.assertEqual(self.pin.getAccount(), {"username": "Bob"})
+		self.assertEqual(len(self.server.asked("/service/pin/authenticate")), 1)
+
+	def test_only_the_service_gets_the_token_of_the_account(self):
+		self.isConfirmed = True
+		self.pin.getAccount()
+		for request in self.server.requests:
+			if not request["path"].startswith("/service"):
+				self.assertNotIn("ctok", str(request))
+
+
 class EmbyMixin:
 	KIND = "emby"
 

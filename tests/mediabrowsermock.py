@@ -15,7 +15,7 @@ class MediaBrowserMock:
 		class Handler(BaseHTTPRequestHandler):
 			def answer(self):
 				parts, length = urlsplit(self.path), int(self.headers.get("Content-Length") or 0)
-				request = {"method": self.command, "path": parts.path, "query": {x: y[0] for x, y in parse_qs(parts.query).items()}, "headers": dict(self.headers.items()), "body": loads(self.rfile.read(length)) if length else None}
+				request = {"method": self.command, "path": parts.path, "query": {x: y[0] for x, y in parse_qs(parts.query).items()}, "headers": dict(self.headers.items()), "body": self.readBody(length)}
 				mock.requests.append(request)
 				answer = mock.answers.get((self.command, parts.path), 404)
 				answer = answer(request) if callable(answer) else answer
@@ -24,6 +24,11 @@ class MediaBrowserMock:
 				self.send_header("Content-Length", str(len(answer)))
 				self.end_headers()
 				self.wfile.write(answer)
+
+			def readBody(self, length):
+				body = self.rfile.read(length).decode()
+				isForm = self.headers.get("Content-Type", "").startswith("application/x-www-form-urlencoded")
+				return {x: y[0] for x, y in parse_qs(body).items()} if isForm else loads(body) if body else None
 
 			do_GET = do_POST = do_DELETE = answer
 

@@ -48,7 +48,7 @@ def _real(*names):
 	module = ast.parse("")
 	module.body = [node for node in _server_config_class().body if isinstance(node, ast.FunctionDef) and node.name in names]
 	assert len(module.body) == len(names), "a method was renamed or is gone: %r" % (names,)
-	scope = {"printl": lambda *args, **kwargs: None, "_": lambda text: text, "config": helpers.get_config(),
+	scope = {"printl": lambda *args, **kwargs: None, "_": lambda text: text, "config": helpers.get_config(), "QuickConnectPin": None, "EmbyConnectPin": None,
 		"getConfigListEntry": lambda *row: row, "ConfigBoolean": ConfigBoolean, "ConfigSelection": ConfigSelection}
 	exec(compile(module, SERVER, "exec"), scope)
 	return scope
@@ -69,7 +69,7 @@ class _List(object):
 
 
 def _screen(**settings):
-	names = ("createSetup", "addIpSettings", "addMyPlexSettings", "addMediaBrowserSettings", "hasQuickConnect", "isPlex", "adaptToKind", "settingChanged")
+	names = ("createSetup", "addIpSettings", "addMyPlexSettings", "addMediaBrowserSettings", "getSignInWithCode", "isPlex", "adaptToKind", "settingChanged")
 	scope = _real(*names)
 
 	class _Screen(object):

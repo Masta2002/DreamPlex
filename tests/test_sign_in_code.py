@@ -38,7 +38,7 @@ class Label(object):
 
 class Screen(DP_SignIn.DPS_SignIn):
 	def __init__(self):
-		self.widgets, self.closed, self.pin = {"code": Label(), "status": Label(), "qrcode": Label()}, [], None
+		self.widgets, self.closed, self.pin = {"code": Label(), "status": Label(), "qrcode": Label()}, [], Pin()
 		self.createPin = Pin
 		self.timer = type("timer", (), {"start": lambda *x: None, "stop": lambda *x: None})()
 

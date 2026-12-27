@@ -89,10 +89,10 @@ sslContexts = {}
 
 
 def getSslContext(host):
-	"""plex.tv gets the account data, so its certificate is checked. A server in
+	"""plex.tv and Emby Connect get account data, so their certificate is checked. A server in
 	the local network has no certificate that fits its address."""
 	name = host.partition(":")[0].lower()
-	verified = f".{name}".endswith((".plex.tv", ".plex.direct"))
+	verified = f".{name}".endswith((".plex.tv", ".plex.direct", ".emby.media"))
 	if verified not in sslContexts:  # reading the list of authorities takes time on a receiver
 		context = create_default_context()
 		if not verified:
