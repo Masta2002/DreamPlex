@@ -132,7 +132,9 @@ class ScreenSaver:
 	def close(self):
 		eActionMap.getInstance().unbindAction("", self.onKey)
 		self.end()
-		self.timer.stop()
+		for timer in (self.timer, self.watchTimer):
+			timer.stop()
+			timer.callback.clear()  # else they and this keep each other for the garbage collector, see PictureLoader.close()
 
 	def wait(self):
 		self.timer.stop()

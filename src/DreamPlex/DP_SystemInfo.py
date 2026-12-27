@@ -37,9 +37,17 @@ from Components.SystemInfo import BoxInfo
 
 from . import _
 from .DP_CleanUp import StoredFiles
+from .DP_Libraries import libraries
 from .DP_Players import players
 from .DP_YouTube import youTube
-from .DPH_Common import convertSize, getIpText, getSslContext, gstVideoSinkMissing, isAtHome, logFile
+from .DPH_Common import (
+	convertSize,
+	getIpText,
+	getSslContext,
+	gstVideoSinkMissing,
+	isAtHome,
+	logFile,
+)
 
 
 class SystemInfo:
@@ -66,21 +74,24 @@ class SystemInfo:
 			("GStreamer", getGStreamerVersionString().replace("GStreamer ", ""))
 		)
 
+	def getServer(self, entry):
+		kind = entry.connectionType.value
+		host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
+		isPlex = entry.serverKind.value == "plex"
+		return {
+			"settings": None if isPlex else entry,  # of a Jellyfin or an Emby server
+			"name": entry.name.value,
+			"host": host,  # None: plex.tv knows where it is
+			"port": int(entry.port.value),
+			"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
+			"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
+			"user": (entry.myplexCurrentHomeUser.value or entry.myplexTokenUsername.value) if isPlex else entry.userName.value,
+			"usesPlexTv": isPlex and (kind == "2" or entry.localAuth.value),
+			"usesYouTube": entry.loadExtraData.value == "2"
+		}
+
 	def getServers(self):
-		servers = []
-		for entry in config.plugins.dreamplex.Entries:
-			if entry.state.value:
-				kind = entry.connectionType.value
-				host = {"0": getIpText(entry.ip.value), "1": entry.dns.value}.get(kind)
-				servers.append({
-					"name": entry.name.value,
-					"host": host,  # None: plex.tv knows where it is
-					"url": f"{'https' if entry.secureConnection.value else 'http'}://{host}:{entry.port.value}",
-					"token": entry.accessToken.value.strip() or entry.myplexLocalToken.value or entry.myplexToken.value,
-					"usesPlexTv": kind == "2" or entry.localAuth.value,
-					"usesYouTube": entry.loadExtraData.value == "2"
-				})
-		return servers
+		return [self.getServer(x) for x in config.plugins.dreamplex.Entries if x.state.value]
 
 	def getFolders(self):
 		plexConfig = config.plugins.dreamplex
@@ -94,6 +105,11 @@ class SystemInfo:
 	def askServer(self, server):
 		"""@return: version ("" if it does not answer), whether it lets us in, the error"""
 		version, isSignedIn, error = "", False, ""
+		if server.get("settings"):
+			library = libraries.create(server["settings"])
+			version = library.read(library.request(library.getContentUrl(None, "/System/Info/Public"), timeout=self.TIMEOUT)[1]).get("Version") or ""
+			isSignedIn = bool(version) and library.checkAccount()
+			return version and f"{library.getName()} {version}", isSignedIn, library.lastError or ""
 		try:
 			version = fromstring(self.ask(f"{server['url']}/identity", None)).get("version") or "?"
 			self.ask(f"{server['url']}/library/sections", server["token"])
@@ -116,18 +132,23 @@ class SystemInfo:
 			error = str(e)
 		return isReachable, isSignedIn, error
 
-	def getServerLines(self, server):
+	def getServerText(self, server):
+		"""@return: two lines: name, kind and version, then where it is and whether it lets us in"""
+		program = "Plex"
 		if server["host"] is None:
 			isReachable, isSignedIn, error = self.askPlexTv(server["token"])
-			lines = [(_("Connection"), "plex.tv")]
+			place = "plex.tv"
 		else:
 			version, isSignedIn, error = self.askServer(server)
 			isReachable = bool(version)
-			lines = [(_("Version"), version)] if version else []
+			if version:  # that of Plex has the number of the build at the end, the others bring their name
+				program = version if server.get("settings") else f"Plex {version.partition('-')[0]}"
+			elif server.get("settings"):
+				program = libraries.NAMES[server["settings"].serverKind.value]
 			# a name says nothing about where the server is
-			lines.append((_("Connection"), {True: _("local network"), False: _("internet")}.get(isAtHome(server["host"]), server["host"])))
+			place = {True: _("local network"), False: _("internet")}.get(isAtHome(server["host"]), server["host"])
 		state = _("signed in") if isSignedIn else _("sign-in refused") if isReachable else _("not reachable")
-		return lines + [(_("State"), state)]
+		return f"  {server['name']}: {program}\n      {place}, {state}"
 
 	def getStorage(self, folders):
 		files = StoredFiles(folders["media"], folders["cache"]).getFiles()

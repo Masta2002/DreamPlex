@@ -30,11 +30,12 @@ from Screens.MessageBox import MessageBox
 
 from . import _
 from .DP_KeyStrip import ShowsKeys
+from .DP_Libraries import libraries
 from .DP_MenuEntries import Plugin
-from .DP_MenuLeft import menuLeft
-from .DP_PlexLibrary import PlexLibrary
+from .DP_MenuStyle import menuStyle
 from .DP_ScreenSaver import ScreenSaver
 from .DP_ServerMenu import DPS_List, DPS_ServerMenu
+from .DP_ServerStatus import serverStatus, ShowsServerStatus
 from .DPH_Common import getIpText, getLiveTv, printl2 as printl, runInThread, saveLiveTv, testPlexConnectivity
 from .DPH_MovingLabel import DPH_HorizontalMenu
 from .DPH_ScreenHelper import DPH_LetterJump, DPH_Screen, DPH_ScreenHelper
@@ -42,7 +43,7 @@ from .DPH_Singleton import Singleton
 from .DPH_WOL import wake_on_lan
 
 
-class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
+class DPS_MainMenu(ShowsKeys, ShowsServerStatus, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump):
 
 	WAKE_PACKETS = 3  # one can get lost
 
@@ -72,7 +73,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 
 		self.initScreen("main_menu")
 		self.initMenu()
-		menuLeft.apply(self, "DPS_MainMenuLeft")
+		menuStyle.apply(self, "DPS_MainMenu")
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
@@ -80,6 +81,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 		self["title"] = StaticText()
 
 		self["menu"] = DPS_List()
+		self["help"] = StaticText()  # what the selected entry is for
 
 		self["actions"] = HelpableActionMap(self, "DP_MainMenuActions",
 			{
@@ -95,6 +97,8 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.session.nav.stopService()
 
 		self.screenSaver = ScreenSaver(self)
+		self.initServerStatus()
+		self["menu"].onSelectionChanged.append(self.updateHelp)
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onShown.append(self.checkSelectionOverride)
 
@@ -142,7 +146,7 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 					printl("found Plugin.MENU_SERVER", self, "D")
 
 					self.g_serverConfig = selection[3]
-					self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.g_serverConfig))
+					self.plexInstance = Singleton().getPlexInstance(libraries.create(self.g_serverConfig))
 
 					# check if server is reachable
 					self.checkServerState()
@@ -166,6 +170,10 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 					from .DP_Server import DPS_Server
 					self.session.open(DPS_Server)
 
+				elif selection[1] == "DPS_ServerConfig":
+					from .DP_Server import DPS_ServerConfig
+					DPS_ServerConfig.askForKind(self.session, self.onServerAdded)
+
 				elif selection[1] == "DPS_SystemCheck":
 					from .DP_SystemCheck import DPS_SystemCheck
 					self.session.open(DPS_SystemCheck)
@@ -184,6 +192,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 				elif selection[1] == "CleanUp":
 					from .DP_CleanUp import CleanUp
 					CleanUp(self).start()
+
+	def onServerAdded(self, *answer):
+		self.getServerList(False)
+		self["menu"].setList(self.mainMenuList)
+		self["menu"].setIndex(0)
+		self.refreshMenu()
 
 	def up(self):
 		if self.g_horizontal_menu:
@@ -242,18 +256,48 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.nextExitIsQuit = True
 			self.refreshMenu()
 
+	def onServerStatus(self):
+		if self.nextExitIsQuit:  # else the System menu is open
+			self.getServerList(False)
+			self["menu"].updateList(self.mainMenuList)  # keeps the selected entry
+			self.refreshMenu()
+
 	def refreshMenu(self):
 		if self.g_horizontal_menu:
 			self.refreshOrientationHorMenu(0)
+		self.updateHelp()  # a new list does not tell what is selected
+
+	def updateHelp(self):
+		entry = self["menu"].getCurrent()
+		helpTexts = {
+			"DPS_ServerConfig": _("Set up the first server: Plex, Jellyfin or Emby."),
+			"LiveTv": _("Close DreamPlex and go back to the TV channel."),
+			Plugin.MENU_SYSTEM: _("Servers, settings, backdrop videos, stored pictures and the system check."),
+			"DPS_Server": _("Add, change or remove servers, sign in and assign network folders."),
+			"DPS_Settings": _("Interface, playback, folders and everything else that counts for all servers."),
+			"DPS_Syncer": _("Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."),
+			"CleanUp": _("Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."),
+			"DPS_SystemCheck": _("Check whether the players, the programs, the folders and the servers are ready, and install what is missing."),
+			"DPS_About": _("Version, authors and details about the receiver and the servers.")
+		}
+		if entry is None:
+			text = ""
+		elif entry[1] == Plugin.MENU_SERVER:
+			texts = _("Open the libraries of this %s server.") % libraries.NAMES[entry[3].serverKind.value], serverStatus.getText(entry[3], True)
+			text = "\n".join(x for x in texts if x)
+		else:
+			text = helpTexts.get(entry[1], "")
+		self["help"].setText(text)
 
 	def getSettingsMenu(self):
 		self.nextExitIsQuit = False
 		return [
-			(_("Settings"), "DPS_Settings", "settingsEntry"),
 			(_("Server"), "DPS_Server", "settingsEntry"),
-			(_("System check"), "DPS_SystemCheck", "settingsEntry"),
+			(_("Settings"), "DPS_Settings", "settingsEntry"),
 			(_("Backdrops"), "DPS_Syncer", "settingsEntry"),
-			(_("Delete stored pictures"), "CleanUp", "settingsEntry")
+			(_("Delete stored pictures"), "CleanUp", "settingsEntry"),
+			(_("System check"), "DPS_SystemCheck", "settingsEntry"),
+			(_("About"), "DPS_About", "aboutEntry")
 		]
 
 	def checkSelectionOverride(self):
@@ -264,16 +308,22 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 
 	def getServerList(self, allowOverride=True):
 		self.mainMenuList = []
-		for serverConfig in config.plugins.dreamplex.Entries:
-			if serverConfig.state.value:
-				entry = (serverConfig.name.value, Plugin.MENU_SERVER, "serverEntry", serverConfig)
-				self.mainMenuList.append(entry)
-				if serverConfig.autostart.value and allowOverride:
-					self.selectionOverride = entry
+		active = [x for x in config.plugins.dreamplex.Entries if x.state.value]
+		isMixed = len({x.serverKind.value for x in active}) > 1  # else it is known which one it is
+		for serverConfig in active:
+			kind, name = libraries.NAMES[serverConfig.serverKind.value], serverConfig.name.value
+			# the skins choose the picture by this, "serverEntry" is the one of Plex
+			picture = {"plex": "serverEntry"}.get(serverConfig.serverKind.value, f"{serverConfig.serverKind.value}Entry")
+			text = f"{name} ({kind})" if isMixed and kind.lower() not in name.lower() else name
+			entry = (serverStatus.getName(serverConfig, text), Plugin.MENU_SERVER, picture, serverConfig)
+			self.mainMenuList.append(entry)
+			if serverConfig.autostart.value and allowOverride:
+				self.selectionOverride = entry
 
-		self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
+		if not config.plugins.dreamplex.Entries:
+			self.mainMenuList.append((_("Add server"), "DPS_ServerConfig", "serverEntry"))
 		self.mainMenuList.append((_("Live TV"), "LiveTv", "LiveTv"))
-		self.mainMenuList.append((_("About"), "DPS_About", "aboutEntry"))
+		self.mainMenuList.append((_("System"), Plugin.MENU_SYSTEM, "systemEntry"))
 
 	def checkServerState(self):
 		self.g_wolon = self.g_serverConfig.wol.value
@@ -307,12 +357,12 @@ class DPS_MainMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, 
 			self.checkServerState()
 
 	def showWakeMessage(self):
-		message = _("Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings.") % self.g_woldelay
+		message = _("The server seems to be offline. Start it with Wake on LAN?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings.") % self.g_woldelay
 
 		self.session.openWithCallback(self.executeWakeOnLan, MessageBox, message, MessageBox.TYPE_YESNO)
 
 	def showOfflineMessage(self):
-		self.session.openWithCallback(self.startServerMenu, MessageBox, _("Plexserver seems to be offline. Please check your settings or connection!\n Retry?"), MessageBox.TYPE_YESNO)
+		self.session.openWithCallback(self.startServerMenu, MessageBox, _("The server seems to be offline. Please check its settings and the connection!\n\nTry again?"), MessageBox.TYPE_YESNO)
 
 	def executeWakeOnLan(self, confirm):
 		if confirm:

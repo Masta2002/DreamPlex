@@ -28,7 +28,7 @@ from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.Screen import Screen
 
-from .DPH_Common import downloadToFile, pictureFit
+from .DPH_Common import downloadToFile, getSizedUrl, pictureFit
 
 
 class DPS_MusicCover(Screen):
@@ -108,7 +108,7 @@ class DPS_MusicCover(Screen):
 			if exists(wanted):
 				self.onCover(wanted, None)
 			elif address.startswith("http"):
-				downloadToFile(address.replace("&width=999&height=999", f"&width={size}&height={size}"), wanted, plex.get_hTokenForServer(data["server"]), self.onCover, self)
+				downloadToFile(getSizedUrl(address, size, size), wanted, plex.get_hTokenForServer(data["server"]), self.onCover, self)
 
 	def onCover(self, target, error):
 		if error is None and target == self.wanted:  # else there is another song by now

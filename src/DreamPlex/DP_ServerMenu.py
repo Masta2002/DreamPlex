@@ -41,12 +41,12 @@ from .DP_KeyStrip import ShowsKeys
 from .DP_LibraryOrder import DPS_LibraryOrder, libraryOrder
 from .DP_Memory import libraryMemory
 from .DP_MenuEntries import Plugin
-from .DP_MenuLeft import menuLeft
+from .DP_MenuStyle import menuStyle
 from .DP_NewTitles import newTitles
 from .DP_ViewFactory import getGuiElements
 from .DPH_Common import getLiveTv, getXmlContent, isAtHome, printl2 as printl, revokeCacheFiles, runInThread
 from .DPH_MovingLabel import DPH_HorizontalMenu
-from .DPH_ScreenHelper import DPH_LetterJump, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper
+from .DPH_ScreenHelper import DPH_LetterJump, DPH_PlexScreen, DPH_Screen, DPH_ScreenHelper, ShowsServerName
 from .DPH_Singleton import Singleton
 
 
@@ -62,7 +62,7 @@ class DPS_List(List):
 			self.setIndex((self.getIndex() + 1) % self.count())
 
 
-class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
+class DPS_ServerMenu(ShowsServerName, ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper, DPH_LetterJump, DPH_PlexScreen):
 	userWasAsked = False
 	userIsRequired = False  # the server closes without a choice
 
@@ -103,7 +103,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 
 		self.initScreen("server_menu")
 		self.initMenu()
-		menuLeft.apply(self, "DPS_ServerMenuLeft", hasUser=True)
+		menuStyle.apply(self, "DPS_ServerMenu", hasUser=True)
 
 		if self.g_horizontal_menu:
 			self.setHorMenuElements(depth=2)
@@ -215,7 +215,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 		self["menu"].setList(self.g_serverDataMenu)
 		newTitles.start(self.plexInstance, self.g_serverDataMenu)
 		if self.hero is not None:
-			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenSections(self.g_serverConfig, rows))
+			self.hero.load(self.plexInstance, rows, libraryOrder.getHiddenNames(self.g_serverConfig))
 		self["menu"].setIndex(0)
 		self.refreshMenu()
 
@@ -430,20 +430,23 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 		# a copy: the row of the menu is there for the next search
 		searchEntry = dict(entryData)
 		# an address with a blank or an accent in it is not even sent
-		searchEntry["contentUrl"] += f"&query={quote(searchString, safe='')}"
+		searchEntry["contentUrl"] = self.plexInstance.addSearch(searchEntry["contentUrl"], quote(searchString, safe=""))
 		printl(f"searchUrl: {searchEntry['contentUrl']}", self, "D")
 
 		self.executeSelectedEntry(searchEntry)
 
 	def openSpecial(self, entryData, text=""):
-		"""Titles of all libraries of the server."""
-		from .DP_PlexExtras import PlexExtras
+		"""Titles of all libraries of the server, and the TV channels of Plex."""
+		if entryData["special"] == "channels":
+			from .DP_PlexChannels import DPS_PlexChannels
+			self.session.open(DPS_PlexChannels, self.plexInstance)
+			return
 		from .DP_Wall import DPS_PosterWall
-		extras = PlexExtras(self.plexInstance)
+		extras = self.plexInstance.createExtras()
 		if entryData["special"] == "search":
 			title, load = f"{_('Search everywhere')}: {text}", lambda: extras.search(entryData["address"], text)
 		else:
-			title, load = _("Watchlist"), lambda: extras.getWatchlist(entryData["address"])
+			title, load = extras.getListTexts()[0], lambda: extras.getWatchlist(entryData["address"])
 		self.session.open(DPS_PosterWall, "mixed", load, title, False)
 
 	# this function starts DP_Lib...
@@ -525,6 +528,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			self.g_serverDataMenu = self.currentMenuDataDict[self.menuStep]
 			self["menu"].setList(self.g_serverDataMenu)
 			self["menu"].setIndex(self.currentIndexDict[self.menuStep])
+			self.setTitle(self.getMenuTitle(self.g_serverDataMenu))
 			self.refreshMenu()
 		else:
 			self.exit()
@@ -564,7 +568,6 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			return
 
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(serverData or self.g_serverDataMenu or []))
 
 		if self.g_serverConfig.myplexHomeUsers.value and self.g_serverConfig.myplexCurrentHomeUser.value == "":
 			# known since the first sign-in, which can have been this one
@@ -580,13 +583,19 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 				self.menuStep -= 1
 		else:
 			self.showLibraries(serverData)
+		self.setTitle(self.getMenuTitle(serverData or self.g_serverDataMenu or []))
 
 		if initialLoad:
 			self.finishInitialData()
 
 	def getMenuTitle(self, entries):
-		"""Says how the server is reached, if all entries are of the same kind."""
+		"""Where we are in the menu, or with one server how it is reached, if all entries are of the same kind."""
 		title = _("Server Menu")
+		if self.getServerTitle(title) != title:
+			step = self.menuStep - 1
+			rows = self.currentMenuDataDict.get(step) or []
+			row = self.currentIndexDict.get(step, 0)
+			return str(rows[row][0]) if row < len(rows) else title
 		addresses = {str(x[3]["contentUrl"]) for x in entries if len(x) > 3 and isinstance(x[3], dict) and x[3].get("contentUrl")}
 		places = {isAtHome(x) for x in addresses}
 		if places == {True}:
@@ -614,7 +623,6 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 
 	def onFilterDataReady(self, menuData, error):
 		self.stopBusy()
-		self.setTitle(self.getMenuTitle(menuData or self.g_serverDataMenu or []))
 
 		if error is not None:
 			printl(f"error while loading filter data: {error}", self, "E")
@@ -631,6 +639,7 @@ class DPS_ServerMenu(ShowsKeys, DPH_Screen, DPH_HorizontalMenu, DPH_ScreenHelper
 			self["menu"].setIndex(names.index(lastUsed) if lastUsed in names else 0)
 			self.g_serverDataMenu = menuData  # lets save the menu to call it when cancel is pressed
 			self.refreshMenu()
+		self.setTitle(self.getMenuTitle(self.g_serverDataMenu or []))  # after the step back from an empty one
 
 	def showNoDataMessage(self):
 		self.session.open(MessageBox, f"\n{self.plexInstance.getLastErrorMessage()}", MessageBox.TYPE_INFO)

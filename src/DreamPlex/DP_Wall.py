@@ -40,14 +40,13 @@ from .DP_KeyStrip import ShowsKeys
 from .DP_MediaFacts import mediaFacts
 from .DP_Memory import libraryMemory
 from .DP_Players import players
-from .DP_PlexExtras import PlexExtras
 from .DP_Shade import shade
 from .DP_SkinLook import skinLook
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, pictureFit, runInThread
-from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getSizedUrl, pictureFit, runInThread
+from .DPH_ScreenHelper import DPH_Letters, DPH_MultiColorFunctions, ShowsServerName
 from .DPH_Singleton import Singleton
 
 
@@ -110,7 +109,7 @@ class PictureFiles:
 		url = data.get({"poster": "thumb", "banner": "banner"}.get(kind, "art"), "")
 		if data.get("type") == "episode":  # their lists have the two the other way round
 			url = data.get("parentThumb") or data.get("art", "") if kind == "poster" else data.get("thumb") or data.get("art", "")
-		return url.replace("&width=999&height=999", f"&width={width}&height={height}")
+		return getSizedUrl(url, width, height)
 
 	def getFile(self, plexInstance, data, kind, width, height):
 		"""The lists use the same names, so a poster of the same size is only loaded once."""
@@ -146,12 +145,19 @@ class PictureLoader:
 		self.decoding = []
 
 	def close(self):
+		"""
+		The decoder has to go here, in the thread of the GUI. Left to the
+		garbage collector it goes in the thread that happens to run then, and
+		enigma2 can crash of that.
+		"""
 		self.clear()
-		self.picload.PictureData.get().remove(self.onDecoded)
+		if self.picload is not None:
+			self.picload.PictureData.get().remove(self.onDecoded)
+		self.picload = self.onPicture = None
 
 	def add(self, place, data, kind, width, height):
 		url = pictureFiles.getUrl(data, kind, width, height)
-		if url:
+		if url and self.picload is not None:
 			self.waiting.append((self.page, place, url, pictureFiles.getFile(Singleton().getPlexInstance(), data, kind, width, height), width, height))
 			self.next()
 
@@ -226,7 +232,7 @@ class PlaysTitles:
 		"""@return: the entry with what the server knows now about seen and where to resume"""
 		plexInstance = Singleton().getPlexInstance()
 		data = entry[1]
-		titles = plexInstance.getMoviesFromSection(f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}")[0]
+		titles = plexInstance.getTitle(data["server"], data["ratingKey"])[0]
 		if titles:
 			fresh = titles[0]
 			data = dict(data, viewOffset=fresh[1].get("viewOffset", 0), viewCount=fresh[1].get("viewCount", 0))
@@ -238,15 +244,15 @@ class PlaysTitles:
 		return _("set 'Unseen'") if entry and entry[3] == "seen" else _("set 'Seen'")
 
 	def setWatched(self, entry, isWatched):
-		url = entry[2]["watchedURL" if isWatched else "unwatchURL"]
-		fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+		request = entry[2]["watchedURL" if isWatched else "unwatchURL"]
+		fireAndForget(lambda: Singleton().getPlexInstance().send(request))
 		libraryMemory.forgetSavedLists()
 		entry[1]["viewCount"] = int(isWatched)
 		entry[1]["viewOffset"] = 0
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -340,7 +346,7 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 		self.functions = {
 			"1": {"red": (self.getPlayModeName, self.togglePlayMode), "green": (self.getResumeModeName, self.toggleResumeMode), "yellow": (lambda: self.getWatchedName(self.entries[self.index] if self.entries else None), self.keyWatched), "blue": (self.getPlaybackModeName, self.togglePlaybackMode)},
 			"2": {"blue": (_("show 'Details'"), self.keyOk)},
-			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Plex Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
+			"3": {"red": (_("Server Settings"), self.showServerSettings), "green": (_("Settings"), self.showGeneralSettings), "yellow": (_("delete Media"), self.keyDeletePictures)}
 		}
 		if isLibrary:  # what a title holds has one view and nothing to refresh
 			self.functions["2"].update({"red": (_("Other view"), self.keyView), "yellow": (_("refresh Library"), self.keyRefresh)})
@@ -431,9 +437,9 @@ class DPS_PosterWall(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_Mult
 	def keyRefresh(self):
 		"""The server looks for new files, the pictures are loaded again."""
 		if self.entries:
-			url = (self.entries[0][2] or {}).get("libraryRefreshURL")
-			if url:
-				fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+			request = (self.entries[0][2] or {}).get("libraryRefreshURL")
+			if request:
+				fireAndForget(lambda: Singleton().getPlexInstance().send(request))
 			prefix = Singleton().getPlexInstance().getServerName().lower()
 			ratingKeys = [x[1]["ratingKey"] for x in self.entries if "ratingKey" in x[1]]
 			self["status"].setText(_("Loading..."))
@@ -768,7 +774,7 @@ class DPS_StageWall(DPS_CoverWall):
 		DPS_CoverWall.showBackdrop(self, name, picture)
 
 
-class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
+class DPS_TitleDetails(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysTitles, TitleFunctions):
 	"""
 	All about a title. The tabs of a show are its seasons, those of a film are
 	the ways to play it, the extras and similar titles.
@@ -994,10 +1000,8 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 			self.play(episodes, index, "shows")
 
 	def loadExtras(self):
-		plexInstance = Singleton().getPlexInstance()
 		data = self.entry[1]
-		url = f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}"
-		options = plexInstance.getMediaOptionsToPlay(data["ratingKey"], url, myType="Video", loadExtraData=True)[1]
+		options = Singleton().getPlexInstance().getExtrasOfTitle(data)
 		rows = [(x[1] or _("Trailer"), lambda extra=x: self.playExtra(extra), None) for x in options]
 		if youTube.isInstalled():
 			rows.append((_("Search a trailer on YouTube"), lambda: YouTubeTrailer(self.session).open(data), None))
@@ -1006,7 +1010,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 	def playExtra(self, extra):
 		plexInstance = Singleton().getPlexInstance()
 		server = self.entry[1]["server"]
-		url = extra[0] if extra[0].startswith("http") else f"{plexInstance.http}://{server}{extra[0]}"
+		url = plexInstance.getAddress(server, extra[0])
 
 		def onTitle(library, error):
 			self["status"].hide()
@@ -1015,7 +1019,7 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 			else:
 				self.session.open(MessageBox, str(error or plexInstance.getLastErrorMessage()), MessageBox.TYPE_ERROR)
 
-		self.load(lambda: plexInstance.getMoviesFromSection(f"{plexInstance.http}://{server}/library/metadata/{extra[5]}"), onTitle)
+		self.load(lambda: plexInstance.getTitle(server, extra[5]), onTitle)
 
 	def loadSimilar(self):
 		titles = similarTitles.load(self.entry[1])[0]
@@ -1023,11 +1027,11 @@ class DPS_TitleDetails(ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, PlaysT
 
 	def loadPeople(self):
 		data = self.entry[1]
-		people = PlexExtras(Singleton().getPlexInstance()).getPeople(data["server"], data["ratingKey"])
+		people = Singleton().getPlexInstance().createExtras().getPeople(data["server"], data["ratingKey"])
 		return [(f"{name}  ({_('Director') if kind == 'director' else role})" if role or kind == "director" else name, lambda name=name, kind=kind, number=number: self.showTitlesOf(name, kind, number), None) for name, role, kind, number in people]
 
 	def showTitlesOf(self, name, kind, number):
-		extras = PlexExtras(Singleton().getPlexInstance())
+		extras = Singleton().getPlexInstance().createExtras()
 		self.session.open(DPS_PosterWall, "mixed", lambda: extras.getTitlesOf(self.entry[1]["server"], kind, number), name, False)
 
 	# keys
@@ -1143,8 +1147,7 @@ class SimilarTitles:
 
 	def load(self, data):
 		"""@return: the list and its header, as the libraries have it"""
-		plexInstance = Singleton().getPlexInstance()
-		return plexInstance.getMixedContentFromSection(f"{plexInstance.http}://{data['server']}/library/metadata/{data['ratingKey']}/similar?count=30")
+		return Singleton().getPlexInstance().getSimilar(data)
 
 	def offer(self, screen, answer):
 		"""@param answer: of the player: (False, title) if that was played to its end"""

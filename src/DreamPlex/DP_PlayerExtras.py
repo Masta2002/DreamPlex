@@ -22,6 +22,7 @@ You should have received a copy of the GNU General Public License
 """
 from bisect import bisect_right
 from os.path import join
+from time import monotonic
 
 from enigma import eTimer, iPlayableService
 
@@ -38,7 +39,6 @@ from .DP_Display import ShowsOnDisplay
 from .DP_Lyrics import DPS_Lyrics
 from .DP_MusicCover import DPS_MusicCover
 from .DP_NewTitles import newTitles
-from .DP_PlexExtras import PlexExtras
 from .DP_ThreeD import threeD
 from .DPH_Common import printl2 as printl, runInThread
 
@@ -203,6 +203,12 @@ class PlaybackTime(Source):
 class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
+	# The keys for the chapters start from the chapter the last press went to:
+	# after a jump the player is up to some seconds before the place, and for a
+	# moment it still says the old one
+	lastChapter = -1
+	lastChapterEnd = 0  # until then
+
 	def initExtras(self):
 		self.initDisplay()
 		self.skipPlan = None
@@ -288,7 +294,7 @@ class PlayerExtras(ShowsOnDisplay):
 				else:
 					screen.showText(str(error))
 
-		runInThread(lambda: PlexExtras(plex).getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
+		runInThread(lambda: plex.createExtras().getLyrics(data["server"], data["ratingKey"]), onLyrics, screen=self)
 
 	def getExactPosition(self):
 		"""Not only whole seconds, or a line comes too late."""
@@ -408,18 +414,25 @@ class PlayerExtras(ShowsOnDisplay):
 		return bisect_right([x["start"] for x in self.chapters], position) - 1
 
 	def nextChapter(self):
-		number = self.getChapterAt(self.getPlaybackPosition() or 0) + 1
-		if number < len(self.chapters):
-			self.skipTo(self.chapters[number]["start"])
+		if self.chapters:
+			isAgain = monotonic() < self.lastChapterEnd
+			self.goToChapter((self.lastChapter if isAgain else self.getChapterAt(self.getPlaybackPosition() or 0)) + 1)
 
 	def previousChapter(self):
-		"""the start of this chapter, shortly after it the one before"""
+		"""the start of this chapter, shortly after it or with a second press the one before"""
 		if self.chapters:
 			position = self.getPlaybackPosition() or 0
-			number = self.getChapterAt(position)
-			if number > 0 and position - self.chapters[number]["start"] < 5:
+			isAgain = monotonic() < self.lastChapterEnd
+			number = self.lastChapter if isAgain else self.getChapterAt(position)
+			if isAgain or number > 0 and position - self.chapters[number]["start"] < 5:
 				number -= 1
-			self.skipTo(self.chapters[max(0, number)]["start"])
+			self.goToChapter(max(0, number))
+
+	def goToChapter(self, number):
+		if number < len(self.chapters):
+			self.lastChapter = number
+			self.lastChapterEnd = monotonic() + 5
+			self.skipTo(self.chapters[number]["start"])
 
 	def showChapters(self):
 		if self.chapters:

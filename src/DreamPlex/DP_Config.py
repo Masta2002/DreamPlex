@@ -53,8 +53,12 @@ config.plugins.dreamplex.rememberLibrary = ConfigYesNo(default=True)
 config.plugins.dreamplex.wholePicture = ConfigYesNo()
 config.plugins.dreamplex.musicCover = ConfigYesNo(default=True)
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
-config.plugins.dreamplex.menuLeft = ConfigYesNo()
+config.plugins.dreamplex.menuLeft = ConfigYesNo()  # no longer set, it was the only style to choose
+menuStyles = [("skin", _("as in the skin")), ("left", _("list on the left")), ("middle", _("list in the middle")), ("right", _("list on the right")), ("scroll", _("middle, scrolls through")), ("wide", _("bar"))]
+config.plugins.dreamplex.mainMenuStyle = ConfigSelection(default="left" if config.plugins.dreamplex.menuLeft.value else "skin", choices=menuStyles)
+config.plugins.dreamplex.serverMenuStyle = ConfigSelection(default="left" if config.plugins.dreamplex.menuLeft.value else "skin", choices=menuStyles)
 config.plugins.dreamplex.heroBanner = ConfigYesNo(default=True)
+config.plugins.dreamplex.serverStatus = ConfigYesNo(default=True)
 config.plugins.dreamplex.similarAtEnd = ConfigYesNo(default=True)
 config.plugins.dreamplex.screenSaver = ConfigSelection(default="5", choices=[("0", _("off")), ("1", _("1 minute"))] + [(str(x), _("%d minutes") % x) for x in (2, 5, 10, 15)])
 config.plugins.dreamplex.screenSaverMode = ConfigSelection(default="hide", choices=[("hide", _("hide the menus, live TV is seen")), ("black", _("black with logo and clock"))])
@@ -142,6 +146,7 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
 	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].serverKind = ConfigSelection(default="plex", choices=[("plex", "Plex"), ("jellyfin", "Jellyfin"), ("emby", "Emby")])
 	config.plugins.dreamplex.Entries[i].connectionType = ConfigSelection(default="0", choices=[("0", _("IP")), ("1", _("DNS")), ("2", _("plex.tv"))])
 	config.plugins.dreamplex.Entries[i].ip = ConfigIP(default=defaultIp)
 	config.plugins.dreamplex.Entries[i].dns = ConfigText(default="my.dns.url", visible_width=50, fixed_size=False)
@@ -149,12 +154,19 @@ def initServerEntryConfig():
 	config.plugins.dreamplex.Entries[i].playbackType = ConfigSelection(default="0", choices=[("0", _("Streamed")), ("1", _("Transcoded")), ("2", _("Direct Local"))])
 	config.plugins.dreamplex.Entries[i].localAuth = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].machineIdentifier = ConfigText(visible_width=50, fixed_size=False)
-	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", "Plex Pass"), ("2", "YouTube")])
+	config.plugins.dreamplex.Entries[i].loadExtraData = ConfigSelection(default="0", choices=[("0", _("None")), ("1", _("Server")), ("2", "YouTube")])
 
 	config.plugins.dreamplex.Entries[i].libraryOrder = ConfigText(visible_width=50, fixed_size=False)  # see DP_LibraryOrder
 	config.plugins.dreamplex.Entries[i].srtRenamingForDirectLocal = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].subtitlesLanguage = ConfigText(default="de", visible_width=10, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].useForcedSubtitles = ConfigYesNo(default=True)
+
+	# Jellyfin and Emby. The token is only for the user and the server it was given for
+	config.plugins.dreamplex.Entries[i].userName = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userPassword = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userId = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userToken = ConfigText(visible_width=50, fixed_size=False)
+	config.plugins.dreamplex.Entries[i].userTokenOwner = ConfigText(visible_width=50, fixed_size=False)
 
 	# plex.tv
 	config.plugins.dreamplex.Entries[i].myplexUrl = ConfigText(default="plex.tv", visible_width=50, fixed_size=False)

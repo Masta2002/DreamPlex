@@ -134,7 +134,10 @@ class SkinLook:
 			return f'{match[1]}="{",".join(str(round(int(x) * factor)) for x in match[2].split(","))}"'
 
 		body = sub(r'\b(position|size|itemHeight)="([0-9,]+)"', scaleValue, body)
-		return sub(r'\bfont="([^";]+); ?([0-9]+)"', lambda x: f'font="{x[1]};{round(int(x[2]) * factor)}"', body)
+		body = sub(r'\bfont="([^";]+); ?([0-9]+)"', lambda x: f'font="{x[1]};{round(int(x[2]) * factor)}"', body)
+		# and in the template of a list
+		body = sub(r'\b(pos|size) = \(([0-9]+), ([0-9]+)\)', lambda x: f"{x[1]} = ({round(int(x[2]) * factor)}, {round(int(x[3]) * factor)})", body)
+		return sub(r'(gFont\("[^"]+", |"itemHeight": )([0-9]+)', lambda x: f"{x[1]}{round(int(x[2]) * factor)}", body)
 
 	def build(self, name, body, keys=(), right=1250):
 		"""@param body: xml of the elements, written after read()"""

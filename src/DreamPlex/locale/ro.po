@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+msgid " > API key (optional)"
+msgstr " > Cheie API (opțional)"
 
 msgid " > Access Token (optional)"
 msgstr " > Token de acces (opțional)"
@@ -22,11 +25,17 @@ msgstr " > Pornire automată"
 msgid " > Connection Type"
 msgstr " > Tip conexiune"
 
+msgid " > Kind of server"
+msgstr " > Tip server"
+
 msgid " > Local Authentication"
 msgstr " > Autentificare locală"
 
 msgid " > Name"
 msgstr " > Nume"
+
+msgid " > Password"
+msgstr " > Parolă"
 
 msgid " > Playback Type"
 msgstr " > Tip redare"
@@ -51,6 +60,9 @@ msgstr " > Trailer"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Folosește Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > Nume utilizator"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Întreabă utilizatorul la pornire"
@@ -115,39 +127,55 @@ msgstr " >> Token plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> Nume utilizator plex.tv"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d episod"
 msgstr[1] "%d episoade"
 msgstr[2] "%d de episoade"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d min"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d sezon"
 msgstr[1] "%d sezoane"
 msgstr[2] "%d de sezoane"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d sec"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (recomandat)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Sezonul %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s trailer"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: imagini noi: %d"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: imagini noi: %d, eșuate: %d"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: cont la plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: conexiune la server"
 
@@ -235,14 +263,20 @@ msgstr "> Funcția tastei EXIT în player"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Încarcă în fundal imaginile titlurilor noi"
 
+msgid "> Main menu"
+msgstr "> Meniu principal"
+
 msgid "> Media Folder Path"
 msgstr "> Dosar media"
 
-msgid "> Menus as a list on the left"
-msgstr "> Meniuri ca listă în stânga"
+msgid "> Menu of a server"
+msgstr "> Meniul unui server"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Meniuri 3D la filmele 3D"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Redă coloana sonoră la seriale"
 
 msgid "> Player Temp Path"
 msgstr "> Dosar temporar player"
@@ -288,6 +322,9 @@ msgstr "> Arată date suplimentare pentru secțiunile plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Arată TV live în liste în loc de fundaluri"
+
+msgid "> Show whether the servers are online"
+msgstr "> Arată dacă serverele sunt online"
 
 msgid "> Similar titles after a film"
 msgstr "> Titluri similare după un film"
@@ -367,6 +404,7 @@ msgstr ">> Denumiri deasupra timpilor"
 msgid ">> Older log files to keep"
 msgstr ">> Fișiere jurnal vechi de păstrat"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> În dreapta, linia %d"
 
@@ -376,9 +414,7 @@ msgstr ">> Dosar propriu"
 msgid ">> Picture on the display"
 msgstr ">> Imaginea de pe afișaj"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Redă coloana sonoră la seriale"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Mărimea liniei %d"
 
@@ -396,6 +432,9 @@ msgstr "Aici se creează un nou dreamplex.log la fiecare pornire. /tmp se află 
 
 msgid "A new file is started when this size is reached."
 msgstr "Când se atinge această mărime, se începe un fișier nou."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Un punct lângă fiecare server: verde = online, galben = online, dar neautentificat, roșu = offline, gri = se verifică. Verificarea se face în fiecare minut cât timp meniul principal sau lista serverelor este deschisă."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Un text mic deasupra fiecărei linii, de ex. Rămas."
@@ -421,6 +460,12 @@ msgstr "Adaugă intrare"
 msgid "Add User"
 msgstr "Adaugă utilizator"
 
+msgid "Add server"
+msgstr "Adaugă server"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Adăugați, modificați sau ștergeți servere, autentificați-vă și asociați dosare de rețea."
+
 msgid "Adding new mapping was not completed"
 msgstr "Adăugarea noii asocieri nu a fost finalizată"
 
@@ -441,6 +486,9 @@ msgstr "Toate filmele"
 
 msgid "All Shows"
 msgstr "Toate serialele"
+
+msgid "All channels"
+msgstr "Toate canalele"
 
 msgid "All episodes"
 msgstr "Toate episoadele"
@@ -469,8 +517,14 @@ msgstr "Canale audio:"
 msgid "Audio Codec:"
 msgstr "Codec audio:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Funcții audio\n\nRețineți că schimbarea limbii aici are efect doar dacă transcodarea este activată!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Funcții audio\n"
+"\n"
+"Rețineți că schimbarea limbii aici are efect doar dacă transcodarea este activată!"
 
 msgid "Audio tracks"
 msgstr "Piste audio"
@@ -487,6 +541,7 @@ msgstr "Înapoi"
 msgid "Backdrop"
 msgstr "Fundal"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Fundal %d din %d"
 
@@ -502,6 +557,7 @@ msgstr "Fără acesta nu se pot afișa fundaluri video."
 msgid "Backdrops"
 msgstr "Fundaluri"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Fundaluri cu %dx%d: %d"
 
@@ -595,17 +651,22 @@ msgstr "Distribuție"
 msgid "Cast:"
 msgstr "Distribuție:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Distribuție: %s"
 
 msgid "Change the port to your needs."
 msgstr "Schimbați portul dacă este nevoie."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Capitolul %d"
 
 msgid "Chapters"
 msgstr "Capitole"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Verificați dacă playerele, programele, dosarele și serverele sunt pregătite și instalați ce lipsește."
 
 msgid "Choose the audio track"
 msgstr "Alege pista audio"
@@ -613,20 +674,26 @@ msgstr "Alege pista audio"
 msgid "Choose the subtitles"
 msgstr "Alege subtitrările"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Client pentru Plex, Jellyfin și Emby"
+
 msgid "Close"
 msgstr "Închide"
 
 msgid "Close DreamPlex"
 msgstr "Închide DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Închideți DreamPlex și reveniți la canalul TV."
+
+msgid "Code on the television"
+msgstr "Codul de pe televizor"
+
 msgid "Collections"
 msgstr "Colecții"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Utilizatorul confirmat de Plex a fost configurat!"
-
-msgid "Connection"
-msgstr "Conexiune"
 
 msgid "Connection Settings"
 msgstr "Setări conexiune"
@@ -643,11 +710,33 @@ msgstr "Colaboratori"
 msgid "Converted streams (HLS)"
 msgstr "Stream-uri convertite (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "plex.tv nu a putut fi accesat:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"%s nu poate fi accesat:\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "plex.tv nu a putut fi accesat:\n%s\n\nSfat: folosiți în schimb o conexiune IP cu un token de acces."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv nu a putut fi accesat:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv nu a putut fi accesat:\n"
+"%s\n"
+"\n"
+"Sfat: folosiți în schimb o conexiune IP cu un token de acces."
 
 msgid "Current User:"
 msgstr "Utilizator curent:"
@@ -691,6 +780,9 @@ msgstr "Șterge utilizatorul"
 msgid "Delete stored pictures"
 msgstr "Șterge imaginile salvate"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Ștergeți copertele și fundalurile salvate pe receiver pentru a elibera spațiu. Se încarcă din nou când este nevoie de ele."
+
 msgid "Deleted scene"
 msgstr "Scenă eliminată"
 
@@ -709,6 +801,7 @@ msgstr "Regizor"
 msgid "Director:"
 msgstr "Regizor:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Regizor: %s"
 
@@ -730,11 +823,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. de stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "DreamPlex nu poate scrie în %s. Alegeți alt dosar în setări."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "DreamPlex trebuie redeschis pentru aceste setări:\n\n%s\n\nÎl redeschideți acum?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"DreamPlex trebuie redeschis pentru aceste setări:\n"
+"\n"
+"%s\n"
+"\n"
+"Îl redeschideți acum?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Sincronizarea media s-a încheiat!\n"
@@ -754,6 +859,12 @@ msgstr "Activați doar dacă este nevoie. Încetinește mult pluginul."
 msgid "Ends at"
 msgstr "Se termină la"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Introduceți numele și parola pe telefon sau PC"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Introduceți numele și parola unui utilizator în setările serverului."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Introduceți numele receiverului, de ex. Sufragerie."
 
@@ -769,8 +880,15 @@ msgstr "Deschide automat acest server la pornire."
 msgid "Episodes"
 msgstr "Episoade"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Eroare!\nMesaj de eroare: %s\nApăsați EXIT pentru a închide."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Eroare!\n"
+"Mesaj de eroare: %s\n"
+"Apăsați EXIT pentru a închide."
 
 msgid "Error:"
 msgstr "Eroare:"
@@ -786,6 +904,12 @@ msgstr "Extra"
 
 msgid "Extras and trailers"
 msgstr "Extra și trailere"
+
+msgid "Favourites"
+msgstr "Favorite"
+
+msgid "Favourites: put on it or take off"
+msgstr "Favorite: adaugă sau elimină"
 
 msgid "Featurette"
 msgstr "Scurt documentar"
@@ -805,9 +929,11 @@ msgstr "Fără aceasta filmele nu au imagine."
 msgid "Films that the server converts do not play without it."
 msgstr "Fără acesta nu pot fi redate filmele convertite de server."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Încheiat: imagini noi: %d, eșuate: %d."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Încheiat: videoclipuri noi: %d, eșuate: %d."
 
@@ -826,6 +952,7 @@ msgstr "Dosar pentru cache"
 msgid "Folder for the logs of enigma2"
 msgstr "Dosar pentru jurnalele enigma2"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Dosar pe server, de ex. %s"
 
@@ -834,6 +961,10 @@ msgstr "Pentru programe precum lcd4linux: posterul titlului redat se află în /
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Pentru televizoare și receivere fără DTS. Serverul convertește doar sunetul și lasă imaginea neschimbată. Cu ServiceApp și exteplayer3, conversia o face receiverul."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Găsit în rețeaua de acasă: %s"
 
 msgid "Framerate:"
 msgstr "Cadre/s:"
@@ -862,9 +993,11 @@ msgstr "H.264 funcționează peste tot. HEVC/H.265 înjumătățește rata de bi
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (experimental)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "Eroare de redirecționare HTTP: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "Eroare de răspuns HTTP: %s"
 
@@ -873,6 +1006,9 @@ msgstr "Ascunde versurile"
 
 msgid "Home Users"
 msgstr "Utilizatori Home"
+
+msgid "How do you want to sign in?"
+msgstr "Cum doriți să vă autentificați?"
 
 msgid "IP"
 msgstr "IP"
@@ -892,8 +1028,8 @@ msgstr "Imagine"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "În liste apar doar ora și data, pentru celelalte trebuie să fie redat un titlu."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "În meniul unui server: ce ați început și ce este nou. Pentru meniurile din stânga și pentru skinurile Carousel și Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "În meniul unui server: ce ați început și ce este nou. Pentru toate stilurile de meniu; la „ca în skin” doar dacă skinul are loc pentru aceasta."
 
 msgid "Info:"
 msgstr "Info:"
@@ -913,8 +1049,15 @@ msgstr "Instalează din feed"
 msgid "Install it from the feed now?"
 msgstr "Îl instalați acum din feed?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Instalați pachetul %s din feed."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "În locul parolei. Numele de utilizator arată ale cui marcaje de văzut sunt valabile."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Interfață, redare, dosare și tot ce este valabil pentru toate serverele."
 
 msgid "Interview"
 msgstr "Interviu"
@@ -922,14 +1065,27 @@ msgstr "Interviu"
 msgid "Invalid Location"
 msgstr "Locație nevalidă"
 
+msgid "Is being checked ..."
+msgstr "Se verifică ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Este ales ca player, dar nu este instalat. Instalați pachetul %s din feed sau alegeți alt player în setări."
 
 msgid "It is not on the watchlist any more."
 msgstr "Nu mai este în lista de urmărit."
 
+msgid "It is not one of the favourites any more."
+msgstr "Nu mai este printre favorite."
+
 msgid "It is on the watchlist now."
 msgstr "Acum este în lista de urmărit."
+
+msgid "It is one of the favourites now."
+msgstr "Acum este printre favorite."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Păstrează listele unui server Plex, pentru ceva mai multă viteză."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Tastele 0 - 9: următoarea intrare cu această literă"
@@ -958,9 +1114,6 @@ msgstr "Listele bibliotecilor"
 msgid "Live TV"
 msgstr "TV live"
 
-msgid "Load the pictures and details of this title"
-msgstr "Încarcă imaginile și detaliile acestui titlu"
-
 msgid "Loading..."
 msgstr "Se încarcă..."
 
@@ -973,11 +1126,20 @@ msgstr "MENU: copiază intrarea"
 msgid "Main Menu"
 msgstr "Meniu principal"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Meniul principal și meniul serverului, în locul modului în care le arată skinul."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Creați fundaluri video scurte, animate, din fundalurile salvate. Mai întâi, sincronizarea media din meniul unui server încarcă fundalurile."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Asocierea a fost adăugată.\n\nCale pe server: %s\nCale locală: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Asocierea a fost adăugată.\n"
+"\n"
+"Cale pe server: %s\n"
+"Cale locală: %s"
 
 msgid "Mappings"
 msgstr "Asocieri"
@@ -1033,6 +1195,7 @@ msgstr "Filme"
 msgid "Music"
 msgstr "Muzică"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Evaluarea mea: %s"
 
@@ -1063,6 +1226,7 @@ msgstr "Pagina următoare"
 msgid "Next page or entry"
 msgstr "Pagina sau intrarea următoare"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Titlul următor în %d s: OK acum, EXIT nu"
 
@@ -1072,8 +1236,14 @@ msgstr "Lipsește tokenul de acces! Verificați conexiunea plex.tv și starea Pl
 msgid "No data in this section!"
 msgstr "Nu există date în această secțiune!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Nu s-au găsit materiale extra ...\n\nApăsați EXIT pentru a reveni."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Nu s-au găsit materiale extra ...\n"
+"\n"
+"Apăsați EXIT pentru a reveni."
 
 msgid "No rating"
 msgstr "Fără evaluare"
@@ -1081,6 +1251,11 @@ msgstr "Fără evaluare"
 msgid "No server answered the search."
 msgstr "Niciun server nu a răspuns la căutare."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Niciun server nu răspunde la %s. Verificați adresa și portul în aceste setări."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Nu s-au găsit subtitrări: %s"
 
@@ -1111,6 +1286,12 @@ msgstr "OK: sari peste genericul final"
 msgid "OK: skip the intro"
 msgstr "OK: sari peste intro"
 
+msgid "Offline."
+msgstr "Offline."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Offline. OK poate porni serverul cu Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1123,17 +1304,41 @@ msgstr "Lista de pluginuri, extensiile sau meniul principal: una dintre ele răm
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Lista de pluginuri, extensiile sau meniul principal: una dintre ele trebuie să rămână activată, altfel DreamPlex nu ar mai putea fi deschis."
 
+msgid "Online, please sign in."
+msgstr "Online, autentificați-vă."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Online, autentificat ca %s."
+
+msgid "Online."
+msgstr "Online."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Spațiu liber: doar %s. Ștergeți imaginile salvate sau alegeți alt dosar."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Doar dacă serverul l-a găsit, pentru aceasta este nevoie de Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Doar dacă serverul l-a găsit. Un server Plex are nevoie pentru aceasta de Plex Pass."
 
 msgid "Open"
 msgstr "Deschide"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Deschideți Jellyfin pe telefon sau PC, alegeți Quick Connect în meniul utilizatorului și introduceți acest cod:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Deschideți emby.media/pin pe telefon sau PC, autentificați-vă cu contul Emby Connect și introduceți acest cod:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Deschideți plex.tv/link pe telefon sau PC, autentificați-vă și introduceți acest cod:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Deschideți adresa de jos pe telefon sau PC în rețeaua de acasă și introduceți acest cod:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Deschideți bibliotecile acestui server %s."
 
 msgid "Open the selected entry"
 msgstr "Deschide intrarea selectată"
@@ -1161,6 +1366,9 @@ msgstr "Pagini:"
 
 msgid "Partly watched"
 msgstr "Văzut parțial"
+
+msgid "Password"
+msgstr "Parolă"
 
 msgid "Path Settings"
 msgstr "Setări dosare"
@@ -1225,17 +1433,12 @@ msgstr "Introduceți PIN-ul!"
 msgid "Please enter your search string: "
 msgstr "Introduceți textul căutat: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Rulați mai întâi sincronizarea media din meniul unui server. Aceasta încarcă imaginile la mărimea necesară, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Setări Plex"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Serverul Plex pare să fie offline. Verificați setările sau conexiunea!\n Reîncercați?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Serverul Plex pare să fie offline. Îl porniți prin Wake on LAN?\n\nRețineți:\nDacă alegeți Da, se așteaptă pornirea serverului timp de %s sec, conform setărilor."
+msgid "Plex channels"
+msgstr "Canale Plex"
 
 msgid "Port / e-mail"
 msgstr "Port / e-mail"
@@ -1261,14 +1464,20 @@ msgstr "Pagina sau intrarea anterioară"
 msgid "Problem"
 msgstr "Problemă"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Probleme: %d. OK arată ce este de făcut, tasta verde instalează ce lipsește."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Probleme: %d. OK arată ce este de făcut."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "Proces abandonat.\nApăsați EXIT pentru a închide."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Proces abandonat.\n"
+"Apăsați EXIT pentru a închide."
 
 msgid "Programs for backdrop videos"
 msgstr "Programe pentru fundaluri video"
@@ -1278,6 +1487,9 @@ msgstr "Pagina proiectului și ajutor"
 
 msgid "Python library for pictures"
 msgstr "Bibliotecă Python pentru imagini"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect este dezactivat pe server."
 
 msgid "Random"
 msgstr "Aleatoriu"
@@ -1342,6 +1554,7 @@ msgstr "Redenumește automat numefișier.eng.srt în numefișier.srt, pentru ca 
 msgid "Resolution:"
 msgstr "Rezoluție:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Reia de la %s"
 
@@ -1353,9 +1566,6 @@ msgstr "Aceleași rate de biți ca la H.264, dar o imagine mai mare la fiecare t
 
 msgid "Save"
 msgstr "Salvează"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Salvează în cache răspunsurile serverului Plex, pentru ceva mai multă viteză."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Scanați codul QR cu telefonul sau deschideți plex.tv/link, autentificați-vă și introduceți acest cod:"
@@ -1402,6 +1612,7 @@ msgstr "Caută subtitrări online"
 msgid "Search..."
 msgstr "Caută..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Se caută pe YouTube: %s"
 
@@ -1420,11 +1631,11 @@ msgstr "Văzute:"
 msgid "Select media to play"
 msgstr "Selectați media de redat"
 
-msgid "Select plex folder"
-msgstr "Selectați dosarul Plex"
-
 msgid "Select server"
 msgstr "Selectați serverul"
+
+msgid "Select the folder of the server"
+msgstr "Selectați dosarul serverului"
 
 msgid "Select your type how the box is reachable."
 msgstr "Selectați modul în care poate fi accesat serverul."
@@ -1434,9 +1645,6 @@ msgstr "Seriale"
 
 msgid "Server"
 msgstr "Server"
-
-msgid "Server %s"
-msgstr "Server %s"
 
 msgid "Server Config"
 msgstr "Configurare server"
@@ -1459,8 +1667,17 @@ msgstr "Setări server"
 msgid "Server Syncer"
 msgstr "Sincronizare server"
 
+msgid "Servers and Libraries"
+msgstr "Servere și biblioteci"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Servere, setări, fundaluri video, imagini salvate și verificarea sistemului."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp este folosit doar după repornirea interfeței. O reporniți acum?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Configurați primul server: Plex, Jellyfin sau Emby."
 
 msgid "Settings"
 msgstr "Setări"
@@ -1495,9 +1712,21 @@ msgstr "Arată titlul selectat și ce se redă, pe afișaje mari împreună cu p
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Apar când un film a fost redat până la sfârșit și nu urmează alt titlu."
 
+msgid "Sign in"
+msgstr "Autentificare"
+
 msgid "Sign in to plex.tv"
 msgstr "Autentificare la plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Autentificare: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Autentificat ca %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Autentificat la plex.tv ca %s."
 
@@ -1555,11 +1784,8 @@ msgstr "Pornește cu modul filtru în orice listă media."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Pornește după acest timp fără apăsarea unei taste, prima tastă îl oprește. Nu în timpul redării."
 
-msgid "State"
-msgstr "Stare"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Oprește TV live. Necesar pentru coloana sonoră și fundalurile video."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Oprește TV live. Coloana sonoră a serialelor (setările listelor) are nevoie de aceasta."
 
 msgid "Storage"
 msgstr "Stocare"
@@ -1573,8 +1799,14 @@ msgstr "Stream"
 msgid "Studio:"
 msgstr "Studio:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Funcții subtitrare\n\nRețineți că schimbarea subtitrărilor aici are efect doar dacă folosiți redarea locală directă sau transcodarea!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Funcții subtitrare\n"
+"\n"
+"Rețineți că schimbarea subtitrărilor aici are efect doar dacă folosiți redarea locală directă sau transcodarea!"
 
 msgid "Subtitle Settings"
 msgstr "Setări subtitrare"
@@ -1582,6 +1814,7 @@ msgstr "Setări subtitrare"
 msgid "Subtitles"
 msgstr "Subtitrări"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Subtitrări găsite: %s"
 
@@ -1609,8 +1842,12 @@ msgstr "Sincronizare media"
 msgid "Sync Settings"
 msgstr "Setări sincronizare"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Sincronizarea sau crearea fundalurilor video este încă în curs!\nContinuați în fundal?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Sincronizarea sau crearea fundalurilor video este încă în curs!\n"
+"Continuați în fundal?"
 
 msgid "Sync this content."
 msgstr "Sincronizează acest conținut."
@@ -1642,14 +1879,35 @@ msgstr "Fila din dreapta"
 msgid "Target: "
 msgstr "Destinație: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "Skinul DreamPlex '%s' nu poate fi folosit, în locul lui se afișează skinul implicit."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Interfața trebuie repornită pentru aceste setări:\n\n%s\n\nO reporniți acum?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Interfața trebuie repornită pentru aceste setări:\n"
+"\n"
+"%s\n"
+"\n"
+"O reporniți acum?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "Răspunsul de la plex.tv nu poate fi citit:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Răspunsul nu este de la %s. Verificați adresa și tipul serverului."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Răspunsul de la plex.tv nu poate fi citit:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Aplicația a trimis un titlu de pe un server care nu se află în setările DreamPlex."
@@ -1663,18 +1921,37 @@ msgstr "Bannerul omite bibliotecile excluse din ecranul principal în setările 
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Ceasul receiverului este greșit, de aceea conexiunile securizate eșuează. Comutați pe un canal cu semnal orar sau configurați un server de timp."
 
+msgid "The code is wrong."
+msgstr "Codul este greșit."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Fișierul de la ultima pornire este unul dintre ele. Se numește dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Fișierul nu a fost găsit pe unitățile de rețea ale receiverului:\n\n%s\nVerificați asocierile acestui server. Titlul este redat acum ca stream."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Fișierul nu a fost găsit pe unitățile de rețea ale receiverului:\n"
+"\n"
+"%s\n"
+"Verificați asocierile acestui server. Titlul este redat acum ca stream."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Fișierul nu a fost găsit pe receiver.\n\nVerificați dacă unitatea de rețea este montată."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Fișierul nu a fost găsit pe receiver.\n"
+"\n"
+"Verificați dacă unitatea de rețea este montată."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Fundalul preia culorile găsite de server în imaginea titlului."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "Tokenul local al %s este salvat."
 
@@ -1683,6 +1960,10 @@ msgstr "Tasta MENU ascunde acolo biblioteci și le schimbă ordinea. Aceasta nu 
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Noul skin va fi folosit la următoarea deschidere a pluginului."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "Cu %s (albastru) parola nu este necesară."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "PIN-ul a fost greșit! Schimbarea utilizatorului este anulată."
@@ -1696,23 +1977,73 @@ msgstr "Serverul răspunde, dar refuză accesul. Deschideți setările lui și a
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Serverul nu răspunde. Este pornit? Adresa și portul sunt corecte?"
 
+msgid "The server does not take the API key."
+msgstr "Serverul nu acceptă cheia API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Serverul nu acceptă numele sau parola utilizatorului."
+
 msgid "The server has not got the subtitles."
 msgstr "Serverul nu a primit subtitrările."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Serverul nu cunoaște niciun utilizator cu numele %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Serverul pare să fie offline. Verificați setările lui și conexiunea!\n"
+"\n"
+"Reîncercați?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Serverul pare să fie offline. Îl porniți cu Wake on LAN?\n"
+"\n"
+"Notă:\n"
+"Dacă alegeți da, se așteaptă %s secunde pornirea serverului, conform setărilor."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Subtitrările sunt disponibile și alese pentru acest titlu."
 
+msgid "The user name is missing."
+msgstr "Lipsește numele de utilizator."
+
 msgid "The user was not found!"
 msgstr "Utilizatorul nu a fost găsit!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Videoclipul nu poate fi afișat: pachetul gstreamer1.0-plugin-dvbmediasink lipsește de pe acest receiver.\nInstalați-l din feed și reporniți interfața."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Videoclipul nu poate fi afișat: pachetul gstreamer1.0-plugin-dvbmediasink lipsește de pe acest receiver.\n"
+"Instalați-l din feed și reporniți interfața."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Videoclipurile nu pot fi create, lipsesc aceste programe: %s\n\nSistem > Verificare sistem instalează pachetul %s.\nApăsați EXIT pentru a închide."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videoclipurile nu pot fi create, lipsesc aceste programe: %s\n"
+"\n"
+"Sistem > Verificare sistem instalează pachetul %s.\n"
+"Apăsați EXIT pentru a închide."
 
 msgid "Then it stands still."
 msgstr "Apoi rămâne pe loc."
+
+msgid "There are no favourites yet."
+msgstr "Nu există încă favorite."
 
 msgid "There are no lyrics for this song."
 msgstr "Nu există versuri pentru această piesă."
@@ -1735,26 +2066,54 @@ msgstr "Nu este nimic de șters."
 msgid "They cannot be searched without it."
 msgstr "Fără acesta, căutarea nu este posibilă."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Acest receiver nu poate decoda stream-uri %s!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Acest fișier nu poate fi citit:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Acest fișier nu poate fi citit:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Acest fișier a fost redat parțial.\n\nReluați redarea?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Acest fișier a fost redat parțial.\n"
+"\n"
+"Reluați redarea?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Încarcă imaginile tuturor titlurilor de pe serverul ales, inclusiv fundalurile în %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Această asociere există deja.\n\nCale pe server: %s\nCale locală: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Această asociere există deja.\n"
+"\n"
+"Cale pe server: %s\n"
+"Cale locală: %s"
+
+msgid "This page is no longer valid."
+msgstr "Această pagină nu mai este valabilă."
 
 msgid "This picture cannot be shown."
 msgstr "Această imagine nu poate fi afișată."
 
 msgid "This player can not do that."
 msgstr "Acest player nu poate face asta."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Acest server nu este asociat cu contul dvs. Emby Connect. Asocierea se face pe server, în setările utilizatorului."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Acest titlu este în lista de urmărit, dar nu pe acest server."
@@ -1765,6 +2124,9 @@ msgstr "Ora"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Stabilește dacă acest server apare în listă."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Prea multe coduri greșite. Tasta verde creează unul nou."
+
 msgid "Total:"
 msgstr "Total:"
 
@@ -1774,6 +2136,7 @@ msgstr "Trailer"
 msgid "Trailers of YouTube"
 msgstr "Trailere de pe YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "Trailerele de pe YouTube necesită pachetul %s. Verificarea sistemului îl instalează din feed."
 
@@ -1783,11 +2146,21 @@ msgstr "Transcodat"
 msgid "Tv Shows"
 msgstr "Seriale"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Nu se poate realiza conexiunea la %s\nMotiv: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Nu se poate realiza conexiunea la %s\n"
+"Motiv: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Serverul nu a fost găsit: %s\nVerificați dacă numele este corect"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Serverul nu a fost găsit: %s\n"
+"Verificați dacă numele este corect"
 
 msgid "Unseen:"
 msgstr "Nevăzute:"
@@ -1801,8 +2174,8 @@ msgstr "Folosiți utilizatori Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Se cere PIN-ul la revenirea la utilizatorul plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Folosiți dacă aveți videoclipuri m1v ca fundaluri"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Folosiți dacă aveți videoclipuri m1v ca fundaluri. Coloana sonoră a serialelor, derularea rapidă și TV live în liste sunt atunci oprite."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Folosiți dacă serverul Plex este securizat în setări."
@@ -1816,24 +2189,33 @@ msgstr "Arată pluginul direct în meniul principal."
 msgid "User Interface Settings"
 msgstr "Setări interfață"
 
+msgid "User name"
+msgstr "Nume utilizator"
+
 msgid "Version"
 msgstr "Versiune"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Versiune, autori și detalii despre receiver și servere."
 
 msgid "Video Codec:"
 msgstr "Codec video:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Vizualizare '%s'"
 
 msgid "View Settings"
 msgstr "Setări vizualizare"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Se așteaptă plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Se așteaptă %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Setări Wake on LAN"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Wake on LAN are nevoie de adresa MAC a serverului, aceasta nu este una: %s"
 
@@ -1858,14 +2240,29 @@ msgstr "Ce se întâmplă cu un titlu care nu încape."
 msgid "What stands beside this colour"
 msgstr "Ce se află lângă această culoare"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Ce arată tasta video pentru un titlu: trailerele serverului (necesită Plex Pass) sau o căutare pe YouTube (necesită pachetul yt-dlp, instalat de verificarea sistemului)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Ce arată tasta video pentru un titlu: trailerele de pe server (Plex are nevoie de Plex Pass) sau o căutare pe YouTube (necesită pachetul yt-dlp, verificarea sistemului îl instalează)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "La deschiderea unui server: cele mai noi 50 de filme și seriale din fiecare bibliotecă, cel mult o dată pe oră."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Unde se află imaginea și cât loc primește."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Ce tip de server doriți să adăugați?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Cu un cod la plex.tv/link (recomandat)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Cu culorile, imaginile și fontul skinului. Toate în afară de „ca în skin” arată imaginea TV."
+
+msgid "With the name and the password from these settings"
+msgstr "Cu numele și parola din aceste setări"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Cu calea, dacă există, de ex. serverul.meu.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Fără TV live în spatele meniurilor, ecranul devine mereu negru."
@@ -1882,17 +2279,31 @@ msgstr "X-Plex-Token pentru autentificarea la acest server. Are prioritate faț�
 msgid "Year:"
 msgstr "An:"
 
+msgid "You can close this page."
+msgstr "Puteți închide această pagină."
+
 msgid "YouTube does not answer."
 msgstr "YouTube nu răspunde."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Receiverul nu poate decoda acest stream video!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Receiverul nu poate decoda acest stream video!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "ca în skin"
 
 msgid "ask"
 msgstr "întreabă"
 
 msgid "automatically"
 msgstr "automat"
+
+msgid "bar"
+msgstr "bară"
 
 msgid "beside the title"
 msgstr "lângă titlu"
@@ -1972,11 +2383,23 @@ msgstr "lasă-l să deruleze"
 msgid "like the bar"
 msgstr "ca bara"
 
+msgid "list in the middle"
+msgstr "listă la mijloc"
+
+msgid "list on the left"
+msgstr "listă la stânga"
+
+msgid "list on the right"
+msgstr "listă la dreapta"
+
 msgid "local network"
 msgstr "rețea locală"
 
 msgid "magenta"
 msgstr "magenta"
+
+msgid "middle, scrolls through"
+msgstr "mijloc, derulează"
 
 msgid "no"
 msgstr "nu"
@@ -2020,6 +2443,10 @@ msgstr "portocaliu"
 msgid "page by page"
 msgstr "pagină cu pagină"
 
+msgid "phone or PC"
+msgstr "telefon sau PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "mod redare '%s'"
 
@@ -2028,9 +2455,6 @@ msgstr "redare 'toate'"
 
 msgid "playmode 'single'"
 msgstr "redare 'unul'"
-
-msgid "plex client for enigma2"
-msgstr "client Plex pentru enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"

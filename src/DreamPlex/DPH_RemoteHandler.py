@@ -142,7 +142,7 @@ class RemoteHandler(BaseHTTPRequestHandler):
 		data = None
 		reason = _("The app has sent a title of a server that is not in the settings of DreamPlex.")
 		for serverConfig in config.plugins.dreamplex.Entries:
-			if data is None and machineIdentifier in serverConfig.machineIdentifier.value:
+			if data is None and serverConfig.serverKind.value == "plex" and machineIdentifier in serverConfig.machineIdentifier.value:
 				data, reason = self.readTitle(serverConfig, params)
 
 		if data is not None:

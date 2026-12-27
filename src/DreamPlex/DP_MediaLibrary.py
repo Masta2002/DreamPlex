@@ -1,0 +1,675 @@
+"""
+DreamPlex Plugin by DonDavici, 2012
+and jbleyel 2021
+
+Original -> https://github.com/oe-alliance/DreamPlex
+Fork -> https://github.com/oe-alliance/DreamPlex
+
+special thx to hippojay for his great work in plexbmc
+which was the the base for this lib :-)
+
+DreamPlex Plugin is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+
+DreamPlex Plugin is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+"""
+from collections import Counter
+from filecmp import cmp
+from glob import escape, glob
+from http.client import HTTPConnection, HTTPSConnection
+from ntpath import split as splitWindowsPath
+from os.path import isfile, join, splitext
+from posixpath import split as splitPosixPath
+from shutil import copyfile
+from socket import gaierror
+from time import monotonic
+from unicodedata import normalize
+from urllib.parse import unquote, urljoin
+
+from Components.config import config
+
+from . import _
+from .DP_MenuEntries import Plugin
+from .DP_Players import players
+from .DPH_Common import boxSupportsHdr, getIpText, getMilliseconds, getSslContext, getUUID, getXmlContent, newPlaybackId, printError, printl2 as printl
+from .DPH_Relay import relays
+
+CONNECT_TIMEOUT = 15
+ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
+
+
+class MediaLibrary:
+	"""
+	What is the same for the library of every kind of server: its settings, the
+	requests over http, where a file is mounted, and what the player is told.
+	PlexLibrary and MediaBrowserLibrary add what differs. The screens know
+	only the methods, not the kind.
+	"""
+	DRAWS_TEXT_SUBTITLES = True  # the server draws them into a film that it converts
+
+	# type of a library: name of the filter, plugin and row of the menu that it opens with
+	SECTION_KINDS = {
+		"movie": ("movies", "movies", Plugin.MENU_MOVIES, "movieEntry"),
+		"show": ("tvshow", "tvshows", Plugin.MENU_TVSHOWS, "showEntry"),
+		"episode": ("tvshow", "tvshows", Plugin.MENU_TVSHOWS, "showEntry"),
+		"artist": ("music", "music", Plugin.MENU_MUSIC, "musicEntry"),
+	}
+
+	g_playSessionID = None
+	g_host = ""
+	g_currentServer = None
+	wantedPlayer = None
+	g_tracks = {}  # number of the version: its tracks
+	g_forcedSubtitles = {}  # number of the version: the forced subtitles inside it
+	g_stream = "0"  # 0 = linux local mount override, 1 = Selecting stream
+	g_transcode = "true"
+	g_error = False
+	lastResponse = None
+	lastError = None
+	g_setSubtitleById_None = False
+
+	def __init__(self, serverConfig):
+		self.g_serverConfig = serverConfig
+
+		# version (mediaIndex) chosen in the playback dialog, so that the
+		# server converts the right file
+		self.g_selectedMediaIndex = None
+
+		self.g_useFilterSections = config.plugins.dreamplex.showFilter.value
+		self.g_sessionID = getUUID()
+
+		self.serverConfig_Name = str(serverConfig.name.value)
+		self.serverConfig_connectionType = str(serverConfig.connectionType.value)
+		self.http = "https" if serverConfig.secureConnection.value else "http"
+		self.serverConfig_port = str(serverConfig.port.value)
+		self.serverConfig_playbackType = serverConfig.playbackType.value
+
+		self.setPlaybackType(self.serverConfig_playbackType)
+
+		printl(f"using this serverName: {self.serverConfig_Name}", self, "I")
+		printl(f"using this connectionType: {self.serverConfig_connectionType}", self, "I")
+
+		if self.serverConfig_connectionType == "0":  # IP
+			self.g_host = getIpText(serverConfig.ip.value)
+		elif self.serverConfig_connectionType == "1":  # DNS
+			# as it is: looking it up can take seconds, and this is the main loop
+			self.g_host = str(serverConfig.dns.value).strip()
+
+	def setWantedPlayer(self, number):
+		"""@param number: the player chosen for this title, None for the one of the settings"""
+		self.wantedPlayer = number
+
+	def setPlaybackType(self, myType):
+		if myType == "0":  # STREAMED
+			self.g_stream = "1"
+			self.g_transcode = "false"
+
+		elif myType == "1":  # TRANSCODED
+			self.g_stream = "1"
+			self.g_transcode = "true"
+
+		elif myType == "2":  # DIRECT LOCAL
+			self.g_stream = "0"
+			self.g_transcode = "false"
+
+		else:
+			# not a mode: "default", from a caller that never chose one. That
+			# is the mode this server is configured with - not the one the
+			# previous title left behind in this shared object, and not a
+			# silent drop to streamed for a server set to transcoded
+			configured = str(self.serverConfig_playbackType)
+			if configured in ("0", "1", "2"):
+				self.setPlaybackType(configured)
+
+	def joinPaths(self, sectionpaths):
+		"""@return: the folders of the libraries, sorted, for the network drives"""
+		sectionpaths = [x.rstrip("/\\") + self.getPathSeparator(x) for x in sectionpaths]
+
+		# one folder that holds several of them stands for these
+		parents = []
+		for path in sectionpaths:
+			separator = self.getPathSeparator(path)
+			parent = (splitWindowsPath if separator == "\\" else splitPosixPath)(path[:-1])[0]
+			parents.append(parent if parent.endswith(separator) else parent + separator)
+		shared = [parent for parent, count in Counter(parents).items() if count > 1]
+		sectionpaths = sorted(shared + [path for path in sectionpaths if not path.startswith(tuple(shared))])
+
+		printl(f"getServerSectionPaths_Filter: {sectionpaths}", self, "D")
+		return sectionpaths
+
+	def getPathSeparator(self, path):
+		return "\\" if "\\" in path else "/"
+
+	def getSectionTypes(self):
+		"""@return: the menu of the server if it is by kinds of media, not by libraries"""
+		fullList = [(name, menu, entryType, {}) for name, menu, entryType in (
+			(_("Movies"), Plugin.MENU_MOVIES, "movieEntry"),
+			(_("Tv Shows"), Plugin.MENU_TVSHOWS, "showEntry"),
+			(_("Music"), Plugin.MENU_MUSIC, "musicEntry"),
+			(_("Pictures"), Plugin.MENU_PICTURES, "pictureEntry")
+		)]
+		if self.isAddressKnown():
+			fullList += self.getMenuOfServer(self.g_currentServer)
+
+		printl(f"mainMenuList: {fullList}", self, "D")
+		return fullList
+
+	def getNameOfAll(self, sectionType):
+		return {"show": _("All Shows"), "episode": _("All Shows"), "artist": _("All Artists")}.get(sectionType, _("All Movies"))
+
+	def getContentUrl(self, address, path):
+		contentUrl = f"{self.http}://{address}{path}"
+
+		printl(f"contentUrl = {contentUrl}", self, "D")
+		return contentUrl
+
+	def getLastResponse(self):
+		return self.lastResponse
+
+	def doRequest(self, url, myType="GET", extraHeaders=None, body=None):
+		"""@return: the answer, False if there is none. Then lastError tells why"""
+		self.prepareRequest()
+		return self.request(url, myType, extraHeaders, body)[1]
+
+	def prepareRequest(self):
+		"""Before each request, off the main loop."""
+
+	def setCapability(self):
+		"""Before a title is played: what the server is told if it has to convert."""
+
+	def getRequestHeaders(self, server):
+		"""@param server: the one that is asked, no other gets its token"""
+		return {}
+
+	def request(self, url, myType="GET", extraHeaders=None, body=None, timeout=ANSWER_TIMEOUT):
+		"""@return: status or None, and the answer or False"""
+		printl(f"url: {url}", self, "D")
+
+		currentUrl = relays.getUrl(url if "://" in url else f"{self.http}://{url}")
+		extraHeaders = extraHeaders or {}
+		redirectsLeft = 3
+		server = tokenOwner = self.getServerFromURL(currentUrl)
+
+		try:
+			while True:
+				begin, outcome = monotonic(), "no answer"
+				if currentUrl.startswith("https"):
+					conn = HTTPSConnection(server, timeout=CONNECT_TIMEOUT, context=getSslContext(server))
+				else:
+					conn = HTTPConnection(server, timeout=CONNECT_TIMEOUT)
+
+				try:
+					conn.connect()
+					conn.sock.settimeout(timeout)
+
+					# of this request only: several threads ask at the same time
+					headers = {**self.getRequestHeaders(tokenOwner), **extraHeaders}
+					conn.request(myType, self.getUrlPathFormURL(currentUrl), body=body, headers=headers)
+
+					data = conn.getresponse()
+					status = int(data.status)
+					outcome = f"status {status}"
+
+					if status in (301, 302, 303, 307, 308):
+						location = data.getheader("Location")
+						printl(f"status {status}, following Location: {location}", self, "I")
+
+						if not location or redirectsLeft <= 0:
+							self.lastError = _("HTTP redirect error: %s") % f"{status} {currentUrl}"
+							printl(self.lastError, self, "D")
+
+							return status, False
+
+						redirectsLeft -= 1
+						# Location may be absolute or relative
+						currentUrl = urljoin(currentUrl, location)
+						server = self.getServerFromURL(currentUrl)
+						if self.getHostOfServer(server) != self.getHostOfServer(tokenOwner):
+							# the token of the account is for the one that was asked
+							tokenOwner = server
+							extraHeaders = {x: y for x, y in extraHeaders.items() if x != "X-Plex-Token"}
+
+						if status == 303:
+							myType, body = "GET", None
+
+					elif status >= 400:
+						self.lastError = _("HTTP response error: %s") % f"{status} {data.reason}"
+						printl(self.lastError, self, "D")
+
+						return status, False
+
+					else:
+						answer = data.read()
+						outcome += f", {len(answer)} bytes"
+						return status, answer
+
+				finally:
+					conn.close()
+					printl(f"{outcome} after {getMilliseconds(begin)}: {currentUrl.partition('?')[0]}", self, "D")
+
+		except gaierror:
+			self.lastError = _("Unable to look up host: %s\nCheck host name is correct") % server
+
+		except Exception as ex:
+			self.lastError = _("Unable to connect to %s\nReason: %s") % (server, ex)
+			if not isinstance(ex, OSError):
+				printError(ex, self)
+
+		printl(self.lastError, self, "D")
+		return None, False
+
+	def mediaType(self, partData, server):
+		"""
+		Not on the main loop: files are looked for on the mounts of the network.
+
+		@param partData: "key" and "file" of the version to play
+		@return: its address, a file if the receiver has it mounted
+		"""
+		myFile = partData["file"] or ""
+		self.fallback = False
+		self.locations = ""
+
+		# a new media starts here, and the transcode this may kick off has
+		# to be filed under the same session as the playback itself
+		self.g_playSessionID = newPlaybackId()
+		printl(f"playback session: {self.g_playSessionID}", self, "D")
+
+		printl(f"physical file location: {myFile}", self, "I")
+		if myFile.startswith("\\\\"):
+			myType = "UNC"
+		elif myFile.startswith(("/", "\\")):
+			myType = "unixfile"
+		elif myFile[1:3] in (":\\", ":/"):
+			myType = "winfile"
+		else:
+			myType = "notsure"
+		printl(f"file type: {myType}", self, "I")
+
+		self.currentFile = myFile
+		self.currentType = myType
+
+		if self.g_stream == "0":  # the file itself, where the receiver has it mounted
+			localFile = self.findLocalFile() if myType != "notsure" else None
+			if localFile is not None:
+				return localFile
+
+			self.fallback = True
+			printl("the file is not at the provided locations, switching to streamed mode", self, "I")
+
+			self.g_stream = "1"
+
+		return self.getContentUrl(server, partData["key"])
+
+	def findLocalFile(self):
+		"""@return: None if no mapping of this server leads to the file"""
+		tree = getXmlContent(join(config.plugins.dreamplex.configfolderpath.value, "mountMappings"))
+		serverId = str(self.g_serverConfig.id.value)
+
+		for server in tree.findall("server") if tree is not None else ():
+			for mapping in server.findall("mapping") if server.get("id") == serverId else ():
+				remotePathPart, localPathPart = mapping.get("remotePathPart"), mapping.get("localPathPart")
+				printl(f"mapping {mapping.get('id')}: {remotePathPart} -> {localPathPart}", self, "D")
+
+				localFile = self.checkFileLocation(remotePathPart, localPathPart)
+				if localFile:
+					return localFile
+		return None
+
+	def checkFileLocation(self, remotePathPart, localPathPart):
+		"""The file of the server at the place where the receiver has it mounted."""
+
+		remoteFile = self.currentFile
+		if self.currentType in ("winfile", "UNC"):
+			# whatever kind of slashes was typed in
+			remoteFile, remotePathPart = remoteFile.replace("\\", "/"), remotePathPart.replace("\\", "/")
+
+		result = False
+		if remotePathPart and remotePathPart in remoteFile:
+			localFile = remoteFile.replace(remotePathPart, localPathPart, 1)
+			while "//" in localFile:
+				localFile = localFile.replace("//", "/")
+
+			# a Mac spells an umlaut with two characters, the others with one
+			for candidate in (localFile, unquote(localFile), normalize("NFC", localFile), normalize("NFD", localFile)):
+				if isfile(candidate):
+					printl("Local file found, will use this", self, "I")
+					result = f"file:{candidate}"
+					break
+			else:
+				self.locations += f"{localFile}\n"
+
+		return result
+
+	def getNameOfExtra(self, kind):
+		return {
+			"trailer": _("Trailer"),
+			"behindTheScenes": _("Behind the scenes"),
+			"deletedScene": _("Deleted scene"),
+			"featurette": _("Featurette"),
+			"interview": _("Interview"),
+			"sceneOrSample": _("Scene"),
+			"short": _("Short film")
+		}.get(kind)
+
+	def getSelectedEmbeddedSubtitleData(self):
+		"""@return: the forced subtitles inside the chosen version, or None"""
+		return self.g_forcedSubtitles.get(self.g_selectedMediaIndex or 0)
+
+	def setSelectedVersion(self, mediaIndex):
+		printl(f"selected version mediaIndex: {mediaIndex}", self, "D")
+		self.g_selectedMediaIndex = mediaIndex
+
+	def getMediaOptionsToPlay(self, myId, vids, myType="Video", loadExtraData=False):
+		"""@return: number of versions, the versions, address of the server"""
+		self.g_selectedMediaIndex = None  # a new item starts unselected
+
+		self.setCapability()
+		self.server = self.getServerFromURL(vids)
+		self.streams = self.getAudioSubtitlesMedia(self.server, myId, myType, loadExtraData)
+
+		parts = self.streams["parts"]
+		if not loadExtraData and len(parts) > 1:
+			ranges = [x[8] for x in parts]
+			if any(ranges) and not all(ranges) and not boxSupportsHdr():
+				# a box without HDR cannot show an HDR version right (black,
+				# when the server does not tone-map), and the dialog opens on
+				# the first entry: SDR first. The choice still travels by each
+				# version's own mediaIndex ([7]), not by its place in this list
+				parts.sort(key=lambda x: bool(x[8]))
+
+		printl(f"versions: {len(parts)}", self, "D")
+
+		return len(parts), parts, self.server
+
+	def playLibraryMedia(self, myId, url, isExtraData=False):
+		printl(f"playLibraryMediaUrl: {url}, server: {self.server}", self, "D")
+
+		if url is None:
+			return None
+
+		# normally mediaType() already opened one for this media
+		if not self.g_playSessionID:
+			self.g_playSessionID = newPlaybackId()
+
+		soundOnly = subtitleFile = foundForcedSubs = False
+		serviceId, audioPosition = self.choosePlayer(isExtraData)
+		options = ""
+
+		if url.startswith("file:"):
+			printl("We are playing a local file", self, "D")
+			playurl = url.split(":", 1)[1]
+			if self.g_serverConfig.srtRenamingForDirectLocal.value:
+				foundForcedSubs = self.copySubtitleFile(playurl)
+
+		else:
+			if self.g_transcode == "true":
+				printl("We will be transcoding the stream", self, "I")
+				playurl = self.transcode(myId, url)
+				serviceId = self.getPlayerForConverted(serviceId)
+			else:
+				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
+				if soundOnly:
+					printl("The server converts the sound", self, "I")
+					playurl = self.transcode(myId, url, soundOnly=True)
+					serviceId = self.getPlayerForConverted(serviceId)
+				else:
+					printl("We will be playing raw stream", self, "I")
+					options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
+					playurl = self.appendTokenToUrl(url, self.server)
+			if not isExtraData and (self.g_transcode != "true" or not self.DRAWS_TEXT_SUBTITLES):
+				subtitleFile = self.getSelectedSubtitleFile()
+
+			playurl = self.appendSessionToUrl(playurl)
+			if subtitleFile:  # the last part, the players take all that follows for the file
+				playurl = f"{playurl}&suburi={subtitleFile}"
+
+		if url.startswith("file:"):
+			playbackType = "2"
+		else:
+			playbackType = "1" if soundOnly or self.g_transcode == "true" else "0"
+
+		playerData = {
+			"playUrl": playurl,
+			"serviceId": serviceId,
+			"options": options,
+			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
+			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
+			"hasSubtitleFile": bool(subtitleFile),
+			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
+			"server": self.server,
+			"id": myId,
+			"playSessionID": self.g_playSessionID,
+			"playbackType": playbackType,
+			"transcodingSession": self.g_playSessionID,
+			"videoData": self.streams["videoData"],
+			"usingExtForcedSubs": foundForcedSubs,
+			"universalTranscoder": soundOnly or self.g_serverConfig.universalTranscoder.value,
+		}
+
+		if not isExtraData:
+			playerData["fallback"] = self.fallback
+			playerData["locations"] = self.locations
+
+		printl(f"playerData: {playerData}", self, "D")
+
+		return playerData
+
+	def copySubtitleFile(self, path):
+		"""
+		The players take the subtitles "film.srt" next to "film.mkv": the ones of
+		the language in the settings get this name.
+		@return: whether these are forced ones
+		"""
+		if self.g_setSubtitleById_None:
+			printl("no subtitles wanted", self, "D")
+			return False
+
+		name = splitext(path)[0]
+		language = self.g_serverConfig.subtitlesLanguage.value
+		source = f"{name}.{language}.forced.srt"
+		isForced = isfile(source)
+		if not isForced:
+			source = f"{name}.{language}.srt"
+
+		target = f"{name}.srt"
+		try:
+			# one that is there but no copy of a language belongs to the user
+			if isfile(source) and (not isfile(target) or any(cmp(target, x, shallow=False) for x in glob(f"{escape(name)}.*.srt"))):
+				copyfile(source, target)
+		except OSError as e:  # a mount that is read only
+			printl(f"the subtitles cannot be copied: {e}", self, "W")
+		return isForced
+
+	def getLastErrorMessage(self):
+		# asked when nothing came: an answer without an error was an empty one
+		return self.lastError or _("No data in this section!")
+
+	def getUrlPathFormURL(self, url):
+		return f"/{url.split('://', 1)[-1].partition('/')[2]}"
+
+	def getServerFromURL(self, url):
+		"""@return: name or ip of the server and its port"""
+		return str(url).split("://", 1)[-1].split("/", 1)[0]
+
+	def getHostOfServer(self, server):
+		"""@return: name or ip without the port. 10-0-0-5.abc.plex.direct is the server at 10.0.0.5"""
+		host = server.rpartition(":")[0] or server
+		return host.partition(".")[0].replace("-", ".") if host.endswith(".plex.direct") else host
+
+	def appendToUrl(self, url, name, value):
+		if value and f"{name}=" not in url:
+			url = f"{url}{'&' if '?' in url else '?'}{name}={value}"
+		return url
+
+	def getServerName(self):
+		return self.serverConfig_Name
+
+	def isSoundToConvert(self):
+		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
+		return self.g_serverConfig.convertSound.value and players.isConvertible(self.getAudioCodec())
+
+	def getAudioCodec(self):
+		"""Of the chosen version."""
+		codecs = self.streams["audioCodecs"]
+		version = self.g_selectedMediaIndex or 0
+		return codecs[version] if version < len(codecs) else ""
+
+	def getTracks(self, streamType):
+		"""The tracks inside the chosen version of the file, "2" the sound, "3" the subtitles."""
+		return self.g_tracks.get(self.g_selectedMediaIndex or 0, {}).get(streamType, [])
+
+	def choosePlayer(self, isExtraData):
+		"""@return: number of the service, position of the sound track to start with"""
+		position = None if isExtraData else players.getAudioPosition(self.getTracks("2"))
+		codec = self.getAudioCodec()
+		if position is not None:
+			codec = self.getTracks("2")[position].get("codec") or codec
+		return players.getServiceId("" if isExtraData else codec, self.wantedPlayer), position
+
+	def getPlayerForConverted(self, serviceId):
+		"""@return: number of the service for a film that the server converts"""
+		return serviceId
+
+	def readSubtitles(self, stream):
+		return self.doRequest(f"{stream['key']}?encoding=utf-8")
+
+	def getSelectedSubtitleFile(self):
+		"""
+		Subtitles that are a file of their own on the server are not in the
+		stream: the player gets them next to it.
+
+		@return: the address of the local copy for the player, or None
+		"""
+		stream = self.streams["external"].get(self.g_selectedMediaIndex or 0, {})
+		extension = (stream.get("codec") or stream.get("format") or "").lower()
+		result = None
+		if stream.get("selected") == "1" and extension in ("srt", "ass", "ssa", "vtt"):
+			language = "".join(x for x in stream.get("languageCode", "") if x.isalpha()) or "und"
+			target = join(config.plugins.dreamplex.playerTempPath.value, f"dreamplex_subtitle.{language}.{extension}")
+			data = self.readSubtitles(stream)
+			if data:
+				try:
+					with open(target, "wb") as subtitleFile:
+						subtitleFile.write(data)
+					result = f"file://{target}"
+				except OSError as e:
+					printl(f"subtitles can not be saved: {e}", self, "W")
+		return result
+
+	def getFullListEntry(self, entryData, url, viewState=None):
+		if "ratingKey" in entryData:
+			contextMenu = self.buildContextMenu(url, entryData['ratingKey'], entryData['server'])
+		else:
+			contextMenu = None
+
+		# build url for content
+		nextUrl = f"{self.http}://{entryData['server']}{entryData.get('key', '')}"
+
+		title = entryData.get("title") or _("<unknown>")
+		if "viewedLeafCount" in entryData and "leafCount" in entryData and config.plugins.dreamplex.showUnSeenCounts.value:
+			title = f"{title} ({entryData['viewedLeafCount']}/{entryData['leafCount']})"
+
+		return title, entryData, contextMenu, viewState, nextUrl
+
+	def getViewStateForShowEntry(self, entryData):
+		# modern PMS omits the counters on some answers
+		if "viewedLeafCount" not in entryData or not int(entryData.get("leafCount") or 0):
+			return "unseen"
+
+		# lets add this for another filter
+		if int(entryData["viewedLeafCount"]) == int(entryData["leafCount"]):
+			viewState = "seen"
+
+		elif int(entryData["viewedLeafCount"]) > 0:
+			viewState = "started"
+
+		else:
+			viewState = "unseen"
+
+		return viewState
+
+	def getViewStatefromViewCount(self, entryData):
+		if int(entryData.get("viewCount") or 0) > 0:
+			viewState = "seen"
+
+		elif int(entryData.get("viewOffset") or 0) > 0:
+			viewState = "started"
+
+		else:
+			viewState = "unseen"
+
+		return viewState
+
+	def getServerConfig(self):
+		return self.g_serverConfig
+
+	def getUniversalTranscoderSettings(self):
+		"""@return: videoQuality, resolution, kbps"""
+		if self.getTranscodeVideoCodec() == "hevc":
+			return self.getHevcTranscoderSettings()
+
+		ladder = (
+			("30", "420x240", "320"),
+			("40", "576x320", "720"),
+			("60", "720x480", "1500"),
+			("60", "1024x768", "2000"),
+			("75", "1280x720", "3000"),
+			("100", "1280x720", "4000"),
+			("60", "1920x1080", "8000"),
+			("75", "1920x1080", "10000"),
+			("90", "1920x1080", "12000"),
+			("100", "1920x1080", "20000"),
+		)
+		return ladder[int(self.g_serverConfig.uniQuality.value)]
+
+	def getHevcTranscoderSettings(self):
+		"""Quality ladder for hevc output: (resolution, kbps, videoQuality).
+
+		Same bitrates as the h264 ladder, but each step asks for a bigger
+		frame - hevc carries at 3 Mbps roughly what h264 needs 5 for, so the
+		efficiency is spent on resolution rather than on bandwidth, and the
+		last step goes past the 1080p ceiling of the h264 ladder.
+
+		It stops at 1440p on purpose. Measured against a 1.43 server: asking
+		2560x1440 of a 3840x2072 source really delivered 2558x1380, while
+		asking 3840x2160 came back downscaled to 1920x1036 - the server will
+		not encode 2160p, so offering it would only promise what it cannot
+		deliver.
+		"""
+		ladder = [
+			("568x320", "320", "30"),
+			("720x480", "720", "40"),
+			("1280x720", "1500", "60"),
+			("1280x720", "2000", "60"),
+			("1920x1080", "3000", "75"),
+			("1920x1080", "4000", "80"),
+			("2560x1440", "8000", "90"),
+		]
+
+		try:
+			quality = int(self.g_serverConfig.uniQualityHevc.value)
+		except (AttributeError, ValueError):
+			# a server entry written by an older version has no hevc ladder
+			quality = -1
+
+		if quality < 0 or quality >= len(ladder):
+			printl("no hevc quality setting, falling back to 1080p", self, "W")
+			quality = 4
+
+		videoResolution, maxVideoBitrate, videoQuality = ladder[quality]
+		printl(f"hevc quality {quality}: {videoResolution} @ {maxVideoBitrate} kbps", self, "I")
+
+		return videoQuality, videoResolution, maxVideoBitrate
+
+	def getTranscodeVideoCodec(self):
+		"""Output codec chosen for this server, h264 when unset."""
+		codec = getattr(self.g_serverConfig, "transcodeVideoCodec", None)
+
+		return codec.value if codec is not None else "h264"

@@ -30,7 +30,7 @@ from re import DOTALL, compile as reCompile, sub
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from make_shapes import drawBar, fillBar, gradient, toHex, write as writePicture
+from make_shapes import drawBar, fillBar, fit, gradient, toHex, write as writePicture
 
 SKINS = join(dirname(dirname(__file__)), "src", "DreamPlex", "skins")
 BOX = "/usr/lib/enigma2/python/Plugins/Extensions/DreamPlex/skins"
@@ -280,7 +280,7 @@ class Glass:
 		title = '    <widget source="mediaTitle" render="Label" position="280,786" size="1180,50" zPosition="4" font="OpenSans; 36" valign="center" noWrap="1" foregroundColor="foreground" backgroundColor="background" transparent="1" />'
 		body = self.panel((30, 770, 1860, 280)) + self.getClock() + [area((30, 770, 6, 280), self.ACCENT, 1), area((280, 965, 1570, 2), self.LINE, 3), title, gauge, times]
 		body += [element("poster", (54, 776, 195, 268), 'zPosition="49" alphatest="blend" transparent="1"'), label("endingTime", (1470, 786, 380, 50), 28, "bernstein", 'halign="right" valign="center" noWrap="1"'), label("shortDescription", (280, 840, 1570, 114), 26, "grey")]
-		body.append(element("bufferslider", (280, 1034, 500, 8), f'zPosition="10" transparent="1" pixmap="{self.images}/progress.svg"'))
+		body.append(element("bufferslider", (280, 1034, 500, 8), 'zPosition="10" transparent="1" foregroundColor="bernstein"'))
 		return "\n".join(body)
 
 	def getMenus(self):
@@ -309,7 +309,7 @@ class Glass:
 		for name in self.drawPictures():
 			skin = skin.replace(f"{DEFAULT}/images/{name}", f"{self.images}/{name}")
 		skin = skin.replace('name="bernstein" value="#00f0a30a"', f'name="bernstein" value="{self.ACCENT}"')
-		write(self.NAME, "skin.xml", self.finish(skin))
+		write(self.NAME, "skin.xml", fit(self.finish(skin)))
 		params = read("default_FHD", "params").replace('type="horizontal"', 'type="vertical"').replace("#e69405", self.ACCENT[0] + self.ACCENT[3:]).replace("#af6f01", self.SELECTED)
 		params = reCompile(r'(<screen name="(?:main|server)_menu") miniTv="True" height="\d+" width="\d+"').sub(r'\1 miniTv="False"', params)
 		params = self.makeViews(params)
@@ -381,8 +381,7 @@ class Glass:
 		ImageDraw.Draw(box).rectangle((0, 0, 1859, 129), outline=(80, 96, 106), width=2)
 		box.save(join(folder, "hintbox.png"), optimize=True)
 		self.drawBars(folder, accent)
-		fillBar(join(folder, "progress.svg"), (500, 8), accent)
-		return ("background2.png", "hintbox.png", "focus_list.svg", "focus_settings.svg", "progress.svg")
+		return ("background2.png", "hintbox.png", "skin_default/focus_list.svg", "skin_default/focus_settings.svg")
 
 
 class Plexi(Glass):
@@ -465,7 +464,8 @@ class Blockbuster(Glass):
 
 	def getColumn(self, width, top=0, bottom=1080):
 		"""The wallpaper on the left with a line at its edge."""
-		return [picture(f"{self.images}/column.png", (0, top, width, bottom - top), 'scale="0"', -1), area((width, top, 3, bottom - top), self.LINE, 1)]
+		name = "column_low" if top else "column"
+		return [picture(f"{self.images}/{name}.png", (0, top, width, bottom - top), "", -1), area((width, top, 3, bottom - top), self.LINE, 1)]
 
 	def getMenu(self, entries, place):
 		title = '    <widget source="Title" render="Label" position="22,16" size="400,46" zPosition="4" font="OpenSans; 28" valign="center" noWrap="1" foregroundColor="grey" backgroundColor="background" transparent="1" />'
@@ -589,7 +589,9 @@ class Blockbuster(Glass):
 	def drawBars(self, folder, accent):
 		for name, size in (("focus_list", (520, 50)), ("focus_settings", (1840, 40)), ("focus_menu", (438, 100)), ("focus_server", (438, 64))):
 			drawBar(join(folder, f"{name}.svg"), size, accent, self.BAR)
-		self.drawWallpaper((1920, 1080), 0.6).crop((0, 0, 527, 1080)).save(join(folder, "column.png"), optimize=True)
+		wallpaper = self.drawWallpaper((1920, 1080), 0.6)
+		for name, size in (("column", (440, 1080)), ("column_low", (527, 366))):
+			wallpaper.crop((0, 0, *size)).save(join(folder, f"{name}.png"), optimize=True)
 		self.drawStage().save(join(folder, "stage.png"), optimize=True)
 		for name, color in self.COLORS.items():
 			self.drawSymbol(name, color).save(join(folder, f"{name}.png"), optimize=True)
@@ -1130,13 +1132,13 @@ class Modern(BlueLine):
 		body.append(f"""    <widget source="playbackTime" render="Progress" position="{x},{y}" size="{width},{height}" zPosition="3" foregroundColor="{self.ACCENT}" borderWidth="0" transparent="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="playbackTime" render="PositionGauge" position="{x},{y - 8}" size="{width},24" zPosition="5" pointer="{self.images}/knob.png:12,0" transparent="1">
+    <widget source="playbackTime" render="PositionGauge" position="{x},{y - 16}" size="{width},40" zPosition="5" pointer="{self.images}/knob.svg:12,7" transparent="1">
       <convert type="ServicePosition">Gauge</convert>
     </widget>""")
 		body += [f"""    <widget source="playbackTime" render="Label" position="{left},984" size="240,44" zPosition="4" font="OpenSans; 28" halign="{align}" valign="center" foregroundColor="{color}" backgroundColor="background" transparent="1">
       <convert type="ServicePosition">{kind}</convert>
     </widget>""" for left, align, kind, color in ((284, "left", "Position", "foreground"), (949, "center", "Length", self.LABEL), (1614, "right", "Remaining", "foreground"))]
-		body.append(element("bufferslider", (284, 1034, 500, 6), f'zPosition="10" transparent="1" pixmap="{self.images}/progress.svg"'))
+		body.append(element("bufferslider", (284, 1034, 500, 6), 'zPosition="10" transparent="1" foregroundColor="bernstein"'))
 		return "\n".join(body)
 
 	def setSizes(self, view, poster, rows, backdrop):
@@ -1179,9 +1181,7 @@ class Modern(BlueLine):
 		for name, size, ground in (("poster", self.LIST[0], self.GROUND), ("backdrop", self.LIST[2], self.GROUND), ("small", self.BACKDROP[0], self.SURFACE), ("player", (195, 268), self.SURFACE)):
 			self.drawCorners(join(folder, f"round_{name}.svg"), size, ground, 16)
 		fillBar(join(folder, "way.svg"), (1570, 8), (58, 64, 75))
-		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
-		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(244, 246, 250, 255))
-		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)
+		writePicture(join(folder, "knob.svg"), (24, 24), '<circle cx="12" cy="12" r="11.5" fill="#f4f6fa"/>')
 		self.drawSigns(folder)
 
 
@@ -1254,9 +1254,7 @@ class Stream(Modern):
 		self.drawFade(join(folder, "side.svg"), (1640, 1080), ((0, 0, 1640, 0), ((0, 0.88), (0.4, 0.88), (0.75, 0.6), (1, 0))))
 		self.drawFade(join(folder, "low.svg"), (1920, 640), ((0, 0, 0, 640), ((0, 0), (0.35, 0.86), (1, 0.97))))
 		fillBar(join(folder, "way.svg"), (1570, 8), (74, 84, 98))
-		knob = Image.new("RGBA", (192, 192), (255, 255, 255, 0))
-		ImageDraw.Draw(knob).ellipse((4, 4, 187, 187), fill=(255, 255, 255, 255))
-		knob.resize((24, 24), Image.LANCZOS).save(join(folder, "knob.png"), optimize=True)
+		writePicture(join(folder, "knob.svg"), (24, 24), '<circle cx="12" cy="12" r="11.5" fill="#ffffff"/>')
 		self.drawSigns(folder)
 		for name in {x for x, y in ENTRIES_MAIN + ENTRIES_SERVER}:  # the same symbols in gold
 			with open(join(folder, f"{name}.svg"), encoding="utf-8") as handle:

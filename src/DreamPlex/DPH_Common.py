@@ -70,7 +70,7 @@ WORTH_A_LINE = 0.05  # seconds
 
 SECRET_PATTERNS = (
 	# X-Plex-Token=abc, 'X-Plex-Token': 'abc', b'X-Plex-Token': b'abc', accessToken="abc", token: abc, X-Plex-Token%3Dabc
-	reCompile(r"((?:token|password)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
+	reCompile(r"((?:token|password|api_?key|\bpw|secret)[\"']?\s*(?:[=:]|%3D)\s*b?[\"']?)(?!None\b)((?:(?!%26)[^\s\"'&<>,}])+)", IGNORECASE),
 	reCompile(r"((?:email|\bpin)[\"']?\s*[=:]\s*[\"'])([^\"']+)", IGNORECASE),  # of the Home users
 	reCompile(r"([?&]pin=)([^\s\"'&<>,}]+)"),  # of a Home user
 	reCompile(r"(Basic )([A-Za-z0-9+/=]{4,})"),
@@ -89,10 +89,10 @@ sslContexts = {}
 
 
 def getSslContext(host):
-	"""plex.tv gets the account data, so its certificate is checked. A server in
+	"""plex.tv and Emby Connect get account data, so their certificate is checked. A server in
 	the local network has no certificate that fits its address."""
 	name = host.partition(":")[0].lower()
-	verified = f".{name}".endswith((".plex.tv", ".plex.direct"))
+	verified = f".{name}".endswith((".plex.tv", ".plex.direct", ".emby.media"))
 	if verified not in sslContexts:  # reading the list of authorities takes time on a receiver
 		context = create_default_context()
 		if not verified:
@@ -141,6 +141,13 @@ def printError(error, parent=None):
 		printl2(text, parent, "E")
 	else:
 		print(f"[DreamPlex] E  {text}")
+
+
+def getSizedUrl(url, width, height):
+	"""
+	@param url: of a picture as the lists have it, with 999 as its size
+	"""
+	return url.replace("idth=999&", f"idth={width}&").replace("eight=999", f"eight={height}")
 
 
 def getMilliseconds(begin):
@@ -728,6 +735,21 @@ def loadSkinParams():
 		skinNormalColor = str(skinParams.get('normal'))
 
 
+def getSkinScale():
+	"""@return: how much larger the picture of the box is than the one the skin was made for"""
+	widths = {"HD": 1280, "FHD": 1920, "WQHD": 2560}
+	return widths[getBoxResolution()] / widths[skinResolution] if skinResolution in widths else 1
+
+
+def scaleSkinParams(params):
+	"""Sizes and places in the params of a skin. Those in its screens are scaled by enigma2, see DP_SkinLoader.py."""
+	scale = getSkinScale()
+	for element in params.iter() if scale != 1 else ():
+		for name, value in element.items():
+			if name.lower().endswith(("height", "width", "coord")) and value.lstrip("-").isdigit():
+				element.set(name, str(round(int(value) * scale)))
+
+
 def checkDirectory(directory):
 	"""
 	checks if dir exists. if not it is added
@@ -951,7 +973,7 @@ def buildMediaChoiceName(items):
 	"""
 
 	if items[1] is not None:
-		name = items[1].split('/')[-1]
+		name = items[1].replace('\\', '/').split('/')[-1]  # a server on Windows
 	else:
 		size = convertSize(int(items[3]))
 		duration = strftime('%H:%M:%S', gmtime(int(items[4] or 0) // 1000))
@@ -1006,7 +1028,7 @@ def loadPicture(filename):
 			# kind of fallback if filetype is declared wrong
 			ptr = loadPNG(filename)
 	elif filename.endswith(".svg"):
-		ptr = loadSVG(filename)
+		ptr = loadSVG(filename, 1, 0, 0, getSkinScale())
 	printl2(f"filename: {filename}", "DPH_Common::loadPicture", "D")
 	return ptr
 

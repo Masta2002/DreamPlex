@@ -98,7 +98,7 @@ class DPS_Mappings(ShowsKeys, Screen, DPH_PlexScreen):
 	def greenKey(self):
 		self.choice = None
 		if self.serverpaths:
-			self.session.openWithCallback(self.setSelectedRemotePath, ChoiceBox, title=_("Select plex folder"), list=[(x, x) for x in self.serverpaths])
+			self.session.openWithCallback(self.setSelectedRemotePath, ChoiceBox, title=_("Select the folder of the server"), list=[(x, x) for x in self.serverpaths])
 		else:  # plex.tv, or nobody answered: it is typed later
 			self.setSelectedRemotePath()
 

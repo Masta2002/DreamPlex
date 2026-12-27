@@ -20,7 +20,6 @@ You should have received a copy of the GNU General Public License
 from os.path import exists
 from threading import Event
 from time import monotonic, sleep
-from xml.etree.ElementTree import fromstring
 
 from enigma import getDesktop
 
@@ -88,7 +87,7 @@ class NewTitles:
 	def work(self, plexInstance, jobs, stopped):
 		count = 0
 		for url, sizes in jobs:
-			for data in self.getTitles(plexInstance, url):
+			for data in plexInstance.getNewest(url, self.COUNT):
 				for kind, width, height in sorted(sizes):
 					address = pictureFiles.getUrl(data, kind, width, height)
 					target = pictureFiles.getFile(plexInstance, data, kind, width, height)
@@ -104,20 +103,6 @@ class NewTitles:
 		answer = []
 		downloadToFile(address, target, headers, lambda name, error: answer.append(error), inThread=False)
 		return int(answer == [None])
-
-	def getTitles(self, plexInstance, url):
-		"""One request for the newest ones, not the whole library."""
-		url = url if url.endswith("/all") else f"{url}/all"
-		server = str(plexInstance.getServerFromURL(url))
-		try:
-			tree = fromstring(plexInstance.doRequest(f"{url}?sort=addedAt:desc", extraHeaders={"X-Plex-Container-Start": "0", "X-Plex-Container-Size": str(self.COUNT)}))
-		except Exception as error:  # not reachable, or no list: the next time
-			printl(f"{url}: {error}", self, "W")
-			tree = []
-		titles = [dict(x.items(), server=server) for x in list(tree)[:self.COUNT]]
-		for data, entry in zip(titles, tree):
-			plexInstance.addImageData(data, entry, server)
-		return titles
 
 
 newTitles = NewTitles()

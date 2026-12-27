@@ -23,6 +23,7 @@ You should have received a copy of the GNU General Public License
 from Components.ActionMap import ActionMap
 from Components.config import config
 from Components.Label import Label
+from Components.ScrollLabel import ScrollLabel
 from Screens.Screen import Screen
 
 try:
@@ -39,7 +40,7 @@ from .DPH_Common import getVersion, getSkinAuthors, getSkinResolution, runInThre
 class DPS_About(ShowsKeys, Screen):
 	"""
 	For skinners: "leftText" (plugin and receiver, about 12 lines), "rightText"
-	(servers and storage, about 14 lines) and, only if the image can draw it,
+	(ScrollLabel, servers and storage, two lines for each server) and, only if the image can draw it,
 	"qrcode" (QRCode, a square of at least 150 pixels, conditional="qrcode").
 	"""
 
@@ -50,14 +51,18 @@ class DPS_About(ShowsKeys, Screen):
 		self.initKeys()
 
 		self["leftText"] = Label()
-		self["rightText"] = Label()
+		self["rightText"] = ScrollLabel()
 		if QRCode:
 			self["qrcode"] = QRCode(self.REPOSITORY)
 
-		self["setupActions"] = ActionMap(["SetupActions", "ColorActions"],
+		self["setupActions"] = ActionMap(["SetupActions", "ColorActions", "DirectionActions"],
 		{
 			"cancel": self.close,
 			"ok": self.close,
+			"up": self["rightText"].pageUp,
+			"down": self["rightText"].pageDown,
+			"left": self["rightText"].pageUp,
+			"right": self["rightText"].pageDown,
 		}, -2)
 
 		self.onLayoutFinish.append(self.finishLayout)
@@ -88,7 +93,7 @@ class DPS_About(ShowsKeys, Screen):
 		return self.getBlock("DreamPlex", plugin) + "\n\n" + self.getBlock(_("Receiver"), systemInfo.getReceiver())
 
 	def getRightText(self, servers, folders):
-		blocks = [self.getBlock(_("Server %s") % x["name"], systemInfo.getServerLines(x)) for x in servers]
+		blocks = ["\n".join([_("Server")] + [systemInfo.getServerText(x) for x in servers])] if servers else []
 		blocks.append(self.getBlock(_("Storage"), systemInfo.getStorage(folders)))
 		blocks.append(_("Project page and help") + f"\n  {self.REPOSITORY}")
 		return "\n\n".join(blocks)

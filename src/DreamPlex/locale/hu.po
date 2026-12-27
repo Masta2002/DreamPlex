@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > API key (optional)"
+msgstr " > API-kulcs (nem kötelező)"
 
 msgid " > Access Token (optional)"
 msgstr " > Hozzáférési token (nem kötelező)"
@@ -22,11 +25,17 @@ msgstr " > Automatikus indítás"
 msgid " > Connection Type"
 msgstr " > Kapcsolat típusa"
 
+msgid " > Kind of server"
+msgstr " > Szerver típusa"
+
 msgid " > Local Authentication"
 msgstr " > Helyi hitelesítés"
 
 msgid " > Name"
 msgstr " > Név"
+
+msgid " > Password"
+msgstr " > Jelszó"
 
 msgid " > Playback Type"
 msgstr " > Lejátszás típusa"
@@ -51,6 +60,9 @@ msgstr " > Előzetes"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Wake on LAN (WoL) használata"
+
+msgid " > User name"
+msgstr " > Felhasználónév"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Felhasználó kiválasztása induláskor"
@@ -115,37 +127,53 @@ msgstr " >> plex.tv token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv felhasználónév"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d epizód"
 msgstr[1] "%d epizód"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d perc"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d évad"
 msgstr[1] "%d évad"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d másodperc"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (ajánlott)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Évad: %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s előzetes"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: %d új kép"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: %d új kép, %d sikertelen"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: plex.tv fiók"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: kapcsolat a szerverrel"
 
@@ -233,14 +261,20 @@ msgstr "> EXIT gomb funkciója a lejátszóban"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Új címek képeinek betöltése a háttérben"
 
+msgid "> Main menu"
+msgstr "> Főmenü"
+
 msgid "> Media Folder Path"
 msgstr "> Médiamappa"
 
-msgid "> Menus as a list on the left"
-msgstr "> Menük listaként a bal oldalon"
+msgid "> Menu of a server"
+msgstr "> Szervermenü"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menük 3D-ben 3D-s filmeknél"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Főcímzene lejátszása sorozatoknál"
 
 msgid "> Player Temp Path"
 msgstr "> Lejátszó ideiglenes mappája"
@@ -286,6 +320,9 @@ msgstr "> További adatok a plex.tv szekcióknál"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Élő TV a nézetekben a háttérképek helyett"
+
+msgid "> Show whether the servers are online"
+msgstr "> Szerverek állapotának megjelenítése"
 
 msgid "> Similar titles after a film"
 msgstr "> Hasonló címek film után"
@@ -365,6 +402,7 @@ msgstr ">> Feliratozás az idők fölött"
 msgid ">> Older log files to keep"
 msgstr ">> Megőrzött régebbi naplófájlok"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Jobb oldalon, %d. sor"
 
@@ -374,9 +412,7 @@ msgstr ">> Saját mappa"
 msgid ">> Picture on the display"
 msgstr ">> Kép a kijelzőn"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Főcímzene lejátszása sorozatoknál"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> %d. sor mérete"
 
@@ -394,6 +430,9 @@ msgstr "Minden indításkor új dreamplex.log készül itt. A /tmp a memóriába
 
 msgid "A new file is started when this size is reached."
 msgstr "E méret elérésekor új fájl kezdődik."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Egy pont minden szerver mellett: zöld = elérhető, sárga = elérhető, de nincs bejelentkezve, piros = nem érhető el, szürke = ellenőrzés alatt. Percenként ellenőrzi, amíg a főmenü vagy a szerverlista nyitva van."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Kis szöveg minden sor fölött, pl. Hátralévő."
@@ -419,6 +458,12 @@ msgstr "Bejegyzés hozzáadása"
 msgid "Add User"
 msgstr "Felhasználó hozzáadása"
 
+msgid "Add server"
+msgstr "Új szerver"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Szerverek hozzáadása, módosítása vagy eltávolítása, bejelentkezés és hálózati mappák hozzárendelése."
+
 msgid "Adding new mapping was not completed"
 msgstr "Az új hozzárendelés hozzáadása nem fejeződött be"
 
@@ -439,6 +484,9 @@ msgstr "Összes film"
 
 msgid "All Shows"
 msgstr "Összes sorozat"
+
+msgid "All channels"
+msgstr "Minden csatorna"
 
 msgid "All episodes"
 msgstr "Összes epizód"
@@ -467,8 +515,14 @@ msgstr "Hangcsatornák:"
 msgid "Audio Codec:"
 msgstr "Hangkodek:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Hangsávok\n\nA nyelv átváltása itt csak akkor érvényesül, ha az átkódolás be van kapcsolva!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Hangsávok\n"
+"\n"
+"A nyelv átváltása itt csak akkor érvényesül, ha az átkódolás be van kapcsolva!"
 
 msgid "Audio tracks"
 msgstr "Hangsávok"
@@ -485,6 +539,7 @@ msgstr "Vissza"
 msgid "Backdrop"
 msgstr "Háttér"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Háttérkép: %d / %d"
 
@@ -500,6 +555,7 @@ msgstr "Enélkül nem jeleníthetők meg háttérvideók."
 msgid "Backdrops"
 msgstr "Hátterek"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Háttérképek (%dx%d): %d"
 
@@ -593,17 +649,22 @@ msgstr "Szereplők"
 msgid "Cast:"
 msgstr "Szereplők:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Szereplők: %s"
 
 msgid "Change the port to your needs."
 msgstr "Szükség esetén módosítsa a portot."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "%d. fejezet"
 
 msgid "Chapters"
 msgstr "Fejezetek"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Ellenőrzi, hogy a lejátszók, a programok, a mappák és a szerverek készen állnak-e, és telepíti, ami hiányzik."
 
 msgid "Choose the audio track"
 msgstr "Hangsáv kiválasztása"
@@ -611,20 +672,26 @@ msgstr "Hangsáv kiválasztása"
 msgid "Choose the subtitles"
 msgstr "Felirat kiválasztása"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Kliens Plex, Jellyfin és Emby szerverekhez"
+
 msgid "Close"
 msgstr "Bezárás"
 
 msgid "Close DreamPlex"
 msgstr "DreamPlex bezárása"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "A DreamPlex bezárása és vissza a TV-csatornához."
+
+msgid "Code on the television"
+msgstr "A tévén látható kód"
+
 msgid "Collections"
 msgstr "Gyűjtemények"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "A Plex által megerősített felhasználó beállítva!"
-
-msgid "Connection"
-msgstr "Kapcsolat"
 
 msgid "Connection Settings"
 msgstr "Kapcsolat beállításai"
@@ -641,11 +708,33 @@ msgstr "Közreműködők"
 msgid "Converted streams (HLS)"
 msgstr "Átkódolt streamek (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "A plex.tv nem érhető el:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"Nem érhető el: %s\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "A plex.tv nem érhető el:\n%s\n\nTipp: használjon helyette IP-kapcsolatot hozzáférési tokennel."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"A plex.tv nem érhető el:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"A plex.tv nem érhető el:\n"
+"%s\n"
+"\n"
+"Tipp: használjon helyette IP-kapcsolatot hozzáférési tokennel."
 
 msgid "Current User:"
 msgstr "Jelenlegi felhasználó:"
@@ -689,6 +778,9 @@ msgstr "Felhasználó törlése"
 msgid "Delete stored pictures"
 msgstr "Tárolt képek törlése"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "A vevőkészüléken tárolt borítók és háttérképek törlése helyfelszabadításhoz. Szükség esetén újra betöltődnek."
+
 msgid "Deleted scene"
 msgstr "Kimaradt jelenet"
 
@@ -707,6 +799,7 @@ msgstr "Rendező"
 msgid "Director:"
 msgstr "Rendező:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Rendező: %s"
 
@@ -728,11 +821,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod., készítette: stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "A DreamPlex nem tud írni ide: %s. Válasszon másik mappát a beállításokban."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "Ezekhez a beállításokhoz újra meg kell nyitni a DreamPlexet:\n\n%s\n\nMegteszi most?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Ezekhez a beállításokhoz újra meg kell nyitni a DreamPlexet:\n"
+"\n"
+"%s\n"
+"\n"
+"Megteszi most?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: A médiaszinkronizálás befejeződött!\n"
@@ -752,6 +857,12 @@ msgstr "Csak szükség esetén kapcsolja be. Jelentősen lassít."
 msgid "Ends at"
 msgstr "Vége"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Név és jelszó megadása telefonon vagy számítógépen"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Adja meg egy felhasználó nevét és jelszavát a szerver beállításaiban."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Adja meg a készülék nevét, pl. Nappali."
 
@@ -767,8 +878,15 @@ msgstr "Induláskor automatikusan megnyitja ezt a szervert."
 msgid "Episodes"
 msgstr "Epizódok"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Hiba!\nHibaüzenet: %s\nBezárás az EXIT gombbal."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Hiba!\n"
+"Hibaüzenet: %s\n"
+"Bezárás az EXIT gombbal."
 
 msgid "Error:"
 msgstr "Hiba:"
@@ -784,6 +902,12 @@ msgstr "Extrák"
 
 msgid "Extras and trailers"
 msgstr "Extrák és előzetesek"
+
+msgid "Favourites"
+msgstr "Kedvencek"
+
+msgid "Favourites: put on it or take off"
+msgstr "Kedvencek: hozzáadás vagy eltávolítás"
 
 msgid "Featurette"
 msgstr "Werkfilm"
@@ -803,9 +927,11 @@ msgstr "Enélkül a filmeknek nincs képük."
 msgid "Films that the server converts do not play without it."
 msgstr "Enélkül a szerver által átkódolt filmek nem játszhatók le."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Kész: %d új kép, %d sikertelen."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Kész: %d új videó, %d sikertelen."
 
@@ -824,6 +950,7 @@ msgstr "Gyorsítótár mappája"
 msgid "Folder for the logs of enigma2"
 msgstr "Az enigma2 naplóinak mappája"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Mappa a szerveren, pl. %s"
 
@@ -832,6 +959,10 @@ msgstr "Az lcd4linuxhoz hasonló programoknak: az éppen lejátszott cím poszte
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "DTS nélküli tévékhez és vevőkészülékekhez. A szerver csak a hangot alakítja át, a képet változatlanul hagyja. ServiceApp és exteplayer3 esetén ezt a vevőkészülék végzi."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Az otthoni hálózaton található: %s"
 
 msgid "Framerate:"
 msgstr "Képkockasebesség:"
@@ -860,9 +991,11 @@ msgstr "A H.264 mindenhol működik. A HEVC/H.265 felezi a bitrátát, de Plex P
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (kísérleti)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "HTTP-átirányítási hiba: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "HTTP-válaszhiba: %s"
 
@@ -871,6 +1004,9 @@ msgstr "Dalszöveg elrejtése"
 
 msgid "Home Users"
 msgstr "Home-felhasználók"
+
+msgid "How do you want to sign in?"
+msgstr "Hogyan szeretne bejelentkezni?"
 
 msgid "IP"
 msgstr "IP"
@@ -890,8 +1026,8 @@ msgstr "Image"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "A listákban csak az idő és a dátum látszik, a többihez futó cím szükséges."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "A szerver menüjében: amit elkezdett, és ami új. A bal oldali menükhöz, valamint a Carousel és Glass kinézethez."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "A szerver menüjében: amit elkezdett, és ami új. Minden menüstílushoz, „kinézet szerint” esetén csak akkor, ha a kinézetben van hely hozzá."
 
 msgid "Info:"
 msgstr "Infó:"
@@ -911,8 +1047,15 @@ msgstr "Telepítés a csomagtárból"
 msgid "Install it from the feed now?"
 msgstr "Telepíti most a csomagtárból?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Telepítse a csomagtárból ezt a csomagot: %s."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "A jelszó helyett. A felhasználónév dönti el, kinek a megnézett jelölései érvényesek."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Kezelőfelület, lejátszás, mappák és minden más, ami az összes szerverre érvényes."
 
 msgid "Interview"
 msgstr "Interjú"
@@ -920,14 +1063,27 @@ msgstr "Interjú"
 msgid "Invalid Location"
 msgstr "Érvénytelen hely"
 
+msgid "Is being checked ..."
+msgstr "Ellenőrzés ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Ez a kiválasztott lejátszó, de nincs telepítve. Telepítse a csomagtárból ezt a csomagot: %s, vagy válasszon másik lejátszót a beállításokban."
 
 msgid "It is not on the watchlist any more."
 msgstr "Már nincs a figyelőlistán."
 
+msgid "It is not one of the favourites any more."
+msgstr "Már nincs a kedvencek között."
+
 msgid "It is on the watchlist now."
 msgstr "Felkerült a figyelőlistára."
+
+msgid "It is one of the favourites now."
+msgstr "Felkerült a kedvencek közé."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Megőrzi egy Plex-szerver listáit, ez kissé gyorsít."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "0-9 gombok: következő bejegyzés ezzel a betűvel"
@@ -956,9 +1112,6 @@ msgstr "Könyvtárak listái"
 msgid "Live TV"
 msgstr "Élő TV"
 
-msgid "Load the pictures and details of this title"
-msgstr "A cím képeinek és adatainak betöltése"
-
 msgid "Loading..."
 msgstr "Betöltés..."
 
@@ -971,11 +1124,20 @@ msgstr "MENÜ: bejegyzés másolása"
 msgid "Main Menu"
 msgstr "Főmenü"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Főmenü és szervermenü, a kinézet szerinti megjelenítés helyett."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Rövid, mozgó háttérvideók készítése a tárolt háttérképekből. A háttérképeket előbb a szerver menüjében lévő médiaszinkron tölti be."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Hozzárendelés sikeresen hozzáadva.\n\nTávoli útvonal: %s\nHelyi útvonal: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Hozzárendelés sikeresen hozzáadva.\n"
+"\n"
+"Távoli útvonal: %s\n"
+"Helyi útvonal: %s"
 
 msgid "Mappings"
 msgstr "Hozzárendelések"
@@ -1031,6 +1193,7 @@ msgstr "Filmek"
 msgid "Music"
 msgstr "Zene"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Értékelésem: %s"
 
@@ -1061,6 +1224,7 @@ msgstr "Következő oldal"
 msgid "Next page or entry"
 msgstr "Következő oldal vagy bejegyzés"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Következő cím %d mp múlva: OK most, EXIT nem"
 
@@ -1070,8 +1234,14 @@ msgstr "Nincs hozzáférési token! Ellenőrizze a plex.tv kapcsolatot és a Ple
 msgid "No data in this section!"
 msgstr "Nincs adat ebben a szekcióban!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Nem találhatók extrák ...\n\nVissza az EXIT gombbal."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Nem találhatók extrák ...\n"
+"\n"
+"Vissza az EXIT gombbal."
 
 msgid "No rating"
 msgstr "Nincs értékelés"
@@ -1079,6 +1249,11 @@ msgstr "Nincs értékelés"
 msgid "No server answered the search."
 msgstr "Egyetlen szerver sem válaszolt a keresésre."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Nem válaszol szerver ezen a címen: %s. Ellenőrizze a címet és a portot ezekben a beállításokban."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Nem található felirat: %s"
 
@@ -1109,6 +1284,12 @@ msgstr "OK: stáblista átugrása"
 msgid "OK: skip the intro"
 msgstr "OK: bevezető átugrása"
 
+msgid "Offline."
+msgstr "Nem érhető el."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Nem érhető el. Az OK Wake on LAN-nal elindíthatja a szervert."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1121,17 +1302,41 @@ msgstr "A bővítménykezelő, a Bővítmények és a főmenü közül egy mindi
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "A bővítménykezelő, a Bővítmények és a főmenü közül egynek bekapcsolva kell maradnia, különben a DreamPlex nem lenne megnyitható."
 
+msgid "Online, please sign in."
+msgstr "Elérhető, jelentkezzen be."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Elérhető, bejelentkezve mint %s."
+
+msgid "Online."
+msgstr "Elérhető."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Csak %s szabad. Törölje a tárolt képeket, vagy válasszon másik mappát."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Csak ha a szerver megtalálta, ehhez Plex Pass szükséges."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Csak ha a szerver megtalálta. Plex-szerver esetén ehhez Plex Pass szükséges."
 
 msgid "Open"
 msgstr "Megnyitás"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Nyissa meg a Jellyfint telefonon vagy számítógépen, válassza a felhasználója menüjében a Quick Connect pontot, és írja be ezt a kódot:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Nyissa meg az emby.media/pin oldalt telefonon vagy számítógépen, jelentkezzen be az Emby Connect-fiókjával, és írja be ezt a kódot:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Nyissa meg a plex.tv/link oldalt telefonon vagy számítógépen, jelentkezzen be, és írja be ezt a kódot:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Nyissa meg a lent látható címet az otthoni hálózaton telefonon vagy számítógépen, és írja be ezt a kódot:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "A szerver (%s) könyvtárainak megnyitása."
 
 msgid "Open the selected entry"
 msgstr "Kijelölt bejegyzés megnyitása"
@@ -1159,6 +1364,9 @@ msgstr "Oldalak:"
 
 msgid "Partly watched"
 msgstr "Részben megnézett"
+
+msgid "Password"
+msgstr "Jelszó"
 
 msgid "Path Settings"
 msgstr "Mappák beállításai"
@@ -1223,17 +1431,12 @@ msgstr "Adja meg a PIN-kódot!"
 msgid "Please enter your search string: "
 msgstr "Adja meg a keresett kifejezést: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Előbb futtassa a médiaszinkronizálást egy szerver menüjében. Ez a szükséges méretben (%dx%d) tölti be a képeket."
 
-msgid "Plex Settings"
-msgstr "Plex beállításai"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Úgy tűnik, a Plex-szerver nem érhető el. Ellenőrizze a beállításokat vagy a kapcsolatot!\n Újrapróbálja?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Úgy tűnik, a Plex-szerver nem érhető el. Elindítja Wake on LAN segítségével?\n\nMegjegyzés:\nHa az igent választja, a beállítás szerint %s másodpercig vár a szerver elindulására."
+msgid "Plex channels"
+msgstr "Plex-csatornák"
 
 msgid "Port / e-mail"
 msgstr "Port / e-mail"
@@ -1259,14 +1462,20 @@ msgstr "Előző oldal vagy bejegyzés"
 msgid "Problem"
 msgstr "Probléma"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Problémák: %d. OK: teendők megjelenítése, zöld: a hiányzó elemek telepítése."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Problémák: %d. OK: teendők megjelenítése."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "A folyamat megszakadt.\nBezárás az EXIT gombbal."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"A folyamat megszakadt.\n"
+"Bezárás az EXIT gombbal."
 
 msgid "Programs for backdrop videos"
 msgstr "Programok a háttérvideókhoz"
@@ -1276,6 +1485,9 @@ msgstr "A projekt oldala és súgó"
 
 msgid "Python library for pictures"
 msgstr "Python-könyvtár a képekhez"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "A Quick Connect ki van kapcsolva a szerveren."
 
 msgid "Random"
 msgstr "Véletlen"
@@ -1340,6 +1552,7 @@ msgstr "A filename.eng.srt fájlt automatikusan filename.srt névre nevezi át, 
 msgid "Resolution:"
 msgstr "Felbontás:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Folytatás innen: %s"
 
@@ -1351,9 +1564,6 @@ msgstr "Ugyanazok a bitráták, mint H.264 esetén, de minden fokozatban nagyobb
 
 msgid "Save"
 msgstr "Mentés"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "A Plex-szerver válaszait gyorsítótárba menti, ez kissé gyorsít."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Olvassa be a QR-kódot a telefonjával, vagy nyissa meg a plex.tv/link oldalt, jelentkezzen be, és írja be ezt a kódot:"
@@ -1400,6 +1610,7 @@ msgstr "Feliratok keresése online"
 msgid "Search..."
 msgstr "Keresés..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Keresés a YouTube-on: %s"
 
@@ -1418,11 +1629,11 @@ msgstr "Megnézett:"
 msgid "Select media to play"
 msgstr "Válassza ki a lejátszandó médiát"
 
-msgid "Select plex folder"
-msgstr "Plex-mappa kiválasztása"
-
 msgid "Select server"
 msgstr "Szerver kiválasztása"
+
+msgid "Select the folder of the server"
+msgstr "A szerver mappájának kiválasztása"
 
 msgid "Select your type how the box is reachable."
 msgstr "Válassza ki, hogyan érhető el a szerver."
@@ -1432,9 +1643,6 @@ msgstr "Sorozatok"
 
 msgid "Server"
 msgstr "Szerver"
-
-msgid "Server %s"
-msgstr "Szerver: %s"
 
 msgid "Server Config"
 msgstr "Szerver konfigurálása"
@@ -1457,8 +1665,17 @@ msgstr "Szerver beállításai"
 msgid "Server Syncer"
 msgstr "Szerverszinkron"
 
+msgid "Servers and Libraries"
+msgstr "Szerverek és könyvtárak"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Szerverek, beállítások, háttérvideók, tárolt képek és a rendszerellenőrzés."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "A ServiceApp csak a GUI újraindítása után lesz használatban. Újraindítja most?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Az első szerver beállítása: Plex, Jellyfin vagy Emby."
 
 msgid "Settings"
 msgstr "Beállítások"
@@ -1493,9 +1710,21 @@ msgstr "A kijelölt és az éppen lejátszott címet mutatja, nagy kijelzőkön 
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Akkor jelennek meg, ha egy film a végéig lejátszódott, és nem következik másik cím."
 
+msgid "Sign in"
+msgstr "Bejelentkezés"
+
 msgid "Sign in to plex.tv"
 msgstr "Bejelentkezés a plex.tv-re"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Bejelentkezés: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Bejelentkezve mint %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Bejelentkezve a plex.tv-re mint %s."
 
@@ -1553,11 +1782,8 @@ msgstr "Minden médianézetet szűrő módban indít."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Ennyi gombnyomás nélküli idő után indul, az első gomb leállítja. Lejátszás közben nem indul."
 
-msgid "State"
-msgstr "Állapot"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Leállítja az élő TV-t. A főcímzenéhez és a háttérvideókhoz szükséges."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Leállítja az élő TV-t. A sorozatok főcímzenéjéhez (lásd a nézetek beállításait) ez szükséges."
 
 msgid "Storage"
 msgstr "Tárhely"
@@ -1571,8 +1797,14 @@ msgstr "Streamelt"
 msgid "Studio:"
 msgstr "Stúdió:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Feliratok\n\nA felirat átváltása itt csak akkor érvényesül, ha közvetlen helyi lejátszást vagy átkódolást használ!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Feliratok\n"
+"\n"
+"A felirat átváltása itt csak akkor érvényesül, ha közvetlen helyi lejátszást vagy átkódolást használ!"
 
 msgid "Subtitle Settings"
 msgstr "Felirat beállításai"
@@ -1580,6 +1812,7 @@ msgstr "Felirat beállításai"
 msgid "Subtitles"
 msgstr "Feliratok"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Talált feliratok: %s"
 
@@ -1607,8 +1840,12 @@ msgstr "Szinkronizálás"
 msgid "Sync Settings"
 msgstr "Szinkronizálás beállításai"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "A szinkronizálás vagy a videók készítése még fut!\nFolytatja a háttérben?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"A szinkronizálás vagy a videók készítése még fut!\n"
+"Folytatja a háttérben?"
 
 msgid "Sync this content."
 msgstr "Ennek a tartalomnak a szinkronizálása."
@@ -1640,14 +1877,35 @@ msgstr "Jobb oldali lap"
 msgid "Target: "
 msgstr "Cél: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "A(z) '%s' DreamPlex-kinézet nem használható, helyette az alapértelmezett jelenik meg."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Ezekhez a beállításokhoz újra kell indítani a GUI-t:\n\n%s\n\nÚjraindítja most?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Ezekhez a beállításokhoz újra kell indítani a GUI-t:\n"
+"\n"
+"%s\n"
+"\n"
+"Újraindítja most?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "A plex.tv válasza nem olvasható:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "A válasz nem ezek egyikétől jött: %s. Ellenőrizze a szerver címét és típusát."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"A plex.tv válasza nem olvasható:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Az alkalmazás olyan szerver címét küldte, amely nem szerepel a DreamPlex beállításaiban."
@@ -1661,18 +1919,37 @@ msgstr "Az ajánlósáv kihagyja azokat a könyvtárakat, amelyeket a Plex-szerv
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "A vevőkészülék órája rosszul jár, ezért a biztonságos kapcsolatok nem jönnek létre. Kapcsoljon időjelet sugárzó csatornára, vagy állítson be időszervert."
 
+msgid "The code is wrong."
+msgstr "A kód hibás."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Az utolsó indítás fájlja is ezek közé tartozik. A neve dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "A fájl nem található a vevőkészülék hálózati meghajtóin:\n\n%s\nEllenőrizze a szerver hozzárendeléseit. A cím most streamként indul."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"A fájl nem található a vevőkészülék hálózati meghajtóin:\n"
+"\n"
+"%s\n"
+"Ellenőrizze a szerver hozzárendeléseit. A cím most streamként indul."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "A fájl nem található a vevőkészüléken.\n\nEllenőrizze, hogy a hálózati meghajtó csatlakoztatva van-e."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"A fájl nem található a vevőkészüléken.\n"
+"\n"
+"Ellenőrizze, hogy a hálózati meghajtó csatlakoztatva van-e."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "A háttér azokat a színeket kapja, amelyeket a szerver a cím képében talált."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "%s helyi tokenje eltárolva."
 
@@ -1681,6 +1958,10 @@ msgstr "A menü gomb ott elrejti a könyvtárakat, és módosítja a sorrendjük
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Az új kinézet a bővítmény következő megnyitásakor lép életbe."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "Ezzel nem kell jelszó: %s (kék)."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "Hibás PIN-kód! A felhasználóváltás megszakítva."
@@ -1694,23 +1975,73 @@ msgstr "A szerver válaszol, de megtagadja a hozzáférést. Nyissa meg a beáll
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "A szerver nem válaszol. Be van kapcsolva, és helyes a cím és a port?"
 
+msgid "The server does not take the API key."
+msgstr "A szerver nem fogadja el az API-kulcsot."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "A szerver nem fogadja el a felhasználó nevét vagy jelszavát."
+
 msgid "The server has not got the subtitles."
 msgstr "A szerver nem kapta meg a feliratot."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "A szerver nem ismer %s nevű felhasználót."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Úgy tűnik, a szerver nem érhető el. Ellenőrizze a beállításait és a kapcsolatot!\n"
+"\n"
+"Újrapróbálja?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Úgy tűnik, a szerver nem érhető el. Elindítja Wake on LAN segítségével?\n"
+"\n"
+"Megjegyzés:\n"
+"Igen esetén a beállításai szerint %s másodpercig vár a szerver indulására."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "A felirat megérkezett, és ki van választva ehhez a címhez."
 
+msgid "The user name is missing."
+msgstr "Hiányzik a felhasználónév."
+
 msgid "The user was not found!"
 msgstr "A felhasználó nem található!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "A videó nem jeleníthető meg: a vevőkészülékről hiányzik a gstreamer1.0-plugin-dvbmediasink csomag.\nTelepítse a csomagtárból, és indítsa újra a kezelőfelületet."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"A videó nem jeleníthető meg: a vevőkészülékről hiányzik a gstreamer1.0-plugin-dvbmediasink csomag.\n"
+"Telepítse a csomagtárból, és indítsa újra a kezelőfelületet."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "A videók nem készíthetők el, ezek a programok hiányoznak: %s\n\nA Rendszer > Rendszerellenőrzés telepíti ezt a csomagot: %s.\nBezárás az EXIT gombbal."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"A videók nem készíthetők el, ezek a programok hiányoznak: %s\n"
+"\n"
+"A Rendszer > Rendszerellenőrzés telepíti ezt a csomagot: %s.\n"
+"Bezárás az EXIT gombbal."
 
 msgid "Then it stands still."
 msgstr "Utána megáll."
+
+msgid "There are no favourites yet."
+msgstr "Még nincsenek kedvencek."
 
 msgid "There are no lyrics for this song."
 msgstr "Ehhez a dalhoz nincs dalszöveg."
@@ -1733,26 +2064,54 @@ msgstr "Nincs mit törölni."
 msgid "They cannot be searched without it."
 msgstr "Enélkül nem lehet keresni őket."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Ez a készülék nem tudja dekódolni a(z) %s streameket!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Ez a fájl nem olvasható:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Ez a fájl nem olvasható:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Ezt a fájlt már részben lejátszotta.\n\nFolytatja?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Ezt a fájlt már részben lejátszotta.\n"
+"\n"
+"Folytatja?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Betölti a kiválasztott szerver összes címének képeit, a háttérképeket %dx%d méretben is."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Ez a hozzárendelés már létezik.\n\nTávoli útvonal: %s\nHelyi útvonal: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Ez a hozzárendelés már létezik.\n"
+"\n"
+"Távoli útvonal: %s\n"
+"Helyi útvonal: %s"
+
+msgid "This page is no longer valid."
+msgstr "Ez az oldal már nem érvényes."
 
 msgid "This picture cannot be shown."
 msgstr "Ez a kép nem jeleníthető meg."
 
 msgid "This player can not do that."
 msgstr "Ez a lejátszó erre nem képes."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Ez a szerver nincs összekapcsolva az Emby Connect-fiókjával. Ezt a szerveren, a felhasználó beállításaiban lehet megtenni."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Ez a cím a figyelőlistán van, de ezen a szerveren nincs meg."
@@ -1763,6 +2122,9 @@ msgstr "Idő"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Meghatározza, hogy a szerver megjelenjen-e a listában."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Túl sok hibás kód. A zöld gomb újat készít."
+
 msgid "Total:"
 msgstr "Összesen:"
 
@@ -1772,6 +2134,7 @@ msgstr "Előzetes"
 msgid "Trailers of YouTube"
 msgstr "YouTube-előzetesek"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "A YouTube-előzetesekhez ez a csomag szükséges: %s. A rendszerellenőrzés telepíti a csomagtárból."
 
@@ -1781,11 +2144,21 @@ msgstr "Átkódolt"
 msgid "Tv Shows"
 msgstr "Sorozatok"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Nem lehet csatlakozni ehhez: %s\nOk: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Nem lehet csatlakozni ehhez: %s\n"
+"Ok: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "A kiszolgálónév nem található: %s\nEllenőrizze, hogy helyes-e a név"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"A kiszolgálónév nem található: %s\n"
+"Ellenőrizze, hogy helyes-e a név"
 
 msgid "Unseen:"
 msgstr "Nem megnézett:"
@@ -1799,8 +2172,8 @@ msgstr "Home-felhasználók használata?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "PIN-védelem a plex.tv felhasználóra való visszaváltáshoz?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Akkor használja, ha m1v-videók vannak háttérként"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Akkor használja, ha m1v-videók a hátterek. Ekkor a sorozatok főcímzenéje, a gyorsgörgetés és a nézetekben az élő TV ki van kapcsolva."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Akkor használja, ha a Plex-szervert a beállításaiban védetté tette."
@@ -1814,24 +2187,33 @@ msgstr "A bővítményt közvetlenül a főmenüből indíthatóvá teszi."
 msgid "User Interface Settings"
 msgstr "Kezelőfelület beállításai"
 
+msgid "User name"
+msgstr "Felhasználónév"
+
 msgid "Version"
 msgstr "Verzió"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Verzió, szerzők, valamint a vevőkészülék és a szerverek adatai."
 
 msgid "Video Codec:"
 msgstr "Videokodek:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Nézet: '%s'"
 
 msgid "View Settings"
 msgstr "Nézet beállításai"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Várakozás a plex.tv-re ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Várakozás: %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Wake on LAN beállításai"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "A Wake on LAN funkcióhoz a szerver MAC-címe szükséges, ez nem az: %s"
 
@@ -1856,14 +2238,29 @@ msgstr "Mi történjen azzal a címmel, amely nem fér ki."
 msgid "What stands beside this colour"
 msgstr "Ami e szín mellett áll"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Mit mutasson a videógomb egy címhez: a szerver előzeteseit (Plex Pass szükséges) vagy YouTube-keresést (a yt-dlp csomag szükséges, a rendszerellenőrzés telepíti)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Amit a videó gomb egy címhez mutat: a szerver előzeteseit (a Plexhez Plex Pass szükséges) vagy keresést a YouTube-on (a yt-dlp csomag szükséges hozzá, a rendszerellenőrzés telepíti)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Szerver megnyitásakor: minden könyvtár 50 legújabb filmje és sorozata, legfeljebb óránként egyszer."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Hol legyen a kép, és mennyi helyet kapjon."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Milyen típusú szervert szeretne hozzáadni?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Kóddal a plex.tv/link oldalon (ajánlott)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "A kinézet színeivel, képeivel és betűtípusával. A „kinézet szerint” kivételével mindegyik mutatja az élő TV-t."
+
+msgid "With the name and the password from these settings"
+msgstr "Az itteni beállításokban megadott névvel és jelszóval"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Az útvonallal együtt, ha van, pl. my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Ha nincs élő TV a menük mögött, a képernyő mindig elsötétül."
@@ -1880,17 +2277,31 @@ msgstr "X-Plex-Token a szerveren való hitelesítéshez. Felülbírálja a helyi
 msgid "Year:"
 msgstr "Év:"
 
+msgid "You can close this page."
+msgstr "Ezt az oldalt bezárhatja."
+
 msgid "YouTube does not answer."
 msgstr "A YouTube nem válaszol."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Ez a készülék nem tudja dekódolni ezt a videót!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Ez a készülék nem tudja dekódolni ezt a videót!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "kinézet szerint"
 
 msgid "ask"
 msgstr "kérdezzen rá"
 
 msgid "automatically"
 msgstr "automatikusan"
+
+msgid "bar"
+msgstr "vízszintes"
 
 msgid "beside the title"
 msgstr "a cím mellett"
@@ -1970,11 +2381,23 @@ msgstr "görögjön"
 msgid "like the bar"
 msgstr "mint a sáv"
 
+msgid "list in the middle"
+msgstr "lista középen"
+
+msgid "list on the left"
+msgstr "lista balra"
+
+msgid "list on the right"
+msgstr "lista jobbra"
+
 msgid "local network"
 msgstr "helyi hálózat"
 
 msgid "magenta"
 msgstr "bíbor"
+
+msgid "middle, scrolls through"
+msgstr "középen, görgetve"
 
 msgid "no"
 msgstr "nem"
@@ -2018,6 +2441,10 @@ msgstr "narancs"
 msgid "page by page"
 msgstr "oldalanként"
 
+msgid "phone or PC"
+msgstr "telefon vagy PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "lejátszási mód: '%s'"
 
@@ -2026,9 +2453,6 @@ msgstr "lejátszás: 'összes'"
 
 msgid "playmode 'single'"
 msgstr "lejátszás: 'egy'"
-
-msgid "plex client for enigma2"
-msgstr "Plex-kliens enigma2-höz"
 
 msgid "plex.tv"
 msgstr "plex.tv"

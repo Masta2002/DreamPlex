@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid " > API key (optional)"
+msgstr " > مفتاح API (اختياري)"
 
 msgid " > Access Token (optional)"
 msgstr " > رمز الوصول (اختياري)"
@@ -22,11 +25,17 @@ msgstr " > بدء تلقائي"
 msgid " > Connection Type"
 msgstr " > نوع الاتصال"
 
+msgid " > Kind of server"
+msgstr " > نوع الخادم"
+
 msgid " > Local Authentication"
 msgstr " > المصادقة المحلية"
 
 msgid " > Name"
 msgstr " > الاسم"
+
+msgid " > Password"
+msgstr " > كلمة المرور"
 
 msgid " > Playback Type"
 msgstr " > نوع التشغيل"
@@ -51,6 +60,9 @@ msgstr " > الإعلان التشويقي"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > استخدام Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > اسم المستخدم"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> السؤال عن المستخدم عند البدء"
@@ -115,6 +127,7 @@ msgstr " >> رمز الوصول إلى plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> اسم مستخدم plex.tv"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d حلقة"
@@ -124,9 +137,11 @@ msgstr[3] "%d حلقات"
 msgstr[4] "%d حلقة"
 msgstr[5] "%d حلقة"
 
+#, python-format
 msgid "%d minutes"
 msgstr "دقائق: %d"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d موسم"
@@ -136,24 +151,37 @@ msgstr[3] "%d مواسم"
 msgstr[4] "%d موسما"
 msgstr[5] "%d موسم"
 
+#, python-format
 msgid "%d seconds"
 msgstr "ثواني: %d"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (موصى به)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - الموسم %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s إعلان تشويقي"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: عدد الصور الجديدة %d"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: عدد الصور الجديدة %d، فشل %d"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: الحساب في plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: الاتصال بالخادم"
 
@@ -241,14 +269,20 @@ msgstr "> وظيفة زر EXIT في المشغل"
 msgid "> Load pictures of new titles in the background"
 msgstr "> تحميل صور العناوين الجديدة في الخلفية"
 
+msgid "> Main menu"
+msgstr "> القائمة الرئيسية"
+
 msgid "> Media Folder Path"
 msgstr "> مجلد الوسائط"
 
-msgid "> Menus as a list on the left"
-msgstr "> القوائم كلائحة على اليسار"
+msgid "> Menu of a server"
+msgstr "> قائمة الخادم"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> قوائم 3D مع أفلام 3D"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> تشغيل موسيقى المسلسلات"
 
 msgid "> Player Temp Path"
 msgstr "> المجلد المؤقت للمشغل"
@@ -294,6 +328,9 @@ msgstr "> عرض بيانات إضافية لأقسام plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> عرض البث المباشر في القوائم بدلا من الخلفيات"
+
+msgid "> Show whether the servers are online"
+msgstr "> عرض حالة اتصال الخوادم"
 
 msgid "> Similar titles after a film"
 msgstr "> عناوين مشابهة بعد الفيلم"
@@ -373,6 +410,7 @@ msgstr ">> التسميات فوق الأوقات"
 msgid ">> Older log files to keep"
 msgstr ">> عدد ملفات السجل القديمة المحفوظة"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> على اليمين، السطر %d"
 
@@ -382,9 +420,7 @@ msgstr ">> مجلد خاص"
 msgid ">> Picture on the display"
 msgstr ">> الصورة على شاشة العرض"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> تشغيل موسيقى المسلسلات"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> حجم السطر %d"
 
@@ -402,6 +438,9 @@ msgstr "يتم هنا إنشاء ملف dreamplex.log جديد عند كل بد�
 
 msgid "A new file is started when this size is reached."
 msgstr "يبدأ ملف جديد عند بلوغ هذا الحجم."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "نقطة بجانب كل خادم: أخضر = متصل، أصفر = متصل دون تسجيل الدخول، أحمر = غير متصل، رمادي = جاري التحقق. يتم التحقق كل دقيقة طالما أن القائمة الرئيسية أو قائمة الخوادم مفتوحة."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "نص صغير فوق كل سطر، مثل: المتبقي."
@@ -427,6 +466,12 @@ msgstr "إضافة إدخال"
 msgid "Add User"
 msgstr "إضافة مستخدم"
 
+msgid "Add server"
+msgstr "إضافة خادم"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "إضافة الخوادم أو تعديلها أو إزالتها، وتسجيل الدخول وتعيين مجلدات الشبكة."
+
 msgid "Adding new mapping was not completed"
 msgstr "لم تكتمل إضافة الربط الجديد"
 
@@ -447,6 +492,9 @@ msgstr "كل الأفلام"
 
 msgid "All Shows"
 msgstr "كل المسلسلات"
+
+msgid "All channels"
+msgstr "كل القنوات"
 
 msgid "All episodes"
 msgstr "كل الحلقات"
@@ -475,8 +523,14 @@ msgstr "قنوات الصوت:"
 msgid "Audio Codec:"
 msgstr "ترميز الصوت:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "وظائف الصوت\n\nيرجى ملاحظة أن تغيير اللغة هنا لا يسري إلا عند تفعيل تحويل الترميز!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"وظائف الصوت\n"
+"\n"
+"يرجى ملاحظة أن تغيير اللغة هنا لا يسري إلا عند تفعيل تحويل الترميز!"
 
 msgid "Audio tracks"
 msgstr "مسارات الصوت"
@@ -493,6 +547,7 @@ msgstr "رجوع"
 msgid "Backdrop"
 msgstr "الخلفية"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "الخلفية %d من %d"
 
@@ -508,6 +563,7 @@ msgstr "لا يمكن عرض فيديوهات الخلفية بدونه."
 msgid "Backdrops"
 msgstr "الخلفيات"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "الخلفيات بحجم %dx%d: %d"
 
@@ -601,17 +657,22 @@ msgstr "الممثلون"
 msgid "Cast:"
 msgstr "الممثلون:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "الممثلون: %s"
 
 msgid "Change the port to your needs."
 msgstr "غير المنفذ حسب الحاجة."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "الفصل %d"
 
 msgid "Chapters"
 msgstr "الفصول"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "التحقق من جاهزية المشغلات والبرامج والمجلدات والخوادم، وتثبيت ما ينقص."
 
 msgid "Choose the audio track"
 msgstr "اختيار مسار الصوت"
@@ -619,20 +680,26 @@ msgstr "اختيار مسار الصوت"
 msgid "Choose the subtitles"
 msgstr "اختيار الترجمة"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "عميل لخوادم Plex و Jellyfin و Emby"
+
 msgid "Close"
 msgstr "إغلاق"
 
 msgid "Close DreamPlex"
 msgstr "إغلاق DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "إغلاق DreamPlex والرجوع إلى القناة التلفزيونية."
+
+msgid "Code on the television"
+msgstr "الرمز الظاهر على التلفاز"
+
 msgid "Collections"
 msgstr "المجموعات"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "تم إعداد المستخدم المؤكد من Plex!"
-
-msgid "Connection"
-msgstr "الاتصال"
 
 msgid "Connection Settings"
 msgstr "إعدادات الاتصال"
@@ -649,11 +716,33 @@ msgstr "المساهمون"
 msgid "Converted streams (HLS)"
 msgstr "البث المحول (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "تعذر الوصول إلى plex.tv:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"تعذر الوصول إلى %s:\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "تعذر الوصول إلى plex.tv:\n%s\n\nنصيحة: استخدم بدلا من ذلك اتصالا عبر IP مع رمز وصول."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"تعذر الوصول إلى plex.tv:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"تعذر الوصول إلى plex.tv:\n"
+"%s\n"
+"\n"
+"نصيحة: استخدم بدلا من ذلك اتصالا عبر IP مع رمز وصول."
 
 msgid "Current User:"
 msgstr "المستخدم الحالي:"
@@ -697,6 +786,9 @@ msgstr "حذف المستخدم"
 msgid "Delete stored pictures"
 msgstr "حذف الصور المخزنة"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "حذف الأغلفة والخلفيات المخزنة على جهاز الاستقبال لتوفير مساحة. يعاد تحميلها عند الحاجة."
+
 msgid "Deleted scene"
 msgstr "مشهد محذوف"
 
@@ -715,6 +807,7 @@ msgstr "المخرج"
 msgid "Director:"
 msgstr "المخرج:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "المخرج: %s"
 
@@ -736,11 +829,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. من stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "لا يمكن لبرنامج DreamPlex الكتابة في %s. اختر مجلدا آخر في الإعدادات."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "يجب إعادة فتح DreamPlex لتطبيق هذه الإعدادات:\n\n%s\n\nهل تريد ذلك الآن؟"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"يجب إعادة فتح DreamPlex لتطبيق هذه الإعدادات:\n"
+"\n"
+"%s\n"
+"\n"
+"هل تريد ذلك الآن؟"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: اكتملت مزامنة الوسائط!\n"
@@ -760,6 +865,12 @@ msgstr "فعله عند الحاجة فقط، فهو يبطئ الإضافة ك�
 msgid "Ends at"
 msgstr "ينتهي في"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "إدخال الاسم وكلمة المرور على الهاتف أو الحاسوب"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "أدخل اسم مستخدم وكلمة مروره في إعدادات الخادم."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "أدخل اسم جهازك، مثل: غرفة الجلوس."
 
@@ -775,8 +886,15 @@ msgstr "فتح هذا الخادم تلقائيا عند البدء."
 msgid "Episodes"
 msgstr "الحلقات"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "خطأ!\nرسالة الخطأ: %s\nاضغط EXIT للإغلاق."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"خطأ!\n"
+"رسالة الخطأ: %s\n"
+"اضغط EXIT للإغلاق."
 
 msgid "Error:"
 msgstr "خطأ:"
@@ -792,6 +910,12 @@ msgstr "مواد إضافية"
 
 msgid "Extras and trailers"
 msgstr "مواد إضافية وإعلانات تشويقية"
+
+msgid "Favourites"
+msgstr "المفضلة"
+
+msgid "Favourites: put on it or take off"
+msgstr "المفضلة: إضافة أو إزالة"
 
 msgid "Featurette"
 msgstr "تقرير قصير"
@@ -811,9 +935,11 @@ msgstr "لا تظهر صورة الأفلام بدونه."
 msgid "Films that the server converts do not play without it."
 msgstr "لا تعمل الأفلام التي يحولها الخادم بدونه."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "انتهى: عدد الصور الجديدة %d، فشل %d."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "انتهى: عدد الفيديوهات الجديدة %d، فشل %d."
 
@@ -832,6 +958,7 @@ msgstr "مجلد ذاكرة التخزين المؤقت"
 msgid "Folder for the logs of enigma2"
 msgstr "مجلد سجلات Enigma2"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "مجلد على الخادم، مثل: %s"
 
@@ -840,6 +967,10 @@ msgstr "لبرامج مثل lcd4linux: ملصق العنوان قيد التشغ
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "لأجهزة التلفاز والاستقبال التي لا تدعم DTS. يحول الخادم الصوت فقط ويترك الصورة كما هي. مع ServiceApp و exteplayer3 يقوم جهاز الاستقبال بذلك بنفسه."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "تم العثور عليه في الشبكة المنزلية: %s"
 
 msgid "Framerate:"
 msgstr "معدل الإطارات:"
@@ -868,9 +999,11 @@ msgstr "يعمل H.264 في كل مكان. يخفض HEVC/H.265 معدل البت
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (تجريبي)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "خطأ في إعادة توجيه HTTP: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "خطأ في استجابة HTTP: %s"
 
@@ -879,6 +1012,9 @@ msgstr "إخفاء كلمات الأغنية"
 
 msgid "Home Users"
 msgstr "مستخدمو Home"
+
+msgid "How do you want to sign in?"
+msgstr "كيف تريد تسجيل الدخول؟"
 
 msgid "IP"
 msgstr "IP"
@@ -898,8 +1034,8 @@ msgstr "نظام التشغيل"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "يظهر في القوائم الوقت والتاريخ فقط، أما البقية فتحتاج إلى عنوان قيد التشغيل."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "في قائمة الخادم: ما بدأت مشاهدته وما هو جديد. للقوائم على اليسار وللسمتين Carousel و Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "في قائمة الخادم: ما بدأت مشاهدته وما هو جديد. لكل أشكال القائمة، أما مع «كما في السمة» فقط إذا كان في السمة مكان لذلك."
 
 msgid "Info:"
 msgstr "معلومات:"
@@ -919,8 +1055,15 @@ msgstr "التثبيت من مستودع الحزم"
 msgid "Install it from the feed now?"
 msgstr "هل تريد تثبيته الآن من مستودع الحزم؟"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "ثبت الحزمة %s من مستودع الحزم."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "بدلا من كلمة المرور. يحدد اسم المستخدم علامات المشاهدة المعتمدة."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "الواجهة والتشغيل والمجلدات وكل ما يسري على جميع الخوادم."
 
 msgid "Interview"
 msgstr "مقابلة"
@@ -928,14 +1071,27 @@ msgstr "مقابلة"
 msgid "Invalid Location"
 msgstr "موقع غير صالح"
 
+msgid "Is being checked ..."
+msgstr "جاري التحقق ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "تم اختياره كمشغل لكنه غير مثبت. ثبت الحزمة %s من مستودع الحزم أو اختر مشغلا آخر في الإعدادات."
 
 msgid "It is not on the watchlist any more."
 msgstr "لم يعد العنوان في قائمة المشاهدة."
 
+msgid "It is not one of the favourites any more."
+msgstr "لم يعد العنوان في المفضلة."
+
 msgid "It is on the watchlist now."
 msgstr "العنوان الآن في قائمة المشاهدة."
+
+msgid "It is one of the favourites now."
+msgstr "العنوان الآن في المفضلة."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "يحتفظ بقوائم خادم Plex لتسريع العمل قليلا."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "الأزرار من 0 إلى 9: الإدخال التالي بهذا الحرف"
@@ -964,9 +1120,6 @@ msgstr "قوائم المكتبات"
 msgid "Live TV"
 msgstr "البث المباشر"
 
-msgid "Load the pictures and details of this title"
-msgstr "تحميل صور هذا العنوان وتفاصيله"
-
 msgid "Loading..."
 msgstr "جاري التحميل..."
 
@@ -979,11 +1132,20 @@ msgstr "MENU: نسخ الإدخال"
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "القائمة الرئيسية وقائمة الخادم، بدلا من الطريقة التي تعرضهما بها السمة."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "إنشاء فيديوهات خلفية قصيرة متحركة من الخلفيات المخزنة. مزامنة الوسائط في قائمة الخادم تحمل الخلفيات أولا."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "تمت إضافة الربط بنجاح.\n\nالمسار على الخادم: %s\nالمسار المحلي: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"تمت إضافة الربط بنجاح.\n"
+"\n"
+"المسار على الخادم: %s\n"
+"المسار المحلي: %s"
 
 msgid "Mappings"
 msgstr "عمليات الربط"
@@ -1039,6 +1201,7 @@ msgstr "الأفلام"
 msgid "Music"
 msgstr "الموسيقى"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "تقييمي: %s"
 
@@ -1069,6 +1232,7 @@ msgstr "الصفحة التالية"
 msgid "Next page or entry"
 msgstr "الصفحة التالية أو الإدخال التالي"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "العنوان التالي خلال %d ث: OK الآن، EXIT لا"
 
@@ -1078,8 +1242,14 @@ msgstr "لا يوجد رمز وصول! تحقق من الاتصال بموقع p
 msgid "No data in this section!"
 msgstr "لا توجد بيانات في هذا القسم!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "لم يتم العثور على مواد إضافية ...\n\nاضغط EXIT للرجوع."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"لم يتم العثور على مواد إضافية ...\n"
+"\n"
+"اضغط EXIT للرجوع."
 
 msgid "No rating"
 msgstr "بدون تقييم"
@@ -1087,6 +1257,11 @@ msgstr "بدون تقييم"
 msgid "No server answered the search."
 msgstr "لم يستجب أي خادم للبحث."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "لا يستجيب أي خادم على %s. يرجى التحقق من العنوان والمنفذ في هذه الإعدادات."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "لم يتم العثور على ترجمة: %s"
 
@@ -1117,6 +1292,12 @@ msgstr "OK: تخطي شارة النهاية"
 msgid "OK: skip the intro"
 msgstr "OK: تخطي المقدمة"
 
+msgid "Offline."
+msgstr "غير متصل."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "غير متصل. يمكن لزر OK تشغيل الخادم عبر Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1129,17 +1310,41 @@ msgstr "متصفح الإضافات أو الملحقات أو القائمة ا
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "متصفح الإضافات أو الملحقات أو القائمة الرئيسية: يجب أن يبقى واحد منها مفعلا، وإلا فلن يمكن فتح DreamPlex بعد ذلك."
 
+msgid "Online, please sign in."
+msgstr "متصل، يرجى تسجيل الدخول."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "متصل، تم تسجيل الدخول باسم %s."
+
+msgid "Online."
+msgstr "متصل."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "المساحة الحرة %s فقط. احذف الصور المخزنة أو اختر مجلدا آخر."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "فقط إذا عثر الخادم على الموضع، ويتطلب ذلك Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "فقط إذا عثر الخادم على الموضع. يحتاج خادم Plex إلى Plex Pass لذلك."
 
 msgid "Open"
 msgstr "فتح"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "افتح Jellyfin على هاتفك أو حاسوبك، واختر Quick Connect في قائمة المستخدم وأدخل هذا الرمز:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "افتح emby.media/pin على هاتفك أو حاسوبك، وسجل الدخول بحسابك في Emby Connect وأدخل هذا الرمز:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "افتح plex.tv/link على هاتفك أو حاسوبك، وسجل الدخول وأدخل هذا الرمز:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "افتح العنوان الظاهر في الأسفل على هاتفك أو حاسوبك في الشبكة المنزلية وأدخل هذا الرمز:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "فتح مكتبات خادم %s هذا."
 
 msgid "Open the selected entry"
 msgstr "فتح الإدخال المحدد"
@@ -1167,6 +1372,9 @@ msgstr "الصفحات:"
 
 msgid "Partly watched"
 msgstr "مشاهد جزئيا"
+
+msgid "Password"
+msgstr "كلمة المرور"
 
 msgid "Path Settings"
 msgstr "إعدادات المجلدات"
@@ -1231,17 +1439,12 @@ msgstr "يرجى إدخال رمز PIN!"
 msgid "Please enter your search string: "
 msgstr "يرجى إدخال نص البحث: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "يرجى أولا تشغيل مزامنة الوسائط من قائمة الخادم. فهي تحمل الصور بالحجم المطلوب، %dx%d."
 
-msgid "Plex Settings"
-msgstr "إعدادات Plex"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "يبدو أن خادم Plex غير متصل. يرجى التحقق من الإعدادات أو الاتصال!\n إعادة المحاولة؟"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "يبدو أن خادم Plex غير متصل. هل تريد تشغيله عبر Wake on LAN؟\n\nملاحظة:\nعند اختيار نعم سيتم الانتظار %s ثانية حتى يبدأ الخادم، وفقا لإعداداتك."
+msgid "Plex channels"
+msgstr "قنوات Plex"
 
 msgid "Port / e-mail"
 msgstr "المنفذ / البريد"
@@ -1267,14 +1470,20 @@ msgstr "الصفحة السابقة أو الإدخال السابق"
 msgid "Problem"
 msgstr "مشكلة"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "المشاكل: %d. يعرض OK ما يجب فعله، ويثبت الأخضر ما هو ناقص."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "المشاكل: %d. يعرض OK ما يجب فعله."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "تم إحباط العملية.\nاضغط EXIT للإغلاق."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"تم إحباط العملية.\n"
+"اضغط EXIT للإغلاق."
 
 msgid "Programs for backdrop videos"
 msgstr "برامج فيديوهات الخلفية"
@@ -1284,6 +1493,9 @@ msgstr "صفحة المشروع والمساعدة"
 
 msgid "Python library for pictures"
 msgstr "مكتبة Python للصور"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "ميزة Quick Connect متوقفة على الخادم."
 
 msgid "Random"
 msgstr "عشوائي"
@@ -1348,6 +1560,7 @@ msgstr "يعيد تسمية filename.eng.srt تلقائيا إلى filename.srt 
 msgid "Resolution:"
 msgstr "دقة العرض:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "الاستئناف من %s"
 
@@ -1359,9 +1572,6 @@ msgstr "معدلات البت نفسها كما في H.264 لكن بصورة أ�
 
 msgid "Save"
 msgstr "حفظ"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "يخزن إجابات خادم Plex مؤقتا لتسريع العمل قليلا."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "امسح رمز QR بهاتفك أو افتح plex.tv/link، وسجل الدخول وأدخل هذا الرمز:"
@@ -1408,6 +1618,7 @@ msgstr "البحث عن الترجمة عبر الإنترنت"
 msgid "Search..."
 msgstr "بحث..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "جاري البحث في YouTube: %s"
 
@@ -1426,11 +1637,11 @@ msgstr "المشاهد:"
 msgid "Select media to play"
 msgstr "اختيار الوسائط للتشغيل"
 
-msgid "Select plex folder"
-msgstr "اختيار مجلد Plex"
-
 msgid "Select server"
 msgstr "اختيار الخادم"
+
+msgid "Select the folder of the server"
+msgstr "اختيار مجلد الخادم"
 
 msgid "Select your type how the box is reachable."
 msgstr "اختر كيفية الوصول إلى الخادم."
@@ -1440,9 +1651,6 @@ msgstr "المسلسلات"
 
 msgid "Server"
 msgstr "الخادم"
-
-msgid "Server %s"
-msgstr "الخادم %s"
 
 msgid "Server Config"
 msgstr "إعداد الخادم"
@@ -1465,8 +1673,17 @@ msgstr "إعدادات الخادم"
 msgid "Server Syncer"
 msgstr "مزامنة الخادم"
 
+msgid "Servers and Libraries"
+msgstr "الخوادم والمكتبات"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "الخوادم والإعدادات وفيديوهات الخلفية والصور المخزنة وفحص النظام."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "لا يستخدم ServiceApp إلا بعد إعادة تشغيل الواجهة الرسومية (GUI). هل تريد إعادة تشغيلها الآن؟"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "إعداد الخادم الأول: Plex أو Jellyfin أو Emby."
 
 msgid "Settings"
 msgstr "الإعدادات"
@@ -1501,9 +1718,21 @@ msgstr "يعرض العنوان المحدد والعنوان قيد التشغ�
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "تظهر عند انتهاء الفيلم حتى آخره وعدم وجود عنوان آخر بعده."
 
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
 msgid "Sign in to plex.tv"
 msgstr "تسجيل الدخول إلى plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "تسجيل الدخول: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "تم تسجيل الدخول باسم %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "تم تسجيل الدخول إلى plex.tv باسم %s."
 
@@ -1561,11 +1790,8 @@ msgstr "بدء كل قائمة وسائط بوضع التصفية."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "تبدأ بعد هذه المدة دون ضغط أي زر، وينهيها أول زر. لا تعمل أثناء التشغيل."
 
-msgid "State"
-msgstr "الحالة"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "يوقف البث المباشر. مطلوب لموسيقى المسلسلات وفيديوهات الخلفية."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "يوقف البث المباشر. موسيقى المسلسلات (انظر إعدادات العرض) تحتاج إلى ذلك."
 
 msgid "Storage"
 msgstr "التخزين"
@@ -1579,8 +1805,14 @@ msgstr "بث"
 msgid "Studio:"
 msgstr "الاستوديو:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "وظائف الترجمة\n\nيرجى ملاحظة أن تغيير الترجمة هنا لا يسري إلا مع التشغيل المحلي المباشر أو تحويل الترميز!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"وظائف الترجمة\n"
+"\n"
+"يرجى ملاحظة أن تغيير الترجمة هنا لا يسري إلا مع التشغيل المحلي المباشر أو تحويل الترميز!"
 
 msgid "Subtitle Settings"
 msgstr "إعدادات الترجمة"
@@ -1588,6 +1820,7 @@ msgstr "إعدادات الترجمة"
 msgid "Subtitles"
 msgstr "الترجمة"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "تم العثور على ترجمة: %s"
 
@@ -1615,8 +1848,12 @@ msgstr "مزامنة الوسائط"
 msgid "Sync Settings"
 msgstr "إعدادات المزامنة"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "ما زالت المزامنة أو إنشاء الفيديوهات قيد التنفيذ!\nهل تريد المتابعة في الخلفية؟"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"ما زالت المزامنة أو إنشاء الفيديوهات قيد التنفيذ!\n"
+"هل تريد المتابعة في الخلفية؟"
 
 msgid "Sync this content."
 msgstr "مزامنة هذا المحتوى."
@@ -1648,14 +1885,35 @@ msgstr "علامة التبويب اليمنى"
 msgid "Target: "
 msgstr "الهدف: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "لا يمكن استخدام سمة DreamPlex '%s'، وتعرض السمة الافتراضية بدلا منها."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "يجب إعادة تشغيل الواجهة الرسومية (GUI) لتطبيق هذه الإعدادات:\n\n%s\n\nهل تريد إعادة تشغيلها الآن؟"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"يجب إعادة تشغيل الواجهة الرسومية (GUI) لتطبيق هذه الإعدادات:\n"
+"\n"
+"%s\n"
+"\n"
+"هل تريد إعادة تشغيلها الآن؟"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "لا يمكن قراءة إجابة plex.tv:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "الإجابة ليست من %s، تحقق من عنوان الخادم ونوعه."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"لا يمكن قراءة إجابة plex.tv:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "أرسل التطبيق عنوانا من خادم غير موجود في إعدادات DreamPlex."
@@ -1669,18 +1927,37 @@ msgstr "لا يعرض الشريط المكتبات المستبعدة من ال
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "ساعة جهاز الاستقبال خاطئة، ولذلك تفشل الاتصالات الآمنة. انتقل إلى قناة ترسل إشارة الوقت أو اضبط خادم وقت."
 
+msgid "The code is wrong."
+msgstr "الرمز خاطئ."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "ملف البدء السابق واحد منها، واسمه dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "لم يتم العثور على الملف على محركات أقراص الشبكة في جهاز الاستقبال:\n\n%s\nيرجى التحقق من عمليات الربط لهذا الخادم. يعمل العنوان الآن عبر البث."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"لم يتم العثور على الملف على محركات أقراص الشبكة في جهاز الاستقبال:\n"
+"\n"
+"%s\n"
+"يرجى التحقق من عمليات الربط لهذا الخادم. يعمل العنوان الآن عبر البث."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "لم يتم العثور على الملف على جهاز الاستقبال.\n\nيرجى التحقق من توصيل محرك أقراص الشبكة."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"لم يتم العثور على الملف على جهاز الاستقبال.\n"
+"\n"
+"يرجى التحقق من توصيل محرك أقراص الشبكة."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "تأخذ الخلفية الألوان التي وجدها الخادم في صورة العنوان."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "تم حفظ رمز الوصول المحلي للمستخدم %s."
 
@@ -1689,6 +1966,10 @@ msgstr "يخفي زر MENU المكتبات هناك ويغير ترتيبها. 
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "تستخدم السمة الجديدة عند فتح الإضافة في المرة القادمة."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "لا حاجة إلى كلمة المرور مع %s (الأزرق)."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "رمز PIN خاطئ! تم إحباط تبديل المستخدم."
@@ -1702,23 +1983,73 @@ msgstr "الخادم يستجيب لكنه يرفض الوصول. افتح إع�
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "الخادم لا يستجيب. هل هو قيد التشغيل، وهل العنوان والمنفذ صحيحان؟"
 
+msgid "The server does not take the API key."
+msgstr "لا يقبل الخادم مفتاح API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "لا يقبل الخادم اسم المستخدم أو كلمة المرور."
+
 msgid "The server has not got the subtitles."
 msgstr "لم يحصل الخادم على الترجمة."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "لا يعرف الخادم مستخدما بالاسم %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"يبدو أن الخادم غير متصل. يرجى التحقق من إعداداته والاتصال!\n"
+"\n"
+"إعادة المحاولة؟"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"يبدو أن الخادم غير متصل. هل تريد تشغيله عبر Wake on LAN؟\n"
+"\n"
+"ملاحظة:\n"
+"عند اختيار نعم سيتم انتظار بدء الخادم %s ثانية حسب إعداداتك."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "الترجمة متوفرة وتم اختيارها لهذا العنوان."
 
+msgid "The user name is missing."
+msgstr "اسم المستخدم ناقص."
+
 msgid "The user was not found!"
 msgstr "لم يتم العثور على المستخدم!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "لا يمكن عرض الفيديو: الحزمة gstreamer1.0-plugin-dvbmediasink غير موجودة على جهاز الاستقبال هذا.\nثبتها من مستودع الحزم وأعد تشغيل الواجهة الرسومية (GUI)."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"لا يمكن عرض الفيديو: الحزمة gstreamer1.0-plugin-dvbmediasink غير موجودة على جهاز الاستقبال هذا.\n"
+"ثبتها من مستودع الحزم وأعد تشغيل الواجهة الرسومية (GUI)."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "لا يمكن إنشاء الفيديوهات، فهذه البرامج غير موجودة: %s\n\nالنظام > فحص النظام يثبت الحزمة %s.\nاضغط EXIT للإغلاق."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"لا يمكن إنشاء الفيديوهات، فهذه البرامج غير موجودة: %s\n"
+"\n"
+"النظام > فحص النظام يثبت الحزمة %s.\n"
+"اضغط EXIT للإغلاق."
 
 msgid "Then it stands still."
 msgstr "بعد ذلك يتوقف عن الحركة."
+
+msgid "There are no favourites yet."
+msgstr "لا توجد مفضلة بعد."
 
 msgid "There are no lyrics for this song."
 msgstr "لا توجد كلمات لهذه الأغنية."
@@ -1741,26 +2072,54 @@ msgstr "لا يوجد ما يمكن حذفه."
 msgid "They cannot be searched without it."
 msgstr "لا يمكن البحث عنها بدونه."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "لا يستطيع هذا الجهاز فك ترميز بث %s!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "لا يمكن قراءة هذا الملف:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"لا يمكن قراءة هذا الملف:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "تم تشغيل هذا الملف جزئيا.\n\nهل تريد الاستئناف؟"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"تم تشغيل هذا الملف جزئيا.\n"
+"\n"
+"هل تريد الاستئناف؟"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "يحمل صور كل عناوين الخادم المختار، والخلفيات أيضا بحجم %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "هذا الربط موجود بالفعل.\n\nالمسار على الخادم: %s\nالمسار المحلي: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"هذا الربط موجود بالفعل.\n"
+"\n"
+"المسار على الخادم: %s\n"
+"المسار المحلي: %s"
+
+msgid "This page is no longer valid."
+msgstr "لم تعد هذه الصفحة صالحة."
 
 msgid "This picture cannot be shown."
 msgstr "لا يمكن عرض هذه الصورة."
 
 msgid "This player can not do that."
 msgstr "لا يستطيع هذا المشغل فعل ذلك."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "هذا الخادم غير مرتبط بحسابك في Emby Connect. يتم الربط على الخادم في إعدادات المستخدم."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "هذا العنوان في قائمة المشاهدة، لكنه ليس على هذا الخادم."
@@ -1771,6 +2130,9 @@ msgstr "الوقت"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "يحدد ما إذا كان هذا الخادم يظهر في القائمة."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "رموز خاطئة كثيرة جدا. الزر الأخضر ينشئ رمزا جديدا."
+
 msgid "Total:"
 msgstr "المجموع:"
 
@@ -1780,6 +2142,7 @@ msgstr "الإعلان التشويقي"
 msgid "Trailers of YouTube"
 msgstr "إعلانات تشويقية من YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "تحتاج الإعلانات التشويقية من YouTube إلى الحزمة %s. يثبتها فحص النظام من مستودع الحزم."
 
@@ -1789,11 +2152,21 @@ msgstr "تحويل الترميز"
 msgid "Tv Shows"
 msgstr "المسلسلات"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "تعذر الاتصال بـ %s\nالسبب: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"تعذر الاتصال بـ %s\n"
+"السبب: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "تعذر العثور على المضيف: %s\nتحقق من صحة اسم المضيف"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"تعذر العثور على المضيف: %s\n"
+"تحقق من صحة اسم المضيف"
 
 msgid "Unseen:"
 msgstr "غير المشاهد:"
@@ -1807,8 +2180,8 @@ msgstr "هل تريد استخدام مستخدمي Home؟"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "هل يطلب رمز PIN للرجوع إلى مستخدم plex.tv؟"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات. عندها تتوقف موسيقى المسلسلات والتمرير السريع والبث المباشر في القوائم."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "استخدمه إذا كان خادم Plex محميا في إعداداته."
@@ -1822,24 +2195,33 @@ msgstr "يعرض الإضافة مباشرة في القائمة الرئيسي�
 msgid "User Interface Settings"
 msgstr "إعدادات واجهة المستخدم"
 
+msgid "User name"
+msgstr "اسم المستخدم"
+
 msgid "Version"
 msgstr "الإصدار"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "الإصدار والمؤلفون وبيانات عن جهاز الاستقبال والخوادم."
 
 msgid "Video Codec:"
 msgstr "ترميز الفيديو:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "العرض '%s'"
 
 msgid "View Settings"
 msgstr "إعدادات العرض"
 
-msgid "Waiting for plex.tv ..."
-msgstr "في انتظار plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "بانتظار %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "إعدادات Wake on LAN"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "يحتاج Wake on LAN إلى عنوان MAC للخادم، وهذا ليس عنوان MAC: %s"
 
@@ -1864,14 +2246,29 @@ msgstr "ما يحدث لعنوان لا يتسع له المكان."
 msgid "What stands beside this colour"
 msgstr "ما هو مكتوب بجانب هذا اللون"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "ما يعرضه زر الفيديو لعنوان ما: الإعلانات التشويقية من الخادم (يتطلب Plex Pass) أو البحث في YouTube (يتطلب الحزمة yt-dlp، ويثبتها فحص النظام)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "ما يعرضه زر الفيديو لعنوان ما: الإعلانات التشويقية من الخادم (يحتاج Plex إلى Plex Pass) أو بحث في YouTube (يحتاج إلى الحزمة yt-dlp، ويثبتها فحص النظام)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "عند فتح الخادم: أحدث 50 فيلما ومسلسلا من كل مكتبة، مرة واحدة في الساعة كحد أقصى."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "مكان الصورة والمساحة التي تأخذها."
+
+msgid "Which kind of server do you want to add?"
+msgstr "ما نوع الخادم الذي تريد إضافته؟"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "برمز في plex.tv/link (موصى به)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "بألوان السمة وصورها وخطها. كل الخيارات تعرض البث المباشر ما عدا «كما في السمة»."
+
+msgid "With the name and the password from these settings"
+msgstr "بالاسم وكلمة المرور من هذه الإعدادات"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "مع المسار إن وجد، مثل: my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "بدون البث المباشر خلف القوائم تصبح الشاشة سوداء دائما."
@@ -1888,17 +2285,31 @@ msgstr "رمز X-Plex-Token للمصادقة على هذا الخادم. له ا
 msgid "Year:"
 msgstr "السنة:"
 
+msgid "You can close this page."
+msgstr "يمكنك إغلاق هذه الصفحة."
+
 msgid "YouTube does not answer."
 msgstr "موقع YouTube لا يستجيب."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "لا يستطيع هذا الجهاز فك ترميز هذا الفيديو!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"لا يستطيع هذا الجهاز فك ترميز هذا الفيديو!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "كما في السمة"
 
 msgid "ask"
 msgstr "سؤال"
 
 msgid "automatically"
 msgstr "تلقائيا"
+
+msgid "bar"
+msgstr "أفقية"
 
 msgid "beside the title"
 msgstr "بجانب العنوان"
@@ -1978,11 +2389,23 @@ msgstr "تمرير"
 msgid "like the bar"
 msgstr "مثل الشريط"
 
+msgid "list in the middle"
+msgstr "قائمة في الوسط"
+
+msgid "list on the left"
+msgstr "قائمة يسارا"
+
+msgid "list on the right"
+msgstr "قائمة يمينا"
+
 msgid "local network"
 msgstr "الشبكة المحلية"
 
 msgid "magenta"
 msgstr "أرجواني"
+
+msgid "middle, scrolls through"
+msgstr "في الوسط، مع تمرير"
 
 msgid "no"
 msgstr "لا"
@@ -2026,6 +2449,10 @@ msgstr "برتقالي"
 msgid "page by page"
 msgstr "صفحة بصفحة"
 
+msgid "phone or PC"
+msgstr "الهاتف أو الحاسوب"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "وضع التشغيل '%s'"
 
@@ -2034,9 +2461,6 @@ msgstr "تشغيل 'الكل'"
 
 msgid "playmode 'single'"
 msgstr "تشغيل 'واحد'"
-
-msgid "plex client for enigma2"
-msgstr "عميل Plex لنظام Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"

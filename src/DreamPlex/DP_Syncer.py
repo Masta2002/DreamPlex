@@ -42,8 +42,8 @@ from Tools import Notifications
 
 from . import _
 from .DP_KeyStrip import ShowsKeys
+from .DP_Libraries import libraries
 from .DP_NewTitles import newTitles
-from .DP_PlexLibrary import PlexLibrary
 from .DP_SystemInfo import systemInfo
 from .DP_ViewFactory import getGuiElements
 from .DP_Wall import pictureFiles
@@ -163,7 +163,7 @@ class DPS_Syncer(ShowsKeys, Screen, DPH_ScreenHelper, DPH_PlexScreen):
 		"""The one of the menu this screen was opened from, the settings have none."""
 		plexInstance = Singleton().getPlexInstance()
 		if not plexInstance or plexInstance.g_serverConfig is not self.serverConfig:
-			plexInstance = PlexLibrary(self.serverConfig)
+			plexInstance = libraries.create(self.serverConfig)
 		return plexInstance
 
 	def showLine(self, text):
@@ -394,19 +394,19 @@ class BackgroundMediaSyncer(Thread):
 				for show in shows:
 					if self.cancel:
 						break
-					seasons = plex.getSeasonsOfShow(plex.getContentUrl(show[1]["server"], show[1]["key"]))[0]
+					seasons = plex.getSeasonsOfShow(show[4])[0]
 					yield _("Seasons"), seasons
 					for season in seasons:
 						if self.cancel:
 							break
-						yield _("Episodes"), plex.getEpisodesOfSeason(plex.getContentUrl(season[1]["server"], season[1]["key"]))[0]
+						yield _("Episodes"), plex.getEpisodesOfSeason(season[4])[0]
 
 			elif kind == "musicEntry" and wanted.syncMusic.value:
 				yield _("Artists"), plex.getMusicByArtist(self.getAddress(section, "all"))[0]
 				yield _("Albums"), plex.getMusicByAlbum(self.getAddress(section, "albums"))[0]
 
 	def getAddress(self, section, name):
-		return f"{section[3]['contentUrl'].removesuffix('/all')}/{name}"
+		return self.plexInstance.getListOfSection(section[3]["contentUrl"], name)
 
 	def syncTitle(self, data, sizes):
 		"""@return: number of new pictures, number of those that did not come"""

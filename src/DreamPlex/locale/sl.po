@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid " > API key (optional)"
+msgstr " > Ključ API (neobvezno)"
 
 msgid " > Access Token (optional)"
 msgstr " > Dostopni žeton (neobvezno)"
@@ -22,11 +25,17 @@ msgstr " > Samodejni zagon"
 msgid " > Connection Type"
 msgstr " > Vrsta povezave"
 
+msgid " > Kind of server"
+msgstr " > Vrsta strežnika"
+
 msgid " > Local Authentication"
 msgstr " > Lokalna prijava"
 
 msgid " > Name"
 msgstr " > Ime"
+
+msgid " > Password"
+msgstr " > Geslo"
 
 msgid " > Playback Type"
 msgstr " > Vrsta predvajanja"
@@ -51,6 +60,9 @@ msgstr " > Napovednik"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Uporabi Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > Uporabniško ime"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Ob zagonu vprašaj za uporabnika"
@@ -115,6 +127,7 @@ msgstr " >> plex.tv žeton"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv uporabniško ime"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d epizoda"
@@ -122,9 +135,11 @@ msgstr[1] "%d epizodi"
 msgstr[2] "%d epizode"
 msgstr[3] "%d epizod"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d min"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d sezona"
@@ -132,24 +147,37 @@ msgstr[1] "%d sezoni"
 msgstr[2] "%d sezone"
 msgstr[3] "%d sezon"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d s"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (priporočeno)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Sezona %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s trailer"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: nove slike: %d"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: nove slike: %d, neuspešno: %d"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: račun pri plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: povezava s strežnikom"
 
@@ -237,14 +265,20 @@ msgstr "> Funkcija tipke EXIT v predvajalniku"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Nalaganje slik novih naslovov v ozadju"
 
+msgid "> Main menu"
+msgstr "> Glavni meni"
+
 msgid "> Media Folder Path"
 msgstr "> Mapa medijev"
 
-msgid "> Menus as a list on the left"
-msgstr "> Meniji kot seznam na levi"
+msgid "> Menu of a server"
+msgstr "> Meni strežnika"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Meniji v 3D pri 3D-filmih"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Predvajaj glasbo serij"
 
 msgid "> Player Temp Path"
 msgstr "> Začasna mapa predvajalnika"
@@ -290,6 +324,9 @@ msgstr "> Prikaži dodatne podatke za razdelke plex.tv"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Prikaži TV v živo namesto ozadij"
+
+msgid "> Show whether the servers are online"
+msgstr "> Prikaži, ali so strežniki dosegljivi"
 
 msgid "> Similar titles after a film"
 msgstr "> Podobni naslovi po filmu"
@@ -369,6 +406,7 @@ msgstr ">> Oznake nad časi"
 msgid ">> Older log files to keep"
 msgstr ">> Število starejših dnevnikov"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Desno, vrstica %d"
 
@@ -378,9 +416,7 @@ msgstr ">> Lastna mapa"
 msgid ">> Picture on the display"
 msgstr ">> Slika na prikazovalniku"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Predvajaj glasbo serij"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Velikost vrstice %d"
 
@@ -398,6 +434,9 @@ msgstr "Ob vsakem zagonu se tukaj ustvari nov dreamplex.log. /tmp je v pomnilnik
 
 msgid "A new file is started when this size is reached."
 msgstr "Ko je ta velikost dosežena, se začne nova datoteka."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Pika ob vsakem strežniku: zelena = dosegljiv, rumena = dosegljiv, a brez prijave, rdeča = ni dosegljiv, siva = preverjanje. Preverja se vsako minuto, dokler je odprt glavni meni ali seznam strežnikov."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Majhno besedilo nad vsako vrstico, npr. Preostalo."
@@ -423,6 +462,12 @@ msgstr "Dodaj vnos"
 msgid "Add User"
 msgstr "Dodaj uporabnika"
 
+msgid "Add server"
+msgstr "Dodaj strežnik"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Dodajte, spremenite ali odstranite strežnike, se prijavite in dodelite omrežne mape."
+
 msgid "Adding new mapping was not completed"
 msgstr "Dodajanje nove preslikave ni bilo dokončano"
 
@@ -443,6 +488,9 @@ msgstr "Vsi filmi"
 
 msgid "All Shows"
 msgstr "Vse serije"
+
+msgid "All channels"
+msgstr "Vsi kanali"
 
 msgid "All episodes"
 msgstr "Vse epizode"
@@ -471,8 +519,14 @@ msgstr "Zvočni kanali:"
 msgid "Audio Codec:"
 msgstr "Avdiokodek:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Zvočne funkcije\n\nUpoštevajte, da sprememba jezika tukaj učinkuje samo, če je vklopljeno prekodiranje!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Zvočne funkcije\n"
+"\n"
+"Upoštevajte, da sprememba jezika tukaj učinkuje samo, če je vklopljeno prekodiranje!"
 
 msgid "Audio tracks"
 msgstr "Zvočne sledi"
@@ -489,6 +543,7 @@ msgstr "Nazaj"
 msgid "Backdrop"
 msgstr "Ozadje"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Ozadje %d od %d"
 
@@ -504,6 +559,7 @@ msgstr "Brez tega videov za ozadje ni mogoče prikazati."
 msgid "Backdrops"
 msgstr "Ozadja"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Ozadja z %dx%d: %d"
 
@@ -597,17 +653,22 @@ msgstr "Zasedba"
 msgid "Cast:"
 msgstr "Zasedba:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Zasedba: %s"
 
 msgid "Change the port to your needs."
 msgstr "Po potrebi spremenite vrata."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Poglavje %d"
 
 msgid "Chapters"
 msgstr "Poglavja"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Preverite, ali so predvajalniki, programi, mape in strežniki pripravljeni, in namestite, kar manjka."
 
 msgid "Choose the audio track"
 msgstr "Izberi zvočno sled"
@@ -615,20 +676,26 @@ msgstr "Izberi zvočno sled"
 msgid "Choose the subtitles"
 msgstr "Izberi podnapise"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Odjemalec za Plex, Jellyfin in Emby"
+
 msgid "Close"
 msgstr "Zapri"
 
 msgid "Close DreamPlex"
 msgstr "Zapri DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Zaprite DreamPlex in se vrnite na TV-kanal."
+
+msgid "Code on the television"
+msgstr "Koda s televizorja"
+
 msgid "Collections"
 msgstr "Zbirke"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Uporabnik, ki ga je potrdil Plex, je nastavljen!"
-
-msgid "Connection"
-msgstr "Povezava"
 
 msgid "Connection Settings"
 msgstr "Nastavitve povezave"
@@ -645,11 +712,33 @@ msgstr "Sodelujoči"
 msgid "Converted streams (HLS)"
 msgstr "Pretvorjeni pretoki (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "plex.tv ni dosegljiv:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"%s ni dosegljiv:\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "plex.tv ni dosegljiv:\n%s\n\nNamig: namesto tega uporabite povezavo IP z dostopnim žetonom."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"plex.tv ni dosegljiv:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"plex.tv ni dosegljiv:\n"
+"%s\n"
+"\n"
+"Namig: namesto tega uporabite povezavo IP z dostopnim žetonom."
 
 msgid "Current User:"
 msgstr "Trenutni uporabnik:"
@@ -693,6 +782,9 @@ msgstr "Izbriši uporabnika"
 msgid "Delete stored pictures"
 msgstr "Izbriši shranjene slike"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Izbrišite naslovnice in ozadja, shranjena na sprejemniku, da sprostite prostor. Po potrebi se znova naložijo."
+
 msgid "Deleted scene"
 msgstr "Izrezani prizor"
 
@@ -711,6 +803,7 @@ msgstr "Režija"
 msgid "Director:"
 msgstr "Režiser:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Režija: %s"
 
@@ -732,11 +825,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. avtorja stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "DreamPlex ne more pisati v %s. V nastavitvah izberite drugo mapo."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "Za te nastavitve je treba DreamPlex znova odpreti:\n\n%s\n\nŽelite to storiti zdaj?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Za te nastavitve je treba DreamPlex znova odpreti:\n"
+"\n"
+"%s\n"
+"\n"
+"Želite to storiti zdaj?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Sinhronizacija medijev je končana!\n"
@@ -756,6 +861,12 @@ msgstr "Vklopite samo po potrebi. Močno upočasni delovanje."
 msgid "Ends at"
 msgstr "Konec ob"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Vnos imena in gesla v telefonu ali računalniku"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "V nastavitvah strežnika vnesite ime in geslo uporabnika."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Vnesite ime sprejemnika, npr. Dnevna soba."
 
@@ -771,8 +882,15 @@ msgstr "Ob zagonu samodejno odpri ta strežnik."
 msgid "Episodes"
 msgstr "Epizode"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Napaka!\nSporočilo o napaki: %s\nZa zapiranje pritisnite EXIT."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Napaka!\n"
+"Sporočilo o napaki: %s\n"
+"Za zapiranje pritisnite EXIT."
 
 msgid "Error:"
 msgstr "Napaka:"
@@ -788,6 +906,12 @@ msgstr "Dodatki"
 
 msgid "Extras and trailers"
 msgstr "Dodatki in napovedniki"
+
+msgid "Favourites"
+msgstr "Priljubljene"
+
+msgid "Favourites: put on it or take off"
+msgstr "Priljubljene: dodaj ali odstrani"
 
 msgid "Featurette"
 msgstr "Kratki dokumentarec"
@@ -807,9 +931,11 @@ msgstr "Brez tega filmi nimajo slike."
 msgid "Films that the server converts do not play without it."
 msgstr "Brez tega se filmi, ki jih pretvori strežnik, ne predvajajo."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Končano: nove slike: %d, neuspešno: %d."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Končano: novi videi: %d, neuspešno: %d."
 
@@ -828,6 +954,7 @@ msgstr "Mapa za predpomnilnik"
 msgid "Folder for the logs of enigma2"
 msgstr "Mapa dnevnikov Enigma2"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Mapa na strežniku, npr. %s"
 
@@ -836,6 +963,10 @@ msgstr "Za programe, kot je lcd4linux: plakat predvajanega naslova je v /tmp/dre
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Za televizorje in sprejemnike brez DTS. Strežnik pretvori samo zvok, sliko pa pusti nespremenjeno. S ServiceApp in exteplayer3 to naredi sprejemnik."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Najdeno v domačem omrežju: %s"
 
 msgid "Framerate:"
 msgstr "Hitrost sličic:"
@@ -864,9 +995,11 @@ msgstr "H.264 deluje povsod. HEVC/H.265 prepolovi bitno hitrost, vendar mora ime
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (poskusno)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "Napaka pri preusmeritvi HTTP: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "Napaka v odgovoru HTTP: %s"
 
@@ -875,6 +1008,9 @@ msgstr "Skrij besedilo pesmi"
 
 msgid "Home Users"
 msgstr "Uporabniki Home"
+
+msgid "How do you want to sign in?"
+msgstr "Kako se želite prijaviti?"
 
 msgid "IP"
 msgstr "IP"
@@ -894,8 +1030,8 @@ msgstr "Image"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "Na seznamih sta prikazana samo ura in datum, za ostalo se mora predvajati naslov."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "V meniju strežnika: kaj ste začeli gledati in kaj je novega. Za menije na levi ter za preobleki Carousel in Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "V meniju strežnika: kaj ste začeli gledati in kaj je novega. Za vse sloge menija, pri »kot v preobleki« le, če ima preobleka prostor za to."
 
 msgid "Info:"
 msgstr "Info:"
@@ -915,8 +1051,15 @@ msgstr "Namesti iz vira"
 msgid "Install it from the feed now?"
 msgstr "Želite zdaj namestiti iz vira?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Namestite paket %s iz vira."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "Namesto gesla. Uporabniško ime določa, čigave oznake ogledanega veljajo."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Vmesnik, predvajanje, mape in vse drugo, kar velja za vse strežnike."
 
 msgid "Interview"
 msgstr "Intervju"
@@ -924,14 +1067,27 @@ msgstr "Intervju"
 msgid "Invalid Location"
 msgstr "Neveljavna lokacija"
 
+msgid "Is being checked ..."
+msgstr "Preverjanje ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Izbran je kot predvajalnik, vendar ni nameščen. Namestite paket %s iz vira ali v nastavitvah izberite drug predvajalnik."
 
 msgid "It is not on the watchlist any more."
 msgstr "Naslova ni več na seznamu za ogled."
 
+msgid "It is not one of the favourites any more."
+msgstr "Naslova ni več med priljubljenimi."
+
 msgid "It is on the watchlist now."
 msgstr "Naslov je zdaj na seznamu za ogled."
+
+msgid "It is one of the favourites now."
+msgstr "Naslov je zdaj med priljubljenimi."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Hrani sezname strežnika Plex, kar nekoliko pospeši delovanje."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Tipke od 0 do 9: naslednji vnos s to črko"
@@ -960,9 +1116,6 @@ msgstr "Seznami knjižnic"
 msgid "Live TV"
 msgstr "TV v živo"
 
-msgid "Load the pictures and details of this title"
-msgstr "Naloži slike in podrobnosti tega naslova"
-
 msgid "Loading..."
 msgstr "Nalaganje..."
 
@@ -975,11 +1128,20 @@ msgstr "MENU: kopiraj vnos"
 msgid "Main Menu"
 msgstr "Glavni meni"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Glavni meni in meni strežnika, namesto kot ju prikazuje preobleka."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Iz shranjenih ozadij ustvarite kratke premikajoče se videe za ozadje. Ozadja najprej naloži sinhronizacija medijev v meniju strežnika."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Preslikava je dodana.\n\nOddaljena pot: %s\nLokalna pot: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Preslikava je dodana.\n"
+"\n"
+"Oddaljena pot: %s\n"
+"Lokalna pot: %s"
 
 msgid "Mappings"
 msgstr "Preslikave"
@@ -1035,6 +1197,7 @@ msgstr "Filmi"
 msgid "Music"
 msgstr "Glasba"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Moja ocena: %s"
 
@@ -1065,6 +1228,7 @@ msgstr "Naslednja stran"
 msgid "Next page or entry"
 msgstr "Naslednja stran ali vnos"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Naslednji naslov čez %d s: OK zdaj, EXIT ne"
 
@@ -1074,8 +1238,14 @@ msgstr "Ni dostopnega žetona! Preverite povezavo s plex.tv in stanje Plex Pass.
 msgid "No data in this section!"
 msgstr "V tem razdelku ni podatkov!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Ni najdenih dodatkov ...\n\nZa vrnitev pritisnite EXIT."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Ni najdenih dodatkov ...\n"
+"\n"
+"Za vrnitev pritisnite EXIT."
 
 msgid "No rating"
 msgstr "Brez ocene"
@@ -1083,6 +1253,11 @@ msgstr "Brez ocene"
 msgid "No server answered the search."
 msgstr "Na iskanje ni odgovoril noben strežnik."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Na naslovu %s ne odgovarja noben strežnik. Preverite naslov in vrata v teh nastavitvah."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Podnapisi niso najdeni: %s"
 
@@ -1113,6 +1288,12 @@ msgstr "OK: preskoči zaključno špico"
 msgid "OK: skip the intro"
 msgstr "OK: preskoči uvod"
 
+msgid "Offline."
+msgstr "Ni dosegljiv."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Ni dosegljiv. OK lahko zažene strežnik z Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1125,17 +1306,41 @@ msgstr "Seznam vtičnikov, razširitve ali glavni meni: vsaj ena možnost vedno 
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Seznam vtičnikov, razširitve ali glavni meni: vsaj ena možnost mora ostati vklopljena, sicer DreamPlex ne bi bilo več mogoče odpreti."
 
+msgid "Online, please sign in."
+msgstr "Dosegljiv, prijavite se."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Dosegljiv, prijavljeno kot %s."
+
+msgid "Online."
+msgstr "Dosegljiv."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Prostega je samo še %s. Izbrišite shranjene slike ali izberite drugo mapo."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Samo če je strežnik našel to mesto, za kar potrebuje Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Samo če je strežnik našel to mesto. Strežnik Plex za to potrebuje Plex Pass."
 
 msgid "Open"
 msgstr "Odpri"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "V telefonu ali računalniku odprite Jellyfin, v meniju svojega uporabnika izberite Quick Connect in vnesite to kodo:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "V telefonu ali računalniku odprite emby.media/pin, se prijavite z računom Emby Connect in vnesite to kodo:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "V telefonu ali računalniku odprite plex.tv/link, se prijavite in vnesite to kodo:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "V telefonu ali računalniku v domačem omrežju odprite naslov na dnu in vnesite to kodo:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Odprite knjižnice tega strežnika %s."
 
 msgid "Open the selected entry"
 msgstr "Odpri izbrani vnos"
@@ -1163,6 +1368,9 @@ msgstr "Strani:"
 
 msgid "Partly watched"
 msgstr "Delno ogledano"
+
+msgid "Password"
+msgstr "Geslo"
 
 msgid "Path Settings"
 msgstr "Nastavitve map"
@@ -1227,17 +1435,12 @@ msgstr "Vnesite PIN!"
 msgid "Please enter your search string: "
 msgstr "Vnesite iskalni niz: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Najprej zaženite sinhronizacijo medijev v meniju strežnika. Naloži slike v potrebni velikosti, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Nastavitve Plex"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Strežnik Plex verjetno ni dosegljiv. Preverite nastavitve ali povezavo!\n Želite poskusiti znova?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Strežnik Plex je verjetno izklopljen. Ga želite zagnati z Wake on LAN?\n\nUpoštevajte:\nČe izberete da, se bo po nastavitvah na zagon strežnika čakalo %s sekund."
+msgid "Plex channels"
+msgstr "Kanali Plex"
 
 msgid "Port / e-mail"
 msgstr "Vrata / e-pošta"
@@ -1263,14 +1466,20 @@ msgstr "Prejšnja stran ali vnos"
 msgid "Problem"
 msgstr "Težava"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Težave: %d. OK pokaže, kaj je treba storiti, zelena tipka namesti, kar manjka."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Težave: %d. OK pokaže, kaj je treba storiti."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "Postopek je prekinjen.\nZa zapiranje pritisnite EXIT."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Postopek je prekinjen.\n"
+"Za zapiranje pritisnite EXIT."
 
 msgid "Programs for backdrop videos"
 msgstr "Programi za videe za ozadje"
@@ -1280,6 +1489,9 @@ msgstr "Stran projekta in pomoč"
 
 msgid "Python library for pictures"
 msgstr "Knjižnica Python za slike"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect je na strežniku izklopljen."
 
 msgid "Random"
 msgstr "Naključno"
@@ -1344,6 +1556,7 @@ msgstr "Samodejno preimenuje ime.eng.srt v ime.srt, da ga Enigma2 lahko prebere.
 msgid "Resolution:"
 msgstr "Ločljivost:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Nadaljuj pri %s"
 
@@ -1355,9 +1568,6 @@ msgstr "Enake bitne hitrosti kot pri H.264, vendar na vsaki stopnji večja slika
 
 msgid "Save"
 msgstr "Shrani"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Shranjuje odgovore strežnika Plex v predpomnilnik, kar nekoliko pospeši delovanje."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "S telefonom optično preberite kodo QR ali odprite plex.tv/link, se prijavite in vnesite to kodo:"
@@ -1404,6 +1614,7 @@ msgstr "Išči podnapise na spletu"
 msgid "Search..."
 msgstr "Išči..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Iskanje na YouTube: %s"
 
@@ -1422,11 +1633,11 @@ msgstr "Ogledano:"
 msgid "Select media to play"
 msgstr "Izberite medij za predvajanje"
 
-msgid "Select plex folder"
-msgstr "Izberite mapo Plex"
-
 msgid "Select server"
 msgstr "Izberite strežnik"
+
+msgid "Select the folder of the server"
+msgstr "Izberite mapo strežnika"
 
 msgid "Select your type how the box is reachable."
 msgstr "Izberite, kako je strežnik dosegljiv."
@@ -1436,9 +1647,6 @@ msgstr "Serije"
 
 msgid "Server"
 msgstr "Strežnik"
-
-msgid "Server %s"
-msgstr "Strežnik %s"
 
 msgid "Server Config"
 msgstr "Konfiguracija strežnika"
@@ -1461,8 +1669,17 @@ msgstr "Nastavitve strežnika"
 msgid "Server Syncer"
 msgstr "Sinhronizacija strežnika"
 
+msgid "Servers and Libraries"
+msgstr "Strežniki in knjižnice"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Strežniki, nastavitve, videi za ozadje, shranjene slike in preverjanje sistema."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp se uporabi šele po ponovnem zagonu GUI. Ga želite znova zagnati zdaj?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Nastavite prvi strežnik: Plex, Jellyfin ali Emby."
 
 msgid "Settings"
 msgstr "Nastavitve"
@@ -1497,9 +1714,21 @@ msgstr "Prikazuje izbrani in predvajani naslov, na velikih prikazovalnikih tudi 
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Prikažejo se, ko se film predvaja do konca in ne sledi noben drug naslov."
 
+msgid "Sign in"
+msgstr "Prijava"
+
 msgid "Sign in to plex.tv"
 msgstr "Prijava v plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Prijava: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Prijavljeno kot %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Prijavljeno v plex.tv kot %s."
 
@@ -1557,11 +1786,8 @@ msgstr "Vsak seznam medijev odpre v načinu filtra."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Zažene se po tem času brez pritiska tipke, prva tipka ga konča. Ne med predvajanjem."
 
-msgid "State"
-msgstr "Stanje"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Ustavi TV v živo. Potrebno za glasbo serij in videe za ozadje."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Ustavi TV v živo. To potrebuje glasba serij, glejte nastavitve pogledov."
 
 msgid "Storage"
 msgstr "Shramba"
@@ -1575,8 +1801,14 @@ msgstr "Pretočno"
 msgid "Studio:"
 msgstr "Studio:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Funkcije podnapisov\n\nUpoštevajte, da sprememba podnapisov tukaj učinkuje samo pri neposrednem lokalnem predvajanju ali prekodiranju!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Funkcije podnapisov\n"
+"\n"
+"Upoštevajte, da sprememba podnapisov tukaj učinkuje samo pri neposrednem lokalnem predvajanju ali prekodiranju!"
 
 msgid "Subtitle Settings"
 msgstr "Nastavitve podnapisov"
@@ -1584,6 +1816,7 @@ msgstr "Nastavitve podnapisov"
 msgid "Subtitles"
 msgstr "Podnapisi"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Najdeni podnapisi: %s"
 
@@ -1611,8 +1844,12 @@ msgstr "Sinhroniziraj medije"
 msgid "Sync Settings"
 msgstr "Nastavitve sinhronizacije"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Sinhronizacija ali ustvarjanje videov še poteka!\nŽelite nadaljevati v ozadju?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Sinhronizacija ali ustvarjanje videov še poteka!\n"
+"Želite nadaljevati v ozadju?"
 
 msgid "Sync this content."
 msgstr "Sinhroniziraj to vsebino."
@@ -1644,14 +1881,35 @@ msgstr "Zavihek desno"
 msgid "Target: "
 msgstr "Cilj: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "Preobleke DreamPlex '%s' ni mogoče uporabiti, namesto nje je prikazana privzeta preobleka."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Za te nastavitve je treba znova zagnati GUI:\n\n%s\n\nGa želite znova zagnati zdaj?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Za te nastavitve je treba znova zagnati GUI:\n"
+"\n"
+"%s\n"
+"\n"
+"Ga želite znova zagnati zdaj?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "Odgovora plex.tv ni mogoče prebrati:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "To ni odgovor strežnika %s, preverite naslov in vrsto strežnika."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Odgovora plex.tv ni mogoče prebrati:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Aplikacija je poslala naslov s strežnika, ki ni v nastavitvah DreamPlex."
@@ -1665,18 +1923,37 @@ msgstr "Pasica izpusti knjižnice, ki so v nastavitvah strežnika Plex izključe
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Ura sprejemnika je napačna, zato varne povezave ne uspejo. Preklopite na kanal s časovnim signalom ali nastavite časovni strežnik."
 
+msgid "The code is wrong."
+msgstr "Koda je napačna."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Mednje sodi tudi datoteka zadnjega zagona. Imenuje se dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Datoteka ni bila najdena na omrežnih pogonih sprejemnika:\n\n%s\nPreverite preslikave tega strežnika. Naslov se zdaj predvaja kot pretok."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Datoteka ni bila najdena na omrežnih pogonih sprejemnika:\n"
+"\n"
+"%s\n"
+"Preverite preslikave tega strežnika. Naslov se zdaj predvaja kot pretok."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Datoteka ni bila najdena na sprejemniku.\n\nPreverite, ali je omrežni pogon priklopljen."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Datoteka ni bila najdena na sprejemniku.\n"
+"\n"
+"Preverite, ali je omrežni pogon priklopljen."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Ozadje prevzame barve, ki jih je strežnik našel na sliki naslova."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "Lokalni žeton za %s je shranjen."
 
@@ -1685,6 +1962,10 @@ msgstr "Tipka MENU tam skrije knjižnice in spremeni njihov vrstni red. To ni za
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Nova preobleka se uporabi ob naslednjem odprtju vtičnika."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "S %s (modra) geslo ni potrebno."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "PIN je bil napačen! Uporabnik ne bo zamenjan."
@@ -1698,23 +1979,73 @@ msgstr "Strežnik odgovarja, vendar zavrača dostop. Odprite njegove nastavitve 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Strežnik ne odgovarja. Je vklopljen ter sta naslov in vrata pravilna?"
 
+msgid "The server does not take the API key."
+msgstr "Strežnik ne sprejme ključa API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Strežnik ne sprejme imena ali gesla uporabnika."
+
 msgid "The server has not got the subtitles."
 msgstr "Strežnik ni prejel podnapisov."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Strežnik ne pozna uporabnika z imenom %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Strežnik verjetno ni dosegljiv. Preverite njegove nastavitve in povezavo!\n"
+"\n"
+"Želite poskusiti znova?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Strežnik verjetno ni dosegljiv. Ga želite zagnati z Wake on LAN?\n"
+"\n"
+"Opomba:\n"
+"Če izberete Da, se glede na vaše nastavitve počaka %s sekund, da se strežnik zažene."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Podnapisi so na voljo in izbrani za ta naslov."
 
+msgid "The user name is missing."
+msgstr "Manjka uporabniško ime."
+
 msgid "The user was not found!"
 msgstr "Uporabnik ni bil najden!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Videa ni mogoče prikazati: na tem sprejemniku manjka paket gstreamer1.0-plugin-dvbmediasink.\nNamestite ga iz vira in znova zaženite GUI."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Videa ni mogoče prikazati: na tem sprejemniku manjka paket gstreamer1.0-plugin-dvbmediasink.\n"
+"Namestite ga iz vira in znova zaženite GUI."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Videov ni mogoče ustvariti, manjkajo ti programi: %s\n\nSistem > Preverjanje sistema namesti paket %s.\nZa zapiranje pritisnite EXIT."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videov ni mogoče ustvariti, manjkajo ti programi: %s\n"
+"\n"
+"Sistem > Preverjanje sistema namesti paket %s.\n"
+"Za zapiranje pritisnite EXIT."
 
 msgid "Then it stands still."
 msgstr "Nato se ustavi."
+
+msgid "There are no favourites yet."
+msgstr "Priljubljenih še ni."
 
 msgid "There are no lyrics for this song."
 msgstr "Za to skladbo ni besedila pesmi."
@@ -1737,26 +2068,54 @@ msgstr "Ničesar ni za izbrisati."
 msgid "They cannot be searched without it."
 msgstr "Brez tega jih ni mogoče iskati."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Ta sprejemnik ne more dekodirati pretokov %s!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Te datoteke ni mogoče prebrati:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Te datoteke ni mogoče prebrati:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Ta datoteka je bila delno predvajana.\n\nŽelite nadaljevati?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Ta datoteka je bila delno predvajana.\n"
+"\n"
+"Želite nadaljevati?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Naloži slike vseh naslovov izbranega strežnika, ozadja tudi v %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Ta preslikava že obstaja.\n\nOddaljena pot: %s\nLokalna pot: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Ta preslikava že obstaja.\n"
+"\n"
+"Oddaljena pot: %s\n"
+"Lokalna pot: %s"
+
+msgid "This page is no longer valid."
+msgstr "Ta stran ni več veljavna."
 
 msgid "This picture cannot be shown."
 msgstr "Te slike ni mogoče prikazati."
 
 msgid "This player can not do that."
 msgstr "Ta predvajalnik tega ne zmore."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Ta strežnik ni povezan z vašim računom Emby Connect. To uredite na strežniku, v nastavitvah uporabnika."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Ta naslov je na seznamu za ogled, vendar ne na tem strežniku."
@@ -1767,6 +2126,9 @@ msgstr "Ura"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Določa, ali je ta strežnik prikazan na seznamu."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Preveč napačnih kod. Zelena tipka ustvari novo."
+
 msgid "Total:"
 msgstr "Skupaj:"
 
@@ -1776,6 +2138,7 @@ msgstr "Napovednik"
 msgid "Trailers of YouTube"
 msgstr "Napovedniki z YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "Napovedniki z YouTube potrebujejo paket %s. Preverjanje sistema ga namesti iz vira."
 
@@ -1785,11 +2148,21 @@ msgstr "Prekodirano"
 msgid "Tv Shows"
 msgstr "Serije"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Povezava z %s ni mogoča\nRazlog: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Povezava z %s ni mogoča\n"
+"Razlog: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Imena gostitelja ni mogoče najti: %s\nPreverite, ali je pravilno"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Imena gostitelja ni mogoče najti: %s\n"
+"Preverite, ali je pravilno"
 
 msgid "Unseen:"
 msgstr "Neogledano:"
@@ -1803,8 +2176,8 @@ msgstr "Želite uporabiti uporabnike Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Zahtevaj PIN za preklop nazaj na uporabnika plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Uporabite, če imate za ozadja videe m1v"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Uporabite, če imate za ozadja videe m1v. Glasba serij, hitro listanje in TV v živo v pogledih so potem izklopljeni."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Uporabite, če je strežnik Plex v nastavitvah zaščiten."
@@ -1818,24 +2191,33 @@ msgstr "Omogoči zagon vtičnika neposredno iz glavnega menija."
 msgid "User Interface Settings"
 msgstr "Nastavitve vmesnika"
 
+msgid "User name"
+msgstr "Uporabniško ime"
+
 msgid "Version"
 msgstr "Različica"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Različica, avtorji ter podatki o sprejemniku in strežnikih."
 
 msgid "Video Codec:"
 msgstr "Videokodek:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Pogled '%s'"
 
 msgid "View Settings"
 msgstr "Nastavitve pogleda"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Čakanje na plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Čakanje na %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Nastavitve Wake on LAN"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Wake on LAN potrebuje naslov MAC strežnika, to ni naslov MAC: %s"
 
@@ -1860,14 +2242,29 @@ msgstr "Kaj se zgodi z naslovom, ki je predolg."
 msgid "What stands beside this colour"
 msgstr "Kaj je ob tej barvi"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Kaj prikaže tipka za video pri naslovu: napovednike s strežnika (potreben je Plex Pass) ali iskanje na YouTube (potreben je paket yt-dlp, namesti ga Preverjanje sistema)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Kaj tipka VIDEO prikaže za naslov: napovednike s strežnika (Plex potrebuje Plex Pass) ali iskanje na YouTube (potrebuje paket yt-dlp, namesti ga Preverjanje sistema)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Ob odprtju strežnika: 50 najnovejših filmov in serij iz vsake knjižnice, največ enkrat na uro."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Kje je slika in koliko prostora dobi."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Katero vrsto strežnika želite dodati?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "S kodo na plex.tv/link (priporočeno)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Z barvami, slikami in pisavo preobleke. Vsi razen »kot v preobleki« prikazujejo TV v živo."
+
+msgid "With the name and the password from these settings"
+msgstr "Z imenom in geslom iz teh nastavitev"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "S potjo, če obstaja, npr. moj.streznik.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Brez TV v živo za meniji zaslon vedno počrni."
@@ -1884,17 +2281,31 @@ msgstr "X-Plex-Token za prijavo v ta strežnik. Ima prednost pred lokalno prijav
 msgid "Year:"
 msgstr "Leto:"
 
+msgid "You can close this page."
+msgstr "To stran lahko zaprete."
+
 msgid "YouTube does not answer."
 msgstr "YouTube ne odgovarja."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Ta sprejemnik ne more dekodirati tega videopretoka!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Ta sprejemnik ne more dekodirati tega videopretoka!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "kot v preobleki"
 
 msgid "ask"
 msgstr "vprašaj"
 
 msgid "automatically"
 msgstr "samodejno"
+
+msgid "bar"
+msgstr "vodoravno"
 
 msgid "beside the title"
 msgstr "ob naslovu"
@@ -1974,11 +2385,23 @@ msgstr "pomikaj"
 msgid "like the bar"
 msgstr "kot vrstica"
 
+msgid "list in the middle"
+msgstr "seznam na sredini"
+
+msgid "list on the left"
+msgstr "seznam levo"
+
+msgid "list on the right"
+msgstr "seznam desno"
+
 msgid "local network"
 msgstr "lokalno omrežje"
 
 msgid "magenta"
 msgstr "magenta"
+
+msgid "middle, scrolls through"
+msgstr "sredina, se pomika"
 
 msgid "no"
 msgstr "ne"
@@ -2022,6 +2445,10 @@ msgstr "oranžna"
 msgid "page by page"
 msgstr "po straneh"
 
+msgid "phone or PC"
+msgstr "telefon ali PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "način predvajanja '%s'"
 
@@ -2030,9 +2457,6 @@ msgstr "predvajanje 'vse'"
 
 msgid "playmode 'single'"
 msgstr "predvajanje 'posamično'"
-
-msgid "plex client for enigma2"
-msgstr "odjemalec Plex za Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"

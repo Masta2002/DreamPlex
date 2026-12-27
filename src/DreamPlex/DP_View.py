@@ -23,6 +23,7 @@ You should have received a copy of the GNU General Public License
 from os import remove, walk
 from os.path import exists, join
 from random import shuffle
+from types import SimpleNamespace
 from urllib.parse import quote_plus
 
 from enigma import ePicLoad, eServiceReference, eSize, eTimer, gFont
@@ -55,10 +56,10 @@ from .DP_Settings import DPS_Settings
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
-from .DP_Wall import similarTitles
+from .DP_Wall import DPS_TitleDetails, similarTitles
 from .DP_YouTube import YouTubeTrailer
-from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
-from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper
+from .DPH_Common import downloadToFile, durationToTime, fireAndForget, getLiveTv, getRatingValue, getSizedUrl, getSkinResolution, getXmlContent, loadPicture, pictureFit, printl2 as printl, runInThread
+from .DPH_ScreenHelper import DPH_Filter, DPH_MultiColorFunctions, DPH_Screen, DPH_ScreenHelper, ShowsServerName
 from .DPH_Singleton import Singleton
 from .DPH_StillPicture import StillPicture
 
@@ -81,12 +82,13 @@ class RatingStars(ProgressBar):
 		return isApplied
 
 
-class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
+class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 
 	onNumberKeyLastChar = "#"
 	showMedia = False
+	shownInFull = None  # the title that the info key has loaded everything of, with fast scrolling
 	isFolder = False
 	forceUpdate = False
 	lastTagType = None
@@ -208,7 +210,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 			"right": (self.onKeyRight, _("Next page")),
 			"up": (self.onKeyUp, None),
 			"down": (self.onKeyDown, None),
-			"info": (self.onKeyInfo, _("Load the pictures and details of this title")),
+			"info": (self.onKeyInfo, _("show 'Details'")),
 			"menu": (self.onKeyMenu, _("Menu of the title")),
 			"video": (self.onKeyVideo, _("Extras and trailers")),
 			"audio": (self.onKeyAudio, _("Choose the audio track")),
@@ -464,7 +466,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		data = self.selection[1] if self.selection is not None else None
 		if data is not None:
 			keys += ["ok", "menu", "scroll"]
-			if self.fastScroll:  # else all is shown at once
+			if self.fastScroll or self.hasTitlePage(data):
 				keys.append("info")
 			if "ratingKey" in data and self.serverConfig.loadExtraData.value == "1":
 				keys.append("video")
@@ -472,11 +474,48 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 				keys += ["audio", "text"]
 		return keys
 
+	def hasTitlePage(self, data):
+		return "ratingKey" in data and (data.get("tagType") == "Video" or data.get("type") in ("show", "season"))
+
 	def onKeyInfo(self):
+		"""The page of the title. With fast scrolling the first press loads what the list left out."""
+		selection = self["listview"].getCurrent()
+		if selection is not None and self.pendingLoad is None:  # else it is still loading
+			if self.fastScroll and self.shownInFull is not selection[1]:
+				self.showInFull()
+			elif self.hasTitlePage(selection[1]):
+				self.openTitlePage(selection)
+
+	def showInFull(self):
 		# for this title only, the next one is shown fast again
 		self.showMedia = True
 		self.refresh()
 		self.showMedia = False
+		self.shownInFull = self.selection[1] if self.selection is not None else None
+
+	def openTitlePage(self, row):
+		if config.plugins.dreamplex.useBackdropVideos.value and self.loadedStillPictureLib:
+			self.stopBackdropVideo()
+		states = ((self.seenPic, "seen"), (self.startedPic, "started"))
+		entry = row[:3] + (next((name for picture, name in states if picture is not None and row[3] is picture), "unseen"),) + row[4:]
+		# what the colour keys of this list are set to counts there as well
+		modes = SimpleNamespace(entries=self.listViewList, autoPlayMode=self.autoPlayMode, resumeMode=self.resumeMode, playbackMode=str(self.playbackMode))
+		self.session.openWithCallback(lambda answer=None: self.onTitlePageClosed(row[1], entry, answer), DPS_TitleDetails, entry, self.libraryName, modes)
+
+	def onTitlePageClosed(self, data, entry, answer=None):
+		if self.session.nav.getCurrentlyPlayingServiceReference() is None:  # something was played there
+			self.sessionData = False
+			self.themeMusicIsRunning = False
+			if not config.plugins.dreamplex.stopLiveTvOnStartup.value and self.liveTvInViews:
+				self.restoreLiveTv()
+		if data.get("tagType") != "Video":  # episodes may have been watched
+			self.refreshEntryViewState()
+		elif answer is not None and answer is not entry:
+			self.applyRefreshedViewState(data, [[answer]], None)
+		if self.fastScroll:
+			self.showInFull()
+		else:
+			self.refresh()
 
 	def onKeyMenu(self):
 		if self["listview"].getCurrent() is not None:  # else it is still loading
@@ -529,10 +568,8 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 		if choice is not None:
 			plexInstance = self.plexInstance
-			address = f"{plexInstance.http}://{self.server}"
-			ratingKey = choice[3]
-			# cloud-hosted extras come with an absolute URL already
-			url = str(choice[2]) if str(choice[2]).startswith("http") else f"{address}{choice[2]}"
+			server, ratingKey = self.server, choice[3]
+			url = plexInstance.getAddress(server, str(choice[2]))
 
 			def onTitle(library, error):
 				if not self.execing:  # something else was opened meanwhile
@@ -546,7 +583,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 					printl(f"could not load the extra: {error}", self, "W")
 					self.session.open(MessageBox, _("No extras found ...\n\nPress exit to return."), MessageBox.TYPE_INFO)
 
-			runInThread(lambda: plexInstance.getMoviesFromSection(f"{address}/library/metadata/{ratingKey}"), onTitle, screen=self)
+			runInThread(lambda: plexInstance.getTitle(server, ratingKey), onTitle, screen=self)
 
 	def myCallback(self, stillPlaying):
 		if stillPlaying[0]:  # Bool
@@ -584,12 +621,12 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 				return
 
 			plexInstance = Singleton().getPlexInstance()
-			url = f"{plexInstance.http}://{entryData['server']}/library/metadata/{entryData['ratingKey']}"
+			server, ratingKey = entryData["server"], entryData["ratingKey"]
 
 			# fetch off the main loop, then patch the row in the callback. The
 			# callback gets the row's dict, not its index: by the time the answer
 			# arrives a letter filter may have changed which row sits there.
-			runInThread(lambda: plexInstance.getMoviesFromSection(url),
+			runInThread(lambda: plexInstance.getTitle(server, ratingKey),
 					lambda result, error: self.applyRefreshedViewState(entryData, result, error), screen=self)
 
 		except Exception as e:
@@ -735,7 +772,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		self.setColorFunction(color="blue", level="2", functionList=(_("show 'Details'"), self.toggleDetails))
 
 		self.setColorFunction(color="red", level="3", functionList=(_("Server Settings"), self.showServerSettings))
-		self.setColorFunction(color="green", level="3", functionList=(_("Plex Settings"), self.showGeneralSettings))
+		self.setColorFunction(color="green", level="3", functionList=(_("Settings"), self.showGeneralSettings))
 		self.setColorFunction(color="yellow", level="3", functionList=(_("delete Media"), self.deleteMedias))
 		self.setColorFunction(color="blue", level="3", functionList=(_("use for Mapping"), self.useForMappingHelper))
 
@@ -1236,6 +1273,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 			self.leaveNow()
 
 	def refresh(self):
+		self.shownInFull = None
 		# the pictures of the title before are not wanted any more
 		if self.posterTimer is not None:
 			self.posterTimer.stop()
@@ -1342,12 +1380,8 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		pass
 
 	def setDuration(self):
-		duration = str(self.details.get("duration", " - "))
-
-		if duration == " - ":
-			self["duration"].setText(duration)
-		else:
-			self["duration"].setText(durationToTime(duration))
+		duration = self.details.get("duration")
+		self["duration"].setText(durationToTime(duration) if duration else " - ")
 
 	def showTexts(self):
 		for name in ("title", "tagline", "summary", "cast", "writer", "director", "studio"):
@@ -1638,15 +1672,15 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 	def sendWatchState(self, isWatched):
 		"""Tells the server and returns the selected row with its new icon."""
 		currentSelection = self["listview"].getCurrent()
-		url = self.seenUrl if isWatched else self.unseenUrl
-		if currentSelection is None or not url:
+		request = self.seenUrl if isWatched else self.unseenUrl
+		if currentSelection is None or not request:
 			return None
 
 		self.forceUpdate = True
 		self.watchStateChanged = True
 
 		# in the background, the icon does not wait for the answer
-		fireAndForget(lambda: Singleton().getPlexInstance().doRequest(url))
+		fireAndForget(lambda: Singleton().getPlexInstance().send(request))
 
 		myList = list(currentSelection)
 		myList[3] = self.seenPic if isWatched else self.unseenPic
@@ -1664,7 +1698,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 
 		if not self.isFolder:
 			# the server rescans asynchronously anyway, we do not wait for it
-			fireAndForget(lambda url=self.refreshUrl: Singleton().getPlexInstance().doRequest(url))
+			fireAndForget(lambda request=self.refreshUrl: Singleton().getPlexInstance().send(request))
 			ratingKeys = [x[1]["ratingKey"] for x in self.beforeFilterListViewList if "ratingKey" in x[1]]
 			storedFiles = StoredFiles(self.mediaPath, config.plugins.dreamplex.cachefolderpath.value)
 			runInThread(lambda: storedFiles.forgetTitles(self.image_prefix, ratingKeys), lambda failed, error: self.getViewListData(), screen=self)
@@ -1702,13 +1736,15 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 		theme = self.details.get("theme")
 		if theme and theme != self.lastPlayedTheme and self.execing:
 			printl(f"theme: {theme}", self, "D")
-			plexInstance = Singleton().getPlexInstance()
-			server = self.details["server"]
-			url = f"{plexInstance.http}://{server}{theme}{plexInstance.get_aTokenForServer(server) or ''}"
+			self.lastPlayedTheme = theme
+			details, plexInstance = self.details, Singleton().getPlexInstance()
+			runInThread(lambda: plexInstance.getThemeUrl(details), lambda url, error: self.startTheme(url, details), screen=self)
+
+	def startTheme(self, url, details):
+		if url and details is self.details and self.execing:
 			self.session.nav.stopService()
 			self.session.nav.playService(eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}"))
 			self.themeMusicIsRunning = True
-			self.lastPlayedTheme = theme
 
 	def showPicture(self, name, loader, picture):
 		if picture is not None:
@@ -1764,7 +1800,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 				onLoaded(name, error)
 
 		if details.get(key):
-			url = details[key].replace("&width=999&height=999", f"&width={width}&height={height}")
+			url = getSizedUrl(details[key], width, height)
 			printl(f"download url: {url}", self, "D")
 			# an unknown server has no token
 			downloadToFile(url, target, self.plexInstance.get_hTokenForServer(details["server"]), onDone, self)
@@ -1851,7 +1887,7 @@ class DP_View(ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_Multi
 					width = valueLeft - left
 				font = parseFont(attributes["font"], self.scale)
 				wanted = size = font.pointSize
-				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText(), True).width() > width:
+				while size > wanted * 2 // 3 and getTextBoundarySize(label.instance, gFont(font.family, size), eSize(9999, height), label.getText()).width() > width:
 					size -= 1
 				if size < wanted:
 					label.instance.setFont(gFont(font.family, size))

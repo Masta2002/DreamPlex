@@ -7,6 +7,15 @@ V 3.0
 * new folder structure as in the other oe-alliance-plugins, built with setuptools
 * Python 3 only
 * an installed plugin that is not used loads only its settings at the start of enigma2
+* servers of Jellyfin and Emby next to those of Plex: several of different kinds at the same time, each with its own entry in the main menu
+* Jellyfin and Emby: libraries, search, continue watching, watched marks, favourites, people, versions, tracks, converting at the server, sign in with name and password, an API key, Quick Connect (Jellyfin) or Emby Connect
+* sign in without the remote control: the receiver shows a page for the phone or the PC to enter name and password, only in the home network and only with the code from the screen
+* the main menu and the System menu explain the selected entry
+* a coloured point beside each server in the main menu and in the list of the servers: online, not signed in or offline
+* the main menu and the menu of a server can each be a list on the left, in the middle or on the right, a list that scrolls through the middle or a bar, in every skin and in its colours, with the TV
+* a new server gets its address from a search in the home network
+* the free TV channels of Plex with what is on now and next, for everybody with an account (menu of a Plex server); encrypted ones are left out
+* main menu sorted anew: servers, live TV, System with everything else
 * works without a hard disk, a broken skin falls back to the default one, another skin needs no restart
 * the skins YouPlex (four colors) and Plex Experience by rossi2000 and stein17 are part of the plugin
 * the skin Carousel by discovery81: menus as a list on the left, a banner with suggestions (continue watching, new) in the menu of a server
@@ -29,11 +38,12 @@ V 3.0
 * converted titles come with 1080p and 8 Mbps (it was 1024x768 with 2), for servers without an own setting
 * tested on openATV and OpenViX
 * trailers of YouTube with yt-dlp (video button, page of a title); replaces the plugin YTTrailer, which no longer works
+* the settings are sorted anew: the skin is with the user interface, servers and libraries have a group of their own
 * the menu of a server can be arranged: hide libraries, change the order (menu key, to be switched on in the settings)
 * the log says how long the server, a page and the start of a title took, with which player, and where an error came from
 * the log can be written to /tmp, /home/root/logs, /hdd, the folder for the logs of enigma2 or an own folder
 * display of the receiver: large pictures, times in a column, font size, scrolling titles, colors of the bar; the times are right for converted titles as well
-* every skin fits HD, FHD and WQHD: it is in the package once and scaled when it is loaded, simple pictures are SVG
+* every skin fits HD, FHD and WQHD: it is in the package once, enigma2 scales it, simple pictures are SVG
 * readable lists, pictures for TrueHD, DTS-HD, FLAC, PCM and 2.20
 * player: cover of the current title, last title of a list, audio track in the language of the receiver, subtitles when streaming, standby and sleep timer, start and watched position
 * player: skip intro and credits, countdown to the next title, chapters, choice of the player (gstreamer or exteplayer3)
@@ -41,6 +51,7 @@ V 3.0
 * search with the virtual keyboard, Home users can be asked for at the start
 * plex.tv is only used with a valid certificate, no tokens in the log
 * poster wall as a view for movies and shows, title page with seasons, extras and similar titles
+* the info key opens the title page from the lists as well; with fast scrolling the first press loads the details, the second opens the page
 * collections, playlists, sorting, more filters, play a list in random order
 * photo libraries with slide show
 * external subtitles without transcoding, conversion of the sound only

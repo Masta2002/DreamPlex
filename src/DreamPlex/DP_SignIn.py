@@ -20,8 +20,10 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from json import loads
+from json import dumps, loads
 from time import time
+from urllib.error import HTTPError
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from enigma import eTimer
@@ -37,10 +39,34 @@ except ImportError:  # only openATV has it
 	QRCode = None
 
 from . import _
-from .DPH_Common import getPlexHeader, getSslContext, getUUID, printl2 as printl, runInThread
+from .DPH_Common import getPlexHeader, getSslContext, getUUID, getVersion, printl2 as printl, runInThread
 
 
-class PlexTvPin:
+class SignInError(OSError):
+	"""Its text says all, nothing was out of reach."""
+
+
+class SignInWithCode:
+	"""What the screen below needs of each way to sign in. All but getStatus() may block, so call it in a thread."""
+
+	HOST = ""  # who is waited for
+
+	def __init__(self):
+		self.code = ""
+		self.validUntil = 0
+
+	def isExpired(self):
+		return time() > self.validUntil
+
+	def getStatus(self):
+		"""@return: what stands below the code"""
+		return _("Waiting for %s ...") % self.HOST
+
+	def stop(self):
+		"""The code is not needed any more."""
+
+
+class PlexTvPin(SignInWithCode):
 	"""
 	Signs in to plex.tv without a password on the receiver: plex.tv hands out
 	a code, the user enters it on the phone or the PC at plex.tv/link, and
@@ -51,9 +77,8 @@ class PlexTvPin:
 	LINK = "https://plex.tv/link?pin=%s"
 
 	def __init__(self):
+		SignInWithCode.__init__(self)
 		self.pinId = None
-		self.code = ""
-		self.validUntil = 0
 
 	def request(self):
 		answer = self.ask("/api/v2/pins", method="POST")
@@ -61,9 +86,6 @@ class PlexTvPin:
 		self.code = answer["code"].upper()
 		self.validUntil = time() + int(answer.get("expiresIn") or 900)
 		return self.code
-
-	def isExpired(self):
-		return time() > self.validUntil
 
 	def getAccount(self):
 		"""
@@ -73,6 +95,9 @@ class PlexTvPin:
 		token = self.ask(f"/api/v2/pins/{self.pinId}").get("authToken")
 		if not token:
 			return None
+		return self.getUser(token)
+
+	def getUser(self, token):
 		user = self.ask("/api/v2/user", token=token)
 		return {"token": token, "username": user.get("username") or user.get("email") or user.get("title") or "", "id": int(user.get("id") or 0)}
 
@@ -84,6 +109,140 @@ class PlexTvPin:
 		request = Request(f"https://{self.HOST}{path}", data=b"" if method == "POST" else None, headers=headers, method=method)
 		with urlopen(request, timeout=20, context=getSslContext(self.HOST)) as response:
 			return loads(response.read().decode("UTF-8"))
+
+	def getTitle(self):
+		return _("Sign in to plex.tv")
+
+	def getText(self, hasQRCode):
+		if hasQRCode:
+			return _("Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:")
+		return _("Open plex.tv/link on your phone or PC, sign in and enter this code:")
+
+	def getLink(self):
+		return self.LINK % self.code
+
+
+class QuickConnectPin(SignInWithCode):
+	"""The same for a Jellyfin server: whoever is signed in there already enters the code."""
+
+	HOST = "Jellyfin"
+	SECONDS = 600  # the server forgets the code then
+
+	def __init__(self, library):
+		SignInWithCode.__init__(self)
+		self.library = library
+		self.secret = None
+
+	def ask(self, path, method="GET", body=None):
+		library = self.library
+		library.lastError = None
+		headers = {"Content-Type": "application/json"} if body else None
+		answer = library.request(library.getContentUrl(None, path), method, headers, body)[1]
+		if answer is False:
+			raise OSError(library.lastError)
+		return library.read(answer)
+
+	def request(self):
+		try:
+			answer = self.ask("/QuickConnect/Initiate", method="POST")
+		except OSError as error:
+			if "401" in str(error):  # what the server says when it is switched off
+				raise SignInError(_("Quick Connect is switched off at the server.")) from error
+			raise
+		self.secret, self.code = answer["Secret"], answer["Code"]
+		self.validUntil = time() + self.SECONDS
+		return self.code
+
+	def getAccount(self):
+		if not self.ask(f"/QuickConnect/Connect?secret={self.secret}").get("Authenticated"):
+			return None
+		self.library.userName = ""  # it is the one who has entered the code
+		account = self.ask("/Users/AuthenticateWithQuickConnect", method="POST", body=dumps({"Secret": self.secret}))
+		return {"username": self.library.userName} if self.library.takeAccount(account) else None
+
+	def getTitle(self):
+		return "Quick Connect"
+
+	def getText(self, hasQRCode):
+		return _("Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:")
+
+	def getLink(self):
+		return self.library.getContentUrl(None, "/web/#/quickconnect")
+
+
+class EmbyConnectPin(SignInWithCode):
+	"""
+	The same for an Emby server, over the service of Emby: the code belongs to
+	an account there that is linked with a user of the server.
+	"""
+
+	HOST = "Emby Connect"
+	ADDRESS = "https://connect.emby.media/service"
+	LINK = "https://emby.media/pin"
+	SECONDS = 900  # the service says itself when a code is too old, this is only if it does not
+
+	def __init__(self, library):
+		SignInWithCode.__init__(self)
+		self.library = library
+		self.account = None  # number and token at the service, the code is good for only one time
+
+	def ask(self, path, values=None, headers=None):
+		"""@param values: are sent to the service, None if something is only read"""
+		body = urlencode(values).encode() if values else None
+		request = Request(f"{self.ADDRESS}{path}", data=body, headers={"X-Application": f"DreamPlex/{getVersion()}", "Accept": "application/json", **(headers or {})})
+		with urlopen(request, timeout=20, context=getSslContext("connect.emby.media")) as response:
+			return loads(response.read().decode("UTF-8"))
+
+	def request(self):
+		self.code = str(self.ask("/pin", {"deviceId": getUUID()})["Pin"])
+		self.validUntil = time() + self.SECONDS
+		return self.code
+
+	def isConfirmed(self):
+		try:
+			answer = self.ask(f"/pin?deviceId={quote(getUUID())}&pin={quote(self.code)}")
+		except HTTPError as error:
+			if error.code != 404:  # that is what a code gets that is not known any more
+				raise
+			answer = {"IsExpired": True}
+		if answer.get("IsExpired"):
+			self.validUntil = 0
+		return bool(answer.get("IsConfirmed"))
+
+	def getAccount(self):
+		if self.account is None and self.isConfirmed():
+			answer = self.ask("/pin/authenticate", {"deviceId": getUUID(), "pin": self.code})
+			self.account = answer["UserId"], answer["AccessToken"]
+			self.validUntil = time() + self.SECONDS  # nobody has to enter another code
+		return self.signIn() if self.account else None
+
+	def signIn(self):
+		"""The service has a key for each server of the account, and the server gives its own token for it."""
+		library, (number, token) = self.library, self.account
+		library.lastError = None
+		serverId = library.read(library.request(library.getContentUrl(None, "/System/Info/Public"))[1]).get("Id")
+		if not serverId:
+			raise SignInError(library.lastError or _("The server does not answer. Is it switched on, and are address and port right?"))
+		servers = self.ask(f"/servers?userId={quote(number)}", headers={"X-Connect-UserToken": token})
+		key = next((x["AccessKey"] for x in servers if str(x.get("SystemId")).lower() == serverId.lower()), None)
+		if key is None:
+			raise SignInError(_("This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."))
+		answer = library.read(library.request(library.getContentUrl(None, f"/Connect/Exchange?format=json&ConnectUserId={quote(number)}"), extraHeaders=library.getHeadersWithToken(key))[1])
+		if not answer.get("AccessToken"):
+			raise SignInError(library.lastError)
+		headers = library.getHeadersWithToken(answer["AccessToken"])
+		user = library.read(library.request(library.getContentUrl(None, f"/Users/{answer['LocalUserId']}"), extraHeaders=headers)[1])
+		library.userName = ""  # it is the one who has entered the code
+		return {"username": library.userName} if library.takeAccount({"AccessToken": answer["AccessToken"], "User": {"Id": answer["LocalUserId"], "Name": user.get("Name")}}) else None
+
+	def getTitle(self):
+		return self.HOST
+
+	def getText(self, hasQRCode):
+		return _("Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:")
+
+	def getLink(self):
+		return self.LINK
 
 
 class DPS_SignIn(Screen):
@@ -115,16 +274,17 @@ class DPS_SignIn(Screen):
 
 	INTERVAL_MS = 3000
 
-	def __init__(self, session):
+	def __init__(self, session, createPin=PlexTvPin):
+		"""@param createPin: makes what has the code, a new one when it is too old"""
+		self.createPin = createPin
+		self.pin = createPin()
 		if QRCode:
 			self.skin = self.skinWithQRCode
 		Screen.__init__(self, session)
-		self.setTitle(_("Sign in to plex.tv"))
+		self.setTitle(self.pin.getTitle())
 		if QRCode:
 			self["qrcode"] = QRCode()
-			self["text"] = Label(_("Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"))
-		else:
-			self["text"] = Label(_("Open plex.tv/link on your phone or PC, sign in and enter this code:"))
+		self["text"] = Label(self.pin.getText(QRCode is not None))
 		self["code"] = Label("")
 		self["status"] = Label("")
 		self["key_red"] = StaticText(_("Close"))
@@ -134,29 +294,33 @@ class DPS_SignIn(Screen):
 			"red": self.keyCancel,
 			"green": self.requestCode
 		}, -1)
-		self.pin = None
 		self.timer = eTimer()
 		self.timer.callback.append(self.askForAccount)
 		self.onFirstExecBegin.append(self.requestCode)
 		self.onClose.append(self.timer.stop)
+		self.onClose.append(self.stopPin)
 
 	def showCode(self, code):
 		self["code"].setText(code)
 		if QRCode:
-			self["qrcode"].setText(PlexTvPin.LINK % code if code else "")
+			self["qrcode"].setText(self.pin.getLink() if code else "")
+
+	def stopPin(self):
+		self.pin.stop()
 
 	def requestCode(self):
 		self.timer.stop()
+		self.stopPin()
 		self.showCode("")
 		self["status"].setText(_("Loading..."))
-		self.pin = pin = PlexTvPin()
+		self.pin = pin = self.createPin()
 		runInThread(pin.request, lambda code, error: self.onCode(pin, error), screen=self)
 
 	def onCode(self, pin, error):
 		if pin is self.pin:  # else a newer one was asked for
 			if error is None:
 				self.showCode(pin.code)
-				self["status"].setText(_("Waiting for plex.tv ..."))
+				self["status"].setText(pin.getStatus())
 				self.timer.start(self.INTERVAL_MS, True)
 			else:
 				self.showError(error)
@@ -178,8 +342,8 @@ class DPS_SignIn(Screen):
 				self.timer.start(self.INTERVAL_MS, True)
 
 	def showError(self, error):
-		printl(f"plex.tv: {error}", self, "W")
-		self["status"].setText(_("Could not reach plex.tv:\n%s") % error)
+		printl(f"{self.pin.HOST}: {error}", self, "W")
+		self["status"].setText(str(error) if isinstance(error, SignInError) else _("Could not reach %s:\n%s") % (self.pin.HOST, error))
 
 	def keyCancel(self):
 		self.close(None)

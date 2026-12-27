@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > API key (optional)"
+msgstr " > Κλειδί API (προαιρετικό)"
 
 msgid " > Access Token (optional)"
 msgstr " > Access Token (προαιρετικό)"
@@ -22,11 +25,17 @@ msgstr " > Αυτόματη εκκίνηση"
 msgid " > Connection Type"
 msgstr " > Τύπος σύνδεσης"
 
+msgid " > Kind of server"
+msgstr " > Είδος διακομιστή"
+
 msgid " > Local Authentication"
 msgstr " > Τοπική ταυτοποίηση"
 
 msgid " > Name"
 msgstr " > Όνομα"
+
+msgid " > Password"
+msgstr " > Κωδικός"
 
 msgid " > Playback Type"
 msgstr " > Τύπος αναπαραγωγής"
@@ -51,6 +60,9 @@ msgstr " > Τρέιλερ"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Χρήση Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > Όνομα χρήστη"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Ερώτηση για τον χρήστη στην εκκίνηση"
@@ -115,37 +127,53 @@ msgstr " >> Token του plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> Όνομα χρήστη plex.tv"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d επεισόδιο"
 msgstr[1] "%d επεισόδια"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d λεπτά"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d σεζόν"
 msgstr[1] "%d σεζόν"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d δευτερόλεπτα"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (συνιστάται)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Σεζόν %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s τρέιλερ"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: %d νέες εικόνες"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: %d νέες εικόνες, %d απέτυχαν"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: λογαριασμός στο plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: σύνδεση με τον διακομιστή"
 
@@ -233,14 +261,20 @@ msgstr "> Λειτουργία του EXIT στο player"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Φόρτωση εικόνων νέων τίτλων στο παρασκήνιο"
 
+msgid "> Main menu"
+msgstr "> Κύριο μενού"
+
 msgid "> Media Folder Path"
 msgstr "> Φάκελος πολυμέσων"
 
-msgid "> Menus as a list on the left"
-msgstr "> Μενού ως λίστα στα αριστερά"
+msgid "> Menu of a server"
+msgstr "> Μενού διακομιστή"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Μενού σε 3D με ταινίες 3D"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Μουσική τίτλων στις σειρές"
 
 msgid "> Player Temp Path"
 msgstr "> Προσωρινός φάκελος του player"
@@ -286,6 +320,9 @@ msgstr "> Πρόσθετα στοιχεία για τις ενότητες το�
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Ζωντανή TV στις προβολές αντί για φόντα"
+
+msgid "> Show whether the servers are online"
+msgstr "> Εμφάνιση κατάστασης των διακομιστών"
 
 msgid "> Similar titles after a film"
 msgstr "> Παρόμοιοι τίτλοι μετά από ταινία"
@@ -365,6 +402,7 @@ msgstr ">> Ονομασίες πάνω από τους χρόνους"
 msgid ">> Older log files to keep"
 msgstr ">> Παλαιότερα αρχεία log"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Δεξιά, γραμμή %d"
 
@@ -374,9 +412,7 @@ msgstr ">> Δικός σας φάκελος"
 msgid ">> Picture on the display"
 msgstr ">> Εικόνα στην οθόνη ενδείξεων"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Μουσική τίτλων στις σειρές"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Μέγεθος γραμμής %d"
 
@@ -394,6 +430,9 @@ msgstr "Σε κάθε εκκίνηση δημιουργείται εδώ ένα 
 
 msgid "A new file is started when this size is reached."
 msgstr "Όταν συμπληρωθεί αυτό το μέγεθος, ξεκινά νέο αρχείο."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "Μια κουκκίδα δίπλα σε κάθε διακομιστή: πράσινο = σε σύνδεση, κίτρινο = σε σύνδεση αλλά χωρίς είσοδο χρήστη, κόκκινο = εκτός σύνδεσης, γκρι = γίνεται έλεγχος. Ο έλεγχος γίνεται κάθε λεπτό όσο είναι ανοικτό το κύριο μενού ή η λίστα διακομιστών."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "Ένα μικρό κείμενο πάνω από κάθε γραμμή, π.χ. Απομένουν."
@@ -419,6 +458,12 @@ msgstr "Προσθήκη καταχώρισης"
 msgid "Add User"
 msgstr "Προσθήκη χρήστη"
 
+msgid "Add server"
+msgstr "Νέος διακομιστής"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Προσθήκη, αλλαγή ή αφαίρεση διακομιστών, σύνδεση και αντιστοίχιση φακέλων δικτύου."
+
 msgid "Adding new mapping was not completed"
 msgstr "Η προσθήκη νέας αντιστοίχισης δεν ολοκληρώθηκε"
 
@@ -439,6 +484,9 @@ msgstr "Όλες οι ταινίες"
 
 msgid "All Shows"
 msgstr "Όλες οι σειρές"
+
+msgid "All channels"
+msgstr "Όλα τα κανάλια"
 
 msgid "All episodes"
 msgstr "Όλα τα επεισόδια"
@@ -467,8 +515,14 @@ msgstr "Κανάλια ήχου:"
 msgid "Audio Codec:"
 msgstr "Codec ήχου:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Λειτουργίες ήχου\n\nΗ αλλαγή της γλώσσας εδώ έχει αποτέλεσμα μόνο αν είναι ενεργή η διακωδικοποίηση!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Λειτουργίες ήχου\n"
+"\n"
+"Η αλλαγή της γλώσσας εδώ έχει αποτέλεσμα μόνο αν είναι ενεργή η διακωδικοποίηση!"
 
 msgid "Audio tracks"
 msgstr "Ροές ήχου"
@@ -485,6 +539,7 @@ msgstr "Πίσω"
 msgid "Backdrop"
 msgstr "Φόντο"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Φόντο %d από %d"
 
@@ -500,6 +555,7 @@ msgstr "Χωρίς αυτό δεν μπορούν να εμφανιστούν β
 msgid "Backdrops"
 msgstr "Φόντα"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Φόντα με %dx%d: %d"
 
@@ -593,17 +649,22 @@ msgstr "Ηθοποιοί"
 msgid "Cast:"
 msgstr "Ηθοποιοί:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Ηθοποιοί: %s"
 
 msgid "Change the port to your needs."
 msgstr "Αλλάξτε τη θύρα αν χρειάζεται."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Κεφάλαιο %d"
 
 msgid "Chapters"
 msgstr "Κεφάλαια"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Έλεγχος αν τα player, τα προγράμματα, οι φάκελοι και οι διακομιστές είναι έτοιμα, και εγκατάσταση όσων λείπουν."
 
 msgid "Choose the audio track"
 msgstr "Επιλογή ροής ήχου"
@@ -611,20 +672,26 @@ msgstr "Επιλογή ροής ήχου"
 msgid "Choose the subtitles"
 msgstr "Επιλογή υποτίτλων"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Πρόγραμμα για Plex, Jellyfin και Emby"
+
 msgid "Close"
 msgstr "Κλείσιμο"
 
 msgid "Close DreamPlex"
 msgstr "Κλείσιμο του DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Κλείσιμο του DreamPlex και επιστροφή στο κανάλι της TV."
+
+msgid "Code on the television"
+msgstr "Κωδικός στην τηλεόραση"
+
 msgid "Collections"
 msgstr "Συλλογές"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Ρυθμίστηκε ο επιβεβαιωμένος χρήστης του Plex!"
-
-msgid "Connection"
-msgstr "Σύνδεση"
 
 msgid "Connection Settings"
 msgstr "Ρυθμίσεις σύνδεσης"
@@ -641,11 +708,33 @@ msgstr "Συντελεστές"
 msgid "Converted streams (HLS)"
 msgstr "Διακωδικοποιημένες ροές (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"Δεν είναι προσβάσιμο: %s\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n%s\n\nΣυμβουλή: χρησιμοποιήστε σύνδεση μέσω IP με Access Token."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"Δεν ήταν δυνατή η σύνδεση με το plex.tv:\n"
+"%s\n"
+"\n"
+"Συμβουλή: χρησιμοποιήστε σύνδεση μέσω IP με Access Token."
 
 msgid "Current User:"
 msgstr "Τρέχων χρήστης:"
@@ -689,6 +778,9 @@ msgstr "Διαγραφή χρήστη"
 msgid "Delete stored pictures"
 msgstr "Διαγραφή αποθηκευμένων εικόνων"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Διαγραφή των εξωφύλλων και φόντων που είναι αποθηκευμένα στον δέκτη, για να ελευθερωθεί χώρος. Φορτώνονται ξανά όταν χρειαστούν."
+
 msgid "Deleted scene"
 msgstr "Κομμένη σκηνή"
 
@@ -707,6 +799,7 @@ msgstr "Σκηνοθέτης"
 msgid "Director:"
 msgstr "Σκηνοθέτης:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Σκηνοθέτης: %s"
 
@@ -728,11 +821,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. από stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "Το DreamPlex δεν μπορεί να γράψει στο %s. Επιλέξτε άλλον φάκελο στις ρυθμίσεις."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "Για αυτές τις ρυθμίσεις το DreamPlex πρέπει να ανοίξει ξανά:\n\n%s\n\nΝα γίνει τώρα;"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"Για αυτές τις ρυθμίσεις το DreamPlex πρέπει να ανοίξει ξανά:\n"
+"\n"
+"%s\n"
+"\n"
+"Να γίνει τώρα;"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Ο συγχρονισμός πολυμέσων ολοκληρώθηκε!\n"
@@ -752,6 +857,12 @@ msgstr "Ενεργοποιήστε το μόνο αν χρειάζεται. Επ
 msgid "Ends at"
 msgstr "Τέλος στις"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Εισαγωγή ονόματος και κωδικού πρόσβασης στο κινητό ή PC"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Εισαγάγετε το όνομα και τον κωδικό πρόσβασης ενός χρήστη στις ρυθμίσεις του διακομιστή."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Το όνομα του δέκτη σας, π.χ. Σαλόνι."
 
@@ -767,8 +878,15 @@ msgstr "Αυτόματο άνοιγμα αυτού του διακομιστή �
 msgid "Episodes"
 msgstr "Επεισόδια"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Σφάλμα!\nΜήνυμα σφάλματος: %s\nΠιέστε EXIT για κλείσιμο."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Σφάλμα!\n"
+"Μήνυμα σφάλματος: %s\n"
+"Πιέστε EXIT για κλείσιμο."
 
 msgid "Error:"
 msgstr "Σφάλμα:"
@@ -784,6 +902,12 @@ msgstr "Έξτρα"
 
 msgid "Extras and trailers"
 msgstr "Έξτρα και τρέιλερ"
+
+msgid "Favourites"
+msgstr "Αγαπημένα"
+
+msgid "Favourites: put on it or take off"
+msgstr "Αγαπημένα: προσθήκη ή αφαίρεση"
 
 msgid "Featurette"
 msgstr "Μικρό αφιέρωμα"
@@ -803,9 +927,11 @@ msgstr "Χωρίς αυτό οι ταινίες δεν έχουν εικόνα."
 msgid "Films that the server converts do not play without it."
 msgstr "Χωρίς αυτό δεν παίζουν οι ταινίες που μετατρέπει ο διακομιστής."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Τέλος: %d νέες εικόνες, %d απέτυχαν."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Τέλος: %d νέα βίντεο, %d απέτυχαν."
 
@@ -824,6 +950,7 @@ msgstr "Φάκελος για την προσωρινή μνήμη"
 msgid "Folder for the logs of enigma2"
 msgstr "Φάκελος log του Enigma2"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Φάκελος στον διακομιστή, π.χ. %s"
 
@@ -832,6 +959,10 @@ msgstr "Για προγράμματα όπως το lcd4linux: η αφίσα τ�
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "Για τηλεοράσεις και δέκτες χωρίς DTS. Ο διακομιστής μετατρέπει μόνο τον ήχο και αφήνει την εικόνα ως έχει. Με ServiceApp και exteplayer3 το κάνει ο ίδιος ο δέκτης."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Βρέθηκε στο οικιακό δίκτυο: %s"
 
 msgid "Framerate:"
 msgstr "Ρυθμός καρέ:"
@@ -860,9 +991,11 @@ msgstr "Το H.264 παίζει παντού. Το HEVC/H.265 μειώνει τ�
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (πειραματικό)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "Σφάλμα ανακατεύθυνσης HTTP: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "Σφάλμα απόκρισης HTTP: %s"
 
@@ -871,6 +1004,9 @@ msgstr "Απόκρυψη στίχων"
 
 msgid "Home Users"
 msgstr "Χρήστες Home"
+
+msgid "How do you want to sign in?"
+msgstr "Πώς θέλετε να συνδεθείτε;"
 
 msgid "IP"
 msgstr "IP"
@@ -890,8 +1026,8 @@ msgstr "Image"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "Στις λίστες εμφανίζονται μόνο ώρα και ημερομηνία, για τα υπόλοιπα πρέπει να παίζει ένας τίτλος."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "Στο μενού ενός διακομιστή: όσα ξεκινήσατε και ό,τι νέο υπάρχει. Για μενού στα αριστερά και για τα θέματα Carousel και Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "Στο μενού ενός διακομιστή: όσα ξεκινήσατε και ό,τι νέο υπάρχει. Για όλα τα είδη μενού, στο «όπως στο θέμα» μόνο αν το θέμα έχει χώρο για αυτό."
 
 msgid "Info:"
 msgstr "Πληροφορίες:"
@@ -911,8 +1047,15 @@ msgstr "Εγκατάσταση από το feed"
 msgid "Install it from the feed now?"
 msgstr "Να εγκατασταθεί τώρα από το feed;"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Εγκαταστήστε το πακέτο %s από το feed."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "Αντί για τον κωδικό πρόσβασης. Το όνομα χρήστη ορίζει ποιου οι σημάνσεις προβολής ισχύουν."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Περιβάλλον, αναπαραγωγή, φάκελοι και όλα τα άλλα που ισχύουν για όλους τους διακομιστές."
 
 msgid "Interview"
 msgstr "Συνέντευξη"
@@ -920,14 +1063,27 @@ msgstr "Συνέντευξη"
 msgid "Invalid Location"
 msgstr "Μη έγκυρη τοποθεσία"
 
+msgid "Is being checked ..."
+msgstr "Γίνεται έλεγχος ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Έχει επιλεγεί ως player, αλλά δεν είναι εγκατεστημένο. Εγκαταστήστε το πακέτο %s από το feed ή επιλέξτε άλλο player στις ρυθμίσεις."
 
 msgid "It is not on the watchlist any more."
 msgstr "Ο τίτλος δεν είναι πλέον στη λίστα παρακολούθησης."
 
+msgid "It is not one of the favourites any more."
+msgstr "Ο τίτλος δεν είναι πλέον στα αγαπημένα."
+
 msgid "It is on the watchlist now."
 msgstr "Ο τίτλος είναι τώρα στη λίστα παρακολούθησης."
+
+msgid "It is one of the favourites now."
+msgstr "Ο τίτλος είναι τώρα στα αγαπημένα."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Κρατά τις λίστες ενός διακομιστή Plex για λίγο μεγαλύτερη ταχύτητα."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Πλήκτρα 0 έως 9: επόμενη καταχώριση με αυτό το γράμμα"
@@ -956,9 +1112,6 @@ msgstr "Λίστες των βιβλιοθηκών"
 msgid "Live TV"
 msgstr "Ζωντανή TV"
 
-msgid "Load the pictures and details of this title"
-msgstr "Φόρτωση εικόνων και λεπτομερειών αυτού του τίτλου"
-
 msgid "Loading..."
 msgstr "Φόρτωση..."
 
@@ -971,11 +1124,20 @@ msgstr "MENU: αντιγραφή καταχώρισης"
 msgid "Main Menu"
 msgstr "Κύριο μενού"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Κύριο μενού και μενού διακομιστή, αντί για τον τρόπο που τα δείχνει το θέμα."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Δημιουργία σύντομων κινούμενων βίντεο φόντου από τα αποθηκευμένα φόντα. Τα φόντα φορτώνει πρώτα ο συγχρονισμός πολυμέσων στο μενού ενός διακομιστή."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Η αντιστοίχιση προστέθηκε.\n\nΔιαδρομή στον διακομιστή: %s\nΤοπική διαδρομή: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Η αντιστοίχιση προστέθηκε.\n"
+"\n"
+"Διαδρομή στον διακομιστή: %s\n"
+"Τοπική διαδρομή: %s"
 
 msgid "Mappings"
 msgstr "Αντιστοιχίσεις"
@@ -1031,6 +1193,7 @@ msgstr "Ταινίες"
 msgid "Music"
 msgstr "Μουσική"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Η βαθμολογία μου: %s"
 
@@ -1061,6 +1224,7 @@ msgstr "Επόμενη σελίδα"
 msgid "Next page or entry"
 msgstr "Επόμενη σελίδα ή καταχώριση"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Επόμενος τίτλος σε %d δ.: OK τώρα, EXIT όχι"
 
@@ -1070,8 +1234,14 @@ msgstr "Δεν υπάρχει Access Token! Ελέγξτε τη σύνδεση �
 msgid "No data in this section!"
 msgstr "Δεν υπάρχουν δεδομένα στην ενότητα!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Δεν βρέθηκαν έξτρα ...\n\nΠιέστε EXIT για επιστροφή."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Δεν βρέθηκαν έξτρα ...\n"
+"\n"
+"Πιέστε EXIT για επιστροφή."
 
 msgid "No rating"
 msgstr "Χωρίς βαθμολογία"
@@ -1079,6 +1249,11 @@ msgstr "Χωρίς βαθμολογία"
 msgid "No server answered the search."
 msgstr "Κανένας διακομιστής δεν απάντησε στην αναζήτηση."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Κανένας διακομιστής δεν απαντά στο %s. Ελέγξτε τη διεύθυνση και τη θύρα σε αυτές τις ρυθμίσεις."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Δεν βρέθηκαν υπότιτλοι: %s"
 
@@ -1109,6 +1284,12 @@ msgstr "OK: παράλειψη τίτλων τέλους"
 msgid "OK: skip the intro"
 msgstr "OK: παράλειψη εισαγωγής"
 
+msgid "Offline."
+msgstr "Εκτός σύνδεσης"
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Εκτός σύνδεσης. Το OK μπορεί να εκκινήσει τον διακομιστή με Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1121,17 +1302,41 @@ msgstr "Πλοηγός προσθέτων, επεκτάσεις ή κύριο μ
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Πλοηγός προσθέτων, επεκτάσεις ή κύριο μενού: ένα από αυτά πρέπει να μείνει ενεργό, αλλιώς το DreamPlex δεν θα μπορεί πλέον να ανοίξει."
 
+msgid "Online, please sign in."
+msgstr "Σε σύνδεση, συνδεθείτε."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Σε σύνδεση, ως χρήστης %s."
+
+msgid "Online."
+msgstr "Σε σύνδεση"
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Απομένουν μόνο %s ελεύθερα. Διαγράψτε αποθηκευμένες εικόνες ή επιλέξτε άλλον φάκελο."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Μόνο αν ο διακομιστής έχει βρει το σημείο, για αυτό χρειάζεται Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Μόνο αν ο διακομιστής έχει βρει το σημείο. Ένας διακομιστής Plex χρειάζεται Plex Pass για αυτό."
 
 msgid "Open"
 msgstr "Άνοιγμα"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Ανοίξτε το Jellyfin στο κινητό ή στον υπολογιστή, επιλέξτε Quick Connect στο μενού του χρήστη σας και εισαγάγετε αυτόν τον κωδικό:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Ανοίξτε το emby.media/pin στο κινητό ή στον υπολογιστή, συνδεθείτε με τον λογαριασμό σας Emby Connect και εισαγάγετε αυτόν τον κωδικό:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Ανοίξτε το plex.tv/link στο κινητό ή στον υπολογιστή, συνδεθείτε και εισαγάγετε αυτόν τον κωδικό:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Ανοίξτε τη διεύθυνση που φαίνεται κάτω στο κινητό ή στον υπολογιστή, στο οικιακό δίκτυο, και εισαγάγετε αυτόν τον κωδικό:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Άνοιγμα των βιβλιοθηκών αυτού του διακομιστή %s."
 
 msgid "Open the selected entry"
 msgstr "Άνοιγμα της επιλογής"
@@ -1159,6 +1364,9 @@ msgstr "Σελίδες:"
 
 msgid "Partly watched"
 msgstr "Μερικώς προβληθέν"
+
+msgid "Password"
+msgstr "Κωδικός"
 
 msgid "Path Settings"
 msgstr "Ρυθμίσεις φακέλων"
@@ -1223,17 +1431,12 @@ msgstr "Εισαγάγετε το PIN!"
 msgid "Please enter your search string: "
 msgstr "Εισαγάγετε το κείμενο αναζήτησης: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Εκτελέστε πρώτα τον συγχρονισμό πολυμέσων στο μενού ενός διακομιστή. Φορτώνει τις εικόνες στο μέγεθος που χρειάζεται, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Ρυθμίσεις Plex"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Ο διακομιστής Plex φαίνεται εκτός σύνδεσης. Ελέγξτε τις ρυθμίσεις ή τη σύνδεση!\n Νέα προσπάθεια;"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Ο διακομιστής Plex φαίνεται εκτός σύνδεσης. Εκκίνηση με Wake on LAN;\n\nΣημείωση:\nΑν επιλέξετε Ναι, θα υπάρξει αναμονή %s δευτερολέπτων για την εκκίνηση του διακομιστή, σύμφωνα με τις ρυθμίσεις σας."
+msgid "Plex channels"
+msgstr "Κανάλια Plex"
 
 msgid "Port / e-mail"
 msgstr "Θύρα / e-mail"
@@ -1259,14 +1462,20 @@ msgstr "Προηγούμενη σελίδα ή καταχώριση"
 msgid "Problem"
 msgstr "Πρόβλημα"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Προβλήματα: %d. Το OK δείχνει τι πρέπει να γίνει, το πράσινο εγκαθιστά ό,τι λείπει."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Προβλήματα: %d. Το OK δείχνει τι πρέπει να γίνει."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "Η διαδικασία ματαιώθηκε.\nΠιέστε EXIT για κλείσιμο."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Η διαδικασία ματαιώθηκε.\n"
+"Πιέστε EXIT για κλείσιμο."
 
 msgid "Programs for backdrop videos"
 msgstr "Προγράμματα για βίντεο φόντου"
@@ -1276,6 +1485,9 @@ msgstr "Σελίδα του έργου και βοήθεια"
 
 msgid "Python library for pictures"
 msgstr "Βιβλιοθήκη Python για εικόνες"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Το Quick Connect είναι απενεργοποιημένο στον διακομιστή."
 
 msgid "Random"
 msgstr "Τυχαία"
@@ -1340,6 +1552,7 @@ msgstr "Μετονομάζει αυτόματα το filename.eng.srt σε filen
 msgid "Resolution:"
 msgstr "Ανάλυση:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Συνέχιση από %s"
 
@@ -1351,9 +1564,6 @@ msgstr "Ίδιοι ρυθμοί bit με το H.264 αλλά μεγαλύτερ�
 
 msgid "Save"
 msgstr "Αποθήκευση"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Αποθηκεύει προσωρινά τις απαντήσεις του διακομιστή Plex για λίγο μεγαλύτερη ταχύτητα."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Σαρώστε τον κωδικό QR με το κινητό ή ανοίξτε το plex.tv/link, συνδεθείτε και εισαγάγετε αυτόν τον κωδικό:"
@@ -1400,6 +1610,7 @@ msgstr "Αναζήτηση υποτίτλων στο διαδίκτυο"
 msgid "Search..."
 msgstr "Αναζήτηση..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Αναζήτηση στο YouTube: %s"
 
@@ -1418,11 +1629,11 @@ msgstr "Προβληθέντα:"
 msgid "Select media to play"
 msgstr "Επιλογή πολυμέσων για αναπαραγωγή"
 
-msgid "Select plex folder"
-msgstr "Επιλογή φακέλου Plex"
-
 msgid "Select server"
 msgstr "Επιλογή διακομιστή"
+
+msgid "Select the folder of the server"
+msgstr "Επιλογή φακέλου του διακομιστή"
 
 msgid "Select your type how the box is reachable."
 msgstr "Επιλέξτε πώς είναι προσβάσιμος ο διακομιστής."
@@ -1432,9 +1643,6 @@ msgstr "Σειρές"
 
 msgid "Server"
 msgstr "Διακομιστής"
-
-msgid "Server %s"
-msgstr "Διακομιστής %s"
 
 msgid "Server Config"
 msgstr "Ρύθμιση διακομιστή"
@@ -1457,8 +1665,17 @@ msgstr "Ρυθμίσεις διακομιστή"
 msgid "Server Syncer"
 msgstr "Συγχρονισμός διακομιστή"
 
+msgid "Servers and Libraries"
+msgstr "Διακομιστές και βιβλιοθήκες"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Διακομιστές, ρυθμίσεις, βίντεο φόντου, αποθηκευμένες εικόνες και ο έλεγχος συστήματος."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "Το ServiceApp θα χρησιμοποιηθεί μόνο μετά από επανεκκίνηση του GUI. Επανεκκίνηση τώρα;"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Ρύθμιση του πρώτου διακομιστή: Plex, Jellyfin ή Emby."
 
 msgid "Settings"
 msgstr "Ρυθμίσεις"
@@ -1493,9 +1710,21 @@ msgstr "Δείχνει τον επιλεγμένο τίτλο και αυτόν 
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Εμφανίζονται όταν μια ταινία έπαιξε ως το τέλος και δεν ακολουθεί άλλος τίτλος."
 
+msgid "Sign in"
+msgstr "Σύνδεση"
+
 msgid "Sign in to plex.tv"
 msgstr "Σύνδεση στο plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Σύνδεση: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Συνδεθήκατε ως %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Συνδεδεμένος λογαριασμός στο plex.tv: %s."
 
@@ -1553,11 +1782,8 @@ msgstr "Έναρξη κάθε προβολής σε λειτουργία φίλ�
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Ξεκινά μετά από αυτόν τον χρόνο χωρίς πάτημα πλήκτρου, το πρώτο πλήκτρο την τερματίζει. Όχι κατά την αναπαραγωγή."
 
-msgid "State"
-msgstr "Κατάσταση"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Διακόπτει τη ζωντανή TV. Απαιτείται για τη μουσική τίτλων και τα βίντεο φόντου."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Σταματά τη ζωντανή TV. Το χρειάζεται η μουσική τίτλων στις σειρές (δείτε τις ρυθμίσεις προβολών)."
 
 msgid "Storage"
 msgstr "Χώρος"
@@ -1571,8 +1797,14 @@ msgstr "Ροή"
 msgid "Studio:"
 msgstr "Στούντιο:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Λειτουργίες υποτίτλων\n\nΗ αλλαγή των υποτίτλων εδώ έχει αποτέλεσμα μόνο με απευθείας τοπική αναπαραγωγή ή διακωδικοποίηση!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Λειτουργίες υποτίτλων\n"
+"\n"
+"Η αλλαγή των υποτίτλων εδώ έχει αποτέλεσμα μόνο με απευθείας τοπική αναπαραγωγή ή διακωδικοποίηση!"
 
 msgid "Subtitle Settings"
 msgstr "Ρυθμίσεις υποτίτλων"
@@ -1580,6 +1812,7 @@ msgstr "Ρυθμίσεις υποτίτλων"
 msgid "Subtitles"
 msgstr "Υπότιτλοι"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Βρέθηκαν υπότιτλοι: %s"
 
@@ -1607,8 +1840,12 @@ msgstr "Συγχρονισμός πολυμέσων"
 msgid "Sync Settings"
 msgstr "Ρυθμίσεις συγχρονισμού"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Ο συγχρονισμός ή η δημιουργία βίντεο εκτελείται ακόμη!\nΣυνέχιση στο παρασκήνιο;"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Ο συγχρονισμός ή η δημιουργία βίντεο εκτελείται ακόμη!\n"
+"Συνέχιση στο παρασκήνιο;"
 
 msgid "Sync this content."
 msgstr "Συγχρονισμός αυτού του περιεχομένου."
@@ -1640,14 +1877,35 @@ msgstr "Καρτέλα δεξιά"
 msgid "Target: "
 msgstr "Προορισμός: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "Το θέμα '%s' του DreamPlex δεν μπορεί να χρησιμοποιηθεί, εμφανίζεται το προεπιλεγμένο."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Για αυτές τις ρυθμίσεις χρειάζεται επανεκκίνηση του GUI:\n\n%s\n\nΕπανεκκίνηση τώρα;"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Για αυτές τις ρυθμίσεις χρειάζεται επανεκκίνηση του GUI:\n"
+"\n"
+"%s\n"
+"\n"
+"Επανεκκίνηση τώρα;"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "Η απάντηση του plex.tv δεν μπορεί να διαβαστεί:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Η απάντηση δεν είναι από %s, ελέγξτε τη διεύθυνση και το είδος του διακομιστή."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Η απάντηση του plex.tv δεν μπορεί να διαβαστεί:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Η εφαρμογή έστειλε τίτλο από διακομιστή που δεν υπάρχει στις ρυθμίσεις του DreamPlex."
@@ -1661,18 +1919,37 @@ msgstr "Το μπάνερ παραλείπει τις βιβλιοθήκες π�
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Το ρολόι του δέκτη είναι λάθος, γι' αυτό αποτυγχάνουν οι ασφαλείς συνδέσεις. Επιλέξτε ένα κανάλι με σήμα ώρας ή ρυθμίστε έναν διακομιστή ώρας."
 
+msgid "The code is wrong."
+msgstr "Ο κωδικός είναι λάθος."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Σε αυτά μετράει και το αρχείο της τελευταίας εκκίνησης. Το όνομά του είναι dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Το αρχείο δεν βρέθηκε στους δίσκους δικτύου του δέκτη:\n\n%s\nΕλέγξτε τις αντιστοιχίσεις αυτού του διακομιστή. Ο τίτλος παίζει τώρα ως ροή."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Το αρχείο δεν βρέθηκε στους δίσκους δικτύου του δέκτη:\n"
+"\n"
+"%s\n"
+"Ελέγξτε τις αντιστοιχίσεις αυτού του διακομιστή. Ο τίτλος παίζει τώρα ως ροή."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Το αρχείο δεν βρέθηκε στον δέκτη.\n\nΕλέγξτε αν ο δίσκος δικτύου είναι προσαρτημένος."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Το αρχείο δεν βρέθηκε στον δέκτη.\n"
+"\n"
+"Ελέγξτε αν ο δίσκος δικτύου είναι προσαρτημένος."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Το φόντο παίρνει τα χρώματα που βρήκε ο διακομιστής στην εικόνα του τίτλου."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "Το τοπικό token του %s αποθηκεύτηκε."
 
@@ -1681,6 +1958,10 @@ msgstr "Το πλήκτρο MENU αποκρύπτει εκεί βιβλιοθή�
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Το νέο θέμα θα χρησιμοποιηθεί στο επόμενο άνοιγμα του προσθέτου."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "Με %s (μπλε) δεν χρειάζεται ο κωδικός πρόσβασης."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "Λάθος PIN! Η αλλαγή χρήστη ματαιώνεται."
@@ -1694,23 +1975,73 @@ msgstr "Ο διακομιστής απαντά, αλλά αρνείται την
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Ο διακομιστής δεν απαντά. Είναι ενεργοποιημένος, και είναι σωστές η διεύθυνση και η θύρα;"
 
+msgid "The server does not take the API key."
+msgstr "Ο διακομιστής δεν δέχεται το κλειδί API."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Ο διακομιστής δεν δέχεται το όνομα ή τον κωδικό πρόσβασης του χρήστη."
+
 msgid "The server has not got the subtitles."
 msgstr "Ο διακομιστής δεν έλαβε τους υποτίτλους."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Ο διακομιστής δεν γνωρίζει χρήστη με το όνομα %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Ο διακομιστής φαίνεται εκτός σύνδεσης. Ελέγξτε τις ρυθμίσεις του και τη σύνδεση!\n"
+"\n"
+"Νέα προσπάθεια;"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Ο διακομιστής φαίνεται εκτός σύνδεσης. Εκκίνηση με Wake on LAN;\n"
+"\n"
+"Σημείωση:\n"
+"Αν πατήσετε ναι, θα γίνει αναμονή %s δευτερολέπτων για την εκκίνησή του, σύμφωνα με τις ρυθμίσεις σας."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Οι υπότιτλοι υπάρχουν και έχουν επιλεγεί για αυτόν τον τίτλο."
 
+msgid "The user name is missing."
+msgstr "Λείπει το όνομα χρήστη."
+
 msgid "The user was not found!"
 msgstr "Ο χρήστης δεν βρέθηκε!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Το βίντεο δεν μπορεί να εμφανιστεί: λείπει από τον δέκτη το πακέτο gstreamer1.0-plugin-dvbmediasink.\nΕγκαταστήστε το από το feed και επανεκκινήστε το GUI."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Το βίντεο δεν μπορεί να εμφανιστεί: λείπει από τον δέκτη το πακέτο gstreamer1.0-plugin-dvbmediasink.\n"
+"Εγκαταστήστε το από το feed και επανεκκινήστε το GUI."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Τα βίντεο δεν μπορούν να δημιουργηθούν, λείπουν αυτά τα προγράμματα: %s\n\nΤο Σύστημα > Έλεγχος συστήματος εγκαθιστά το πακέτο %s.\nΠιέστε EXIT για κλείσιμο."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Τα βίντεο δεν μπορούν να δημιουργηθούν, λείπουν αυτά τα προγράμματα: %s\n"
+"\n"
+"Το Σύστημα > Έλεγχος συστήματος εγκαθιστά το πακέτο %s.\n"
+"Πιέστε EXIT για κλείσιμο."
 
 msgid "Then it stands still."
 msgstr "Μετά μένει ακίνητος."
+
+msgid "There are no favourites yet."
+msgstr "Δεν υπάρχουν ακόμη αγαπημένα."
 
 msgid "There are no lyrics for this song."
 msgstr "Δεν υπάρχουν στίχοι για αυτό το τραγούδι."
@@ -1733,26 +2064,54 @@ msgstr "Δεν υπάρχει τίποτα για διαγραφή."
 msgid "They cannot be searched without it."
 msgstr "Χωρίς αυτό δεν είναι δυνατή η αναζήτηση."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Αυτός ο δέκτης δεν μπορεί να αναπαραγάγει ροές %s!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Αυτό το αρχείο δεν μπορεί να διαβαστεί:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Αυτό το αρχείο δεν μπορεί να διαβαστεί:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Αυτό το αρχείο έχει αναπαραχθεί εν μέρει.\n\nΘέλετε να συνεχίσετε;"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Αυτό το αρχείο έχει αναπαραχθεί εν μέρει.\n"
+"\n"
+"Θέλετε να συνεχίσετε;"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Φορτώνει τις εικόνες όλων των τίτλων του επιλεγμένου διακομιστή, τα φόντα και σε %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Αυτή η αντιστοίχιση υπάρχει ήδη.\n\nΔιαδρομή στον διακομιστή: %s\nΤοπική διαδρομή: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Αυτή η αντιστοίχιση υπάρχει ήδη.\n"
+"\n"
+"Διαδρομή στον διακομιστή: %s\n"
+"Τοπική διαδρομή: %s"
+
+msgid "This page is no longer valid."
+msgstr "Αυτή η σελίδα δεν ισχύει πλέον."
 
 msgid "This picture cannot be shown."
 msgstr "Αυτή η εικόνα δεν μπορεί να εμφανιστεί."
 
 msgid "This player can not do that."
 msgstr "Αυτό το player δεν μπορεί να το κάνει."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Αυτός ο διακομιστής δεν είναι συνδεδεμένος με τον λογαριασμό σας Emby Connect. Αυτό γίνεται στον διακομιστή, στις ρυθμίσεις του χρήστη."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Αυτός ο τίτλος είναι στη λίστα παρακολούθησης, αλλά όχι σε αυτόν τον διακομιστή."
@@ -1763,6 +2122,9 @@ msgstr "Ώρα"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Καθορίζει αν αυτός ο διακομιστής εμφανίζεται στη λίστα."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "Πάρα πολλοί λάθος κωδικοί. Το πράσινο πλήκτρο δημιουργεί νέο."
+
 msgid "Total:"
 msgstr "Σύνολο:"
 
@@ -1772,6 +2134,7 @@ msgstr "Τρέιλερ"
 msgid "Trailers of YouTube"
 msgstr "Τρέιλερ από το YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "Τα τρέιλερ από το YouTube χρειάζονται το πακέτο %s. Ο έλεγχος συστήματος το εγκαθιστά από το feed."
 
@@ -1781,11 +2144,21 @@ msgstr "Διακωδικοποίηση"
 msgid "Tv Shows"
 msgstr "Σειρές"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Αδύνατη η σύνδεση με %s\nΑιτία: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Αδύνατη η σύνδεση με %s\n"
+"Αιτία: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Δεν βρέθηκε ο διακομιστής: %s\nΕλέγξτε αν το όνομα είναι σωστό"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Δεν βρέθηκε ο διακομιστής: %s\n"
+"Ελέγξτε αν το όνομα είναι σωστό"
 
 msgid "Unseen:"
 msgstr "Μη προβληθέντα:"
@@ -1799,8 +2172,8 @@ msgstr "Χρήση χρηστών Home;"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Χρήση PIN για επιστροφή στον χρήστη του plex.tv;"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Χρησιμοποιήστε το αν έχετε βίντεο m1v ως φόντα"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Χρησιμοποιήστε το αν έχετε βίντεο m1v ως φόντα. Τότε η μουσική τίτλων στις σειρές, η γρήγορη κύλιση και η ζωντανή TV στις προβολές είναι ανενεργές."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Χρησιμοποιήστε το αν ο διακομιστής Plex απαιτεί ταυτοποίηση."
@@ -1814,24 +2187,33 @@ msgstr "Εμφανίζει το πρόσθετο απευθείας στο κύ�
 msgid "User Interface Settings"
 msgstr "Ρυθμίσεις περιβάλλοντος χρήστη"
 
+msgid "User name"
+msgstr "Όνομα χρήστη"
+
 msgid "Version"
 msgstr "Έκδοση"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Έκδοση, δημιουργοί και στοιχεία για τον δέκτη και τους διακομιστές."
 
 msgid "Video Codec:"
 msgstr "Codec βίντεο:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Προβολή '%s'"
 
 msgid "View Settings"
 msgstr "Ρυθμίσεις προβολής"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Αναμονή για το plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Αναμονή: %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Ρυθμίσεις Wake on LAN"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Το Wake on LAN χρειάζεται τη διεύθυνση MAC του διακομιστή, αυτή δεν είναι: %s"
 
@@ -1856,14 +2238,29 @@ msgstr "Τι γίνεται με έναν τίτλο που δεν χωράει.
 msgid "What stands beside this colour"
 msgstr "Ό,τι γράφει δίπλα σε αυτό το χρώμα"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Τι δείχνει το πλήκτρο βίντεο για έναν τίτλο: τα τρέιλερ του διακομιστή (χρειάζεται Plex Pass) ή αναζήτηση στο YouTube (χρειάζεται το πακέτο yt-dlp, το εγκαθιστά ο έλεγχος συστήματος)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Τι δείχνει το πλήκτρο βίντεο για έναν τίτλο: τα τρέιλερ του διακομιστή (το Plex χρειάζεται Plex Pass) ή αναζήτηση στο YouTube (χρειάζεται το πακέτο yt-dlp, το εγκαθιστά ο έλεγχος συστήματος)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "Όταν ανοίγει ένας διακομιστής: οι 50 νεότερες ταινίες και σειρές κάθε βιβλιοθήκης, το πολύ μία φορά την ώρα."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Πού βρίσκεται η εικόνα και πόσο χώρο παίρνει."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Τι είδους διακομιστή θέλετε να προσθέσετε;"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Με κωδικό στο plex.tv/link (συνιστάται)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Με τα χρώματα, τις εικόνες και τη γραμματοσειρά του θέματος. Όλα εκτός από το «όπως στο θέμα» δείχνουν την TV."
+
+msgid "With the name and the password from these settings"
+msgstr "Με το όνομα και τον κωδικό πρόσβασης από αυτές τις ρυθμίσεις"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Με τη διαδρομή, αν υπάρχει, π.χ. my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Χωρίς ζωντανή TV πίσω από τα μενού η οθόνη γίνεται πάντα μαύρη."
@@ -1880,17 +2277,31 @@ msgstr "X-Plex-Token για ταυτοποίηση σε αυτόν τον δια
 msgid "Year:"
 msgstr "Έτος:"
 
+msgid "You can close this page."
+msgstr "Μπορείτε να κλείσετε αυτή τη σελίδα."
+
 msgid "YouTube does not answer."
 msgstr "Το YouTube δεν απαντά."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Αυτός ο δέκτης δεν μπορεί να αναπαραγάγει αυτό το βίντεο!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Αυτός ο δέκτης δεν μπορεί να αναπαραγάγει αυτό το βίντεο!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "όπως στο θέμα"
 
 msgid "ask"
 msgstr "ερώτηση"
 
 msgid "automatically"
 msgstr "αυτόματα"
+
+msgid "bar"
+msgstr "οριζόντια"
 
 msgid "beside the title"
 msgstr "δίπλα στον τίτλο"
@@ -1970,11 +2381,23 @@ msgstr "κύλιση"
 msgid "like the bar"
 msgstr "όπως η μπάρα"
 
+msgid "list in the middle"
+msgstr "λίστα στη μέση"
+
+msgid "list on the left"
+msgstr "λίστα αριστερά"
+
+msgid "list on the right"
+msgstr "λίστα δεξιά"
+
 msgid "local network"
 msgstr "τοπικό δίκτυο"
 
 msgid "magenta"
 msgstr "ματζέντα"
+
+msgid "middle, scrolls through"
+msgstr "στη μέση, με κύλιση"
 
 msgid "no"
 msgstr "όχι"
@@ -2018,6 +2441,10 @@ msgstr "πορτοκαλί"
 msgid "page by page"
 msgstr "ανά σελίδα"
 
+msgid "phone or PC"
+msgstr "κινητό ή PC"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "αναπαραγωγή '%s'"
 
@@ -2026,9 +2453,6 @@ msgstr "αναπαραγωγή 'όλα'"
 
 msgid "playmode 'single'"
 msgstr "αναπαραγωγή 'ένα'"
-
-msgid "plex client for enigma2"
-msgstr "πελάτης Plex για το Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"

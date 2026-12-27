@@ -7,4 +7,5 @@ on:
 
 jobs:
   build:
+    if: startsWith(github.repository_owner, 'oe-alliance')  # not in the forks
     uses: oe-alliance-plugins/.github/.github/workflows/buildbot.yml@main

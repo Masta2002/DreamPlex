@@ -25,11 +25,6 @@ import os
 import re
 import sys
 
-try:
-	from PIL import Image
-except ImportError:
-	sys.exit("needs Pillow: py -3 -m pip install Pillow")
-
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # no length limit on the body: a TemplatedMultiContent can run long, and
@@ -56,12 +51,16 @@ def resolvePixmap(skinDir, pixmapPath):
 	name (accent variants live in their own folder), and report it as fine.
 	"""
 	if "/skins/" in pixmapPath:
-		tail = pixmapPath.split("/skins/", 1)[1]  # "<skin>/images/foo.png"
-		parts = tail.split("/", 1)
-		if len(parts) == 2:
-			return os.path.join(skinDir, parts[1])
+		return os.path.join(os.path.dirname(skinDir), pixmapPath.split("/skins/", 1)[1])  # "<skin>/images/foo.svg", also of another skin
 
 	return os.path.join(skinDir, "images", os.path.basename(pixmapPath))
+
+
+def getHeight(path):
+	"""In a folder "skin_default" enigma2 enlarges an SVG made for 1280x720, the row is for 1920x1080."""
+	with open(path, encoding="utf-8") as handle:
+		height = float(re.search(r'<svg\b[^>]*?\sheight="([\d.]+)"', handle.read()).group(1))
+	return round(height * 1.5) if "skin_default" in path else round(height)
 
 
 def main():
@@ -91,11 +90,11 @@ def main():
 			screen = screenAt(source, match.start())
 
 			if not os.path.exists(png):
-				rows.append((skinName, screen, item, "?", "MISSING PNG: " + png))
+				rows.append((skinName, screen, item, "?", "MISSING: " + png))
 				uncovered.append(screen)
 				continue
 
-			pixmapHeight = Image.open(png).height
+			pixmapHeight = getHeight(png)
 			hasBackground = "backgroundPixmap" in widget
 
 			if pixmapHeight >= item:
@@ -108,7 +107,7 @@ def main():
 
 			rows.append((skinName, screen, item, pixmapHeight, verdict))
 
-	print("%-14s %-22s %-6s %-6s %s" % ("skin", "screen", "item", "png", "verdict"))
+	print("%-14s %-22s %-6s %-6s %s" % ("skin", "screen", "item", "svg", "verdict"))
 	print("-" * 96)
 	for row in rows:
 		print("%-14s %-22s %-6s %-6s %s" % row)

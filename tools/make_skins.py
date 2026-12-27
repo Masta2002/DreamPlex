@@ -3,8 +3,8 @@
 """Makes the pictures of the skins smaller without a loss. Needs Pillow and pyoxipng (pip install pyoxipng).
 
 Run it at the end, after make_shapes.py, make_badges.py and new_skins.py. There
-is only one size of each skin, for 1920x1080: DP_SkinScaler.py of the plugin
-makes the others when the skin is loaded.
+is only one size of each skin, for 1920x1080: enigma2 makes the others, see
+make_shapes.py.
 """
 
 from os import listdir, walk

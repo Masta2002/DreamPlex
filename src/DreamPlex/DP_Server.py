@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License
 from copy import deepcopy
 from os.path import isfile, join
 
-from enigma import eTimer
+from enigma import eTimer, getDesktop
 
 from Components.ActionMap import ActionMap
 from Components.config import config, ConfigBoolean, configfile, ConfigSelection, getConfigListEntry
@@ -37,16 +37,20 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.InputBox import InputBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .DP_Config import copyServerEntryConfig, initServerEntryConfig
 from .DP_KeyStrip import ShowsKeys
+from .DP_Libraries import libraries
 from .DP_Mappings import DPS_Mappings
-from .DP_PlexLibrary import PlexLibrary
-from .DP_SignIn import DPS_SignIn
+from .DP_ServerStatus import serverStatus, ShowsServerStatus
+from .DP_SignIn import DPS_SignIn, EmbyConnectPin, QuickConnectPin
 from .DP_Users import DPS_Users
 from .DP_ViewFactory import getGuiElements
-from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, writeXmlContent
+from .DPH_Common import fireAndForget, getIpText, getXmlContent, printl2 as printl, runInThread, testPlexConnectivity, writeXmlContent
+from .DPH_MediaBrowserFinder import mediaBrowserFinder
 from .DPH_PlexGdm import PlexGdm
 from .DPH_ScreenHelper import DPH_PlexScreen, DPH_SettingsGroups
 from .DPH_Singleton import Singleton
@@ -56,11 +60,15 @@ from .DPH_Singleton import Singleton
 GDM_MAX_ATTEMPTS = 10
 
 
-class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
+class DPS_Server(ShowsKeys, ShowsServerStatus, Screen, DPH_PlexScreen):
+	"""For skinners: "entryList" has name (with a coloured point: online or not), address, port or e-mail, active, the settings and the sign of the kind of server (png = 5)."""
+
+	ICONS = resolveFilename(SCOPE_PLUGINS, "Extensions/DreamPlex/skins/default_FHD/icons")
 
 	gdmTimer = None
 	gdmClient = None
 	gdmAttempts = 0
+	othersFound = None  # list of the servers that are not Plex, None as long as it is not known
 
 	footerKeys = ("ok", "menu", "exit")
 
@@ -99,6 +107,8 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 				"menu": self.keyMenu,
 				}, -1)
 
+		self["entryList"].onSelectionChanged.append(self.updateHeader)
+		self.initServerStatus()
 		self.onLayoutFinish.append(self.finishLayout)
 		self.onClose.append(self.stopDiscovery)
 
@@ -106,7 +116,7 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		# first we set the pics for buttons
 		self.setColorFunctionIcons()
 
-		self["header"].setText(f"{_('Server List:')}   {_('MENU: copy the entry')}")
+		self.updateHeader()
 
 		self["columnHeader"].setText(_("Name                                         IP/plex.tv                                            Port/Email                                        Active"))
 
@@ -114,6 +124,11 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		self["btn_greenText"].setText(_("Add"))
 		self["btn_yellowText"].setText(_("Sync Media"))
 		self["btn_blueText"].setText(_("Discover"))
+
+	def getPicture(self, kind):
+		"""@return: the sign of the kind of server, as large as the skins have the place for it"""
+		size = 34 * getDesktop(0).size().height() // 1080
+		return LoadPixmap(join(self.ICONS, f"server-{kind}.svg"), getDesktop(0), None, size, size)
 
 	def buildEntryList(self):
 		self.myEntryList = []
@@ -131,12 +146,23 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 			active = _("yes") if serverConfig.state.value else _("no")
 
-			self.myEntryList.append((name, text1, text2, active, serverConfig))
+			self.myEntryList.append((serverStatus.getName(serverConfig, name), text1, text2, active, serverConfig, self.getPicture(serverConfig.serverKind.value)))
 
 		return self.myEntryList
 
 	def updateList(self):
 		self["entryList"].setList(self.buildEntryList())
+		self.updateHeader()
+		serverStatus.check()  # a new one or other settings
+
+	def onServerStatus(self):
+		self["entryList"].updateList(self.buildEntryList())  # keeps the selected entry
+		self.updateHeader()
+
+	def updateHeader(self):
+		serverConfig = self.getSelectedServer()
+		status = serverStatus.getText(serverConfig) if serverConfig is not None else ""
+		self["header"].setText(f"{serverConfig.name.value}: {status}   {_('MENU: copy the entry')}" if status else f"{_('Server List:')}   {_('MENU: copy the entry')}")
 
 	def getSelectedServer(self):
 		entry = self["entryList"].getCurrent()  # None in an empty list
@@ -146,11 +172,11 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		self.close()
 
 	def keyGreen(self):
-		self.session.openWithCallback(self.updateList, DPS_ServerConfig, None)
+		DPS_ServerConfig.askForKind(self.session, self.updateList)
 
 	def keyRed(self):
 		if self.getSelectedServer() is not None:
-			self.session.openWithCallback(self.deleteConfirm, MessageBox, _("Really delete this Server Entry?"))
+			self.session.openWithCallback(self.deleteConfirm, MessageBox, _("Really delete this Server Entry?"), default=False)
 
 	def useSelectedServerData(self, choice):
 		if choice is not None:
@@ -182,6 +208,9 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 		self.gdmClient = PlexGdm()
 		self.gdmClient.start_discovery(True)
+		self.othersFound = None
+		client = self.gdmClient
+		runInThread(mediaBrowserFinder.search, lambda found, error: self.onOthersFound(client, found), screen=self)
 
 		self.gdmAttempts = 0
 
@@ -192,14 +221,19 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 
 		self.gdmTimer.start(1000, False)
 
+	def onOthersFound(self, client, found):
+		"""The answers of Jellyfin and Emby."""
+		if client is self.gdmClient:  # else it is an older search
+			self.othersFound = found or []
+
 	def checkDiscovery(self):
 		self.gdmAttempts += 1
 
-		if not self.gdmClient.discovery_complete and self.gdmAttempts < GDM_MAX_ATTEMPTS:
+		if (not self.gdmClient.discovery_complete or self.othersFound is None) and self.gdmAttempts < GDM_MAX_ATTEMPTS:
 			printl(f"waiting for results ({self.gdmAttempts}/{GDM_MAX_ATTEMPTS})", self, "D")
 			return
 
-		serverList = self.gdmClient.getServerList()
+		serverList = [*(self.gdmClient.getServerList() or []), *(self.othersFound or [])]
 		printl(f"serverList: {serverList}", self, "D")
 		self.stopDiscovery()
 
@@ -210,7 +244,7 @@ class DPS_Server(ShowsKeys, Screen, DPH_PlexScreen):
 		menu = []
 		for server in serverList:
 			printl(f"server: {server}", self, "D")
-			menu.append((f"{server.get('serverName')} ({server.get('server')}:{server.get('port')})", server,))
+			menu.append((f"{libraries.NAMES[server.get('kind', 'plex')]}: {server.get('serverName')} ({server.get('server')}:{server.get('port')})", server,))
 
 		printl(f"menu: {menu}", self, "D")
 		self.session.openWithCallback(self.useSelectedServerData, ChoiceBox, title=_("Select server"), list=menu)
@@ -264,8 +298,18 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 	footerKeys = ("groups", "ok", "exit")
 
-	def __init__(self, session, entry, data=None, source=None):
-		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy"""
+	@staticmethod
+	def askForKind(session, onClosed):
+		"""A new server: first which kind it is, then its settings."""
+
+		def onKind(choice=None):
+			if choice:
+				session.openWithCallback(onClosed, DPS_ServerConfig, None, kind=choice[1])
+
+		session.openWithCallback(onKind, ChoiceBox, title=f"{_('Add server')}\n{_('Which kind of server do you want to add?')}", list=[(name, kind) for kind, name in libraries.NAMES.items()])
+
+	def __init__(self, session, entry, data=None, source=None, kind=None):
+		"""@param entry: None for a new one, then data is what the search has found or source the entry to copy, kind the one that was asked for"""
 		Screen.__init__(self, session)
 		self.initKeys()
 
@@ -312,6 +356,12 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 				self.current.name.value = data.get("serverName")
 				self.current.ip.value = [int(x) for x in ipBlocks]
 				self.current.port.value = int(data.get("port"))
+				self.current.serverKind.value = data.get("kind", "plex")
+				self.current.secureConnection.value = data.get("isSecure", False)
+			if kind is not None:
+				self.current.serverKind.value = kind
+				self.adaptToKind()
+				self.onLayoutFinish.append(self.searchServer)
 
 		else:
 			self.newmode = 0
@@ -333,6 +383,43 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		self.setColorFunctionIcons()
 
 		self.setKeyNames()
+
+	def searchServer(self):
+		"""The address of a new server, if one answers in the local network."""
+		kind = self.current.serverKind.value
+
+		def work():
+			if kind != "plex":
+				return mediaBrowserFinder.search((kind, ))
+			client = PlexGdm()
+			client.discover()
+			return client.getServerList()
+
+		runInThread(work, lambda found, error: self.onServersFound(kind, found or []), screen=self)
+
+	def onServersFound(self, kind, found):
+		if self.current.serverKind.value != kind or self.current.ip.value != self.current.ip.default or self.request is not None:
+			return  # something was entered meanwhile
+		known = {(getIpText(x.ip.value), x.port.value) for x in config.plugins.dreamplex.Entries if x is not self.current and x.connectionType.value == "0"}
+		found = [x for x in found if (x["server"], int(x.get("port") or 0)) not in known]
+		if len(found) > 1 and self.execing:
+			self.session.openWithCallback(self.useFoundServer, ChoiceBox, title=_("Select server"), list=[(f"{x.get('serverName')} ({x['server']}:{x.get('port')})", x) for x in found])
+		elif len(found) == 1:
+			self.useFoundServer(("", found[0]))
+		elif not found:
+			self["help"].setText(_("No server answered the search."))
+
+	def useFoundServer(self, choice=None):
+		if choice:
+			data = choice[1]
+			self.current.ip.value = [int(x) for x in data["server"].split(".")]
+			self.current.port.value = int(data["port"])
+			self.current.secureConnection.value = data.get("isSecure", False)
+			if self.isPlex():  # the others are called like their kind, both name themselves like the computer
+				self.current.name.value = data.get("serverName") or self.current.name.value
+			if self.authenticated:  # else the list is made in a moment
+				self.createSetup()
+			self["help"].setText(_("Found in the home network: %s") % f"{data.get('serverName')} ({data['server']}:{data['port']})")
 
 	def checkForPinUsage(self):
 		self.onShown = []
@@ -370,14 +457,18 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		self.cfglist.append(getConfigListEntry(_(" > State"), self.current.state, _("Toggle state to on/off to show this server in the list or not.")))
 		self.cfglist.append(getConfigListEntry(_(" > Autostart"), self.current.autostart, _("Enter this server automatically on startup.")))
 		self.cfglist.append(getConfigListEntry(_(" > Name"), self.current.name, _("Simply a name for better overview")))
-		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it).")))
+		self.cfglist.append(getConfigListEntry(_(" > Trailer"), self.current.loadExtraData, _("What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it).")))
 
 		self.cfglist.append(getConfigListEntry(_("Connection Settings"), config.plugins.dreamplex.about, ""))
+		self.cfglist.append(getConfigListEntry(_(" > Kind of server"), self.current.serverKind, ""))
 		self.cfglist.append(getConfigListEntry(_(" > Connection Type"), self.current.connectionType, _("Select your type how the box is reachable.")))
 
 		self.cfglist.append(getConfigListEntry(_(" > Secure connection (https)"), self.current.secureConnection, _("Needed if secure connections are set to required in the settings of the server.")))
 
-		if self.current.connectionType.value == "0" or self.current.connectionType.value == "1":  # IP or DNS
+		if not self.isPlex():
+			self.addMediaBrowserSettings()
+
+		elif self.current.connectionType.value == "0" or self.current.connectionType.value == "1":  # IP or DNS
 			self.cfglist.append(getConfigListEntry(_(" > Local Authentication"), self.current.localAuth, _("Use this if you secured your plex server in the settings.")))
 			if self.current.connectionType.value == "0":
 				self.addIpSettings()
@@ -399,8 +490,9 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self.cfglist.append(getConfigListEntry(_(" >> Convert DTS and TrueHD sound to AC3"), self.current.convertSound, _("For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it.")))
 
 		elif self.current.playbackType.value == "1":
-			self.cfglist.append(getConfigListEntry(_(" >> Use universal Transcoder"), self.current.universalTranscoder, _("Needs the HLS plugin of GStreamer, System check looks for it.")))
-			if not self.current.universalTranscoder.value:
+			if self.isPlex():
+				self.cfglist.append(getConfigListEntry(_(" >> Use universal Transcoder"), self.current.universalTranscoder, _("Needs the HLS plugin of GStreamer, System check looks for it.")))
+			if self.isPlex() and not self.current.universalTranscoder.value:
 				self.cfglist.append(getConfigListEntry(_(" >> Transcoding quality"), self.current.quality, _("Needs the HLS plugin of GStreamer, System check looks for it.")))
 				self.cfglist.append(getConfigListEntry(_(" >> Segmentsize in seconds"), self.current.segments, _("Needs the HLS plugin of GStreamer, System check looks for it.")))
 			else:
@@ -437,6 +529,32 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 		self.setKeyNames()
 
+	def isPlex(self):
+		return self.current.serverKind.value == "plex"
+
+	def addMediaBrowserSettings(self):
+		if self.current.connectionType.value == "1":
+			self.cfglist.append(getConfigListEntry(_(" >> DNS"), self.current.dns, _("With the path if there is one, e.g. my.server.net/jellyfin")))
+			self.cfglist.append(getConfigListEntry(_(" >> Port"), self.current.port, ""))
+		else:
+			self.addIpSettings()
+		hint = _("The password is not needed with %s (blue).") % self.getSignInWithCode()[0]
+		self.cfglist.append(getConfigListEntry(_(" > User name"), self.current.userName, hint))
+		self.cfglist.append(getConfigListEntry(_(" > Password"), self.current.userPassword, hint))
+		self.cfglist.append(getConfigListEntry(_(" > API key (optional)"), self.current.accessToken, _("Instead of the password. The user name says whose marks for watched count.")))
+
+	def getSignInWithCode(self):
+		"""@return: name of the way to sign in without a password, and what does it"""
+		return ("Quick Connect", QuickConnectPin) if self.current.serverKind.value == "jellyfin" else ("Emby Connect", EmbyConnectPin)
+
+	def adaptToKind(self):
+		"""Another kind of server was chosen: what was not changed yet gets the values that are usual for it."""
+		isPlex = self.isPlex()
+		if self.current.port.value == (8096 if isPlex else 32400):
+			self.current.port.value = 32400 if isPlex else 8096
+		if self.current.name.value in ("PlexServer", "Jellyfin", "Emby"):
+			self.current.name.value = {"plex": "PlexServer"}.get(self.current.serverKind.value, libraries.NAMES[self.current.serverKind.value])
+
 	def addIpSettings(self):
 		self.cfglist.append(getConfigListEntry(_(" >> IP"), self.current.ip, ""))
 		self.cfglist.append(getConfigListEntry(_(" >> Port"), self.current.port, ""))
@@ -458,7 +576,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 				self.cfglist.append(getConfigListEntry(_(" >> plex.tv Pincode"), self.current.myplexPin, _("Pincode for switching back from any home user.")))
 
 	def usesPlexTv(self):
-		return self.current.localAuth.value or self.current.connectionType.value == "2"
+		return self.isPlex() and (self.current.localAuth.value or self.current.connectionType.value == "2")
 
 	def setKeyNames(self):
 		self["btn_greenText"].setText(_("Save"))
@@ -467,7 +585,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self["btn_yellowText"].setText(_("Mappings"))
 			self["btn_yellowText"].show()
 			self["btn_yellow"].show()
-		elif self.current.localAuth.value:
+		elif self.isPlex() and self.current.localAuth.value:
 			self["btn_yellowText"].setText(_("get local auth Token"))
 			self["btn_yellowText"].show()
 			self["btn_yellow"].show()
@@ -491,8 +609,9 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		else:
 			self["btn_redText"].hide()
 			self["btn_red"].hide()
-			self["btn_blueText"].hide()
-			self["btn_blue"].hide()
+			self["btn_blueText"].setText(_("Sign in"))
+			self["btn_blueText"].show()
+			self["btn_blue"].show()
 
 	def settingChanged(self):
 		"""Rebuild the list: which rows it has depends on some of its values.
@@ -502,6 +621,10 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		"""
 
 		current = self["config"].getCurrent()  # None while the pin is not given
+		if current and current[1] is self.current.serverKind:
+			self.adaptToKind()
+		if not self.isPlex() and self.current.connectionType.value == "2":  # plex.tv
+			self.current.connectionType.value = "0"
 		if current and isinstance(current[1], (ConfigBoolean, ConfigSelection)):
 			self.createSetup()
 
@@ -527,7 +650,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 
 	def openLibrary(self):
 		"""With the settings as they are on the screen."""
-		self.plexInstance = Singleton().getPlexInstance(PlexLibrary(self.current))
+		self.plexInstance = Singleton().getPlexInstance(libraries.create(self.current))
 		return self.plexInstance
 
 	def keySave(self):
@@ -536,6 +659,9 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			return
 
 		plexInstance = self.openLibrary()
+		if not self.isPlex():
+			self.ask(plexInstance.checkAccount, self.onAccountChecked)
+			return
 
 		usesPlexTv = self.current.connectionType.value == "2"
 
@@ -581,8 +707,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		signInUnanswered = plexInstance.g_error and plexInstance.getLastResponse() is None
 
 		if needsToken and not signInUnanswered:
-			if self.current.myplexUsername.value and self.current.myplexPassword.value:
-				self.keyBlue()
+			if self.hasPlexTvPassword():
+				self.askForPlexTvToken()
 			else:
 				self.session.openWithCallback(self.onSignedInAndSave, DPS_SignIn)
 		elif signInUnanswered or not answered:
@@ -590,6 +716,14 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			self.session.openWithCallback(self.saveNow, MessageBox, message, MessageBox.TYPE_INFO)
 		else:
 			self.saveNow()
+
+	def onAccountChecked(self, isFine, error):
+		self.updateHelp()
+		if isFine:
+			self.saveNow()
+		else:  # a server that is off now, or a wrong password: the settings shall not be lost
+			message = (_("Error:") + "\n%s") % (self.plexInstance.lastError or error)
+			self.session.openWithCallback(self.saveNow, MessageBox, message, MessageBox.TYPE_INFO)
 
 	def copyMappings(self):
 		"""The network drives belong to the id of a server."""
@@ -644,7 +778,7 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		if self.useMappings and self.newmode == 0:
 			self.ask(self.openLibrary().getServerSectionPaths, self.onSectionPathsAsked)
 
-		elif self.current.localAuth.value:
+		elif self.isPlex() and self.current.localAuth.value:
 			self.ask(self.openLibrary().getPlexUserTokenForLocalServerAuthentication, self.onLocalTokenAsked)
 
 	def onSectionPathsAsked(self, serverpaths, error):
@@ -672,16 +806,70 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			printl("still asking, leaving ...", self, "D")
 			return
 
-		if self.current.myplexUsername.value and self.current.myplexPassword.value:
-			self.ask(self.openLibrary().getNewMyPlexToken, self.onTokenAsked)
+		if not self.isPlex():  # all ways need the server
+			library = self.openLibrary()
+			self.ask(lambda: testPlexConnectivity(library.g_host, int(library.serverConfig_port)), lambda isOnline, error: self.onServerTested(library.g_currentServer, isOnline))
 		else:
-			self.session.openWithCallback(self.onSignedIn, DPS_SignIn)
+			self.askForWay()
+
+	def onServerTested(self, address, isOnline):
+		self.updateHelp()
+		if isOnline:
+			self.askForWay()
+		else:
+			self.session.open(MessageBox, _("No server answers at %s. Please check the address and the port in these settings.") % address, MessageBox.TYPE_ERROR)
+
+	def askForWay(self):
+		self.session.openWithCallback(self.onWayChosen, ChoiceBox, title=f"{_('Sign in')}\n{_('How do you want to sign in?')}", list=self.getWaysToSignIn())
+
+	def hasPlexTvPassword(self):
+		return bool(self.current.myplexUsername.value and self.current.myplexPassword.value)
+
+	def askForPlexTvToken(self):
+		self.ask(self.openLibrary().getNewMyPlexToken, self.onTokenAsked)
+
+	def getWaysToSignIn(self):
+		"""@return: list of (text, method), the best one first"""
+		page = _("Enter name and password on the phone or PC")
+		if self.isPlex():
+			ways = [(_("With a code at plex.tv/link (recommended)"), lambda: self.session.openWithCallback(self.onSignedIn, DPS_SignIn)), (page, lambda: self.openPage(True))]
+			if self.hasPlexTvPassword():
+				ways.append((_("With the name and the password from these settings"), self.askForPlexTvToken))
+		else:
+			name, createPin = self.getSignInWithCode()
+			isBest = createPin is QuickConnectPin  # the one of Emby needs an account of its own
+			ways = [(_("%s (recommended)") % name if isBest else name, lambda: self.openSignIn(createPin)), (page, lambda: self.openPage(False))]
+			if not isBest:
+				ways.reverse()
+		return ways
+
+	def onWayChosen(self, choice=None):
+		if choice:
+			choice[1]()
+
+	def openSignIn(self, createPin):
+		library = self.openLibrary()
+		self.session.openWithCallback(self.onQuickConnected, DPS_SignIn, lambda: createPin(library))
+
+	def openPage(self, isPlexTv):
+		from .DP_WebSignIn import PlexTvWebSignIn, WebSignIn  # most of the time nobody signs in
+		library = self.openLibrary()
+		if isPlexTv:
+			self.session.openWithCallback(self.onSignedIn, DPS_SignIn, lambda: PlexTvWebSignIn(library, "plex.tv"))
+		else:
+			self.session.openWithCallback(self.onQuickConnected, DPS_SignIn, lambda: WebSignIn(library, self.current.name.value))
 
 	def onSignedInAndSave(self, account=None):
 		if self.storeAccount(account):
 			self.keySave()  # once more, plex.tv names its servers now
 		else:
 			self.saveNow()  # the rest of the settings shall not be lost
+
+	def onQuickConnected(self, account=None):
+		if account:
+			self.current.userPassword.value = ""  # an old one would be tried when the settings are saved
+			self.createSetup()
+			self.session.open(MessageBox, _("Signed in as %s.") % account["username"], MessageBox.TYPE_INFO, timeout=5)
 
 	def onSignedIn(self, account=None):
 		"""back from the screen with the code, without an account after EXIT"""
@@ -699,6 +887,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 			):
 				item.value = value
 				item.save()
+			if self.current.connectionType.value != "2":
+				self.current.localAuth.value = True  # the server at home takes the account too
 		return account is not None
 
 	def onTokenAsked(self, token, error):

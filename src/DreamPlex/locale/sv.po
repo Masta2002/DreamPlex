@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:08+0100\n"
+"POT-Creation-Date: 2026-12-27 20:17+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " > API key (optional)"
+msgstr " > API-nyckel (valfritt)"
 
 msgid " > Access Token (optional)"
 msgstr " > Åtkomsttoken (valfritt)"
@@ -22,11 +25,17 @@ msgstr " > Autostart"
 msgid " > Connection Type"
 msgstr " > Anslutningstyp"
 
+msgid " > Kind of server"
+msgstr " > Servertyp"
+
 msgid " > Local Authentication"
 msgstr " > Lokal inloggning"
 
 msgid " > Name"
 msgstr " > Namn"
+
+msgid " > Password"
+msgstr " > Lösenord"
 
 msgid " > Playback Type"
 msgstr " > Uppspelningstyp"
@@ -51,6 +60,9 @@ msgstr " > Trailer"
 
 msgid " > Use Wake on Lan (WoL)"
 msgstr " > Använd Wake on LAN (WoL)"
+
+msgid " > User name"
+msgstr " > Användarnamn"
 
 msgid " >> Ask for the user at the start"
 msgstr " >> Fråga efter användare vid start"
@@ -115,37 +127,53 @@ msgstr " >> plex.tv-token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv-användarnamn"
 
+#, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
 msgstr[0] "%d avsnitt"
 msgstr[1] "%d avsnitt"
 
+#, python-format
 msgid "%d minutes"
 msgstr "%d minuter"
 
+#, python-format
 msgid "%d season"
 msgid_plural "%d seasons"
 msgstr[0] "%d säsong"
 msgstr[1] "%d säsonger"
 
+#, python-format
 msgid "%d seconds"
 msgstr "%d sekunder"
 
+#, python-format
+msgid "%s (recommended)"
+msgstr "%s (rekommenderas)"
+
+#. TRANSLATORS: name of the show and number of its season
+#, python-format
 msgid "%s - Season %s"
 msgstr "%s - Säsong %s"
 
+#. TRANSLATORS: what is searched on YouTube, add the language if that finds better ones
+#, python-format
 msgid "%s trailer"
 msgstr "%s trailer"
 
+#, python-format
 msgid "%s: %d new pictures"
 msgstr "%s: %d nya bilder"
 
+#, python-format
 msgid "%s: %d new pictures, %d failed"
 msgstr "%s: %d nya bilder, %d misslyckades"
 
+#, python-format
 msgid "%s: account at plex.tv"
 msgstr "%s: konto på plex.tv"
 
+#, python-format
 msgid "%s: connection to the server"
 msgstr "%s: anslutning till servern"
 
@@ -233,14 +261,20 @@ msgstr "> EXIT-knappens funktion i spelaren"
 msgid "> Load pictures of new titles in the background"
 msgstr "> Hämta bilder för nya titlar i bakgrunden"
 
+msgid "> Main menu"
+msgstr "> Huvudmeny"
+
 msgid "> Media Folder Path"
 msgstr "> Mediekatalog"
 
-msgid "> Menus as a list on the left"
-msgstr "> Menyer som lista till vänster"
+msgid "> Menu of a server"
+msgstr "> Servermeny"
 
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menyer i 3D vid 3D-filmer"
+
+msgid "> Play Themes in TV Shows"
+msgstr "> Spela temamusik för serier"
 
 msgid "> Player Temp Path"
 msgstr "> Spelarens temp-katalog"
@@ -286,6 +320,9 @@ msgstr "> Visa ytterligare uppgifter för plex.tv-sektioner"
 
 msgid "> Show live TV in views instead of backdrops"
 msgstr "> Visa live-TV i vyerna i stället för bakgrunder"
+
+msgid "> Show whether the servers are online"
+msgstr "> Visa om servrarna är online"
 
 msgid "> Similar titles after a film"
 msgstr "> Liknande titlar efter en film"
@@ -365,6 +402,7 @@ msgstr ">> Namn ovanför tiderna"
 msgid ">> Older log files to keep"
 msgstr ">> Äldre loggfiler att behålla"
 
+#, python-format
 msgid ">> On the right, line %d"
 msgstr ">> Till höger, rad %d"
 
@@ -374,9 +412,7 @@ msgstr ">> Egen katalog"
 msgid ">> Picture on the display"
 msgstr ">> Bild på displayen"
 
-msgid ">> Play Themes in TV Shows"
-msgstr ">> Spela temamusik för serier"
-
+#, python-format
 msgid ">> Size of line %d"
 msgstr ">> Storlek på rad %d"
 
@@ -394,6 +430,9 @@ msgstr "Här skapas en ny dreamplex.log vid varje start. /tmp ligger i arbetsmin
 
 msgid "A new file is started when this size is reached."
 msgstr "En ny fil påbörjas när den här storleken har nåtts."
+
+msgid "A point beside each server: green = online, yellow = online but not signed in, red = offline, grey = is being checked. It is checked every minute as long as the main menu or the list of the servers is open."
+msgstr "En punkt vid varje server: grön = online, gul = online men inte inloggad, röd = offline, grå = kontrolleras. Kontrollen görs varje minut så länge huvudmenyn eller serverlistan är öppen."
 
 msgid "A small text above each line, e.g. Remaining."
 msgstr "En liten text ovanför varje rad, t.ex. Återstår."
@@ -419,6 +458,12 @@ msgstr "Lägg till post"
 msgid "Add User"
 msgstr "Lägg till användare"
 
+msgid "Add server"
+msgstr "Lägg till server"
+
+msgid "Add, change or remove servers, sign in and assign network folders."
+msgstr "Lägg till, ändra eller ta bort servrar, logga in och tilldela nätverksmappar."
+
 msgid "Adding new mapping was not completed"
 msgstr "Den nya mappningen lades inte till"
 
@@ -439,6 +484,9 @@ msgstr "Alla filmer"
 
 msgid "All Shows"
 msgstr "Alla serier"
+
+msgid "All channels"
+msgstr "Alla kanaler"
 
 msgid "All episodes"
 msgstr "Alla avsnitt"
@@ -467,8 +515,14 @@ msgstr "Ljudkanaler:"
 msgid "Audio Codec:"
 msgstr "Ljudcodec:"
 
-msgid "Audio Functions\n\nPlease take note that switching the language here will take only effect if you enable transcoding!"
-msgstr "Ljudspår\n\nObservera att ett byte av språk här bara har effekt om omkodning är aktiverad!"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Ljudspår\n"
+"\n"
+"Observera att ett byte av språk här bara har effekt om omkodning är aktiverad!"
 
 msgid "Audio tracks"
 msgstr "Ljudspår"
@@ -485,6 +539,7 @@ msgstr "Tillbaka"
 msgid "Backdrop"
 msgstr "Bakgrund"
 
+#, python-format
 msgid "Backdrop %d of %d"
 msgstr "Bakgrund %d av %d"
 
@@ -500,6 +555,7 @@ msgstr "Utan det går det inte att visa bakgrundsvideor."
 msgid "Backdrops"
 msgstr "Bakgrunder"
 
+#, python-format
 msgid "Backdrops with %dx%d: %d"
 msgstr "Bakgrunder med %dx%d: %d"
 
@@ -593,17 +649,22 @@ msgstr "Rollista"
 msgid "Cast:"
 msgstr "Rollista:"
 
+#, python-format
 msgid "Cast: %s"
 msgstr "Rollista: %s"
 
 msgid "Change the port to your needs."
 msgstr "Ändra porten vid behov."
 
+#, python-format
 msgid "Chapter %d"
 msgstr "Kapitel %d"
 
 msgid "Chapters"
 msgstr "Kapitel"
+
+msgid "Check whether the players, the programs, the folders and the servers are ready, and install what is missing."
+msgstr "Kontrollera om spelarna, programmen, mapparna och servrarna är redo och installera det som saknas."
 
 msgid "Choose the audio track"
 msgstr "Välj ljudspår"
@@ -611,20 +672,26 @@ msgstr "Välj ljudspår"
 msgid "Choose the subtitles"
 msgstr "Välj undertexter"
 
+msgid "Client for Plex, Jellyfin and Emby"
+msgstr "Klient för Plex, Jellyfin och Emby"
+
 msgid "Close"
 msgstr "Stäng"
 
 msgid "Close DreamPlex"
 msgstr "Stäng DreamPlex"
 
+msgid "Close DreamPlex and go back to the TV channel."
+msgstr "Stäng DreamPlex och gå tillbaka till TV-kanalen."
+
+msgid "Code on the television"
+msgstr "Koden på TV:n"
+
 msgid "Collections"
 msgstr "Samlingar"
 
 msgid "Confirmed User from Plex was configured!"
 msgstr "Användaren som Plex har bekräftat har ställts in!"
-
-msgid "Connection"
-msgstr "Anslutning"
 
 msgid "Connection Settings"
 msgstr "Anslutningsinställningar"
@@ -641,11 +708,33 @@ msgstr "Medverkande"
 msgid "Converted streams (HLS)"
 msgstr "Omkodade strömmar (HLS)"
 
-msgid "Could not reach plex.tv:\n%s"
-msgstr "Det gick inte att nå plex.tv:\n%s"
+#, python-format
+msgid ""
+"Could not reach %s:\n"
+"%s"
+msgstr ""
+"Kunde inte nå %s:\n"
+"%s"
 
-msgid "Could not reach plex.tv:\n%s\n\nTip: use an IP connection with an Access Token instead."
-msgstr "Det gick inte att nå plex.tv:\n%s\n\nTips: använd en IP-anslutning med en åtkomsttoken i stället."
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s"
+msgstr ""
+"Det gick inte att nå plex.tv:\n"
+"%s"
+
+#, python-format
+msgid ""
+"Could not reach plex.tv:\n"
+"%s\n"
+"\n"
+"Tip: use an IP connection with an Access Token instead."
+msgstr ""
+"Det gick inte att nå plex.tv:\n"
+"%s\n"
+"\n"
+"Tips: använd en IP-anslutning med en åtkomsttoken i stället."
 
 msgid "Current User:"
 msgstr "Aktuell användare:"
@@ -689,6 +778,9 @@ msgstr "Ta bort användare"
 msgid "Delete stored pictures"
 msgstr "Ta bort sparade bilder"
 
+msgid "Delete the covers and backdrops stored on the receiver to free space. They are loaded again when they are needed."
+msgstr "Ta bort omslagen och bakgrunderna som är sparade på mottagaren för att frigöra utrymme. De hämtas igen när de behövs."
+
 msgid "Deleted scene"
 msgstr "Bortklippt scen"
 
@@ -707,6 +799,7 @@ msgstr "Regissör"
 msgid "Director:"
 msgstr "Regissör:"
 
+#, python-format
 msgid "Director: %s"
 msgstr "Regissör: %s"
 
@@ -728,11 +821,23 @@ msgstr "DreamPlex"
 msgid "DreamPlex FHD-Blue-Mod. by stein17"
 msgstr "DreamPlex FHD-Blue-Mod. av stein17"
 
+#, python-format
 msgid "DreamPlex cannot write to %s. Choose another folder in the settings."
 msgstr "DreamPlex kan inte skriva till %s. Välj en annan katalog i inställningarna."
 
-msgid "DreamPlex has to be opened again for these settings:\n\n%s\n\nDo that now?"
-msgstr "DreamPlex måste öppnas på nytt för de här inställningarna:\n\n%s\n\nGöra det nu?"
+#, python-format
+msgid ""
+"DreamPlex has to be opened again for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Do that now?"
+msgstr ""
+"DreamPlex måste öppnas på nytt för de här inställningarna:\n"
+"\n"
+"%s\n"
+"\n"
+"Göra det nu?"
 
 msgid "DreamPlex: Mediasync finished!\n"
 msgstr "DreamPlex: Mediesynkningen är klar!\n"
@@ -752,6 +857,12 @@ msgstr "Aktivera endast vid behov. Gör pluginet betydligt långsammare."
 msgid "Ends at"
 msgstr "Slutar"
 
+msgid "Enter name and password on the phone or PC"
+msgstr "Ange namn och lösenord på telefonen eller datorn"
+
+msgid "Enter the name and the password of a user in the settings of the server."
+msgstr "Ange namn och lösenord för en användare i serverns inställningar."
+
 msgid "Enter the name of your box, e.g. Livingroom."
 msgstr "Ange mottagarens namn, t.ex. Vardagsrum."
 
@@ -767,8 +878,15 @@ msgstr "Öppna den här servern automatiskt vid start."
 msgid "Episodes"
 msgstr "Avsnitt"
 
-msgid "Error!\nError-message:%s\nPress Exit to close."
-msgstr "Fel!\nFelmeddelande: %s\nTryck på EXIT för att stänga."
+#, python-format
+msgid ""
+"Error!\n"
+"Error-message:%s\n"
+"Press Exit to close."
+msgstr ""
+"Fel!\n"
+"Felmeddelande: %s\n"
+"Tryck på EXIT för att stänga."
 
 msgid "Error:"
 msgstr "Fel:"
@@ -784,6 +902,12 @@ msgstr "Extra"
 
 msgid "Extras and trailers"
 msgstr "Extramaterial och trailrar"
+
+msgid "Favourites"
+msgstr "Favoriter"
+
+msgid "Favourites: put on it or take off"
+msgstr "Favoriter: lägg till eller ta bort"
 
 msgid "Featurette"
 msgstr "Kortreportage"
@@ -803,9 +927,11 @@ msgstr "Utan det har filmer ingen bild."
 msgid "Films that the server converts do not play without it."
 msgstr "Utan det går det inte att spela filmer som servern omkodar."
 
+#, python-format
 msgid "Finished: %d new pictures, %d failed."
 msgstr "Klart: %d nya bilder, %d misslyckades."
 
+#, python-format
 msgid "Finished: %d new videos, %d failed."
 msgstr "Klart: %d nya videor, %d misslyckades."
 
@@ -824,6 +950,7 @@ msgstr "Katalog för cachen"
 msgid "Folder for the logs of enigma2"
 msgstr "Katalog för Enigma2-loggar"
 
+#, python-format
 msgid "Folder on the server, e.g. %s"
 msgstr "Mapp på servern, t.ex. %s"
 
@@ -832,6 +959,10 @@ msgstr "För program som lcd4linux: affischen för titeln som spelas finns i /tm
 
 msgid "For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it."
 msgstr "För TV-apparater och mottagare utan DTS. Servern omvandlar bara ljudet och lämnar bilden som den är. Med ServiceApp och exteplayer3 gör mottagaren det själv."
+
+#, python-format
+msgid "Found in the home network: %s"
+msgstr "Hittad i hemnätverket: %s"
 
 msgid "Framerate:"
 msgstr "Bildfrekvens:"
@@ -860,9 +991,11 @@ msgstr "H.264 fungerar överallt. HEVC/H.265 halverar bithastigheten, men server
 msgid "HEVC/H.265 (experimental)"
 msgstr "HEVC/H.265 (experimentellt)"
 
+#, python-format
 msgid "HTTP redirect error: %s"
 msgstr "Fel vid HTTP-omdirigering: %s"
 
+#, python-format
 msgid "HTTP response error: %s"
 msgstr "Fel i HTTP-svar: %s"
 
@@ -871,6 +1004,9 @@ msgstr "Dölj låttexten"
 
 msgid "Home Users"
 msgstr "Home-användare"
+
+msgid "How do you want to sign in?"
+msgstr "Hur vill du logga in?"
 
 msgid "IP"
 msgstr "IP"
@@ -890,8 +1026,8 @@ msgstr "Image"
 msgid "In lists only time and date are shown, the others need a title that is playing."
 msgstr "I listor visas bara tid och datum, de andra kräver en titel som spelas."
 
-msgid "In the menu of a server: what you started and what is new. For menus on the left, and for the skins Carousel and Glass."
-msgstr "I serverns meny: det du har börjat på och det som är nytt. För menyer till vänster och för skinen Carousel och Glass."
+msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr "I serverns meny: det du har börjat på och det som är nytt. För alla menytyper, men med 'som i skinet' bara om skinet har plats för det."
 
 msgid "Info:"
 msgstr "Info:"
@@ -911,8 +1047,15 @@ msgstr "Installera från feeden"
 msgid "Install it from the feed now?"
 msgstr "Installera det från feeden nu?"
 
+#, python-format
 msgid "Install the package %s from the feed."
 msgstr "Installera paketet %s från feeden."
+
+msgid "Instead of the password. The user name says whose marks for watched count."
+msgstr "I stället för lösenordet. Användarnamnet avgör vems markeringar för sedda titlar som gäller."
+
+msgid "Interface, playback, folders and everything else that counts for all servers."
+msgstr "Gränssnitt, uppspelning, mappar och allt annat som gäller för alla servrar."
 
 msgid "Interview"
 msgstr "Intervju"
@@ -920,14 +1063,27 @@ msgstr "Intervju"
 msgid "Invalid Location"
 msgstr "Ogiltig plats"
 
+msgid "Is being checked ..."
+msgstr "Kontrolleras ..."
+
+#, python-format
 msgid "It is chosen as the player and not installed. Install the package %s from the feed or choose another player in the settings."
 msgstr "Den är vald som spelare men är inte installerad. Installera paketet %s från feeden eller välj en annan spelare i inställningarna."
 
 msgid "It is not on the watchlist any more."
 msgstr "Titeln finns inte längre på bevakningslistan."
 
+msgid "It is not one of the favourites any more."
+msgstr "Titeln är inte längre en av favoriterna."
+
 msgid "It is on the watchlist now."
 msgstr "Titeln finns nu på bevakningslistan."
+
+msgid "It is one of the favourites now."
+msgstr "Titeln är nu en av favoriterna."
+
+msgid "Keeps the lists of a Plex server to speed up a bit."
+msgstr "Sparar listorna från en Plex-server så att det går lite snabbare."
 
 msgid "Keys 0 to 9: next entry with this letter"
 msgstr "Knapparna 0 till 9: nästa post med den bokstaven"
@@ -956,9 +1112,6 @@ msgstr "Bibliotekens listor"
 msgid "Live TV"
 msgstr "Live-TV"
 
-msgid "Load the pictures and details of this title"
-msgstr "Hämta bilder och detaljer för den här titeln"
-
 msgid "Loading..."
 msgstr "Laddar ..."
 
@@ -971,11 +1124,20 @@ msgstr "MENY: kopiera posten"
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
-msgid "Main menu and server menu, instead of the way the skin shows them."
-msgstr "Huvudmeny och servermeny, i stället för så som skinet visar dem."
+msgid "Make short moving background videos from the stored backdrops. The media sync in the menu of a server loads the backdrops first."
+msgstr "Skapa korta, rörliga bakgrundsvideor av de sparade bakgrunderna. Mediesynken i en servers meny hämtar bakgrunderna först."
 
-msgid "Mapping added successfully.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Mappningen har lagts till.\n\nSökväg på servern: %s\nLokal sökväg: %s"
+#, python-format
+msgid ""
+"Mapping added successfully.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Mappningen har lagts till.\n"
+"\n"
+"Sökväg på servern: %s\n"
+"Lokal sökväg: %s"
 
 msgid "Mappings"
 msgstr "Mappningar"
@@ -1031,6 +1193,7 @@ msgstr "Filmer"
 msgid "Music"
 msgstr "Musik"
 
+#, python-format
 msgid "My rating: %s"
 msgstr "Mitt betyg: %s"
 
@@ -1061,6 +1224,7 @@ msgstr "Nästa sida"
 msgid "Next page or entry"
 msgstr "Nästa sida eller post"
 
+#, python-format
 msgid "Next title in %d s: OK now, EXIT no"
 msgstr "Nästa titel om %d s: OK nu, EXIT nej"
 
@@ -1070,8 +1234,14 @@ msgstr "Ingen åtkomsttoken! Kontrollera anslutningen till plex.tv och Plex Pass
 msgid "No data in this section!"
 msgstr "Inga data i den här sektionen!"
 
-msgid "No extras found ...\n\nPress exit to return."
-msgstr "Inget extramaterial hittades ...\n\nTryck på EXIT för att gå tillbaka."
+msgid ""
+"No extras found ...\n"
+"\n"
+"Press exit to return."
+msgstr ""
+"Inget extramaterial hittades ...\n"
+"\n"
+"Tryck på EXIT för att gå tillbaka."
 
 msgid "No rating"
 msgstr "Inget betyg"
@@ -1079,6 +1249,11 @@ msgstr "Inget betyg"
 msgid "No server answered the search."
 msgstr "Ingen server svarade på sökningen."
 
+#, python-format
+msgid "No server answers at %s. Please check the address and the port in these settings."
+msgstr "Ingen server svarar på %s. Kontrollera adressen och porten i de här inställningarna."
+
+#, python-format
 msgid "No subtitles found: %s"
 msgstr "Inga undertexter hittades: %s"
 
@@ -1109,6 +1284,12 @@ msgstr "OK: hoppa över eftertexterna"
 msgid "OK: skip the intro"
 msgstr "OK: hoppa över introt"
 
+msgid "Offline."
+msgstr "Offline."
+
+msgid "Offline. OK can start the server with Wake on LAN."
+msgstr "Offline. OK kan starta servern med Wake on LAN."
+
 msgid "Ok"
 msgstr "OK"
 
@@ -1121,17 +1302,41 @@ msgstr "Pluginlistan, tilläggen eller huvudmenyn: minst en av dem är alltid ak
 msgid "One of plugin browser, extensions and main menu has to stay on, or DreamPlex could not be opened any more."
 msgstr "Pluginlistan, tilläggen eller huvudmenyn: minst en av dem måste vara aktiverad, annars går det inte längre att öppna DreamPlex."
 
+msgid "Online, please sign in."
+msgstr "Online, logga in."
+
+#, python-format
+msgid "Online, signed in as %s."
+msgstr "Online, inloggad som %s."
+
+msgid "Online."
+msgstr "Online."
+
+#, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Bara %s är ledigt. Ta bort sparade bilder eller välj en annan katalog."
 
-msgid "Only if the server has found it, that needs a Plex Pass."
-msgstr "Endast om servern har hittat stället, vilket kräver Plex Pass."
+msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
+msgstr "Endast om servern har hittat stället. En Plex-server kräver Plex Pass för det."
 
 msgid "Open"
 msgstr "Öppna"
 
+msgid "Open Jellyfin on your phone or PC, choose Quick Connect in the menu of your user and enter this code:"
+msgstr "Öppna Jellyfin på telefonen eller datorn, välj Quick Connect i din användarmeny och ange den här koden:"
+
+msgid "Open emby.media/pin on your phone or PC, sign in with your Emby Connect account and enter this code:"
+msgstr "Öppna emby.media/pin på telefonen eller datorn, logga in med ditt Emby Connect-konto och ange den här koden:"
+
 msgid "Open plex.tv/link on your phone or PC, sign in and enter this code:"
 msgstr "Öppna plex.tv/link på telefonen eller datorn, logga in och ange den här koden:"
+
+msgid "Open the address on the bottom on your phone or PC in the home network and enter this code:"
+msgstr "Öppna adressen längst ned på telefonen eller datorn i hemnätverket och ange den här koden:"
+
+#, python-format
+msgid "Open the libraries of this %s server."
+msgstr "Öppna biblioteken på den här %s-servern."
 
 msgid "Open the selected entry"
 msgstr "Öppna den valda posten"
@@ -1159,6 +1364,9 @@ msgstr "Sidor:"
 
 msgid "Partly watched"
 msgstr "Delvis sedd"
+
+msgid "Password"
+msgstr "Lösenord"
 
 msgid "Path Settings"
 msgstr "Kataloginställningar"
@@ -1223,17 +1431,12 @@ msgstr "Ange PIN-koden!"
 msgid "Please enter your search string: "
 msgstr "Ange sökord: "
 
+#, python-format
 msgid "Please run the media sync in the menu of a server first. It loads the pictures in the size that is needed, %dx%d."
 msgstr "Kör först mediesynken i en servers meny. Den hämtar bilderna i den storlek som behövs, %dx%d."
 
-msgid "Plex Settings"
-msgstr "Plex-inställningar"
-
-msgid "Plexserver seems to be offline. Please check your settings or connection!\n Retry?"
-msgstr "Plex-servern verkar vara offline. Kontrollera inställningarna eller anslutningen!\n Försöka igen?"
-
-msgid "Plexserver seems to be offline. Start with Wake on Lan settings?\n\nPlease note:\nIf you press yes it will wait %s seconds for the server to start up, according to your settings."
-msgstr "Plex-servern verkar vara offline. Starta den med Wake on LAN?\n\nObservera:\nOm du svarar ja väntar DreamPlex %s sekunder på att servern ska starta, enligt dina inställningar."
+msgid "Plex channels"
+msgstr "Plex-kanaler"
 
 msgid "Port / e-mail"
 msgstr "Port / e-post"
@@ -1259,14 +1462,20 @@ msgstr "Föregående sida eller post"
 msgid "Problem"
 msgstr "Problem"
 
+#, python-format
 msgid "Problems: %d. OK shows what to do, green installs what is missing."
 msgstr "Problem: %d. OK visar vad du kan göra, grön installerar det som saknas."
 
+#, python-format
 msgid "Problems: %d. OK shows what to do."
 msgstr "Problem: %d. OK visar vad du kan göra."
 
-msgid "Process aborted.\nPress Exit to close."
-msgstr "Processen avbröts.\nTryck på EXIT för att stänga."
+msgid ""
+"Process aborted.\n"
+"Press Exit to close."
+msgstr ""
+"Processen avbröts.\n"
+"Tryck på EXIT för att stänga."
 
 msgid "Programs for backdrop videos"
 msgstr "Program för bakgrundsvideor"
@@ -1276,6 +1485,9 @@ msgstr "Projektsida och hjälp"
 
 msgid "Python library for pictures"
 msgstr "Python-bibliotek för bilder"
+
+msgid "Quick Connect is switched off at the server."
+msgstr "Quick Connect är avstängt på servern."
 
 msgid "Random"
 msgstr "Slumpmässigt"
@@ -1340,6 +1552,7 @@ msgstr "Byter automatiskt namn på filnamn.eng.srt till filnamn.srt så att Enig
 msgid "Resolution:"
 msgstr "Upplösning:"
 
+#, python-format
 msgid "Resume at %s"
 msgstr "Fortsätt från %s"
 
@@ -1351,9 +1564,6 @@ msgstr "Samma bithastigheter som H.264 men större bild i varje steg, eftersom H
 
 msgid "Save"
 msgstr "Spara"
-
-msgid "Save plex server answers in cache to speed up a bit."
-msgstr "Sparar Plex-serverns svar i cachen så att det går lite snabbare."
 
 msgid "Scan the QR code with your phone or open plex.tv/link, sign in and enter this code:"
 msgstr "Skanna QR-koden med telefonen eller öppna plex.tv/link, logga in och ange den här koden:"
@@ -1400,6 +1610,7 @@ msgstr "Sök undertexter online"
 msgid "Search..."
 msgstr "Sök ..."
 
+#, python-format
 msgid "Searching on YouTube: %s"
 msgstr "Söker på YouTube: %s"
 
@@ -1418,11 +1629,11 @@ msgstr "Sedda:"
 msgid "Select media to play"
 msgstr "Välj media att spela"
 
-msgid "Select plex folder"
-msgstr "Välj Plex-mapp"
-
 msgid "Select server"
 msgstr "Välj server"
+
+msgid "Select the folder of the server"
+msgstr "Välj serverns mapp"
 
 msgid "Select your type how the box is reachable."
 msgstr "Välj hur servern kan nås."
@@ -1432,9 +1643,6 @@ msgstr "Serier"
 
 msgid "Server"
 msgstr "Server"
-
-msgid "Server %s"
-msgstr "Server %s"
 
 msgid "Server Config"
 msgstr "Konfigurera server"
@@ -1457,8 +1665,17 @@ msgstr "Serverinställningar"
 msgid "Server Syncer"
 msgstr "Serversynk"
 
+msgid "Servers and Libraries"
+msgstr "Servrar och bibliotek"
+
+msgid "Servers, settings, backdrop videos, stored pictures and the system check."
+msgstr "Servrar, inställningar, bakgrundsvideor, sparade bilder och systemkontrollen."
+
 msgid "ServiceApp is only used after a restart of the GUI. Restart it now?"
 msgstr "ServiceApp används först efter en omstart av gränssnittet. Starta om det nu?"
+
+msgid "Set up the first server: Plex, Jellyfin or Emby."
+msgstr "Konfigurera den första servern: Plex, Jellyfin eller Emby."
 
 msgid "Settings"
 msgstr "Inställningar"
@@ -1493,9 +1710,21 @@ msgstr "Visar den valda titeln och det som spelas, på stora displayer med affis
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Visas när en film har spelats till slutet och ingen annan titel följer."
 
+msgid "Sign in"
+msgstr "Logga in"
+
 msgid "Sign in to plex.tv"
 msgstr "Logga in på plex.tv"
 
+#, python-format
+msgid "Sign in: %s"
+msgstr "Logga in: %s"
+
+#, python-format
+msgid "Signed in as %s."
+msgstr "Inloggad som %s."
+
+#, python-format
 msgid "Signed in to plex.tv as %s."
 msgstr "Inloggad på plex.tv som %s."
 
@@ -1553,11 +1782,8 @@ msgstr "Startar alla medievyer i filterläge."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Startar efter den här tiden utan knapptryckning, den första knappen avslutar den. Inte under uppspelning."
 
-msgid "State"
-msgstr "Status"
-
-msgid "Stop live TV. Enables 'play themes', 'use backdrop videos'"
-msgstr "Stoppar live-TV. Krävs för temamusik och bakgrundsvideor."
+msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgstr "Stoppar live-TV. Temamusiken för serier, se inställningarna för vyerna, kräver detta."
 
 msgid "Storage"
 msgstr "Lagring"
@@ -1571,8 +1797,14 @@ msgstr "Strömmad"
 msgid "Studio:"
 msgstr "Studio:"
 
-msgid "Subtitle Functions\n\nPlease take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
-msgstr "Undertexter\n\nObservera att ett byte av undertexter här bara har effekt om du använder Direkt lokalt eller omkodning!"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Undertexter\n"
+"\n"
+"Observera att ett byte av undertexter här bara har effekt om du använder Direkt lokalt eller omkodning!"
 
 msgid "Subtitle Settings"
 msgstr "Undertextinställningar"
@@ -1580,6 +1812,7 @@ msgstr "Undertextinställningar"
 msgid "Subtitles"
 msgstr "Undertexter"
 
+#, python-format
 msgid "Subtitles found: %s"
 msgstr "Undertexter hittades: %s"
 
@@ -1607,8 +1840,12 @@ msgstr "Synka media"
 msgid "Sync Settings"
 msgstr "Synkinställningar"
 
-msgid "Sync or Renderer is still running!\nContinue in background?"
-msgstr "Synkningen pågår eller videor skapas fortfarande!\nFortsätta i bakgrunden?"
+msgid ""
+"Sync or Renderer is still running!\n"
+"Continue in background?"
+msgstr ""
+"Synkningen pågår eller videor skapas fortfarande!\n"
+"Fortsätta i bakgrunden?"
 
 msgid "Sync this content."
 msgstr "Synka det här innehållet."
@@ -1640,14 +1877,35 @@ msgstr "Flik till höger"
 msgid "Target: "
 msgstr "Mål: "
 
+#, python-format
 msgid "The DreamPlex skin '%s' cannot be used, the default skin is shown instead."
 msgstr "DreamPlex-skinet '%s' kan inte användas, standardskinet visas i stället."
 
-msgid "The GUI has to be restarted for these settings:\n\n%s\n\nRestart it now?"
-msgstr "Gränssnittet måste startas om för de här inställningarna:\n\n%s\n\nStarta om det nu?"
+#, python-format
+msgid ""
+"The GUI has to be restarted for these settings:\n"
+"\n"
+"%s\n"
+"\n"
+"Restart it now?"
+msgstr ""
+"Gränssnittet måste startas om för de här inställningarna:\n"
+"\n"
+"%s\n"
+"\n"
+"Starta om det nu?"
 
-msgid "The answer of plex.tv can not be read:\n%s"
-msgstr "Svaret från plex.tv kan inte läsas:\n%s"
+#, python-format
+msgid "The answer is not one of %s, check the address and the kind of the server."
+msgstr "Svaret kommer inte från %s. Kontrollera adressen och servertypen."
+
+#, python-format
+msgid ""
+"The answer of plex.tv can not be read:\n"
+"%s"
+msgstr ""
+"Svaret från plex.tv kan inte läsas:\n"
+"%s"
 
 msgid "The app has sent a title of a server that is not in the settings of DreamPlex."
 msgstr "Appen har skickat en titel från en server som inte finns i DreamPlex inställningar."
@@ -1661,18 +1919,37 @@ msgstr "Bannern utelämnar de bibliotek som är undantagna från startsidan i Pl
 msgid "The clock of the receiver is wrong, so secure connections fail. Switch to a channel with a time signal or set up a time server."
 msgstr "Mottagarens klocka går fel, därför misslyckas säkra anslutningar. Byt till en kanal med tidssignal eller ställ in en tidsserver."
 
+msgid "The code is wrong."
+msgstr "Koden är fel."
+
 msgid "The file of the last start is one of them. Its name is dreamplex_former.log."
 msgstr "Filen från förra starten är en av dem. Den heter dreamplex_former.log."
 
-msgid "The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now."
-msgstr "Filen hittades inte på mottagarens nätverksenheter:\n\n%s\nKontrollera serverns mappningar. Titeln strömmas nu i stället."
+#, python-format
+msgid ""
+"The file was not found on the network drives of the receiver:\n"
+"\n"
+"%s\n"
+"Please check the mappings of this server. The title comes as a stream now."
+msgstr ""
+"Filen hittades inte på mottagarens nätverksenheter:\n"
+"\n"
+"%s\n"
+"Kontrollera serverns mappningar. Titeln strömmas nu i stället."
 
-msgid "The file was not found on the receiver.\n\nPlease check if the network drive is mounted."
-msgstr "Filen hittades inte på mottagaren.\n\nKontrollera att nätverksenheten är monterad."
+msgid ""
+"The file was not found on the receiver.\n"
+"\n"
+"Please check if the network drive is mounted."
+msgstr ""
+"Filen hittades inte på mottagaren.\n"
+"\n"
+"Kontrollera att nätverksenheten är monterad."
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Bakgrunden får de färger som servern har hittat i titelns bild."
 
+#, python-format
 msgid "The local token of %s is stored."
 msgstr "Den lokala token för %s har sparats."
 
@@ -1681,6 +1958,10 @@ msgstr "Menyknappen döljer bibliotek där och ändrar deras ordning. Det är in
 
 msgid "The new skin is used when the plugin is opened the next time."
 msgstr "Det nya skinet används nästa gång pluginet öppnas."
+
+#, python-format
+msgid "The password is not needed with %s (blue)."
+msgstr "Lösenordet behövs inte med %s (blå)."
 
 msgid "The pin was wrong! Aborting user switch."
 msgstr "Fel PIN-kod! Användaren byts inte."
@@ -1694,23 +1975,73 @@ msgstr "Servern svarar men nekar åtkomst. Öppna dess inställningar och logga 
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Servern svarar inte. Är den påslagen, och stämmer adress och port?"
 
+msgid "The server does not take the API key."
+msgstr "Servern godtar inte API-nyckeln."
+
+msgid "The server does not take the name or the password of the user."
+msgstr "Servern godtar inte användarens namn eller lösenord."
+
 msgid "The server has not got the subtitles."
 msgstr "Servern har inte fått undertexterna."
+
+#, python-format
+msgid "The server knows no user of the name %s."
+msgstr "Servern känner inte till någon användare med namnet %s."
+
+msgid ""
+"The server seems to be offline. Please check its settings and the connection!\n"
+"\n"
+"Try again?"
+msgstr ""
+"Servern verkar vara offline. Kontrollera dess inställningar och anslutningen!\n"
+"\n"
+"Försöka igen?"
+
+#, python-format
+msgid ""
+"The server seems to be offline. Start it with Wake on LAN?\n"
+"\n"
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, according to your settings."
+msgstr ""
+"Servern verkar vara offline. Starta den med Wake on LAN?\n"
+"\n"
+"Observera:\n"
+"Om du väljer ja väntar DreamPlex %s sekunder på att servern startar, enligt dina inställningar."
 
 msgid "The subtitles are there and chosen for this title."
 msgstr "Undertexterna finns nu och är valda för den här titeln."
 
+msgid "The user name is missing."
+msgstr "Användarnamnet saknas."
+
 msgid "The user was not found!"
 msgstr "Användaren hittades inte!"
 
-msgid "The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\nInstall it from the feed and restart the interface."
-msgstr "Videon kan inte visas: paketet gstreamer1.0-plugin-dvbmediasink saknas på den här mottagaren.\nInstallera det från feeden och starta om gränssnittet."
+msgid ""
+"The video cannot be shown: the package gstreamer1.0-plugin-dvbmediasink is missing on this receiver.\n"
+"Install it from the feed and restart the interface."
+msgstr ""
+"Videon kan inte visas: paketet gstreamer1.0-plugin-dvbmediasink saknas på den här mottagaren.\n"
+"Installera det från feeden och starta om gränssnittet."
 
-msgid "The videos can not be made, these programs are missing: %s\n\nSystem > System check installs the package %s.\nPress Exit to close."
-msgstr "Videorna kan inte skapas, de här programmen saknas: %s\n\nSystem > Systemkontroll installerar paketet %s.\nTryck på EXIT för att stänga."
+#, python-format
+msgid ""
+"The videos can not be made, these programs are missing: %s\n"
+"\n"
+"System > System check installs the package %s.\n"
+"Press Exit to close."
+msgstr ""
+"Videorna kan inte skapas, de här programmen saknas: %s\n"
+"\n"
+"System > Systemkontroll installerar paketet %s.\n"
+"Tryck på EXIT för att stänga."
 
 msgid "Then it stands still."
 msgstr "Sedan står den still."
+
+msgid "There are no favourites yet."
+msgstr "Det finns inga favoriter än."
 
 msgid "There are no lyrics for this song."
 msgstr "Det finns ingen text till den här låten."
@@ -1733,26 +2064,54 @@ msgstr "Det finns inget att ta bort."
 msgid "They cannot be searched without it."
 msgstr "Utan det går det inte att söka efter dem."
 
+#, python-format
 msgid "This Box can't decode %s streams!"
 msgstr "Den här mottagaren kan inte avkoda %s-strömmar!"
 
-msgid "This file cannot be read:\n%s"
-msgstr "Filen kan inte läsas:\n%s"
+#, python-format
+msgid ""
+"This file cannot be read:\n"
+"%s"
+msgstr ""
+"Filen kan inte läsas:\n"
+"%s"
 
-msgid "This file was partially played.\n\nDo you want to resume?"
-msgstr "Den här filen har spelats delvis.\n\nVill du fortsätta?"
+msgid ""
+"This file was partially played.\n"
+"\n"
+"Do you want to resume?"
+msgstr ""
+"Den här filen har spelats delvis.\n"
+"\n"
+"Vill du fortsätta?"
 
+#, python-format
 msgid "This loads the pictures of all titles of the chosen server, the backdrops in %dx%d too."
 msgstr "Hämtar bilderna till alla titlar på den valda servern, bakgrunderna även i %dx%d."
 
-msgid "This mapping exists already.\n\nRemote path: %s\nLocal path: %s"
-msgstr "Mappningen finns redan.\n\nSökväg på servern: %s\nLokal sökväg: %s"
+#, python-format
+msgid ""
+"This mapping exists already.\n"
+"\n"
+"Remote path: %s\n"
+"Local path: %s"
+msgstr ""
+"Mappningen finns redan.\n"
+"\n"
+"Sökväg på servern: %s\n"
+"Lokal sökväg: %s"
+
+msgid "This page is no longer valid."
+msgstr "Den här sidan gäller inte längre."
 
 msgid "This picture cannot be shown."
 msgstr "Bilden kan inte visas."
 
 msgid "This player can not do that."
 msgstr "Den här spelaren kan inte göra det."
+
+msgid "This server is not linked with your Emby Connect account. That is done at the server, in the settings of the user."
+msgstr "Den här servern är inte kopplad till ditt Emby Connect-konto. Det görs på servern, i användarens inställningar."
 
 msgid "This title is on the watchlist, but not on this server."
 msgstr "Titeln finns på bevakningslistan men inte på den här servern."
@@ -1763,6 +2122,9 @@ msgstr "Tid"
 msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Anger om den här servern ska visas i listan eller inte."
 
+msgid "Too many wrong codes. The green key makes a new one."
+msgstr "För många felaktiga koder. Den gröna knappen skapar en ny."
+
 msgid "Total:"
 msgstr "Totalt:"
 
@@ -1772,6 +2134,7 @@ msgstr "Trailer"
 msgid "Trailers of YouTube"
 msgstr "Trailrar från YouTube"
 
+#, python-format
 msgid "Trailers of YouTube need the package %s. System check installs it from the feed."
 msgstr "Trailrar från YouTube kräver paketet %s. Systemkontrollen installerar det från feeden."
 
@@ -1781,11 +2144,21 @@ msgstr "Omkodad"
 msgid "Tv Shows"
 msgstr "Serier"
 
-msgid "Unable to connect to %s\nReason: %s"
-msgstr "Det gick inte att ansluta till %s\nOrsak: %s"
+#, python-format
+msgid ""
+"Unable to connect to %s\n"
+"Reason: %s"
+msgstr ""
+"Det gick inte att ansluta till %s\n"
+"Orsak: %s"
 
-msgid "Unable to look up host: %s\nCheck host name is correct"
-msgstr "Servern hittades inte: %s\nKontrollera att värdnamnet är rätt"
+#, python-format
+msgid ""
+"Unable to look up host: %s\n"
+"Check host name is correct"
+msgstr ""
+"Servern hittades inte: %s\n"
+"Kontrollera att värdnamnet är rätt"
 
 msgid "Unseen:"
 msgstr "Osedda:"
@@ -1799,8 +2172,8 @@ msgstr "Använd Home-användare?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Kräv PIN-kod för att växla tillbaka till plex.tv-användaren?"
 
-msgid "Use this if you have m1v videos as backdrops"
-msgstr "Använd detta om du har m1v-videor som bakgrunder"
+msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgstr "Använd detta om du har m1v-videor som bakgrunder. Temamusik för serier, snabbrullning och live-TV i vyerna är då avstängda."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Använd detta om din Plex-server kräver inloggning."
@@ -1814,24 +2187,33 @@ msgstr "Visar pluginet direkt i huvudmenyn."
 msgid "User Interface Settings"
 msgstr "Gränssnittsinställningar"
 
+msgid "User name"
+msgstr "Användarnamn"
+
 msgid "Version"
 msgstr "Version"
+
+msgid "Version, authors and details about the receiver and the servers."
+msgstr "Version, utvecklare och uppgifter om mottagaren och servrarna."
 
 msgid "Video Codec:"
 msgstr "Videocodec:"
 
+#, python-format
 msgid "View '%s'"
 msgstr "Vy '%s'"
 
 msgid "View Settings"
 msgstr "Vyinställningar"
 
-msgid "Waiting for plex.tv ..."
-msgstr "Väntar på plex.tv ..."
+#, python-format
+msgid "Waiting for %s ..."
+msgstr "Väntar på %s ..."
 
 msgid "Wake On Lan Settings"
 msgstr "Wake on LAN-inställningar"
 
+#, python-format
 msgid "Wake on LAN needs the MAC address of the server, this is none: %s"
 msgstr "Wake on LAN kräver serverns MAC-adress, detta är ingen sådan: %s"
 
@@ -1856,14 +2238,29 @@ msgstr "Vad som händer med en titel som inte får plats."
 msgid "What stands beside this colour"
 msgstr "Vad som står bredvid den här färgen"
 
-msgid "What the video button shows for a title: the trailers of the server (needs Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
-msgstr "Vad videoknappen visar för en titel: serverns trailrar (kräver Plex Pass) eller en sökning på YouTube (kräver paketet yt-dlp, systemkontrollen installerar det)."
+msgid "What the video button shows for a title: the trailers of the server (Plex needs a Plex Pass) or a search on YouTube (needs the package yt-dlp, System check installs it)."
+msgstr "Vad videoknappen visar för en titel: serverns trailrar (Plex kräver Plex Pass) eller en sökning på YouTube (kräver paketet yt-dlp, systemkontrollen installerar det)."
 
 msgid "When a server is opened: the 50 newest films and shows of each library, at most once an hour."
 msgstr "När en server öppnas: de 50 nyaste filmerna och serierna i varje bibliotek, högst en gång i timmen."
 
 msgid "Where the picture is, and how much room it gets."
 msgstr "Var bilden visas och hur mycket plats den får."
+
+msgid "Which kind of server do you want to add?"
+msgstr "Vilken typ av server vill du lägga till?"
+
+msgid "With a code at plex.tv/link (recommended)"
+msgstr "Med en kod på plex.tv/link (rekommenderas)"
+
+msgid "With the colours, pictures and font of the skin. All but the one of the skin show the TV."
+msgstr "Med skinets färger, bilder och typsnitt. Alla utom 'som i skinet' visar TV-bilden."
+
+msgid "With the name and the password from these settings"
+msgstr "Med namnet och lösenordet från de här inställningarna"
+
+msgid "With the path if there is one, e.g. my.server.net/jellyfin"
+msgstr "Med sökvägen om det finns en, t.ex. min.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Utan live-TV bakom menyerna blir skärmen alltid svart."
@@ -1880,17 +2277,31 @@ msgstr "X-Plex-Token för inloggning på den här servern. Går före lokal inlo
 msgid "Year:"
 msgstr "År:"
 
+msgid "You can close this page."
+msgstr "Du kan stänga den här sidan."
+
 msgid "YouTube does not answer."
 msgstr "YouTube svarar inte."
 
-msgid "Your Box can't decode this video stream!\n%s"
-msgstr "Den här mottagaren kan inte avkoda videoströmmen!\n%s"
+#, python-format
+msgid ""
+"Your Box can't decode this video stream!\n"
+"%s"
+msgstr ""
+"Den här mottagaren kan inte avkoda videoströmmen!\n"
+"%s"
+
+msgid "as in the skin"
+msgstr "som i skinet"
 
 msgid "ask"
 msgstr "fråga"
 
 msgid "automatically"
 msgstr "automatiskt"
+
+msgid "bar"
+msgstr "vågrätt"
 
 msgid "beside the title"
 msgstr "bredvid titeln"
@@ -1970,11 +2381,23 @@ msgstr "låt den rulla"
 msgid "like the bar"
 msgstr "som indikatorn"
 
+msgid "list in the middle"
+msgstr "lista i mitten"
+
+msgid "list on the left"
+msgstr "lista till vänster"
+
+msgid "list on the right"
+msgstr "lista till höger"
+
 msgid "local network"
 msgstr "lokalt nätverk"
 
 msgid "magenta"
 msgstr "magenta"
+
+msgid "middle, scrolls through"
+msgstr "mitten, rullar igenom"
 
 msgid "no"
 msgstr "nej"
@@ -2018,6 +2441,10 @@ msgstr "orange"
 msgid "page by page"
 msgstr "sida för sida"
 
+msgid "phone or PC"
+msgstr "telefon eller dator"
+
+#, python-format
 msgid "playback mode '%s'"
 msgstr "uppspelningsläge '%s'"
 
@@ -2026,9 +2453,6 @@ msgstr "spelläge 'alla'"
 
 msgid "playmode 'single'"
 msgstr "spelläge 'enstaka'"
-
-msgid "plex client for enigma2"
-msgstr "Plex-klient för Enigma2"
 
 msgid "plex.tv"
 msgstr "plex.tv"
