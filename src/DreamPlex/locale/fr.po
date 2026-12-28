@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:17+0100\n"
+"POT-Creation-Date: 2026-12-28 11:04+0000\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -190,6 +190,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minute"
 
+#, fuzzy, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % correspond à la plus grande taille possible."
 
