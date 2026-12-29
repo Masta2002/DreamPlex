@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:17+0100\n"
+"POT-Creation-Date: 2026-12-28 11:04+0000\n"
 "PO-Revision-Date: 2015-03-09 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -185,6 +185,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minut"
 
+#, fuzzy, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % er så stort, som der er plads til."
 

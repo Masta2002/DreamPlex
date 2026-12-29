@@ -530,7 +530,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		else:  # any other file
 			self.ENIGMA_SERVICE_ID = self.getStreamServiceId()
 
-
 	def leaveTitle(self, EOF=False):
 		"""This title is over, the next one is not there yet."""
 		if self.loading is None:  # else it has been left already
