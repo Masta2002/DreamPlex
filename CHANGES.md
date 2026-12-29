@@ -1,7 +1,7 @@
 DreamPlex
 =========
 
-V 3.1
+V 3.0.1
 ==========
 * a message instead of a black picture when the server refuses a title or can not read its file; such a title is not marked as watched and keeps its position
 * Jellyfin and Emby: a title with several versions shows each track once, the chosen sound and subtitles are found in every version
