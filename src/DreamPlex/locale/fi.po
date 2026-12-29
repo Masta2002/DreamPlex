@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> plex.tv:n token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv:n käyttäjätunnus"
 
+msgid " >>> Files to convert"
+msgstr " >>> Muunnettavat tiedostot"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,6 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuutti"
 
-#, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % ilmaisee suurimman mahdollisen koon."
 
@@ -491,6 +493,9 @@ msgstr "Kaikki kanavat"
 
 msgid "All episodes"
 msgstr "Kaikki jaksot"
+
+msgid "All files"
+msgstr "Kaikki tiedostot"
 
 msgid "Always show the whole picture"
 msgstr "Näytä aina koko kuva"
@@ -1285,6 +1290,9 @@ msgstr "OK: ohita lopputekstit"
 msgid "OK: skip the intro"
 msgstr "OK: ohita intro"
 
+msgid "OK: skip this part"
+msgstr "OK: ohita tämä osa"
+
 msgid "Offline."
 msgstr "Ei verkossa."
 
@@ -1316,6 +1324,9 @@ msgstr "Verkossa."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Vapaata tilaa on vain %s. Poista tallennettuja kuvia tai valitse toinen kansio."
+
+msgid "Only .ts and .m2ts"
+msgstr "Vain .ts ja .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Vain jos palvelin on löytänyt kohdan. Plex-palvelin tarvitsee siihen Plex Passin."
@@ -1744,6 +1755,9 @@ msgstr "Pieni näyttää 39 nimikettä, normaali 18 ja suuri 12."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Ilman sitä osa listojen kuvista on väärän kokoisia."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Jotkin vastaanottimet toistavat DTS-äänen .mkv-tiedostoista mutta eivät .ts-tiedostoista."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Polkumääritysten XML-tiedoston avaamisessa tapahtui virhe!"
 
@@ -1973,8 +1987,17 @@ msgstr "Väärä PIN-koodi! Palataan..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Palvelin vastaa, mutta estää pääsyn. Avaa sen asetukset ja kirjaudu uudelleen."
 
+msgid "The server can not read the file of this title."
+msgstr "Palvelin ei pysty lukemaan tämän nimikkeen tiedostoa."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Palvelin ei vastaa. Onko se päällä, ja ovatko osoite ja portti oikein?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Palvelin ei lähetä tätä nimikettä (HTTP-virhe %s).\nKokeile tälle palvelimelle toista toistotapaa."
 
 msgid "The server does not take the API key."
 msgstr "Palvelin ei hyväksy API-avainta."

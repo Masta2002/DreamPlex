@@ -38,19 +38,28 @@ class MediaBrowserPlayback:
 
 	SUBTITLE_TIMEOUT = 5  # seconds. A server reads a whole film to find the subtitles in it, which can take minutes. Jellyfin goes on with that, so they are there the next time, Emby stops
 
+	UNREADABLE = ("cut", 500)  # see MediaLibrary. A 404 may also be a folder of a disc, which they can convert
+
+	KINDS = {"Audio": "2", "Subtitle": "3"}  # of tracks, with the numbers of Plex
+	SEGMENTS = {"Intro": "intro", "Recap": "recap", "Commercial": "commercial", "Preview": "preview", "Outro": "credits"}  # Jellyfin: Plex
+
 	versions = ()  # of the title that is chosen, as the server describes them
 	isTrack = False
 
 	# tracks
 
-	def getTrack(self, itemId, source, stream):
-		"""@return: dict as Plex describes a track. The number is one more than at the server, as 0 stands for no subtitles"""
-		kind = {"Audio": "2", "Subtitle": "3"}.get(stream.get("Type"), "1")
+	def getTrack(self, itemId, source, stream, kind, name, chosen):
+		"""
+		@param name: see getTracksOf()
+		@param chosen: index of the chosen track
+		@return: dict as Plex describes a track. The number is one more than at the server, as 0 stands for no subtitles
+		"""
 		index = stream.get("Index", 0)
-		chosen = self.chosenTracks.get(itemId, {}).get(kind, source.get("DefaultAudioStreamIndex" if kind == "2" else "DefaultSubtitleStreamIndex"))
+		part = f"{itemId}/{source.get('Id') or ''}"
+		self.trackNames[part, index] = name
 		codec = (stream.get("Codec") or "").lower()
 		return {
-			"id": str(index + 1), "index": str(index), "streamType": kind, "partid": itemId,
+			"id": str(index + 1), "index": str(index), "streamType": kind, "partid": part, "name": name,
 			"codec": self.TEXT_SUBTITLES.get(codec, codec) if kind == "3" else self.getCodec(stream),
 			"language": stream.get("DisplayTitle") or stream.get("DisplayLanguage") or stream.get("Language") or _("<unknown>"),
 			"languageCode": stream.get("Language") or "",
@@ -62,11 +71,45 @@ class MediaBrowserPlayback:
 		}
 
 	def getTracksOf(self, itemId, source, kind):
-		return [x for x in (self.getTrack(itemId, source, y) for y in source.get("MediaStreams") or []) if x["streamType"] == kind]
+		"""
+		The tracks of one version. The numbers of the servers count the tracks of
+		a file, so each track gets a name too, by which it is found in another
+		version. The last part of it counts those that look the same.
+		"""
+		streams = [x for x in source.get("MediaStreams") or [] if self.KINDS.get(x.get("Type")) == kind]
+		looks = [(x.get("Language") or "", bool(x.get("IsForced")), x.get("DisplayTitle") or f"{x.get('Codec')} {x.get('Channels')}", bool(x.get("IsExternal"))) for x in streams]
+		names = [(*x, looks[:number].count(x)) for number, x in enumerate(looks)]
+		chosen = self.getChosenIndex(itemId, source, kind, {y: x.get("Index", 0) for x, y in zip(streams, names)})
+		return [self.getTrack(itemId, source, x, kind, y, chosen) for x, y in zip(streams, names)]
+
+	def getChosenIndex(self, itemId, source, kind, indexes):
+		"""
+		@param indexes: name of a track: its index
+		@return: index of the track to play in this version, -1 for none
+		"""
+		default = source.get("DefaultAudioStreamIndex" if kind == "2" else "DefaultSubtitleStreamIndex")
+		index, version, name = self.chosenTracks.get(itemId, {}).get(kind, (default, None, None))
+		if index != -1 and version not in (None, str(source.get("Id"))):
+			sameLanguage = (y for x, y in indexes.items() if name and name[0] and x[:2] == name[:2])
+			index = indexes[name] if name in indexes else next(sameLanguage, default)
+		return index
+
+	def chooseTrack(self, kind, number, partId):
+		"""@param partId: id of the title, with the version it was chosen in behind a slash"""
+		index = int(number) - 1
+		itemId, x, version = str(partId).partition("/")
+		self.chosenTracks.setdefault(itemId, {})[kind] = index, version or None, self.trackNames.get((partId, index))
 
 	def getTracksById(self, myId, kind):
-		sources = self.getItem(myId).get("MediaSources") or []
-		return [x for y in sources for x in self.getTracksOf(myId, y, kind)]
+		"""Of all versions, but what several of them have only once."""
+		tracks = {}
+		for source in self.getItem(myId).get("MediaSources") or []:
+			for track in self.getTracksOf(myId, source, kind):
+				tracks.setdefault(track["name"], track)
+		name = self.chosenTracks.get(myId, {}).get(kind, (None, None, None))[2]
+		if name not in tracks:
+			name = next((x for x, track in tracks.items() if track["selected"] == "1"), None)
+		return [{**track, "selected": "1" if x == name else "0"} for x, track in tracks.items()]
 
 	def getAudioById(self, server, myId):
 		return [{**x, "format": x["codec"]} for x in self.getTracksById(myId, "2")]
@@ -82,10 +125,10 @@ class MediaBrowserPlayback:
 
 	def setSubtitleById(self, server, sub_id, part_id):
 		self.g_setSubtitleById_None = int(sub_id) == 0
-		self.chosenTracks.setdefault(part_id, {})["3"] = int(sub_id) - 1
+		self.chooseTrack("3", sub_id, part_id)
 
 	def setAudioById(self, server, audio_id, part_id):
-		self.chosenTracks.setdefault(part_id, {})["2"] = int(audio_id) - 1
+		self.chooseTrack("2", audio_id, part_id)
 
 	# versions
 
@@ -103,7 +146,7 @@ class MediaBrowserPlayback:
 
 	def getAudioSubtitlesMedia(self, server, myId, myType, loadExtraData):
 		"""@return: see PlexLibrary.getAudioSubtitlesMedia()"""
-		data = {"parts": [], "external": {}, "videoData": {}, "audioCodecs": []}
+		data = {"parts": [], "external": {}, "videoData": {}, "audioCodecs": [], "pictures": {}}
 		self.g_forcedSubtitles, self.g_tracks, self.versions = {}, {}, []
 		self.isTrack = myType == "Track"
 
@@ -126,7 +169,7 @@ class MediaBrowserPlayback:
 		return data
 
 	def addVersion(self, myId, number, source, data):
-		media = self.getMediaData({"MediaSources": [source]})[0]
+		media = data["pictures"][number] = self.getMediaData({"MediaSources": [source]})[0]
 		printl("version at the server: " + ", ".join(f"{x} {media[x]}" for x in ("container", "videoCodec", "width", "height", "videoFrameRate", "bitrate", "audioCodec", "audioChannels") if media[x]), self, "I")
 		data["parts"].append((
 			self.getStreamUrl(myId, source, self.isTrack), source.get("Path"), media["container"], source.get("Size"), (source.get("RunTimeTicks") or 0) // self.TICKS,
@@ -164,12 +207,12 @@ class MediaBrowserPlayback:
 			found = [x for x in found if x.get("MarkerType") in (None, "", "Chapter")]
 		elif not self.isTrack:
 			error = self.lastError
-			answer = self.ask(f"/MediaSegments/{item['Id']}?includeSegmentTypes=Intro&includeSegmentTypes=Outro")
+			answer = self.ask(f"/MediaSegments/{item['Id']}?{'&'.join(f'includeSegmentTypes={x}' for x in self.SEGMENTS)}")
 			self.lastError = error  # a server without them is none that fails
 			for segment in sorted(answer.get("Items") or [], key=lambda x: x.get("StartTicks") or 0):
 				start, end = (segment.get("StartTicks") or 0) // self.SECOND, (segment.get("EndTicks") or 0) // self.SECOND
-				if end > start:
-					markers.append({"type": "intro" if segment.get("Type") == "Intro" else "credits", "start": start, "end": end})
+				if end > start and segment.get("Type") in self.SEGMENTS:
+					markers.append({"type": self.SEGMENTS[segment["Type"]], "start": start, "end": end})
 
 		starts = [(x.get("StartPositionTicks") or 0) // self.SECOND for x in found]
 		for place, chapter in enumerate(found):
@@ -264,6 +307,13 @@ class MediaBrowserPlayback:
 			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}, it comes as it is", self, "W")
 		printl(f"address of the stream: {url}", self, "I")
 		return self.appendTokenToUrl(url)
+
+	def getAddressOfSource(self, url):
+		number = self.g_selectedMediaIndex or 0
+		source = self.versions[number] if number < len(self.versions) else {}
+		# a disc or a stream from elsewhere they can convert, but not send as it is
+		isFile = source.get("VideoType") == "VideoFile" and source.get("Protocol") == "File"
+		return super().getAddressOfSource(url) if isFile else ""
 
 	def getPlayerForConverted(self, serviceId):
 		"""The times in these streams start at ten seconds. enigma2 is some seconds ahead of the picture with them and shows

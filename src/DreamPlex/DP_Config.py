@@ -193,6 +193,7 @@ def initServerEntryConfig():
 
 	# STREAMED
 	config.plugins.dreamplex.Entries[i].convertSound = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].convertSoundFiles = ConfigSelection(default="all", choices=[("all", _("All files")), ("ts", _("Only .ts and .m2ts"))])
 
 	# TRANSCODED
 	config.plugins.dreamplex.Entries[i].universalTranscoder = ConfigYesNo(default=True)

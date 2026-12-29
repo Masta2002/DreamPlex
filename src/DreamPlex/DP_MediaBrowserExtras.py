@@ -29,7 +29,8 @@ class MediaBrowserExtras:
 	of the user here. All of them wait for an answer: never on the main loop.
 	"""
 
-	SEARCHED = "Movie,Series,Episode,Video,MusicVideo,BoxSet,MusicArtist,MusicAlbum,Audio"
+	# one request each: the servers also find what is only similar, and many films left no room for the show that was wanted
+	SEARCHED = ("Movie,Video,MusicVideo", "Series", "Episode", "BoxSet,MusicArtist,MusicAlbum", "Audio")
 	CAN_RATE = False  # there are no stars, only the favourites
 
 	def __init__(self, library):
@@ -44,7 +45,7 @@ class MediaBrowserExtras:
 		library = self.library
 		if not library.userId:
 			library.signIn()
-		rows = library.getMixedContentFromSection(library.getItemsUrl(SearchTerm=unquote(text), Recursive="true", IncludeItemTypes=self.SEARCHED, Fields=library.LIST_FIELDS, Limit=60))[0]
+		rows = [y for x in self.SEARCHED for y in library.getMixedContentFromSection(library.getItemsUrl(SearchTerm=unquote(text), Recursive="true", IncludeItemTypes=x, Fields=library.LIST_FIELDS, Limit=30))[0]]
 		if not rows:
 			library.lastError = library.lastError or _("Nothing was found.")
 		return rows, {}
@@ -126,7 +127,7 @@ class MediaBrowserExtras:
 		library = self.library
 		if not library.userId:
 			library.signIn()
-		rows = library.getMixedContentFromSection(library.getItemsUrl(Filters="IsFavorite", Recursive="true", IncludeItemTypes=self.SEARCHED, SortBy="SortName", Fields=library.LIST_FIELDS))[0]
+		rows = library.getMixedContentFromSection(library.getItemsUrl(Filters="IsFavorite", Recursive="true", IncludeItemTypes=",".join(self.SEARCHED), SortBy="SortName", Fields=library.LIST_FIELDS))[0]
 		if not rows:
 			library.lastError = library.lastError or _("There are no favourites yet.")
 		return rows, {}

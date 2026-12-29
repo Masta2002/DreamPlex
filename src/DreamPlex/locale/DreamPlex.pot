@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,6 +132,9 @@ msgstr ""
 msgid " >> plex.tv Username"
 msgstr ""
 
+msgid " >>> Files to convert"
+msgstr ""
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -188,7 +191,6 @@ msgstr ""
 msgid "1 minute"
 msgstr ""
 
-#, python-format
 msgid "100 % is as large as it fits."
 msgstr ""
 
@@ -495,6 +497,9 @@ msgid "All channels"
 msgstr ""
 
 msgid "All episodes"
+msgstr ""
+
+msgid "All files"
 msgstr ""
 
 msgid "Always show the whole picture"
@@ -1264,6 +1269,9 @@ msgstr ""
 msgid "OK: skip the intro"
 msgstr ""
 
+msgid "OK: skip this part"
+msgstr ""
+
 msgid "Offline."
 msgstr ""
 
@@ -1294,6 +1302,9 @@ msgstr ""
 
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
+msgstr ""
+
+msgid "Only .ts and .m2ts"
 msgstr ""
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
@@ -1721,6 +1732,9 @@ msgstr ""
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr ""
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr ""
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr ""
 
@@ -1931,7 +1945,16 @@ msgstr ""
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr ""
 
+msgid "The server can not read the file of this title."
+msgstr ""
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
+msgstr ""
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
 msgstr ""
 
 msgid "The server does not take the API key."

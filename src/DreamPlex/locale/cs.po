@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -132,6 +132,9 @@ msgstr " >> plex.tv Token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv Uživatelské jméno"
 
+msgid " >>> Files to convert"
+msgstr " >>> Převáděné soubory"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -190,7 +193,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "100 % je největší velikost, která se vejde."
 
@@ -498,6 +501,9 @@ msgstr "Všechny kanály"
 
 msgid "All episodes"
 msgstr "Všechny epizody"
+
+msgid "All files"
+msgstr "Všechny soubory"
 
 msgid "Always show the whole picture"
 msgstr "Vždy zobrazit celý obraz"
@@ -1292,6 +1298,9 @@ msgstr "OK: přeskočit závěrečné titulky"
 msgid "OK: skip the intro"
 msgstr "OK: přeskočit úvod"
 
+msgid "OK: skip this part"
+msgstr "OK: přeskočit tuto část"
+
 msgid "Offline."
 msgstr "Offline."
 
@@ -1323,6 +1332,9 @@ msgstr "Online."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Volných je jen %s. Smažte uložené obrázky nebo vyberte jinou složku."
+
+msgid "Only .ts and .m2ts"
+msgstr "Jen .ts a .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Jen pokud server dané místo našel. Server Plex k tomu potřebuje Plex Pass."
@@ -1751,6 +1763,9 @@ msgstr "Malá zobrazí 39 titulů, normální 18, velká 12."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Bez ní mají některé obrázky v seznamech špatnou velikost."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Některé přijímače přehrají DTS v souborech .mkv, ale ne v souborech .ts."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Při otevírání XML souboru mapování došlo k chybě!"
 
@@ -1980,8 +1995,17 @@ msgstr "PIN byl nesprávný! Návrat ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Server odpovídá, ale odmítá přístup. Otevřete jeho nastavení a znovu se přihlaste."
 
+msgid "The server can not read the file of this title."
+msgstr "Server nemůže přečíst soubor tohoto titulu."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Server neodpovídá. Je zapnutý a jsou adresa a port správné?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Server tento titul neposílá (chyba HTTP %s).\nZkuste pro tento server jiný typ přehrávání."
 
 msgid "The server does not take the API key."
 msgstr "Server nepřijímá klíč API."

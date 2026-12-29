@@ -1,6 +1,15 @@
 DreamPlex
 =========
 
+V 3.0.1
+==========
+* a message instead of a black picture when the server refuses a title or can not read its file; such a title is not marked as watched and keeps its position
+* Jellyfin and Emby: a title with several versions shows each track once, the chosen sound and subtitles are found in every version
+* the SDR version comes first as well when the server would convert the HDR version
+* option: convert DTS and TrueHD sound only in .ts and .m2ts files
+* Jellyfin and Plex: recaps, commercials and previews can be skipped like the intro and the credits
+* Jellyfin and Emby: "Search everywhere" no longer loses shows behind many films
+
 V 3.0
 ==========
 * repairs for current Plex servers (libraries, transcoding, plex.tv, Plex Home), taken from the fork of jrodzar

@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 from Components.config import config
 
-from . import _
+from . import __version__, _
 from .DP_MediaBrowserExtras import MediaBrowserExtras
 from .DP_MediaBrowserPlayback import MediaBrowserPlayback
 from .DP_MediaLibrary import MediaLibrary
@@ -41,7 +41,7 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 	A request that the screens hand to send() is (method, path, body).
 	"""
 
-	CLIENT, VERSION = "DreamPlex", "3.0"
+	CLIENT, VERSION = "DreamPlex", __version__
 	PAGE_SIZE = 200
 	TICKS = 10000  # in a millisecond
 
@@ -91,7 +91,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			self.token = apiKey
 		elif serverConfig.userTokenOwner.value == self.getTokenOwner():
 			self.token, self.userId = str(serverConfig.userToken.value), str(serverConfig.userId.value)
-		self.chosenTracks = {}  # id of a title: {"2": the sound, "3": the subtitles}, the servers do not keep this
+		self.chosenTracks = {}  # id of a title: {"2": the sound, "3": the subtitles}, the servers do not keep this. See chooseTrack()
+		self.trackNames = {}  # (id of a title with its version, index): name, see getTracksOf()
 		self.reported = set()
 
 	def createExtras(self):

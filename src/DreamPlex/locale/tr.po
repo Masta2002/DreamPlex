@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> plex.tv token'ı"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv kullanıcı adı"
 
+msgid " >>> Files to convert"
+msgstr " >>> Dönüştürülecek dosyalar"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 dakika"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "%100, sığabilecek en büyük boyuttur."
 
@@ -491,6 +494,9 @@ msgstr "Tüm kanallar"
 
 msgid "All episodes"
 msgstr "Tüm bölümler"
+
+msgid "All files"
+msgstr "Tüm dosyalar"
 
 msgid "Always show the whole picture"
 msgstr "Resmin tamamını her zaman göster"
@@ -1285,6 +1291,9 @@ msgstr "OK: jeneriği atla"
 msgid "OK: skip the intro"
 msgstr "OK: girişi atla"
 
+msgid "OK: skip this part"
+msgstr "OK: bu bölümü atla"
+
 msgid "Offline."
 msgstr "Çevrimdışı."
 
@@ -1316,6 +1325,9 @@ msgstr "Çevrimiçi."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Yalnızca %s boş. Kayıtlı resimleri silin veya başka bir klasör seçin."
+
+msgid "Only .ts and .m2ts"
+msgstr "Yalnızca .ts ve .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Yalnızca sunucu bulduysa. Plex sunucusunda bunun için Plex Pass gerekir."
@@ -1744,6 +1756,9 @@ msgstr "Küçük 39, normal 18, büyük 12 içerik gösterir."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Bu olmadan listelerdeki bazı resimlerin boyutu yanlış olur."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Bazı alıcılar DTS sesini .mkv dosyalarında oynatır, ancak .ts dosyalarında oynatmaz."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Eşlemelerin XML dosyası açılırken bir hata oluştu!"
 
@@ -1973,8 +1988,17 @@ msgstr "PIN yanlıştı! Geri dönülüyor ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Sunucu yanıt veriyor ama erişimi reddediyor. Ayarlarını açın ve yeniden oturum açın."
 
+msgid "The server can not read the file of this title."
+msgstr "Sunucu bu başlığın dosyasını okuyamıyor."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Sunucu yanıt vermiyor. Açık mı, adres ve port doğru mu?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Sunucu bu başlığı göndermiyor (HTTP hatası %s).\nBu sunucu için başka bir oynatma türü deneyin."
 
 msgid "The server does not take the API key."
 msgstr "Sunucu API anahtarını kabul etmiyor."
