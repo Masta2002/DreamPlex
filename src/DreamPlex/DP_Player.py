@@ -49,6 +49,7 @@ from Tools import Notifications
 from Tools.Directories import fileExists
 
 from . import _
+from .DP_Disc import discs
 from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlaybackTime, PlayerExtras, StreamCheck
 from .DP_Players import players
@@ -452,11 +453,25 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		playerData = self.playerData[self.currentIndex]
 		if self.isExtraData:
 			self.play()
+		elif playerData.get("disc"):
+			self.playDisc(*playerData["disc"])
 		elif playerData["fallback"]:
 			text = _("Warning:") + "\n" + _("The file was not found on the network drives of the receiver:\n\n%s\nPlease check the mappings of this server. The title comes as a stream now.") % playerData["locations"]
 			self.session.openWithCallback(lambda *x: self.checkResume(playerData["resumeStamp"]), MessageBox, text, MessageBox.TYPE_ERROR)
 		else:
 			self.checkResume(playerData["resumeStamp"])
+
+	def playDisc(self, kind, path):
+		"""The player for discs has its own menus, titles and times, so the server hears nothing of it."""
+		try:
+			discs.open(self.session, self.onDiscClosed, kind, path)
+		except Exception as e:
+			printl(f"the player for the disc does not start: {e}", self, "E")
+			self.showProblem(e)
+
+	def onDiscClosed(self, *answer):
+		if not self.isOver:  # else leaveAfterStandby() has closed it
+			self.close((False, ))
 
 	def checkResume(self, resumeStamp):
 		printl(f"resumeStamp: {resumeStamp}", self, "I")

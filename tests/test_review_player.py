@@ -24,6 +24,7 @@ import DreamPlex.DPH_RemoteListener as listener  # noqa: E402
 import DreamPlex.DPH_StillPicture as stillPicture  # noqa: E402
 
 HANDLERS = (
+	"playDisc", "onDiscClosed",
 	"onMediaOptionsReady", "showProblem", "onPlayerDataReady", "playSelectedMedia", "checkResume", "showBuffer", "removeTempPoster", "seekWatcher", "seekToStartPos", "seekToMinute", "getPlayer", "getPlayerState", "resumePlayerData", "setEnigmaServiceId",
 	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
 	"onPlayerClosed", "leavePlayer", "getSubtitlePosition", "startSubtitleTrack", "showSubtitleTrack",

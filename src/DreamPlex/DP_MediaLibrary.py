@@ -25,7 +25,7 @@ from filecmp import cmp
 from glob import escape, glob
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from ntpath import split as splitWindowsPath
-from os.path import isfile, join, splitext
+from os.path import isdir, isfile, join, splitext
 from posixpath import split as splitPosixPath
 from shutil import copyfile
 from socket import gaierror
@@ -36,6 +36,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from Components.config import config
 
 from . import _
+from .DP_Disc import discs
 from .DP_MenuEntries import Plugin
 from .DP_Players import players
 from .DPH_Common import boxSupportsHdr, getIpText, getMilliseconds, getSslContext, getUUID, getXmlContent, newPlaybackId, printError, printl2 as printl
@@ -54,6 +55,9 @@ class MediaLibrary:
 	only the methods, not the kind.
 	"""
 	DRAWS_TEXT_SUBTITLES = True  # the server draws them into a film that it converts
+	CONVERTS_DISCS = False
+	discKind = None  # DVD, Blu-ray or image, of the title that is about to play
+	localDisc = None  # (kind, path) where the receiver has it mounted
 
 	# type of a library: name of the filter, plugin and row of the menu that it opens with
 	SECTION_KINDS = {
@@ -355,6 +359,14 @@ class MediaLibrary:
 
 		self.currentFile = myFile
 		self.currentType = myType
+		self.localDisc = None
+		self.discKind = self.getDiscKind(myFile)
+		if self.discKind:
+			localFile = self.findLocalDisc() if myType != "notsure" else None
+			if localFile is not None:
+				return localFile
+			if self.CONVERTS_DISCS:  # no player knows it as a stream
+				self.g_stream, self.g_transcode = "1", "true"
 
 		if self.g_stream == "0":  # the file itself, where the receiver has it mounted
 			localFile = self.findLocalFile() if myType != "notsure" else None
@@ -367,6 +379,21 @@ class MediaLibrary:
 			self.g_stream = "1"
 
 		return self.getContentUrl(server, partData["key"])
+
+	def getDiscKind(self, path):
+		return discs.getKindOfName(path)
+
+	def findLocalDisc(self):
+		"""Whoever wants a title converted gets it converted, for all others the disc itself is better than a stream."""
+		localFile = self.findLocalFile() if self.g_transcode != "true" else None
+		self.fallback = self.g_stream == "0" and not localFile
+		disc = localFile and discs.getDisc(localFile.partition(":")[2])
+		if disc and discs.getModule(disc[0]):
+			self.localDisc = disc
+		else:
+			printl(f"no player for the disc {disc}" if disc else "the disc is not at the provided locations", self, "I")
+			localFile = None
+		return localFile
 
 	def findLocalFile(self):
 		"""@return: None if no mapping of this server leads to the file"""
@@ -399,7 +426,7 @@ class MediaLibrary:
 
 			# a Mac spells an umlaut with two characters, the others with one
 			for candidate in (localFile, unquote(localFile), normalize("NFC", localFile), normalize("NFD", localFile)):
-				if isfile(candidate):
+				if isfile(candidate) or (self.discKind and isdir(candidate)):
 					printl("Local file found, will use this", self, "I")
 					result = f"file:{candidate}"
 					break
@@ -483,13 +510,15 @@ class MediaLibrary:
 		if url.startswith("file:"):
 			printl("We are playing a local file", self, "D")
 			playurl = url.split(":", 1)[1]
-			if self.g_serverConfig.srtRenamingForDirectLocal.value:
+			if self.g_serverConfig.srtRenamingForDirectLocal.value and not self.localDisc:
 				foundForcedSubs = self.copySubtitleFile(playurl)
 
 		else:
 			if self.g_transcode == "true":
 				printl("We will be transcoding the stream", self, "I")
 				playurl = self.transcode(myId, url)
+				if not playurl:
+					return None
 				serviceId = self.getPlayerForConverted(serviceId)
 			else:
 				soundOnly = not isExtraData and self.isSoundToConvert() and not players.canConvertSound(serviceId)
@@ -515,6 +544,7 @@ class MediaLibrary:
 
 		playerData = {
 			"playUrl": playurl,
+			"disc": self.localDisc if url.startswith("file:") and not isExtraData else None,
 			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" and not isExtraData else "",
 			"serviceId": serviceId,
 			"options": options,

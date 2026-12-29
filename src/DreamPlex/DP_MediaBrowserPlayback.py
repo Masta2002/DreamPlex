@@ -18,6 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from . import _
+from .DP_Disc import discs
 from .DP_Players import players
 from .DPH_Common import printl2 as printl
 
@@ -27,6 +28,7 @@ class MediaBrowserPlayback:
 	What there is to play of a title of Jellyfin or Emby, how the player gets
 	it, and what the server hears of it. A part of MediaBrowserLibrary.
 	"""
+	CONVERTS_DISCS = True
 	DRAWS_TEXT_SUBTITLES = False  # that takes minutes to start, the player gets the file
 
 	TEXT_SUBTITLES = {"srt": "srt", "subrip": "srt", "ass": "ass", "ssa": "ssa", "vtt": "vtt", "webvtt": "vtt", "mov_text": "srt", "text": "srt"}  # codec: the file to ask for
@@ -304,9 +306,22 @@ class MediaBrowserPlayback:
 			# subtitles for the player come back from the server with their path in another writing
 			url = url.replace("/master.m3u8?", "/main.m3u8?", 1)
 		else:
-			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}, it comes as it is", self, "W")
+			printl(f"the server does not convert it: {answer.get('ErrorCode')} {self.lastError}", self, "W")
+			if self.discKind:  # as it is it would be a black picture
+				self.lastError = self.lastError or _("The server can not read the file of this title.")
+				return ""
 		printl(f"address of the stream: {url}", self, "I")
 		return self.appendTokenToUrl(url)
+
+	def getDiscKind(self, path):
+		"""Emby has the kind of the disc in the container, Jellyfin has the kind of the video. A folder says nothing by its name."""
+		number = self.g_selectedMediaIndex or 0
+		source = self.versions[number] if number < len(self.versions) else {}
+		container = (source.get("Container") or "").lower()
+		kind = {"dvd": discs.DVD, "bluray": discs.BLURAY, "iso": discs.IMAGE}.get((source.get("VideoType") or "").lower())
+		if kind is None and container.startswith(("dvd", "bluray")):  # "dvdiso" is an image
+			kind = discs.DVD if container.startswith("dvd") else discs.BLURAY
+		return kind or super().getDiscKind(path)
 
 	def getAddressOfSource(self, url):
 		number = self.g_selectedMediaIndex or 0
