@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-29 21:23+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -194,7 +194,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % هو أكبر حجم يتسع له المكان."
 
@@ -347,6 +347,9 @@ msgstr "> تخطي شارة النهاية"
 
 msgid "> Skip the intro"
 msgstr "> تخطي المقدمة"
+
+msgid "> Slide show: time for each photo"
+msgstr "> عرض الشرائح: مدة كل صورة"
 
 msgid "> Start with Filtermode"
 msgstr "> البدء بوضع التصفية"
@@ -1292,6 +1295,9 @@ msgstr "لا يوجد ما يجب فعله هنا."
 
 msgid "Nothing was found."
 msgstr "لم يتم العثور على شيء."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "يبدأ الزر OK أو زر التشغيل عرض الشرائح ويوقفه أثناء عرض صورة."
 
 msgid "OK: skip the credits"
 msgstr "OK: تخطي شارة النهاية"

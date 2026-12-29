@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-29 21:23+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -188,7 +188,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 min"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % este cât de mare încape."
 
@@ -341,6 +341,9 @@ msgstr "> Sari peste genericul final"
 
 msgid "> Skip the intro"
 msgstr "> Sari peste intro"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Prezentare: timp pentru fiecare fotografie"
 
 msgid "> Start with Filtermode"
 msgstr "> Pornește cu modul filtru"
@@ -1286,6 +1289,9 @@ msgstr "Nu este nimic de făcut aici."
 
 msgid "Nothing was found."
 msgstr "Nu s-a găsit nimic."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK sau redare pornește și oprește prezentarea cât timp este afișată o fotografie."
 
 msgid "OK: skip the credits"
 msgstr "OK: sari peste genericul final"

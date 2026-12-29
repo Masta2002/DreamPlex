@@ -195,6 +195,25 @@ class TestTheMenus(_Case):
 		sorted_ = self.library.getSectionFilter(self.library.getSectionFilter(data)[-2][3])
 		self.assertTrue(all("SortBy=" in x[3]["contentUrl"] for x in sorted_))
 
+	def test_by_folder(self):
+		self.server.get(self.user("/Items"), {"Items": [], "TotalRecordCount": 1})
+		data = next(x[3] for x in self.rows("homevideos") if x[3].get("isSectionRoot") and x[3]["type"] == "movie")
+		url = {x[3]["key"]: x[3] for x in self.library.getSectionFilter(data)}["folder"]["contentUrl"]
+		self.assertNotIn("Recursive=", url)
+		self.assertNotIn("IncludeItemTypes=", url)
+		video = {**FILM, "Id": "v1", "Type": "Video", "Name": "01-22.09.1999"}
+		folder = {"Id": "d1", "Type": "Folder", "Name": "2000", "IsFolder": True}
+		self.server.get(self.user("/Items"), lambda request: items(video) if request["query"].get("ParentId") == "d1" else items(video, folder))
+		rows = self.library.getMoviesFromSection(url)[0]
+		self.assertEqual([(x[0], x[1]["type"], x[1]["tagType"], x[1]["nextViewMode"]) for x in rows], [("2000", "Folder", "Directory", "ShowDirectory"), ("01-22.09.1999", "movie", "Video", "play")])
+		self.assertEqual([x[0] for x in self.library.getMoviesFromSection(rows[0][4])[0]], ["01-22.09.1999"])
+		asked = self.server.requests[-1]["query"]
+		self.assertEqual((asked["ParentId"], asked["ExcludeItemTypes"], "Recursive" in asked), ("d1", "Photo", False))
+
+	def test_shows_have_no_folders(self):
+		data = next(x[3] for x in self.rows("tvshows") if x[3].get("isSectionRoot"))
+		self.assertNotIn("folder", [x[3]["key"] for x in self.library.getSectionFilter(data)])
+
 
 class TestTheLists(_Case):
 

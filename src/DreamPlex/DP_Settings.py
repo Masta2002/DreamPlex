@@ -172,6 +172,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 				self.cfglist.append(getConfigListEntry(_("> Show live TV in views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Shows live TV while you go through your libraries.")))
 
+		self.cfglist.append(getConfigListEntry(_("> Slide show: time for each photo"), config.plugins.dreamplex.photoSeconds, _("OK or play starts and stops the slide show while a photo is shown.")))
 		self.cfglist.append(getConfigListEntry(_("> Load pictures of new titles in the background"), config.plugins.dreamplex.newTitles, _("When a server is opened: the 50 newest films and shows of each library, at most once an hour.")))
 
 		# PLAYER SETTINGS
@@ -244,7 +245,9 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 					row = getattr(plexConfig, f"displayRow{number}")
 					rows.append((_(">> On the right, line %d") % number, row, _("In lists only time and date are shown, the others need a title that is playing.")))
 					if row.value != "none":
-						rows.append((_(">> Size of line %d") % number, getattr(plexConfig, f"displayRowSize{number}"), _("100 % is as large as it fits.")))
+						# xgettext:no-python-format
+						hint = _("100 % is as large as it fits.")
+						rows.append((_(">> Size of line %d") % number, getattr(plexConfig, f"displayRowSize{number}"), hint))
 				rows.append((_(">> Names above the times"), plexConfig.displayLabels, _("A small text above each line, e.g. Remaining.")))
 				rows.append((_(">> Alignment of the times"), plexConfig.displayAlign, ""))
 				rows.append((_(">> Lines between the times"), plexConfig.displayLines, ""))

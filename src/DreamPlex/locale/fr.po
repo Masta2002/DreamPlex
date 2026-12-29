@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-29 21:23+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -193,7 +193,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minute"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % correspond à la plus grande taille possible."
 
@@ -346,6 +346,9 @@ msgstr "> Passer le générique de fin"
 
 msgid "> Skip the intro"
 msgstr "> Passer l'intro"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diaporama : durée de chaque photo"
 
 msgid "> Start with Filtermode"
 msgstr "> Démarrer avec le mode filtres"
@@ -1291,6 +1294,9 @@ msgstr "Rien à faire ici."
 
 msgid "Nothing was found."
 msgstr "Aucun résultat."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK ou lecture démarre et arrête le diaporama pendant l'affichage d'une photo."
 
 msgid "OK: skip the credits"
 msgstr "OK : passer le générique de fin"

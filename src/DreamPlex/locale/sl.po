@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:01+0000\n"
+"POT-Creation-Date: 2026-12-29 21:23+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -190,7 +190,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#, fuzzy, python-format
+#, no-python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % je največja velikost, ki se prilega."
 
@@ -343,6 +343,9 @@ msgstr "> Preskoči zaključno špico"
 
 msgid "> Skip the intro"
 msgstr "> Preskoči uvod"
+
+msgid "> Slide show: time for each photo"
+msgstr "> Diaprojekcija: čas za vsako fotografijo"
 
 msgid "> Start with Filtermode"
 msgstr "> Začni v načinu filtra"
@@ -1288,6 +1291,9 @@ msgstr "Tukaj ni treba storiti ničesar."
 
 msgid "Nothing was found."
 msgstr "Nič ni bilo najdeno."
+
+msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr "OK ali predvajanje zažene in ustavi diaprojekcijo, ko je prikazana fotografija."
 
 msgid "OK: skip the credits"
 msgstr "OK: preskoči zaključno špico"

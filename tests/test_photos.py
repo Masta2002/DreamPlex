@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """A library with photos: what is in an album, and where the pictures come from."""
 import unittest
+from unittest import mock
 
 try:
 	from tests import helpers, plexmock
@@ -41,6 +42,23 @@ class TestAnAlbum(unittest.TestCase):
 		url = self.album().getPhotoUrl("/library/parts/7/file.jpg", 2560, 1440)
 		self.assertTrue(url.startswith("http://%s/photo/:/transcode?url=" % self.mock.address), url)
 		self.assertTrue(url.endswith("&width=2560&height=1440"), url)
+
+
+class TestTheSlideShow(unittest.TestCase):
+
+	def test_the_time_of_the_settings(self):
+		entry = photos.config.plugins.dreamplex.photoSeconds
+		self.assertEqual(entry.value, "6")
+		self.addCleanup(setattr, entry, "value", entry.value)
+		entry.value = "15"
+		show = photos.DPS_Photo.__new__(photos.DPS_Photo)
+		show.timer = mock.Mock()
+		show.isRunning = False
+		show.startTimer()
+		show.timer.start.assert_not_called()
+		show.isRunning = True
+		show.startTimer()
+		show.timer.start.assert_called_once_with(15000, True)
 
 
 if __name__ == "__main__":

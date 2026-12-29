@@ -1,6 +1,11 @@
 DreamPlex
 =========
 
+V 3.0.2
+==========
+* Jellyfin and Emby: films and home videos can be opened by folder, sorted in each folder as on the server
+* the time for each photo of the slide show can be set
+
 V 3.0.1
 ==========
 * a message instead of a black picture when the server refuses a title or can not read its file; such a title is not marked as watched and keeps its position

@@ -104,6 +104,7 @@ skipChoices = [("0", _("off")), ("1", _("ask")), ("2", _("automatically"))]
 config.plugins.dreamplex.skipIntro = ConfigSelection(default="1", choices=skipChoices)
 config.plugins.dreamplex.skipCredits = ConfigSelection(default="1", choices=skipChoices)
 config.plugins.dreamplex.nextTitleCountdown = ConfigSelection(default="0", choices=[("0", _("off"))] + [(str(x), _("%d seconds") % x) for x in (5, 10, 15, 20, 30)])
+config.plugins.dreamplex.photoSeconds = ConfigSelection(default="6", choices=[(str(x), _("%d seconds") % x) for x in (3, 4, 5, 6, 8, 10, 15, 20, 30, 60)])
 config.plugins.dreamplex.playerService = ConfigSelection(default="4097", choices=[("4097", _("Default")), ("5001", "ServiceApp gstplayer"), ("5002", "ServiceApp exteplayer3"), ("5002dts", _("exteplayer3 only for DTS and TrueHD"))])
 
 config.plugins.dreamplex.skinfolderpath = ConfigDirectory(default=defaultSkinsFolderPath)
