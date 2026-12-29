@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:11+0100\n"
+"POT-Creation-Date: 2026-12-29 12:01+0000\n"
 "PO-Revision-Date: 2013-12-30 19:05+0100\n"
 "Last-Translator: petrkl12 <petrkl12@gmail.com>\n"
 "Language-Team: petrkl12@gmail.com <petrkl12@gmail.com>\n"
@@ -193,7 +193,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#, fuzzy
+#, fuzzy, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % je největší velikost, která se vejde."
 
@@ -2005,7 +2005,9 @@ msgstr "Server neodpovídá. Je zapnutý a jsou adresa a port správné?"
 msgid ""
 "The server does not send this title (HTTP error %s).\n"
 "Try another playback type for this server."
-msgstr "Server tento titul neposílá (chyba HTTP %s).\nZkuste pro tento server jiný typ přehrávání."
+msgstr ""
+"Server tento titul neposílá (chyba HTTP %s).\n"
+"Zkuste pro tento server jiný typ přehrávání."
 
 msgid "The server does not take the API key."
 msgstr "Server nepřijímá klíč API."

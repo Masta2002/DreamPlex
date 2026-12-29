@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:11+0100\n"
+"POT-Creation-Date: 2026-12-29 12:01+0000\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -186,7 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 perc"
 
-#, fuzzy
+#, fuzzy, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 %: a legnagyobb méret, amely elfér."
 
@@ -1998,7 +1998,9 @@ msgstr "A szerver nem válaszol. Be van kapcsolva, és helyes a cím és a port?
 msgid ""
 "The server does not send this title (HTTP error %s).\n"
 "Try another playback type for this server."
-msgstr "A szerver nem küldi ezt a címet (HTTP-hiba: %s).\nPróbáljon másik lejátszási módot ehhez a szerverhez."
+msgstr ""
+"A szerver nem küldi ezt a címet (HTTP-hiba: %s).\n"
+"Próbáljon másik lejátszási módot ehhez a szerverhez."
 
 msgid "The server does not take the API key."
 msgstr "A szerver nem fogadja el az API-kulcsot."
