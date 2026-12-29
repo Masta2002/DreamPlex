@@ -15,7 +15,7 @@ except ImportError:  # direct invocation from the tests directory
 helpers.setup_environment()
 
 from Components.config import config
-from DreamPlex import DP_SignIn
+from DreamPlex import __version__, DP_SignIn
 from DreamPlex.DP_Config import initServerEntryConfig
 from DreamPlex.DP_Libraries import libraries
 from DreamPlex.DP_Players import players
@@ -97,6 +97,7 @@ class TestSignIn(_Case):
 			self.assertEqual(header["X-Emby-Token"], "tok1")
 		else:
 			self.assertIn('Token="tok1"', header["Authorization"])
+			self.assertIn(f'Version="{__version__}"', header["Authorization"])  # the server shows it in its list of devices
 		self.assertEqual((self.settings.userToken.value, self.settings.userId.value), ("tok1", "u1"))
 
 	def test_the_token_is_only_for_its_user_and_server(self):

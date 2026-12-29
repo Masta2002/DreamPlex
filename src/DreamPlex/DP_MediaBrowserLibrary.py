@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 from Components.config import config
 
-from . import _
+from . import __version__, _
 from .DP_MediaBrowserExtras import MediaBrowserExtras
 from .DP_MediaBrowserPlayback import MediaBrowserPlayback
 from .DP_MediaLibrary import MediaLibrary
@@ -41,7 +41,7 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 	A request that the screens hand to send() is (method, path, body).
 	"""
 
-	CLIENT, VERSION = "DreamPlex", "3.0"
+	CLIENT, VERSION = "DreamPlex", __version__
 	PAGE_SIZE = 200
 	TICKS = 10000  # in a millisecond
 
