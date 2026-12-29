@@ -1143,7 +1143,7 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 			audioCodecs: of each version
 		"""
 
-		streamData = {"parts": [], "external": {}, "videoData": {}, "audioCodecs": []}
+		streamData = {"parts": [], "external": {}, "videoData": {}, "audioCodecs": [], "pictures": {}}
 		self.g_forcedSubtitles = {}
 		self.g_tracks = {}
 
@@ -1197,6 +1197,7 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 	def addVersions(self, server, title, streamData):
 		"""Every <Media> is a playable VERSION of the title (e.g. 1080p and 4K): the player lets choose."""
 		for mediaIndex, media in enumerate(title.iterfind("Media")):
+			streamData["pictures"][mediaIndex] = dict(media.items())
 			for part in media.iterfind("Part"):
 				printl(f"part.attrib: {part.attrib}", self, "D")
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> plex.tv žeton"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv uporabniško ime"
 
+msgid " >>> Files to convert"
+msgstr " >>> Datoteke za pretvorbo"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -187,7 +190,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "100 % je največja velikost, ki se prilega."
 
@@ -495,6 +498,9 @@ msgstr "Vsi kanali"
 
 msgid "All episodes"
 msgstr "Vse epizode"
+
+msgid "All files"
+msgstr "Vse datoteke"
 
 msgid "Always show the whole picture"
 msgstr "Vedno prikaži celotno sliko"
@@ -1289,6 +1295,9 @@ msgstr "OK: preskoči zaključno špico"
 msgid "OK: skip the intro"
 msgstr "OK: preskoči uvod"
 
+msgid "OK: skip this part"
+msgstr "OK: preskoči ta del"
+
 msgid "Offline."
 msgstr "Ni dosegljiv."
 
@@ -1320,6 +1329,9 @@ msgstr "Dosegljiv."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Prostega je samo še %s. Izbrišite shranjene slike ali izberite drugo mapo."
+
+msgid "Only .ts and .m2ts"
+msgstr "Samo .ts in .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Samo če je strežnik našel to mesto. Strežnik Plex za to potrebuje Plex Pass."
@@ -1748,6 +1760,9 @@ msgstr "Majhna prikaže 39 naslovov, običajna 18, velika 12."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Brez tega imajo nekatere slike na seznamih napačno velikost."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Nekateri sprejemniki predvajajo DTS v datotekah .mkv, ne pa v datotekah .ts."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Pri odpiranju datoteke XML s preslikavami je prišlo do napake!"
 
@@ -1977,8 +1992,17 @@ msgstr "PIN je bil napačen! Vračanje ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Strežnik odgovarja, vendar zavrača dostop. Odprite njegove nastavitve in se znova prijavite."
 
+msgid "The server can not read the file of this title."
+msgstr "Strežnik ne more prebrati datoteke tega naslova."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Strežnik ne odgovarja. Je vklopljen ter sta naslov in vrata pravilna?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Strežnik ne pošilja tega naslova (napaka HTTP %s).\nPoskusite z drugo vrsto predvajanja za ta strežnik."
 
 msgid "The server does not take the API key."
 msgstr "Strežnik ne sprejme ključa API."

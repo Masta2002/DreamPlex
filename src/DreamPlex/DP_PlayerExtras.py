@@ -53,10 +53,10 @@ class SkipPlan:
 
 	def __init__(self, markers, duration, introMode, creditsMode, countdown=0):
 		"""
-		@param markers: list of dict with type ("intro", "credits"), start, end (seconds)
+		@param markers: list of dict with type ("intro", "recap", "commercial", "credits", "preview"), start, end (seconds)
 		@param countdown: seconds the next title is announced before it starts, 0 without a next title or if not wanted
 		"""
-		modes = {"intro": introMode, "credits": creditsMode}
+		modes = {"intro": introMode, "recap": introMode, "commercial": introMode, "credits": creditsMode, "preview": creditsMode}
 		self.markers = [dict(x, mode=modes[x["type"]]) for x in markers if modes.get(x["type"], self.OFF) != self.OFF]
 		self.done = set()  # start of what is over: skipped, refused or left behind
 		self.countdown = countdown
@@ -98,6 +98,38 @@ class SkipPlan:
 		for marker in self.markers:
 			if marker["start"] <= position < marker["end"]:
 				self.done.add(marker["start"])
+
+
+class StreamCheck:
+	"""
+	A player does not tell when the server refuses a title, the picture just
+	stays black. So the server is asked as long as there is no picture. Until
+	it is known that the title comes, nothing of it counts as played: a few
+	seconds are enough for a server to take a short title for watched.
+	"""
+
+	INTERVAL_MS = 4000
+	ATTEMPTS = 3  # without an answer. A slow server does not refuse anything
+	REFUSALS = 2  # one after the other, the first may be a hiccup
+
+	def __init__(self, start, before):
+		"""
+		@param start: second the title starts at
+		@param before: second the server has it stopped at
+		"""
+		self.start = start
+		self.before = before
+		self.isOpen = True
+		self.attempts = self.refusals = 0
+
+	def take(self, refusal):
+		"""@param refusal: see MediaLibrary.getRefusal(). @return: whether to stop the title"""
+		self.refusals = self.refusals + 1 if refusal else 0
+		if refusal is None:
+			self.attempts += 1
+		if refusal is False or self.attempts >= self.ATTEMPTS:
+			self.isOpen = False
+		return self.refusals >= self.REFUSALS
 
 
 class DPS_PlayerHint(Screen):
@@ -376,7 +408,7 @@ class PlayerExtras(ShowsOnDisplay):
 		elif action[0] == "countdown":
 			self.showHint("next", _("Next title in %d s: OK now, EXIT no") % action[1])
 		else:
-			self.showHint(action[2], _("OK: skip the intro") if action[1] == "intro" else _("OK: skip the credits"))
+			self.showHint(action[2], {"intro": _("OK: skip the intro"), "credits": _("OK: skip the credits")}.get(action[1]) or _("OK: skip this part"))
 
 	def showHint(self, target, text):
 		self.skipTarget = target

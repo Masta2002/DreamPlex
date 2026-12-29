@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> Token του plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> Όνομα χρήστη plex.tv"
 
+msgid " >>> Files to convert"
+msgstr " >>> Αρχεία προς μετατροπή"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 λεπτό"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "Το 100 % είναι το μέγιστο μέγεθος που χωράει."
 
@@ -491,6 +494,9 @@ msgstr "Όλα τα κανάλια"
 
 msgid "All episodes"
 msgstr "Όλα τα επεισόδια"
+
+msgid "All files"
+msgstr "Όλα τα αρχεία"
 
 msgid "Always show the whole picture"
 msgstr "Εμφάνιση πάντα ολόκληρης της εικόνας"
@@ -1285,6 +1291,9 @@ msgstr "OK: παράλειψη τίτλων τέλους"
 msgid "OK: skip the intro"
 msgstr "OK: παράλειψη εισαγωγής"
 
+msgid "OK: skip this part"
+msgstr "OK: παράλειψη αυτού του μέρους"
+
 msgid "Offline."
 msgstr "Εκτός σύνδεσης"
 
@@ -1316,6 +1325,9 @@ msgstr "Σε σύνδεση"
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Απομένουν μόνο %s ελεύθερα. Διαγράψτε αποθηκευμένες εικόνες ή επιλέξτε άλλον φάκελο."
+
+msgid "Only .ts and .m2ts"
+msgstr "Μόνο .ts και .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Μόνο αν ο διακομιστής έχει βρει το σημείο. Ένας διακομιστής Plex χρειάζεται Plex Pass για αυτό."
@@ -1744,6 +1756,9 @@ msgstr "Το μικρό δείχνει 39 τίτλους, το κανονικό 
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Χωρίς αυτό ορισμένες εικόνες στις λίστες έχουν λάθος μέγεθος."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Ορισμένοι δέκτες αναπαράγουν DTS σε αρχεία .mkv, αλλά όχι σε αρχεία .ts."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Παρουσιάστηκε σφάλμα κατά το άνοιγμα του XML των αντιστοιχίσεων!"
 
@@ -1973,8 +1988,17 @@ msgstr "Λάθος PIN! Επιστροφή ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Ο διακομιστής απαντά, αλλά αρνείται την πρόσβαση. Ανοίξτε τις ρυθμίσεις του και συνδεθείτε ξανά."
 
+msgid "The server can not read the file of this title."
+msgstr "Ο διακομιστής δεν μπορεί να διαβάσει το αρχείο αυτού του τίτλου."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Ο διακομιστής δεν απαντά. Είναι ενεργοποιημένος, και είναι σωστές η διεύθυνση και η θύρα;"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Ο διακομιστής δεν στέλνει αυτόν τον τίτλο (σφάλμα HTTP %s).\nΔοκιμάστε άλλον τύπο αναπαραγωγής για αυτόν τον διακομιστή."
 
 msgid "The server does not take the API key."
 msgstr "Ο διακομιστής δεν δέχεται το κλειδί API."

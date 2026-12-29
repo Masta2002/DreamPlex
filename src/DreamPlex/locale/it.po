@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> Token plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> Nome utente plex.tv"
 
+msgid " >>> Files to convert"
+msgstr " >>> File da convertire"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,6 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuto"
 
-#, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % indica la dimensione massima possibile."
 
@@ -491,6 +493,9 @@ msgstr "Tutti i canali"
 
 msgid "All episodes"
 msgstr "Tutti gli episodi"
+
+msgid "All files"
+msgstr "Tutti i file"
 
 msgid "Always show the whole picture"
 msgstr "Mostra sempre l'immagine intera"
@@ -1285,6 +1290,9 @@ msgstr "OK: salta i titoli di coda"
 msgid "OK: skip the intro"
 msgstr "OK: salta l'intro"
 
+msgid "OK: skip this part"
+msgstr "OK: salta questa parte"
+
 msgid "Offline."
 msgstr "Offline."
 
@@ -1316,6 +1324,9 @@ msgstr "Online."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Sono liberi solo %s. Elimina le immagini salvate o scegli un'altra cartella."
+
+msgid "Only .ts and .m2ts"
+msgstr "Solo .ts e .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Solo se il server ha trovato il punto. Un server Plex richiede per questo un Plex Pass."
@@ -1744,6 +1755,9 @@ msgstr "Piccola mostra 39 titoli, normale 18, grande 12."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Senza, alcune immagini negli elenchi hanno la dimensione sbagliata."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Alcuni ricevitori riproducono il DTS nei file .mkv, ma non nei file .ts."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Errore durante l'apertura del file XML delle mappature!"
 
@@ -1973,8 +1987,17 @@ msgstr "Il PIN è errato! Ritorno..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Il server risponde ma nega l'accesso. Apri le sue impostazioni e accedi di nuovo."
 
+msgid "The server can not read the file of this title."
+msgstr "Il server non riesce a leggere il file di questo titolo."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Il server non risponde. È acceso? L'indirizzo e la porta sono corretti?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Il server non invia questo titolo (errore HTTP %s).\nProvare un altro tipo di riproduzione per questo server."
 
 msgid "The server does not take the API key."
 msgstr "Il server non accetta la chiave API."

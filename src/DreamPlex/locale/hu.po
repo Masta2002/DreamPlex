@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> plex.tv token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv felhasználónév"
 
+msgid " >>> Files to convert"
+msgstr " >>> Átalakítandó fájlok"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 perc"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "100 %: a legnagyobb méret, amely elfér."
 
@@ -491,6 +494,9 @@ msgstr "Minden csatorna"
 
 msgid "All episodes"
 msgstr "Összes epizód"
+
+msgid "All files"
+msgstr "Minden fájl"
 
 msgid "Always show the whole picture"
 msgstr "Mindig a teljes kép látszódjon"
@@ -1285,6 +1291,9 @@ msgstr "OK: stáblista átugrása"
 msgid "OK: skip the intro"
 msgstr "OK: bevezető átugrása"
 
+msgid "OK: skip this part"
+msgstr "OK: rész átugrása"
+
 msgid "Offline."
 msgstr "Nem érhető el."
 
@@ -1316,6 +1325,9 @@ msgstr "Elérhető."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Csak %s szabad. Törölje a tárolt képeket, vagy válasszon másik mappát."
+
+msgid "Only .ts and .m2ts"
+msgstr "Csak .ts és .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Csak ha a szerver megtalálta. Plex-szerver esetén ehhez Plex Pass szükséges."
@@ -1744,6 +1756,9 @@ msgstr "A kicsi 39, a normál 18, a nagy 12 címet mutat."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Enélkül a listák egyes képei rossz méretűek."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Egyes vevőkészülékek lejátsszák a DTS hangot az .mkv fájlokból, de a .ts fájlokból nem."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Hiba történt a hozzárendelések XML-fájljának megnyitásakor!"
 
@@ -1973,8 +1988,17 @@ msgstr "Hibás PIN-kód! Visszalépés ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "A szerver válaszol, de megtagadja a hozzáférést. Nyissa meg a beállításait, és jelentkezzen be újra."
 
+msgid "The server can not read the file of this title."
+msgstr "A szerver nem tudja olvasni ennek a címnek a fájlját."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "A szerver nem válaszol. Be van kapcsolva, és helyes a cím és a port?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "A szerver nem küldi ezt a címet (HTTP-hiba: %s).\nPróbáljon másik lejátszási módot ehhez a szerverhez."
 
 msgid "The server does not take the API key."
 msgstr "A szerver nem fogadja el az API-kulcsot."

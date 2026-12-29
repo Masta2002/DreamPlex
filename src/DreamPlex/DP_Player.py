@@ -50,7 +50,7 @@ from Tools.Directories import fileExists
 
 from . import _
 from .DP_Display import displayLayout, DPS_DisplayPlayer
-from .DP_PlayerExtras import PlaybackTime, PlayerExtras
+from .DP_PlayerExtras import PlaybackTime, PlayerExtras, StreamCheck
 from .DP_Players import players
 from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, getSizedUrl, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DPH_ScreenHelper import DPH_ScreenHelper
@@ -142,6 +142,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	jumpEnd = 0  # until then a jump may be on its way
 	timelineWatcher = None
 	seekwatcherThread = None
+	streamCheck = None  # of a title that comes from the server
+	streamTimer = None
 	missingVideoSinkNotified = False
 	whatPoster = None
 	subtitleWatcher = None
@@ -595,6 +597,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		service1 = self.session.nav.getCurrentService()
 		self.seek = service1 and service1.seek()
 
+		self.startStreamCheck()  # before the first report
 		self.startTimelineWatcher()
 		self.startAudioWatcher()
 		self.startExtras()
@@ -698,6 +701,49 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def disableSubtitleNow(self):
 		self.enableSubtitleNow(None)
+
+	def startStreamCheck(self):
+		"""Only what comes from the server itself, not the trailers from elsewhere."""
+		self.streamCheck = None
+		if self.url.startswith("http") and not self.isExtraData:
+			before = int(self.resumeStamp or 0)
+			self.streamCheck = StreamCheck(before if self.resume else 0, before)
+			if self.streamTimer is None:
+				self.streamTimer = eTimer()
+				self.streamTimer.callback.append(self.checkStream)
+			self.streamTimer.start(StreamCheck.INTERVAL_MS, True)
+
+	def isStreamInDoubt(self):
+		"""Whether nobody knows yet if the server sends this title."""
+		check = self.streamCheck
+		if check is not None and check.isOpen:
+			position = self.getPlayPosition()
+			hasPicture = self.playedSince is None or self.pictureAfter is not None
+			if hasPicture or (position is not None and position[0] == 0 and position[1] > 0):
+				check.isOpen = False
+		return check is not None and check.isOpen
+
+	def checkStream(self):
+		if self.isStreamInDoubt():
+			if self.execing:
+				library, check, url, source = self.plexInstance, self.streamCheck, self.url, self.playbackData.get("sourceUrl")
+				runInThread(lambda: library.getRefusal(url, source), lambda refusal, error: self.onStreamChecked(check, refusal), screen=self)
+			else:  # a menu is open
+				self.streamTimer.start(StreamCheck.INTERVAL_MS, True)
+
+	def onStreamChecked(self, check, refusal):
+		if check is not self.streamCheck or self.loading is not None or self.isOver or not self.isStreamInDoubt():
+			return  # there is another title by now, or a picture
+		printl(f"no picture yet, the server says: {refusal}", self, "I")
+		if check.take(refusal):
+			if refusal == self.plexInstance.STREAM_CUT:
+				text = _("The server can not read the file of this title.")
+			else:
+				text = _("The server does not send this title (HTTP error %s).\nTry another playback type for this server.") % refusal
+			Notifications.AddNotification(MessageBox, text, type=MessageBox.TYPE_ERROR, timeout=20)
+			self.leavePlayer()
+		elif check.isOpen:
+			self.streamTimer.start(StreamCheck.INTERVAL_MS, True)
 
 	def startTimelineWatcher(self, clock=None):
 		self.timelineWatcher = eTimer()
@@ -1014,7 +1060,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.tempPoster = None
 
 	def stopWatchers(self):
-		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer):
+		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer, self.streamTimer):
 			if watcher is not None:
 				watcher.stop()
 
@@ -1091,7 +1137,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		totalTime = self.getMediaDuration()
 		printl(f"played {currentTime} of {totalTime} secs, end of the stream: {EOF}", self, "I")
 
-		if currentTime > 0 and totalTime > 0:
+		if self.isStreamInDoubt():  # nothing of it was seen
+			currentTime = self.streamCheck.before
+		elif currentTime > 0 and totalTime > 0:
 			if EOF:
 				if currentTime < totalTime * END_OF_TITLE:
 					printl("the stream ended, not the title", self, "W")
@@ -1240,6 +1288,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self["endingTime"].setText(strftime("%H:%M:%S", localtime(time() + totalTime - currentTime)))
 		else:
 			self["endingTime"].hide()
+
+		if self.isStreamInDoubt():  # the clock counts in front of a black picture, too
+			currentTime = self.streamCheck.start
 
 		# only a real pause is "paused"; everything else - playing,
 		# buffering (throttled server), fast forward - is the user
