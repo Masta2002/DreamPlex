@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License
 from collections import Counter
 from filecmp import cmp
 from glob import escape, glob
-from http.client import HTTPConnection, HTTPSConnection
+from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from ntpath import split as splitWindowsPath
 from os.path import isfile, join, splitext
 from posixpath import split as splitPosixPath
@@ -31,7 +31,7 @@ from shutil import copyfile
 from socket import gaierror
 from time import monotonic
 from unicodedata import normalize
-from urllib.parse import unquote, urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 
 from Components.config import config
 
@@ -43,6 +43,7 @@ from .DPH_Relay import relays
 
 CONNECT_TIMEOUT = 15
 ANSWER_TIMEOUT = 60  # a server that wakes its disks up, or a big library
+CHECK_TIMEOUT = 8  # while a title should be playing
 
 
 class MediaLibrary:
@@ -61,6 +62,10 @@ class MediaLibrary:
 		"episode": ("tvshow", "tvshows", Plugin.MENU_TVSHOWS, "showEntry"),
 		"artist": ("music", "music", Plugin.MENU_MUSIC, "musicEntry"),
 	}
+
+	STREAM_CUT = "cut"  # the server closed the connection instead of an answer
+	UNREADABLE = (STREAM_CUT, 404, 500)  # answers for a file the server can not read
+	TRANSPORT_STREAMS = {"ts", "mpegts", "m2ts", "mts"}  # each kind of server has its own name for it
 
 	g_playSessionID = None
 	g_host = ""
@@ -265,6 +270,62 @@ class MediaLibrary:
 		printl(self.lastError, self, "D")
 		return None, False
 
+	def getRefusal(self, url, source=""):
+		"""
+		What the server makes of the address a player got. The players say
+		nothing when it is refused, the picture just stays black. Not on the
+		main loop.
+
+		@param source: address of the file if the server converts it. There are playlists of a file it can not read, too
+		@return: number of the HTTP error, STREAM_CUT, False if the title comes, None if the server does not say
+		"""
+		url = url.split("&suburi=")[0]
+		if urlsplit(url).path.endswith("/start.m3u8"):
+			return None  # asked again, it would start to convert once more
+		refusal = self.askLikeAPlayer(url)
+		if refusal is False and source:
+			refusal = self.askLikeAPlayer(source)
+			if refusal and refusal not in self.UNREADABLE:
+				refusal = False  # it says nothing about the title that is converted
+		return refusal
+
+	def askLikeAPlayer(self, url):
+		"""Without the headers of the plugin, and no more than the first byte of a file. @return: see getRefusal()"""
+		if urlsplit(url).path.endswith(".m3u8"):
+			status = self.getStatus(url)
+			if status == self.STREAM_CUT:
+				status = None
+		else:
+			status = self.getStatus(url, headers={"Range": "bytes=0-0"})
+			if status == self.STREAM_CUT and (self.getStatus(url, "HEAD") or 0) not in range(200, 400):
+				status = None  # it is the network and not this file
+		if status == 503:  # busy
+			status = None
+		return False if status in range(200, 400) else status
+
+	def getStatus(self, url, method="GET", headers=None):
+		"""@return: number, STREAM_CUT if the server hangs up instead of an answer, None without one"""
+		result = None
+		try:
+			for x in range(4):  # and the redirects
+				parts = urlsplit(url)
+				conn = HTTPSConnection(parts.netloc, timeout=CHECK_TIMEOUT, context=getSslContext(parts.netloc)) if parts.scheme == "https" else HTTPConnection(parts.netloc, timeout=CHECK_TIMEOUT)
+				try:
+					conn.request(method, self.getUrlPathFormURL(url), headers=headers or {})
+					answer = conn.getresponse()
+					location = answer.getheader("Location")
+					if answer.status not in (301, 302, 303, 307, 308) or not location:
+						result = answer.status
+						break
+					url = urljoin(url, location)
+				finally:
+					conn.close()
+		except ConnectionResetError:  # RemoteDisconnected is one, too
+			result = self.STREAM_CUT
+		except (OSError, HTTPException, ValueError) as e:
+			printl(f"no answer to the player: {e}", self, "D")
+		return result
+
 	def mediaType(self, partData, server):
 		"""
 		Not on the main loop: files are looked for on the mounts of the network.
@@ -377,16 +438,33 @@ class MediaLibrary:
 		parts = self.streams["parts"]
 		if not loadExtraData and len(parts) > 1:
 			ranges = [x[8] for x in parts]
-			if any(ranges) and not all(ranges) and not boxSupportsHdr():
+			if any(ranges) and not all(ranges) and (not boxSupportsHdr() or all(self.isPictureConverted(x[7]) for x in parts if x[8])):
 				# a box without HDR cannot show an HDR version right (black,
 				# when the server does not tone-map), and the dialog opens on
-				# the first entry: SDR first. The choice still travels by each
-				# version's own mediaIndex ([7]), not by its place in this list
+				# the first entry: SDR first. Nor is HDR left of a version that
+				# the server converts, Emby makes a damaged picture of HLG. The
+				# choice still travels by each version's own mediaIndex ([7]),
+				# not by its place in this list
 				parts.sort(key=lambda x: bool(x[8]))
 
 		printl(f"versions: {len(parts)}", self, "D")
 
 		return len(parts), parts, self.server
+
+	def isPictureConverted(self, version):
+		"""Whether the server makes a new picture of this version, as far as the settings tell. Only for the order of the versions."""
+		if self.g_transcode != "true":
+			return False
+		media = self.streams["pictures"].get(version, {})
+		codec = self.getTranscodeVideoCodec()
+		x, resolution, kbps = self.getUniversalTranscoderSettings()
+		width, height = resolution.split("x")
+		limits = (("width", width), ("height", height), ("bitrate", kbps))
+		return media.get("videoCodec") not in (codec, "h264") or any(int(media.get(name) or 0) > int(limit) for name, limit in limits)
+
+	def getAddressOfSource(self, url):
+		"""@return: address of the file that the server converts, for getRefusal()"""
+		return self.appendTokenToUrl(url, self.server)
 
 	def playLibraryMedia(self, myId, url, isExtraData=False):
 		printl(f"playLibraryMediaUrl: {url}, server: {self.server}", self, "D")
@@ -421,7 +499,7 @@ class MediaLibrary:
 					serviceId = self.getPlayerForConverted(serviceId)
 				else:
 					printl("We will be playing raw stream", self, "I")
-					options = players.getOptions(serviceId, audioPosition, self.g_serverConfig.convertSound.value)
+					options = players.getOptions(serviceId, audioPosition, self.isConversionWanted())
 					playurl = self.appendTokenToUrl(url, self.server)
 			if not isExtraData and (self.g_transcode != "true" or not self.DRAWS_TEXT_SUBTITLES):
 				subtitleFile = self.getSelectedSubtitleFile()
@@ -437,6 +515,7 @@ class MediaLibrary:
 
 		playerData = {
 			"playUrl": playurl,
+			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" and not isExtraData else "",
 			"serviceId": serviceId,
 			"options": options,
 			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
@@ -513,7 +592,18 @@ class MediaLibrary:
 
 	def isSoundToConvert(self):
 		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
-		return self.g_serverConfig.convertSound.value and players.isConvertible(self.getAudioCodec())
+		return self.isConversionWanted() and players.isConvertible(self.getAudioCodec())
+
+	def isConversionWanted(self):
+		"""Of the sound. Some receivers play DTS in every file but a .ts"""
+		settings = self.g_serverConfig
+		return settings.convertSound.value and (settings.convertSoundFiles.value == "all" or self.isTransportStream())
+
+	def isTransportStream(self):
+		"""The chosen version."""
+		part = next((x for x in self.streams["parts"] if len(x) > 7 and x[7] == (self.g_selectedMediaIndex or 0)), None)
+		container = (part[2] or splitext(part[1] or "")[1].lstrip(".")).lower() if part else ""
+		return not self.TRANSPORT_STREAMS.isdisjoint(container.split(","))
 
 	def getAudioCodec(self):
 		"""Of the chosen version."""

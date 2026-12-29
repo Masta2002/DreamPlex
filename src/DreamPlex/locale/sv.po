@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> plex.tv-token"
 msgid " >> plex.tv Username"
 msgstr " >> plex.tv-användarnamn"
 
+msgid " >>> Files to convert"
+msgstr " >>> Filer som omvandlas"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -183,7 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minut"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "100 % är så stort som får plats."
 
@@ -491,6 +494,9 @@ msgstr "Alla kanaler"
 
 msgid "All episodes"
 msgstr "Alla avsnitt"
+
+msgid "All files"
+msgstr "Alla filer"
 
 msgid "Always show the whole picture"
 msgstr "Visa alltid hela bilden"
@@ -1285,6 +1291,9 @@ msgstr "OK: hoppa över eftertexterna"
 msgid "OK: skip the intro"
 msgstr "OK: hoppa över introt"
 
+msgid "OK: skip this part"
+msgstr "OK: hoppa över den här delen"
+
 msgid "Offline."
 msgstr "Offline."
 
@@ -1316,6 +1325,9 @@ msgstr "Online."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "Bara %s är ledigt. Ta bort sparade bilder eller välj en annan katalog."
+
+msgid "Only .ts and .m2ts"
+msgstr "Endast .ts och .m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Endast om servern har hittat stället. En Plex-server kräver Plex Pass för det."
@@ -1744,6 +1756,9 @@ msgstr "Liten visar 39 titlar, normal 18, stor 12."
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "Utan det får vissa bilder i listorna fel storlek."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "Vissa mottagare spelar upp DTS i .mkv-filer, men inte i .ts-filer."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "Något gick fel när XML-filen med mappningar öppnades!"
 
@@ -1973,8 +1988,17 @@ msgstr "Fel PIN-kod! Går tillbaka ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "Servern svarar men nekar åtkomst. Öppna dess inställningar och logga in igen."
 
+msgid "The server can not read the file of this title."
+msgstr "Servern kan inte läsa filen för den här titeln."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "Servern svarar inte. Är den påslagen, och stämmer adress och port?"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "Servern skickar inte den här titeln (HTTP-fel %s).\nProva en annan uppspelningstyp för den här servern."
 
 msgid "The server does not take the API key."
 msgstr "Servern godtar inte API-nyckeln."

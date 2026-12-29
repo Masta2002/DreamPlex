@@ -334,6 +334,160 @@ class TestPlayback(_Case):
 		self.assertEqual(data["chapters"], [{"title": "One", "start": 0, "end": 600}, {"title": "Two", "start": 600, "end": 6000}])
 
 
+	def test_what_else_can_be_skipped(self):
+		if self.KIND == "emby":
+			return
+		second = MINUTE // 60
+		self.server.get("/MediaSegments/f1", {"Items": [{"Type": x, "StartTicks": y * second, "EndTicks": (y + 9) * second} for y, x in ((0, "Recap"), (20, "Commercial"), (40, "Preview"), (60, "Unknown"))]})
+		self.film()
+		self.assertEqual([(x["type"], x["start"]) for x in self.library.streams["videoData"]["markers"]], [("recap", 0), ("commercial", 20), ("preview", 40)])
+
+
+def track(index, kind, language, title, **more):
+	return {"Index": index, "Type": kind, "Language": language, "DisplayTitle": title, "Codec": "ac3" if kind == "Audio" else "subrip", **more}
+
+
+FIRST = {"Id": "a", "Container": "mkv", "Path": "/a.mkv", "DefaultAudioStreamIndex": 1, "DefaultSubtitleStreamIndex": -1, "MediaStreams": [
+	{**VIDEO, "Codec": "hevc"}, track(1, "Audio", "deu", "German 5.1"), track(2, "Audio", "eng", "English 5.1"), track(3, "Audio", "eng", "English 5.1"), track(4, "Subtitle", "deu", "German"),
+]}
+SECOND = {"Id": "b", "Container": "ts", "Path": "/b.ts", "Bitrate": 5000000, "DefaultAudioStreamIndex": 1, "DefaultSubtitleStreamIndex": -1, "MediaStreams": [
+	{"Type": "Video", "Index": 0, "Codec": "h264", "Width": 1920, "Height": 1080}, track(1, "Audio", "eng", "English 5.1"), track(2, "Audio", "deu", "German 5.1"), track(3, "Audio", "fra", "French"), track(5, "Subtitle", "deu", "German"),
+]}
+
+
+class TestSeveralVersions(_Case):
+
+	def setUp(self):
+		super().setUp()
+		self.server.get(self.user("/Items/f1"), {**FILM, "MediaSources": [FIRST, SECOND]})
+
+	def chosen(self, source, kind="2"):
+		return [int(x["index"]) for x in self.library.getTracksOf("f1", source, kind) if x["selected"] == "1"]
+
+	def choose(self, language, number=0):
+		row = [x for x in self.library.getAudioById("", "f1") if x["languageCode"] == language][number]
+		self.library.setAudioById("", row["id"], row["partid"])
+
+	def test_a_track_of_both_is_there_once(self):
+		rows = self.library.getAudioById("", "f1")
+		self.assertEqual([(x["languageCode"], x["selected"]) for x in rows], [("deu", "1"), ("eng", "0"), ("eng", "0"), ("fra", "0")])  # two of one version stay two
+		self.assertEqual(len(self.library.getSubtitlesById("", "f1")), 2)  # and "None"
+
+	def test_the_choice_finds_its_track_in_each_version(self):
+		self.choose("eng")
+		self.assertEqual((self.chosen(FIRST), self.chosen(SECOND)), ([2], [1]))
+		self.choose("deu")
+		self.assertEqual((self.chosen(FIRST), self.chosen(SECOND)), ([1], [2]))
+		self.choose("eng", 1)  # the other version has only one of them
+		self.assertEqual((self.chosen(FIRST), self.chosen(SECOND)), ([3], [1]))
+
+	def test_a_version_without_the_track_plays_its_own(self):
+		self.choose("fra")
+		self.assertEqual((self.chosen(FIRST), self.chosen(SECOND)), ([1], [3]))
+		self.assertEqual([x["languageCode"] for x in self.library.getAudioById("", "f1") if x["selected"] == "1"], ["fra"])
+
+	def test_subtitles_on_and_off(self):
+		row = self.library.getSubtitlesById("", "f1")[1]
+		self.library.setSubtitleById("", row["id"], row["partid"])
+		self.assertEqual((self.chosen(FIRST, "3"), self.chosen(SECOND, "3")), ([4], [5]))
+		none = self.library.getSubtitlesById("", "f1")[0]
+		self.library.setSubtitleById("", none["id"], none["partid"])
+		self.assertEqual((self.chosen(FIRST, "3"), self.chosen(SECOND, "3")), ([], []))
+
+	def order(self, mode, hdr=True):
+		self.library.setPlaybackType(mode)
+		with mock.patch("DreamPlex.DP_MediaLibrary.boxSupportsHdr", return_value=hdr):
+			return [x[7] for x in self.library.getMediaOptionsToPlay("f1", "")[1]]
+
+	def test_sdr_first_if_no_hdr_is_left(self):
+		self.assertEqual((self.order("0"), self.order("1"), self.order("0", hdr=False)), ([0, 1], [1, 0], [1, 0]))
+		small = {**FIRST, "Bitrate": 3000000, "MediaStreams": [{**VIDEO, "Width": 1920, "Height": 800}, *FIRST["MediaStreams"][1:]]}
+		self.server.get(self.user("/Items/f1"), {**FILM, "MediaSources": [small, SECOND]})
+		self.assertEqual(self.order("1"), [1, 0])  # to H.264
+		self.settings.transcodeVideoCodec.value = "hevc"
+		self.assertEqual(self.order("1"), [0, 1])  # it fits as it is
+		for limit in ({"Bitrate": 90000000}, {"MediaStreams": [VIDEO]}):
+			self.server.get(self.user("/Items/f1"), {**FILM, "MediaSources": [{**small, **limit}, SECOND]})
+			self.assertEqual(self.order("1"), [1, 0], limit)
+
+	def test_the_sound_only_of_transport_streams(self):
+		self.order("0")
+		self.settings.convertSound.value = True
+		wanted = []
+		for files in ("all", "ts"):
+			self.settings.convertSoundFiles.value = files
+			for version in (0, 1):
+				self.library.setSelectedVersion(version)
+				wanted.append(self.library.isConversionWanted())
+		self.assertEqual(wanted, [True, True, False, True])
+		for part, expected in ((("", "/a.M2TS", None), True), (("", "/a.mkv", ""), False), (("", None, "mpegts"), True), (("", None, None), False)):
+			self.library.streams["parts"] = [(*part, 0, 0, "", "", 1)]
+			self.assertEqual(self.library.isTransportStream(), expected, part)
+		self.library.streams["parts"] = [("", "", "ts")]  # an extra
+		self.assertFalse(self.library.isTransportStream())
+
+
+class TestSearch(_Case):
+
+	def test_films_leave_room_for_the_shows(self):
+		self.library.signIn()
+		self.server.get(self.user("/Items"), lambda request: items(*([{**FILM, "Id": f"f{x}"} for x in range(30)] if "Movie" in request["query"]["IncludeItemTypes"] else [SHOW] if request["query"]["IncludeItemTypes"] == "Series" else [])))
+		rows = self.library.createExtras().search("", "bones")[0]
+		self.assertEqual((len(rows), rows[-1][0]), (31, "Bones"))
+
+
+class TestFavourites(_Case):
+
+	def test_all_kinds_in_one_list(self):
+		self.library.signIn()
+		self.server.get(self.user("/Items"), items(FILM))
+		self.assertEqual(len(self.library.createExtras().getWatchlist("")[0]), 1)
+		kinds = self.server.asked(self.user("/Items"))[0]["query"]["IncludeItemTypes"].split(",")
+		self.assertEqual((len(kinds), {"Movie", "Series", "Audio"} - set(kinds)), (9, set()))
+
+
+class TestRefusedStreams(_Case):
+
+	def ask(self, answer, head=200, source=None):
+		url = f"http://127.0.0.1:{self.server.port}"
+		self.server.requests.clear()
+		self.server.get("/a.mkv", answer)
+		self.server.answers["HEAD", "/a.mkv"] = head
+		self.server.get("/main.m3u8", b"#EXTM3U")
+		return self.library.getRefusal(*((f"{url}/a.mkv?x=1&suburi=file:///tmp/a.srt", ) if source is None else (f"{url}/main.m3u8?x=1", f"{url}/a.mkv")))
+
+	def test_a_file(self):
+		self.assertEqual([self.ask(x) for x in (b"abc", 404, 500, 401, 503)], [False, 404, 500, 401, None])
+		request = self.server.requests[0]
+		self.assertEqual((request["query"], request["headers"].get("Range")), ({"x": "1"}, "bytes=0-0"))
+		self.assertNotIn("Authorization", request["headers"])
+
+	def test_hanging_up(self):
+		self.assertEqual([self.ask("cut"), self.ask("cut", head="cut"), self.ask("cut", head=404)], ["cut", None, None])
+
+	def test_what_is_converted(self):
+		self.assertEqual([self.ask(x, source=True) for x in (b"abc", 500, 404, 401, "cut")], [False, 500, False, False, "cut"])
+		self.server.get("/main.m3u8", 500)
+		self.assertEqual(self.library.getRefusal(f"http://127.0.0.1:{self.server.port}/main.m3u8"), 500)
+		self.server.get("/main.m3u8", "cut")
+		self.assertIsNone(self.library.getRefusal(f"http://127.0.0.1:{self.server.port}/main.m3u8"))
+
+	def test_nobody_there(self):
+		self.assertIsNone(self.library.getRefusal("http://127.0.0.1:1/a.mkv"))
+
+	def test_it_does_not_start_to_convert_again(self):
+		self.server.requests.clear()
+		self.assertIsNone(self.library.getRefusal(f"http://127.0.0.1:{self.server.port}/video/start.m3u8?a=b"))
+		self.assertEqual(self.server.requests, [])
+
+	def test_the_player_gets_the_address_of_the_file(self):
+		self.server.post(self.path("/Items/f1/PlaybackInfo"), {"PlaySessionId": "ps1", "MediaSources": [{"TranscodingUrl": "/videos/f1/master.m3u8?a=b"}]})
+		self.assertEqual(self.play("0")["sourceUrl"], "")
+		self.assertEqual(self.play("1")["sourceUrl"], "")  # not known to be a file
+		with mock.patch.dict(SOURCE, VideoType="VideoFile", Protocol="File"):
+			self.assertIn("stream.mkv?static=true", self.play("1")["sourceUrl"])
+
+
 class TestQuickConnect(_Case):
 
 	def test_a_code_instead_of_a_password(self):

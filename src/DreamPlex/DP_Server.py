@@ -488,6 +488,8 @@ class DPS_ServerConfig(ShowsKeys, DPH_SettingsGroups, ConfigListScreen, Screen, 
 		self.useMappings = self.current.playbackType.value == "2"
 		if self.current.playbackType.value == "0":
 			self.cfglist.append(getConfigListEntry(_(" >> Convert DTS and TrueHD sound to AC3"), self.current.convertSound, _("For televisions and receivers without DTS. The server converts only the sound and leaves the picture as it is. With ServiceApp and exteplayer3 the receiver does it.")))
+			if self.current.convertSound.value:
+				self.cfglist.append(getConfigListEntry(_(" >>> Files to convert"), self.current.convertSoundFiles, _("Some receivers play DTS in .mkv files, but not in .ts files.")))
 
 		elif self.current.playbackType.value == "1":
 			if self.isPlex():

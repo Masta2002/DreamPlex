@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 class MediaBrowserMock:
 
 	def __init__(self):
-		self.answers = {}  # (method, path): what json makes of it, bytes, a number as the status, or a callable(request)
+		self.answers = {}  # (method, path): what json makes of it, bytes, a number as the status, "cut" to hang up, or a callable(request)
 		self.requests = []
 		mock = self
 
@@ -19,6 +19,9 @@ class MediaBrowserMock:
 				mock.requests.append(request)
 				answer = mock.answers.get((self.command, parts.path), 404)
 				answer = answer(request) if callable(answer) else answer
+				if answer == "cut":
+					self.close_connection = True
+					return
 				status, answer = (answer, b"") if isinstance(answer, int) else (200, answer if isinstance(answer, bytes) else dumps(answer).encode())
 				self.send_response(status)
 				self.send_header("Content-Length", str(len(answer)))
@@ -30,7 +33,7 @@ class MediaBrowserMock:
 				isForm = self.headers.get("Content-Type", "").startswith("application/x-www-form-urlencoded")
 				return {x: y[0] for x, y in parse_qs(body).items()} if isForm else loads(body) if body else None
 
-			do_GET = do_POST = do_DELETE = answer
+			do_GET = do_HEAD = do_POST = do_DELETE = answer
 
 			def log_message(self, *args):
 				pass

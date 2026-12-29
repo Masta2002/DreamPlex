@@ -66,7 +66,7 @@ class TestTheLibrary(unittest.TestCase):
 	def test_the_subtitles_belong_to_the_chosen_version(self):
 		title = ElementTree.fromstring("""<Video><Media><Part id="1" key="/1"><Stream id="10" streamType="3" key="/s/10" codec="srt"/><Stream id="11" streamType="3" key="/s/11" codec="srt" selected="1"/></Part></Media>
 			<Media><Part id="2" key="/2"><Stream id="20" streamType="3" forced="1" default="1" index="4" languageCode="ger"/></Part></Media></Video>""")
-		data = {"parts": [], "external": {}}
+		data = {"parts": [], "external": {}, "pictures": {}}
 		self.plex.g_tracks, self.plex.g_forcedSubtitles = {}, {}
 		self.plex.g_serverConfig.useForcedSubtitles.value = True
 		self.plex.addVersions("s:1", title, data)

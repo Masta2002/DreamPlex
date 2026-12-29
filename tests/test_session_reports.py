@@ -60,7 +60,7 @@ WATCHED = "/:/scrobble"
 HANDLERS = (
 	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
 	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
-	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative",
+	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative", "isStreamInDoubt",
 )
 
 # the calls to the server the player makes that are NOT reports of a playback,

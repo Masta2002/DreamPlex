@@ -91,7 +91,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			self.token = apiKey
 		elif serverConfig.userTokenOwner.value == self.getTokenOwner():
 			self.token, self.userId = str(serverConfig.userToken.value), str(serverConfig.userId.value)
-		self.chosenTracks = {}  # id of a title: {"2": the sound, "3": the subtitles}, the servers do not keep this
+		self.chosenTracks = {}  # id of a title: {"2": the sound, "3": the subtitles}, the servers do not keep this. See chooseTrack()
+		self.trackNames = {}  # (id of a title with its version, index): name, see getTracksOf()
 		self.reported = set()
 
 	def createExtras(self):

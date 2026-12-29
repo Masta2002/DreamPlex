@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:04+0000\n"
+"POT-Creation-Date: 2026-12-29 10:11+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -127,6 +127,9 @@ msgstr " >> رمز الوصول إلى plex.tv"
 msgid " >> plex.tv Username"
 msgstr " >> اسم مستخدم plex.tv"
 
+msgid " >>> Files to convert"
+msgstr " >>> الملفات المراد تحويلها"
+
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -191,7 +194,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
-#, fuzzy, python-format
+#, fuzzy
 msgid "100 % is as large as it fits."
 msgstr "100 % هو أكبر حجم يتسع له المكان."
 
@@ -499,6 +502,9 @@ msgstr "كل القنوات"
 
 msgid "All episodes"
 msgstr "كل الحلقات"
+
+msgid "All files"
+msgstr "كل الملفات"
 
 msgid "Always show the whole picture"
 msgstr "عرض الصورة كاملة دائما"
@@ -1293,6 +1299,9 @@ msgstr "OK: تخطي شارة النهاية"
 msgid "OK: skip the intro"
 msgstr "OK: تخطي المقدمة"
 
+msgid "OK: skip this part"
+msgstr "OK: تخطي هذا الجزء"
+
 msgid "Offline."
 msgstr "غير متصل."
 
@@ -1324,6 +1333,9 @@ msgstr "متصل."
 #, python-format
 msgid "Only %s are free. Delete stored pictures or choose another folder."
 msgstr "المساحة الحرة %s فقط. احذف الصور المخزنة أو اختر مجلدا آخر."
+
+msgid "Only .ts and .m2ts"
+msgstr "فقط ‎.ts و ‎.m2ts"
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "فقط إذا عثر الخادم على الموضع. يحتاج خادم Plex إلى Plex Pass لذلك."
@@ -1752,6 +1764,9 @@ msgstr "الصغير يعرض 39 عنوانا، والعادي 18، والكبي
 msgid "Some pictures in the lists have the wrong size without it."
 msgstr "بدونه يكون حجم بعض الصور في القوائم خاطئا."
 
+msgid "Some receivers play DTS in .mkv files, but not in .ts files."
+msgstr "بعض أجهزة الاستقبال تشغل DTS في ملفات ‎.mkv ولكن ليس في ملفات ‎.ts."
+
 msgid "Something went wrong while opening mappings xml!"
 msgstr "حدث خطأ أثناء فتح ملف XML الخاص بعمليات الربط!"
 
@@ -1981,8 +1996,17 @@ msgstr "رمز PIN خاطئ! جاري الرجوع ..."
 msgid "The server answers and refuses access. Open its settings and sign in again."
 msgstr "الخادم يستجيب لكنه يرفض الوصول. افتح إعداداته وسجل الدخول من جديد."
 
+msgid "The server can not read the file of this title."
+msgstr "لا يستطيع الخادم قراءة ملف هذا العنوان."
+
 msgid "The server does not answer. Is it switched on, and are address and port right?"
 msgstr "الخادم لا يستجيب. هل هو قيد التشغيل، وهل العنوان والمنفذ صحيحان؟"
+
+#, python-format
+msgid ""
+"The server does not send this title (HTTP error %s).\n"
+"Try another playback type for this server."
+msgstr "الخادم لا يرسل هذا العنوان (خطأ HTTP ‏%s).\nجرّب نوع تشغيل آخر لهذا الخادم."
 
 msgid "The server does not take the API key."
 msgstr "لا يقبل الخادم مفتاح API."

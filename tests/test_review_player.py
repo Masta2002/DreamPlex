@@ -133,7 +133,7 @@ class TestTheNextTitle(PlayerCase):
 			playService=lambda service: seen.append(player.resume)))
 		player.sref = player.subtitleData = None
 		player.plexInstance = types.SimpleNamespace(getSelectedEmbeddedSubtitleData=lambda: None)
-		for name in ("setServiceReferenceData", "startTimelineWatcher", "startAudioWatcher", "startExtras", "disableSubtitleNow"):
+		for name in ("setServiceReferenceData", "startStreamCheck", "startTimelineWatcher", "startAudioWatcher", "startExtras", "disableSubtitleNow"):
 			setattr(player, name, lambda: None)
 		player.play()
 		self.assertEqual(seen, [False])
