@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:11+0100\n"
+"POT-Creation-Date: 2026-12-29 12:01+0000\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -194,7 +194,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
-#, fuzzy
+#, fuzzy, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % هو أكبر حجم يتسع له المكان."
 
@@ -2006,7 +2006,9 @@ msgstr "الخادم لا يستجيب. هل هو قيد التشغيل، وهل
 msgid ""
 "The server does not send this title (HTTP error %s).\n"
 "Try another playback type for this server."
-msgstr "الخادم لا يرسل هذا العنوان (خطأ HTTP ‏%s).\nجرّب نوع تشغيل آخر لهذا الخادم."
+msgstr ""
+"الخادم لا يرسل هذا العنوان (خطأ HTTP ‏%s).\n"
+"جرّب نوع تشغيل آخر لهذا الخادم."
 
 msgid "The server does not take the API key."
 msgstr "لا يقبل الخادم مفتاح API."

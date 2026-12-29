@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:11+0100\n"
+"POT-Creation-Date: 2026-12-29 12:01+0000\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -186,6 +186,7 @@ msgstr "/"
 msgid "1 minute"
 msgstr "1 minuto"
 
+#, python-format
 msgid "100 % is as large as it fits."
 msgstr "100 % indica la dimensione massima possibile."
 
@@ -1997,7 +1998,9 @@ msgstr "Il server non risponde. È acceso? L'indirizzo e la porta sono corretti?
 msgid ""
 "The server does not send this title (HTTP error %s).\n"
 "Try another playback type for this server."
-msgstr "Il server non invia questo titolo (errore HTTP %s).\nProvare un altro tipo di riproduzione per questo server."
+msgstr ""
+"Il server non invia questo titolo (errore HTTP %s).\n"
+"Provare un altro tipo di riproduzione per questo server."
 
 msgid "The server does not take the API key."
 msgstr "Il server non accetta la chiave API."
