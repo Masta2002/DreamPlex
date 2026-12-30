@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:23+0100\n"
+"POT-Creation-Date: 2026-12-30 16:46+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2077,6 +2077,9 @@ msgstr "Potem tytuł pozostaje nieruchomy."
 
 msgid "There are no favourites yet."
 msgstr "Nie ma jeszcze ulubionych."
+
+msgid "There are no images to remove."
+msgstr "Nie ma obrazów do usunięcia."
 
 msgid "There are no lyrics for this song."
 msgstr "Brak tekstu tej piosenki."

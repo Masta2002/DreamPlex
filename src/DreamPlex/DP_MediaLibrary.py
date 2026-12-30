@@ -620,6 +620,18 @@ class MediaLibrary:
 	def getServerName(self):
 		return self.serverConfig_Name
 
+	def getPicturePrefix(self):
+		"""
+		What the names of the picture files of this server begin with. Two servers
+		may have the same name and titles with the same numbers, then the id of the
+		server is part of it. Any other server keeps the pictures that it has.
+		"""
+		prefix = self.serverConfig_Name.lower()
+		number = self.g_serverConfig.id.value
+		if any(str(x.name.value).lower() == prefix and x.id.value != number for x in config.plugins.dreamplex.Entries):
+			prefix = f"{prefix}-{number}"
+		return prefix
+
 	def isSoundToConvert(self):
 		"""The receiver plays the file, but its sound only on an AV receiver that takes DTS or TrueHD."""
 		return self.isConversionWanted() and players.isConvertible(self.getAudioCodec())

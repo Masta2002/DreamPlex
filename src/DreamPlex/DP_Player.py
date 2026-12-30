@@ -1458,7 +1458,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			image_id = self.media_id
 			url = data.get("art" if self.isShow else "thumb", "")
 
-		self.whatPoster = join(config.plugins.dreamplex.mediafolderpath.value, f"{self.plexInstance.getServerName().lower()}_{image_id}_poster_{self.width}x{self.height}_v2.jpg")
+		self.whatPoster = join(config.plugins.dreamplex.mediafolderpath.value, f"{self.plexInstance.getPicturePrefix()}_{image_id}_poster_{self.width}x{self.height}_v2.jpg")
 		printl(f"what poster: {self.whatPoster}", self, "D")
 
 		if fileExists(self.whatPoster):

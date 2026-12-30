@@ -285,7 +285,7 @@ class TestTheCoverOfASong(unittest.TestCase):
 		screen = mock.MagicMock(COVER=400, factor=1.5, wanted=None)
 		parts = {x: mock.Mock() for x in ("cover", "song", "artist", "album")}
 		screen.__getitem__.side_effect = parts.__getitem__
-		plex = mock.Mock(**{"getServerName.return_value": "Home"})
+		plex = mock.Mock(**{"getPicturePrefix.return_value": "home"})
 		with mock.patch.object(music_cover, "downloadToFile") as load:
 			music_cover.DPS_MusicCover.showSong(screen, self.SONG, plex)
 			music_cover.DPS_MusicCover.showSong(screen, dict(self.SONG, title="Next"), plex)

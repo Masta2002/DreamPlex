@@ -227,6 +227,10 @@ class TestTheDisplay(TitlesCase):
 class TestTheCover(TitlesCase):
 	def setUp(self):
 		TitlesCase.setUp(self)
+		# only this server: with a second one of the same name the files have other names
+		servers = mock.patch.object(helpers.get_config().plugins.dreamplex, "Entries", [self.player.plexInstance.getServerConfig()])
+		servers.start()
+		self.addCleanup(servers.stop)
 		self.loads, self.shown = [], []
 		self.scope.update({
 			"fileExists": lambda path: False, "join": os.path.join, "getSizedUrl": getSizedUrl,

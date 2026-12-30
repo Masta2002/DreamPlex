@@ -210,6 +210,15 @@ class TestTheMenus(_Case):
 		asked = self.server.requests[-1]["query"]
 		self.assertEqual((asked["ParentId"], asked["ExcludeItemTypes"], "Recursive" in asked), ("d1", "Photo", False))
 
+	def test_pictures_of_servers_with_the_same_name(self):
+		self.settings.name.value = "Home"
+		other = initServerEntryConfig()
+		first, second = libraries.create(self.settings), libraries.create(other)
+		self.assertEqual((first.getPicturePrefix(), second.getPicturePrefix()), ("home", "plexserver"))
+		other.name.value = "HOME"
+		second = libraries.create(other)
+		self.assertEqual((first.getPicturePrefix(), second.getPicturePrefix()), (f"home-{self.settings.id.value}", f"home-{other.id.value}"))
+
 	def test_order_in_a_folder(self):
 		def names(kind, *values):
 			return [x["Name"] for x in self.library.sortFolder([{"Name": x, "Type": kind, "IsFolder": kind == "Folder"} for x in values])]

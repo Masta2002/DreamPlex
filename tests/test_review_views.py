@@ -504,9 +504,15 @@ class TestTheKeys(_View):
 				pass
 		screen = self.open([row("1", "Alien")])
 		screen.mediaPath = media
-		for screen.whatPoster, screen.whatBackdrop in (names, (names[0], None)):  # the second time it is gone
+		texts = []
+		screen.session.open = lambda screenClass, text, *args, **kwargs: texts.append(text.strip())
+		# on a folder with the poster of the skin the backdrop is that of another title. The last time it is gone
+		for screen.whatPoster, screen.whatBackdrop in (names[::-1], names, (names[0], None)):
 			screen.deleteMedias()
-		self.assertEqual([os.path.exists(x) for x in names], [False, True])
+			texts.append(os.path.exists(names[0]))
+		nothing = "There are no images to remove."
+		self.assertEqual(texts, [nothing, True, "Successfully removed images!", False, nothing, False])
+		self.assertTrue(os.path.exists(names[1]))
 
 
 class TestTheSavedLists(_View):

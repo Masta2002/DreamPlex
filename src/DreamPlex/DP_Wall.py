@@ -113,7 +113,7 @@ class PictureFiles:
 
 	def getFile(self, plexInstance, data, kind, width, height):
 		"""The lists use the same names, so a poster of the same size is only loaded once."""
-		return join(config.plugins.dreamplex.mediafolderpath.value, f"{plexInstance.getServerName().lower()}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
+		return join(config.plugins.dreamplex.mediafolderpath.value, f"{plexInstance.getPicturePrefix()}_{data.get('ratingKey', 'temp')}_{kind}_{width}x{height}_v2.jpg")
 
 
 pictureFiles = PictureFiles()
@@ -440,7 +440,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 			request = (self.entries[0][2] or {}).get("libraryRefreshURL")
 			if request:
 				fireAndForget(lambda: Singleton().getPlexInstance().send(request))
-			prefix = Singleton().getPlexInstance().getServerName().lower()
+			prefix = Singleton().getPlexInstance().getPicturePrefix()
 			ratingKeys = [x[1]["ratingKey"] for x in self.entries if "ratingKey" in x[1]]
 			self["status"].setText(_("Loading..."))
 			self["status"].show()
@@ -454,7 +454,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 	def keyDeletePictures(self):
 		"""Of the selected title, they are loaded again at once."""
 		if self.entries:
-			prefix = Singleton().getPlexInstance().getServerName().lower()
+			prefix = Singleton().getPlexInstance().getPicturePrefix()
 			StoredFiles(config.plugins.dreamplex.mediafolderpath.value, config.plugins.dreamplex.cachefolderpath.value).forgetTitles(prefix, [self.entries[self.index][1].get("ratingKey")])
 			self.page = -1
 			self.select(self.index)

@@ -234,7 +234,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 		self.startWithFilterMode = config.plugins.dreamplex.startWithFilterMode.value
 
 		# get data from plex library
-		self.image_prefix = self.plexInstance.getServerName().lower()
+		self.image_prefix = self.plexInstance.getPicturePrefix()
 
 		# get server config
 		self.serverConfig = self.plexInstance.getServerConfig()
@@ -784,16 +784,16 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 		self.alterColorFunctionNames(level="1")
 
 	def deleteMedias(self):
-		for picture in (self.whatPoster, self.whatBackdrop):
-			# on a folder it is a picture of the skin
-			if picture and picture.startswith(self.mediaPath) and exists(picture):
-				try:
-					remove(picture)
-				except OSError as error:
-					self.session.open(MessageBox, str(error), MessageBox.TYPE_ERROR)
-					return
-
-		self.session.open(MessageBox, f"\n{_('Successfully removed images!')}", MessageBox.TYPE_INFO)
+		# on a folder the poster is a picture of the skin, and the backdrop still that of the title before
+		isOwn = (self.whatPoster or "").startswith(self.mediaPath)
+		pictures = [x for x in (self.whatPoster, self.whatBackdrop) if isOwn and x and x.startswith(self.mediaPath) and exists(x)]
+		try:
+			for picture in pictures:
+				remove(picture)
+			text = _("Successfully removed images!") if pictures else _("There are no images to remove.")
+			self.session.open(MessageBox, f"\n{text}", MessageBox.TYPE_INFO)
+		except OSError as error:
+			self.session.open(MessageBox, str(error), MessageBox.TYPE_ERROR)
 
 	def useForMappingHelper(self):
 		"""Looks for the selected file on the receiver, which can take a while."""

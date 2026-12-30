@@ -66,7 +66,7 @@ class TestNewTitles(_Settings):
 		onDone(target, None)
 
 	def names(self, *names):
-		prefix = self.plex.getServerName().lower()
+		prefix = self.plex.getPicturePrefix()
 		return sorted("%s_%s_v2.jpg" % (prefix, x) for x in names)
 
 	def test_only_what_is_missing_and_there(self):
