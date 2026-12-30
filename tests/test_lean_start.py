@@ -137,6 +137,20 @@ class TestTheSkin(unittest.TestCase):
 		self.assertEqual(len(self.used), count, "the same skin is loaded once")
 		self.assertEqual(self.choose("Plex_Experience"), "Plex_Experience")
 
+	def testAnotherSkinFreesThePictures(self):
+		"""Seen on a box after eleven skins: GL_OUT_OF_MEMORY, no background."""
+		with mock.patch.object(DP_Environment, "clearPixmapCache") as clear:
+			self.isLoaded = False
+			self.choose("default")
+			clear.assert_not_called()  # nothing of this plugin is there yet
+			self.isLoaded = True
+			self.choose("default")
+			clear.assert_not_called()
+			self.choose("Plex_Experience")
+			clear.assert_called_once_with()
+		with mock.patch.object(DP_Environment, "clearPixmapCache", None):  # OpenViX
+			self.assertEqual(self.choose("BlueMod"), "BlueMod_FHD")
+
 	def testTheBoxChangedItsSkin(self):
 		"""openATV does that without a restart and forgets the screens of the plugins"""
 		self.choose("default")

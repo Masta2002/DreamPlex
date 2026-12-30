@@ -351,7 +351,7 @@ class MediaBrowserPlayback:
 
 	# what the server hears
 
-	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None):
+	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None, hasFailed=False):
 		session, sourceId, method = getattr(self, "playing", (None, None, None))
 		body = {
 			"ItemId": ratingKey, "PlaySessionId": playSessionId, "PositionTicks": position * self.SECOND,
@@ -362,6 +362,7 @@ class MediaBrowserPlayback:
 		if state == "stopped":
 			self.reported.discard(playSessionId)
 			path = "/Sessions/Playing/Stopped"
+			body["Failed"] = hasFailed  # else a title whose length they do not know is watched now
 		elif playSessionId in self.reported:
 			body["EventName"] = "timeupdate"
 			path = "/Sessions/Playing/Progress"

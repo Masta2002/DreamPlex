@@ -357,6 +357,8 @@ class TestPlayback(_Case):
 		reports = [self.library.getReport(state, "", "f1", second, 6000, session) for state, second in (("playing", 0), ("paused", 9), ("stopped", 10))]
 		self.assertEqual([x[1].rsplit("/", 1)[-1] for x in reports], ["Playing", "Progress", "Stopped"])
 		self.assertEqual((reports[1][2]["IsPaused"], reports[2][2]["PositionTicks"], reports[0][2]["MediaSourceId"]), (True, 100000000, "src1"))
+		self.assertFalse(reports[2][2]["Failed"])
+		self.assertTrue(self.library.getReport("stopped", "", "f1", 0, 0, session, True)[2]["Failed"])  # Emby marked the title as watched
 		self.server.post(self.path("/Sessions/Playing"), b"")
 		self.assertIsNot(self.library.send(reports[0]), False)
 		self.assertEqual(self.server.asked(self.path("/Sessions/Playing"))[0]["body"]["ItemId"], "f1")

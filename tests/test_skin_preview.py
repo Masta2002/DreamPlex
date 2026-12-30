@@ -90,6 +90,7 @@ class TestTheScreen(_Case):
 		for name in ("gFont", "ePoint", "eSize"):
 			mock.patch.object(module, name, lambda *args: args).start()
 		mock.patch.object(module, "LoadPixmap", return_value="small", create=True).start()
+		screen.timer = mock.Mock()
 		return screen, widgets
 
 	def test_show_and_choose(self):
@@ -103,6 +104,8 @@ class TestTheScreen(_Case):
 		widgets["text0"].setText.assert_called_with(texts[0][1])
 		widgets[f"text{screen.TEXTS - 1}"].setText.assert_called_with("")
 		self.assertFalse(os.path.exists(screen.FILE))
+		widgets["menu"].onSelectionChanged.append.call_args[0][0]()
+		screen.timer.start.assert_called_once_with(screen.DELAY, True)
 		widgets["menu"].getSelectedIndex.return_value = 0
 		screen.showSketch()
 		widgets["picture"].instance.setPixmap.assert_called_with("small")
@@ -110,6 +113,16 @@ class TestTheScreen(_Case):
 		screen.close.assert_called_once_with("default")
 		screen.keyCancel()
 		screen.close.assert_called_with(None)
+
+	def test_not_drawn_larger_than_needed(self):
+		screen, widgets = self.open(["Glass"], "Glass")
+		widgets["shapes"].instance.size.return_value.width.return_value = 1280
+		widgets["shapes"].instance.size.return_value.height.return_value = 720
+		with mock.patch.object(screen, "draw") as draw:
+			screen.showSketch()
+		self.assertEqual(draw.call_args[0][1:], (960, 540))
+		size = module.SkinSketch("Glass").texts[0][3]
+		self.assertEqual(widgets["text0"].instance.setFont.call_args[0][0][1], round(size * 1280 / 1920))  # the letters have the full size
 
 	def test_a_broken_skin(self):
 		screen, widgets = self.open(["Glass"], "Glass")

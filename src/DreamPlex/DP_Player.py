@@ -1152,7 +1152,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		totalTime = self.getMediaDuration()
 		printl(f"played {currentTime} of {totalTime} secs, end of the stream: {EOF}", self, "I")
 
-		if self.isStreamInDoubt():  # nothing of it was seen
+		hasFailed = self.isStreamInDoubt()
+		if hasFailed:  # nothing of it was seen
 			currentTime = self.streamCheck.before
 		elif currentTime > 0 and totalTime > 0:
 			if EOF:
@@ -1174,7 +1175,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# lingers in the dashboard until the entry times out. Queued
 		# behind whatever report is on its way, so the server gets
 		# them in this order, and nobody waits here for the answer
-		request = library.getReport("stopped", self.server, self.id, currentTime, totalTime, self.playSessionID)
+		request = library.getReport("stopped", self.server, self.id, currentTime, totalTime, self.playSessionID, hasFailed)
 		sessionReports.send(lambda: library.send(request))
 
 	def keepTranscoderAlive(self):

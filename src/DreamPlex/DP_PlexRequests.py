@@ -61,7 +61,7 @@ class PlexRequests:
 
 	# playback
 
-	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None):
+	def getReport(self, state, server, ratingKey, position, duration, playSessionId=None, hasFailed=False):
 		"""Timeline report the server builds its "now playing" entry from.
 
 		Without `identifier` and `X-Plex-Session-Identifier` the server still

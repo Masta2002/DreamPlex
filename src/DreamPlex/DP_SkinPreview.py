@@ -23,7 +23,7 @@ from re import compile as reCompile, sub
 from time import monotonic
 from xml.etree import ElementTree
 
-from enigma import addFont, ePoint, eSize, gFont, loadSVG
+from enigma import addFont, ePoint, eSize, eTimer, gFont, loadSVG
 
 from skin import parseColor
 
@@ -188,6 +188,8 @@ class DPS_SkinPreview(ShowsKeys, Screen):
 	"""
 
 	TEXTS = 12
+	WIDEST = 960  # pixels: drawing takes longer the larger it is, enigma2 enlarges the rest
+	DELAY = 120  # ms: with the key held down only the last one is drawn
 	FILE = "/tmp/dreamplex-preview.svg"
 	fonts = {}  # file and the name it has for enigma2, which keeps them until it ends
 
@@ -215,7 +217,10 @@ class DPS_SkinPreview(ShowsKeys, Screen):
 			"red": self.keyCancel
 		}, -1)
 		self.setTitle(_("Choose the skin"))
+		self.timer = eTimer()
+		self.timer.callback.append(self.showSketch)
 		self.onLayoutFinish.append(self.start)
+		self.onClose.append(self.timer.stop)
 
 	def buildSkin(self):
 		skinLook.read()
@@ -224,7 +229,7 @@ class DPS_SkinPreview(ShowsKeys, Screen):
 		<eLabel position="598,108" size="644,364" backgroundColor="{skinLook.grey}" zPosition="1" />
 		<eLabel position="600,110" size="640,360" backgroundColor="#00000000" zPosition="2" />
 		<widget name="picture" position="600,110" size="640,360" alphatest="blend" scale="1" zPosition="3" />
-		<widget name="shapes" position="600,110" size="640,360" alphatest="blend" zPosition="3" />
+		<widget name="shapes" position="600,110" size="640,360" alphatest="blend" scale="1" zPosition="3" />
 		{texts}
 		<widget name="problem" position="620,130" size="600,320" font="{skinLook.font};20" foregroundColor="#00ffffff" backgroundColor="#00000000" transparent="1" halign="center" valign="center" zPosition="5" />
 		<widget name="hint" position="600,490" size="640,70" font="{skinLook.font};20" foregroundColor="{skinLook.grey}" backgroundColor="{skinLook.background}" transparent="1" />""", ("red", "green"))
@@ -232,7 +237,7 @@ class DPS_SkinPreview(ShowsKeys, Screen):
 	def start(self):
 		if self.current in self.names:
 			self["menu"].moveToIndex(self.names.index(self.current))
-		self["menu"].onSelectionChanged.append(self.showSketch)
+		self["menu"].onSelectionChanged.append(lambda: self.timer.start(self.DELAY, True))
 		self.showSketch()
 
 	def getName(self):
@@ -260,8 +265,9 @@ class DPS_SkinPreview(ShowsKeys, Screen):
 			sketch, problem = self.getSketch(name)
 			self["problem"].setText("" if sketch else _("No preview") + f"\n\n{problem}")
 			size = self["shapes"].instance.size()
+			width = min(size.width(), self.WIDEST)
 			self["picture"].instance.setPixmap(LoadPixmap(sketch.picture, cached=False) if sketch and sketch.picture else None)
-			self["shapes"].instance.setPixmap(self.draw(sketch, size.width(), size.height()) if sketch else None)
+			self["shapes"].instance.setPixmap(self.draw(sketch, width, width * size.height() // size.width()) if sketch else None)
 			self.showTexts(sketch, size.width())
 			printl(f"preview of {name} after {getMilliseconds(begin)}", self, "D")
 
