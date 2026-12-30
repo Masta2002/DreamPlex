@@ -107,7 +107,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 
 		# USERINTERFACE SETTINGS
 		self.cfglist.append(getConfigListEntry(_("User Interface Settings"), config.plugins.dreamplex.about, ""))
-		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("The new skin is used when the plugin is opened the next time.")))
+		self.cfglist.append(getConfigListEntry(_("> Used Skin"), config.plugins.dreamplex.skin, _("OK shows the skins with a preview.") + " " + _("The new skin is used when the plugin is opened the next time.")))
 		styleHint = _("With the colours, pictures and font of the skin. All but the one of the skin show the TV.")
 		self.cfglist.append(getConfigListEntry(_("> Main menu"), config.plugins.dreamplex.mainMenuStyle, styleHint))
 		self.cfglist.append(getConfigListEntry(_("> Menu of a server"), config.plugins.dreamplex.serverMenuStyle, styleHint))
@@ -290,8 +290,17 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			myType = next((x for x, y in self.getPaths().items() if y is cur[1]), None)
 			if myType is not None:
 				self.session.openWithCallback(self.savePathConfig, DPS_PathSelector, cur[1].value, myType)
+			elif cur[1] is config.plugins.dreamplex.skin:
+				from .DP_SkinPreview import DPS_SkinPreview  # only loaded when somebody chooses a skin
+				self.session.openWithCallback(self.saveSkin, DPS_SkinPreview, [(x, cur[1].description[x]) for x in cur[1].choices], cur[1].value)
 			else:
 				self.keyOK()  # what the image does with it: on/off, the choices or the keyboard
+
+	def saveSkin(self, name):
+		if name is not None and name != config.plugins.dreamplex.skin.value:
+			config.plugins.dreamplex.skin.value = name
+			self.createSetup()
+			self._changed()
 
 	def savePathConfig(self, pathValue, myType):
 		printl(f"pathValue: {pathValue}", self, "D")

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: 2015-03-09 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -681,6 +681,9 @@ msgstr "Tjek, om afspillere, programmer, mapper og servere er klar, og installer
 msgid "Choose the audio track"
 msgstr "Vælg lydspor"
 
+msgid "Choose the skin"
+msgstr "Vælg skin"
+
 msgid "Choose the subtitles"
 msgstr "Vælg undertekster"
 
@@ -1255,6 +1258,9 @@ msgstr ""
 "\n"
 "Tryk på exit for at vende tilbage."
 
+msgid "No preview"
+msgstr "Ingen forhåndsvisning"
+
 msgid "No rating"
 msgstr "Ingen bedømmelse"
 
@@ -1292,6 +1298,9 @@ msgstr "Intet blev fundet."
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
 msgstr "OK eller afspil starter og stopper diasshowet, mens et foto vises."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK viser skins med en forhåndsvisning."
 
 msgid "OK: skip the credits"
 msgstr "OK: spring rulleteksterne over"
@@ -1972,6 +1981,9 @@ msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Baggrunden får de farver, som serveren har fundet i titlens billede."
+
+msgid "The list of your titles looks like this."
+msgstr "Sådan ser listen over dine titler ud."
 
 #, python-format
 msgid "The local token of %s is stored."

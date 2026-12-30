@@ -386,11 +386,30 @@ class TestTheSettings(_Case):
 		self.assertEqual((PLEX.mediafolderpath.value, PLEX.playTheme.value), before)
 
 	def test_ok_on_the_other_rows(self):
+		self.setSkin()
 		for row, expected in ((PLEX.boxName, ["image"]), (PLEX.about, [])):
 			screen = self.screen(row)
 			screen.showGroup = lambda group: None
 			screen.ok()
 			self.assertEqual((screen.built, screen.session.opened), (expected, []))
+
+	def setSkin(self):
+		"""Made when the plugin is opened, see DP_Environment.py."""
+		skin = types.SimpleNamespace(value="default", choices=["default", "Glass"], description={"default": "Default", "Glass": "Glass"})
+		mock.patch.object(PLEX, "skin", skin, create=True).start()
+		self.addCleanup(mock.patch.stopall)
+		return skin
+
+	def test_the_skin_is_chosen_with_a_preview(self):
+		skin = self.setSkin()
+		screen = self.screen(skin)
+		screen.ok()
+		opened = screen.session.opened[0]
+		self.assertIn([("default", "Default"), ("Glass", "Glass")], opened[1])
+		for answer, built in ((None, []), ("default", []), ("Glass", [1])):
+			screen.saveSkin(answer)
+			self.assertEqual(screen.built, built)
+		self.assertEqual((skin.value, screen["btn_greenText"].text), ("Glass", _("Save")))
 
 	def test_the_rows_follow_a_change(self):
 		for row, expected in ((PLEX.debugMode, [1]), (PLEX.boxName, [])):

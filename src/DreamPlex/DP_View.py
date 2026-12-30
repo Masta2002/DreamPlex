@@ -468,7 +468,7 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 			keys += ["ok", "menu", "scroll"]
 			if self.fastScroll or self.hasTitlePage(data):
 				keys.append("info")
-			if "ratingKey" in data and self.serverConfig.loadExtraData.value == "1":
+			if "ratingKey" in data and self.serverConfig.loadExtraData.value in ("1", "2"):
 				keys.append("video")
 			if "ratingKey" in data and data.get("tagType") in ("Video", "Track"):
 				keys += ["audio", "text"]

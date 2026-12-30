@@ -47,6 +47,14 @@ class TestSkins(unittest.TestCase):
 				if picture.get("size") == "1920,1080":
 					self.assertLess(int(picture.get("zPosition", 0)), 0, name)
 
+	def testTheGroundOfTheWindowIsPaintedBelowThePicture(self):
+		"""Without alphatest enigma2 takes a picture of the full size as opaque and leaves out what is below it: the screen before stayed there when the picture was not drawn."""
+		for name, root in self.eachSkin():
+			for screen in root.iter("screen"):
+				for picture in screen.iter("ePixmap"):
+					if picture.get("position") == "0,0" and picture.get("size") == "1920,1080":
+						self.assertEqual((picture.get("alphatest"), picture.get("transparent") == "0"), ("blend", False), f"{name} {screen.get('name')}")
+
 	def testTheFolderIsNotOnItsName(self):
 		for name, root in self.eachSkin():
 			widgets = {x.get("name"): x for x in next(x for x in root.iter("screen") if x.get("name") == "DPS_PathSelector").iter("widget")}

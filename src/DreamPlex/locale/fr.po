@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: 2018-09-15 17:50+0200\n"
 "Last-Translator: DonDavici <dondavici@gmail.com>\n"
 "Language-Team: dondavici@gmail.com <dondavici@gmail.com>\n"
@@ -686,6 +686,9 @@ msgstr "Vérifier si les lecteurs, les programmes, les dossiers et les serveurs 
 msgid "Choose the audio track"
 msgstr "Choisir la piste audio"
 
+msgid "Choose the skin"
+msgstr "Choisir le skin"
+
 msgid "Choose the subtitles"
 msgstr "Choisir les sous-titres"
 
@@ -1260,6 +1263,9 @@ msgstr ""
 "\n"
 "Appuyez sur Exit pour revenir."
 
+msgid "No preview"
+msgstr "Pas d'aperçu"
+
 msgid "No rating"
 msgstr "Aucune note"
 
@@ -1297,6 +1303,9 @@ msgstr "Aucun résultat."
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
 msgstr "OK ou lecture démarre et arrête le diaporama pendant l'affichage d'une photo."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK affiche les skins avec un aperçu."
 
 msgid "OK: skip the credits"
 msgstr "OK : passer le générique de fin"
@@ -1977,6 +1986,9 @@ msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Le fond prend les couleurs que le serveur a trouvées dans l'image du titre."
+
+msgid "The list of your titles looks like this."
+msgstr "Voici à quoi ressemble la liste de vos titres."
 
 #, python-format
 msgid "The local token of %s is stored."

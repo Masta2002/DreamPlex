@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -681,6 +681,9 @@ msgstr "Skontrolovať, či sú prehrávače, programy, priečinky a servery prip
 msgid "Choose the audio track"
 msgstr "Vybrať zvukovú stopu"
 
+msgid "Choose the skin"
+msgstr "Výber skinu"
+
 msgid "Choose the subtitles"
 msgstr "Vybrať titulky"
 
@@ -1255,6 +1258,9 @@ msgstr ""
 "\n"
 "Späť tlačidlom EXIT."
 
+msgid "No preview"
+msgstr "Bez náhľadu"
+
 msgid "No rating"
 msgstr "Bez hodnotenia"
 
@@ -1292,6 +1298,9 @@ msgstr "Nič sa nenašlo."
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
 msgstr "OK alebo prehrávanie spustí a zastaví prezentáciu, keď je zobrazená fotka."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK zobrazí skiny s náhľadom."
 
 msgid "OK: skip the credits"
 msgstr "OK: preskočiť záverečné titulky"
@@ -1972,6 +1981,9 @@ msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Pozadie prevezme farby, ktoré server našiel v obrázku titulu."
+
+msgid "The list of your titles looks like this."
+msgstr "Takto vyzerá zoznam vašich titulov."
 
 #, python-format
 msgid "The local token of %s is stored."

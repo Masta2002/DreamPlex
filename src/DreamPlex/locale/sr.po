@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -681,6 +681,9 @@ msgstr "Proverava da li su plejeri, programi, fascikle i serveri spremni i insta
 msgid "Choose the audio track"
 msgstr "Izaberi audio zapis"
 
+msgid "Choose the skin"
+msgstr "Izbor skina"
+
 msgid "Choose the subtitles"
 msgstr "Izaberi titlove"
 
@@ -1255,6 +1258,9 @@ msgstr ""
 "\n"
 "Pritisnite EXIT za povratak."
 
+msgid "No preview"
+msgstr "Nema pregleda"
+
 msgid "No rating"
 msgstr "Bez ocene"
 
@@ -1292,6 +1298,9 @@ msgstr "Ništa nije pronađeno."
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
 msgstr "OK или репродукција покреће и зауставља слајд-шоу док је фотографија приказана."
+
+msgid "OK shows the skins with a preview."
+msgstr "OK prikazuje skinove sa pregledom."
 
 msgid "OK: skip the credits"
 msgstr "OK: preskoči odjavnu špicu"
@@ -1972,6 +1981,9 @@ msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Pozadina dobija boje koje je server pronašao u slici naslova."
+
+msgid "The list of your titles looks like this."
+msgstr "Ovako izgleda spisak vaših naslova."
 
 #, python-format
 msgid "The local token of %s is stored."

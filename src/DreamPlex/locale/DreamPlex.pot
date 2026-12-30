@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -681,6 +681,9 @@ msgstr ""
 msgid "Choose the audio track"
 msgstr ""
 
+msgid "Choose the skin"
+msgstr ""
+
 msgid "Choose the subtitles"
 msgstr ""
 
@@ -1232,6 +1235,9 @@ msgid ""
 "Press exit to return."
 msgstr ""
 
+msgid "No preview"
+msgstr ""
+
 msgid "No rating"
 msgstr ""
 
@@ -1268,6 +1274,9 @@ msgid "Nothing was found."
 msgstr ""
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
+msgstr ""
+
+msgid "OK shows the skins with a preview."
 msgstr ""
 
 msgid "OK: skip the credits"
@@ -1927,6 +1936,9 @@ msgid ""
 msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
+msgstr ""
+
+msgid "The list of your titles looks like this."
 msgstr ""
 
 #, python-format

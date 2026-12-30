@@ -8,6 +8,9 @@ V 3.0.2
 * DVD and Blu-ray as an image or a folder: where the receiver has them mounted (mappings of the server) the DVD player of enigma2 with the menus of the disc or the plugin BlurayPlayer plays them, also with "Streamed"
 * Jellyfin and Emby: all other DVDs and Blu-rays are converted by the server, whatever playback type is set
 * two servers with the same name no longer show the pictures of each other
+* the settings show a preview of the skins: OK on "Used Skin"
+* all skins: nothing of the screen before shows through when a receiver does not draw the background
+* the picture of the VIDEO key is also shown when the trailers come from YouTube
 * "delete Media" says when there is no picture to delete, and leaves those of other titles alone
 
 V 3.0.1

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0100\n"
+"POT-Creation-Date: 2026-12-30 17:39+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -679,6 +679,9 @@ msgstr "Έλεγχος αν τα player, τα προγράμματα, οι φά�
 msgid "Choose the audio track"
 msgstr "Επιλογή ροής ήχου"
 
+msgid "Choose the skin"
+msgstr "Επιλογή skin"
+
 msgid "Choose the subtitles"
 msgstr "Επιλογή υποτίτλων"
 
@@ -1253,6 +1256,9 @@ msgstr ""
 "\n"
 "Πιέστε EXIT για επιστροφή."
 
+msgid "No preview"
+msgstr "Χωρίς προεπισκόπηση"
+
 msgid "No rating"
 msgstr "Χωρίς βαθμολογία"
 
@@ -1290,6 +1296,9 @@ msgstr "Δεν βρέθηκε τίποτα."
 
 msgid "OK or play starts and stops the slide show while a photo is shown."
 msgstr "Το OK ή η αναπαραγωγή ξεκινά και σταματά την προβολή διαφανειών όσο εμφανίζεται μια φωτογραφία."
+
+msgid "OK shows the skins with a preview."
+msgstr "Το OK εμφανίζει τα skin με προεπισκόπηση."
 
 msgid "OK: skip the credits"
 msgstr "OK: παράλειψη τίτλων τέλους"
@@ -1970,6 +1979,9 @@ msgstr ""
 
 msgid "The ground takes the colours that the server has found in the picture of the title."
 msgstr "Το φόντο παίρνει τα χρώματα που βρήκε ο διακομιστής στην εικόνα του τίτλου."
+
+msgid "The list of your titles looks like this."
+msgstr "Έτσι φαίνεται η λίστα των τίτλων σας."
 
 #, python-format
 msgid "The local token of %s is stored."
