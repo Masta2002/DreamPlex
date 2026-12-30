@@ -18,7 +18,6 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from json import dumps, loads
-from re import split
 from threading import Lock
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
@@ -503,13 +502,11 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 
 	def sortFolder(self, items):
 		"""
-		Folders first, the servers do not agree on that. Both leave out the "-" when
-		they sort, which puts "01a-30" before "01-22", so names are sorted here as a
-		PC does it. Seasons, episodes and tracks keep the order of the server.
+		Folders first, the servers do not agree on that, then by name. Seasons,
+		episodes and tracks keep the order of the server.
 		"""
 		def getKey(item):
-			parts = split(r"([0-9]+)", (item.get("Name") or "").casefold())
-			return not item.get("IsFolder"), [int(x) if x.isdecimal() else x for x in parts] if byName else []
+			return not item.get("IsFolder"), self.getNameKey(item.get("Name") or "") if byName else []
 
 		byName = all(x.get("Type") in ("Folder", "Movie", "Video", "MusicVideo") for x in items)
 		return sorted(items, key=getKey)

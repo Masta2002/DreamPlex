@@ -29,7 +29,7 @@ from socket import gethostbyname
 from sys import version_info
 from threading import Lock
 from time import monotonic
-from urllib.parse import quote, quote_plus, urljoin
+from urllib.parse import quote, quote_plus, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as etree
 
@@ -450,6 +450,7 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 				(_("By Genre"), "genre", "secondary", None),
 				(_("By Year"), "year", "secondary", None),
 				(_("By Decade"), "decade", "secondary", None),
+				(_("By Folder"), "folder", None, None),
 				(_("More filters..."), "moreFilters", "menu", None),
 				(_("Sorted by..."), "sortedBy", "menu", None),
 				(_("Search..."), "search?type=1", "prompt", None),
@@ -705,6 +706,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 			self.addImageData(entryData, entry, server)
 
 			fullList.append(self.getFullListEntry(entryData, url))
+
+		if urlsplit(url).path.endswith("/folder"):  # "By Folder" and each folder in it
+			fullList.sort(key=lambda x: (x[1]["tagType"] != "Directory", self.getNameKey(x[0])))
 
 		return fullList, mediaContainer
 

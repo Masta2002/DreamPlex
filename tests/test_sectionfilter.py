@@ -55,7 +55,7 @@ class TestSynthesizedMovieMenu(SectionFilterTestCase):
 		self.assertEqual([e[0] for e in menu],
 						["All Movies", "Unwatched", "Recently Added",
 						"Recently Released", "On Deck", "Collections", "By Genre",
-						"By Year", "By Decade", "More filters...", "Sorted by...", "Search..."])
+						"By Year", "By Decade", "By Folder", "More filters...", "Sorted by...", "Search..."])
 		self.assertIsNone(plex.lastError)
 
 		allMovies = self.findEntry(menu, "All Movies")
@@ -97,6 +97,16 @@ class TestSynthesizedMovieMenu(SectionFilterTestCase):
 		# fastKey, not the legacy contentUrl + "/" + key drill-in
 		self.assertEqual(action[3]["contentUrl"],
 						"http://%s/library/sections/1/all?genre=101" % self.mock.address)
+
+	def test_by_folder(self):
+		path = "/library/sections/1/folder"
+		self.mock.add_xml(path, '<MediaContainer size="5"><Video type="movie" ratingKey="1" key="/library/metadata/1" title="B"/><Video type="movie" ratingKey="2" key="/library/metadata/2" title="A"/>' + "".join('<Directory key="%s?parent=%s" title="%s"/>' % (path, x, y) for x, y in ((7, "10-2001"), (8, "01a-30.01.2000"), (9, "01-22.09.1999"))) + "</MediaContainer>")
+		plex = self.newPlex()
+		entry = self.findEntry(plex.getSectionFilter(self.sectionEntryData(plex, "Movies")), "By Folder")
+		self.assertEqual((entry[2], entry[3]["contentUrl"]), ("movieEntry", f"http://{self.mock.address}{path}"))
+		rows = plex.getMoviesFromSection(entry[3]["contentUrl"])[0]
+		self.assertEqual([x[0] for x in rows], ["01-22.09.1999", "01a-30.01.2000", "10-2001", "A", "B"])
+		self.assertEqual((rows[0][1]["type"], rows[0][1]["nextViewMode"], rows[0][4]), ("Folder", "ShowDirectory", f"http://{self.mock.address}{path}?parent=9"))
 
 	def test_the_second_page_is_built_here(self):
 		plex = self.newPlex()

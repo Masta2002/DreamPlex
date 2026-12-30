@@ -27,6 +27,7 @@ from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from ntpath import split as splitWindowsPath
 from os.path import isdir, isfile, join, splitext
 from posixpath import split as splitPosixPath
+from re import split
 from shutil import copyfile
 from socket import gaierror
 from time import monotonic
@@ -694,6 +695,13 @@ class MediaLibrary:
 				except OSError as e:
 					printl(f"subtitles can not be saved: {e}", self, "W")
 		return result
+
+	def getNameKey(self, name):
+		"""
+		To sort names as a PC does it. The servers leave out the "-" when they
+		sort, which puts "01a-30" before "01-22".
+		"""
+		return [int(x) if x.isdecimal() else x for x in split(r"([0-9]+)", name.casefold())]
 
 	def getFullListEntry(self, entryData, url, viewState=None):
 		if "ratingKey" in entryData:
