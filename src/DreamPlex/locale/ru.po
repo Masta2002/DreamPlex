@@ -282,6 +282,9 @@ msgstr "> Меню в 3D при просмотре 3D-фильмов"
 msgid "> Play Themes in TV Shows"
 msgstr "> Воспроизводить темы сериалов"
 
+msgid "> Play themes of films"
+msgstr "> Воспроизводить темы фильмов"
+
 msgid "> Player Temp Path"
 msgstr "> Временная папка плеера"
 
@@ -424,6 +427,9 @@ msgstr ">> Изображение на дисплее"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Размер строки %d"
+
+msgid ">> Theme videos"
+msgstr ">> Тематические видео"
 
 msgid ">> Times with seconds"
 msgstr ">> Время с секундами"
@@ -1449,6 +1455,9 @@ msgstr "Плейлисты"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Воспроизводит потоки в выбранном плеере. Для отдельного видео плеер можно выбрать в меню."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Воспроизводит музыкальную тему фильма, когда курсор остаётся на нём, если она есть на сервере."
+
 msgid "Plays tv show themes automatically."
 msgstr "Автоматически воспроизводит музыкальные темы сериалов."
 
@@ -1737,6 +1746,9 @@ msgstr "Показывает список пользователей при от
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Показывает выбранное и воспроизводимое видео, на больших дисплеях с постером. Если выключено, вид определяет скин дисплея."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Показывает в списках тематическое видео вместо фона. Только с Jellyfin и Emby и не в каждом скине."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Появляется, если фильм просмотрен до конца и за ним ничего не следует."
 
@@ -1815,8 +1827,8 @@ msgstr "Открывать любой список в режиме фильтр�
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Включается, если за это время не нажата ни одна кнопка, первое нажатие её выключает. Не во время воспроизведения."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Останавливает ТВ. Это нужно для тем сериалов (см. настройки видов)."
+msgid "Stop live TV."
+msgstr "Останавливает ТВ."
 
 msgid "Storage"
 msgstr "Память"
@@ -2222,8 +2234,8 @@ msgstr "Использовать пользователей Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Запрашивать PIN-код при возврате к пользователю plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Используйте, если фоны есть в виде видео m1v. Темы сериалов, быстрая прокрутка и ТВ в списках тогда отключены."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Используйте, если фоны есть в виде видео m1v. Музыкальные темы, быстрая прокрутка и ТВ в списках тогда отключены."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Используйте, если сервер Plex защищён в настройках."

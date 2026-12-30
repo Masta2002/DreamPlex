@@ -101,7 +101,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Plugin Browser"), config.plugins.dreamplex.showInPlugins, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in the Extensions (blue key)"), config.plugins.dreamplex.showInExtensions, _("One of plugin browser, extensions and main menu always stays on.")))
 		self.cfglist.append(getConfigListEntry(_("> Show Plugin in Main Menu"), config.plugins.dreamplex.showInMainMenu, _("Use this to start the plugin direct in the main menu.")))
-		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV. The themes of TV shows, see the settings for the views, need this.")))
+		self.cfglist.append(getConfigListEntry(_("> Stop Live TV on startup"), config.plugins.dreamplex.stopLiveTvOnStartup, _("Stop live TV.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Cache for Sections"), config.plugins.dreamplex.useCache, _("Keeps the lists of a Plex server to speed up a bit.")))
 		self.cfglist.append(getConfigListEntry(_("> Use Picture Cache"), config.plugins.dreamplex.usePicCache, _("Use this only if you do have enough space on your hdd drive or flash.")))
 
@@ -151,25 +151,21 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Show Seen/Unseen count in TvShows"), config.plugins.dreamplex.showUnSeenCounts, _("Calculate and show them for tv shows.")))
 		self.cfglist.append(getConfigListEntry(_("> Start with Filtermode"), config.plugins.dreamplex.startWithFilterMode, _("Start with filtermode in any media view.")))
 
-		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then.")))
-		# playing themes stops live tv for this reason we enable this only if live stops on startup is set
-		# also backdrops as video needs to turn off live tv
-		if config.plugins.dreamplex.stopLiveTvOnStartup.value:
-			# if backdrop videos are active we have to turn off theme playback
-			if config.plugins.dreamplex.useBackdropVideos.value:
-				config.plugins.dreamplex.playTheme.value = False
-			else:
-				self.cfglist.append(getConfigListEntry(_("> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
-		else:
-			# if the live startup stops is not set we have to turn off playtheme automatically
+		self.cfglist.append(getConfigListEntry(_("> Show Backdrops as Videos"), config.plugins.dreamplex.useBackdropVideos, _("Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then.")))
+		if config.plugins.dreamplex.useBackdropVideos.value:  # there is only one picture, and one player
 			config.plugins.dreamplex.playTheme.value = False
-
-		if config.plugins.dreamplex.useBackdropVideos.value:
+			config.plugins.dreamplex.playThemeMovies.value = False
 			config.plugins.dreamplex.fastScroll.value = False
 			config.plugins.dreamplex.liveTvInViews.value = False
 		else:
+			withThemes = config.plugins.dreamplex.playTheme.value or config.plugins.dreamplex.playThemeMovies.value
+			self.cfglist.append(getConfigListEntry(_("> Play Themes in TV Shows"), config.plugins.dreamplex.playTheme, _("Plays tv show themes automatically.")))
+			self.cfglist.append(getConfigListEntry(_("> Play themes of films"), config.plugins.dreamplex.playThemeMovies, _("Plays the theme music of a film while the cursor rests on it, if the server has one.")))
+			if withThemes:
+				config.plugins.dreamplex.liveTvInViews.value = False
+				self.cfglist.append(getConfigListEntry(_(">> Theme videos"), config.plugins.dreamplex.themeVideos, _("Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin.")))
 			self.cfglist.append(getConfigListEntry(_("> Use fastScroll as default"), config.plugins.dreamplex.fastScroll, _("No update for additional information in media views to speed up.")))
-			if not config.plugins.dreamplex.stopLiveTvOnStartup.value:
+			if not withThemes and not config.plugins.dreamplex.stopLiveTvOnStartup.value:
 				self.cfglist.append(getConfigListEntry(_("> Show live TV in views instead of backdrops"), config.plugins.dreamplex.liveTvInViews, _("Shows live TV while you go through your libraries.")))
 
 		self.cfglist.append(getConfigListEntry(_("> Slide show: time for each photo"), config.plugins.dreamplex.photoSeconds, _("OK or play starts and stops the slide show while a photo is shown.")))

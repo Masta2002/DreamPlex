@@ -42,6 +42,7 @@ from .DP_Memory import libraryMemory
 from .DP_Players import players
 from .DP_Shade import shade
 from .DP_SkinLook import skinLook
+from .DP_Theme import PlaysThemes
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_YouTube import youTube, YouTubeTrailer
@@ -252,7 +253,7 @@ class PlaysTitles:
 		return entry[:3] + ("seen" if isWatched else "unseen",) + entry[4:]
 
 
-class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions):
+class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, HelpableScreen, DPH_MultiColorFunctions, DPH_Letters, PlaysTitles, TitleFunctions, PlaysThemes):
 	"""
 	The titles of a library as a wall of posters.
 
@@ -338,6 +339,7 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 		self.groundTimer = eTimer()
 		self.groundTimer.callback.append(self.showGround)
 		self.onClose.append(self.groundTimer.stop)
+		self.onClose.append(self.leaveTheme)
 		for name in ("red", "green", "yellow", "blue"):
 			self[f"key_{name}"] = StaticText("")
 		DPH_Letters.__init__(self)
@@ -541,6 +543,11 @@ class DPS_PosterWall(ShowsServerName, ShowsKeys, ShowsOnDisplay, Screen, Helpabl
 		self.showOnDisplay(data)
 		self.showKeyNames()  # watched or not
 		self.startGround()
+		if self.isLibrary:  # else the music of the screen before goes on
+			self.followTheme()
+
+	def getThemeData(self):
+		return self.entries[self.index][1] if self.entries else {}
 
 	def startGround(self):
 		"""Not for each title that is passed on the way."""

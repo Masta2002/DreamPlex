@@ -280,6 +280,9 @@ msgstr "> Menyer i 3D ved 3D-filmer"
 msgid "> Play Themes in TV Shows"
 msgstr "> Spill temamusikk for serier"
 
+msgid "> Play themes of films"
+msgstr "> Spill temamusikk for filmer"
+
 msgid "> Player Temp Path"
 msgstr "> Spillerens temp-mappe"
 
@@ -422,6 +425,9 @@ msgstr ">> Bilde på displayet"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Størrelse på linje %d"
+
+msgid ">> Theme videos"
+msgstr ">> Temavideoer"
 
 msgid ">> Times with seconds"
 msgstr ">> Tider med sekunder"
@@ -1447,6 +1453,9 @@ msgstr "Spillelister"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Spiller av strømmer med den valgte spilleren. For en enkelt tittel finnes valget i menyen."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Spiller temamusikken til en film når markøren blir stående på den, hvis serveren har en."
+
 msgid "Plays tv show themes automatically."
 msgstr "Spiller temamusikken til serier automatisk."
 
@@ -1735,6 +1744,9 @@ msgstr "Viser brukerlisten når denne serveren åpnes. Uten et valg åpnes den i
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Viser den valgte tittelen og det som spilles, på store displayer med plakat. Av overlater det til displayets skin."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Viser temavideoen til en tittel i listene i stedet for bakgrunnen. Bare fra Jellyfin og Emby, og ikke i alle skins."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Vises når en film er spilt til slutten og ingen annen tittel følger."
 
@@ -1813,8 +1825,8 @@ msgstr "Starter alle medievisninger i filtermodus."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Starter etter denne tiden uten tastetrykk, den første tasten avslutter den. Ikke under avspilling."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Stopper direkte-TV. Temamusikken for serier, se innstillingene for visningene, krever dette."
+msgid "Stop live TV."
+msgstr "Stopper direkte-TV."
 
 msgid "Storage"
 msgstr "Lagring"
@@ -2220,8 +2232,8 @@ msgstr "Bruke Home-brukere?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Kreve PIN-kode for å bytte tilbake til plex.tv-brukeren?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Bruk dette hvis du har m1v-videoer som bakgrunner. Temamusikk for serier, hurtigrulling og direkte-TV i visningene er da slått av."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Bruk dette hvis du har m1v-videoer som bakgrunner. Temamusikk, hurtigrulling og direkte-TV i visningene er da slått av."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Bruk dette hvis Plex-serveren din krever pålogging."

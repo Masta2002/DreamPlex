@@ -594,8 +594,8 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 			unseen = user.get("UnplayedItemCount")
 			unseen = (0 if user.get("Played") else count) if unseen is None else unseen
 			data.update({"leafCount": str(count), "viewedLeafCount": str(max(0, count - unseen)), "childCount": text(item.get("ChildCount"))})
-			if kind == "show":
-				data["theme"] = number
+		if kind in ("movie", "show"):
+			data["theme"] = number  # whether there is one is only known when it is asked for
 
 		for name in ("duration", "year", "rating", "contentRating", "genre", "childCount"):
 			if not data.get(name, True):

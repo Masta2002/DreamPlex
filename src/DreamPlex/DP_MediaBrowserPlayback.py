@@ -239,10 +239,16 @@ class MediaBrowserPlayback:
 	def getExtrasOfTitle(self, data):
 		return self.getMediaOptionsToPlay(data["ratingKey"], self.g_currentServer, myType="Video", loadExtraData=True)[1]
 
-	def getThemeUrl(self, data):
+	def getTheme(self, data, withVideo=False):
+		"""@return: see PlexRequests.getTheme()"""
 		answer = self.ask(f"/Items/{data['ratingKey']}/ThemeMedia", UserId=self.userId, InheritFromParent="true", Fields="MediaSources")
-		song = next(iter((answer.get("ThemeSongsResult") or {}).get("Items") or []), None)
-		return self.appendTokenToUrl(self.getContentUrl(None, self.getStreamUrl(song["Id"], next(iter(song.get("MediaSources") or []), {}), isTrack=True))) if song else ""
+		for name, isTrack in (("ThemeVideosResult", False), ("ThemeSongsResult", True))[0 if withVideo else 1:]:
+			for item in (answer.get(name) or {}).get("Items") or []:
+				source = next(iter(item.get("MediaSources") or []), {})
+				codec = next((x.get("Codec") for x in source.get("MediaStreams") or [] if x.get("Type") == "Video"), None)
+				if isTrack or codec in self.KNOWN_PICTURES:  # it is not converted
+					return self.appendTokenToUrl(self.getContentUrl(None, self.getStreamUrl(item["Id"], source, isTrack=isTrack))), not isTrack
+		return "", False
 
 	# what the player gets
 

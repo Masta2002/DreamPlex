@@ -20,6 +20,7 @@ import DreamPlex.DP_Hero as hero
 import DreamPlex.DP_LibMain as lib_main
 import DreamPlex.DP_LibMusic as lib_music
 import DreamPlex.DP_Photos as photos
+import DreamPlex.DP_Theme as theme
 import DreamPlex.DP_View as view
 import DreamPlex.DP_Wall as wall
 from DreamPlex.DP_MediaBrowserLibrary import MediaBrowserLibrary
@@ -479,19 +480,82 @@ class TestTheKeys(_View):
 		screen.setMediaFunctions()
 		self.assertEqual((screen.seenUrl, screen.unseenUrl), (None, None))
 
-	def test_the_music_of_a_show_ends_with_the_library(self):
-		screen = self.open([row("1", "Alien", theme="/theme/1"), row("2", "Bones")], base=DPS_ViewShows)
-		self.plex.getThemeUrl.return_value = "http://server/theme/1"
+	def openWithThemes(self, rows, answers, base=DPS_ViewShows):
+		"""@param answers: theme: what the server says"""
+		for name in ("playTheme", "playThemeMovies", "themeVideos"):
+			setting = getattr(config.plugins.dreamplex, name)
+			self.addCleanup(setattr, setting, "value", setting.value)
+			setting.value = True
+		for name, new in (("runInThread", self.ask), ("Singleton", lambda: self), ("eTimer", mock.Mock()), ("eServiceReference", lambda text: mock.Mock(toString=lambda: text)), ("ServiceEventTracker", mock.Mock()), ("iPlayableService", mock.Mock())):
+			patch = mock.patch.object(theme, name, new)
+			patch.start()
+			self.addCleanup(patch.stop)
+		self.plex.getTheme.side_effect = lambda data, withVideo: answers[data["theme"]]
+		screen = self.open(rows, base=base)
+		screen.miniTvInUse = True
+		nav = screen.session.nav
+		nav.current = None
+		nav.getCurrentlyPlayingServiceReference = lambda: nav.current
+		nav.playService.side_effect = lambda reference: setattr(nav, "current", reference)
+		nav.stopService.side_effect = lambda: setattr(nav, "current", None)
+		self.rest(screen, 0)
+		return screen, nav
+
+	def rest(self, screen, index):
+		"""The cursor stays on a title."""
+		screen["listview"].setIndex(index)
 		screen.refresh()
-		screen.playTheme()  # the timer
-		work, onDone = self.waiting.pop()
-		onDone(work(), None)
+		if screen.isThemeWanted(screen.details):
+			screen.playTheme()  # the timer
+		while self.waiting:
+			work, onDone = self.waiting.pop()
+			onDone(work(), None)
+
+	def test_the_music_of_a_show_ends_with_the_library(self):
+		screen, nav = self.openWithThemes([row("1", "Alien", theme="1"), row("2", "Bones", theme="2"), row("3", "Castle", "ShowSeasons", type="season")], {"1": ("http://server/1", False), "2": ("", False)})
+		self.assertIn("server%2F1", nav.current.toString())
+		self.rest(screen, 2)
+		self.assertIsNotNone(nav.current, "it goes on in the seasons")
+		self.rest(screen, 1)
+		self.assertIsNone(nav.current, "not the music of another show")
+		self.rest(screen, 0)
+		screen.onKeyCancel()
+		self.assertIsNone(nav.current)
+
+	def test_a_film_that_goes_on_behind_the_list_is_not_stopped(self):
+		film = [row(x, x, "ShowMovies", "Video", type="movie", theme=x) for x in ("1", "2")]
+		screen, nav = self.openWithThemes(film, {x: (f"http://server/{x}", False) for x in ("1", "2")}, DPS_ViewMovies)
+		nav.current = mock.Mock(toString=lambda: "film")
+		screen.stopTheme()  # its end is reported to all screens
+		screen.sessionData = [None, None, "1", 0]
+		theme.eTimer.reset_mock()
+		screen.themeTimer.start.reset_mock()
 		screen["listview"].setIndex(1)
 		screen.refresh()
-		screen.playTheme()
-		screen.session.nav.stopService.reset_mock()
-		screen.onKeyCancel()
-		screen.session.nav.stopService.assert_called_once_with()
+		screen.themeTimer.start.assert_not_called()
+		screen.leaveTheme()
+		self.assertEqual(nav.current.toString(), "film")
+
+	def test_the_video_is_seen_in_place_of_the_backdrop(self):
+		films = [row(x, x, "ShowMovies", "Video", type="movie", theme=x) for x in ("1", "2")]
+		screen, nav = self.openWithThemes(films, {"1": ("http://server/1", True), "2": ("http://server/2", False)}, DPS_ViewMovies)
+		self.plex.getTheme.assert_called_once_with(films[0][1], True)
+		self.assertTrue(screen["backdrop"].visible, "until its picture is there")
+		screen.onThemePicture()
+		self.assertFalse(screen["backdrop"].visible)
+		screen["listview"].setIndex(1)
+		screen.refresh()
+		self.assertEqual((screen["backdrop"].visible, nav.current), (True, None), "at once, not when the cursor rests")
+		self.rest(screen, 1)
+		screen.onThemePicture()
+		self.assertTrue(screen["backdrop"].visible)
+
+	def test_no_themes_without_the_setting(self):
+		screen, nav = self.openWithThemes([row("1", "Alien", "ShowMovies", "Video", type="movie", theme="1")], {"1": ("http://server/1", False)}, DPS_ViewMovies)
+		config.plugins.dreamplex.playThemeMovies.value = False
+		self.assertFalse(screen.isThemeWanted(screen.details))
+		config.plugins.dreamplex.playTheme.value = False
+		self.assertFalse(screen.isThemeWanted({"type": "show"}))
 
 	def test_only_downloaded_pictures_are_deleted(self):
 		folder = tempfile.mkdtemp()

@@ -282,6 +282,9 @@ msgstr "> Menu v 3D pri 3D filmoch"
 msgid "> Play Themes in TV Shows"
 msgstr "> Prehrávať zvučky seriálov"
 
+msgid "> Play themes of films"
+msgstr "> Prehrávať zvučky filmov"
+
 msgid "> Player Temp Path"
 msgstr "> Dočasný priečinok prehrávača"
 
@@ -424,6 +427,9 @@ msgstr ">> Obrázok na displeji"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Veľkosť riadka %d"
+
+msgid ">> Theme videos"
+msgstr ">> Úvodné videá"
 
 msgid ">> Times with seconds"
 msgstr ">> Časy so sekundami"
@@ -1449,6 +1455,9 @@ msgstr "Playlisty"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Prehráva streamy vo vybranom prehrávači. Pre jednotlivý titul je výber v menu."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Prehrá zvučku filmu, keď na ňom kurzor zostane stáť a server ju má."
+
 msgid "Plays tv show themes automatically."
 msgstr "Automaticky prehráva zvučky seriálov."
 
@@ -1737,6 +1746,9 @@ msgstr "Pri otvorení tohto servera zobrazí zoznam používateľov. Bez výberu
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Zobrazuje vybraný a prehrávaný titul, na veľkých displejoch aj s plagátom. Pri vypnutí o obsahu rozhoduje skin displeja."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Ukazuje v zoznamoch úvodné video titulu namiesto pozadia. Len z Jellyfin a Emby a nie v každom skine."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Zobrazia sa, keď sa film prehral do konca a nenasleduje ďalší titul."
 
@@ -1815,8 +1827,8 @@ msgstr "Spustí každý zoznam médií v režime filtra."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Spustí sa po tomto čase bez stlačenia tlačidla, prvé tlačidlo ho ukončí. Nie počas prehrávania."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Zastaví živé vysielanie. Potrebujú to zvučky seriálov, pozri nastavenia zobrazení."
+msgid "Stop live TV."
+msgstr "Zastaví živé vysielanie."
 
 msgid "Storage"
 msgstr "Úložisko"
@@ -2222,8 +2234,8 @@ msgstr "Použiť používateľov Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Vyžadovať PIN na prepnutie späť na používateľa plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Použite, ak máte ako pozadia videá m1v. Zvučky seriálov, rýchle listovanie a živé vysielanie v zobrazeniach sú potom vypnuté."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Použite, ak máte ako pozadia videá m1v. Zvučky, rýchle listovanie a živé vysielanie v zobrazeniach sú potom vypnuté."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Použite, ak je server Plex v nastaveniach zabezpečený."

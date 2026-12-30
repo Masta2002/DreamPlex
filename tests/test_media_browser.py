@@ -336,10 +336,26 @@ class TestPlayback(_Case):
 	def test_the_server_is_asked_for_the_files_of_extras(self):
 		self.playExtra()
 		self.server.get(self.path("/Items/f1/ThemeMedia"), {"ThemeSongsResult": {"Items": [{"Id": "m1", "MediaSources": [{"Id": "mediasource_m1", "Container": "mp3"}]}]}})
-		self.assertIn("/Audio/m1/stream.mp3?static=true&MediaSourceId=mediasource_m1", self.library.getThemeUrl({"ratingKey": "f1"}))
+		self.assertIn("/Audio/m1/stream.mp3?static=true&MediaSourceId=mediasource_m1", self.library.getTheme({"ratingKey": "f1"})[0])
 		for path in (self.user("/Items/f1/LocalTrailers"), self.user("/Items/f1/SpecialFeatures"), self.path("/Items/f1/ThemeMedia")):
 			self.assertEqual(self.server.asked(path)[-1]["query"]["Fields"], "MediaSources", path)
 		self.assertNotIn("MediaSourceId", self.library.getStreamUrl("m1", {}))
+
+	def test_the_theme_of_a_title(self):
+		def item(number, container, **stream):
+			return {"Id": number, "MediaSources": [{"Id": f"src{number}", "Container": container, "MediaStreams": [stream]}]}
+
+		answer = {"ThemeVideosResult": {"Items": [item("v1", "webm", Type="Video", Codec="vp9"), item("v2", "mp4", Type="Video", Codec="h264")]}, "ThemeSongsResult": {"Items": [item("s1", "mp3", Type="Audio", Codec="mp3")]}}
+		self.server.get(self.path("/Items/f1/ThemeMedia"), lambda request: answer)
+		film = {"ratingKey": "f1"}
+		url, isVideo = self.library.getTheme(film, True)
+		self.assertTrue(isVideo and "/Videos/v2/stream.mp4" in url, "not one that many receivers can not show")
+		url, isVideo = self.library.getTheme(film)
+		self.assertTrue(not isVideo and "/Audio/s1/stream.mp3" in url)
+		del answer["ThemeVideosResult"]
+		self.assertFalse(self.library.getTheme(film, True)[1])
+		answer.clear()
+		self.assertEqual(self.library.getTheme(film, True), ("", False))
 
 	def test_a_trailer_in_a_usual_format_stays_as_it_is(self):
 		for video in ({}, {"Codec": "hevc"}, {"Width": 3840, "Height": 2160}):

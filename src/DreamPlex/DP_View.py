@@ -24,9 +24,8 @@ from os import remove, walk
 from os.path import exists, join
 from random import shuffle
 from types import SimpleNamespace
-from urllib.parse import quote_plus
 
-from enigma import ePicLoad, eServiceReference, eSize, eTimer, gFont
+from enigma import ePicLoad, eSize, eTimer, gFont
 
 from skin import parseFont
 from Components.ActionMap import HelpableActionMap
@@ -53,6 +52,7 @@ from .DP_MenuEntries import Plugin
 from .DP_Players import players
 from .DP_Server import DPS_Server
 from .DP_Settings import DPS_Settings
+from .DP_Theme import PlaysThemes
 from .DP_ThreeD import threeD
 from .DP_TitleMenu import TitleFunctions
 from .DP_ViewFactory import getGuiElements, MEDIA_DETAILS, TITLE_ELEMENTS
@@ -82,7 +82,7 @@ class RatingStars(ProgressBar):
 		return isApplied
 
 
-class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions):
+class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_ScreenHelper, DPH_MultiColorFunctions, DPH_Filter, TitleFunctions, PlaysThemes):
 
 	ON_CLOSED_CAUSE_CHANGE_VIEW = 1
 
@@ -124,8 +124,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 	usedStillPicture = False
 	refreshTimer = None  # the backdrop comes when the cursor rests
 	posterTimer = None
-	themeTimer = None
-	THEME_DELAY = 700  # ms, not a request to the server for each show that is passed on the way
 	POSTER_DELAY = 150
 	searching = False  # for the file that is wanted for the mapping
 	selection = None  # this stores the current list entry of list
@@ -141,8 +139,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 	chosenLevel = "1"  # by the user. In a folder level 1 is not there and 2 stands in for it
 	keyOneDisabled = False
 	playbackMode = "default"
-	themeMusicIsRunning = False
-	lastPlayedTheme = None
 	filterableContent = False
 
 	def __init__(self, session, libraryName, loadLibraryFnc, viewParams):
@@ -505,7 +501,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 	def onTitlePageClosed(self, data, entry, answer=None):
 		if self.session.nav.getCurrentlyPlayingServiceReference() is None:  # something was played there
 			self.sessionData = False
-			self.themeMusicIsRunning = False
 			if not config.plugins.dreamplex.stopLiveTvOnStartup.value and self.liveTvInViews:
 				self.restoreLiveTv()
 		if data.get("tagType") != "Video":  # episodes may have been watched
@@ -576,7 +571,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 					return
 				if library and library[0]:
 					from .DP_Player import DP_Player  # see startPlayer()
-					self.themeMusicIsRunning = False
 					# "0": openExtra() decides whether the server converts it
 					self.session.open(DP_Player, library[0], 0, "Mixed", False, False, "0", isExtraData=(ratingKey, url))
 				else:
@@ -1085,7 +1079,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 
 	def startPlayer(self, listViewList, currentIndex, **kwargs):
 		from .DP_Player import DP_Player  # the player loads the whole info bar of enigma2, so only when something is played
-		self.themeMusicIsRunning = False  # the film takes its place
 		self.session.openWithCallback(self.myCallback, DP_Player, listViewList, currentIndex, self.libraryName, self.autoPlayMode, self.resumeMode, self.playbackMode, **kwargs)
 
 	def toggleDetails(self):
@@ -1155,14 +1148,11 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 
 	# cause is used e.g. toggle view
 	def leaveNow(self, cause=None):
-		self.stopThemeTimer()
+		self.leaveTheme()
 		if self.posterTimer is not None:
 			self.posterTimer.stop()
 		if self.loadedStillPictureLib:
 			self.stopBackdropVideo()
-
-		if self.themeMusicIsRunning:
-			self.session.nav.stopService()
 
 		if self.viewStep <= 0:
 			libraryMemory.setTitle(self["listview"].getCurrent())
@@ -1344,6 +1334,8 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 
 				# if we are a folder within a specific library we switch to folder mode
 				self.setToDirectoryMode()
+
+			self.followTheme()
 
 			# saves needless changes on the screen
 			self.lastTagType = self.tagType
@@ -1585,7 +1577,6 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 		from .DP_Player import DP_Player  # see startPlayer()
 		titles = [x for x in self.listViewList if x[1].get("tagType") in ("Video", "Track")]
 		shuffle(titles)
-		self.themeMusicIsRunning = False
 		self.session.openWithCallback(self.onShuffledClosed, DP_Player, titles, 0, self.libraryName, True, False, self.playbackMode)
 
 	def onShuffledClosed(self, stillPlaying):
@@ -1721,30 +1712,16 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 
 		fireAndForget(lambda: Singleton().getPlexInstance().setSubtitleById(choice[4], choice[3], choice[5]))
 
-	def startThemePlayback(self):
-		"""When the cursor rests on the show."""
-		if self.themeTimer is None:
-			self.themeTimer = eTimer()
-			self.themeTimer.callback.append(self.playTheme)
-		self.themeTimer.start(self.THEME_DELAY, True)
+	def canShowThemeVideo(self):
+		"""Only where the skin has a place for it."""
+		return config.plugins.dreamplex.themeVideos.value and self.miniTvInUse and not self.liveTvInViews and not self.loadedStillPictureLib and self["miniTv"].instance is not None
 
-	def stopThemeTimer(self):
-		if self.themeTimer is not None:
-			self.themeTimer.stop()
+	def showThemeVideo(self):
+		self["backdrop"].hide()
+		self["miniTv"].show()
 
-	def playTheme(self):
-		theme = self.details.get("theme")
-		if theme and theme != self.lastPlayedTheme and self.execing:
-			printl(f"theme: {theme}", self, "D")
-			self.lastPlayedTheme = theme
-			details, plexInstance = self.details, Singleton().getPlexInstance()
-			runInThread(lambda: plexInstance.getThemeUrl(details), lambda url, error: self.startTheme(url, details), screen=self)
-
-	def startTheme(self, url, details):
-		if url and details is self.details and self.execing:
-			self.session.nav.stopService()
-			self.session.nav.playService(eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}"))
-			self.themeMusicIsRunning = True
+	def hideThemeVideo(self):
+		self["backdrop"].show()
 
 	def showPicture(self, name, loader, picture):
 		if picture is not None:

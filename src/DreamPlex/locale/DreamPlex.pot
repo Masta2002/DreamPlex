@@ -285,6 +285,9 @@ msgstr ""
 msgid "> Play Themes in TV Shows"
 msgstr ""
 
+msgid "> Play themes of films"
+msgstr ""
+
 msgid "> Player Temp Path"
 msgstr ""
 
@@ -426,6 +429,9 @@ msgstr ""
 
 #, python-format
 msgid ">> Size of line %d"
+msgstr ""
+
+msgid ">> Theme videos"
 msgstr ""
 
 msgid ">> Times with seconds"
@@ -1426,6 +1432,9 @@ msgstr ""
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr ""
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr ""
+
 msgid "Plays tv show themes automatically."
 msgstr ""
 
@@ -1712,6 +1721,9 @@ msgstr ""
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr ""
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr ""
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr ""
 
@@ -1790,7 +1802,7 @@ msgstr ""
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr ""
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
+msgid "Stop live TV."
 msgstr ""
 
 msgid "Storage"
@@ -2150,7 +2162,7 @@ msgstr ""
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr ""
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
 msgstr ""
 
 msgid "Use this if you secured your plex server in the settings."

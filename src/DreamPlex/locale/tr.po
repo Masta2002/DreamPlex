@@ -280,6 +280,9 @@ msgstr "> 3D filmlerde menüler de 3D"
 msgid "> Play Themes in TV Shows"
 msgstr "> Dizilerde tema müziğini çal"
 
+msgid "> Play themes of films"
+msgstr "> Filmlerde tema müziğini çal"
+
 msgid "> Player Temp Path"
 msgstr "> Oynatıcının geçici klasörü"
 
@@ -422,6 +425,9 @@ msgstr ">> Ön paneldeki resim"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Satır %d boyutu"
+
+msgid ">> Theme videos"
+msgstr ">> Tema videoları"
 
 msgid ">> Times with seconds"
 msgstr ">> Süreler saniyeli"
@@ -1447,6 +1453,9 @@ msgstr "Çalma listeleri"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Akışları seçilen oynatıcıyla oynatır. Tek bir içerik için menüden seçim yapılabilir."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "İmleç bir filmin üzerinde kaldığında, sunucuda varsa tema müziğini çalar."
+
 msgid "Plays tv show themes automatically."
 msgstr "Dizilerin tema müziğini otomatik çalar."
 
@@ -1735,6 +1744,9 @@ msgstr "Bu sunucu açılırken kullanıcı listesini gösterir. Seçim yapılmaz
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Seçili içeriği ve oynatılanı gösterir, büyük ekranlarda afişle birlikte. Kapalıyken bunu ön panelin arayüzü belirler."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Listelerde arka plan yerine başlığın tema videosunu gösterir. Yalnızca Jellyfin ve Emby'den, her skinde değil."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Bir film sonuna kadar oynatıldığında ve ardından başka içerik gelmediğinde gösterilir."
 
@@ -1813,8 +1825,8 @@ msgstr "Her medya görünümünü filtre moduyla başlatır."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Bu süre boyunca tuşa basılmazsa başlar, ilk tuş kapatır. Oynatma sırasında başlamaz."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Canlı TV'yi durdurur. Dizilerin tema müziği (görünüm ayarlarına bakın) için bu gereklidir."
+msgid "Stop live TV."
+msgstr "Canlı TV'yi durdurur."
 
 msgid "Storage"
 msgstr "Depolama"
@@ -2220,8 +2232,8 @@ msgstr "Home kullanıcıları kullanılsın mı?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "plex.tv kullanıcısına geri dönmek için PIN koruması kullanılsın mı?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Arka plan olarak m1v videolarınız varsa bunu kullanın. O zaman dizilerin tema müziği, hızlı kaydırma ve görünümlerdeki canlı TV kapalıdır."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Arka plan olarak m1v videolarınız varsa bunu kullanın. O zaman tema müziği, hızlı kaydırma ve görünümlerdeki canlı TV kapalıdır."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Plex sunucunuzu ayarlarında koruma altına aldıysanız bunu kullanın."

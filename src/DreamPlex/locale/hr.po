@@ -282,6 +282,9 @@ msgstr "> Izbornici u 3D uz 3D filmove"
 msgid "> Play Themes in TV Shows"
 msgstr "> Reproduciraj glazbenu temu serija"
 
+msgid "> Play themes of films"
+msgstr "> Reproduciraj glazbenu temu filmova"
+
 msgid "> Player Temp Path"
 msgstr "> Privremena mapa playera"
 
@@ -424,6 +427,9 @@ msgstr ">> Slika na zaslonu"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Veličina retka %d"
+
+msgid ">> Theme videos"
+msgstr ">> Tematski videozapisi"
 
 msgid ">> Times with seconds"
 msgstr ">> Vremena sa sekundama"
@@ -1449,6 +1455,9 @@ msgstr "Playliste"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Reproducira streamove odabranim playerom. Za pojedini naslov izbor je u izborniku."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Reproducira glazbenu temu filma kad pokazivač ostane na njemu, ako je poslužitelj ima."
+
 msgid "Plays tv show themes automatically."
 msgstr "Automatski reproducira glazbene teme serija."
 
@@ -1737,6 +1746,9 @@ msgstr "Prikazuje popis korisnika kad se otvori ovaj server. Bez odabira se ne o
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Prikazuje odabrani naslov i ono što se reproducira, na velikim zaslonima s posterom. Ako je isključeno, odlučuje skin zaslona."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Prikazuje u popisima tematski videozapis naslova umjesto pozadine. Samo s Jellyfina i Embyja i ne u svakom skinu."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Prikazuje ih kad je film reproduciran do kraja i ne slijedi drugi naslov."
 
@@ -1815,8 +1827,8 @@ msgstr "Pokreće svaki popis u načinu filtra."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Pokreće se nakon ovog vremena bez pritiska tipke, prva tipka ga prekida. Ne tijekom reprodukcije."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Zaustavlja TV uživo. To je potrebno za glazbene teme serija (vidi postavke prikaza)."
+msgid "Stop live TV."
+msgstr "Zaustavlja TV uživo."
 
 msgid "Storage"
 msgstr "Pohrana"
@@ -2222,8 +2234,8 @@ msgstr "Koristiti Home korisnike?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Tražiti PIN za povratak na plex.tv korisnika?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Koristite ako imate m1v videozapise kao pozadine. Glazbene teme serija, brzo listanje i TV uživo u popisima tada su isključeni."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Koristite ako imate m1v videozapise kao pozadine. Glazbene teme, brzo listanje i TV uživo u popisima tada su isključeni."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Koristite ako ste zaštitili Plex server u njegovim postavkama."

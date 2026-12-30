@@ -153,7 +153,7 @@ class _Screen(dict):
 	def _nothing(self, *args, **kwargs):
 		pass
 
-	startBusy = stopBusy = getBusyWidget = setTitle = refreshMenu = setPoster = _nothing
+	startBusy = stopBusy = getBusyWidget = setTitle = refreshMenu = setPoster = leaveTheme = _nothing
 
 	def getServerTitle(self, title):
 		return title

@@ -288,6 +288,9 @@ msgstr "> قوائم 3D مع أفلام 3D"
 msgid "> Play Themes in TV Shows"
 msgstr "> تشغيل موسيقى المسلسلات"
 
+msgid "> Play themes of films"
+msgstr "> تشغيل موسيقى الأفلام"
+
 msgid "> Player Temp Path"
 msgstr "> المجلد المؤقت للمشغل"
 
@@ -430,6 +433,9 @@ msgstr ">> الصورة على شاشة العرض"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> حجم السطر %d"
+
+msgid ">> Theme videos"
+msgstr ">> فيديوهات الموسيقى الرئيسية"
 
 msgid ">> Times with seconds"
 msgstr ">> الأوقات مع الثواني"
@@ -1455,6 +1461,9 @@ msgstr "قوائم التشغيل"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "يشغل البث بالمشغل المختار. ويمكن الاختيار لعنوان واحد من القائمة."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "يشغل موسيقى الفيلم عندما يبقى المؤشر عليه، إذا كانت متوفرة على الخادم."
+
 msgid "Plays tv show themes automatically."
 msgstr "يشغل موسيقى المسلسلات تلقائيا."
 
@@ -1743,6 +1752,9 @@ msgstr "يعرض قائمة المستخدمين عند فتح هذا الخاد
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "يعرض العنوان المحدد والعنوان قيد التشغيل، مع الملصق على شاشات العرض الكبيرة. عند الإيقاف يترك الأمر لسمة شاشة العرض."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "يعرض فيديو العنوان في القوائم بدلا من الخلفية. فقط من Jellyfin وEmby، وليس في كل سكين."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "تظهر عند انتهاء الفيلم حتى آخره وعدم وجود عنوان آخر بعده."
 
@@ -1821,8 +1833,8 @@ msgstr "بدء كل قائمة وسائط بوضع التصفية."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "تبدأ بعد هذه المدة دون ضغط أي زر، وينهيها أول زر. لا تعمل أثناء التشغيل."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "يوقف البث المباشر. موسيقى المسلسلات (انظر إعدادات العرض) تحتاج إلى ذلك."
+msgid "Stop live TV."
+msgstr "يوقف البث المباشر."
 
 msgid "Storage"
 msgstr "التخزين"
@@ -2228,8 +2240,8 @@ msgstr "هل تريد استخدام مستخدمي Home؟"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "هل يطلب رمز PIN للرجوع إلى مستخدم plex.tv؟"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات. عندها تتوقف موسيقى المسلسلات والتمرير السريع والبث المباشر في القوائم."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "استخدمه إذا كانت لديك فيديوهات m1v كخلفيات. عندها تتوقف موسيقى العناوين والتمرير السريع والبث المباشر في القوائم."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "استخدمه إذا كان خادم Plex محميا في إعداداته."

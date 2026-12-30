@@ -287,6 +287,9 @@ msgstr "> Menus en 3D avec les films 3D"
 msgid "> Play Themes in TV Shows"
 msgstr "> Jouer la bande sonore dans les séries TV"
 
+msgid "> Play themes of films"
+msgstr "> Jouer la bande sonore des films"
+
 msgid "> Player Temp Path"
 msgstr "> Chemin du dossier temporaire du lecteur"
 
@@ -429,6 +432,9 @@ msgstr ">> Image sur l'afficheur"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Taille de la ligne %d"
+
+msgid ">> Theme videos"
+msgstr ">> Vidéos de thème"
 
 msgid ">> Times with seconds"
 msgstr ">> Temps avec secondes"
@@ -1454,6 +1460,9 @@ msgstr "Playlists"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Lit les flux avec le lecteur choisi. Pour un seul titre, le choix se trouve dans le menu."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Joue la bande sonore d'un film quand le curseur reste dessus, si le serveur en a une."
+
 msgid "Plays tv show themes automatically."
 msgstr "Joue automatiquement les thèmes de l'émission TV."
 
@@ -1742,6 +1751,9 @@ msgstr "Affiche la liste des utilisateurs à l'ouverture de ce serveur. Sans cho
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Affiche le titre sélectionné et celui en cours de lecture, avec l'affiche sur les grands afficheurs. Si désactivé, le thème de l'afficheur décide."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Affiche dans les listes la vidéo de thème d'un titre à la place de l'arrière-plan. Seulement de Jellyfin et Emby, et pas dans tous les skins."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Les affiche quand un film a été lu jusqu'à la fin et qu'aucun autre titre ne suit."
 
@@ -1820,8 +1832,8 @@ msgstr "Démarrer avec le mode filtre sur n’importe quel média."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Démarre après ce délai sans appui sur une touche, la première touche l'arrête. Pas pendant la lecture."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Arrête la télé en direct. La bande sonore des séries TV (paramètres des vues) en a besoin."
+msgid "Stop live TV."
+msgstr "Arrête la télé en direct."
 
 msgid "Storage"
 msgstr "Stockage"
@@ -2227,8 +2239,8 @@ msgstr "Utiliser les utilisateurs domestiques?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Utilisez Pinprotection pour revenir à plex.tv utilisateur?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "À utiliser si vous avez des vidéos m1v comme arrière-plans. La bande sonore des séries TV, le défilement rapide et la télé en direct dans les vues sont alors désactivés."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "À utiliser si vous avez des vidéos m1v comme arrière-plans. La bande sonore, le défilement rapide et la télé en direct dans les vues sont alors désactivés."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Utilisez-le si vous avez sécurisé votre serveur Plex dans les paramètres."

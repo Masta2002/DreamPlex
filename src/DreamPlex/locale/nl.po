@@ -280,6 +280,9 @@ msgstr "> Menu's in 3D bij 3D-films"
 msgid "> Play Themes in TV Shows"
 msgstr "> Titelmuziek bij series afspelen"
 
+msgid "> Play themes of films"
+msgstr "> Titelmuziek bij films afspelen"
+
 msgid "> Player Temp Path"
 msgstr "> Tijdelijke map van de speler"
 
@@ -422,6 +425,9 @@ msgstr ">> Afbeelding op het display"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Grootte van regel %d"
+
+msgid ">> Theme videos"
+msgstr ">> Titelvideo's"
 
 msgid ">> Times with seconds"
 msgstr ">> Tijden met seconden"
@@ -1447,6 +1453,9 @@ msgstr "Afspeellijsten"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Speelt streams af met de gekozen speler. Voor een afzonderlijke titel kun je in het menu kiezen."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Speelt de titelmuziek van een film als de cursor erop blijft staan en de server die heeft."
+
 msgid "Plays tv show themes automatically."
 msgstr "Speelt titelmuziek van series automatisch af."
 
@@ -1735,6 +1744,9 @@ msgstr "Toont de lijst met gebruikers als deze server wordt geopend. Zonder keuz
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Toont de gekozen titel en wat er wordt afgespeeld, op grote displays met de poster. Bij Uit bepaalt de skin van het display wat er te zien is."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Toont in de lijsten de titelvideo in plaats van de achtergrond. Alleen van Jellyfin en Emby en niet in elke skin."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Verschijnen als een film tot het einde is afgespeeld en er geen andere titel volgt."
 
@@ -1813,8 +1825,8 @@ msgstr "Start elke lijst in de filtermodus."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Start na deze tijd zonder toetsdruk, de eerste toets beëindigt hem. Niet tijdens het afspelen."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Stopt live-tv. De titelmuziek bij series, zie de instellingen van de weergaven, heeft dit nodig."
+msgid "Stop live TV."
+msgstr "Stopt live-tv."
 
 msgid "Storage"
 msgstr "Opslag"
@@ -2220,8 +2232,8 @@ msgstr "Home-gebruikers gebruiken?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Pincode vragen om terug te schakelen naar de plex.tv-gebruiker?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Gebruik dit als je m1v-video's als achtergronden hebt. Titelmuziek bij series, snel scrollen en live-tv in de lijsten zijn dan uitgeschakeld."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Gebruik dit als je m1v-video's als achtergronden hebt. Titelmuziek, snel scrollen en live-tv in de lijsten zijn dan uitgeschakeld."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Gebruik dit als je Plex-server aanmelding vereist."

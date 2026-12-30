@@ -282,6 +282,9 @@ msgstr "> Meniuri 3D la filmele 3D"
 msgid "> Play Themes in TV Shows"
 msgstr "> Redă coloana sonoră la seriale"
 
+msgid "> Play themes of films"
+msgstr "> Redă coloana sonoră la filme"
+
 msgid "> Player Temp Path"
 msgstr "> Dosar temporar player"
 
@@ -424,6 +427,9 @@ msgstr ">> Imaginea de pe afișaj"
 #, python-format
 msgid ">> Size of line %d"
 msgstr ">> Mărimea liniei %d"
+
+msgid ">> Theme videos"
+msgstr ">> Videoclipuri tematice"
 
 msgid ">> Times with seconds"
 msgstr ">> Timpi cu secunde"
@@ -1449,6 +1455,9 @@ msgstr "Playlisturi"
 msgid "Plays streams with the chosen player. For a single title there is a choice in the menu."
 msgstr "Redă stream-urile cu playerul ales. Pentru un singur titlu, alegerea se face din meniu."
 
+msgid "Plays the theme music of a film while the cursor rests on it, if the server has one."
+msgstr "Redă coloana sonoră a unui film când cursorul rămâne pe el, dacă serverul o are."
+
 msgid "Plays tv show themes automatically."
 msgstr "Redă automat coloana sonoră a serialelor."
 
@@ -1737,6 +1746,9 @@ msgstr "Arată lista utilizatorilor la deschiderea acestui server. Fără o aleg
 msgid "Shows the selected title and what is playing, on large displays with the poster. Off leaves it to the skin of the display."
 msgstr "Arată titlul selectat și ce se redă, pe afișaje mari împreună cu posterul. Pe Oprit, decide skinul afișajului."
 
+msgid "Shows the theme video of a title in the lists, in place of the backdrop. Only from Jellyfin and Emby, and not in every skin."
+msgstr "Arată în liste videoclipul tematic al unui titlu în locul fundalului. Doar de la Jellyfin și Emby și nu în orice skin."
+
 msgid "Shows them when a film was played to its end and no other title follows."
 msgstr "Apar când un film a fost redat până la sfârșit și nu urmează alt titlu."
 
@@ -1815,8 +1827,8 @@ msgstr "Pornește cu modul filtru în orice listă media."
 msgid "Starts after this time without a key, the first key ends it. Not while something is played."
 msgstr "Pornește după acest timp fără apăsarea unei taste, prima tastă îl oprește. Nu în timpul redării."
 
-msgid "Stop live TV. The themes of TV shows, see the settings for the views, need this."
-msgstr "Oprește TV live. Coloana sonoră a serialelor (setările listelor) are nevoie de aceasta."
+msgid "Stop live TV."
+msgstr "Oprește TV live."
 
 msgid "Storage"
 msgstr "Stocare"
@@ -2222,8 +2234,8 @@ msgstr "Folosiți utilizatori Home?"
 msgid "Use Pinprotection for switch back to plex.tv user?"
 msgstr "Se cere PIN-ul la revenirea la utilizatorul plex.tv?"
 
-msgid "Use this if you have m1v videos as backdrops. The themes of TV shows, fast scrolling and live TV in the views are off then."
-msgstr "Folosiți dacă aveți videoclipuri m1v ca fundaluri. Coloana sonoră a serialelor, derularea rapidă și TV live în liste sunt atunci oprite."
+msgid "Use this if you have m1v videos as backdrops. The themes, fast scrolling and live TV in the views are off then."
+msgstr "Folosiți dacă aveți videoclipuri m1v ca fundaluri. Coloana sonoră, derularea rapidă și TV live în liste sunt atunci oprite."
 
 msgid "Use this if you secured your plex server in the settings."
 msgstr "Folosiți dacă serverul Plex este securizat în setări."
