@@ -533,8 +533,18 @@ class TestTheKeys(_View):
 		screen["listview"].setIndex(1)
 		screen.refresh()
 		screen.themeTimer.start.assert_not_called()
+		theme.PlaysThemes.makeRoom()
 		screen.leaveTheme()
 		self.assertEqual(nav.current.toString(), "film")
+		self.assertIsNone(theme.PlaysThemes.playing)
+
+	def test_the_player_ends_the_theme(self):
+		"""Its questions were asked in front of the theme video."""
+		screen, nav = self.openWithThemes([row("1", "Alien", "ShowMovies", "Video", type="movie", theme="1")], {"1": ("http://server/1", True)}, DPS_ViewMovies)
+		self.addCleanup(screen.leaveTheme)
+		screen.onThemePicture()
+		theme.PlaysThemes.makeRoom()
+		self.assertEqual((nav.current, screen["backdrop"].visible), (None, True))
 
 	def test_the_video_is_seen_in_place_of_the_backdrop(self):
 		films = [row(x, x, "ShowMovies", "Video", type="movie", theme=x) for x in ("1", "2")]

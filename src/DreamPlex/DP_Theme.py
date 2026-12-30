@@ -32,6 +32,7 @@ from .DPH_Singleton import Singleton
 class PlaysThemes:
 	"""The music or the video of a film or a show while the cursor rests on it, for the lists and the walls."""
 
+	playing = None  # the screen that has started one
 	THEME_DELAY = 700  # ms, not a request to the server for each title that is passed on the way
 	themeTimer = None
 	themeEvents = None
@@ -102,6 +103,7 @@ class PlaysThemes:
 				self.session.nav.stopService()
 				self.themeReference = eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}")
 				self.themeIsVideo = isVideo
+				PlaysThemes.playing = self
 				self.session.nav.playService(self.themeReference)
 
 	def isThemeRunning(self):
@@ -130,3 +132,11 @@ class PlaysThemes:
 	def leaveTheme(self):
 		self.stopThemeTimer()
 		self.stopTheme()
+		if PlaysThemes.playing is self:
+			PlaysThemes.playing = None
+
+	@staticmethod
+	def makeRoom():
+		"""For the player: it may have questions before it starts, and the page of a title has no theme of its own."""
+		if PlaysThemes.playing is not None:
+			PlaysThemes.playing.stopTheme()

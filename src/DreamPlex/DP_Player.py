@@ -53,6 +53,7 @@ from .DP_Disc import discs
 from .DP_Display import displayLayout, DPS_DisplayPlayer
 from .DP_PlayerExtras import PlaybackTime, PlayerExtras, StreamCheck
 from .DP_Players import players
+from .DP_Theme import PlaysThemes
 from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, getSizedUrl, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
 from .DPH_ScreenHelper import DPH_ScreenHelper
 from .DPH_Singleton import Singleton
@@ -154,6 +155,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def __init__(self, session, listViewList, currentIndex, libraryName, autoPlayMode, resumeMode, playbackMode, forceResume=False, isExtraData=False, sessionData=None, subtitleData=None, startedByRemotePlayer=False, wantedPlayer=None, startOffset=0):
 		"""@param startOffset: ms, an app knows where to go on"""
 		Screen.__init__(self, session)
+		PlaysThemes.makeRoom()
 
 		if libraryName == "music":
 			self.skinName = "DPS_MusicPlayer"
