@@ -95,9 +95,9 @@ class PlaysThemes:
 			if url:
 				if self.themeEvents is None:
 					self.themeEvents = ServiceEventTracker(screen=self, eventmap={
-						iPlayableService.evVideoSizeChanged: self.onThemePicture,
+						iPlayableService.evUpdatedInfo: self.onThemePicture,  # not each receiver tells the size of the picture
 						iPlayableService.evEOF: self.stopTheme,
-						iPlayableService.evEnd: self.onThemeEnd
+						iPlayableService.evStart: self.onServiceStart
 					})
 				self.session.nav.stopService()
 				self.themeReference = eServiceReference(f"4097:0:0:0:0:0:0:0:0:0:{quote_plus(url)}")
@@ -109,11 +109,15 @@ class PlaysThemes:
 		current = self.session.nav.getCurrentlyPlayingServiceReference() if self.themeReference is not None else None
 		return current is not None and current.toString() == self.themeReference.toString()
 
+	def onServiceStart(self):
+		if not self.isThemeRunning():
+			self.endTheme()
+
 	def onThemePicture(self):
 		if self.themeIsVideo and self.isThemeRunning():
 			self.showThemeVideo()
 
-	def onThemeEnd(self):
+	def endTheme(self):
 		if self.themeIsVideo:
 			self.themeIsVideo = False
 			self.hideThemeVideo()
@@ -121,7 +125,7 @@ class PlaysThemes:
 	def stopTheme(self):
 		if self.isThemeRunning():
 			self.session.nav.stopService()
-			self.onThemeEnd()
+			self.endTheme()
 
 	def leaveTheme(self):
 		self.stopThemeTimer()
