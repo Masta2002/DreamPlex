@@ -110,6 +110,20 @@ class TestUniversalTranscoder(PlaybackTestCase):
 						"?X-Plex-Token=LOCAL-TOKEN" % self.mock.address)
 		self.assertNotIn("b'", playUrl)  # the py3 bytes corruption
 
+	def test_a_trailer_is_a_title_of_its_own(self):
+		self.mock.add_raw(self.M3U8_PATH, "application/vnd.apple.mpegurl", helpers.fixture("start.m3u8"))
+		for key, isFile in (("/library/parts/7/1/trailer.mp4", True), ("/services/iva/assets/7/video.mp4", False)):
+			self.mock.add_xml("/library/metadata/2002", f'<MediaContainer><Video ratingKey="2002" type="clip" title="Trailer" duration="133000"><Media videoCodec="av1"><Part key="{key}" /></Media></Video></MediaContainer>')
+			plex = self.newPlex(playbackType="1")
+			self.playFirstPart(plex)
+			before = plex.g_playSessionID
+			url = f"http://{self.mock.address}{key}"
+			plex.openExtra("2002", url)
+			data = plex.playLibraryMedia("2002", url, isExtraData=True)
+			self.assertEqual((data["playbackType"], data["videoData"]["duration"], data["resumeStamp"], bool(data["sourceUrl"])), ("1", "133000", 0, isFile))
+			self.assertNotEqual(data["playSessionID"], before)
+			self.assertIn("2002", self.mock.requests_for(self.M3U8_PATH)[-1]["query"]["path"][0])
+
 	def test_prefetch_request_is_authenticated_and_unsigned(self):
 		self.mock.add_raw(self.M3U8_PATH, "application/vnd.apple.mpegurl",
 						helpers.fixture("start.m3u8"))

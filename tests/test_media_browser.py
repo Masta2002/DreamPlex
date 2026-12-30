@@ -305,6 +305,40 @@ class TestPlayback(_Case):
 		self.asked = request["body"]
 		return {"PlaySessionId": "ps1", "MediaSources": [{"TranscodingUrl": f"/videos/f1/master.m3u8?PlaySessionId=ps1&{'api_key' if self.KIND == 'emby' else 'ApiKey'}=tok1"}]}
 
+	def playExtra(self, **video):
+		"""@return: what the player gets of a trailer, after its film was chosen"""
+		streams = [{"Type": "Video", "Index": 0, "Codec": "h264", "Width": 854, "Height": 480, **video}, {"Type": "Audio", "Index": 1, "Codec": "aac"}]
+		source = {"Id": "srct", "Container": "mp4", "VideoType": "VideoFile", "Protocol": "File", "Path": "/films/Alien-trailer.mp4", "Bitrate": 900000, "RunTimeTicks": 1330000000, "MediaStreams": streams}
+		trailer = {"Id": "t1", "Name": "Alien-trailer", "Type": "Trailer", "RunTimeTicks": 1330000000, "MediaSources": [source]}
+		self.server.get(self.user("/Items/f1/LocalTrailers"), [trailer])
+		self.server.get(self.user("/Items/f1/SpecialFeatures"), [])
+		self.server.get(self.user("/Items/t1"), trailer)
+		self.server.post(self.path("/Items/t1/PlaybackInfo"), self.convert)
+		self.film()
+		self.library.discKind = "dvd"  # the film was one
+		before = self.library.g_playSessionID = "of the film"
+		extra = self.library.getMediaOptionsToPlay("f1", "", loadExtraData=True)[1][0]
+		url = self.library.getAddress(f"127.0.0.1:{self.server.port}", extra[0])
+		self.library.setPlaybackType("1")
+		self.library.openExtra(extra[5], url)
+		data = self.library.playLibraryMedia(extra[5], url, isExtraData=True)
+		self.assertNotEqual(data["playSessionID"], before)
+		self.assertEqual((data["videoData"]["duration"], data["resumeStamp"]), (133000, 0))
+		return data
+
+	def test_a_trailer_is_converted(self):
+		for codec in ("av1", "vp9", "h264"):  # the picture of the last one is only handed through
+			data = self.playExtra(Codec=codec)
+			self.assertEqual((data["playbackType"], self.asked["MediaSourceId"]), ("1", "srct"), codec)
+			self.assertIn("main.m3u8", data["playUrl"])
+			self.assertIn("stream.mp4?static=true", data["sourceUrl"])
+
+	def test_a_large_trailer_stays_as_it_is(self):
+		for video in ({"Codec": "hevc"}, {"Width": 3840, "Height": 2160}):
+			data = self.playExtra(**video)
+			self.assertEqual(data["playbackType"], "0", video)
+			self.assertIn("MediaSourceId=srct", data["playUrl"])
+
 	def test_only_the_sound_is_converted(self):
 		self.settings.convertSound.value = True
 		self.server.post(self.path("/Items/f1/PlaybackInfo"), self.convert)

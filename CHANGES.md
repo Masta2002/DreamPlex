@@ -11,6 +11,8 @@ V 3.0.2
 * the settings show a preview of the skins: OK on "Used Skin"
 * all skins: nothing of the screen before shows through when a receiver does not draw the background
 * Emby: a title without a known length that could not be played is no longer marked as watched
+* Jellyfin and Emby: trailers and extras of the server are converted when the receiver does not know their format, they were always sent as they are
+* trailers and extras have their own length in the player, and a message when the server can not send them
 * another skin frees the pictures of the one before, the background could be missing after some changes
 * the picture of the VIDEO key is also shown when the trailers come from YouTube
 * "delete Media" says when there is no picture to delete, and leaves those of other titles alone

@@ -479,6 +479,23 @@ class MediaLibrary:
 
 		return len(parts), parts, self.server
 
+	def openExtra(self, extraId, url):
+		"""
+		A trailer is a title of its own: without this the player had the length and
+		the resume point of the film. Not on the main loop.
+
+		@param url: address of the version that was chosen
+		"""
+		self.getMediaOptionsToPlay(extraId, url)
+		self.localDisc = self.discKind = None
+		self.g_playSessionID = newPlaybackId()
+		self.setSelectedVersion(next((x[7] for x in self.streams["parts"] if x[0] and x[0] in url), None))
+		if not self.isExtraToConvert():
+			self.setPlaybackType("0")
+
+	def isExtraToConvert(self):
+		return True
+
 	def isPictureConverted(self, version):
 		"""Whether the server makes a new picture of this version, as far as the settings tell. Only for the order of the versions."""
 		if self.g_transcode != "true":
@@ -546,7 +563,7 @@ class MediaLibrary:
 		playerData = {
 			"playUrl": playurl,
 			"disc": self.localDisc if url.startswith("file:") and not isExtraData else None,
-			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" and not isExtraData else "",
+			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" else "",
 			"serviceId": serviceId,
 			"options": options,
 			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},

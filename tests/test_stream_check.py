@@ -110,13 +110,19 @@ class TestThePlayer(titles.TitlesCase):
 				for name, value in before.items():
 					setattr(self.player, name, value)
 
-	def testNotForFilesAndExtras(self):
-		for url, isExtra in (("/media/a.mkv", False), ("http://s/a.mkv", ("1", "x"))):
-			self.player.url, self.player.isExtraData = url, isExtra
-			self.begin(resume=False)
-			self.player.checkStream()
-			self.assertFalse(self.player.isStreamInDoubt())
+	def testNotForFiles(self):
+		self.player.url = "/media/a.mkv"
+		self.begin(resume=False)
+		self.player.checkStream()
+		self.assertFalse(self.player.isStreamInDoubt())
 		self.assertEqual(self.asked, [])
+
+	def testAnExtraTellsItToo(self):
+		self.player.isExtraData = "1", "x"
+		self.begin(resume=False)
+		self.player.checkStream()
+		self.player.checkStream()
+		self.assertIn("404", self.messages[0])
 
 	def testItWaitsForAMenu(self):
 		self.begin(resume=False)

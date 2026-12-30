@@ -1463,6 +1463,9 @@ class PlexLibrary(PlexRequests, MediaLibrary):
 
 		return "append-transcode-target-codec(type=videoProfile&context=streaming&protocol=hls&videoCodec=hevc)"
 
+	def getAddressOfSource(self, url):
+		return super().getAddressOfSource(url) if "/library/parts/" in url else ""  # a trailer from the internet is no file of the server
+
 	def transcode(self, myID, url, soundOnly=False):
 		server = self.getServerFromURL(url)
 

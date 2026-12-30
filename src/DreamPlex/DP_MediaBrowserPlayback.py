@@ -36,6 +36,7 @@ class MediaBrowserPlayback:
 		"Trailer": "trailer", "BehindTheScenes": "behindTheScenes", "DeletedScene": "deletedScene", "Featurette": "featurette",
 		"Interview": "interview", "Scene": "sceneOrSample", "Sample": "sceneOrSample", "Short": "short"
 	}
+	KNOWN_PICTURES = {"h264", "hevc", "mpeg2video", "mpeg4", "vc1"}  # the receivers play these. AV1 and VP9, usual for trailers of YouTube, stay black on many
 	SECOND = 10000000  # the servers count in 100 ns
 
 	SUBTITLE_TIMEOUT = 5  # seconds. A server reads a whole film to find the subtitles in it, which can take minutes. Jellyfin goes on with that, so they are there the next time, Emby stops
@@ -253,6 +254,12 @@ class MediaBrowserPlayback:
 	def appendSessionToUrl(self, url):
 		return url  # the reports have the number of the session
 
+	def isExtraToConvert(self):
+		"""The picture stays as it is where the receivers know it. A large one is not made smaller for nothing, that is too much for a small server."""
+		number = self.g_selectedMediaIndex or 0
+		codec = self.streams["pictures"].get(number, {}).get("videoCodec")
+		return codec not in self.KNOWN_PICTURES or not self.isPictureConverted(number)
+
 	def getProfile(self, soundOnly):
 		"""What the server is told of the receiver, when it has to convert."""
 		codec = self.getTranscodeVideoCodec()
@@ -345,7 +352,7 @@ class MediaBrowserPlayback:
 		data = super().playLibraryMedia(myId, url, isExtraData)
 		if data:
 			number = self.g_selectedMediaIndex or 0
-			source = self.versions[number] if not isExtraData and number < len(self.versions) else {}
+			source = self.versions[number] if number < len(self.versions) else {}
 			self.playing = data["playSessionID"], source.get("Id") or myId, "Transcode" if data["playbackType"] == "1" else "DirectPlay"
 		return data
 

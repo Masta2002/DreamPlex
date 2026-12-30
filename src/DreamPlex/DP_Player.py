@@ -422,6 +422,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		def work():
 			plex.setWantedPlayer(wantedPlayer)
+			if isExtraData:
+				plex.openExtra(mediaId, source)
 			url = plex.mediaType(source, server) if isinstance(source, dict) else source
 			printl(f"We have selected media at {url}", "DP_Player::buildPlayerData", "I")
 			return plex.playLibraryMedia(mediaId, url, isExtraData=isExtraData)
@@ -718,9 +720,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.enableSubtitleNow(None)
 
 	def startStreamCheck(self):
-		"""Only what comes from the server itself, not the trailers from elsewhere."""
+		"""Not for a file that the receiver has mounted."""
 		self.streamCheck = None
-		if self.url.startswith("http") and not self.isExtraData:
+		if self.url.startswith("http"):
 			before = int(self.resumeStamp or 0)
 			self.streamCheck = StreamCheck(before if self.resume else 0, before)
 			if self.streamTimer is None:
