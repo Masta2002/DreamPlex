@@ -210,6 +210,14 @@ class TestTheMenus(_Case):
 		asked = self.server.requests[-1]["query"]
 		self.assertEqual((asked["ParentId"], asked["ExcludeItemTypes"], "Recursive" in asked), ("d1", "Photo", False))
 
+	def test_order_in_a_folder(self):
+		def names(kind, *values):
+			return [x["Name"] for x in self.library.sortFolder([{"Name": x, "Type": kind, "IsFolder": kind == "Folder"} for x in values])]
+
+		for kind in ("Folder", "Video", "Movie"):
+			self.assertEqual(names(kind, "01a-30.01.2000", "01-22.09.1999", "10-03.01.2001", "2-01.02.2000", "Urlaub", ""), ["", "01-22.09.1999", "01a-30.01.2000", "2-01.02.2000", "10-03.01.2001", "Urlaub"])
+		self.assertEqual(names("Episode", "Pilot", "Alpha"), ["Pilot", "Alpha"])
+
 	def test_shows_have_no_folders(self):
 		data = next(x[3] for x in self.rows("tvshows") if x[3].get("isSectionRoot"))
 		self.assertNotIn("folder", [x[3]["key"] for x in self.library.getSectionFilter(data)])

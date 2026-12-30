@@ -18,6 +18,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 """
 from json import dumps, loads
+from re import split
 from threading import Lock
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
@@ -497,8 +498,21 @@ class MediaBrowserLibrary(MediaBrowserPlayback, MediaLibrary):
 		else:
 			items = self.getItems(url, limit)
 			if items and "IsFolder" in parse_qs(urlsplit(url).query).get("SortBy", [""])[0]:
-				items = sorted(items, key=lambda x: not x.get("IsFolder"))  # the servers do not agree on what comes first
+				items = self.sortFolder(items)
 		return self.getRowsOfItems(items or [], nextViewMode, currentViewMode, switchMedias)
+
+	def sortFolder(self, items):
+		"""
+		Folders first, the servers do not agree on that. Both leave out the "-" when
+		they sort, which puts "01a-30" before "01-22", so names are sorted here as a
+		PC does it. Seasons, episodes and tracks keep the order of the server.
+		"""
+		def getKey(item):
+			parts = split(r"([0-9]+)", (item.get("Name") or "").casefold())
+			return not item.get("IsFolder"), [int(x) if x.isdecimal() else x for x in parts] if byName else []
+
+		byName = all(x.get("Type") in ("Folder", "Movie", "Video", "MusicVideo") for x in items)
+		return sorted(items, key=getKey)
 
 	def getRowsOfItems(self, items, nextViewMode, currentViewMode, switchMedias=False):
 		rows = [self.getRow(x, nextViewMode, currentViewMode, switchMedias) for x in items if x.get("Id")]
