@@ -211,7 +211,7 @@ class PlaysTitles:
 	def play(self, entries, index, libraryName, resume=False, extra=False, wantedPlayer=None):
 		from .DP_Player import DP_Player  # loads the whole info bar of enigma2, so only when something is played
 		serverConfig = Singleton().getPlexInstance().g_serverConfig
-		playbackMode = "1" if extra else self.playbackMode or serverConfig.playbackType.value
+		playbackMode = "0" if extra else self.playbackMode or serverConfig.playbackType.value
 		if self.wall is not None and self.autoPlayMode and not extra and len(entries) == 1:
 			titles = [x for x in self.wall.entries if x[1].get("tagType") == "Video"]
 			index = next((number for number, x in enumerate(titles) if x[1].get("ratingKey") == entries[0][1].get("ratingKey")), None)

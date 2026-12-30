@@ -57,6 +57,8 @@ class MediaLibrary:
 	"""
 	DRAWS_TEXT_SUBTITLES = True  # the server draws them into a film that it converts
 	CONVERTS_DISCS = False
+	CONVERTS_UNKNOWN = False  # a trailer without a codec: Plex has none for those from the internet
+	KNOWN_PICTURES = {"h264", "hevc", "mpeg2video", "mpeg4", "vc1"}  # not AV1 and VP9, usual for trailers of YouTube
 	discKind = None  # DVD, Blu-ray or image, of the title that is about to play
 	localDisc = None  # (kind, path) where the receiver has it mounted
 
@@ -490,11 +492,12 @@ class MediaLibrary:
 		self.localDisc = self.discKind = None
 		self.g_playSessionID = newPlaybackId()
 		self.setSelectedVersion(next((x[7] for x in self.streams["parts"] if x[0] and x[0] in url), None))
-		if not self.isExtraToConvert():
-			self.setPlaybackType("0")
+		self.setPlaybackType("1" if self.isExtraToConvert() else "0")
 
 	def isExtraToConvert(self):
-		return True
+		"""For whoever wants everything converted, and a picture that many receivers can not show. Only the picture counts, so a small server has no work with most of them."""
+		codec = self.streams["pictures"].get(self.g_selectedMediaIndex or 0, {}).get("videoCodec")
+		return str(self.serverConfig_playbackType) == "1" or (codec not in self.KNOWN_PICTURES if codec else self.CONVERTS_UNKNOWN)
 
 	def isPictureConverted(self, version):
 		"""Whether the server makes a new picture of this version, as far as the settings tell. Only for the order of the versions."""

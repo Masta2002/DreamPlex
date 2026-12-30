@@ -319,7 +319,7 @@ class TestPlayback(_Case):
 		before = self.library.g_playSessionID = "of the film"
 		extra = self.library.getMediaOptionsToPlay("f1", "", loadExtraData=True)[1][0]
 		url = self.library.getAddress(f"127.0.0.1:{self.server.port}", extra[0])
-		self.library.setPlaybackType("1")
+		self.library.setPlaybackType("1" if video.get("Codec", "h264") == "h264" else "0")  # as the title before had it
 		self.library.openExtra(extra[5], url)
 		data = self.library.playLibraryMedia(extra[5], url, isExtraData=True)
 		self.assertNotEqual(data["playSessionID"], before)
@@ -327,7 +327,7 @@ class TestPlayback(_Case):
 		return data
 
 	def test_a_trailer_is_converted(self):
-		for codec in ("av1", "vp9", "h264"):  # the picture of the last one is only handed through
+		for codec in ("av1", "vp9", None):  # Jellyfin does not know the last one yet
 			data = self.playExtra(Codec=codec)
 			self.assertEqual((data["playbackType"], self.asked["MediaSourceId"]), ("1", "srct"), codec)
 			self.assertIn("main.m3u8", data["playUrl"])
@@ -341,11 +341,13 @@ class TestPlayback(_Case):
 			self.assertEqual(self.server.asked(path)[-1]["query"]["Fields"], "MediaSources", path)
 		self.assertNotIn("MediaSourceId", self.library.getStreamUrl("m1", {}))
 
-	def test_a_large_trailer_stays_as_it_is(self):
-		for video in ({"Codec": "hevc"}, {"Width": 3840, "Height": 2160}):
+	def test_a_trailer_in_a_usual_format_stays_as_it_is(self):
+		for video in ({}, {"Codec": "hevc"}, {"Width": 3840, "Height": 2160}):
 			data = self.playExtra(**video)
 			self.assertEqual(data["playbackType"], "0", video)
 			self.assertIn("MediaSourceId=srct", data["playUrl"])
+		self.library.serverConfig_playbackType = "1"
+		self.assertEqual(self.playExtra()["playbackType"], "1")
 
 	def test_only_the_sound_is_converted(self):
 		self.settings.convertSound.value = True

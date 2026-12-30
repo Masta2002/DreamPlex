@@ -577,8 +577,8 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 				if library and library[0]:
 					from .DP_Player import DP_Player  # see startPlayer()
 					self.themeMusicIsRunning = False
-					# "1": the server converts a trailer, see openExtra()
-					self.session.open(DP_Player, library[0], 0, "Mixed", False, False, "1", isExtraData=(ratingKey, url))
+					# "0": openExtra() decides whether the server converts it
+					self.session.open(DP_Player, library[0], 0, "Mixed", False, False, "0", isExtraData=(ratingKey, url))
 				else:
 					printl(f"could not load the extra: {error}", self, "W")
 					self.session.open(MessageBox, _("No extras found ...\n\nPress exit to return."), MessageBox.TYPE_INFO)

@@ -112,17 +112,20 @@ class TestUniversalTranscoder(PlaybackTestCase):
 
 	def test_a_trailer_is_a_title_of_its_own(self):
 		self.mock.add_raw(self.M3U8_PATH, "application/vnd.apple.mpegurl", helpers.fixture("start.m3u8"))
-		for key, isFile in (("/library/parts/7/1/trailer.mp4", True), ("/services/iva/assets/7/video.mp4", False)):
-			self.mock.add_xml("/library/metadata/2002", f'<MediaContainer><Video ratingKey="2002" type="clip" title="Trailer" duration="133000"><Media videoCodec="av1"><Part key="{key}" /></Media></Video></MediaContainer>')
-			plex = self.newPlex(playbackType="1")
+		for key, codec, mode, kind in (("/library/parts/7/1/trailer.mp4", "av1", "0", "1"), ("/library/parts/7/1/trailer.mp4", "h264", "0", "0"),
+			("/services/iva/assets/7/video.mp4", "", "0", "0"), ("/services/iva/assets/7/video.mp4", "", "1", "1")):
+			isConverted = kind == "1"
+			self.mock.add_xml("/library/metadata/2002", f'<MediaContainer><Video ratingKey="2002" type="clip" title="Trailer" duration="133000"><Media videoCodec="{codec}"><Part key="{key}" /></Media></Video></MediaContainer>')
+			plex = self.newPlex(playbackType=mode)
 			self.playFirstPart(plex)
 			before = plex.g_playSessionID
 			url = f"http://{self.mock.address}{key}"
 			plex.openExtra("2002", url)
 			data = plex.playLibraryMedia("2002", url, isExtraData=True)
-			self.assertEqual((data["playbackType"], data["videoData"]["duration"], data["resumeStamp"], bool(data["sourceUrl"])), ("1", "133000", 0, isFile))
+			self.assertEqual((data["playbackType"], data["videoData"]["duration"], data["resumeStamp"], bool(data["sourceUrl"])), (kind, "133000", 0, isConverted and "parts" in key))
 			self.assertNotEqual(data["playSessionID"], before)
-			self.assertIn("2002", self.mock.requests_for(self.M3U8_PATH)[-1]["query"]["path"][0])
+			if isConverted:
+				self.assertIn("2002", self.mock.requests_for(self.M3U8_PATH)[-1]["query"]["path"][0])
 
 	def test_prefetch_request_is_authenticated_and_unsigned(self):
 		self.mock.add_raw(self.M3U8_PATH, "application/vnd.apple.mpegurl",
