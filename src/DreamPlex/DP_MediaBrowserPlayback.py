@@ -139,7 +139,8 @@ class MediaBrowserPlayback:
 		"""@return: address of the file as it is. The players of some receivers look at the ending"""
 		container = (source.get("Container") or "").split(",")[0]
 		ending = f".{ {'mpegts': 'ts', 'matroska': 'mkv', 'mov': 'mp4'}.get(container, container)}" if container.isalnum() else ""
-		return f"/{'Audio' if isTrack else 'Videos'}/{itemId}/stream{ending}?static=true&MediaSourceId={source.get('Id') or itemId}"
+		version = f"&MediaSourceId={source['Id']}" if source.get("Id") else ""  # Emby refuses one that it does not know
+		return f"/{'Audio' if isTrack else 'Videos'}/{itemId}/stream{ending}?static=true{version}"
 
 	def getVideoRange(self, source):
 		"""@return: "DV", "HDR10+", "HDR10", "HLG", or "" """
@@ -226,7 +227,7 @@ class MediaBrowserPlayback:
 		"""@return: list of (key, name for the choice, container, type, duration, ratingKey)"""
 		parts = []
 		for name in ("LocalTrailers", "SpecialFeatures"):
-			for item in self.read(self.doRequest(self.getUrl(self.getUserPath(f"/Items/{myId}/{name}"))), []):
+			for item in self.read(self.doRequest(self.getUrl(self.getUserPath(f"/Items/{myId}/{name}"), Fields="MediaSources")), []):  # else Emby leaves them out
 				kind = self.getNameOfExtra("trailer" if name == "LocalTrailers" else self.KIND_OF_EXTRA.get(item.get("ExtraType")))
 				label = f"{kind}: {item.get('Name') or ''}" if kind else item.get("Name") or ""
 				for source in item.get("MediaSources") or [{}]:
@@ -239,7 +240,7 @@ class MediaBrowserPlayback:
 		return self.getMediaOptionsToPlay(data["ratingKey"], self.g_currentServer, myType="Video", loadExtraData=True)[1]
 
 	def getThemeUrl(self, data):
-		answer = self.ask(f"/Items/{data['ratingKey']}/ThemeMedia", UserId=self.userId, InheritFromParent="true")
+		answer = self.ask(f"/Items/{data['ratingKey']}/ThemeMedia", UserId=self.userId, InheritFromParent="true", Fields="MediaSources")
 		song = next(iter((answer.get("ThemeSongsResult") or {}).get("Items") or []), None)
 		return self.appendTokenToUrl(self.getContentUrl(None, self.getStreamUrl(song["Id"], next(iter(song.get("MediaSources") or []), {}), isTrack=True))) if song else ""
 

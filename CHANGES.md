@@ -11,6 +11,7 @@ V 3.0.2
 * the settings show a preview of the skins: OK on "Used Skin"
 * all skins: nothing of the screen before shows through when a receiver does not draw the background
 * Emby: a title without a known length that could not be played is no longer marked as watched
+* Emby: trailers, extras and theme music of the server stayed black or silent, it was asked for a file that it does not know
 * Jellyfin and Emby: trailers and extras of the server are converted when the receiver does not know their format, they were always sent as they are
 * trailers and extras have their own length in the player, and a message when the server can not send them
 * another skin frees the pictures of the one before, the background could be missing after some changes

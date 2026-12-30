@@ -333,6 +333,14 @@ class TestPlayback(_Case):
 			self.assertIn("main.m3u8", data["playUrl"])
 			self.assertIn("stream.mp4?static=true", data["sourceUrl"])
 
+	def test_the_server_is_asked_for_the_files_of_extras(self):
+		self.playExtra()
+		self.server.get(self.path("/Items/f1/ThemeMedia"), {"ThemeSongsResult": {"Items": [{"Id": "m1", "MediaSources": [{"Id": "mediasource_m1", "Container": "mp3"}]}]}})
+		self.assertIn("/Audio/m1/stream.mp3?static=true&MediaSourceId=mediasource_m1", self.library.getThemeUrl({"ratingKey": "f1"}))
+		for path in (self.user("/Items/f1/LocalTrailers"), self.user("/Items/f1/SpecialFeatures"), self.path("/Items/f1/ThemeMedia")):
+			self.assertEqual(self.server.asked(path)[-1]["query"]["Fields"], "MediaSources", path)
+		self.assertNotIn("MediaSourceId", self.library.getStreamUrl("m1", {}))
+
 	def test_a_large_trailer_stays_as_it_is(self):
 		for video in ({"Codec": "hevc"}, {"Width": 3840, "Height": 2160}):
 			data = self.playExtra(**video)
