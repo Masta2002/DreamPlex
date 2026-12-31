@@ -59,7 +59,7 @@ WATCHED = "/:/scrobble"
 
 HANDLERS = (
 	"handleProgress", "getReport", "setMainFilm", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
-	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
+	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "endWinding", "stopWinding", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative", "isStreamInDoubt",
 )
 

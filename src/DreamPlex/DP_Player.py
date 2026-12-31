@@ -810,6 +810,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# ago - much longer ago in playback time after winding
 		self.getPlaybackPosition()
 
+		# paused at 2x or 4x the service forgets where it was, and the end of
+		# the pause started the title all over again, without sound
+		self.stopWinding()
+
 		# the report timer is NOT stopped: a paused playback goes on being
 		# reported, as paused, for as long as the pause lasts. The clock and
 		# the report of the pause itself follow the seek state this ends in,
@@ -893,6 +897,49 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.seekAction = 0
 			self.LastseekAction = False
 			self.doPause(False)
+
+	def stopWinding(self):
+		"""What PLAY does, also with the speeds of the player menu."""
+		self.endWinding()
+		if not self.seekstate[0] and (self.seekstate[1] or self.seekstate[2]):
+			self.setSeekState(self.SEEK_STATE_PLAY)
+
+	def DoSeekAction(self):
+		"""
+		One step of winding by jumps, only openATV calls it, on a repeating
+		timer. A jump over HTTP takes longer than its interval, and enigma2 makes
+		up for each tick it missed before it looks at the remote again: a key had
+		to wait for half a minute. So the next tick counts from the end of the jump.
+		"""
+		end = self.getEndOfWinding()
+		if end is not None:
+			self.endWinding()
+			self.doSeek(end)
+			self.setSeekState(self.SEEK_STATE_PLAY)
+		else:
+			super().DoSeekAction()
+			if self.activityTimer.isActive():  # not after a pause or the end of the title
+				self.activityTimer.start(int(config.seek.withjumps_repeat_ms.value), False)
+
+	def getEndOfWinding(self):
+		"""
+		One second before the end if the next jump goes further than that, enigma2
+		would jump on behind it for ever. Of a .ts file the player only guesses the
+		length: who is past that is not sent back.
+		"""
+		# up to that speed the service winds itself, or enigma2 jumps to targets and knows the end
+		if self.seekAction <= int(config.seek.withjumps_after_ff_speed.value) or getattr(self, "seekJumpSpeed", 0):
+			return None
+
+		position, length = self.getPlayPosition(), self.getPlayLength()
+		if position is None or length is None or position[0] or length[0] or length[1] < 2 * PTS:
+			return None
+
+		end, lastSecond = length[1] - PTS, (self.getMediaDuration() - 1) * PTS
+		if end <= position[1] < lastSecond:
+			end = lastSecond
+		jump = self.seekAction * int(config.seek.withjumps_forwards_ms.value) * PTS // 1000
+		return end if position[1] + jump >= end else None
 
 	def getTitle(self):
 		# applySkin asks for the title while the version-selection dialog is
