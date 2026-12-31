@@ -220,8 +220,12 @@ class MainFilm:
 			count -= len(part) // self.SECTOR
 		return data
 
-	def read(self, sector, count):
-		"""@param sector: of the film. @return: up to count sectors with the right times"""
+	def read(self, sector, count, behind=0):
+		"""
+		@param sector: of the film
+		@param behind: sectors, the times are those of a place that much later
+		@return: up to count sectors with the right times
+		"""
 		piece = self.pieces[bisect_right(self.starts, sector) - 1]
 		begin = sector - piece.start
 		count = min(count, piece.size - begin)
@@ -231,13 +235,14 @@ class MainFilm:
 		wanted = [x for x in numbers if x is not None]
 		disc = memoryview(self.readDisc(piece.first + wanted[0], len(wanted))) if wanted else None
 		data = bytearray(self.EMPTY * count)
+		shift = piece.shift + int(behind * self.CLOCK / self.rate)
 		for x, number in enumerate(numbers):
 			offset = x * self.SECTOR
 			if number is not None:
 				place = (number - wanted[0]) * self.SECTOR
 				data[offset:offset + self.SECTOR] = disc[place:place + self.SECTOR]
 			if data[offset:offset + 4] == self.PACK:
-				self.setTimes(data, offset, int((sector + x) * self.CLOCK / self.rate), piece.shift)
+				self.setTimes(data, offset, int((sector + x + behind) * self.CLOCK / self.rate), shift)
 		self.setShape(data)
 		return data
 
@@ -298,14 +303,18 @@ class FilmHandler(BaseHTTPRequestHandler):
 			return
 
 		wanted = match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range") or "")
-		start, end = 0, film.size - 1
+		offset = 0
+		if wanted and wanted[1]:
+			offset = self.server.getOffset(int(wanted[1]) // film.SECTOR)
+		size = film.size + offset * film.SECTOR
+		start, end = 0, size - 1
 		if wanted and wanted[1]:
 			start, end = int(wanted[1]), min(end, int(wanted[2] or end))
 		elif wanted and wanted[2]:
-			start = max(0, film.size - int(wanted[2]))
+			start = max(0, size - int(wanted[2]))
 		if start > end:
 			self.send_response(416)
-			self.send_header("Content-Range", f"bytes */{film.size}")
+			self.send_header("Content-Range", f"bytes */{size}")
 			self.send_header("Content-Length", "0")
 			self.end_headers()
 			return
@@ -315,16 +324,16 @@ class FilmHandler(BaseHTTPRequestHandler):
 		self.send_header("Accept-Ranges", "bytes")
 		self.send_header("Content-Length", str(end - start + 1))
 		if wanted:
-			self.send_header("Content-Range", f"bytes {start}-{end}/{film.size}")
+			self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
 		self.end_headers()
 		if withData:
-			self.sendSectors(film, start, end + 1)
+			self.sendSectors(film, start, end + 1, offset)
 
-	def sendSectors(self, film, start, end):
+	def sendSectors(self, film, start, end, offset):
 		try:
 			while start < end:
 				sector, skip = divmod(start, film.SECTOR)
-				data = film.read(sector, self.COUNT)[skip:skip + end - start]
+				data = film.read(sector - offset, self.COUNT, offset)[skip:skip + end - start]
 				self.wfile.write(data)
 				start += len(data)
 		except (BrokenPipeError, ConnectionResetError):  # the player jumps or is closed
@@ -337,6 +346,19 @@ class FilmHandler(BaseHTTPRequestHandler):
 		printl(f"{text % values} {self.headers.get('Range') or ''}" if hasattr(self, "headers") else text % values, self, "D")
 
 
+class FilmHttpServer(ThreadingHTTPServer):
+	daemon_threads = True
+	film = path = None
+	offset = 0  # sectors between the place that is asked for and the one that is sent
+	position = None  # seconds, where the next one that asks has to go on
+
+	def getOffset(self, sector):
+		position, self.position = self.position, None
+		if position is not None:
+			self.offset = sector - min(int(position * self.film.rate), self.film.size // self.film.SECTOR - 1)
+		return self.offset
+
+
 class FilmServer:
 	"""Gives a film to the player on this receiver, to nobody else."""
 
@@ -346,12 +368,24 @@ class FilmServer:
 	def start(self, film):
 		"""@return: address for the player"""
 		self.stop()
-		server = ThreadingHTTPServer(("127.0.0.1", 0), FilmHandler)
-		server.daemon_threads = True
+		server = FilmHttpServer(("127.0.0.1", 0), FilmHandler)
 		server.film, server.path = film, f"/{newPlaybackId()}.mpg"
 		self.server = server
 		Thread(target=server.serve_forever, name="DreamPlexFilm", daemon=True).start()
 		return f"http://127.0.0.1:{server.server_address[1]}{server.path}"
+
+	def onPause(self, position):
+		"""
+		For a pause enigma2 jumps to where it thinks the film is, after an earlier jump that is
+		wrong or even behind the end. It gets the right place, with the times it asked for.
+		"""
+		if self.server is not None:
+			self.server.position = position
+
+	def onJump(self):
+		"""What is asked for next is the right place."""
+		if self.server is not None:
+			self.server.position, self.server.offset = None, 0
 
 	def stop(self):
 		"""What a player still reads goes on until it hangs up."""

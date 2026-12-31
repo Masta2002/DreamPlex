@@ -203,8 +203,9 @@ class FilmPosition:
 	SETTLE = 4  # seconds until enigma2 counts again
 	TOLERANCE = 3
 
-	def __init__(self, clock):
+	def __init__(self, clock, server):
 		self.clock = clock
+		self.server = server  # of the film
 		self.shift = 0
 		self.checkAt = 0
 

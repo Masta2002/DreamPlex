@@ -22,7 +22,7 @@ class TestThePosition(unittest.TestCase):
 		self.addCleanup(patch.stop)
 		self.clock = PlaybackClock(lambda: self.now)
 		self.clock.start()
-		self.position = DP_PlayerExtras.FilmPosition(self.clock)
+		self.position = DP_PlayerExtras.FilmPosition(self.clock, None)
 
 	def jump(self, target):
 		self.clock.syncTo(target)

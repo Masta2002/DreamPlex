@@ -80,7 +80,6 @@ AUDIO_ATTEMPTS = 20
 # old place until then
 JUMP_SECONDS = 30
 JUMP_DISTANCE = 15
-PAUSE_JUMP_MS = 500  # enigma2 leaves out a jump that comes less than 200 ms after another
 
 # an "end of file" before this part of the title is a broken connection
 END_OF_TITLE = 0.85
@@ -152,7 +151,6 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	isLengthKnown = True  # to the server, of a DVD
 	timeFactor = 1  # length of this film: length that the server takes it for
 	filmPosition = None  # corrects what enigma2 says about it
-	pauseTimer = None
 	missingVideoSinkNotified = False
 	whatPoster = None
 	subtitleWatcher = None
@@ -794,9 +792,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.filmPosition = None
 		else:
 			if clock is None or self.filmPosition is None:
-				self.filmPosition = FilmPosition(self.playbackClock)
-			self.pauseTimer = eTimer()
-			self.pauseTimer.callback.append(self.correctPause)
+				from .DP_MainFilm import filmServer  # only for those who play a DVD
+				self.filmPosition = FilmPosition(self.playbackClock, filmServer)
 
 		# the timer only fires after its interval, so the server would not
 		# hear about this playback for another interval: report at once
@@ -841,9 +838,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			else:
 				self.playbackClock.resume()
 		if self.filmPosition is not None and paused != self.reportedPaused:
-			self.filmPosition.onJump()  # enigma2 makes one for each pause, to where it thinks the film is
-			if paused:
-				self.pauseTimer.start(PAUSE_JUMP_MS, True)
+			self.filmPosition.onJump()  # enigma2 makes one for each pause
 
 		if paused != self.reportedPaused:
 			self.reportedPaused = paused
@@ -886,10 +881,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		# clock and report: onSeekStateChanged(), called by setSeekState()
 
-	def correctPause(self):
-		"""Back to where the pause began."""
-		if self.filmPosition is not None and self.seekstate == self.SEEK_STATE_PAUSE and self.loading is None and not self.isOver:
-			super().doSeek(int(self.filmPosition.clock.getPosition() * PTS))
+	def setSeekState(self, state):
+		if self.filmPosition is not None and self.seekstate != state:
+			self.getPlaybackPosition()  # sets the clock
+			self.filmPosition.server.onPause(self.filmPosition.clock.getPosition() if state == self.SEEK_STATE_PAUSE else None)
+		return super().setSeekState(state)
 
 	def endWinding(self):
 		"""Winding by jumps turns the sound off until it ends."""
@@ -1132,7 +1128,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.tempPoster = None
 
 	def stopWatchers(self):
-		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer, self.streamTimer, self.pauseTimer):
+		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer, self.streamTimer):
 			if watcher is not None:
 				watcher.stop()
 
@@ -1339,6 +1335,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.playbackClock.syncTo(pts // PTS)
 			self.jumpEnd = monotonic() + JUMP_SECONDS
 			if self.filmPosition is not None:
+				self.filmPosition.server.onJump()
 				self.filmPosition.onJump()
 
 		super().doSeek(pts)

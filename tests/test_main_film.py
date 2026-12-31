@@ -207,6 +207,25 @@ class TestTheServerOfTheFilm(_Dvd):
 			self.assertEqual(error.exception.code, status)
 			error.exception.close()
 
+	def test_a_pause_goes_on_at_the_right_place(self):
+		rate, size = self.film.rate, len(self.data)
+		sectors = size // 2048
+		behind, place = sectors + 3, int(10 * rate)
+		self.server.onPause(10)
+		status, area, length, data = self.ask(f"bytes={behind * 2048 + 100}-")
+		self.assertEqual((status, length), (206, size - place * 2048 - 100))
+		self.assertEqual(data, b"".join(self.film.read(x, 1, behind - place) for x in range(place, sectors))[100:])
+		# the picture is that of the tenth second, its times are those of the place that was asked for
+		later = int((behind - place) * SECOND / rate)
+		moved = [x for x in (data[y - 100:y + 1948] for y in range(2048, len(data), 2048)) if x[14:18] == b"\0\0\1\xe0"]
+		real = [x for x in (self.data[y:y + 2048] for y in range((place + 1) * 2048, size, 2048)) if x[14:18] == b"\0\0\1\xe0"]
+		self.assertEqual([time(x[23:28]) for x in moved], [time(x[23:28]) + later for x in real])
+		self.assertTrue(moved)
+		# asked again after a broken connection it is still the same
+		self.assertEqual(self.ask(f"bytes={(behind + 1) * 2048}-")[3], data[1948:])
+		self.server.onJump()
+		self.assertEqual(self.ask("bytes=4096-")[3], self.data[4096:])
+
 	def test_only_the_last_one(self):
 		before = self.address
 		self.address = self.server.start(self.film)
