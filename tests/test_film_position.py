@@ -12,6 +12,7 @@ helpers.setup_environment()
 
 from DreamPlex import DP_PlayerExtras  # noqa: E402
 from DreamPlex.DPH_Common import PlaybackClock  # noqa: E402
+import test_session_reports as reports  # noqa: E402
 
 
 class TestThePosition(unittest.TestCase):
@@ -65,6 +66,21 @@ class TestThePosition(unittest.TestCase):
 		self.clock.pause()
 		self.now += 500
 		self.assertEqual(self.position.correct(9), 305)
+
+
+class TestThePlayer(reports.PlayerCase):
+	def testTheClockGoesOnHoweverOftenItIsAsked(self):
+		player = self.player
+		with mock.patch.object(DP_PlayerExtras, "monotonic", self.wall):
+			player.filmPosition = position = DP_PlayerExtras.FilmPosition(player.playbackClock, mock.Mock())
+			type(player).getPlayPosition = lambda player: (0, int(position.correct(7) * 90000))
+			position.onJump()
+			for x in range(30):
+				self.later(0.1)
+				player.getPlaybackPosition()
+			self.assertAlmostEqual(player.playbackClock.getPosition(), 603)
+			player.doSeek(700 * 90000)
+			position.server.onJump.assert_called_once_with()
 
 
 if __name__ == "__main__":

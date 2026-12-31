@@ -212,10 +212,14 @@ class FilmPosition:
 	def onJump(self):
 		self.checkAt = monotonic() + self.SETTLE
 
+	def isWaiting(self):
+		"""Whether only the clock knows the position."""
+		return self.clock.isPaused() or monotonic() < self.checkAt
+
 	def correct(self, seconds):
 		"""@param seconds: what enigma2 says. @return: what is right"""
 		own = self.clock.getPosition()
-		if self.clock.isPaused() or monotonic() < self.checkAt:
+		if self.isWaiting():
 			result = own
 		else:
 			if self.checkAt:

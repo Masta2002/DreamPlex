@@ -1309,7 +1309,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		position = self.getPlayPosition()
 		seconds = position[1] // PTS if position is not None and position[0] == 0 else 0
 
-		if seconds > 0 and not self.isJumping(seconds):
+		if self.filmPosition is not None and self.filmPosition.isWaiting():
+			result = self.playbackClock.tell()  # setting the clock to its own full second would stop it
+		elif seconds > 0 and not self.isJumping(seconds):
 			if self.playbackClock is not None:
 				self.playbackClock.syncTo(seconds)
 			result = seconds
