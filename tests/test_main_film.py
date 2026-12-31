@@ -227,6 +227,16 @@ class TestWhatTheServerHears(review.PlayerCase):
 		player.getReport("stopped", 2799, 5598)
 		self.assertEqual(reports, [("stopped", "s", "7", 933, 1866, "p", False)])
 
+	def test_a_length_that_the_server_does_not_know(self):
+		player, reports = self.player, []
+		player.videoData = {}
+		player.setMainFilm(types.SimpleNamespace(duration=900.0, chapters=[], languages={}))
+		player.server, player.id, player.playSessionID = "s", "7", "p"
+		player.plexInstance.getReport = lambda *args: reports.append((args[0], args[3], args[6]))
+		for state, position in (("playing", 300), ("stopped", 300), ("stopped", 900)):
+			player.getReport(state, position, 900)
+		self.assertEqual(reports, [("playing", 300, False), ("stopped", 300, True), ("stopped", 900, False)])
+
 	def test_others_as_they_are(self):
 		self.player.videoData = {"duration": 5000}
 		self.player.setMainFilm(None)

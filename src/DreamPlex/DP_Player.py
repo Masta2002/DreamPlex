@@ -147,6 +147,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	streamCheck = None  # of a title that comes from the server
 	streamTimer = None
 	mainFilm = None  # of a DVD that is read from its folder
+	isLengthKnown = True  # to the server, of a DVD
 	timeFactor = 1  # length of this film: length that the server takes it for
 	missingVideoSinkNotified = False
 	whatPoster = None
@@ -915,9 +916,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		A server takes the first part of a DVD for all of it. What it hears and what it
 		says is stretched to the real length, else a film was watched after a third of it.
 		"""
-		self.mainFilm, self.timeFactor = film, 1
+		self.mainFilm, self.timeFactor, self.isLengthKnown = film, 1, True
 		if film is not None:
 			atServer = int(self.videoData.get("duration") or 0)
+			self.isLengthKnown = atServer > 300000  # a title that short has no resume point at the servers
 			if atServer > 0:
 				self.timeFactor = film.duration * 1000 / atServer
 			ends = [*film.chapters[1:], int(film.duration)]
@@ -926,6 +928,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def getReport(self, state, position, duration, hasFailed=False):
 		library = self.plexInstance
+		if state == "stopped" and not self.isLengthKnown and position < duration * END_OF_TITLE:
+			hasFailed = True  # else Emby takes it for watched
 		position, duration = int(position / self.timeFactor), int(duration / self.timeFactor)
 		return library.getReport(state, self.server, self.id, position, duration, self.playSessionID, hasFailed)
 
