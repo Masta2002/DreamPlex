@@ -51,7 +51,12 @@ def picture(clock, pts, dts, shape=3, width=540):
 	return sector(clock, b"\0\0\1\xe0" + struct.pack(">H", len(packet)) + packet)
 
 
-def info(cells, seconds, shape=3, kinds=None, programs=(1, )):
+def clockOf(data):
+	x = int.from_bytes(data[4:9], "big")
+	return (x >> 35 & 7) << 30 | (x >> 19 & 0x7FFF) << 15 | x >> 3 & 0x7FFF
+
+
+def info(cells, seconds, shape=3, kinds=None, programs=(1, ), units=()):
 	"""@param cells: list of (first sector, start of the last unit, last sector)"""
 	data = bytearray(4096)
 	data[:12] = b"DVDVIDEO-VTS"
@@ -71,6 +76,9 @@ def info(cells, seconds, shape=3, kinds=None, programs=(1, )):
 	chain += bytes(programs)
 	table = struct.pack(">HHI", 1, 0, 15 + len(chain)) + b"\x81\0\0\0" + struct.pack(">I", 16) + chain
 	data[2048:2048 + len(table)] = table
+	if units:
+		data[0xE4:0xE8] = struct.pack(">I", 2)
+		data += struct.pack(f">I{len(units)}I", 4 * len(units) + 3, *units).ljust(2048, b"\0")
 	return bytes(data)
 
 
@@ -96,33 +104,59 @@ class TestTheFilm(_Dvd):
 
 	def test_the_longest_title(self):
 		film = self.getFilm()
-		self.assertEqual((film.duration, film.size, film.chapters, len(film.files)), (20, len(self.film), [0, 10], 2))
+		self.assertEqual((film.duration, film.chapters, len(film.files)), (20, [0, 10], 2))
 		self.assertEqual(MainFilm(f"{self.folder}/d/VIDEO_TS").size, film.size)
 
 	def test_languages_by_the_number_of_the_stream(self):
 		self.assertEqual(self.getFilm().languages, {0x81: "en", 0x80: "de", 0x82: ""})  # the last one is a comment
 
-	def test_the_times_go_on(self):
-		film, data = self.getFilm(), b""
+	def getSectors(self, film, count=3):
+		"""@return: all of the film, and the sectors that come from the disc"""
+		data = b""
 		while len(data) < film.size:
-			data += film.read(len(data) // 2048, 3)
+			data += film.read(len(data) // 2048, count)
 		self.assertEqual(len(data), film.size)
-		pictures = [data[x * 2048:] for x in (1, 3, 5, 7)]
+		sectors = [data[x:x + 2048] for x in range(0, len(data), 2048)]
+		return sectors, [x for x in sectors if x[14:18] != b"\0\0\1\xbe"]
+
+	def test_the_times_go_on(self):
+		film = self.getFilm()
+		sectors, fromDisc = self.getSectors(film)
+		self.assertEqual(len(fromDisc), 8)
+		pictures = fromDisc[1::2]
 		self.assertEqual([time(x[23:28]) for x in pictures], [SECOND + 7200, 10 * SECOND, 11 * SECOND + 7200, 20 * SECOND])
 		self.assertEqual([time(x[28:33]) for x in pictures], [SECOND, 10 * SECOND, 11 * SECOND, 20 * SECOND])
-		clocks = [film.getClock(data[x * 2048:]) for x in range(8)]
-		self.assertEqual(clocks, sorted(clocks))
-		self.assertTrue(all(data[x * 2048 + 4] >> 6 == 1 and data[x * 2048 + 9] & 1 for x in range(8)))
+		self.assertTrue(all(x[:4] == b"\0\0\1\xba" and x[4] >> 6 == 1 and x[9] & 1 for x in sectors))
+		self.assertEqual([clockOf(x) for x in sectors], [int(x * SECOND / film.rate) for x in range(len(sectors))])
+
+	def test_the_same_in_parts_of_any_size(self):
+		film = self.getFilm()
+		self.assertEqual(self.getSectors(film, 1), self.getSectors(film, 100))
+
+	def test_each_second_has_the_same_size(self):
+		"""Most of the disc is in the first second of twenty: a place in the middle is the middle of the film."""
+		units = [0, 40, *range(41, 59)]
+		disc = b"".join(navigation(0, x * SECOND, (x + 1) * SECOND) + b"".join(picture(0, x * SECOND, x * SECOND) for y in range(after - unit - 1)) for x, (unit, after) in enumerate(zip(units, units[1:] + [60])))
+		self.make("d/VIDEO_TS/VTS_01_0.IFO", b"")
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 58, 59)], 20, units=units))
+		self.make("d/VIDEO_TS/VTS_02_1.VOB", disc)
+		os.remove(f"{self.folder}/d/VIDEO_TS/VTS_02_2.VOB")
+		with mock.patch.object(MainFilm, "STEP", SECOND):
+			film = self.getFilm()
+		sectors, fromDisc = self.getSectors(film)
+		self.assertEqual((film.duration, len(film.pieces), len(fromDisc)), (20, 20, 60))
+		for place, data in enumerate(sectors):
+			if data[38:42] == b"\0\0\1\xbf":
+				self.assertAlmostEqual(struct.unpack(">I", data[0x39:0x3D])[0] / SECOND, 20 * place / len(sectors), delta=0.1)
 
 	def test_the_whole_picture_has_the_shape(self):
-		data = self.getFilm().read(1, 1)
-		self.assertEqual(data[:14 + 6 + 3], picture(0, 0, 0)[:4] + data[4:10] + picture(0, 0, 0)[10:23])
+		data = self.getSectors(self.getFilm())[1][1]
 		self.assertIn((720 << 18 | 1 << 17 | 576 << 3).to_bytes(4, "big"), data)
 		self.assertEqual(data[data.find(b"\0\0\1\xb3") + 7], 0x33)
 
 	def test_the_shape_of_the_ifo_counts(self):
 		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 2, 3), (4, 6, 7)], 20, shape=0))
-		data = self.getFilm().read(1, 1)
+		data = self.getSectors(self.getFilm())[1][1]
 		self.assertEqual(data[data.find(b"\0\0\1\xb3") + 7], 0x23)
 
 	def test_the_copy_of_a_damaged_ifo(self):
@@ -132,7 +166,7 @@ class TestTheFilm(_Dvd):
 
 	def test_only_the_first_angle(self):
 		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 2, 3), (4, 6, 7)], 20, kinds=(0x50, 0xD0)))
-		self.assertEqual(self.getFilm().size, 4 * 2048)
+		self.assertEqual(len(self.getSectors(self.getFilm())[1]), 4)
 
 	def test_what_can_not_be_played_like_this(self):
 		self.make("d/VIDEO_TS/VTS_01_0.IFO", b"")
@@ -151,7 +185,7 @@ class TestTheServerOfTheFilm(_Dvd):
 		self.addCleanup(self.server.stop)
 		self.film = self.getFilm()
 		self.address = self.server.start(self.film)
-		self.data = b"".join(self.film.read(x, 1) for x in range(8))
+		self.data = b"".join(self.film.read(x, 1) for x in range(self.film.size // 2048))
 
 	def ask(self, wanted=None, method="GET", address=None):
 		request = urllib.request.Request(address or self.address, headers={"Range": wanted} if wanted else {}, method=method)

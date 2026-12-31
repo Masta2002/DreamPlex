@@ -17,8 +17,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 """
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import namedtuple
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from os import listdir
 from os.path import getsize, isdir, join
@@ -28,7 +29,7 @@ from threading import Thread
 
 from .DPH_Common import newPlaybackId, printl2 as printl
 
-Cell = namedtuple("Cell", "first last start time shift floor")  # sectors on the disc, place in the film as sector and as time, what is added to its times, and the lowest value of its clock
+Piece = namedtuple("Piece", "start size first count shift")  # place and size in the film, place and size on the disc, all in sectors, and what is added to its times
 
 
 class MainFilm:
@@ -37,13 +38,21 @@ class MainFilm:
 	into several VOB files, its times start again in the middle, and it may have
 	a note for old televisions by which some receivers draw it too flat. The
 	sectors get the right times and the right shape while they are read.
+
+	The players find a time by its share of the bytes, but a DVD has more of them
+	for some scenes than for others. So each second of the film has the same number
+	of sectors here, empty ones where the disc has less.
 	"""
 	SECTOR = 2048
+	STEP = 5 * 90000  # how far apart the places are whose time is looked up
+	RATE = 800  # sectors in a second, more than a DVD may have
+	READERS = 8  # at the same time, a drive of the network takes a while for each
 	CLOCK = 90000
 	LEAD = 90000  # the clock of a DVD runs ahead of the picture, and nothing may be before 0
 	WRAP = 1 << 33
 	PACK, SEQUENCE, EXTENSION = b"\0\0\1\xba", b"\0\0\1\xb3", b"\0\0\1\xb5"
 	NAVIGATION = b"\0\0\1\xbf"
+	EMPTY = PACK + b"\x44\0\4\0\4\1\1\x89\xc3\xf8\0\0\1\xbe\x07\xec" + b"\xff" * 2028
 	SHAPES = {0: 2, 3: 3}  # number in the IFO: number in the picture, 4:3 and 16:9
 	TIMED = {0xBD, *range(0xC0, 0xF0)}  # kinds of packets with a time
 
@@ -60,7 +69,7 @@ class MainFilm:
 		if not titles:
 			raise ValueError("no title found")
 
-		self.duration, number, cells, self.shape, self.languages, programs = max(titles, key=lambda x: x[0])
+		self.duration, number, cells, self.shape, self.languages, programs, units = max(titles, key=lambda x: x[0])
 		self.files, begin = [], 0
 		for part in range(1, 10):
 			name = self.names.get(f"VTS_{number:02d}_{part}.VOB")
@@ -69,18 +78,18 @@ class MainFilm:
 			self.files.append((begin, name))
 			begin += getsize(name) // self.SECTOR
 		self.sectors = begin
-		self.cells = self.getCells([x[1:] for x in cells])
+		times = self.setPieces([x[1:] for x in cells], units)
 		numbers = [x[0] for x in cells]
-		self.chapters = [(self.cells[numbers.index(x)].time - self.LEAD) // self.CLOCK for x in programs if x in numbers]
-		self.starts = [x.start for x in self.cells]
-		self.size = (self.starts[-1] + self.cells[-1].last - self.cells[-1].first + 1) * self.SECTOR
-		printl(f"main film of {folder}: title set {number}, {len(self.files)} files, {len(self.cells)} parts, {self.duration:.0f} s, sound: {self.languages}", self, "I")
+		self.chapters = [times[numbers.index(x)] // self.CLOCK for x in programs if x in numbers]
+		self.starts = [x.start for x in self.pieces]
+		self.size = (self.starts[-1] + self.pieces[-1].size) * self.SECTOR
+		printl(f"main film of {folder}: title set {number}, {len(self.files)} files, {len(cells)} parts, {self.duration:.0f} s, {len(self.pieces)} places with a time, {self.rate:.0f} sectors in a second, sound: {self.languages}", self, "I")
 
 	def hasInfo(self, path):
 		return any(match(r"VTS_\d\d_0\.IFO$", x.upper()) for x in listdir(path))
 
 	def getTitles(self, number):
-		"""@return: list of (length in seconds, number of the title set, its cells, shape, languages of the sound, first cell of each chapter)"""
+		"""@return: list of (length in seconds, number of the title set, its cells, shape, languages of the sound, first cell of each chapter, where the units start)"""
 		info = b""
 		for ending in ("IFO", "BUP"):  # the second one is the copy of the first
 			name = self.names.get(f"VTS_{number:02d}_0.{ending}")
@@ -93,13 +102,20 @@ class MainFilm:
 		titles = []
 		shape = self.SHAPES.get(info[0x200] >> 2 & 3)
 		sounds = [info[0x204 + 8 * x:0x20C + 8 * x] for x in range(min(8, info[0x203]))]
+		units = self.getUnits(info)
 		table = unpack_from(">I", info, 0xCC)[0] * self.SECTOR
 		for x in range(unpack_from(">H", info, table)[0]):
 			chain = table + unpack_from(">I", info, table + 8 + 8 * x + 4)[0]
 			cells = self.readCells(info, chain)
 			if cells:
-				titles.append((self.getSeconds(info[chain + 4:chain + 8]), number, cells, shape, self.getLanguages(info, chain, sounds), self.getPrograms(info, chain)))
+				titles.append((self.getSeconds(info[chain + 4:chain + 8]), number, cells, shape, self.getLanguages(info, chain, sounds), self.getPrograms(info, chain), units))
 		return titles
+
+	def getUnits(self, info):
+		"""@return: the sectors where the units of about half a second start, [] if the disc has no list of them"""
+		table = unpack_from(">I", info, 0xE4)[0] * self.SECTOR
+		count = (unpack_from(">I", info, table)[0] - 3) // 4 if 0 < table < len(info) - 4 else 0
+		return list(unpack_from(f">{count}I", info, table + 4)) if 0 < count <= (len(info) - table - 4) // 4 else []
 
 	def getPrograms(self, info, chain):
 		offset = unpack_from(">H", info, chain + 0xE6)[0]
@@ -135,22 +151,51 @@ class MainFilm:
 		hours, minutes, seconds, pictures = (10 * (x >> 4) + (x & 15) for x in (*value[:3], value[3] & 0x3F))
 		return 3600 * hours + 60 * minutes + seconds + pictures / (30 if value[3] >> 6 == 3 else 25)
 
-	def getCells(self, found):
-		cells, place, time, floor = [], 0, self.LEAD, 0
-		for first, unit, last, seconds in found:
+	def setPieces(self, cells, units):
+		"""@param cells: list of (first sector, start of the last unit, last sector, seconds). @return: when each of them starts"""
+		for first, unit, last, x in cells:
 			if not first <= unit <= last < self.sectors:
 				raise ValueError("a part of the film is missing")
-			begin, end = self.getTimes(first)[0], self.getTimes(unit)[1]
+		with ThreadPoolExecutor(self.READERS) as readers:
+			ends = list(readers.map(lambda x: (self.getTimes(x[0])[0], self.getTimes(x[1])[1]), cells))
+			wanted = [self.getPlaces(cell, begin, end, units) for cell, (begin, end) in zip(cells, ends)]
+			found = [list(readers.map(self.getTimeOfUnit, x)) for x in wanted]
+
+		starts, places, time = [], [], 0  # places: (sector, sectors, time, what is added to the times)
+		for (first, unit, last, seconds), (begin, end), sectors, dues in zip(cells, ends, wanted, found):
 			length = end - begin
 			if not 0 < length < 2 * self.CLOCK * (seconds + 1):
 				length = int(seconds * self.CLOCK)
-			shift = time - begin
-			cells.append(Cell(first, last, place, time, shift, floor))
-			floor = max(floor, self.getClock(self.readDisc(last, 1)) + shift)
-			place += last - first + 1
+			marks = [(first, 0)]
+			for sector, due in zip(sectors, dues):
+				if due is not None and marks[-1][1] < due - begin < length:
+					marks.append((sector, due - begin))
+			for (sector, due), after in zip(marks, [x[0] for x in marks[1:]] + [last + 1]):
+				places.append((sector, after - sector, time + due, self.LEAD + time - begin))
+			starts.append(time)
 			time += length
-		self.duration = (time - self.LEAD) / self.CLOCK
-		return cells
+		self.duration = time / self.CLOCK
+
+		lengths = [after - x[2] for x, after in zip(places, [x[2] for x in places[1:]] + [time])]
+		self.rate = min(self.RATE, max(x[1] * self.CLOCK / length for x, length in zip(places, lengths) if length > 0) + 1)
+		self.pieces, start = [], 0
+		for (sector, count, due, shift), length in zip(places, lengths):
+			size = max(count, int((due + length) * self.rate / self.CLOCK) - start)
+			self.pieces.append(Piece(start, size, sector, count, shift))
+			start += size
+		return starts
+
+	def getPlaces(self, cell, begin, end, units):
+		"""@return: some of the units inside a cell, about one for each step"""
+		inside = units[bisect_right(units, cell[0]):bisect_left(units, cell[2])]
+		count = max(0, end - begin) // self.STEP
+		return inside[::max(1, len(inside) // count)] if count else []
+
+	def getTimeOfUnit(self, sector):
+		try:
+			return self.getTimes(sector)[0]
+		except (OSError, ValueError):  # the parts around it are enough
+			return None
 
 	def getTimes(self, sector):
 		"""@return: when the first picture of a unit is due, and when the last one is over"""
@@ -158,11 +203,6 @@ class MainFilm:
 		if data[:4] != self.PACK or data[0x26:0x2A] != self.NAVIGATION:
 			raise ValueError("a part does not start where it should")
 		return unpack_from(">II", data, 0x39)
-
-	def getClock(self, data):
-		"""@return: the clock in the head of a sector"""
-		x = int.from_bytes(data[4:9], "big")
-		return (x >> 35 & 7) << 30 | (x >> 19 & 0x7FFF) << 15 | x >> 3 & 0x7FFF
 
 	def readDisc(self, sector, count):
 		"""@return: sectors, also over the end of a file"""
@@ -182,19 +222,28 @@ class MainFilm:
 
 	def read(self, sector, count):
 		"""@param sector: of the film. @return: up to count sectors with the right times"""
-		cell = self.cells[bisect_right(self.starts, sector) - 1]
-		place = cell.first + sector - cell.start
-		data = bytearray(self.readDisc(place, min(count, cell.last - place + 1)))
-		for offset in range(0, len(data), self.SECTOR):
+		piece = self.pieces[bisect_right(self.starts, sector) - 1]
+		begin = sector - piece.start
+		count = min(count, piece.size - begin)
+		# the sectors of the disc are spread evenly over the piece
+		numbers = [(x * piece.count + piece.size - 1) // piece.size for x in range(begin, begin + count)]
+		numbers = [y if y < piece.count and y * piece.size // piece.count == x else None for x, y in enumerate(numbers, begin)]
+		wanted = [x for x in numbers if x is not None]
+		disc = memoryview(self.readDisc(piece.first + wanted[0], len(wanted))) if wanted else None
+		data = bytearray(self.EMPTY * count)
+		for x, number in enumerate(numbers):
+			offset = x * self.SECTOR
+			if number is not None:
+				place = (number - wanted[0]) * self.SECTOR
+				data[offset:offset + self.SECTOR] = disc[place:place + self.SECTOR]
 			if data[offset:offset + 4] == self.PACK:
-				self.setTimes(data, offset, cell)
+				self.setTimes(data, offset, int((sector + x) * self.CLOCK / self.rate), piece.shift)
 		self.setShape(data)
 		return data
 
-	def setTimes(self, data, offset, cell):
-		head = int.from_bytes(data[offset + 4:offset + 10], "big")
-		clock = max(self.getClock(data[offset:offset + 10]) + cell.shift, cell.floor) % self.WRAP
-		head = head & 0x3FF | 1 << 46 | (clock >> 30) << 43 | 1 << 42 | (clock >> 15 & 0x7FFF) << 27 | 1 << 26 | (clock & 0x7FFF) << 11 | 1 << 10
+	def setTimes(self, data, offset, clock, shift):
+		head = int.from_bytes(data[offset + 4:offset + 10], "big") & 1023
+		head |= 1 << 46 | (clock >> 30 & 7) << 43 | 1 << 42 | (clock >> 15 & 0x7FFF) << 27 | 1 << 26 | (clock & 0x7FFF) << 11 | 1 << 10
 		data[offset + 4:offset + 10] = head.to_bytes(6, "big")
 
 		end = offset + self.SECTOR
@@ -204,7 +253,7 @@ class MainFilm:
 				for x in range(data[offset + 7] >> 6 and (data[offset + 7] >> 6) - 1):  # when to show it, and when to decode it
 					place = offset + 9 + 5 * x
 					value = int.from_bytes(data[place:place + 5], "big")
-					time = ((value >> 33 & 7) << 30 | (value >> 17 & 0x7FFF) << 15 | value >> 1 & 0x7FFF) + cell.shift
+					time = ((value >> 33 & 7) << 30 | (value >> 17 & 0x7FFF) << 15 | value >> 1 & 0x7FFF) + shift
 					time %= self.WRAP
 					value = value >> 36 << 36 | (time >> 30) << 33 | 1 << 32 | (time >> 15 & 0x7FFF) << 17 | 1 << 16 | (time & 0x7FFF) << 1 | 1
 					data[place:place + 5] = value.to_bytes(5, "big")
