@@ -288,7 +288,7 @@ class TestWhatTheServerHears(review.PlayerCase):
 		player.plexInstance.getReport = lambda *args: reports.append((args[0], args[3], args[6]))
 		for state, position in (("playing", 300), ("stopped", 300), ("stopped", 900)):
 			player.getReport(state, position, 900)
-		self.assertEqual(reports, [("playing", 300, False), ("stopped", 300, True), ("stopped", 900, False)])
+		self.assertEqual(reports, [("playing", 0, False), ("stopped", 0, True), ("stopped", 900, False)])
 
 	def test_others_as_they_are(self):
 		self.player.videoData = {"duration": 5000}

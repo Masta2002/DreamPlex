@@ -946,8 +946,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def getReport(self, state, position, duration, hasFailed=False):
 		library = self.plexInstance
-		if state == "stopped" and not self.isLengthKnown and position < duration * END_OF_TITLE:
-			hasFailed = True  # else Emby takes it for watched
+		if not self.isLengthKnown and position < duration * END_OF_TITLE:
+			position = 0  # Jellyfin takes a short title for watched at the first position
+			hasFailed = hasFailed or state == "stopped"  # Emby at the end of the playback
 		position, duration = int(position / self.timeFactor), int(duration / self.timeFactor)
 		return library.getReport(state, self.server, self.id, position, duration, self.playSessionID, hasFailed)
 
