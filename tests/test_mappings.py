@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """The network drives: which file of the server is which one on the receiver."""
 import os
+import posixpath
 import shutil
 import tempfile
 import types
 import unittest
 
 from unicodedata import normalize
+from unittest import mock
 
 try:
 	from tests import helpers
@@ -139,6 +141,26 @@ class TestTheHelper(unittest.TestCase):
 		self.assertEqual(reduce("/volume1/video/Films/A/a.mkv", "/media/net/nas/Films/A/a.mkv"), ("/volume1/video/", "/media/net/nas/"))
 		self.assertEqual(reduce("D:\\Films\\A\\a.mkv", "/media/net/nas/Films/A/a.mkv"), ("D:\\", "/media/net/nas/"))
 		self.assertEqual(reduce("/films/a.mkv", "/films/a.mkv"), ("/", "/"))
+
+	def test_the_title_of_a_disc(self):
+		"""A server names the folder of the title, the one inside or a file of it."""
+		for path in ("/nfs/usb1/DVD/Film (2007)", "/nfs/usb1/DVD/Film (2007)/", "/nfs/usb1/DVD/Film (2007)/VIDEO_TS", "/nfs/usb1/DVD/Film (2007)/video_ts/VTS_01_1.VOB", "/nfs/usb1/DVD/Film (2007)/BDMV/index.bdmv"):
+			self.assertEqual(view.discs.getTitlePath(path), "/nfs/usb1/DVD/Film (2007)", path)
+		self.assertEqual(view.discs.getTitlePath("D:\\DVD\\Film\\VIDEO_TS\\VTS_01_1.VOB"), "D:\\DVD\\Film")
+		self.assertEqual(view.discs.getTitlePath("/nfs/Film.mkv"), "/nfs/Film.mkv")
+
+	def test_the_folder_of_a_disc_is_found(self):
+		tree = {
+			"/media/autofs": [("/media/autofs", ["one", "two"], []), ("/media/autofs/one", ["Film (2007)"], []), ("/media/autofs/one/Film (2007)", [], ["poster.jpg"]),
+				("/media/autofs/two/DVD", ["Film (2007)"], ["a.mkv"])]
+		}
+		isDisc = lambda path: path == "/media/autofs/two/DVD/Film (2007)"
+		with mock.patch.object(view, "walk", lambda folder: tree.get(folder, [])), mock.patch.object(view, "join", posixpath.join), mock.patch.object(view.discs, "getDisc", isDisc):
+			search = lambda name: view.DP_View.searchForLocalFile(None, name)
+			self.assertEqual(search("Film (2007)"), "/media/autofs/two/DVD/Film (2007)")
+			self.assertEqual(search("a.mkv"), "/media/autofs/two/DVD/a.mkv")
+			self.assertIsNone(search("DVD"))
+		self.assertEqual(view.DP_View.reduceMappings(None, "/home/nfs/usbshare1/DVD/Film (2007)", "/media/autofs/two/DVD/Film (2007)"), ("/home/nfs/usbshare1/", "/media/autofs/two/"))
 
 	def test_cancel_takes_no_folder(self):
 		screen = types.SimpleNamespace(myType="media", close=lambda *answer: self.assertEqual(answer, (None, "media")))

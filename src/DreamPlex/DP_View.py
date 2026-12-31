@@ -44,6 +44,7 @@ from Tools.TextBoundary import getTextBoundarySize
 from . import _
 from .DP_CleanUp import StoredFiles
 from .DP_Config import defaultSkinsFolderPath
+from .DP_Disc import discs
 from .DP_Display import ShowsOnDisplay
 from .DP_KeyStrip import ShowsKeys
 from .DP_MediaFacts import mediaFacts
@@ -798,9 +799,10 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 			self.session.open(MessageBox, _("Please choose a title with a file first."), MessageBox.TYPE_INFO)
 			return
 		self.searching = True
-		fileName = remotePath.replace("\\", "/").split("/")[-1]
+		remotePath = discs.getTitlePath(remotePath)
+		name = remotePath.replace("\\", "/").split("/")[-1]
 		self.startBusy()
-		runInThread(lambda: self.searchForLocalFile(fileName), lambda localPath, error: self.onLocalFileSearched(remotePath, localPath), screen=self)
+		runInThread(lambda: self.searchForLocalFile(name), lambda localPath, error: self.onLocalFileSearched(remotePath, localPath), screen=self)
 
 	def onLocalFileSearched(self, remotePath, localPath):
 		from .DP_Mappings import DPS_MappingsEntryList
@@ -841,11 +843,12 @@ class DP_View(ShowsServerName, ShowsKeys, ShowsOnDisplay, DPH_Screen, DPH_Screen
 			localParts.pop()
 		return separator.join(remoteParts) + separator, "/".join(localParts) + "/"
 
-	def searchForLocalFile(self, fileName):
+	def searchForLocalFile(self, name):
+		"""@param name: of a file, or of the folder of a disc"""
 		for folder in ("/media/net", "/media/autofs", "/media/hdd", "/media", "/mnt"):
 			for root, dirs, files in walk(folder):
-				if fileName in files:
-					return join(root, fileName)
+				if name in files or name in dirs and discs.getDisc(join(root, name)):
+					return join(root, name)
 				if root == "/media":  # these were first
 					dirs[:] = [x for x in dirs if x not in ("net", "autofs", "hdd")]
 		return None

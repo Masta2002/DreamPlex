@@ -54,6 +54,13 @@ class Discs:
 			kind = self.FOLDERS.get(name.upper())
 		return kind
 
+	def getTitlePath(self, path):
+		"""@param path: as the server has it. @return: of a disc the folder with the name of the title, the servers name the one inside or a file of it, too"""
+		separator = "\\" if "\\" in path else "/"
+		parts = path.rstrip(separator).split(separator)
+		inside = next((x for x, part in enumerate(parts) if x and part.upper() in self.FOLDERS), None)
+		return separator.join(parts[:inside])
+
 	def getDisc(self, path):
 		"""Reads from the mounts of the network, so not on the main loop. @return: (kind, path for the player) or None"""
 		path = path.rstrip("/")
