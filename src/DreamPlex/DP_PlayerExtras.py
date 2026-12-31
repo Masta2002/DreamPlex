@@ -193,6 +193,39 @@ class WholePicture:
 		self.before = {}
 
 
+class FilmPosition:
+	"""
+	Where the main film of a DVD is. After a jump the sound output of enigma2 counts on from a wrong
+	position, by as much as had been read ahead, or by the way of the jump. The jump itself ends
+	at the right place, so the clock of the player tells by how much.
+	"""
+
+	SETTLE = 4  # seconds until enigma2 counts again
+	TOLERANCE = 3
+
+	def __init__(self, clock):
+		self.clock = clock
+		self.shift = 0
+		self.checkAt = 0
+
+	def onJump(self):
+		self.checkAt = monotonic() + self.SETTLE
+
+	def correct(self, seconds):
+		"""@param seconds: what enigma2 says. @return: what is right"""
+		own = self.clock.getPosition()
+		if self.clock.isPaused() or monotonic() < self.checkAt:
+			result = own
+		else:
+			if self.checkAt:
+				self.checkAt = 0
+				self.shift = own - seconds
+				if abs(self.shift) < self.TOLERANCE:
+					self.shift = 0
+			result = max(0, seconds + self.shift)
+		return result
+
+
 class PlaybackTime(Source):
 	"""
 	Stands in for session.CurrentService in front of the converter

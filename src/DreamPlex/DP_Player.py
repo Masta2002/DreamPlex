@@ -51,7 +51,7 @@ from Tools.Directories import fileExists
 from . import _
 from .DP_Disc import discs
 from .DP_Display import displayLayout, DPS_DisplayPlayer
-from .DP_PlayerExtras import PlaybackTime, PlayerExtras, StreamCheck
+from .DP_PlayerExtras import FilmPosition, PlaybackTime, PlayerExtras, StreamCheck
 from .DP_Players import players
 from .DP_Theme import PlaysThemes
 from .DPH_Common import buildMediaChoiceName, downloadToFile, fireAndForget, getMilliseconds, getSizedUrl, isMissingVideoSinkError, pictureFit, PlaybackClock, printl2 as printl, runInThread, sessionReports
@@ -80,6 +80,7 @@ AUDIO_ATTEMPTS = 20
 # old place until then
 JUMP_SECONDS = 30
 JUMP_DISTANCE = 15
+PAUSE_JUMP_MS = 500  # enigma2 leaves out a jump that comes less than 200 ms after another
 
 # an "end of file" before this part of the title is a broken connection
 END_OF_TITLE = 0.85
@@ -117,6 +118,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	resume = False
 	resumeStamp = 0
 	server = None
+	DISPLAY_POSTERS = "/tmp/dreamplex.jpg", "/tmp/.cover"  # LCD4linux looks for the second one without being told
 	INSIDE = 2, 3  # kinds of subtitles in a file: text and pictures (PGS), with their place in it as the number
 
 	media_id = None
@@ -149,6 +151,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	mainFilm = None  # of a DVD that is read from its folder
 	isLengthKnown = True  # to the server, of a DVD
 	timeFactor = 1  # length of this film: length that the server takes it for
+	filmPosition = None  # corrects what enigma2 says about it
+	pauseTimer = None
 	missingVideoSinkNotified = False
 	whatPoster = None
 	subtitleWatcher = None
@@ -314,6 +318,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		# the title went on while the library was open, so its clock does too
 		clock = playerData[index].pop("playbackClock", None)
+		self.filmPosition = playerData[index].pop("filmPosition", None)
 
 		self.renderPoster()
 
@@ -785,6 +790,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			# reported ahead by the resume point and started too late next time
 			self.playbackClock.start(int(self.resumeStamp) if self.resume and self.resumeStamp else 0)
 
+		if self.mainFilm is None or self.ENIGMA_SERVICE_ID in players.PROGRAMS:
+			self.filmPosition = None
+		else:
+			if clock is None or self.filmPosition is None:
+				self.filmPosition = FilmPosition(self.playbackClock)
+			self.pauseTimer = eTimer()
+			self.pauseTimer.callback.append(self.correctPause)
+
 		# the timer only fires after its interval, so the server would not
 		# hear about this playback for another interval: report at once
 		self.updateTimeline()
@@ -827,6 +840,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				self.playbackClock.pause()
 			else:
 				self.playbackClock.resume()
+		if self.filmPosition is not None and paused != self.reportedPaused:
+			self.filmPosition.onJump()  # enigma2 makes one for each pause, to where it thinks the film is
+			if paused:
+				self.pauseTimer.start(PAUSE_JUMP_MS, True)
 
 		if paused != self.reportedPaused:
 			self.reportedPaused = paused
@@ -868,6 +885,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# clock and report: onSeekStateChanged(), called by setSeekState()
 
 		# clock and report: onSeekStateChanged(), called by setSeekState()
+
+	def correctPause(self):
+		"""Back to where the pause began."""
+		if self.filmPosition is not None and self.seekstate == self.SEEK_STATE_PAUSE and self.loading is None and not self.isOver:
+			super().doSeek(int(self.filmPosition.clock.getPosition() * PTS))
 
 	def endWinding(self):
 		"""Winding by jumps turns the sound off until it ends."""
@@ -1082,7 +1104,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def exitFunction(self):
 		mode = config.plugins.dreamplex.exitFunction.value
 		if mode == "2" and self.loading is None and self.currentIndex in self.playerData:
-			self.playerData[self.currentIndex]["playbackClock"] = self.playbackClock
+			self.playerData[self.currentIndex].update({"playbackClock": self.playbackClock, "filmPosition": self.filmPosition})
 			self.tempPoster = None  # the title goes on, and so does its cover on the display
 			self.close((True, (self.playerData, self.ptr, self.id, self.currentIndex)))
 
@@ -1103,12 +1125,14 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				self.session.deleteDialog(dialog)
 
 	def removeTempPoster(self):
-		if self.tempPoster is not None and fileExists(self.tempPoster):
-			remove(self.tempPoster)
+		if self.tempPoster is not None:
+			for name in self.DISPLAY_POSTERS:
+				if fileExists(name):
+					remove(name)
 		self.tempPoster = None
 
 	def stopWatchers(self):
-		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer, self.streamTimer):
+		for watcher in (self.seekwatcherThread, self.subtitleWatcher, self.audioWatcher, self.timelineWatcher, self.transcoderHeartbeat, self.skipTimer, self.streamTimer, self.pauseTimer):
 			if watcher is not None:
 				watcher.stop()
 
@@ -1314,10 +1338,18 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		if self.playbackClock is not None and pts is not None and pts >= 0 and self.getSeek() is not None:
 			self.playbackClock.syncTo(pts // PTS)
 			self.jumpEnd = monotonic() + JUMP_SECONDS
+			if self.filmPosition is not None:
+				self.filmPosition.onJump()
 
 		super().doSeek(pts)
 
 	def doSeekRelative(self, pts):
+		if self.filmPosition is not None and pts:  # enigma2 would start from the position that it takes for the right one
+			self.skipTo(max(0, self.filmPosition.clock.getPosition() + pts / PTS))
+			if config.usage.show_infobar_on_skip.value:
+				self.showAfterSeek()
+			return
+
 		seek = self.getSeek()
 		# enigma2 turns it down too as long as the length is not known
 		if self.playbackClock is not None and pts is not None and seek is not None and seek.getLength()[1] >= 1:
@@ -1483,9 +1515,13 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def getPlayPosition(self):
 		try:
-			return self.seek.getPlayPosition()
+			position = self.seek.getPlayPosition()
 		except Exception:
 			return None
+
+		if self.filmPosition is not None and position[0] == 0:
+			position = 0, int(self.filmPosition.correct(position[1] / PTS) * PTS)
+		return position
 
 	def buildPosterData(self):
 		# an episode shows the cover of its season, the picture of the episode
@@ -1511,9 +1547,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 				downloadToFile(getSizedUrl(url, self.width, self.height), self.whatPoster, self.plexInstance.get_hTokenForServer(data["server"]), self.onPosterLoaded, self)
 
 	def preparePosterForExternalUsage(self):
-		self.tempPoster = "/tmp/dreamplex.jpg"  # for programs that show it on a display
-
-		try:
-			copy2(self.whatPoster, self.tempPoster)
-		except Exception as e:
-			printl(f"error copy poster from '{self.whatPoster}' to '{self.tempPoster}' / '{e}'", self, "D")
+		self.tempPoster = self.whatPoster
+		for name in self.DISPLAY_POSTERS:
+			try:
+				copy2(self.whatPoster, name)
+			except OSError as e:
+				printl(f"no poster for the display: {e}", self, "W")
