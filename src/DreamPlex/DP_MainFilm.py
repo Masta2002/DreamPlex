@@ -44,7 +44,8 @@ class MainFilm:
 	of sectors here, empty ones where the disc has less.
 	"""
 	SECTOR = 2048
-	STEP = 5 * 90000  # how far apart the places are whose time is looked up
+	STEP = 15 * 90000  # how far apart the places are whose time is looked up, each takes a while on a drive of the network
+	MAP_STEP = 5  # seconds, the same for the times in the IFO, they cost nothing
 	RATE = 800  # sectors in a second, more than a DVD may have
 	READERS = 8  # at the same time, a drive of the network takes a while for each
 	CLOCK = 90000
@@ -69,7 +70,7 @@ class MainFilm:
 		if not titles:
 			raise ValueError("no title found")
 
-		self.duration, number, cells, self.shape, self.languages, programs, units = max(titles, key=lambda x: x[0])
+		self.duration, number, cells, self.shape, self.languages, programs, units, known = max(titles, key=lambda x: x[0])
 		self.files, begin = [], 0
 		for part in range(1, 10):
 			name = self.names.get(f"VTS_{number:02d}_{part}.VOB")
@@ -78,18 +79,18 @@ class MainFilm:
 			self.files.append((begin, name))
 			begin += getsize(name) // self.SECTOR
 		self.sectors = begin
-		times = self.setPieces([x[1:] for x in cells], units)
+		times = self.setPieces([x[1:] for x in cells], units, known)
 		numbers = [x[0] for x in cells]
 		self.chapters = [times[numbers.index(x)] // self.CLOCK for x in programs if x in numbers]
 		self.starts = [x.start for x in self.pieces]
 		self.size = (self.starts[-1] + self.pieces[-1].size) * self.SECTOR
-		printl(f"main film of {folder}: title set {number}, {len(self.files)} files, {len(cells)} parts, {self.duration:.0f} s, {len(self.pieces)} places with a time, {self.rate:.0f} sectors in a second, sound: {self.languages}", self, "I")
+		printl(f"main film of {folder}: title set {number}, {len(self.files)} files, {len(cells)} parts, {self.duration:.0f} s, {len(self.pieces)} places with a time{' of the IFO' if known else ''}, {self.rate:.0f} sectors in a second, sound: {self.languages}", self, "I")
 
 	def hasInfo(self, path):
 		return any(match(r"VTS_\d\d_0\.IFO$", x.upper()) for x in listdir(path))
 
 	def getTitles(self, number):
-		"""@return: list of (length in seconds, number of the title set, its cells, shape, languages of the sound, first cell of each chapter, where the units start)"""
+		"""@return: list of (length in seconds, number of the title set, its cells, shape, languages of the sound, first cell of each chapter, where the units start, known times of each cell)"""
 		info = b""
 		for ending in ("IFO", "BUP"):  # the second one is the copy of the first
 			name = self.names.get(f"VTS_{number:02d}_0.{ending}")
@@ -108,7 +109,7 @@ class MainFilm:
 			chain = table + unpack_from(">I", info, table + 8 + 8 * x + 4)[0]
 			cells = self.readCells(info, chain)
 			if cells:
-				titles.append((self.getSeconds(info[chain + 4:chain + 8]), number, cells, shape, self.getLanguages(info, chain, sounds), self.getPrograms(info, chain), units))
+				titles.append((self.getSeconds(info[chain + 4:chain + 8]), number, cells, shape, self.getLanguages(info, chain, sounds), self.getPrograms(info, chain), units, self.getKnownTimes(info, x, cells)))
 		return titles
 
 	def getUnits(self, info):
@@ -116,6 +117,28 @@ class MainFilm:
 		table = unpack_from(">I", info, 0xE4)[0] * self.SECTOR
 		count = (unpack_from(">I", info, table)[0] - 3) // 4 if 0 < table < len(info) - 4 else 0
 		return list(unpack_from(f">{count}I", info, table + 4)) if 0 < count <= (len(info) - table - 4) // 4 else []
+
+	def getKnownTimes(self, info, title, cells):
+		"""@return: for each cell a list of (sector, seconds after its start), [] if the disc has no list of times or one that does not fit"""
+		table = unpack_from(">I", info, 0xD4)[0] * self.SECTOR
+		try:
+			if not table or title >= unpack_from(">H", info, table)[0]:
+				return []
+			table += unpack_from(">I", info, table + 8 + 4 * title)[0]
+			step, count = unpack_from(">BxH", info, table)
+			sectors = [x & 0x7FFFFFFF for x in unpack_from(f">{count}I", info, table + 4)]
+		except StructError:
+			return []
+
+		known, begin, fitting = [], 0, 0
+		for x, first, unit, last, seconds in cells:
+			# the unit that is shown at this time, so it starts a little earlier
+			inside = [(sector, x * step - 0.5 - begin) for x, sector in enumerate(sectors, 1) if first <= sector <= last]
+			inside = [x for x in inside if -step - 1 <= x[1] <= seconds + step + 1]
+			fitting += len(inside)
+			known.append([x for x in inside[::max(1, self.MAP_STEP // max(1, step))] if x[0] <= unit])
+			begin += seconds
+		return known if step and fitting >= 0.9 * count and fitting * step >= 0.9 * begin - step else []
 
 	def getPrograms(self, info, chain):
 		offset = unpack_from(">H", info, chain + 0xE6)[0]
@@ -151,15 +174,23 @@ class MainFilm:
 		hours, minutes, seconds, pictures = (10 * (x >> 4) + (x & 15) for x in (*value[:3], value[3] & 0x3F))
 		return 3600 * hours + 60 * minutes + seconds + pictures / (30 if value[3] >> 6 == 3 else 25)
 
-	def setPieces(self, cells, units):
-		"""@param cells: list of (first sector, start of the last unit, last sector, seconds). @return: when each of them starts"""
+	def setPieces(self, cells, units, known):
+		"""
+		@param cells: list of (first sector, start of the last unit, last sector, seconds)
+		@param known: see getKnownTimes()
+		@return: when each of them starts
+		"""
 		for first, unit, last, x in cells:
 			if not first <= unit <= last < self.sectors:
 				raise ValueError("a part of the film is missing")
 		with ThreadPoolExecutor(self.READERS) as readers:
 			ends = list(readers.map(lambda x: (self.getTimes(x[0])[0], self.getTimes(x[1])[1]), cells))
-			wanted = [self.getPlaces(cell, begin, end, units) for cell, (begin, end) in zip(cells, ends)]
-			found = [list(readers.map(self.getTimeOfUnit, x)) for x in wanted]
+			if known:
+				wanted = [[x[0] for x in cell] for cell in known]
+				found = [[begin + int(x[1] * self.CLOCK) for x in cell] for cell, (begin, end) in zip(known, ends)]
+			else:
+				wanted = [self.getPlaces(cell, begin, end, units) for cell, (begin, end) in zip(cells, ends)]
+				found = [list(readers.map(self.getTimeOfUnit, x)) for x in wanted]
 
 		starts, places, time = [], [], 0  # places: (sector, sectors, time, what is added to the times)
 		for (first, unit, last, seconds), (begin, end), sectors, dues in zip(cells, ends, wanted, found):
@@ -168,7 +199,7 @@ class MainFilm:
 				length = int(seconds * self.CLOCK)
 			marks = [(first, 0)]
 			for sector, due in zip(sectors, dues):
-				if due is not None and marks[-1][1] < due - begin < length:
+				if due is not None and marks[-1][0] < sector and marks[-1][1] < due - begin < length:
 					marks.append((sector, due - begin))
 			for (sector, due), after in zip(marks, [x[0] for x in marks[1:]] + [last + 1]):
 				places.append((sector, after - sector, time + due, self.LEAD + time - begin))

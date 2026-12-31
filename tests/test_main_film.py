@@ -56,7 +56,7 @@ def clockOf(data):
 	return (x >> 35 & 7) << 30 | (x >> 19 & 0x7FFF) << 15 | x >> 3 & 0x7FFF
 
 
-def info(cells, seconds, shape=3, kinds=None, programs=(1, ), units=()):
+def info(cells, seconds, shape=3, kinds=None, programs=(1, ), units=(), known=(), step=1):
 	"""@param cells: list of (first sector, start of the last unit, last sector)"""
 	data = bytearray(4096)
 	data[:12] = b"DVDVIDEO-VTS"
@@ -79,6 +79,9 @@ def info(cells, seconds, shape=3, kinds=None, programs=(1, ), units=()):
 	if units:
 		data[0xE4:0xE8] = struct.pack(">I", 2)
 		data += struct.pack(f">I{len(units)}I", 4 * len(units) + 3, *units).ljust(2048, b"\0")
+	if known:
+		data[0xD4:0xD8] = struct.pack(">I", len(data) // 2048)
+		data += struct.pack(f">HHIIBBH{len(known)}I", 1, 0, 15 + 4 * len(known), 12, step, 0, len(known), *known).ljust(2048, b"\0")
 	return bytes(data)
 
 
@@ -148,6 +151,42 @@ class TestTheFilm(_Dvd):
 		for place, data in enumerate(sectors):
 			if data[38:42] == b"\0\0\1\xbf":
 				self.assertAlmostEqual(struct.unpack(">I", data[0x39:0x3D])[0] / SECOND, 20 * place / len(sectors), delta=0.1)
+
+	def getKnown(self, known, step=1):
+		"""Two parts of ten seconds with a unit in each second, the first half of each has three times the data. @return: the film, and what was read of the disc"""
+		disc, units = [], []
+		for x in range(10):
+			units.append(len(disc))
+			disc += [navigation(0, 7 * SECOND + x * SECOND, 8 * SECOND + x * SECOND)] + [picture(0, 0, 0)] * (5 if x < 5 else 1)
+		size = len(disc)
+		units += [size + x for x in units]
+		self.make("d/VIDEO_TS/VTS_01_0.IFO", b"")
+		cells = [(0, units[9], size - 1), (size, units[19], 2 * size - 1)]
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", info(cells, 20, units=units, known=known(units), step=step))
+		self.make("d/VIDEO_TS/VTS_02_1.VOB", b"".join(disc * 2))
+		os.remove(f"{self.folder}/d/VIDEO_TS/VTS_02_2.VOB")
+		read = []
+		with mock.patch.object(MainFilm, "MAP_STEP", 1), mock.patch.object(MainFilm, "STEP", SECOND), \
+				mock.patch.object(MainFilm, "readDisc", autospec=True, side_effect=lambda film, sector, count, real=MainFilm.readDisc: read.append(sector) or real(film, sector, count)):
+			film = self.getFilm()
+		return film, units, read
+
+	def test_the_times_of_the_ifo(self):
+		"""Only the start and the end of each part are read, whoever plays it from the network does not wait for the rest."""
+		film, units, read = self.getKnown(lambda units: [x | (y == 9) << 31 for y, x in enumerate(units[1:])])
+		self.assertEqual(sorted(read), [units[0], units[9], units[10], units[19]])
+		self.assertEqual((film.duration, [x.first for x in film.pieces]), (20, units))
+		for piece, second in zip(film.pieces, range(20)):
+			self.assertAlmostEqual(piece.start / film.rate, second, delta=0.6)
+		self.assertEqual(sum(x.count for x in film.pieces), 2 * units[10])
+
+	def test_times_of_the_ifo_that_do_not_fit(self):
+		for name, known, step in (("others", lambda units: units[:0:-1], 1), ("too few", lambda units: units[1:5], 1), ("no step", lambda units: units[1:], 0), ("none", lambda units: (), 1)):
+			with self.subTest(name):
+				self.make("d/VIDEO_TS/VTS_02_2.VOB", b"")
+				film, units, read = self.getKnown(known, step)
+				self.assertEqual((film.duration, [x.first for x in film.pieces]), (20, units))
+				self.assertGreater(len(read), 15)
 
 	def test_the_whole_picture_has_the_shape(self):
 		data = self.getSectors(self.getFilm())[1][1]

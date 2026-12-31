@@ -7,6 +7,7 @@ import tempfile
 import types
 import unittest
 
+from functools import partial
 from unicodedata import normalize
 from unittest import mock
 
@@ -154,9 +155,8 @@ class TestTheHelper(unittest.TestCase):
 			"/media/autofs": [("/media/autofs", ["one", "two"], []), ("/media/autofs/one", ["Film (2007)"], []), ("/media/autofs/one/Film (2007)", [], ["poster.jpg"]),
 				("/media/autofs/two/DVD", ["Film (2007)"], ["a.mkv"])]
 		}
-		isDisc = lambda path: path == "/media/autofs/two/DVD/Film (2007)"
-		with mock.patch.object(view, "walk", lambda folder: tree.get(folder, [])), mock.patch.object(view, "join", posixpath.join), mock.patch.object(view.discs, "getDisc", isDisc):
-			search = lambda name: view.DP_View.searchForLocalFile(None, name)
+		with mock.patch.object(view, "walk", lambda folder: tree.get(folder, [])), mock.patch.object(view, "join", posixpath.join), mock.patch.object(view.discs, "getDisc", lambda path: path == "/media/autofs/two/DVD/Film (2007)"):
+			search = partial(view.DP_View.searchForLocalFile, None)
 			self.assertEqual(search("Film (2007)"), "/media/autofs/two/DVD/Film (2007)")
 			self.assertEqual(search("a.mkv"), "/media/autofs/two/DVD/a.mkv")
 			self.assertIsNone(search("DVD"))

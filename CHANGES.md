@@ -8,6 +8,7 @@ V 3.0.2
 * LCD4linux finds the poster of the title that is playing without a setting of its own (/tmp/.cover)
 * DVD and Blu-ray as an image or a folder: where the receiver has them mounted (mappings of the server) the DVD player of enigma2 with the menus of the disc or the plugin BlurayPlayer plays them, also with "Streamed"
 * the folder of a DVD on a network drive of the receiver (mappings of the server): its main film is played from there to its end, with jumps, resume point, chapters and the shape of the picture from the disc, without a conversion; the menus of the disc can be chosen in the settings instead
+* the folder of a DVD starts sooner: the places for the jumps come from the disc's own list of times instead of about a thousand looks into the film
 * Jellyfin and Emby: all other DVDs and Blu-rays are converted by the server, whatever playback type is set
 * "use for Mapping" also finds the folder of a DVD or Blu-ray
 * two servers with the same name no longer show the pictures of each other
