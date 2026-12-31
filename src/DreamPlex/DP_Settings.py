@@ -180,6 +180,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 		self.cfglist.append(getConfigListEntry(_("> Countdown to the next title"), config.plugins.dreamplex.nextTitleCountdown, _("Announces the next title at the credits or at the end. Only if the titles are played one after the other.")))
 		self.cfglist.append(getConfigListEntry(_("> Similar titles after a film"), config.plugins.dreamplex.similarAtEnd, _("Shows them when a film was played to its end and no other title follows.")))
 		self.cfglist.append(getConfigListEntry(_("> Always show the whole picture"), config.plugins.dreamplex.wholePicture, _("Black bars instead of a stretched or cut picture while the player is open, whatever is set for TV.")))
+		self.cfglist.append(getConfigListEntry(_("> DVD folders on the network drives"), config.plugins.dreamplex.dvdPlayer, _("Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server.")))
 		self.cfglist.append(getConfigListEntry(_("> Cover while music is playing"), config.plugins.dreamplex.musicCover, _("Shows the cover, the song, the artist and the album. Without it the screen stays black.")))
 		if threeD.getModes():
 			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))

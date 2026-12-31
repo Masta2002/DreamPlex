@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -239,6 +239,9 @@ msgstr "> Odbrojavanje do sledećeg naslova"
 
 msgid "> Cover while music is playing"
 msgstr "> Omot tokom muzike"
+
+msgid "> DVD folders on the network drives"
+msgstr "> DVD фасцикле на мрежним дисковима"
 
 msgid "> Debug Mode"
 msgstr "> Debug režim"
@@ -765,6 +768,9 @@ msgstr "Trenutno uključeno"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD плејер са менијима"
 
 msgid "Date"
 msgstr "Datum"
@@ -1351,6 +1357,9 @@ msgstr "Slobodno je samo %s. Izbrišite sačuvane slike ili izaberite drugu fasc
 
 msgid "Only .ts and .m2ts"
 msgstr "Samo .ts i .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Само за DVD који пријемник пронађе преко мапирања сервера. Све остале конвертује сервер."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Samo ako je server pronašao to mesto. Plex serveru je za to potreban Plex Pass."
@@ -2584,6 +2593,9 @@ msgstr "manji tekst"
 
 msgid "stop playback, return to library"
 msgstr "zaustavi reprodukciju, povratak u biblioteku"
+
+msgid "the main film, without menus"
+msgstr "главни филм, без менија"
 
 msgid "turn filter mode off"
 msgstr "isključi režim filtera"

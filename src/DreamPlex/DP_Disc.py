@@ -29,10 +29,12 @@ class Discs:
 	"""
 	Films that are a whole DVD or Blu-ray: an image or the folder of the disc. No
 	player of streams knows them. Where the receiver has them mounted they go to
-	the players of enigma2 for discs, with the menus of a DVD.
+	the players of enigma2 for discs, with the menus of a DVD, or the player of
+	the plugin gets the main film of a DVD.
 	"""
 	DVD, BLURAY, IMAGE = "dvd", "bluray", "image"  # an image does not say by its name which of the two it is
 	EXTENSIONS = (".iso", ".img", ".nrg")
+	PARTS = (".ifo", ".vob", ".bup")
 	FOLDERS = {"VIDEO_TS": DVD, "BDMV": BLURAY}
 	HEAD = 2 * 1024 * 1024  # the names of the first folders are in there
 	LARGEST_DVD = 9 * 1000 ** 3
@@ -43,12 +45,20 @@ class Discs:
 
 	def getKindOfName(self, path):
 		"""@param path: as the server has it, with any kind of slashes. @return: None for all that is no disc"""
-		name = path.replace("\\", "/").rstrip("/").rpartition("/")[2]
-		return self.IMAGE if name.lower().endswith(self.EXTENSIONS) else self.FOLDERS.get(name.upper())
+		folder, x, name = path.replace("\\", "/").rstrip("/").rpartition("/")
+		if name.lower().endswith(self.EXTENSIONS):
+			kind = self.IMAGE
+		elif name.lower().endswith(self.PARTS) and folder.rpartition("/")[2].upper() == "VIDEO_TS":
+			kind = self.DVD
+		else:
+			kind = self.FOLDERS.get(name.upper())
+		return kind
 
 	def getDisc(self, path):
 		"""Reads from the mounts of the network, so not on the main loop. @return: (kind, path for the player) or None"""
 		path = path.rstrip("/")
+		if path.lower().endswith(self.PARTS):
+			path = dirname(path)
 		result = None
 		try:
 			if isfile(path):
@@ -61,6 +71,15 @@ class Discs:
 		except OSError as e:
 			printl(f"the disc can not be read: {e}", self, "W")
 		return result
+
+	def getFilm(self, path):
+		"""Reads from the mounts, too. @return: the main film in the folder of a DVD, None if it can not be played like this"""
+		try:
+			from .DP_MainFilm import MainFilm  # only for those who play a DVD
+			return MainFilm(path)
+		except (OSError, ValueError) as e:
+			printl(f"the main film of {path} can not be read: {e}", self, "W")
+			return None
 
 	def getKindOfImage(self, path):
 		with open(path, "rb") as fd:

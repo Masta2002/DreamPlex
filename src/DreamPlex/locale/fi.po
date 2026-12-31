@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -237,6 +237,9 @@ msgstr "> Lähtölaskenta seuraavaan nimikkeeseen"
 
 msgid "> Cover while music is playing"
 msgstr "> Kansikuva musiikin aikana"
+
+msgid "> DVD folders on the network drives"
+msgstr "> DVD-kansiot verkkoasemilla"
 
 msgid "> Debug Mode"
 msgstr "> Debug-tila"
@@ -763,6 +766,9 @@ msgstr "Nyt käytössä"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-soitin valikoineen"
 
 msgid "Date"
 msgstr "Päivämäärä"
@@ -1349,6 +1355,9 @@ msgstr "Vapaata tilaa on vain %s. Poista tallennettuja kuvia tai valitse toinen 
 
 msgid "Only .ts and .m2ts"
 msgstr "Vain .ts ja .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Vain DVD-levyille, jotka vastaanotin löytää palvelimen kohdistusten avulla. Palvelin muuntaa kaikki muut."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Vain jos palvelin on löytänyt kohdan. Plex-palvelin tarvitsee siihen Plex Passin."
@@ -2582,6 +2591,9 @@ msgstr "pienempi teksti"
 
 msgid "stop playback, return to library"
 msgstr "lopeta toisto, palaa kirjastoon"
+
+msgid "the main film, without menus"
+msgstr "pääelokuva ilman valikoita"
 
 msgid "turn filter mode off"
 msgstr "lopeta suodatustila"

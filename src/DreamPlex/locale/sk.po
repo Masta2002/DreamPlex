@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -239,6 +239,9 @@ msgstr "> Odpočítavanie do ďalšieho titulu"
 
 msgid "> Cover while music is playing"
 msgstr "> Obal počas prehrávania hudby"
+
+msgid "> DVD folders on the network drives"
+msgstr "> Priečinky DVD na sieťových diskoch"
 
 msgid "> Debug Mode"
 msgstr "> Režim ladenia"
@@ -765,6 +768,9 @@ msgstr "Momentálne zapnuté"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "prehrávač DVD s menu"
 
 msgid "Date"
 msgstr "Dátum"
@@ -1351,6 +1357,9 @@ msgstr "Voľné je len %s. Vymažte uložené obrázky alebo vyberte iný prieč
 
 msgid "Only .ts and .m2ts"
 msgstr "Len .ts a .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Iba pre DVD, ktoré prijímač nájde podľa mapovaní servera. Všetky ostatné prevádza server."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Len ak to miesto server našiel. Server Plex na to potrebuje Plex Pass."
@@ -2584,6 +2593,9 @@ msgstr "menší text"
 
 msgid "stop playback, return to library"
 msgstr "zastaviť prehrávanie, späť do knižnice"
+
+msgid "the main film, without menus"
+msgstr "hlavný film bez menu"
 
 msgid "turn filter mode off"
 msgstr "vypnúť režim filtra"

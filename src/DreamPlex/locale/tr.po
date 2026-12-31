@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -237,6 +237,9 @@ msgstr "> Sonraki içeriğe geri sayım"
 
 msgid "> Cover while music is playing"
 msgstr "> Müzik çalarken kapak"
+
+msgid "> DVD folders on the network drives"
+msgstr "> Ağ sürücülerindeki DVD klasörleri"
 
 msgid "> Debug Mode"
 msgstr "> Hata ayıklama modu"
@@ -763,6 +766,9 @@ msgstr "Şu anda etkin"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "menülü DVD oynatıcı"
 
 msgid "Date"
 msgstr "Tarih"
@@ -1349,6 +1355,9 @@ msgstr "Yalnızca %s boş. Kayıtlı resimleri silin veya başka bir klasör se�
 
 msgid "Only .ts and .m2ts"
 msgstr "Yalnızca .ts ve .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Yalnızca alıcının sunucu eşlemeleriyle bulduğu DVD'ler için. Diğerlerinin hepsini sunucu dönüştürür."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Yalnızca sunucu bulduysa. Plex sunucusunda bunun için Plex Pass gerekir."
@@ -2582,6 +2591,9 @@ msgstr "daha küçük yazı"
 
 msgid "stop playback, return to library"
 msgstr "oynatmayı durdur, kütüphaneye dön"
+
+msgid "the main film, without menus"
+msgstr "ana film, menüsüz"
 
 msgid "turn filter mode off"
 msgstr "filtre modunu kapat"

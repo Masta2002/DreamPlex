@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -237,6 +237,9 @@ msgstr "> Aftellen tot de volgende titel"
 
 msgid "> Cover while music is playing"
 msgstr "> Hoes tijdens muziek"
+
+msgid "> DVD folders on the network drives"
+msgstr "> Dvd-mappen op de netwerkstations"
 
 msgid "> Debug Mode"
 msgstr "> Debugmodus"
@@ -763,6 +766,9 @@ msgstr "Nu ingeschakeld"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "dvd-speler met de menu's"
 
 msgid "Date"
 msgstr "Datum"
@@ -1349,6 +1355,9 @@ msgstr "Er is maar %s vrij. Verwijder opgeslagen afbeeldingen of kies een andere
 
 msgid "Only .ts and .m2ts"
 msgstr "Alleen .ts en .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Alleen voor een dvd die de ontvanger via de toewijzingen van de server vindt. Alle andere worden door de server omgezet."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Alleen als de server het fragment heeft gevonden. Een Plex-server heeft daarvoor een Plex Pass nodig."
@@ -2582,6 +2591,9 @@ msgstr "kleinere tekst"
 
 msgid "stop playback, return to library"
 msgstr "afspelen stoppen, terug naar bibliotheek"
+
+msgid "the main film, without menus"
+msgstr "de hoofdfilm, zonder menu's"
 
 msgid "turn filter mode off"
 msgstr "filtermodus uitschakelen"

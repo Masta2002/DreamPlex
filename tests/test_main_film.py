@@ -1,0 +1,237 @@
+# -*- coding: utf-8 -*-
+"""The main film of a DVD folder as one file: which parts, what times, what shape, and what the server hears of it."""
+import os
+import struct
+import sys
+import types
+import unittest
+import urllib.error
+import urllib.request
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import helpers  # noqa: E402
+
+helpers.setup_environment()
+
+import test_discs as folders  # noqa: E402
+import test_media_browser as browser  # noqa: E402
+import test_review_player as review  # noqa: E402
+
+from DreamPlex.DP_Disc import Discs, discs  # noqa: E402
+from DreamPlex.DP_MainFilm import FilmServer, MainFilm  # noqa: E402
+
+SECOND = 90000
+
+
+def bits(value, prefix):
+	return (prefix << 36 | (value >> 30) << 33 | 1 << 32 | (value >> 15 & 0x7FFF) << 17 | 1 << 16 | (value & 0x7FFF) << 1 | 1).to_bytes(5, "big")
+
+
+def time(data):
+	x = int.from_bytes(data, "big")
+	return (x >> 33 & 7) << 30 | (x >> 17 & 0x7FFF) << 15 | x >> 1 & 0x7FFF
+
+
+def sector(clock, content):
+	head = 1 << 46 | (clock >> 30) << 43 | 1 << 42 | (clock >> 15 & 0x7FFF) << 27 | 1 << 26 | (clock & 0x7FFF) << 11 | 1 << 10 | 1
+	data = b"\0\0\1\xba" + head.to_bytes(6, "big") + b"\x01\x89\xc3\xf8" + content
+	return data.ljust(2048, b"\xff")
+
+
+def navigation(clock, start, end):
+	return sector(clock, bytes(24) + b"\0\0\1\xbf\x03\xd4\0" + bytes(12) + struct.pack(">II", start, end))
+
+
+def picture(clock, pts, dts, shape=3, width=540):
+	size = (720 << 12 | 576).to_bytes(3, "big")
+	stream = b"\0\0\1\xb3" + size + bytes([shape << 4 | 3]) + bytes(4) + b"\0\0\1\xb5\x14\x8a\0\1\0\0" + b"\0\0\1\xb5\x2b\1\2\3" + (width << 18 | 1 << 17 | 576 << 3).to_bytes(4, "big")
+	packet = b"\x80\xc0\x0a" + bits(pts, 3) + bits(dts, 1) + stream
+	return sector(clock, b"\0\0\1\xe0" + struct.pack(">H", len(packet)) + packet)
+
+
+def info(cells, seconds, shape=3, kinds=None, programs=(1, )):
+	"""@param cells: list of (first sector, start of the last unit, last sector)"""
+	data = bytearray(4096)
+	data[:12] = b"DVDVIDEO-VTS"
+	data[0xCC:0xD0] = struct.pack(">I", 1)
+	data[0x200] = 0x50 | shape << 2
+	data[0x203] = 3
+	for x, (code, extension) in enumerate(((b"en", 1), (b"de", 1), (b"de", 3))):
+		data[0x204 + 8 * x:0x20C + 8 * x] = b"\x04\xc1" + code + bytes([0, extension, 0, 0])
+	chain = bytearray(0xEC)
+	chain[2], chain[3] = len(programs), len(cells)
+	chain[4:8] = bytes([0, 0, seconds // 10 << 4 | seconds % 10, 0x40])
+	chain[0x0C:0x12] = b"\x81\0\x80\0\x82\0"
+	chain[0xE6:0xE8] = struct.pack(">H", 0xEC + 24 * len(cells))
+	chain[0xE8:0xEA] = struct.pack(">H", 0xEC)
+	for x, (first, unit, last) in enumerate(cells):
+		chain += bytes([kinds[x] if kinds else 0, 0, 0, 0]) + b"\0\0\x10\x40" + struct.pack(">IIII", first, 0, unit, last)
+	chain += bytes(programs)
+	table = struct.pack(">HHI", 1, 0, 15 + len(chain)) + b"\x81\0\0\0" + struct.pack(">I", 16) + chain
+	data[2048:2048 + len(table)] = table
+	return bytes(data)
+
+
+class _Dvd(folders._Folder):
+	"""Two parts of ten seconds, both start at 0.5 s. The second one goes over the end of the first file."""
+
+	def setUp(self):
+		super().setUp()
+		half = SECOND // 2
+		part = navigation(0, half, half + 5 * SECOND) + picture(100, half + 7200, half) + navigation(5 * SECOND, half + 5 * SECOND, half + 10 * SECOND) + picture(10 * SECOND, half + 9 * SECOND, half + 9 * SECOND)
+		self.film = part + part
+		self.make("d/VIDEO_TS/vts_01_0.ifo", info([(0, 0, 1)], 4))
+		self.make("d/VIDEO_TS/VTS_01_1.VOB", part[:4096])
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 2, 3), (4, 6, 7)], 20, programs=(1, 2)))
+		self.make("d/VIDEO_TS/VTS_02_1.VOB", self.film[:5 * 2048])
+		self.make("d/VIDEO_TS/VTS_02_2.VOB", self.film[5 * 2048:])
+
+	def getFilm(self):
+		return MainFilm(f"{self.folder}/d")
+
+
+class TestTheFilm(_Dvd):
+
+	def test_the_longest_title(self):
+		film = self.getFilm()
+		self.assertEqual((film.duration, film.size, film.chapters, len(film.files)), (20, len(self.film), [0, 10], 2))
+		self.assertEqual(MainFilm(f"{self.folder}/d/VIDEO_TS").size, film.size)
+
+	def test_languages_by_the_number_of_the_stream(self):
+		self.assertEqual(self.getFilm().languages, {0x81: "en", 0x80: "de", 0x82: ""})  # the last one is a comment
+
+	def test_the_times_go_on(self):
+		film, data = self.getFilm(), b""
+		while len(data) < film.size:
+			data += film.read(len(data) // 2048, 3)
+		self.assertEqual(len(data), film.size)
+		pictures = [data[x * 2048:] for x in (1, 3, 5, 7)]
+		self.assertEqual([time(x[23:28]) for x in pictures], [SECOND + 7200, 10 * SECOND, 11 * SECOND + 7200, 20 * SECOND])
+		self.assertEqual([time(x[28:33]) for x in pictures], [SECOND, 10 * SECOND, 11 * SECOND, 20 * SECOND])
+		clocks = [film.getClock(data[x * 2048:]) for x in range(8)]
+		self.assertEqual(clocks, sorted(clocks))
+		self.assertTrue(all(data[x * 2048 + 4] >> 6 == 1 and data[x * 2048 + 9] & 1 for x in range(8)))
+
+	def test_the_whole_picture_has_the_shape(self):
+		data = self.getFilm().read(1, 1)
+		self.assertEqual(data[:14 + 6 + 3], picture(0, 0, 0)[:4] + data[4:10] + picture(0, 0, 0)[10:23])
+		self.assertIn((720 << 18 | 1 << 17 | 576 << 3).to_bytes(4, "big"), data)
+		self.assertEqual(data[data.find(b"\0\0\1\xb3") + 7], 0x33)
+
+	def test_the_shape_of_the_ifo_counts(self):
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 2, 3), (4, 6, 7)], 20, shape=0))
+		data = self.getFilm().read(1, 1)
+		self.assertEqual(data[data.find(b"\0\0\1\xb3") + 7], 0x23)
+
+	def test_the_copy_of_a_damaged_ifo(self):
+		self.make("d/VIDEO_TS/VTS_02_0.BUP", info([(0, 2, 3), (4, 6, 7)], 20))
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", b"")
+		self.assertEqual(self.getFilm().duration, 20)
+
+	def test_only_the_first_angle(self):
+		self.make("d/VIDEO_TS/VTS_02_0.IFO", info([(0, 2, 3), (4, 6, 7)], 20, kinds=(0x50, 0xD0)))
+		self.assertEqual(self.getFilm().size, 4 * 2048)
+
+	def test_what_can_not_be_played_like_this(self):
+		self.make("d/VIDEO_TS/VTS_01_0.IFO", b"")
+		for name, content in (("mixed", info([(0, 2, 3), (4, 6, 7)], 20, kinds=(4, 4))), ("missing", info([(0, 2, 3), (4, 6, 70)], 20)), ("no unit", info([(1, 2, 3)], 20)), ("cut", info([(0, 2, 3)], 20)[:2060])):
+			with self.subTest(name):
+				self.make("d/VIDEO_TS/VTS_02_0.IFO", content)
+				self.assertIsNone(discs.getFilm(f"{self.folder}/d"))
+		self.assertIsNone(discs.getFilm(f"{self.folder}/nothing"))
+
+
+class TestTheServerOfTheFilm(_Dvd):
+
+	def setUp(self):
+		super().setUp()
+		self.server = FilmServer()
+		self.addCleanup(self.server.stop)
+		self.film = self.getFilm()
+		self.address = self.server.start(self.film)
+		self.data = b"".join(self.film.read(x, 1) for x in range(8))
+
+	def ask(self, wanted=None, method="GET", address=None):
+		request = urllib.request.Request(address or self.address, headers={"Range": wanted} if wanted else {}, method=method)
+		with urllib.request.urlopen(request, timeout=5) as answer:
+			return answer.status, answer.headers.get("Content-Range"), int(answer.headers["Content-Length"]), answer.read()
+
+	def test_all_of_it_and_parts(self):
+		size = len(self.data)
+		self.assertEqual(self.ask(), (200, None, size, self.data))
+		self.assertEqual(self.ask("bytes=0-"), (206, f"bytes 0-{size - 1}/{size}", size, self.data))
+		self.assertEqual(self.ask("bytes=3000-9000"), (206, f"bytes 3000-9000/{size}", 6001, self.data[3000:9001]))
+		self.assertEqual(self.ask("bytes=-100")[3], self.data[-100:])
+		self.assertEqual(self.ask(method="HEAD"), (200, None, size, b""))
+
+	def test_nothing_else(self):
+		for wanted, address, status in ((f"bytes={len(self.data)}-", None, 416), (None, f"{self.address}x", 404)):
+			with self.assertRaises(urllib.error.HTTPError) as error:
+				self.ask(wanted, address=address)
+			self.assertEqual(error.exception.code, status)
+			error.exception.close()
+
+	def test_only_the_last_one(self):
+		before = self.address
+		self.address = self.server.start(self.film)
+		self.assertNotEqual(self.address, before)
+		self.assertEqual(self.ask()[0], 200)
+
+
+class TestTheChoice(browser._Case):
+
+	def setUp(self):
+		super().setUp()
+		change = mock.patch.dict(browser.SOURCE, Path="/films/Heat", Protocol="File", VideoType="Dvd", Container="dvd")
+		change.start()
+		self.addCleanup(change.stop)
+
+	def playDvd(self, film, mode="0", setting="film"):
+		config = sys.modules["DreamPlex.DP_MediaLibrary"].config.plugins.dreamplex
+		with mock.patch.object(self.library, "findLocalFile", lambda: "file:/media/net/Heat"), mock.patch.object(discs, "getDisc", lambda path: ("dvd", path)), \
+				mock.patch("DreamPlex.DP_MediaLibrary.isdir", lambda path: True), mock.patch.object(Discs, "getFilm", lambda self, path: film), \
+				mock.patch.object(discs, "getModule", lambda kind: ("m", "n")), mock.patch.object(config.dvdPlayer, "value", setting):
+			return self.play(mode)
+
+	def test_the_film(self):
+		film = object()
+		data = self.playDvd(film)
+		self.assertEqual((data["mainFilm"], data["disc"], data["playbackType"], data["tracks"], data["fallback"]), (film, None, "2", {}, False))
+
+	def test_the_menus(self):
+		for film, setting in ((object(), "menu"), (None, "film")):  # the second one can not be read
+			data = self.playDvd(film, setting=setting)
+			self.assertEqual((data["mainFilm"], data["disc"]), (None, ("dvd", "/media/net/Heat")))
+
+	def test_the_next_title(self):
+		self.playDvd(object())
+		with mock.patch.dict(browser.SOURCE, Path="/films/Alien.mkv", VideoType="VideoFile", Container="mkv"):
+			self.assertIsNone(self.play("0")["mainFilm"])
+
+	def test_a_file_of_the_disc(self):
+		self.assertEqual([discs.getKindOfName(x) for x in ("/f/VIDEO_TS/VTS_01_1.VOB", "D:\\f\\video_ts\\VIDEO_TS.IFO", "/f/a.vob")], ["dvd", "dvd", None])
+
+
+class TestWhatTheServerHears(review.PlayerCase):
+
+	def test_in_its_own_length(self):
+		player, reports = self.player, []
+		player.videoData = {"duration": 1866000, "title": "Heat"}
+		player.setMainFilm(types.SimpleNamespace(duration=5598.0, chapters=[0, 600], languages={}))
+		self.assertEqual((player.timeFactor, player.videoData["duration"], player.videoData["title"]), (3, 5598000, "Heat"))
+		self.assertEqual([(x["start"], x["end"]) for x in player.videoData["chapters"]], [(0, 600), (600, 5598)])
+		player.server, player.id, player.playSessionID = "s", "7", "p"
+		player.plexInstance.getReport = lambda *args: reports.append(args)
+		player.getReport("stopped", 2799, 5598)
+		self.assertEqual(reports, [("stopped", "s", "7", 933, 1866, "p", False)])
+
+	def test_others_as_they_are(self):
+		self.player.videoData = {"duration": 5000}
+		self.player.setMainFilm(None)
+		self.assertEqual((self.player.timeFactor, self.player.videoData), (1, {"duration": 5000}))
+
+
+if __name__ == "__main__":
+	unittest.main()

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -239,6 +239,9 @@ msgstr "> Зворотний відлік до наступного відео"
 
 msgid "> Cover while music is playing"
 msgstr "> Обкладинка під час відтворення музики"
+
+msgid "> DVD folders on the network drives"
+msgstr "> Папки DVD на мережевих дисках"
 
 msgid "> Debug Mode"
 msgstr "> Режим налагодження"
@@ -765,6 +768,9 @@ msgstr "Зараз увімкнено"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-програвач з меню"
 
 msgid "Date"
 msgstr "Дата"
@@ -1351,6 +1357,9 @@ msgstr "Вільно лише %s. Видаліть збережені зобра
 
 msgid "Only .ts and .m2ts"
 msgstr "Лише .ts і .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Лише для DVD, які ресивер знаходить за зіставленнями сервера. Усі інші перетворює сервер."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Лише якщо сервер знайшов це місце. Серверу Plex для цього потрібен Plex Pass."
@@ -2584,6 +2593,9 @@ msgstr "менший текст"
 
 msgid "stop playback, return to library"
 msgstr "зупинити, повернутися до бібліотеки"
+
+msgid "the main film, without menus"
+msgstr "основний фільм без меню"
 
 msgid "turn filter mode off"
 msgstr "вимкнути режим фільтра"

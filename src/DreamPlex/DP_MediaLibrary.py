@@ -61,6 +61,7 @@ class MediaLibrary:
 	KNOWN_PICTURES = {"h264", "hevc", "mpeg2video", "mpeg4", "vc1"}  # not AV1 and VP9, usual for trailers of YouTube
 	discKind = None  # DVD, Blu-ray or image, of the title that is about to play
 	localDisc = None  # (kind, path) where the receiver has it mounted
+	mainFilm = None  # of a DVD there that is played without its menus
 
 	# type of a library: name of the filter, plugin and row of the menu that it opens with
 	SECTION_KINDS = {
@@ -362,7 +363,7 @@ class MediaLibrary:
 
 		self.currentFile = myFile
 		self.currentType = myType
-		self.localDisc = None
+		self.localDisc = self.mainFilm = None
 		self.discKind = self.getDiscKind(myFile)
 		if self.discKind:
 			localFile = self.findLocalDisc() if myType != "notsure" else None
@@ -391,7 +392,11 @@ class MediaLibrary:
 		localFile = self.findLocalFile() if self.g_transcode != "true" else None
 		self.fallback = self.g_stream == "0" and not localFile
 		disc = localFile and discs.getDisc(localFile.partition(":")[2])
-		if disc and discs.getModule(disc[0]):
+		if disc and disc[0] == discs.DVD and isdir(disc[1]) and config.plugins.dreamplex.dvdPlayer.value == "film":
+			self.mainFilm = discs.getFilm(disc[1])
+		if self.mainFilm:
+			printl("the main film of the DVD is played", self, "I")
+		elif disc and discs.getModule(disc[0]):
 			self.localDisc = disc
 		else:
 			printl(f"no player for the disc {disc}" if disc else "the disc is not at the provided locations", self, "I")
@@ -489,7 +494,7 @@ class MediaLibrary:
 		@param url: address of the version that was chosen
 		"""
 		self.getMediaOptionsToPlay(extraId, url)
-		self.localDisc = self.discKind = None
+		self.localDisc = self.mainFilm = self.discKind = None
 		self.g_playSessionID = newPlaybackId()
 		self.setSelectedVersion(next((x[7] for x in self.streams["parts"] if x[0] and x[0] in url), None))
 		self.setPlaybackType("1" if self.isExtraToConvert() else "0")
@@ -525,13 +530,14 @@ class MediaLibrary:
 			self.g_playSessionID = newPlaybackId()
 
 		soundOnly = subtitleFile = foundForcedSubs = False
+		mainFilm = self.mainFilm if url.startswith("file:") and not isExtraData else None
 		serviceId, audioPosition = self.choosePlayer(isExtraData)
 		options = ""
 
 		if url.startswith("file:"):
 			printl("We are playing a local file", self, "D")
 			playurl = url.split(":", 1)[1]
-			if self.g_serverConfig.srtRenamingForDirectLocal.value and not self.localDisc:
+			if self.g_serverConfig.srtRenamingForDirectLocal.value and not self.localDisc and not mainFilm:
 				foundForcedSubs = self.copySubtitleFile(playurl)
 
 		else:
@@ -565,12 +571,13 @@ class MediaLibrary:
 
 		playerData = {
 			"playUrl": playurl,
+			"mainFilm": mainFilm,
 			"disc": self.localDisc if url.startswith("file:") and not isExtraData else None,
 			"sourceUrl": self.getAddressOfSource(url) if playbackType == "1" else "",
 			"serviceId": serviceId,
 			"options": options,
-			"tracks": {} if isExtraData else {x: self.getTracks(x) for x in ("2", "3")},
-			"subtitlePosition": None if isExtraData else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
+			"tracks": {} if isExtraData or mainFilm else {x: self.getTracks(x) for x in ("2", "3")},
+			"subtitlePosition": None if isExtraData or mainFilm else next((x for x, track in enumerate(self.getTracks("3")) if track.get("selected") == "1"), None),
 			"hasSubtitleFile": bool(subtitleFile),
 			"resumeStamp": int(self.streams["videoData"].get("viewOffset") or 0),
 			"server": self.server,

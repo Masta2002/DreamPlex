@@ -146,6 +146,8 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	seekwatcherThread = None
 	streamCheck = None  # of a title that comes from the server
 	streamTimer = None
+	mainFilm = None  # of a DVD that is read from its folder
+	timeFactor = 1  # length of this film: length that the server takes it for
 	missingVideoSinkNotified = False
 	whatPoster = None
 	subtitleWatcher = None
@@ -599,6 +601,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.loading = None
 		self.session.nav.stopService()
 
+		if self.mainFilm is not None:
+			from .DP_MainFilm import filmServer  # only for those who play a DVD
+			self.url = filmServer.start(self.mainFilm)
 		self.setServiceReferenceData()
 
 		# before the service starts: its first events already ask for it, and
@@ -621,7 +626,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self.startAudioWatcher()
 		self.startExtras()
 
-		self.subtitleData = self.plexInstance.getSelectedEmbeddedSubtitleData() or self.subtitleData
+		self.subtitleData = self.mainFilm is None and self.plexInstance.getSelectedEmbeddedSubtitleData() or self.subtitleData
 		printl(f"subtitleData: {self.subtitleData}, playbackType: {self.playbackType}", self, "D")
 
 		if self.subtitleData is None or self.subtitleData["id"] == -1:
@@ -724,7 +729,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def startStreamCheck(self):
 		"""Not for a file that the receiver has mounted."""
 		self.streamCheck = None
-		if self.url.startswith("http"):
+		if self.url.startswith("http") and self.mainFilm is None:
 			before = int(self.resumeStamp or 0)
 			self.streamCheck = StreamCheck(before if self.resume else 0, before)
 			if self.streamTimer is None:
@@ -881,8 +886,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def setPlayerData(self):
 		self.playbackData = self.playerData[self.currentIndex]
 		self.videoData = self.playbackData["videoData"]
+		self.setMainFilm(self.playbackData.get("mainFilm"))
 
-		self.resumeStamp = int(self.playbackData["resumeStamp"]) / 1000  # plex stores seconds * 1000
+		self.resumeStamp = int(self.playbackData["resumeStamp"]) * self.timeFactor / 1000  # plex stores seconds * 1000
 		self.server = str(self.playbackData["server"])
 		self.id = str(self.playbackData["id"])
 		self.playSessionID = self.playbackData.get("playSessionID")
@@ -903,6 +909,25 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 		self.shortDescription = self.videoData.get("summary", "")
 		self["shortDescription"].setText(self.shortDescription)
+
+	def setMainFilm(self, film):
+		"""
+		A server takes the first part of a DVD for all of it. What it hears and what it
+		says is stretched to the real length, else a film was watched after a third of it.
+		"""
+		self.mainFilm, self.timeFactor = film, 1
+		if film is not None:
+			atServer = int(self.videoData.get("duration") or 0)
+			if atServer > 0:
+				self.timeFactor = film.duration * 1000 / atServer
+			ends = [*film.chapters[1:], int(film.duration)]
+			chapters = [{"title": "", "start": start, "end": end} for start, end in zip(film.chapters, ends)]
+			self.videoData = {**self.videoData, "duration": int(film.duration * 1000), "markers": [], "chapters": chapters}
+
+	def getReport(self, state, position, duration, hasFailed=False):
+		library = self.plexInstance
+		position, duration = int(position / self.timeFactor), int(duration / self.timeFactor)
+		return library.getReport(state, self.server, self.id, position, duration, self.playSessionID, hasFailed)
 
 	def __evUpdatedBufferInfo(self):
 		if self.playbackType == "2":
@@ -1136,6 +1161,9 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.handleProgress(EOF)
 			if self.playbackType == "1":
 				self.stopTranscoding()
+			if self.mainFilm is not None:
+				from .DP_MainFilm import filmServer
+				filmServer.stop()
 
 	def handleProgress(self, EOF=False):
 		# this playback is over, whatever is found out below: its progress
@@ -1179,7 +1207,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# lingers in the dashboard until the entry times out. Queued
 		# behind whatever report is on its way, so the server gets
 		# them in this order, and nobody waits here for the answer
-		request = library.getReport("stopped", self.server, self.id, currentTime, totalTime, self.playSessionID, hasFailed)
+		request = self.getReport("stopped", currentTime, totalTime, hasFailed)
 		sessionReports.send(lambda: library.send(request))
 
 	def keepTranscoderAlive(self):
@@ -1324,7 +1352,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# Through the queue, under the key of this playback: one report
 		# at a time, in order, and none once the playback is closed
 		library = self.plexInstance
-		request = library.getReport(state, self.server, self.id, currentTime, totalTime, self.playSessionID)
+		request = self.getReport(state, currentTime, totalTime)
 		sessionReports.sendProgress(self.reportsPlayback, lambda: library.send(request))
 
 	def getPlayerState(self):
@@ -1408,7 +1436,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			count = tracks.getNumberOfTracks() if tracks else 0
 			if count:
 				wanted = self.getLanguageName(language.getLanguage()[:2])
-				names = [self.getLanguageName(tracks.getTrackInfo(x).getLanguage()) for x in range(count)]
+				names = [tracks.getTrackInfo(x).getLanguage() for x in range(count)]
+				if self.mainFilm is not None and len(self.mainFilm.languages) == count:  # only the IFO of a DVD knows them
+					names = [self.mainFilm.languages[x] for x in sorted(self.mainFilm.languages)]
+				names = [self.getLanguageName(x) for x in names]
 				printl(f"audio tracks: {names} wanted: {wanted}", self, "D")
 				current = tracks.getCurrentTrack()
 				if wanted in names and (not 0 <= current < count or names[current] != wanted):

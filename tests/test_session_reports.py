@@ -58,7 +58,7 @@ RESUME_POINT = "/:/progress"  # servers from before the timeline
 WATCHED = "/:/scrobble"
 
 HANDLERS = (
-	"handleProgress", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
+	"handleProgress", "getReport", "setMainFilm", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
 	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative", "isStreamInDoubt",
 )

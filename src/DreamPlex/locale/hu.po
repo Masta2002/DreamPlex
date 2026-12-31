@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -237,6 +237,9 @@ msgstr "> Visszaszámlálás a következő címig"
 
 msgid "> Cover while music is playing"
 msgstr "> Borító zenelejátszás közben"
+
+msgid "> DVD folders on the network drives"
+msgstr "> DVD-mappák a hálózati meghajtókon"
 
 msgid "> Debug Mode"
 msgstr "> Hibakeresési mód"
@@ -763,6 +766,9 @@ msgstr "Jelenleg bekapcsolva"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "DVD-lejátszó a menükkel"
 
 msgid "Date"
 msgstr "Dátum"
@@ -1349,6 +1355,9 @@ msgstr "Csak %s szabad. Törölje a tárolt képeket, vagy válasszon másik map
 
 msgid "Only .ts and .m2ts"
 msgstr "Csak .ts és .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Csak olyan DVD-hez, amelyet a vevő a szerver hozzárendelései alapján megtalál. A többit a szerver alakítja át."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Csak ha a szerver megtalálta. Plex-szerver esetén ehhez Plex Pass szükséges."
@@ -2582,6 +2591,9 @@ msgstr "kisebb szöveg"
 
 msgid "stop playback, return to library"
 msgstr "lejátszás leállítása, vissza a könyvtárhoz"
+
+msgid "the main film, without menus"
+msgstr "a főfilm, menük nélkül"
 
 msgid "turn filter mode off"
 msgstr "szűrő mód kikapcsolása"

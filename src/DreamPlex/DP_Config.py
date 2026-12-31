@@ -53,6 +53,7 @@ config.plugins.dreamplex.fastScroll = ConfigYesNo()
 config.plugins.dreamplex.liveTvInViews = ConfigYesNo()
 config.plugins.dreamplex.rememberLibrary = ConfigYesNo(default=True)
 config.plugins.dreamplex.wholePicture = ConfigYesNo()
+config.plugins.dreamplex.dvdPlayer = ConfigSelection(default="film", choices=[("film", _("the main film, without menus")), ("menu", _("DVD player with the menus"))])
 config.plugins.dreamplex.musicCover = ConfigYesNo(default=True)
 config.plugins.dreamplex.threeD = ConfigYesNo(default=True)
 config.plugins.dreamplex.menuLeft = ConfigYesNo()  # no longer set, it was the only style to choose

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -245,6 +245,9 @@ msgstr "> العد التنازلي للعنوان التالي"
 
 msgid "> Cover while music is playing"
 msgstr "> الغلاف أثناء تشغيل الموسيقى"
+
+msgid "> DVD folders on the network drives"
+msgstr "> مجلدات DVD على محركات الشبكة"
 
 msgid "> Debug Mode"
 msgstr "> وضع تصحيح الأخطاء"
@@ -771,6 +774,9 @@ msgstr "مفعل حاليا"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "مشغل DVD مع القوائم"
 
 msgid "Date"
 msgstr "التاريخ"
@@ -1357,6 +1363,9 @@ msgstr "المساحة الحرة %s فقط. احذف الصور المخزنة 
 
 msgid "Only .ts and .m2ts"
 msgstr "فقط ‎.ts و ‎.m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "فقط لأقراص DVD التي يجدها جهاز الاستقبال عبر تعيينات الخادم. يقوم الخادم بتحويل كل ما عداها."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "فقط إذا عثر الخادم على الموضع. يحتاج خادم Plex إلى Plex Pass لذلك."
@@ -2590,6 +2599,9 @@ msgstr "خط أصغر"
 
 msgid "stop playback, return to library"
 msgstr "إيقاف التشغيل والرجوع إلى المكتبة"
+
+msgid "the main film, without menus"
+msgstr "الفيلم الرئيسي بدون قوائم"
 
 msgid "turn filter mode off"
 msgstr "إيقاف وضع التصفية"

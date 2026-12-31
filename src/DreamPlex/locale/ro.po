@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DreamPlex\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:39+0100\n"
+"POT-Creation-Date: 2026-12-31 10:12+0100\n"
 "PO-Revision-Date: 2026-12-27 00:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -239,6 +239,9 @@ msgstr "> Numărătoare inversă până la titlul următor"
 
 msgid "> Cover while music is playing"
 msgstr "> Coperta în timpul redării muzicii"
+
+msgid "> DVD folders on the network drives"
+msgstr "> Dosare DVD pe unitățile de rețea"
 
 msgid "> Debug Mode"
 msgstr "> Mod depanare"
@@ -765,6 +768,9 @@ msgstr "Activat în prezent"
 
 msgid "DNS"
 msgstr "DNS"
+
+msgid "DVD player with the menus"
+msgstr "player DVD cu meniurile"
 
 msgid "Date"
 msgstr "Data"
@@ -1351,6 +1357,9 @@ msgstr "Spațiu liber: doar %s. Ștergeți imaginile salvate sau alegeți alt do
 
 msgid "Only .ts and .m2ts"
 msgstr "Doar .ts și .m2ts"
+
+msgid "Only for a DVD that the receiver finds by the mappings of the server. All others are converted by the server."
+msgstr "Doar pentru un DVD pe care receptorul îl găsește prin mapările serverului. Toate celelalte sunt convertite de server."
 
 msgid "Only if the server has found it. A Plex server needs a Plex Pass for that."
 msgstr "Doar dacă serverul l-a găsit. Un server Plex are nevoie pentru aceasta de Plex Pass."
@@ -2584,6 +2593,9 @@ msgstr "text mai mic"
 
 msgid "stop playback, return to library"
 msgstr "oprește redarea, înapoi la bibliotecă"
+
+msgid "the main film, without menus"
+msgstr "filmul principal, fără meniuri"
 
 msgid "turn filter mode off"
 msgstr "oprește modul filtru"
