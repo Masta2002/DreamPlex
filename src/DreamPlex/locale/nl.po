@@ -283,6 +283,9 @@ msgstr "> Servermenu"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu's in 3D bij 3D-films"
 
+msgid "> OK also shows the description"
+msgstr "> OK toont ook de beschrijving"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Titelmuziek bij series afspelen"
 
@@ -1056,6 +1059,9 @@ msgstr "In lijsten worden alleen tijd en datum getoond, voor de andere moet er e
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "In het menu van een server: wat je bent begonnen en wat nieuw is. Voor alle menustijlen, bij 'zoals in de skin' alleen als de skin er plaats voor heeft."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "In de speler: eerst de infobalk, met de volgende OK beschrijving en cast, daarna niets."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1840,6 +1846,9 @@ msgstr "Start na deze tijd zonder toetsdruk, de eerste toets beëindigt hem. Nie
 msgid "Stop live TV."
 msgstr "Stopt live-tv."
 
+msgid "Stop playback?"
+msgstr "Afspelen stoppen?"
+
 msgid "Storage"
 msgstr "Opslag"
 
@@ -2371,6 +2380,9 @@ msgstr "zoals in de skin"
 
 msgid "ask"
 msgstr "vragen"
+
+msgid "ask first, then stop playback"
+msgstr "eerst vragen, dan afspelen stoppen"
 
 msgid "automatically"
 msgstr "automatisch"

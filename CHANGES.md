@@ -16,6 +16,8 @@ V 3.0.2
 * plex.tv: the token for a server at home is fetched by itself when the settings are saved
 * plex.tv: the list of the servers is left out when there is only one
 * option: EXIT closes DreamPlex in the menu of a server with autostart, without the way over the main menu
+* EXIT in the player takes the info bar away first, whatever it is set to
+* options: EXIT in the player asks before it stops the playback; OK shows the info bar, the description and nothing one after the other
 * two servers with the same name no longer show the pictures of each other
 * the settings show a preview of the skins: OK on "Used Skin"
 * all skins: nothing of the screen before shows through when a receiver does not draw the background

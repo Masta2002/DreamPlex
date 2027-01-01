@@ -288,6 +288,9 @@ msgstr ""
 msgid "> Menus in 3D with 3D films"
 msgstr ""
 
+msgid "> OK also shows the description"
+msgstr ""
+
 msgid "> Play Themes in TV Shows"
 msgstr ""
 
@@ -1041,6 +1044,9 @@ msgid "In lists only time and date are shown, the others need a title that is pl
 msgstr ""
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
+msgstr ""
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
 msgstr ""
 
 msgid "Info:"
@@ -1817,6 +1823,9 @@ msgstr ""
 msgid "Stop live TV."
 msgstr ""
 
+msgid "Stop playback?"
+msgstr ""
+
 msgid "Storage"
 msgstr ""
 
@@ -2298,6 +2307,9 @@ msgid "as in the skin"
 msgstr ""
 
 msgid "ask"
+msgstr ""
+
+msgid "ask first, then stop playback"
 msgstr ""
 
 msgid "automatically"

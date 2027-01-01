@@ -283,6 +283,9 @@ msgstr "> Μενού διακομιστή"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Μενού σε 3D με ταινίες 3D"
 
+msgid "> OK also shows the description"
+msgstr "> Το OK δείχνει και την περιγραφή"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Μουσική τίτλων στις σειρές"
 
@@ -1056,6 +1059,9 @@ msgstr "Στις λίστες εμφανίζονται μόνο ώρα και η
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Στο μενού ενός διακομιστή: όσα ξεκινήσατε και ό,τι νέο υπάρχει. Για όλα τα είδη μενού, στο «όπως στο θέμα» μόνο αν το θέμα έχει χώρο για αυτό."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Στο πρόγραμμα αναπαραγωγής: πρώτα η γραμμή πληροφοριών, με το επόμενο OK περιγραφή και ηθοποιοί, μετά τίποτα."
 
 msgid "Info:"
 msgstr "Πληροφορίες:"
@@ -1840,6 +1846,9 @@ msgstr "Ξεκινά μετά από αυτόν τον χρόνο χωρίς π�
 msgid "Stop live TV."
 msgstr "Σταματά τη ζωντανή TV."
 
+msgid "Stop playback?"
+msgstr "Διακοπή αναπαραγωγής;"
+
 msgid "Storage"
 msgstr "Χώρος"
 
@@ -2371,6 +2380,9 @@ msgstr "όπως στο θέμα"
 
 msgid "ask"
 msgstr "ερώτηση"
+
+msgid "ask first, then stop playback"
+msgstr "πρώτα ερώτηση, μετά διακοπή αναπαραγωγής"
 
 msgid "automatically"
 msgstr "αυτόματα"

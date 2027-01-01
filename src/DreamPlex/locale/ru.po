@@ -285,6 +285,9 @@ msgstr "> Меню сервера"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Меню в 3D при просмотре 3D-фильмов"
 
+msgid "> OK also shows the description"
+msgstr "> OK показывает и описание"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Воспроизводить темы сериалов"
 
@@ -1058,6 +1061,9 @@ msgstr "В списках показываются только время и д
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "В меню сервера: что вы начали смотреть и что нового. Для всех видов меню; при «как в скине» только если в скине есть для этого место."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "В плеере: сначала инфопанель, по следующему OK описание и актёры, затем ничего."
 
 msgid "Info:"
 msgstr "Инфо:"
@@ -1842,6 +1848,9 @@ msgstr "Включается, если за это время не нажата 
 msgid "Stop live TV."
 msgstr "Останавливает ТВ."
 
+msgid "Stop playback?"
+msgstr "Остановить воспроизведение?"
+
 msgid "Storage"
 msgstr "Память"
 
@@ -2373,6 +2382,9 @@ msgstr "как в скине"
 
 msgid "ask"
 msgstr "спрашивать"
+
+msgid "ask first, then stop playback"
+msgstr "сначала спросить, затем остановить воспроизведение"
 
 msgid "automatically"
 msgstr "автоматически"

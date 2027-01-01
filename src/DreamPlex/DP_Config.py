@@ -101,7 +101,8 @@ config.plugins.dreamplex.showDetailsInListDetailType = ConfigSelection(default="
 config.plugins.dreamplex.boxName = ConfigText(default="DreamPlex", visible_width=50, fixed_size=False)
 config.plugins.dreamplex.lcd4linux = ConfigYesNo()
 config.plugins.dreamplex.clientIdentifier = ConfigText()  # how plex.tv and the servers know this receiver, made at the first use
-config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", _("Nothing")), ("1", _("stop playback, return to library")), ("2", _("search library while playing"))])
+config.plugins.dreamplex.exitFunction = ConfigSelection(default="0", choices=[("0", _("Nothing")), ("1", _("stop playback, return to library")), ("3", _("ask first, then stop playback")), ("2", _("search library while playing"))])
+config.plugins.dreamplex.okShowsInfo = ConfigYesNo()
 
 skipChoices = [("0", _("off")), ("1", _("ask")), ("2", _("automatically"))]
 config.plugins.dreamplex.skipIntro = ConfigSelection(default="1", choices=skipChoices)

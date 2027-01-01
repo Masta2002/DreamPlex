@@ -186,6 +186,7 @@ class DPS_Settings(ShowsKeys, DPH_SettingsGroups, Screen, ConfigListScreen, Help
 			self.cfglist.append(getConfigListEntry(_("> Menus in 3D with 3D films"), config.plugins.dreamplex.threeD, _("Recognized by the name of the file, e.g. 3D.HSBS. The TV has to be switched to 3D itself.")))
 		self.cfglist.append(getConfigListEntry(_("> Audio track in the language of the receiver"), config.plugins.dreamplex.autoLanguage, _("Switches to the first audio track in this language when a title starts.")))
 		self.cfglist.append(getConfigListEntry(_("> Exit function in Player"), config.plugins.dreamplex.exitFunction, _("Specify what the exit button in the player should do.")))
+		self.cfglist.append(getConfigListEntry(_("> OK also shows the description"), config.plugins.dreamplex.okShowsInfo, _("In the player: first the info bar, with the next OK the description and cast, then nothing.")))
 
 		# DISPLAY SETTINGS
 		self.addDisplaySettings()

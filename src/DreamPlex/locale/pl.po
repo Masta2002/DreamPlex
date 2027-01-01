@@ -285,6 +285,9 @@ msgstr "> Menu serwera"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu w 3D przy filmach 3D"
 
+msgid "> OK also shows the description"
+msgstr "> OK pokazuje także opis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Odtwarzaj muzykę tytułową seriali"
 
@@ -1058,6 +1061,9 @@ msgstr "Na listach widać tylko godzinę i datę, pozostałe wymagają odtwarzan
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "W menu serwera: rozpoczęte tytuły i nowości. Dla wszystkich stylów menu, przy „jak w skórce” tylko wtedy, gdy skórka ma na to miejsce."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "W odtwarzaczu: najpierw pasek informacji, po kolejnym OK opis i obsada, potem nic."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1842,6 +1848,9 @@ msgstr "Włącza się po tym czasie bez naciśnięcia klawisza, pierwszy klawisz
 msgid "Stop live TV."
 msgstr "Zatrzymuje telewizję na żywo."
 
+msgid "Stop playback?"
+msgstr "Zatrzymać odtwarzanie?"
+
 msgid "Storage"
 msgstr "Pamięć"
 
@@ -2373,6 +2382,9 @@ msgstr "jak w skórce"
 
 msgid "ask"
 msgstr "pytaj"
+
+msgid "ask first, then stop playback"
+msgstr "najpierw zapytaj, potem zatrzymaj odtwarzanie"
 
 msgid "automatically"
 msgstr "automatycznie"

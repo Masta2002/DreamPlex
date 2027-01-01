@@ -285,6 +285,9 @@ msgstr "> Izbornik servera"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Izbornici u 3D uz 3D filmove"
 
+msgid "> OK also shows the description"
+msgstr "> OK prikazuje i opis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Reproduciraj glazbenu temu serija"
 
@@ -1058,6 +1061,9 @@ msgstr "U popisima se prikazuju samo vrijeme i datum, za ostalo se mora reproduc
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "U izborniku servera: što ste započeli i što je novo. Za sve vrste izbornika, a uz „kao u skinu“ samo ako skin ima mjesta za to."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "U playeru: prvo informacijska traka, sljedećim OK opis i glumci, zatim ništa."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1842,6 +1848,9 @@ msgstr "Pokreće se nakon ovog vremena bez pritiska tipke, prva tipka ga prekida
 msgid "Stop live TV."
 msgstr "Zaustavlja TV uživo."
 
+msgid "Stop playback?"
+msgstr "Zaustaviti reprodukciju?"
+
 msgid "Storage"
 msgstr "Pohrana"
 
@@ -2373,6 +2382,9 @@ msgstr "kao u skinu"
 
 msgid "ask"
 msgstr "pitaj"
+
+msgid "ask first, then stop playback"
+msgstr "prvo pitaj, zatim zaustavi reprodukciju"
 
 msgid "automatically"
 msgstr "automatski"

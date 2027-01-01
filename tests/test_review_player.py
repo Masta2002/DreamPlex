@@ -26,7 +26,7 @@ import DreamPlex.DPH_StillPicture as stillPicture  # noqa: E402
 HANDLERS = (
 	"playDisc", "onDiscClosed", "setMainFilm",
 	"onMediaOptionsReady", "showProblem", "onPlayerDataReady", "playSelectedMedia", "checkResume", "showBuffer", "removeTempPoster", "seekWatcher", "seekToStartPos", "seekToMinute", "getPlayer", "getPlayerState", "resumePlayerData", "setEnigmaServiceId",
-	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
+	"play", "playMedia", "buildPlayerData", "bufferFull", "bufferInfo", "exitFunction", "onExitAnswered", "subtitleChecker", "enableSubtitleNow", "disableSubtitleNow",
 	"onPlayerClosed", "leavePlayer", "getSubtitlePosition", "startSubtitleTrack", "showSubtitleTrack",
 )
 
@@ -56,12 +56,14 @@ class PlayerCase(titles.TitlesCase):
 			titles.HANDLERS = before
 		self.asked = []  # (work, onDone) of the requests to the server
 		self.exitMode = types.SimpleNamespace(value="2")
+		self.player.shown = False
 		self.scope.update({
 			"runInThread": lambda work, onDone, screen=None: self.asked.append((work, onDone)),
 			"RESUME_ATTEMPTS": 5, "RESUME_ATTEMPTS_NO_POSITION": 20, "join": os.path.join,
 			"config": types.SimpleNamespace(plugins=types.SimpleNamespace(dreamplex=types.SimpleNamespace(exitFunction=self.exitMode)),
 				misc=types.SimpleNamespace(standbyCounter=types.SimpleNamespace(removeNotifier=lambda function: None))),
 			"_": lambda text: text,
+			"MessageBox": types.SimpleNamespace(TYPE_YESNO=0),
 		})
 		del self.player.playMedia
 		self.lib.setPlaybackType = lambda mode: None
@@ -219,6 +221,37 @@ class TestLeaving(PlayerCase):
 		self.exitMode.value = "0"
 		self.player.exitFunction()
 		self.assertEqual(self.closed, [])
+
+	def testExitTakesTheInfoBarAwayFirst(self):
+		"""Who was used to that from TV ended the film (openATV board, 2027-01-01)."""
+		self.player.hide = lambda: setattr(self.player, "shown", False)
+		for mode, expected in (("0", 0), ("1", 1), ("2", 1)):
+			del self.closed[:]
+			self.exitMode.value, self.player.shown = mode, True
+			self.player.exitFunction()
+			self.assertEqual((self.closed, self.player.shown), ([], False), mode)
+			self.player.exitFunction()
+			self.assertEqual(len(self.closed), expected, mode)
+
+	def testExitAsksFirst(self):
+		asked = []
+		self.exitMode.value = "3"
+		self.player.session = types.SimpleNamespace(openWithCallback=lambda callback, *args: asked.append(callback), nav=self.player.session.nav)
+		self.player.exitFunction()
+		asked[0](False)
+		asked[0]()
+		self.assertEqual(self.closed, [])
+		asked[0](True)
+		self.assertEqual(self.closed, [(False, )])
+		asked[0](True)  # over already
+		self.assertEqual(len(self.closed), 1)
+
+	def testNothingIsAskedWhileATitleLoads(self):
+		self.exitMode.value = "3"
+		self.player.playNextEntry()
+		self.player.shown = True
+		self.player.exitFunction()
+		self.assertEqual(self.closed, [(False, )])
 
 	def testTheSoundIsBackAfterWinding(self):
 		for leave in (self.player.onPlayerClosed, self.player.playNextEntry):

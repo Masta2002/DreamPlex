@@ -287,6 +287,9 @@ msgstr "> Meni strežnika"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Meniji v 3D pri 3D-filmih"
 
+msgid "> OK also shows the description"
+msgstr "> OK prikaže tudi opis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Predvajaj glasbo serij"
 
@@ -1060,6 +1063,9 @@ msgstr "Na seznamih sta prikazana samo ura in datum, za ostalo se mora predvajat
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "V meniju strežnika: kaj ste začeli gledati in kaj je novega. Za vse sloge menija, pri »kot v preobleki« le, če ima preobleka prostor za to."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "V predvajalniku: najprej informacijska vrstica, z naslednjim OK opis in igralci, nato nič."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1844,6 +1850,9 @@ msgstr "Zažene se po tem času brez pritiska tipke, prva tipka ga konča. Ne me
 msgid "Stop live TV."
 msgstr "Ustavi TV v živo."
 
+msgid "Stop playback?"
+msgstr "Ustavim predvajanje?"
+
 msgid "Storage"
 msgstr "Shramba"
 
@@ -2375,6 +2384,9 @@ msgstr "kot v preobleki"
 
 msgid "ask"
 msgstr "vprašaj"
+
+msgid "ask first, then stop playback"
+msgstr "najprej vprašaj, nato ustavi predvajanje"
 
 msgid "automatically"
 msgstr "samodejno"

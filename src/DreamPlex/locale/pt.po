@@ -283,6 +283,9 @@ msgstr "> Menu de um servidor"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menus em 3D com filmes 3D"
 
+msgid "> OK also shows the description"
+msgstr "> OK mostra também a descrição"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Reproduzir o tema musical nas séries"
 
@@ -1056,6 +1059,9 @@ msgstr "Nas listas só aparecem a hora e a data, os outros precisam de um títul
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "No menu de um servidor: o que começou a ver e o que é novo. Para todos os estilos de menu; com «como na skin», só se a skin tiver lugar para isso."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "No leitor: primeiro a barra de informações, com o OK seguinte a descrição e o elenco, depois nada."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1840,6 +1846,9 @@ msgstr "Inicia após este tempo sem premir teclas, a primeira tecla termina-a. N
 msgid "Stop live TV."
 msgstr "Para a TV em direto."
 
+msgid "Stop playback?"
+msgstr "Parar a reprodução?"
+
 msgid "Storage"
 msgstr "Armazenamento"
 
@@ -2371,6 +2380,9 @@ msgstr "como na skin"
 
 msgid "ask"
 msgstr "perguntar"
+
+msgid "ask first, then stop playback"
+msgstr "perguntar primeiro, depois parar a reprodução"
 
 msgid "automatically"
 msgstr "automaticamente"

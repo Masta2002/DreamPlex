@@ -285,6 +285,9 @@ msgstr "> Menu servera"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menu v 3D pri 3D filmoch"
 
+msgid "> OK also shows the description"
+msgstr "> OK zobrazí aj popis"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Prehrávať zvučky seriálov"
 
@@ -1058,6 +1061,9 @@ msgstr "V zoznamoch sa zobrazuje len čas a dátum, ostatné potrebujú prehráv
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "V menu servera: čo ste začali pozerať a čo je nové. Pre všetky štýly menu, pri „podľa skinu“ len vtedy, keď má skin na to miesto."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "V prehrávači: najprv informačná lišta, ďalším OK popis a obsadenie, potom nič."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1842,6 +1848,9 @@ msgstr "Spustí sa po tomto čase bez stlačenia tlačidla, prvé tlačidlo ho u
 msgid "Stop live TV."
 msgstr "Zastaví živé vysielanie."
 
+msgid "Stop playback?"
+msgstr "Ukončiť prehrávanie?"
+
 msgid "Storage"
 msgstr "Úložisko"
 
@@ -2373,6 +2382,9 @@ msgstr "podľa skinu"
 
 msgid "ask"
 msgstr "opýtať sa"
+
+msgid "ask first, then stop playback"
+msgstr "najprv sa opýtať, potom ukončiť prehrávanie"
 
 msgid "automatically"
 msgstr "automaticky"

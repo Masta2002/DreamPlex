@@ -1024,7 +1024,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		else:
 			if self.playbackType != "2":
 				self.bufferInfo()
-			super().toggleShow()
+			if self.shown and self.loading is None and config.plugins.dreamplex.okShowsInfo.value:
+				self.hide()
+				self.showTitleInfo()
+			else:
+				super().toggleShow()
 
 	def bufferInfo(self):
 		if self.ENIGMA_SERVICE_ID in players.PROGRAMS:
@@ -1160,12 +1164,22 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 
 	def exitFunction(self):
 		mode = config.plugins.dreamplex.exitFunction.value
-		if mode == "2" and self.loading is None and self.currentIndex in self.playerData:
+		if self.shown and self.loading is None:  # as with TV: what is in front of the picture goes first
+			self.hide()
+
+		elif mode == "3" and self.loading is None:
+			self.session.openWithCallback(self.onExitAnswered, MessageBox, _("Stop playback?"), MessageBox.TYPE_YESNO)
+
+		elif mode == "2" and self.loading is None and self.currentIndex in self.playerData:
 			self.playerData[self.currentIndex].update({"playbackClock": self.playbackClock, "filmPosition": self.filmPosition})
 			self.tempPoster = None  # the title goes on, and so does its cover on the display
 			self.close((True, (self.playerData, self.ptr, self.id, self.currentIndex)))
 
 		elif mode != "0":  # while a title is loading there is nothing to go on with
+			self.leavePlayer()
+
+	def onExitAnswered(self, answer=False):
+		if answer and not self.isOver:  # the title may have ended meanwhile
 			self.leavePlayer()
 
 	def onPlayerClosed(self):

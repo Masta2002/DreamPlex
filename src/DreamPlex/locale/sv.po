@@ -283,6 +283,9 @@ msgstr "> Servermeny"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Menyer i 3D vid 3D-filmer"
 
+msgid "> OK also shows the description"
+msgstr "> OK visar även beskrivningen"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Spela temamusik för serier"
 
@@ -1056,6 +1059,9 @@ msgstr "I listor visas bara tid och datum, de andra kräver en titel som spelas.
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "I serverns meny: det du har börjat på och det som är nytt. För alla menytyper, men med 'som i skinet' bara om skinet har plats för det."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "I spelaren: först infofältet, med nästa OK beskrivning och medverkande, sedan inget."
 
 msgid "Info:"
 msgstr "Info:"
@@ -1840,6 +1846,9 @@ msgstr "Startar efter den här tiden utan knapptryckning, den första knappen av
 msgid "Stop live TV."
 msgstr "Stoppar live-TV."
 
+msgid "Stop playback?"
+msgstr "Stoppa uppspelningen?"
+
 msgid "Storage"
 msgstr "Lagring"
 
@@ -2371,6 +2380,9 @@ msgstr "som i skinet"
 
 msgid "ask"
 msgstr "fråga"
+
+msgid "ask first, then stop playback"
+msgstr "fråga först, stoppa sedan uppspelningen"
 
 msgid "automatically"
 msgstr "automatiskt"

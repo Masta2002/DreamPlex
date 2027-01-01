@@ -283,6 +283,9 @@ msgstr "> Palvelimen valikko"
 msgid "> Menus in 3D with 3D films"
 msgstr "> Valikot 3D:nä 3D-elokuvissa"
 
+msgid "> OK also shows the description"
+msgstr "> OK näyttää myös kuvauksen"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Toista sarjojen tunnusmusiikki"
 
@@ -1056,6 +1059,9 @@ msgstr "Listoissa näkyvät vain kellonaika ja päivämäärä, muut vaativat to
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Palvelimen valikossa: mitä olet aloittanut ja mitä uutta on. Kaikille valikkotyyleille, mutta valinnalla 'kuten ulkoasussa' vain, jos ulkoasussa on sille paikka."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Soittimessa: ensin tietopalkki, seuraavalla OK:lla kuvaus ja näyttelijät, sitten ei mitään."
 
 msgid "Info:"
 msgstr "Tiedot:"
@@ -1840,6 +1846,9 @@ msgstr "Käynnistyy tämän ajan kuluttua ilman näppäimen painallusta, ensimm�
 msgid "Stop live TV."
 msgstr "Pysäyttää live-TV:n."
 
+msgid "Stop playback?"
+msgstr "Lopetetaanko toisto?"
+
 msgid "Storage"
 msgstr "Tallennustila"
 
@@ -2371,6 +2380,9 @@ msgstr "kuten ulkoasussa"
 
 msgid "ask"
 msgstr "kysy"
+
+msgid "ask first, then stop playback"
+msgstr "kysy ensin, lopeta sitten toisto"
 
 msgid "automatically"
 msgstr "automaattisesti"

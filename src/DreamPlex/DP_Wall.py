@@ -1124,13 +1124,15 @@ class DPS_TitleInfo(Screen):
 	def __init__(self, session, data):
 		Screen.__init__(self, session)
 		self.data = data
+		self.isOkPressed = False
 		for name, text in (("title", titleTexts.getName(data)), ("info", titleTexts.getInfo(data)), ("tagline", data.get("tagline", "")), ("people", titleTexts.getPeople(data))):
 			self[name] = Label(text)
 		self["summary"] = ScrollLabel(data.get("summary") or data.get("parentSummary", ""))
 		self["poster"] = Pixmap()
 		self["actions"] = ActionMap(["DPS_TitleInfo", "OkCancelActions", "DirectionActions"], {
 			"close": self.close,
-			"ok": self.close,
+			"okPressed": self.okPressed,
+			"okReleased": self.okReleased,
 			"cancel": self.close,
 			"up": self["summary"].pageUp,
 			"down": self["summary"].pageDown,
@@ -1140,6 +1142,14 @@ class DPS_TitleInfo(Screen):
 		self.pictures = PictureLoader(self, self.showPicture)
 		self.onLayoutFinish.append(self.loadPoster)
 		self.onClose.append(self.pictures.close)
+
+	def okPressed(self):
+		self.isOkPressed = True
+
+	def okReleased(self):
+		"""The player opens its info bar with the release of OK, it must not get that one. And the one of the OK that opened this screen does not close it."""
+		if self.isOkPressed:
+			self.close()
 
 	def loadPoster(self):
 		size = self["poster"].instance.size()

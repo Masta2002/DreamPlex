@@ -283,6 +283,9 @@ msgstr "> Sunucu menüsü"
 msgid "> Menus in 3D with 3D films"
 msgstr "> 3D filmlerde menüler de 3D"
 
+msgid "> OK also shows the description"
+msgstr "> OK açıklamayı da gösterir"
+
 msgid "> Play Themes in TV Shows"
 msgstr "> Dizilerde tema müziğini çal"
 
@@ -1056,6 +1059,9 @@ msgstr "Listelerde yalnızca saat ve tarih gösterilir, diğerleri için oynatı
 
 msgid "In the menu of a server: what you started and what is new. For all styles of the menu but the one of the skin, which needs a place for it."
 msgstr "Sunucu menüsünde: başladıklarınız ve yeni olanlar. Tüm menü biçimleri için; “arayüzdeki gibi” seçiliyse yalnızca arayüzde bunun için yer varsa."
+
+msgid "In the player: first the info bar, with the next OK the description and cast, then nothing."
+msgstr "Oynatıcıda: önce bilgi çubuğu, sonraki OK ile açıklama ve oyuncular, sonra hiçbir şey."
 
 msgid "Info:"
 msgstr "Bilgi:"
@@ -1840,6 +1846,9 @@ msgstr "Bu süre boyunca tuşa basılmazsa başlar, ilk tuş kapatır. Oynatma s
 msgid "Stop live TV."
 msgstr "Canlı TV'yi durdurur."
 
+msgid "Stop playback?"
+msgstr "Oynatma durdurulsun mu?"
+
 msgid "Storage"
 msgstr "Depolama"
 
@@ -2371,6 +2380,9 @@ msgstr "arayüzdeki gibi"
 
 msgid "ask"
 msgstr "sor"
+
+msgid "ask first, then stop playback"
+msgstr "önce sor, sonra oynatmayı durdur"
 
 msgid "automatically"
 msgstr "otomatik olarak"
