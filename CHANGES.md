@@ -18,6 +18,8 @@ V 3.0.2
 * plex.tv: the list of the servers is left out when there is only one
 * option: EXIT closes DreamPlex in the menu of a server with autostart, without the way over the main menu
 * EXIT in the player takes the info bar away first, whatever it is set to
+* OK hides the info bar of the player again, it came back as soon as the key was released; in a pause OK goes on without opening it
+* the info bar no longer comes back when the description is closed
 * options: EXIT in the player asks before it stops the playback; OK shows the info bar, the description and nothing one after the other
 * two servers with the same name no longer show the pictures of each other
 * the settings show a preview of the skins: OK on "Used Skin"

@@ -213,6 +213,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		self["actions"] = ActionMap(["DPS_Player"],
 		{
 		"cancel": self.hide,
+		"ok": self.okPressed,
 		"exitFunction": self.exitFunction,
 		"keyTv": self.leavePlayer,
 		"stop": self.leavePlayer,
@@ -889,14 +890,17 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def unPauseService(self):
 		# the one of the image also ends winding by jumps, which left the sound
 		# off for good, and takes the pause off the display
-		super().unPauseService()
+		isPlaying = self.isPlayingNormally()  # enigma2 comes here with each OK
+		result = super().unPauseService()
 		self.showSpeed(self.SEEK_STATE_PLAY)  # enigma2 does not tell the end of winding by jumps
-		self.skipToggleShow = False  # it hides nothing here that OK would have to skip
-		self.hide()
-
+		self.skipToggleShow = False  # okPressed() takes care of that, after PLAY the next OK would do nothing
+		if not isPlaying:
+			self.hide()
 		# clock and report: onSeekStateChanged(), called by setSeekState()
+		return result  # OpenViX: 0 hands OK on to the info bar
 
-		# clock and report: onSeekStateChanged(), called by setSeekState()
+	def isPlayingNormally(self):
+		return self.seekstate == self.SEEK_STATE_PLAY and not getattr(self, "seekAction", 0)  # only openATV winds by jumps
 
 	def setSeekState(self, state):
 		if self.filmPosition is not None and self.seekstate != state:
@@ -1018,15 +1022,21 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		else:
 			self.bufferInfo()
 
+	def okPressed(self):
+		"""enigma2 ends a pause or the winding when OK is pressed, and openATV opens the info bar when it is released: one of them is enough."""
+		self.isOkUsed = not self.isPlayingNormally()
+		return 0  # the others want it as well
+
 	def toggleShow(self):
-		if self.isOkUsed:  # pressed for an offer, this is its release
+		if self.isOkUsed:  # pressed for an offer or to go on, this is its release
 			self.isOkUsed = False
 		else:
 			if self.playbackType != "2":
 				self.bufferInfo()
-			if self.shown and self.loading is None and config.plugins.dreamplex.okShowsInfo.value:
+			if self.shown:  # enigma2 would look for the event of a channel
 				self.hide()
-				self.showTitleInfo()
+				if self.loading is None and config.plugins.dreamplex.okShowsInfo.value:
+					self.showTitleInfo()
 			else:
 				super().toggleShow()
 

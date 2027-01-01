@@ -375,6 +375,7 @@ class PlayerExtras(ShowsOnDisplay):
 
 	def showTitleInfo(self):
 		from .DP_Wall import DPS_TitleInfo  # only for those who ask for it
+		self.hide()  # else enigma2 shows the info bar again afterwards
 		self.session.open(DPS_TitleInfo, self.getTitleData())
 
 	def getTitleData(self):
