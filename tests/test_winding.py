@@ -128,6 +128,25 @@ class TestWindingByJumps(WindingCase):
 		self.position = 0, 5996 * PTS
 		self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
 
+	def testAJumpIntoTheLastSecond(self):
+		self.player.seekAction, self.length = 8, (0, 4000 * PTS)
+		for seconds in (5999, 5999.5, 6000, 6100):
+			self.position = 0, int(seconds * PTS)
+			self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS, "not back to the guess")
+
+	def testAConvertedTitleThatAddsUpToMore(self):
+		self.player.seekAction, self.length = 8, (0, 6003 * PTS)
+		for seconds in (5996, 5999.5):
+			self.position = 0, int(seconds * PTS)
+			self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
+		self.position = 0, 6001 * PTS
+		self.assertEqual(self.player.getEndOfWinding(), 6002 * PTS, "the server was wrong")
+
+	def testTheServerDoesNotKnowTheLength(self):
+		self.player.seekAction, self.player.getMediaDuration = 8, lambda: 0
+		self.position = 0, 5996 * PTS
+		self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
+
 	def testWithoutAnAnswerOfTheService(self):
 		self.player.seekAction = 8
 		for position, length in ((None, (0, 9 * PTS)), ((0, 9 * PTS), None), ((-1, 0), (0, 9 * PTS)), ((0, 9 * PTS), (-1, 0)), ((0, 0), (0, PTS))):

@@ -941,8 +941,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	def getEndOfWinding(self):
 		"""
 		One second before the end if the next jump goes further than that, enigma2
-		would jump on behind it for ever. Of a .ts file the player only guesses the
-		length: who is past that is not sent back.
+		would jump on behind it for ever. The length of the server comes first: the
+		player only guesses that of a .ts file, and of a converted title it adds up
+		the pieces, which can be seconds more than there is to play. Who is past one
+		of them is not sent back to it.
 		"""
 		# up to that speed the service winds itself, or enigma2 jumps to targets and knows the end
 		if self.seekAction <= int(config.seek.withjumps_after_ff_speed.value) or getattr(self, "seekJumpSpeed", 0):
@@ -953,8 +955,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			return None
 
 		end, lastSecond = length[1] - PTS, (self.getMediaDuration() - 1) * PTS
-		if end <= position[1] < lastSecond:
+		if lastSecond < end and position[1] < lastSecond + PTS:
 			end = lastSecond
+		elif position[1] >= end:  # also in the very last second, where a jump can land
+			end = max(end, lastSecond)
 		jump = self.seekAction * int(config.seek.withjumps_forwards_ms.value) * PTS // 1000
 		return end if position[1] + jump >= end else None
 

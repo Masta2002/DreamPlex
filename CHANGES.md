@@ -31,7 +31,7 @@ V 3.0.2
 * another skin frees the pictures of the one before, the background could be missing after some changes
 * the picture of the VIDEO key is also shown when the trailers come from YouTube
 * theme music also for films, and in the views with covers and posters; Jellyfin and Emby: theme videos in place of the backdrop. Off at first, see the settings for the views; they no longer need "Stop Live TV on startup"
-* winding: a pause at 2x or 4x no longer starts the title all over again, the remote control answers at 8x and backwards, and the winding stops before the end of the title
+* winding: a pause at 2x or 4x no longer starts the title all over again, the remote control answers at 8x and backwards, and the winding stops before the end of the title, also of a converted one
 * "delete Media" says when there is no picture to delete, and leaves those of other titles alone
 
 V 3.0.1
