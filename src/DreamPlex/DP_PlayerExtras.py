@@ -33,6 +33,7 @@ from Components.Sources.Source import Source
 from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+from Tools.Directories import fileExists
 
 from . import _
 from .DP_Display import ShowsOnDisplay
@@ -270,6 +271,45 @@ class PlaybackTime(Source):
 		self.changed((self.CHANGED_SPECIFIC, iPlayableService.evCuesheetChanged))
 
 
+class NowPlaying:
+	"""
+	For other plugins such as LCD4linux: title, position and length of what the
+	player shows. enigma2 only estimates the length of a .ts file that comes
+	over the network, and has none when the server converts the title.
+
+	Nothing of DreamPlex has to be loaded for it, without a player there is no
+	such module:
+
+		module = modules.get("Plugins.Extensions.DreamPlex.DP_PlayerExtras")
+		data = module.nowPlaying.getData() if module else {}
+		if data.get("Active"):
+			length, position = data["Length"], data["CurrentTime"]
+
+	The keys are those of IPTVExtMoviePlayer.playback in E2iPlayer. Other
+	plugins rely on them and on the names here, so they must stay.
+	"""
+
+	player = None
+
+	def getData(self):
+		"""{} while nothing plays. Length and CurrentTime in seconds, Length is 0 when nobody knows it."""
+		player = self.player
+		data = {}
+		if player is not None and player.timelineWatcher is not None and player.loading is None and not player.isOver and player.seekstate != player.SEEK_STATE_EOF:
+			data = {
+				"Active": True,
+				"Title": player.getServiceTitle(),
+				"Length": player.getMediaDuration(),
+				"CurrentTime": int(player.getPlaybackPosition() or 0),
+				"Paused": player.seekstate == player.SEEK_STATE_PAUSE,
+				"CoverFile": player.whatPoster if player.whatPoster and fileExists(player.whatPoster) else ""
+			}
+		return data
+
+
+nowPlaying = NowPlaying()
+
+
 class PlayerExtras(ShowsOnDisplay):
 	"""Skip intro and credits, countdown to the next title, chapters. Mixed into DP_Player."""
 
@@ -280,6 +320,7 @@ class PlayerExtras(ShowsOnDisplay):
 	lastChapterEnd = 0  # until then
 
 	def initExtras(self):
+		nowPlaying.player = self
 		self.initDisplay()
 		self.skipPlan = None
 		self.skipTarget = None  # position OK leads to, or "next"
@@ -304,6 +345,8 @@ class PlayerExtras(ShowsOnDisplay):
 		self.onClose.append(self.closeExtras)
 
 	def closeExtras(self):
+		if nowPlaying.player is self:  # else the next one is there already
+			nowPlaying.player = None
 		self.wholePicture.stop()
 		threeD.restore()
 		self.skipTimer.stop()
