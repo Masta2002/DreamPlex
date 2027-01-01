@@ -11,6 +11,7 @@ V 3.0.2
 * the folder of a DVD starts sooner: the places for the jumps come from the disc's own list of times instead of about a thousand looks into the film
 * Jellyfin and Emby: all other DVDs and Blu-rays are converted by the server, whatever playback type is set
 * "use for Mapping" also finds the folder of a DVD or Blu-ray
+* the player shows the speed in front of the title while it winds
 * two servers with the same name no longer show the pictures of each other
 * the settings show a preview of the skins: OK on "Used Skin"
 * all skins: nothing of the screen before shows through when a receiver does not draw the background

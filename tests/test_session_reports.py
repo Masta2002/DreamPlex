@@ -59,7 +59,7 @@ WATCHED = "/:/scrobble"
 
 HANDLERS = (
 	"handleProgress", "getReport", "setMainFilm", "reportEnd", "stopWatchers", "stopTranscoding", "leavePlayerConfirmed", "updateTimeline",
-	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "endWinding", "stopWinding", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "setHeartbeat",
+	"getPlaybackPosition", "isJumping", "getMediaDuration", "pauseService", "endWinding", "stopWinding", "unPauseService", "onSeekStateChanged", "showStateOnDisplay", "showSpeed", "getTitle", "setHeartbeat",
 	"keepTranscoderAlive", "setPlayerData", "doSeek", "doSeekRelative", "isStreamInDoubt",
 )
 
@@ -431,6 +431,7 @@ class PlayerCase(unittest.TestCase):
 		player.playbackType = "1"
 		player.universalTranscoder = True
 		player.calculateEndingTime = False
+		player.playerData, player.currentIndex = {0: {}}, 0
 		player.resumeStamp = None
 		player.skipTimer = _Timer()
 		player.videoData = {"duration": str(LENGTH * 1000)}

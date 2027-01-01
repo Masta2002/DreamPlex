@@ -179,6 +179,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# the pause key, is what the clock and the pause reports follow
 		self.onPlayStateChanged.append(self.onSeekStateChanged)
 		self.onPlayStateChanged.append(self.showStateOnDisplay)
+		self.onPlayStateChanged.append(self.showSpeed)
 		printl(f"currentIndex: {currentIndex}", self, "D")
 
 		self.listViewList = listViewList
@@ -864,6 +865,17 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		for x in self.onChangedEntry:
 			x(text, "" if sign < 3 else text.split()[-1], sign)
 
+	def showSpeed(self, state):
+		"""
+		In front of the title, where every skin has a place for it and a long title does not push it out.
+
+		@param state: as enigma2 hands it over, while winding by jumps self.seekstate says nothing of the speed
+		"""
+		title = self.getTitle()
+		if title and self.loading is None:  # otherwise it is not known yet
+			speed = state[3] if state[1] else f"> 1{state[3]}x" if state[2] else ""
+			self["mediaTitle"].setText(f"{speed}   {title}" if speed else title)
+
 	def setHeartbeat(self, isWanted):
 		"""A server ends the transcoding when nobody asks for more in a long pause."""
 		if isWanted and self.playbackType == "1" and self.universalTranscoder:
@@ -878,6 +890,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# the one of the image also ends winding by jumps, which left the sound
 		# off for good, and takes the pause off the display
 		super().unPauseService()
+		self.showSpeed(self.SEEK_STATE_PLAY)  # enigma2 does not tell the end of winding by jumps
 		self.skipToggleShow = False  # it hides nothing here that OK would have to skip
 		self.hide()
 

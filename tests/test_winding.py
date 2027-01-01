@@ -5,6 +5,7 @@ import os
 import sys
 import types
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -60,6 +61,38 @@ class TestAPause(WindingCase):
 		self.player.seekAction = -8
 		self.player.pauseService()
 		self.assertEqual((self.states, self.player.seekAction, self.sound), ([self.player.SEEK_STATE_PAUSE], 0, [False]))
+
+
+class TestTheSpeed(WindingCase):
+	def setUp(self):
+		super().setUp()
+		self.player.loading, self.text = None, None
+		self.player.getTitle = lambda: self.title
+		self.title = "Heat"
+		widget = types.SimpleNamespace(setText=lambda text: setattr(self, "text", text))
+		change = mock.patch.object(type(self.player), "__getitem__", lambda player, name: {"mediaTitle": widget}[name])
+		change.start()
+		self.addCleanup(change.stop)
+
+	def getText(self, state):
+		self.player.showSpeed(state)
+		return self.text
+
+	def testInFrontOfTheTitle(self):
+		for state, text in (((0, 2, 0, ">> 2x"), ">> 2x   Heat"), ((0, -8, 0, "<< 8x"), "<< 8x   Heat"), ((0, 0, 4, "/4"), "> 1/4x   Heat"), (self.player.SEEK_STATE_PAUSE, "Heat"), (self.player.SEEK_STATE_PLAY, "Heat")):
+			self.assertEqual(self.getText(state), text)
+
+	def testPlayEndsIt(self):
+		"""While enigma2 winds by jumps the state is that of playing all the time, so nobody is told of the end."""
+		self.getText((0, 8, 0, ">> 8x"))
+		self.player.unPauseService()
+		self.assertEqual(self.text, "Heat")
+
+	def testNotWhileATitleLoads(self):
+		self.player.loading = object()
+		self.assertIsNone(self.getText(self.player.SEEK_STATE_PLAY))
+		self.player.loading, self.title = None, ""
+		self.assertIsNone(self.getText(self.player.SEEK_STATE_PLAY))
 
 
 class TestWindingByJumps(WindingCase):
