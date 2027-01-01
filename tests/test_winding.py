@@ -29,6 +29,7 @@ class WindingCase(review.PlayerCase):
 			review.HANDLERS = before
 		number = types.SimpleNamespace
 		self.scope["config"].seek = number(withjumps_after_ff_speed=number(value="4"), withjumps_forwards_ms=number(value="700"), withjumps_repeat_ms=number(value="200"))
+		self.scope["config"].usage = number(show_infobar_on_skip=number(value=False))
 		self.jumps, self.steps, self.states = [], [], []
 		player = self.player
 		player.getPlayPosition = lambda: self.position
@@ -142,10 +143,56 @@ class TestWindingByJumps(WindingCase):
 		self.position = 0, 6001 * PTS
 		self.assertEqual(self.player.getEndOfWinding(), 6002 * PTS, "the server was wrong")
 
+	def testOnlyTheServerKnowsTheLength(self):
+		self.player.seekAction = 8
+		for self.length in (None, (-1, 0), (0, 0)):
+			for seconds, end in ((600, None), (5996, 5999 * PTS), (5999.5, 5999 * PTS), (6001, None)):
+				self.position = 0, int(seconds * PTS)
+				self.assertEqual(self.player.getEndOfWinding(), end, (self.length, seconds))
+			self.position = -1, 0
+			self.assertIsNone(self.player.getEndOfWinding())
+
+	def testTheNextJumpStartsFromTheLastTarget(self):
+		"""ServiceApp: the picture was at 3 minutes, the time on the screen ran on to 28 of a title of 5 (2027-01-01)."""
+		player = self.player
+		goals, relative = [], []
+		player.filmPosition, player.showAfterSeek = None, lambda: None
+		player.skipTo = lambda seconds: (goals.append(round(seconds)), player.playbackClock.syncTo(seconds))
+		with mock.patch.object(reports._InfoBarSeek, "doSeekRelative", lambda x, pts: relative.append(pts)):
+			player.jumpEnd = 0
+			player.playbackClock.syncTo(600)
+			for x in range(3):
+				player.doSeekRelative(30 * PTS)
+			self.assertEqual((relative, goals), ([30 * PTS], [660, 690]))
+			self.position = 0, 690 * PTS  # it has arrived
+			player.doSeekRelative(30 * PTS)
+			self.assertEqual(len(relative), 2)
+
+	def testAJumpBehindTheEnd(self):
+		"""enigma2 makes the jumps longer when the position does not move: 22 s at 8x."""
+		player = self.player
+		goals, relative = [], []
+		player.filmPosition, player.showAfterSeek, player.skipTo = None, lambda: None, goals.append
+		with mock.patch.object(reports._InfoBarSeek, "doSeekRelative", lambda x, pts: relative.append(pts // PTS)):
+			for seconds, jump in ((5990, 22), (5990, 5), (5999, 22), (5990, -22)):
+				player.jumpEnd, self.position = 0, (0, seconds * PTS)
+				player.playbackClock.syncTo(seconds)
+				player.doSeekRelative(jump * PTS)
+			self.position = -1, 0
+			player.doSeekRelative(9000 * PTS)
+		self.assertEqual((goals, relative), ([6012], [5, 22, -22, 9000]), "skipTo() knows the last place")
+
+	def testTheEndWhileAJumpIsOnItsWay(self):
+		self.player.seekAction, self.player.jumpEnd = 8, float("inf")
+		self.player.playbackClock.syncTo(5997)
+		self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
+
 	def testTheServerDoesNotKnowTheLength(self):
 		self.player.seekAction, self.player.getMediaDuration = 8, lambda: 0
 		self.position = 0, 5996 * PTS
 		self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
+		self.length = -1, 0
+		self.assertIsNone(self.player.getEndOfWinding())
 
 	def testWithoutAnAnswerOfTheService(self):
 		self.player.seekAction = 8

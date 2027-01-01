@@ -944,17 +944,27 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		would jump on behind it for ever. The length of the server comes first: the
 		player only guesses that of a .ts file, and of a converted title it adds up
 		the pieces, which can be seconds more than there is to play. Who is past one
-		of them is not sent back to it.
+		of them is not sent back to it. The players of ServiceApp do not know the
+		length of a converted title at all.
 		"""
 		# up to that speed the service winds itself, or enigma2 jumps to targets and knows the end
 		if self.seekAction <= int(config.seek.withjumps_after_ff_speed.value) or getattr(self, "seekJumpSpeed", 0):
 			return None
 
 		position, length = self.getPlayPosition(), self.getPlayLength()
-		if position is None or length is None or position[0] or length[0] or length[1] < 2 * PTS:
+		if position is None or position[0]:
 			return None
+		if self.isJumpOnItsWay():
+			position = 0, int(self.playbackClock.getPosition() * PTS)
 
-		end, lastSecond = length[1] - PTS, (self.getMediaDuration() - 1) * PTS
+		lastSecond = (self.getMediaDuration() - 1) * PTS
+		if length is None or length[0] or length[1] < 2 * PTS:
+			if not position[1] < lastSecond + PTS:
+				return None
+			end = lastSecond
+		else:
+			end = length[1] - PTS
+
 		if lastSecond < end and position[1] < lastSecond + PTS:
 			end = lastSecond
 		elif position[1] >= end:  # also in the very last second, where a jump can land
@@ -1418,6 +1428,11 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.jumpEnd = 0
 		return self.jumpEnd > 0
 
+	def isJumpOnItsWay(self):
+		"""The player has a position, but not yet the one it was told to jump to."""
+		position = self.getPlayPosition()
+		return self.playbackClock is not None and position is not None and position[0] == 0 and self.isJumping(position[1] // PTS)
+
 	def doSeek(self, pts):
 		# keep the clock on the jump target, otherwise every resume or
 		# absolute seek in HLS would leave the estimate at the old spot
@@ -1432,8 +1447,22 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		super().doSeek(pts)
 
 	def doSeekRelative(self, pts):
-		if self.filmPosition is not None and pts:  # enigma2 would start from the position that it takes for the right one
-			self.skipTo(max(0, self.filmPosition.clock.getPosition() + pts / PTS))
+		position, start, target = self.getPlayPosition(), None, 0
+		# enigma2 would start from the position that it takes for the right one. The
+		# players of ServiceApp need a moment for a jump: the next one started from
+		# the place before the first, and winding never got to the end
+		isBehind = self.filmPosition is not None or self.isJumpOnItsWay()
+		if isBehind:
+			start = self.playbackClock.getPosition()
+		elif position is not None and position[0] == 0:
+			start = position[1] / PTS
+		if start is not None:
+			target = start + pts / PTS
+		# behind the end is a black picture, or the player stops at once and the
+		# title does not count as watched
+		isTooFar = start is not None and start < self.getMediaDuration() - 2 < target
+		if pts and (isBehind or isTooFar):
+			self.skipTo(max(0, target))
 			if config.usage.show_infobar_on_skip.value:
 				self.showAfterSeek()
 			return
