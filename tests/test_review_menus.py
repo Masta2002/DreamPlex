@@ -287,6 +287,40 @@ class TestTheServerMenu(_Case):
 		for name in ("currentMenuDataDict", "currentIndexDict"):
 			self.assertFalse(hasattr(server_menu.DPS_ServerMenu, name))
 
+	def closing(self, closesPlugin, rows):
+		menu, closed = self.menu(), []
+		menu.close = lambda *answer: closed.append(answer)
+		menu.refreshMenu = lambda: None
+		menu.closesPlugin = closesPlugin
+		widget = mock.Mock(setList=lambda rows: setattr(menu, "shown", rows), getCurrent=lambda: menu.shown[-1])
+		patcher = mock.patch.object(type(menu), "__getitem__", lambda self, name: widget, create=True)
+		patcher.start()
+		self.addCleanup(patcher.stop)
+		with mock.patch.object(server_menu.newTitles, "start"):
+			if rows:
+				menu.showLibraries(rows)
+		return menu, closed
+
+	def test_exit_closes_the_plugin_if_that_is_wanted(self):
+		films = ("Films", 1, "movieEntry", {})
+		for closesPlugin, rows, names, expected in ((False, [films], ["Films"], False), (True, [films], ["Films", "Main Menu"], True), (True, [], [], False)):
+			menu, closed = self.closing(closesPlugin, rows)
+			self.assertEqual([x[0] for x in menu.g_serverDataMenu], names)
+			menu.cancel()
+			self.assertEqual(closed, [(expected, )])
+
+	def test_the_main_menu_is_an_entry_then(self):
+		menu, closed = self.closing(True, [("Films", 1, "movieEntry", {})])
+		menu.okbuttonClick()
+		self.assertEqual((closed, menu.menuStep), ([(False, )], 0))
+
+	def test_but_only_in_the_first_list(self):
+		menu, closed = self.closing(True, [])
+		menu.menuStep = 1
+		with mock.patch.object(server_menu.newTitles, "start"):
+			menu.showLibraries([("Films", 1, "movieEntry", {})])
+		self.assertEqual([x[0] for x in menu.shown], ["Films"])
+
 	def test_the_green_key_without_home_users(self):
 		menu = self.menu(homeUsers=False)
 		menu.onKeyGreen()

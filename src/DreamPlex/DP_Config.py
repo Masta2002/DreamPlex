@@ -149,6 +149,7 @@ def initServerEntryConfig():
 		config.plugins.dreamplex.Entries[i].id.value = max(usedIds) + 1
 	config.plugins.dreamplex.Entries[i].state = ConfigYesNo(default=True)
 	config.plugins.dreamplex.Entries[i].autostart = ConfigYesNo()
+	config.plugins.dreamplex.Entries[i].exitClosesPlugin = ConfigYesNo()
 	config.plugins.dreamplex.Entries[i].name = ConfigText(default=defaultName, visible_width=50, fixed_size=False)
 	config.plugins.dreamplex.Entries[i].serverKind = ConfigSelection(default="plex", choices=[("plex", "Plex"), ("jellyfin", "Jellyfin"), ("emby", "Emby")])
 	config.plugins.dreamplex.Entries[i].connectionType = ConfigSelection(default="0", choices=[("0", _("IP")), ("1", _("DNS")), ("2", _("plex.tv"))])

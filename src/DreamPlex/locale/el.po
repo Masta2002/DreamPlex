@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Μετονομασία υποτίτλων στην απευθείας τοπική λειτουργία"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Το Exit κλείνει το DreamPlex"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2333,6 +2336,9 @@ msgstr "Με τη διαδρομή, αν υπάρχει, π.χ. my.server.net/je
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Χωρίς ζωντανή TV πίσω από τα μενού η οθόνη γίνεται πάντα μαύρη."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Χωρίς το κύριο μενού, που είναι τότε η τελευταία επιλογή στο μενού αυτού του διακομιστή."
 
 msgid "Without this option we just print to console."
 msgstr "Χωρίς αυτήν την επιλογή τα μηνύματα εμφανίζονται μόνο στην κονσόλα."

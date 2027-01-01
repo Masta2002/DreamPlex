@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Redenumește subtitrările în modul local direct"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit închide DreamPlex"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2335,6 +2338,9 @@ msgstr "Cu calea, dacă există, de ex. serverul.meu.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Fără TV live în spatele meniurilor, ecranul devine mereu negru."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Fără trecerea prin meniul principal, care este atunci ultima intrare din meniul acestui server."
 
 msgid "Without this option we just print to console."
 msgstr "Fără această opțiune, mesajele apar doar în consolă."

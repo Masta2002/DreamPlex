@@ -171,7 +171,7 @@ class TestTheMenus(_Case):
 		"""Else a menu that Plex has does not open here."""
 		source = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "DreamPlex")
 		onlyPlex = {  # behind settings and questions that only Plex has
-			"getHomeUsersFromPlex", "getNewMyPlexToken", "getPlexUserTokenForLocalServerAuthentication", "getSharedServerForPlexUser", "getXmlTreeFromPlex", "getXmlTreeFromUrl",
+			"forgetAccount", "getHomeUsersFromPlex", "getNewMyPlexToken", "getPlexUserTokenForLocalServerAuthentication", "getSharedServerForPlexUser", "getXmlTreeFromPlex", "getXmlTreeFromUrl",
 			"g_myplex_password", "g_myplex_username", "serverConfig_myplexToken", "setAccessTokenHeader", "switchHomeUser"
 		}
 		used = set()

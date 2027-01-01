@@ -124,10 +124,12 @@ class TestEnteringAServer(unittest.TestCase):
 			checkServerState, onServerChecked = scope["checkServerState"], scope["onServerChecked"]
 			g_serverConfig = serverConfig
 			plexInstance = None
+			isAutostart = False
+			onServerClosed = None
 
 			class session(object):
 				@staticmethod
-				def open(screen, config):
+				def openWithCallback(callback, screen, config, closesPlugin):
 					shown.append(screen)
 
 			def showOfflineMessage(self):

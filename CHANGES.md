@@ -12,6 +12,10 @@ V 3.0.2
 * Jellyfin and Emby: all other DVDs and Blu-rays are converted by the server, whatever playback type is set
 * "use for Mapping" also finds the folder of a DVD or Blu-ray
 * the player shows the speed in front of the title while it winds
+* plex.tv: another account in the settings of a server replaces the one before; its libraries were still shown, as its tokens stayed
+* plex.tv: the token for a server at home is fetched by itself when the settings are saved
+* plex.tv: the list of the servers is left out when there is only one
+* option: EXIT closes DreamPlex in the menu of a server with autostart, without the way over the main menu
 * two servers with the same name no longer show the pictures of each other
 * the settings show a preview of the skins: OK on "Used Skin"
 * all skins: nothing of the screen before shows through when a receiver does not draw the background

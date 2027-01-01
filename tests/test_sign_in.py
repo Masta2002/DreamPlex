@@ -37,8 +37,8 @@ ACCOUNT = '<user id="7" authenticationToken="token"/>'
 REFUSED = "<errors><error>Invalid email, username, or password.</error></errors>"
 NO_TOKEN = "<errors><error>Invalid authentication token.</error></errors>"
 MOVIES = '<MediaContainer><Directory title="Films" type="movie" key="1" uuid="u"/></MediaContainer>'
-# plex.tv says which server a section is of, and the menu shows the servers
-SERVER = MOVIES.replace("<Directory ", '<Directory serverName="Home" ')
+# plex.tv says which server a section is of, and the menu shows the servers if there are several
+SERVER = "<MediaContainer>%s</MediaContainer>" % "".join('<Directory serverName="%s" title="Films" type="movie" key="1" uuid="u"/>' % x for x in ("Home", "Cabin"))
 AT_HOME = "/library/sections"
 
 
@@ -285,7 +285,7 @@ class TestOpeningAServer(_Case):
 		self.plex_tv_lets_in()
 		self.open(myplexHomeUsers=True)
 		self.answer()
-		self.assertEqual([row[0] for row in self.menu["menu"].list], ["Home"])
+		self.assertEqual([row[0] for row in self.menu["menu"].list], ["Home", "Cabin"])
 		self.assertEqual((self.messages, self.menu.titles[1:]), ([], ["Server Menu"]))
 		self.assertEqual((self.stored()[0], self.menu["text_HomeUser"].text), ("token", "someone"))
 

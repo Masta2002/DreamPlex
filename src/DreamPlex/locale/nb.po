@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Gi undertekster nytt navn i modusen Direkte lokalt"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit lukker DreamPlex"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2333,6 +2336,9 @@ msgstr "Med banen hvis det finnes en, f.eks. min.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Uten direkte-TV bak menyene blir skjermen alltid svart."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Uten veien om hovedmenyen, som da er det siste punktet i menyen til denne serveren."
 
 msgid "Without this option we just print to console."
 msgstr "Uten dette alternativet vises meldingene bare i konsollen."

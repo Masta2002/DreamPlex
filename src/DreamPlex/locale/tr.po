@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Doğrudan yerel modda altyazıları yeniden adlandır"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit, DreamPlex'i kapatır"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2333,6 +2336,9 @@ msgstr "Varsa yoluyla birlikte, örn. my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Menülerin arkasında canlı TV yoksa ekran her zaman kararır."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Ana menüye uğramadan. Ana menü o zaman bu sunucunun menüsündeki son öğedir."
 
 msgid "Without this option we just print to console."
 msgstr "Bu seçenek olmadan mesajlar yalnızca konsola yazılır."

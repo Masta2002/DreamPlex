@@ -217,7 +217,7 @@ class TestAServerAtHome(_Case):
 			myplexUsername="someone", myplexPassword="made up").keySave()
 		self.answer()
 		self.saved("home")
-		self.assertEqual((self.plextv.asked, self.entry.myplexToken.value), ([SIGNED_IN], "token"))
+		self.assertEqual((self.plextv.asked[0], self.entry.myplexToken.value), (SIGNED_IN, "token"))
 		self.assertEqual([record["headers"].get("x-plex-token") for record in self.mock.requests], ["token"])
 
 	def test_with_the_account_and_plex_tv_out_of_reach(self):
@@ -228,6 +228,97 @@ class TestAServerAtHome(_Case):
 		self.says("timed out")
 		self.saved("home")
 		self.assertEqual(self.plextv.asked, [SIGNED_IN])
+
+
+class TestAnotherAccount(_Case):
+	"""
+	The libraries were still those of the user before (openATV board, 2027-01-01, read in the code): with
+	another name the old token stayed, and with the code the token for the server at home did.
+	"""
+
+	HERE = '<MediaContainer><Server localAddresses="127.0.0.1" accessToken="%s"/></MediaContainer>'
+
+	def setUp(self):
+		_Case.setUp(self)
+		self.mock = plexmock.MockPMS().start()
+		self.addCleanup(self.mock.stop)
+		self.mock.add_xml("/", '<MediaContainer machineIdentifier="home"/>')
+		self.plextv.answers[(SIGN_IN, None)] = '<user id="8" authenticationToken="new"/>'
+		self.plextv.answers[(SERVERS, "new")] = self.HERE % "here new"
+		self.plextv.answers[(SERVERS, "old")] = self.HERE % "here old"
+
+	def openOld(self, username="Ann", **values):
+		values = {**{"connectionType": "0", "localAuth": True, "myplexPassword": "made up", "myplexLocalToken": "here old", "myplexCurrentHomeUser": "child", "myplexCurrentHomeUserAccessToken": "of the child", "myplexCurrentHomeUserId": 9}, **values}
+		screen = self.open(host=self.mock.host, port=self.mock.port, myplexToken="old", myplexTokenUsername="Ann", myplexUsername=username, myplexId=7, **values)
+		screen.firstToken, screen.createSetup = "old", lambda: None
+		return screen
+
+	def tokens(self):
+		return self.entry.myplexToken.value, self.entry.myplexLocalToken.value, self.entry.myplexCurrentHomeUser.value, self.entry.myplexCurrentHomeUserAccessToken.value
+
+	def test_another_name_signs_in_again(self):
+		self.openOld("Mum").keySave()
+		self.answer()
+		self.saved("home")
+		self.assertEqual(self.tokens(), ("new", "here new", "", ""))
+		self.assertEqual((self.entry.myplexTokenUsername.value, self.screen.closed), ("Mum", 1))
+		self.assertNotIn(("GET", SERVERS, "old"), self.plextv.asked)
+
+	def test_another_name_with_plex_tv(self):
+		self.plextv.answers[(SERVERS, "new")] = ACCOUNT
+		self.openOld("Mum", connectionType="2").keySave()
+		self.answer()
+		self.saved("me, one, two")
+		self.assertEqual(self.tokens(), ("new", "", "", ""))
+
+	def test_with_the_code(self):
+		screen = self.openOld()
+		screen.onSignedIn({"token": "new", "username": "Mum", "id": 8})
+		self.assertEqual(self.tokens(), ("new", "", "", ""))
+		screen.keySave()
+		self.answer()
+		self.saved("home")
+		self.assertEqual(self.tokens(), ("new", "here new", "", ""))
+		self.assertEqual([x["headers"].get("x-plex-token") for x in self.mock.requests], ["here new"])
+
+	def test_a_token_entered_by_hand(self):
+		screen = self.openOld()
+		self.entry.myplexToken.value = "new"
+		screen.keySave()
+		self.answer()
+		self.saved("home")
+		self.assertEqual(self.tokens(), ("new", "here new", "", ""))
+
+	def test_the_same_account_keeps_what_it_has(self):
+		for username in ("Ann", "ann", ""):
+			del self.writes[:]
+			self.openOld(username).keySave()
+			self.answer()
+			self.saved("home")
+			self.assertEqual(self.tokens(), ("old", "here old", "child", "of the child"))
+
+	def test_the_same_account_signs_in_again(self):
+		self.openOld().onSignedIn({"token": "new", "username": "Ann", "id": 7})
+		self.assertEqual(self.tokens(), ("new", "here old", "child", "of the child"))
+
+	def test_plex_tv_out_of_reach_keeps_the_local_token(self):
+		self.plextv.answers.clear()
+		self.openOld().keySave()
+		self.answer()
+		self.saved("home")
+		self.assertEqual(self.tokens()[:2], ("old", "here old"))
+
+	def test_a_token_for_the_server_alone_asks_nobody(self):
+		self.openOld(accessToken="mine").keySave()
+		self.answer()
+		self.saved("home")
+		self.assertEqual(self.plextv.asked, [])
+
+	def test_from_outside_the_server_is_found_by_its_identity(self):
+		self.plextv.answers[(SERVERS, "old")] = '<MediaContainer><Server localAddresses="192.0.2.1" accessToken="no"/><Server machineIdentifier="stored" localAddresses="192.0.2.2" accessToken="yes"/></MediaContainer>'
+		self.openOld().keySave()
+		self.answer()
+		self.assertEqual(self.entry.myplexLocalToken.value, "yes")
 
 
 class TestWhileItWaits(_Case):

@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Перейменовувати субтитри в режимі Напряму локально"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Exit закриває DreamPlex"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2335,6 +2338,9 @@ msgstr "Зі шляхом, якщо він є, наприклад my.server.net/
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Без ТБ за меню екран завжди стає чорним."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "Без переходу через головне меню: тоді воно — останній пункт у меню цього сервера."
 
 msgid "Without this option we just print to console."
 msgstr "Без цієї опції повідомлення виводяться лише в консоль."

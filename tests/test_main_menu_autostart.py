@@ -49,6 +49,7 @@ class _ServerConfig(object):
 	def __init__(self, name, autostart, state=True):
 		self.name = _Value(name)
 		self.autostart = _Value(autostart)
+		self.exitClosesPlugin = _Value(False)
 		self.state = _Value(state)
 		self.serverKind = _Value("plex")
 
@@ -103,6 +104,9 @@ class _Session(object):
 	def open(self, screen, *args, **kwargs):
 		self.opened.append(getattr(screen, "__name__", screen))
 
+	def openWithCallback(self, callback, screen, *args):
+		self.opened.append((callback, screen, args[-1]))
+
 
 class _Backend(object):
 	def __init__(self, serverConfig):
@@ -145,6 +149,7 @@ NAMESPACE = {
 	"_": lambda text: text,
 	"config": _Config,
 	"Plugin": _Plugin,
+	"DPS_ServerMenu": "DPS_ServerMenu",
 	"Singleton": _Singleton,
 	"serverStatus": type("serverStatus", (), {"getName": lambda entry, name: name, "getText": lambda entry, canWake: ""}),
 	"libraries": type("libraries", (), {"create": _Backend, "NAMES": {"plex": "Plex", "jellyfin": "Jellyfin"}}),
@@ -152,7 +157,7 @@ NAMESPACE = {
 
 # the methods of the real screen the remote reaches here; the rest of the
 # screen (skin, mini TV, the server check and its Wake On Lan) is stood in for
-REAL = ("okbuttonClick", "cancel", "getServerList", "getSettingsMenu", "checkSelectionOverride", "refreshMenu", "updateHelp")
+REAL = ("okbuttonClick", "cancel", "getServerList", "getSettingsMenu", "checkSelectionOverride", "refreshMenu", "updateHelp", "onServerChecked", "onServerClosed")
 
 
 def _make_menu(servers, allowOverride=True):
@@ -237,6 +242,39 @@ class TestOpeningThePlugin(MainMenuTestCase):
 	def test_a_menu_opened_without_the_automatic_entry_enters_nothing(self):
 		screen = _make_menu([_ServerConfig("Cabin", True)], allowOverride=False)
 		self.assertEqual(screen.entered, [])
+
+
+class TestExitClosesThePlugin(MainMenuTestCase):
+	"""With a setting of the server, and only for one that was opened by itself."""
+
+	def _enter(self, screen):
+		screen.onServerChecked("0", True)
+		return screen.session.opened.pop()
+
+	def _menu(self, isWanted):
+		server = _ServerConfig("Cabin", True)
+		server.exitClosesPlugin.value = isWanted
+		return _make_menu([server])
+
+	def test_it_is_told_to_the_menu_of_the_server(self):
+		for isWanted in (False, True):
+			self.assertEqual(self._enter(self._menu(isWanted))[1:], ("DPS_ServerMenu", isWanted))
+
+	def test_not_when_it_was_opened_by_hand(self):
+		screen = self._menu(True)
+		self._enter(screen)
+		screen["menu"].moveTo("Cabin")
+		screen.okbuttonClick()
+		self.assertEqual(self._enter(screen)[2], False)
+
+	def test_what_the_server_menu_says_is_done(self):
+		screen = self._menu(True)
+		onClosed = self._enter(screen)[0]
+		onClosed()
+		onClosed(False)
+		self.assertEqual(screen.left, [])
+		onClosed(True)
+		self.assertEqual(screen.left, [True])
 
 
 class TestBackFromTheSystemMenu(MainMenuTestCase):

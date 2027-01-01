@@ -76,6 +76,9 @@ msgstr " >> DNS"
 msgid " >> Enable Subtitle renaming in direct local mode"
 msgstr " >> Feliratok átnevezése közvetlen helyi módban"
 
+msgid " >> Exit closes DreamPlex"
+msgstr " >> Az Exit bezárja a DreamPlexet"
+
 msgid " >> IP"
 msgstr " >> IP"
 
@@ -2333,6 +2336,9 @@ msgstr "Az útvonallal együtt, ha van, pl. my.server.net/jellyfin"
 
 msgid "Without live TV behind the menus the screen always gets black."
 msgstr "Ha nincs élő TV a menük mögött, a képernyő mindig elsötétül."
+
+msgid "Without the way over the main menu, which is then the last entry in the menu of this server."
+msgstr "A főmenü kihagyásával, amely ekkor a szerver menüjének utolsó pontja."
 
 msgid "Without this option we just print to console."
 msgstr "E nélkül az üzenetek csak a konzolon jelennek meg."
