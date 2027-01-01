@@ -143,6 +143,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 	reportedPaused = False
 	playbackClock = None
 	jumpEnd = 0  # until then a jump may be on its way
+	isJumpShortened = False  # the last one would have gone behind the end
 	timelineWatcher = None
 	seekwatcherThread = None
 	streamCheck = None  # of a title that comes from the server
@@ -934,8 +935,12 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 			self.doSeek(end)
 			self.setSeekState(self.SEEK_STATE_PLAY)
 		else:
+			self.isJumpShortened = False
 			super().DoSeekAction()
-			if self.activityTimer.isActive():  # not after a pause or the end of the title
+			if self.isJumpShortened:  # enigma2 makes them longer than asked for while the player does not follow
+				self.endWinding()
+				self.setSeekState(self.SEEK_STATE_PLAY)
+			elif self.activityTimer.isActive():  # not after a pause or the end of the title
 				self.activityTimer.start(int(config.seek.withjumps_repeat_ms.value), False)
 
 	def getEndOfWinding(self):
@@ -1461,6 +1466,7 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		# behind the end is a black picture, or the player stops at once and the
 		# title does not count as watched
 		isTooFar = start is not None and start < self.getMediaDuration() - 2 < target
+		self.isJumpShortened = isTooFar
 		if pts and (isBehind or isTooFar):
 			self.skipTo(max(0, target))
 			if config.usage.show_infobar_on_skip.value:

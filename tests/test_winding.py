@@ -182,6 +182,15 @@ class TestWindingByJumps(WindingCase):
 			player.doSeekRelative(9000 * PTS)
 		self.assertEqual((goals, relative), ([6012], [5, 22, -22, 9000]), "skipTo() knows the last place")
 
+	def testAShortenedJumpEndsTheWinding(self):
+		player = self.player
+		player.filmPosition, player.showAfterSeek, player.skipTo, player.seekAction = None, lambda: None, self.jumps.append, 8
+		self.position, player.jumpEnd = (0, 5980 * PTS), 0
+		player.playbackClock.syncTo(5980)
+		with mock.patch.object(reports._InfoBarSeek, "DoSeekAction", lambda x: x.doSeekRelative(22 * PTS)):
+			player.DoSeekAction()
+		self.assertEqual((self.jumps, player.seekAction, player.seekstate), ([6002], 0, player.SEEK_STATE_PLAY))
+
 	def testTheEndWhileAJumpIsOnItsWay(self):
 		self.player.seekAction, self.player.jumpEnd = 8, float("inf")
 		self.player.playbackClock.syncTo(5997)
