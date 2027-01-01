@@ -193,8 +193,10 @@ class TestWindingByJumps(WindingCase):
 
 	def testTheEndWhileAJumpIsOnItsWay(self):
 		self.player.seekAction, self.player.jumpEnd = 8, float("inf")
-		self.player.playbackClock.syncTo(5997)
-		self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
+		self.length = 0, 6006 * PTS
+		for seconds in (5997, 6004, 6100):
+			self.player.playbackClock.syncTo(seconds)
+			self.assertEqual(self.player.getEndOfWinding(), 5999 * PTS)
 
 	def testTheServerDoesNotKnowTheLength(self):
 		self.player.seekAction, self.player.getMediaDuration = 8, lambda: 0

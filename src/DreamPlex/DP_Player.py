@@ -959,10 +959,10 @@ class DP_Player(Screen, InfoBarBase, InfoBarShowHide, InfoBarCueSheetSupport,
 		position, length = self.getPlayPosition(), self.getPlayLength()
 		if position is None or position[0]:
 			return None
-		if self.isJumpOnItsWay():
-			position = 0, int(self.playbackClock.getPosition() * PTS)
 
 		lastSecond = (self.getMediaDuration() - 1) * PTS
+		if self.isJumpOnItsWay():  # our clock may run ahead of the end, the player is not there
+			position = 0, min(int(self.playbackClock.getPosition() * PTS), max(position[1], lastSecond))
 		if length is None or length[0] or length[1] < 2 * PTS:
 			if not position[1] < lastSecond + PTS:
 				return None
